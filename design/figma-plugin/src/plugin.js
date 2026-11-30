@@ -749,6 +749,14 @@ async function buildCardGrid(cards, deviceKey, contentWidth) {
     instance.layoutSizingVertical = 'HUG';
   }
 
+  if (columns > 1) {
+    const tallest = Math.max(...grid.children.map((child) => child.height));
+    grid.children.forEach((child) => {
+      child.layoutSizingVertical = 'FIXED';
+      child.resize(cardWidth, tallest);
+    });
+  }
+
   return grid;
 }
 
@@ -762,12 +770,36 @@ async function buildProfiles(profiles, deviceKey) {
     await setInstanceText(instance, 'Name', profile.name);
     await setInstanceText(instance, 'Meta', profile.meta);
     await setInstanceText(instance, 'Match', profile.match);
+    const badgeHolder = instance.findOne((child) => child.name === 'Badges');
+    if (badgeHolder) {
+      badgeHolder.children.forEach((badge, index) => {
+        const label = profile.badges[index];
+        if (label) {
+          badge.swapComponent(variant(components.badge, 'Status', label));
+        } else {
+          badge.visible = false;
+        }
+      });
+    }
+
     const card = deviceKey === 'mobile' ? instance.detachInstance() : instance;
     if (deviceKey === 'mobile') {
       card.layoutMode = 'VERTICAL';
+      card.primaryAxisSizingMode = 'AUTO';
       card.counterAxisAlignItems = 'MIN';
     }
     append(list, card, 'FILL', 'HUG');
+    if (deviceKey === 'mobile') {
+      const details = card.findChild((child) => child.name === 'Details');
+      const actions = card.findChild((child) => child.name === 'Actions');
+      details.layoutGrow = 0;
+      details.layoutSizingHorizontal = 'FILL';
+      details.layoutSizingVertical = 'HUG';
+      actions.layoutMode = 'HORIZONTAL';
+      actions.counterAxisAlignItems = 'CENTER';
+      actions.layoutSizingHorizontal = 'FILL';
+      actions.layoutSizingVertical = 'HUG';
+    }
   }
 
   return list;
