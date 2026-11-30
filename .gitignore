@@ -4,6 +4,8 @@ obj/
 *.user
 *.suo
 appsettings.*.local.json
+appsettings.Secrets.json
+design/figma/cache/
 node_modules/
 .expo/
 dist/

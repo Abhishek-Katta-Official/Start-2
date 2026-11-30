@@ -1,12 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, layout, spacing } from '@matrimony/config';
+import { colors, radius, shadows, spacing, typography } from '@matrimony/config';
 import type { InfoCardProps } from '../types/InfoCardProps';
 
-export function InfoCard({ title, value, description, accentColor = colors.blue }: InfoCardProps) {
+export function InfoCard({ title, value, description, accentColor = colors.gold }: InfoCardProps) {
   return (
-    <View style={[styles.card, { borderTopColor: accentColor }]}>
+    <View style={styles.card}>
+      <View style={[styles.accent, { backgroundColor: accentColor }]} />
       <Text style={styles.title}>{title}</Text>
-      {value !== undefined && <Text style={[styles.value, { color: accentColor }]}>{value}</Text>}
+      {value !== undefined && <Text style={styles.value}>{value}</Text>}
       {description && <Text style={styles.description}>{description}</Text>}
     </View>
   );
@@ -16,14 +17,13 @@ const styles = StyleSheet.create({
   card: {
     flex: 1,
     backgroundColor: colors.surface,
-    borderRadius: layout.cornerRadius,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
-    borderTopWidth: 4,
-    padding: spacing.md,
-    gap: spacing.xs,
+    borderRadius: radius.md,
+    padding: spacing.lg,
+    gap: spacing.sm,
+    ...shadows.card,
   },
-  title: { color: colors.text, fontSize: 16, fontWeight: '700' },
-  value: { fontSize: 28, fontWeight: '700' },
-  description: { color: colors.mutedText, fontSize: 14 },
+  accent: { width: 40, height: 4, borderRadius: 2 },
+  title: { ...typography.overline, color: colors.mutedText },
+  value: { ...typography.displayMedium, color: colors.primary },
+  description: { ...typography.body, color: colors.mutedText },
 });

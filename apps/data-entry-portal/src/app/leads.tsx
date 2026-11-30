@@ -4,21 +4,21 @@ import { apiBaseUrl } from '../constants/apiBaseUrl';
 
 export default function LeadsScreen() {
   return (
-    <ScreenContainer title="CRM Leads" subtitle="Leads, follow-ups, meetings and family discussions.">
+    <ScreenContainer overline="Data Entry Portal" title="CRM Leads" subtitle="Leads, follow-ups, meetings and family discussions.">
       <ResponsiveGrid>
         <BrickStatisticsCard
           title="Leads"
           description="Track every assisted member from enquiry to marriage."
           baseUrl={apiBaseUrl}
           route="crm"
-          accentColor={colors.orange}
+          accentColor={colors.accentAmber}
         />
         <BrickStatisticsCard
           title="Matchmakers"
           description="Staff assigned to branches and members."
           baseUrl={apiBaseUrl}
           route="matchmakers"
-          accentColor={colors.blue}
+          accentColor={colors.accentSapphire}
         />
       </ResponsiveGrid>
     </ScreenContainer>

@@ -52,13 +52,21 @@ Each app: `src/app/` holds Expo Router screens (`_layout.tsx` wraps them in `Nav
 
 Responsive rule: `useDeviceClass()` returns `mobile` (< 768 px, bottom tab bar), `tablet` (768-1023 px, top links) or `laptop` (>= 1024 px, sidebar). Never hard-code widths in screens; use the shared components.
 
+### Design system (`design/`)
+
+- `design/tokens/tokens.json` is the single source of truth for the premium look (wine `#3F0C25`/`#6B1A3F`, champagne gold `#B8893B`, ivory `#FBF8F4`; Playfair Display headlines, Inter body). `design/tokens/screens.json` describes every designed screen.
+- `npm run design:build` regenerates `packages/config/src/*` (never edit those files by hand) and the Figma plugin bundle `design/figma-plugin/dist/code.js`.
+- The Figma file is created by the development plugin in `design/figma-plugin/` (the REST API cannot draw). Free plan: 3 pages per file, so the plugin uses 01 Foundations, 02 Components, 03 Screens with one section per portal.
+- `npm run design:pull` exports screen PNGs to `design/figma/exports/` with at most 2 Figma API calls and a 24-hour cache. Don't use `--force` unless the design changed; the free plan has a small monthly API budget.
+- UI code uses `typography`, `colors`, `radius`, `shadows` and `gradients` from `@matrimony/config` and the components in `@matrimony/ui` (`HeroBanner`, `PremiumButton`, `StatusBadge`, `InfoCard`, `NavigationShell`). No raw hex values or font names in apps.
+
 ### Jira and Confluence (`jira/`)
 
 - Jira project **SCRUM** (team-managed) and Confluence personal space hold the plan. `jira/README.md` explains every command.
 - `jira/confluence/` is a local copy of the Confluence planning pages; `jira/snapshots/BOARD.md` is the current board. Refresh them before planning work.
 - `REQUIREMENTS.md` files are generated from `jira/plan/brickRequirements.json` by `npm run jira:requirements`. Edit the JSON, not the Markdown.
 - Jira write scripts are dry-run by default. Run with `--apply` only when the user asks for Jira to be changed, and every write is logged in `jira/updates/`.
-- Credentials live only in the git-ignored `jira/.env`. Never print, commit or copy the token elsewhere.
+- Credentials for Jira, Confluence and Figma live only in the git-ignored `appsettings.Secrets.json` at the repo root (template: `appsettings.Secrets.example.json`), read by `scripts/readSecrets.mjs`. Never print, commit or copy the tokens elsewhere, and never put them in the hosts' `appsettings*.json`.
 - Stay within the free-plan rate limits: use the throttled client in `jira/scripts/atlassianClient.mjs`, never parallel requests.
 
 ## Commands

@@ -4,28 +4,28 @@ import { apiBaseUrl } from '../constants/apiBaseUrl';
 
 export default function ProfileScreen() {
   return (
-    <ScreenContainer title="My Profile" subtitle="Your biodata, partner preferences and plan.">
+    <ScreenContainer overline="Public Portal" title="My Profile" subtitle="Your biodata, partner preferences and plan.">
       <ResponsiveGrid>
         <BrickStatisticsCard
           title="Profile"
           description="Personal, family, education, career and horoscope details."
           baseUrl={apiBaseUrl}
           route="profiles"
-          accentColor={colors.blue}
+          accentColor={colors.accentSapphire}
         />
         <BrickStatisticsCard
           title="Partner Preferences"
           description="Age, height, religion, location, education and income."
           baseUrl={apiBaseUrl}
           route="preferences"
-          accentColor={colors.purple}
+          accentColor={colors.accentPlum}
         />
         <BrickStatisticsCard
           title="Subscription"
           description="Your plan, from Free to Luxury."
           baseUrl={apiBaseUrl}
           route="subscriptions"
-          accentColor={colors.green}
+          accentColor={colors.success}
         />
       </ResponsiveGrid>
     </ScreenContainer>

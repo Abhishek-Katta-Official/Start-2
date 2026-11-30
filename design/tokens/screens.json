@@ -1,0 +1,184 @@
+[
+  {
+    "portal": "Public Portal",
+    "users": "Guests and members",
+    "navigation": ["Discover", "Matches", "Interests", "Chat", "Profile"],
+    "screens": [
+      {
+        "name": "Discover",
+        "overline": "PREMIUM MATRIMONY",
+        "title": "Discover",
+        "subtitle": "Find a life partner through self-service matrimony or a local marriage bureau.",
+        "hero": {
+          "overline": "TRUSTED BY FAMILIES",
+          "title": "Find a partner who shares your values",
+          "body": "Verified profiles, privacy you control, and expert matchmakers when you want them.",
+          "primary": "Start matching",
+          "secondary": "Visit a bureau"
+        },
+        "cards": [
+          { "title": "Digital Matrimony", "value": "Self-service", "description": "Choose a plan, search and filter profiles, and view your matches yourself.", "accent": "accentEmerald" },
+          { "title": "Local Marriage Bureau", "value": "Assisted", "description": "A matchmaker verifies profiles and searches for you.", "accent": "gold" },
+          { "title": "Verified Profiles", "value": "12,480", "description": "Members verified by phone, photo and ID.", "accent": "success" }
+        ]
+      },
+      {
+        "name": "Matches",
+        "overline": "RECOMMENDED FOR YOU",
+        "title": "Matches",
+        "subtitle": "Personalized recommendations from the match engine.",
+        "cards": [
+          { "title": "Recommendations", "value": "24", "description": "Hard filters, compatibility score and horoscope match.", "accent": "accentPlum" },
+          { "title": "Shortlist", "value": "8", "description": "Profiles you saved for later.", "accent": "accentSapphire" },
+          { "title": "Saved Searches", "value": "3", "description": "Searches you can run again.", "accent": "accentEmerald" }
+        ],
+        "profiles": [
+          { "initials": "AR", "name": "Ananya R.", "meta": "28 · Hyderabad · Software Engineer", "match": "92% match", "badges": ["Verified", "Premium"] },
+          { "initials": "MK", "name": "Meera K.", "meta": "27 · Bengaluru · Doctor", "match": "88% match", "badges": ["Verified"] },
+          { "initials": "DS", "name": "Divya S.", "meta": "29 · Karimnagar · Chartered Accountant", "match": "85% match", "badges": ["Premium"] }
+        ]
+      },
+      {
+        "name": "Profile",
+        "overline": "MY PROFILE",
+        "title": "My Profile",
+        "subtitle": "Your biodata, partner preferences and plan.",
+        "cards": [
+          { "title": "Profile completion", "value": "78%", "description": "Add family details and photos to reach 100%.", "accent": "gold" },
+          { "title": "Partner Preferences", "value": "9 set", "description": "Age, height, religion, location, education and income.", "accent": "accentPlum" },
+          { "title": "Subscription", "value": "Premium", "description": "Renews on 12 March.", "accent": "success" }
+        ],
+        "checklist": {
+          "title": "Profile wizard",
+          "items": [
+            { "label": "01 Basic Information", "status": "Done" },
+            { "label": "02 Personal Details", "status": "Done" },
+            { "label": "03 Family Details", "status": "Pending" },
+            { "label": "04 Education & Career", "status": "Done" },
+            { "label": "05 Lifestyle", "status": "Done" },
+            { "label": "06 Religion & Horoscope", "status": "Done" },
+            { "label": "07 Partner Preferences", "status": "Done" },
+            { "label": "08 Contact & Privacy", "status": "Done" },
+            { "label": "09 Photos & Documents", "status": "Pending" },
+            { "label": "10 Review & Submit", "status": "Pending" }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "portal": "Data Entry Portal",
+    "users": "Matchmakers and bureau staff",
+    "navigation": ["Dashboard", "Members", "Profiles", "Verification", "Leads"],
+    "screens": [
+      {
+        "name": "Dashboard",
+        "overline": "HYDERABAD BRANCH",
+        "title": "Dashboard",
+        "subtitle": "Bureau staff and matchmakers enter and verify member data here.",
+        "cards": [
+          { "title": "Members", "value": "1,248", "description": "Member accounts registered at this bureau.", "accent": "accentSapphire" },
+          { "title": "Profiles", "value": "1,102", "description": "Biodata entered for members.", "accent": "accentEmerald" },
+          { "title": "Pending Verification", "value": "37", "description": "Phone, photo and ID checks.", "accent": "warning" },
+          { "title": "CRM Leads", "value": "86", "description": "Leads and follow-ups.", "accent": "gold" }
+        ],
+        "table": {
+          "title": "Today's follow-ups",
+          "columns": ["Member", "Matchmaker", "Next step", "Status"],
+          "rows": [
+            ["MBR-HYD-000123 · Ravi T.", "Lakshmi P.", "Family meeting", "Scheduled"],
+            ["MBR-HYD-000141 · Sneha M.", "Kiran V.", "Share 3 profiles", "Pending"],
+            ["MBR-HYD-000152 · Arjun D.", "Lakshmi P.", "Verify ID", "Overdue"]
+          ]
+        }
+      },
+      {
+        "name": "Members",
+        "overline": "CLIENTS",
+        "title": "Members",
+        "subtitle": "Register members and manage their account status.",
+        "cards": [
+          { "title": "Active", "value": "1,086", "description": "Visible in search and matching.", "accent": "success" },
+          { "title": "Paused", "value": "74", "description": "Hidden while talking to someone.", "accent": "warning" },
+          { "title": "Married", "value": "88", "description": "Success stories this year.", "accent": "gold" }
+        ],
+        "table": {
+          "title": "Members",
+          "columns": ["Member code", "Name", "Branch", "Status"],
+          "rows": [
+            ["MBR-HYD-000123", "Ravi T.", "Hyderabad", "Active"],
+            ["MBR-HYD-000141", "Sneha M.", "Hyderabad", "Active"],
+            ["MBR-KNR-000017", "Pooja R.", "Karimnagar", "Paused"],
+            ["MBR-HYD-000152", "Arjun D.", "Hyderabad", "Pending"]
+          ]
+        }
+      },
+      {
+        "name": "Verification",
+        "overline": "TRUST & SAFETY",
+        "title": "Verification",
+        "subtitle": "Verify phone numbers, photos and government IDs.",
+        "cards": [
+          { "title": "In queue", "value": "37", "description": "Waiting for a verifier.", "accent": "warning" },
+          { "title": "Approved today", "value": "21", "description": "Verified badges issued.", "accent": "success" },
+          { "title": "Needs information", "value": "5", "description": "Sent back to the member.", "accent": "danger" }
+        ],
+        "table": {
+          "title": "Verification queue",
+          "columns": ["Member", "Type", "Submitted", "Status"],
+          "rows": [
+            ["Sneha M.", "Government ID", "10:24", "Under review"],
+            ["Arjun D.", "Photo", "09:58", "Pending"],
+            ["Kavya N.", "Phone", "09:31", "Approved"]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "portal": "Metadata Portal",
+    "users": "Platform administrators",
+    "navigation": ["Overview", "Master Data", "Plans", "Portals", "Tenants"],
+    "screens": [
+      {
+        "name": "Overview",
+        "overline": "PLATFORM",
+        "title": "Overview",
+        "subtitle": "Control the Public Portal and the Data Entry Portal from one place.",
+        "cards": [
+          { "title": "Tenants", "value": "12", "description": "Marriage bureaus on the platform.", "accent": "accentAmber" },
+          { "title": "Branches", "value": "48", "description": "Local branches of each bureau.", "accent": "accentEmerald" },
+          { "title": "Subscriptions", "value": "3,920", "description": "Active plans across both portals.", "accent": "success" }
+        ]
+      },
+      {
+        "name": "Master Data",
+        "overline": "LOOKUP LISTS",
+        "title": "Master Data",
+        "subtitle": "Lookup lists used by forms and filters in both portals.",
+        "cards": [
+          { "title": "Religions and Castes", "value": "214", "description": "Values for profile forms and search filters.", "accent": "accentPlum" },
+          { "title": "Languages", "value": "38", "description": "Mother tongue and spoken languages.", "accent": "accentSapphire" },
+          { "title": "Education and Occupations", "value": "162", "description": "Degrees, fields and job categories.", "accent": "accentEmerald" },
+          { "title": "Locations", "value": "4,812", "description": "Countries, states and cities.", "accent": "accentAmber" },
+          { "title": "Hobbies and Interests", "value": "56", "description": "Lifestyle tags members can pick.", "accent": "accentRose" },
+          { "title": "Horoscope", "value": "27 + 12", "description": "Nakshatras and rashis.", "accent": "gold" }
+        ]
+      },
+      {
+        "name": "Plans",
+        "overline": "COMMERCE",
+        "title": "Plans and Feature Gates",
+        "subtitle": "Plans from Free to Ultra Luxury and the features each plan unlocks.",
+        "plans": [
+          { "name": "Free", "price": "₹0", "tagline": "Explore", "features": ["Basic profile", "Basic search"] },
+          { "name": "Basic", "price": "₹1,499", "tagline": "Entry", "features": ["Advanced search", "10 interests a day"] },
+          { "name": "Premium", "price": "₹3,999", "tagline": "Serious matchmaking", "features": ["Chat", "Contact unlock", "More visibility"] },
+          { "name": "Elite", "price": "₹7,999", "tagline": "High-value matchmaking", "features": ["Priority recommendations", "Profile boost"] },
+          { "name": "Luxury", "price": "₹14,999", "tagline": "Concierge", "features": ["Matchmaker assistance", "Family coordination"] },
+          { "name": "Ultra Luxury", "price": "On request", "tagline": "Private service", "features": ["Dedicated relationship manager"] }
+        ]
+      }
+    ]
+  }
+]

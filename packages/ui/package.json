@@ -9,7 +9,11 @@
     "@matrimony/config": "*"
   },
   "peerDependencies": {
+    "@expo-google-fonts/inter": "*",
+    "@expo-google-fonts/playfair-display": "*",
     "@tanstack/react-query": "*",
+    "expo-font": "*",
+    "expo-linear-gradient": "*",
     "react": "*",
     "react-native": "*",
     "react-native-safe-area-context": "*"

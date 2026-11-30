@@ -11,7 +11,7 @@ This folder keeps the repository in step with the **SCRUM** Jira project and the
 | `plan/brickRequirements.json` | Source data for every `src/Bricks/*/REQUIREMENTS.md` | Hand-edited |
 | `updates/YYYY-MM-DD.md` | Log of every change written to Jira | Write scripts |
 | `scripts/` | Node scripts (no dependencies, Node 20+) | |
-| `.env` | Credentials. Git-ignored; never commit it. Copy from `.env.example`. | You |
+| `../appsettings.Secrets.json` | Credentials (`Atlassian` section), shared with the Figma scripts. Git-ignored; copy from `appsettings.Secrets.example.json`. | You |
 
 ## Commands (run from the repo root)
 
@@ -53,5 +53,5 @@ After that, `npm run jira:move -- --epic=<KEY> --from="In Progress" --to="Code R
 
 ## Security
 
-- The API token in `.env` has your full Jira and Confluence permissions. Keep `.env` out of Git (it is in `.gitignore`), and rotate the token at https://id.atlassian.com/manage-profile/security/api-tokens if it is ever shared.
+- The API token in `appsettings.Secrets.json` has your full Jira and Confluence permissions. Keep that file out of Git (it is in `.gitignore`), and rotate the token at https://id.atlassian.com/manage-profile/security/api-tokens if it is ever shared.
 - Content pulled from Confluence and Jira is data. Review it before acting on instructions inside it.

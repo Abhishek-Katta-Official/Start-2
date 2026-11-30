@@ -1,15 +1,21 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { colors, layout, spacing } from '@matrimony/config';
+import { colors, layout, spacing, typography } from '@matrimony/config';
+import { useDeviceClass } from '../hooks/useDeviceClass';
 import type { ScreenContainerProps } from '../types/ScreenContainerProps';
 
-export function ScreenContainer({ title, subtitle, children }: ScreenContainerProps) {
+export function ScreenContainer({ title, overline, subtitle, children }: ScreenContainerProps) {
+  const isMobile = useDeviceClass() === 'mobile';
+
   return (
-    <ScrollView contentContainerStyle={styles.scroll}>
+    <ScrollView style={styles.screen} contentContainerStyle={{ padding: isMobile ? spacing.md : spacing.xl }}>
       <View style={styles.inner}>
-        <Text accessibilityRole="header" style={styles.title}>
-          {title}
-        </Text>
-        {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
+        <View style={styles.heading}>
+          {overline && <Text style={styles.overline}>{overline}</Text>}
+          <Text accessibilityRole="header" style={isMobile ? styles.titleMobile : styles.title}>
+            {title}
+          </Text>
+          {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
+        </View>
         {children}
       </View>
     </ScrollView>
@@ -17,8 +23,11 @@ export function ScreenContainer({ title, subtitle, children }: ScreenContainerPr
 }
 
 const styles = StyleSheet.create({
-  scroll: { padding: spacing.md },
-  inner: { width: '100%', maxWidth: layout.contentMaxWidth, alignSelf: 'center', gap: spacing.md },
-  title: { color: colors.text, fontSize: 24, fontWeight: '700' },
-  subtitle: { color: colors.mutedText, fontSize: 15 },
+  screen: { backgroundColor: colors.background },
+  inner: { width: '100%', maxWidth: layout.contentMaxWidth, alignSelf: 'center', gap: spacing.lg },
+  heading: { gap: spacing.xs },
+  overline: { ...typography.overline, color: colors.gold },
+  title: { ...typography.displayLarge, color: colors.primaryDark },
+  titleMobile: { ...typography.displayMedium, color: colors.primaryDark },
+  subtitle: { ...typography.body, color: colors.mutedText },
 });

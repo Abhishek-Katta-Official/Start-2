@@ -1,3 +1,5 @@
+import '../../scripts/readSecrets.mjs';
+
 const minimumIntervalMilliseconds = 400;
 const maximumRetries = 5;
 
@@ -12,7 +14,7 @@ function readSettings() {
   const apiToken = process.env.ATLASSIAN_API_TOKEN;
 
   if (!baseUrl || !email || !apiToken) {
-    throw new Error('Set ATLASSIAN_BASE_URL, ATLASSIAN_EMAIL and ATLASSIAN_API_TOKEN in jira/.env');
+    throw new Error('Fill the Atlassian section of appsettings.Secrets.json at the repo root');
   }
 
   return {

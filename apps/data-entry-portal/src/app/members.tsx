@@ -4,14 +4,14 @@ import { apiBaseUrl } from '../constants/apiBaseUrl';
 
 export default function MembersScreen() {
   return (
-    <ScreenContainer title="Members" subtitle="Register members and manage their account status.">
+    <ScreenContainer overline="Data Entry Portal" title="Members" subtitle="Register members and manage their account status.">
       <ResponsiveGrid>
         <BrickStatisticsCard
           title="Members"
           description="Create, pause or archive member accounts."
           baseUrl={apiBaseUrl}
           route="members"
-          accentColor={colors.blue}
+          accentColor={colors.accentSapphire}
         />
       </ResponsiveGrid>
     </ScreenContainer>

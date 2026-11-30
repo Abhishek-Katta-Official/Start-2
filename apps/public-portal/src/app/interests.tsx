@@ -4,14 +4,14 @@ import { apiBaseUrl } from '../constants/apiBaseUrl';
 
 export default function InterestsScreen() {
   return (
-    <ScreenContainer title="Interests" subtitle="Interests you sent and received.">
+    <ScreenContainer overline="Public Portal" title="Interests" subtitle="Interests you sent and received.">
       <ResponsiveGrid>
         <BrickStatisticsCard
           title="Interests"
           description="Accepted interests unlock chat."
           baseUrl={apiBaseUrl}
           route="interests"
-          accentColor={colors.blue}
+          accentColor={colors.accentSapphire}
         />
       </ResponsiveGrid>
     </ScreenContainer>
