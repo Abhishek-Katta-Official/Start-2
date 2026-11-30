@@ -1,6 +1,6 @@
 # Architecture
 
-Premium Matrimony + Marriage Bureau Platform: .NET 8 + React + PostgreSQL.
+Premium Matrimony + Marriage Bureau Platform: .NET 10 + EF Core 10 (SQL Server) + Expo (React / React Native).
 
 ## 1. Master User Journey
 
@@ -67,10 +67,10 @@ Matrimony.<Brick>.Api                                 Matrimony.<Brick>.Mcp
                      /             |              \
      Matrimony.<Brick>.Domain   .Models        .DTOs
                      \
-              Matrimony.<Brick>.Infrastructure  ->  PostgreSQL, Redis, external services
+              Matrimony.<Brick>.Infrastructure  ->  SQL Server, Redis, external services
 ```
 
-**Supporting services:** PostgreSQL (JSONB), Redis Cache, SignalR (Chat), Hangfire Jobs, Azure Blob Storage, Razorpay / Stripe, Email / SMS / WhatsApp.
+**Supporting services:** SQL Server (LocalDB for development), Redis Cache, SignalR (Chat), Hangfire Jobs, Azure Blob Storage, Razorpay / Stripe, Email / SMS / WhatsApp.
 
 ## 4. Brick layers
 
@@ -91,7 +91,44 @@ Both `Api` and `Mcp` call the same `BusinessLogicServices` interfaces, so REST a
 - `<Brick>ApiRegistration.Add<Brick>Api()` and `<Brick>McpRegistration.Add<Brick>Mcp()` call both.
 - `<Brick>Endpoints.Map<Brick>Endpoints()` maps REST routes; `<Brick>McpRegistration.Add<Brick>Tools()` registers MCP tools.
 
-Repositories are in-memory for now (`InMemory<Entity>Repository`). Replace them with EF Core / PostgreSQL implementations in each Infrastructure project.
+Repositories use EF Core 10 on SQL Server through each brick's own DbContext (see section 4a).
+
+## 4a. Data layer (EF Core 10, SQL Server)
+
+One SQL Server database (`Matrimony`; LocalDB in development) with **one schema and one DbContext per brick**. Each brick's migrations are independent.
+
+| Brick | DbContext | Schema | Table |
+|-------|-----------|--------|-------|
+| 01 Identity | `IdentityDbContext` | `identity` | `UserAccounts` |
+| 02 Member | `MemberDbContext` | `member` | `MemberAccounts` |
+| 03 Profile | `ProfileDbContext` | `profile` | `MemberProfiles` |
+| 04 Preferences | `PreferencesDbContext` | `preference` | `PartnerPreferences` |
+| 05 Search | `SearchDbContext` | `search` | `SavedSearches` |
+| 06 Matching | `MatchingDbContext` | `matching` | `MatchCandidates` |
+| 07 Interest | `InterestDbContext` | `engagement` | `InterestRequests` |
+| 08 Shortlist | `ShortlistDbContext` | `engagement` | `ShortlistEntries` |
+| 09 Chat | `ChatDbContext` | `communication` | `ChatMessages` |
+| 10 Tenant | `TenantDbContext` | `tenant` | `BureauTenants` |
+| 11 Branch | `BranchDbContext` | `tenant` | `BureauBranches` (tenant-scoped) |
+| 12 Matchmaker | `MatchmakerDbContext` | `crm` | `MatchmakerStaff` (tenant-scoped) |
+| 13 Crm | `CrmDbContext` | `crm` | `CrmLeads` (tenant-scoped) |
+| 14 Subscription | `SubscriptionDbContext` | `commerce` | `PlanSubscriptions` |
+| 15 Payment | `PaymentDbContext` | `payment` | `PaymentTransactions` |
+| 16 Verification | `VerificationDbContext` | `verification` | `VerificationRequests` |
+| 17 PrivacySafety | `PrivacySafetyDbContext` | `privacy` | `AbuseReports` |
+| 18 Notification | `NotificationDbContext` | `notification` | `NotificationMessages` |
+| 19 Admin | `AdminDbContext` | `admin` | `AuditEntries` |
+| 20 Reporting | `ReportingDbContext` | `analytics` | `ReportDefinitions` |
+
+Shared behaviour lives in `src/BuildingBlocks/Matrimony.DataLayer` (see its README):
+
+- Entities derive from `AuditableEntity`: GUID v7 `Id`, `CreatedOn/By`, `UpdatedOn/By`, soft delete (`IsDeleted`, `DeletedOn/By`) and a `RowVersion` concurrency column.
+- `AuditingInterceptor` fills audit fields, sets `TenantId` on insert, and turns deletes into soft deletes.
+- Global query filters hide soft-deleted rows and, for `ITenantScoped` entities, rows of other tenants. `PlatformTenantContext` (no tenant, sees everything) is the default until tenant resolution is built in EPIC-10.
+- Each brick's migrations history table is `<schema>.__<Brick>DbContextMigrations`, so bricks sharing a schema don't collide.
+- In Development, `Matrimony.Api` applies all migrations at startup (`Database:ApplyMigrationsOnStartup`).
+
+The Confluence Phase 2 plan recommended PostgreSQL; the project uses **SQL Server** by decision. The table names above are SQL Server style (PascalCase); the snake_case names in `REQUIREMENTS.md` are the logical model.
 
 ## 5. Frontend portals
 
@@ -159,6 +196,6 @@ In the `.sln`, solution folders mirror the disk (`src/Bricks/NN.<Brick>`), and e
 ## 7. Rules
 
 1. A brick never references another brick. Cross-brick communication goes through contracts or integration events.
-2. Each brick owns its own PostgreSQL schema.
+2. Each brick owns its own SQL Server schema and migrations.
 3. Tenant-owned entities implement `ITenantScoped`.
 4. Only the hosts reference every brick.

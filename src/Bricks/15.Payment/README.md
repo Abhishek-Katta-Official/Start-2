@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Payment.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Payment.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Payment.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `PaymentBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Payment.Infrastructure` | `Repositories/` implementations, `PaymentInfrastructureRegistration` | Domain |
+| `Matrimony.Payment.Infrastructure` | `Persistence/PaymentDbContext` (schema `payment`, table `PaymentTransactions`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `PaymentInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Payment.Api` | `Endpoints/`, `PaymentApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Payment.Mcp` | `Tools/`, `PaymentMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

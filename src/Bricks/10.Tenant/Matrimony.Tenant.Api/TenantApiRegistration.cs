@@ -1,13 +1,14 @@
 using Matrimony.Tenant.BusinessLogicServices;
 using Matrimony.Tenant.Infrastructure;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Matrimony.Tenant.Api;
 
 public static class TenantApiRegistration
 {
-    public static IServiceCollection AddTenantApi(this IServiceCollection services) =>
+    public static IServiceCollection AddTenantApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddTenantBusinessLogic()
-            .AddTenantInfrastructure();
+            .AddTenantInfrastructure(configuration);
 }

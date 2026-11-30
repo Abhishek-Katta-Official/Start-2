@@ -1,13 +1,14 @@
 using Matrimony.Chat.BusinessLogicServices;
 using Matrimony.Chat.Infrastructure;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Matrimony.Chat.Api;
 
 public static class ChatApiRegistration
 {
-    public static IServiceCollection AddChatApi(this IServiceCollection services) =>
+    public static IServiceCollection AddChatApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddChatBusinessLogic()
-            .AddChatInfrastructure();
+            .AddChatInfrastructure(configuration);
 }

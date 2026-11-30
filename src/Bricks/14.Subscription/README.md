@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Subscription.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Subscription.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Subscription.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `SubscriptionBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Subscription.Infrastructure` | `Repositories/` implementations, `SubscriptionInfrastructureRegistration` | Domain |
+| `Matrimony.Subscription.Infrastructure` | `Persistence/SubscriptionDbContext` (schema `commerce`, table `PlanSubscriptions`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `SubscriptionInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Subscription.Api` | `Endpoints/`, `SubscriptionApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Subscription.Mcp` | `Tools/`, `SubscriptionMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

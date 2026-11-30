@@ -3,7 +3,7 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Reporting.Domain.Entities;
 
-public sealed class ReportDefinition : Entity
+public sealed class ReportDefinition : AuditableEntity
 {
     private ReportDefinition()
     {
@@ -11,12 +11,9 @@ public sealed class ReportDefinition : Entity
 
     public ReportDefinitionStatus Status { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
-
     public static ReportDefinition Create() => new()
     {
-        Status = ReportDefinitionStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = ReportDefinitionStatus.Pending
     };
 
     public void Activate() => Status = ReportDefinitionStatus.Active;

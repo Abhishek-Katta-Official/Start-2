@@ -3,7 +3,7 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Subscription.Domain.Entities;
 
-public sealed class PlanSubscription : Entity
+public sealed class PlanSubscription : AuditableEntity
 {
     private PlanSubscription()
     {
@@ -11,12 +11,9 @@ public sealed class PlanSubscription : Entity
 
     public PlanSubscriptionStatus Status { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
-
     public static PlanSubscription Create() => new()
     {
-        Status = PlanSubscriptionStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = PlanSubscriptionStatus.Pending
     };
 
     public void Activate() => Status = PlanSubscriptionStatus.Active;

@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Reporting.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Reporting.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Reporting.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `ReportingBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Reporting.Infrastructure` | `Repositories/` implementations, `ReportingInfrastructureRegistration` | Domain |
+| `Matrimony.Reporting.Infrastructure` | `Persistence/ReportingDbContext` (schema `analytics`, table `ReportDefinitions`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `ReportingInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Reporting.Api` | `Endpoints/`, `ReportingApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Reporting.Mcp` | `Tools/`, `ReportingMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

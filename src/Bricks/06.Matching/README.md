@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Matching.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Matching.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Matching.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `MatchingBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Matching.Infrastructure` | `Repositories/` implementations, `MatchingInfrastructureRegistration` | Domain |
+| `Matrimony.Matching.Infrastructure` | `Persistence/MatchingDbContext` (schema `matching`, table `MatchCandidates`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `MatchingInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Matching.Api` | `Endpoints/`, `MatchingApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Matching.Mcp` | `Tools/`, `MatchingMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

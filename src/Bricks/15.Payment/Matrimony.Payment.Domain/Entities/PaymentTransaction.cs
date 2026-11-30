@@ -3,7 +3,7 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Payment.Domain.Entities;
 
-public sealed class PaymentTransaction : Entity
+public sealed class PaymentTransaction : AuditableEntity
 {
     private PaymentTransaction()
     {
@@ -11,12 +11,9 @@ public sealed class PaymentTransaction : Entity
 
     public PaymentTransactionStatus Status { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
-
     public static PaymentTransaction Create() => new()
     {
-        Status = PaymentTransactionStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = PaymentTransactionStatus.Pending
     };
 
     public void Activate() => Status = PaymentTransactionStatus.Active;

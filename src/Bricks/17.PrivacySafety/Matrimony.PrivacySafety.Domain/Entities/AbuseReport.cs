@@ -3,7 +3,7 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.PrivacySafety.Domain.Entities;
 
-public sealed class AbuseReport : Entity
+public sealed class AbuseReport : AuditableEntity
 {
     private AbuseReport()
     {
@@ -11,12 +11,9 @@ public sealed class AbuseReport : Entity
 
     public AbuseReportStatus Status { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
-
     public static AbuseReport Create() => new()
     {
-        Status = AbuseReportStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = AbuseReportStatus.Pending
     };
 
     public void Activate() => Status = AbuseReportStatus.Active;

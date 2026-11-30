@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Search.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Search.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Search.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `SearchBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Search.Infrastructure` | `Repositories/` implementations, `SearchInfrastructureRegistration` | Domain |
+| `Matrimony.Search.Infrastructure` | `Persistence/SearchDbContext` (schema `search`, table `SavedSearches`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `SearchInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Search.Api` | `Endpoints/`, `SearchApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Search.Mcp` | `Tools/`, `SearchMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

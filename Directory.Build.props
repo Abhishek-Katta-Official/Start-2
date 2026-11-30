@@ -1,10 +1,11 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <McpSdkVersion>2.4.0</McpSdkVersion>
+    <EfCoreVersion>10.0.15</EfCoreVersion>
   </PropertyGroup>
 </Project>

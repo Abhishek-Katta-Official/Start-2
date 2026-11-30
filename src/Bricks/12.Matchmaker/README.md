@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Matchmaker.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Matchmaker.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Matchmaker.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `MatchmakerBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Matchmaker.Infrastructure` | `Repositories/` implementations, `MatchmakerInfrastructureRegistration` | Domain |
+| `Matrimony.Matchmaker.Infrastructure` | `Persistence/MatchmakerDbContext` (schema `crm`, table `MatchmakerStaff`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `MatchmakerInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Matchmaker.Api` | `Endpoints/`, `MatchmakerApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Matchmaker.Mcp` | `Tools/`, `MatchmakerMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

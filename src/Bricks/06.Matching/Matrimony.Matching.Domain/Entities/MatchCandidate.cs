@@ -3,7 +3,7 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Matching.Domain.Entities;
 
-public sealed class MatchCandidate : Entity
+public sealed class MatchCandidate : AuditableEntity
 {
     private MatchCandidate()
     {
@@ -11,12 +11,9 @@ public sealed class MatchCandidate : Entity
 
     public MatchCandidateStatus Status { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
-
     public static MatchCandidate Create() => new()
     {
-        Status = MatchCandidateStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = MatchCandidateStatus.Pending
     };
 
     public void Activate() => Status = MatchCandidateStatus.Active;

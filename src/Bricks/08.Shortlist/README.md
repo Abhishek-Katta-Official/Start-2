@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Shortlist.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Shortlist.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Shortlist.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `ShortlistBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Shortlist.Infrastructure` | `Repositories/` implementations, `ShortlistInfrastructureRegistration` | Domain |
+| `Matrimony.Shortlist.Infrastructure` | `Persistence/ShortlistDbContext` (schema `engagement`, table `ShortlistEntries`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `ShortlistInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Shortlist.Api` | `Endpoints/`, `ShortlistApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Shortlist.Mcp` | `Tools/`, `ShortlistMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

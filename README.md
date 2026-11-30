@@ -1,6 +1,6 @@
 # Start-2: Premium Matrimony + Marriage Bureau Platform
 
-- **Backend:** .NET 8 modular monolith with one folder per product brick (20 bricks). Each brick has Domain, Models, DTOs, BusinessLogicServices, Infrastructure, Api and Mcp projects.
+- **Backend:** .NET 10 modular monolith on SQL Server (EF Core 10) with one folder per product brick (20 bricks). Each brick has Domain, Models, DTOs, BusinessLogicServices, Infrastructure, Api and Mcp projects.
 - **Frontend:** three Expo (React Native + web) portals that run in browsers on laptops, tablets and phones, and as Android / iOS apps.
 
 Docs:
@@ -17,6 +17,20 @@ dotnet run --project src/Host/Matrimony.Api
 ```
 
 API: http://localhost:5001 (Swagger UI at http://localhost:5001/swagger)
+
+Requires the .NET 10 SDK and SQL Server LocalDB (installed with Visual Studio). In Development the API creates and migrates the `Matrimony` database on `(localdb)\MSSQLLocalDB` at startup.
+
+## Database
+
+```powershell
+./scripts/database.ps1 update                    # apply every brick's migrations
+./scripts/database.ps1 add AddProfilePhotos -Brick Profile   # new migration for one brick
+./scripts/database.ps1 list                      # migrations per brick
+./scripts/database.ps1 script                    # idempotent SQL per brick in artifacts/sql
+./scripts/database.ps1 drop                      # delete the local database
+```
+
+Override the connection with `ConnectionStrings:Matrimony` in `appsettings.json` or the `MATRIMONY_CONNECTION_STRING` environment variable.
 
 ## MCP server
 

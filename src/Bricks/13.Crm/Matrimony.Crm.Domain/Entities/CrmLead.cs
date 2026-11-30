@@ -3,20 +3,19 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Crm.Domain.Entities;
 
-public sealed class CrmLead : Entity
+public sealed class CrmLead : AuditableEntity, ITenantScoped
 {
     private CrmLead()
     {
     }
 
-    public CrmLeadStatus Status { get; private set; }
+    public Guid TenantId { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
+    public CrmLeadStatus Status { get; private set; }
 
     public static CrmLead Create() => new()
     {
-        Status = CrmLeadStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = CrmLeadStatus.Pending
     };
 
     public void Activate() => Status = CrmLeadStatus.Active;

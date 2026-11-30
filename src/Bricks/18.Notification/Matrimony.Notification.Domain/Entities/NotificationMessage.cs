@@ -3,7 +3,7 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Notification.Domain.Entities;
 
-public sealed class NotificationMessage : Entity
+public sealed class NotificationMessage : AuditableEntity
 {
     private NotificationMessage()
     {
@@ -11,12 +11,9 @@ public sealed class NotificationMessage : Entity
 
     public NotificationMessageStatus Status { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
-
     public static NotificationMessage Create() => new()
     {
-        Status = NotificationMessageStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = NotificationMessageStatus.Pending
     };
 
     public void Activate() => Status = NotificationMessageStatus.Active;

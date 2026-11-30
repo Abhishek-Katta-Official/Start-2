@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Tenant.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Tenant.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Tenant.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `TenantBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Tenant.Infrastructure` | `Repositories/` implementations, `TenantInfrastructureRegistration` | Domain |
+| `Matrimony.Tenant.Infrastructure` | `Persistence/TenantDbContext` (schema `tenant`, table `BureauTenants`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `TenantInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Tenant.Api` | `Endpoints/`, `TenantApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Tenant.Mcp` | `Tools/`, `TenantMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

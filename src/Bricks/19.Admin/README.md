@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Admin.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Admin.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Admin.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `AdminBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Admin.Infrastructure` | `Repositories/` implementations, `AdminInfrastructureRegistration` | Domain |
+| `Matrimony.Admin.Infrastructure` | `Persistence/AdminDbContext` (schema `admin`, table `AuditEntries`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `AdminInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Admin.Api` | `Endpoints/`, `AdminApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Admin.Mcp` | `Tools/`, `AdminMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

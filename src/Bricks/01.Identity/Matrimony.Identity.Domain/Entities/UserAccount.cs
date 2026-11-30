@@ -3,7 +3,7 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Identity.Domain.Entities;
 
-public sealed class UserAccount : Entity
+public sealed class UserAccount : AuditableEntity
 {
     private UserAccount()
     {
@@ -11,12 +11,9 @@ public sealed class UserAccount : Entity
 
     public UserAccountStatus Status { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
-
     public static UserAccount Create() => new()
     {
-        Status = UserAccountStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = UserAccountStatus.Pending
     };
 
     public void Activate() => Status = UserAccountStatus.Active;

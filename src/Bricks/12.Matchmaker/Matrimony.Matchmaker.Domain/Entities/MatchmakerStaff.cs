@@ -3,20 +3,19 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Matchmaker.Domain.Entities;
 
-public sealed class MatchmakerStaff : Entity
+public sealed class MatchmakerStaff : AuditableEntity, ITenantScoped
 {
     private MatchmakerStaff()
     {
     }
 
-    public MatchmakerStaffStatus Status { get; private set; }
+    public Guid TenantId { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
+    public MatchmakerStaffStatus Status { get; private set; }
 
     public static MatchmakerStaff Create() => new()
     {
-        Status = MatchmakerStaffStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = MatchmakerStaffStatus.Pending
     };
 
     public void Activate() => Status = MatchmakerStaffStatus.Active;

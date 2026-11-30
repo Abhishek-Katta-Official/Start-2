@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Chat.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Chat.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Chat.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `ChatBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Chat.Infrastructure` | `Repositories/` implementations, `ChatInfrastructureRegistration` | Domain |
+| `Matrimony.Chat.Infrastructure` | `Persistence/ChatDbContext` (schema `communication`, table `ChatMessages`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `ChatInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Chat.Api` | `Endpoints/`, `ChatApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Chat.Mcp` | `Tools/`, `ChatMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

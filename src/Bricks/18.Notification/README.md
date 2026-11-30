@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Notification.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Notification.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Notification.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `NotificationBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Notification.Infrastructure` | `Repositories/` implementations, `NotificationInfrastructureRegistration` | Domain |
+| `Matrimony.Notification.Infrastructure` | `Persistence/NotificationDbContext` (schema `notification`, table `NotificationMessages`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `NotificationInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Notification.Api` | `Endpoints/`, `NotificationApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Notification.Mcp` | `Tools/`, `NotificationMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

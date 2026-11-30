@@ -1,13 +1,14 @@
 using Matrimony.Verification.BusinessLogicServices;
 using Matrimony.Verification.Infrastructure;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Matrimony.Verification.Api;
 
 public static class VerificationApiRegistration
 {
-    public static IServiceCollection AddVerificationApi(this IServiceCollection services) =>
+    public static IServiceCollection AddVerificationApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddVerificationBusinessLogic()
-            .AddVerificationInfrastructure();
+            .AddVerificationInfrastructure(configuration);
 }

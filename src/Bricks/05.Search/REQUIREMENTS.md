@@ -3,7 +3,7 @@
 **Brick:** 05.Search (Discovery & Matching)
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `search`
-**MVP:** Basic and advanced search, filters, sorting, pagination, saved searches on PostgreSQL.
+**MVP:** Basic and advanced search, filters, sorting, pagination, saved searches on SQL Server.
 **Last updated:** 2026-11-30
 
 ## 1. Purpose
@@ -51,7 +51,7 @@ Let a member (or matchmaker) explicitly ask "find profiles that satisfy these fi
 | FR-05-03 | Search by MemberCode. |
 | FR-05-04 | Saved searches with optional alerts; search history. |
 | FR-05-05 | Matchmaker tenant-wide search including members hidden from public search. |
-| FR-05-06 | Start on PostgreSQL (indexes, full-text); add a search projection and OpenSearch only when scale requires it. |
+| FR-05-06 | Start on SQL Server (indexes, full-text search); add a search projection and OpenSearch only when scale requires it. |
 
 ## 7. Business rules
 

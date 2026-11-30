@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Crm.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Crm.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Crm.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `CrmBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Crm.Infrastructure` | `Repositories/` implementations, `CrmInfrastructureRegistration` | Domain |
+| `Matrimony.Crm.Infrastructure` | `Persistence/CrmDbContext` (schema `crm`, table `CrmLeads`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `CrmInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Crm.Api` | `Endpoints/`, `CrmApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Crm.Mcp` | `Tools/`, `CrmMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

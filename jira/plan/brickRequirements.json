@@ -190,7 +190,7 @@
   },
   {
     "folder": "05.Search", "title": "Search", "group": "Discovery & Matching", "schema": "search", "sdlcEpic": "EPIC-12: Search & Preferences",
-    "mvp": "Basic and advanced search, filters, sorting, pagination, saved searches on PostgreSQL.",
+    "mvp": "Basic and advanced search, filters, sorting, pagination, saved searches on SQL Server.",
     "purpose": "Let a member (or matchmaker) explicitly ask \"find profiles that satisfy these filters\". Search is not Matching: Matching asks \"which profiles are most compatible?\".",
     "actors": [["Guest", "Limited preview"], ["Member / Premium Member", "Search and saved searches within plan limits"], ["Matchmaker", "Searches the tenant database including hidden fields"]],
     "portals": { "public": "Search, filters, saved searches", "dataEntry": "Matchmaker database search", "metadata": "Available filters per plan and guest visibility" },
@@ -212,7 +212,7 @@
       "Search by MemberCode.",
       "Saved searches with optional alerts; search history.",
       "Matchmaker tenant-wide search including members hidden from public search.",
-      "Start on PostgreSQL (indexes, full-text); add a search projection and OpenSearch only when scale requires it."
+      "Start on SQL Server (indexes, full-text search); add a search projection and OpenSearch only when scale requires it."
     ],
     "rules": ["Results exclude blocked, paused, married, suspended, draft and unapproved profiles.", "Results respect privacy settings and plan feature gates.", "Guests see blurred photos and no contact details."],
     "aggregate": "SavedSearch",

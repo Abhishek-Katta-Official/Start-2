@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Identity.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Identity.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Identity.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `IdentityBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Identity.Infrastructure` | `Repositories/` implementations, `IdentityInfrastructureRegistration` | Domain |
+| `Matrimony.Identity.Infrastructure` | `Persistence/IdentityDbContext` (schema `identity`, table `UserAccounts`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `IdentityInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Identity.Api` | `Endpoints/`, `IdentityApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Identity.Mcp` | `Tools/`, `IdentityMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

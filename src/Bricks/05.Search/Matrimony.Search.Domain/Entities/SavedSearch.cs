@@ -3,7 +3,7 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Search.Domain.Entities;
 
-public sealed class SavedSearch : Entity
+public sealed class SavedSearch : AuditableEntity
 {
     private SavedSearch()
     {
@@ -11,12 +11,9 @@ public sealed class SavedSearch : Entity
 
     public SavedSearchStatus Status { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
-
     public static SavedSearch Create() => new()
     {
-        Status = SavedSearchStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = SavedSearchStatus.Pending
     };
 
     public void Activate() => Status = SavedSearchStatus.Active;

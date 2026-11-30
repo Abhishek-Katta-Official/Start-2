@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Member.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Member.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Member.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `MemberBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Member.Infrastructure` | `Repositories/` implementations, `MemberInfrastructureRegistration` | Domain |
+| `Matrimony.Member.Infrastructure` | `Persistence/MemberDbContext` (schema `member`, table `MemberAccounts`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `MemberInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Member.Api` | `Endpoints/`, `MemberApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Member.Mcp` | `Tools/`, `MemberMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

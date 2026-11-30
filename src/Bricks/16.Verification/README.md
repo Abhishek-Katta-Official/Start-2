@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Verification.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Verification.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Verification.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `VerificationBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Verification.Infrastructure` | `Repositories/` implementations, `VerificationInfrastructureRegistration` | Domain |
+| `Matrimony.Verification.Infrastructure` | `Persistence/VerificationDbContext` (schema `verification`, table `VerificationRequests`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `VerificationInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Verification.Api` | `Endpoints/`, `VerificationApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Verification.Mcp` | `Tools/`, `VerificationMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

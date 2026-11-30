@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.PrivacySafety.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.PrivacySafety.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.PrivacySafety.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `PrivacySafetyBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.PrivacySafety.Infrastructure` | `Repositories/` implementations, `PrivacySafetyInfrastructureRegistration` | Domain |
+| `Matrimony.PrivacySafety.Infrastructure` | `Persistence/PrivacySafetyDbContext` (schema `privacy`, table `AbuseReports`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `PrivacySafetyInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.PrivacySafety.Api` | `Endpoints/`, `PrivacySafetyApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.PrivacySafety.Mcp` | `Tools/`, `PrivacySafetyMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

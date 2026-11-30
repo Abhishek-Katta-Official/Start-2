@@ -3,7 +3,7 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Shortlist.Domain.Entities;
 
-public sealed class ShortlistEntry : Entity
+public sealed class ShortlistEntry : AuditableEntity
 {
     private ShortlistEntry()
     {
@@ -11,12 +11,9 @@ public sealed class ShortlistEntry : Entity
 
     public ShortlistEntryStatus Status { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
-
     public static ShortlistEntry Create() => new()
     {
-        Status = ShortlistEntryStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = ShortlistEntryStatus.Pending
     };
 
     public void Activate() => Status = ShortlistEntryStatus.Active;

@@ -3,7 +3,7 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Tenant.Domain.Entities;
 
-public sealed class BureauTenant : Entity
+public sealed class BureauTenant : AuditableEntity
 {
     private BureauTenant()
     {
@@ -11,12 +11,9 @@ public sealed class BureauTenant : Entity
 
     public BureauTenantStatus Status { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
-
     public static BureauTenant Create() => new()
     {
-        Status = BureauTenantStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = BureauTenantStatus.Pending
     };
 
     public void Activate() => Status = BureauTenantStatus.Active;

@@ -3,7 +3,7 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Interest.Domain.Entities;
 
-public sealed class InterestRequest : Entity
+public sealed class InterestRequest : AuditableEntity
 {
     private InterestRequest()
     {
@@ -11,12 +11,9 @@ public sealed class InterestRequest : Entity
 
     public InterestRequestStatus Status { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
-
     public static InterestRequest Create() => new()
     {
-        Status = InterestRequestStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = InterestRequestStatus.Pending
     };
 
     public void Activate() => Status = InterestRequestStatus.Active;

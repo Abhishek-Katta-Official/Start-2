@@ -1,3 +1,4 @@
+using Matrimony.DataLayer;
 using Matrimony.Identity.Api;
 using Matrimony.Identity.Api.Endpoints;
 using Matrimony.Member.Api;
@@ -42,26 +43,26 @@ using Matrimony.Reporting.Api.Endpoints;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services
-    .AddIdentityApi()
-    .AddMemberApi()
-    .AddProfileApi()
-    .AddPreferencesApi()
-    .AddSearchApi()
-    .AddMatchingApi()
-    .AddInterestApi()
-    .AddShortlistApi()
-    .AddChatApi()
-    .AddTenantApi()
-    .AddBranchApi()
-    .AddMatchmakerApi()
-    .AddCrmApi()
-    .AddSubscriptionApi()
-    .AddPaymentApi()
-    .AddVerificationApi()
-    .AddPrivacySafetyApi()
-    .AddNotificationApi()
-    .AddAdminApi()
-    .AddReportingApi();
+    .AddIdentityApi(builder.Configuration)
+    .AddMemberApi(builder.Configuration)
+    .AddProfileApi(builder.Configuration)
+    .AddPreferencesApi(builder.Configuration)
+    .AddSearchApi(builder.Configuration)
+    .AddMatchingApi(builder.Configuration)
+    .AddInterestApi(builder.Configuration)
+    .AddShortlistApi(builder.Configuration)
+    .AddChatApi(builder.Configuration)
+    .AddTenantApi(builder.Configuration)
+    .AddBranchApi(builder.Configuration)
+    .AddMatchmakerApi(builder.Configuration)
+    .AddCrmApi(builder.Configuration)
+    .AddSubscriptionApi(builder.Configuration)
+    .AddPaymentApi(builder.Configuration)
+    .AddVerificationApi(builder.Configuration)
+    .AddPrivacySafetyApi(builder.Configuration)
+    .AddNotificationApi(builder.Configuration)
+    .AddAdminApi(builder.Configuration)
+    .AddReportingApi(builder.Configuration);
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -73,6 +74,11 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(portalOrigins).AllowAnyHeader().AllowAnyMethod()));
 
 var app = builder.Build();
+
+if (app.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))
+{
+    await app.Services.ApplyMigrationsAsync();
+}
 
 if (app.Environment.IsDevelopment())
 {

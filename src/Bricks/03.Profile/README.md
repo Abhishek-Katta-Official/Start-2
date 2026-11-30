@@ -7,7 +7,7 @@
 
 ## Responsibility
 
-Biodata: personal, family, education, career, lifestyle, photos and horoscope details (flexible fields stored as PostgreSQL JSONB).
+Biodata: personal, family, education, career, lifestyle, photos and horoscope details (flexible fields stored as SQL Server JSON columns).
 
 Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 
@@ -19,7 +19,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `Matrimony.Profile.Models` | `ValueObjects/` used by business logic | none |
 | `Matrimony.Profile.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
 | `Matrimony.Profile.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `ProfileBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Profile.Infrastructure` | `Repositories/` implementations, `ProfileInfrastructureRegistration` | Domain |
+| `Matrimony.Profile.Infrastructure` | `Persistence/ProfileDbContext` (schema `profile`, table `MemberProfiles`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `ProfileInfrastructureRegistration` | Domain, DataLayer |
 | `Matrimony.Profile.Api` | `Endpoints/`, `ProfileApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Profile.Mcp` | `Tools/`, `ProfileMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 

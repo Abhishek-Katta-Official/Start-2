@@ -3,7 +3,7 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Verification.Domain.Entities;
 
-public sealed class VerificationRequest : Entity
+public sealed class VerificationRequest : AuditableEntity
 {
     private VerificationRequest()
     {
@@ -11,12 +11,9 @@ public sealed class VerificationRequest : Entity
 
     public VerificationRequestStatus Status { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
-
     public static VerificationRequest Create() => new()
     {
-        Status = VerificationRequestStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = VerificationRequestStatus.Pending
     };
 
     public void Activate() => Status = VerificationRequestStatus.Active;

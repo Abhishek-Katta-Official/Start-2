@@ -3,20 +3,19 @@ using Matrimony.SharedKernel;
 
 namespace Matrimony.Branch.Domain.Entities;
 
-public sealed class BureauBranch : Entity
+public sealed class BureauBranch : AuditableEntity, ITenantScoped
 {
     private BureauBranch()
     {
     }
 
-    public BureauBranchStatus Status { get; private set; }
+    public Guid TenantId { get; private set; }
 
-    public DateTimeOffset CreatedOn { get; private set; }
+    public BureauBranchStatus Status { get; private set; }
 
     public static BureauBranch Create() => new()
     {
-        Status = BureauBranchStatus.Pending,
-        CreatedOn = DateTimeOffset.UtcNow
+        Status = BureauBranchStatus.Pending
     };
 
     public void Activate() => Status = BureauBranchStatus.Active;
