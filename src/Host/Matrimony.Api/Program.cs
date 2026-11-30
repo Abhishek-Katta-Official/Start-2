@@ -1,36 +1,67 @@
-using Matrimony.SharedKernel;
+using Matrimony.Identity.Api;
+using Matrimony.Identity.Api.Endpoints;
+using Matrimony.Member.Api;
+using Matrimony.Member.Api.Endpoints;
+using Matrimony.Profile.Api;
+using Matrimony.Profile.Api.Endpoints;
+using Matrimony.Preferences.Api;
+using Matrimony.Preferences.Api.Endpoints;
+using Matrimony.Search.Api;
+using Matrimony.Search.Api.Endpoints;
+using Matrimony.Matching.Api;
+using Matrimony.Matching.Api.Endpoints;
+using Matrimony.Interest.Api;
+using Matrimony.Interest.Api.Endpoints;
+using Matrimony.Shortlist.Api;
+using Matrimony.Shortlist.Api.Endpoints;
+using Matrimony.Chat.Api;
+using Matrimony.Chat.Api.Endpoints;
+using Matrimony.Tenant.Api;
+using Matrimony.Tenant.Api.Endpoints;
+using Matrimony.Branch.Api;
+using Matrimony.Branch.Api.Endpoints;
+using Matrimony.Matchmaker.Api;
+using Matrimony.Matchmaker.Api.Endpoints;
+using Matrimony.Crm.Api;
+using Matrimony.Crm.Api.Endpoints;
+using Matrimony.Subscription.Api;
+using Matrimony.Subscription.Api.Endpoints;
+using Matrimony.Payment.Api;
+using Matrimony.Payment.Api.Endpoints;
+using Matrimony.Verification.Api;
+using Matrimony.Verification.Api.Endpoints;
+using Matrimony.PrivacySafety.Api;
+using Matrimony.PrivacySafety.Api.Endpoints;
+using Matrimony.Notification.Api;
+using Matrimony.Notification.Api.Endpoints;
+using Matrimony.Admin.Api;
+using Matrimony.Admin.Api.Endpoints;
+using Matrimony.Reporting.Api;
+using Matrimony.Reporting.Api.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// The 20 product bricks. Each one registers its own services and endpoints.
-IModule[] modules =
-[
-    new Matrimony.Modules.Identity.IdentityModule(),
-    new Matrimony.Modules.Member.MemberModule(),
-    new Matrimony.Modules.Profile.ProfileModule(),
-    new Matrimony.Modules.Preferences.PreferencesModule(),
-    new Matrimony.Modules.Search.SearchModule(),
-    new Matrimony.Modules.Matching.MatchingModule(),
-    new Matrimony.Modules.Interest.InterestModule(),
-    new Matrimony.Modules.Shortlist.ShortlistModule(),
-    new Matrimony.Modules.Chat.ChatModule(),
-    new Matrimony.Modules.Tenant.TenantModule(),
-    new Matrimony.Modules.Branch.BranchModule(),
-    new Matrimony.Modules.Matchmaker.MatchmakerModule(),
-    new Matrimony.Modules.Crm.CrmModule(),
-    new Matrimony.Modules.Subscription.SubscriptionModule(),
-    new Matrimony.Modules.Payment.PaymentModule(),
-    new Matrimony.Modules.Verification.VerificationModule(),
-    new Matrimony.Modules.PrivacySafety.PrivacySafetyModule(),
-    new Matrimony.Modules.Notification.NotificationModule(),
-    new Matrimony.Modules.Admin.AdminModule(),
-    new Matrimony.Modules.Reporting.ReportingModule(),
-];
-
-foreach (var module in modules)
-{
-    module.RegisterServices(builder.Services, builder.Configuration);
-}
+builder.Services
+    .AddIdentityApi()
+    .AddMemberApi()
+    .AddProfileApi()
+    .AddPreferencesApi()
+    .AddSearchApi()
+    .AddMatchingApi()
+    .AddInterestApi()
+    .AddShortlistApi()
+    .AddChatApi()
+    .AddTenantApi()
+    .AddBranchApi()
+    .AddMatchmakerApi()
+    .AddCrmApi()
+    .AddSubscriptionApi()
+    .AddPaymentApi()
+    .AddVerificationApi()
+    .AddPrivacySafetyApi()
+    .AddNotificationApi()
+    .AddAdminApi()
+    .AddReportingApi();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -45,12 +76,26 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-foreach (var module in modules)
-{
-    module.MapEndpoints(app);
-}
-
-app.MapGet("/api/modules", () => modules.Select(m => new { m.Name, Route = $"/api/{m.RoutePrefix}" }))
-   .WithTags("Platform");
+app
+    .MapIdentityEndpoints()
+    .MapMemberEndpoints()
+    .MapProfileEndpoints()
+    .MapPreferencesEndpoints()
+    .MapSearchEndpoints()
+    .MapMatchingEndpoints()
+    .MapInterestEndpoints()
+    .MapShortlistEndpoints()
+    .MapChatEndpoints()
+    .MapTenantEndpoints()
+    .MapBranchEndpoints()
+    .MapMatchmakerEndpoints()
+    .MapCrmEndpoints()
+    .MapSubscriptionEndpoints()
+    .MapPaymentEndpoints()
+    .MapVerificationEndpoints()
+    .MapPrivacySafetyEndpoints()
+    .MapNotificationEndpoints()
+    .MapAdminEndpoints()
+    .MapReportingEndpoints();
 
 app.Run();

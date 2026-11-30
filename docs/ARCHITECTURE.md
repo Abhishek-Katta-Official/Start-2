@@ -23,100 +23,105 @@ Discover (Guest) -> Registration (Identity) -> Profile Creation -> Verification 
 
 ## 2. The 20 Product Bricks
 
-Each brick is one project under [src/Modules/](../src/Modules/).
+Each brick is one folder under [src/Bricks/](../src/Bricks/) containing 7 projects.
 
-| # | Brick | Group | Project | Route |
-|---|-------|-------|---------|-------|
-| 01 | Identity | Identity & Member | `Matrimony.Modules.Identity` | `/api/identity` |
-| 02 | Member | Identity & Member | `Matrimony.Modules.Member` | `/api/members` |
-| 03 | Profile | Identity & Member | `Matrimony.Modules.Profile` | `/api/profiles` |
-| 04 | Preferences | Identity & Member | `Matrimony.Modules.Preferences` | `/api/preferences` |
-| 05 | Search | Discovery & Matching | `Matrimony.Modules.Search` | `/api/search` |
-| 06 | Matching Engine | Discovery & Matching | `Matrimony.Modules.Matching` | `/api/matching` |
-| 07 | Interest | Engagement | `Matrimony.Modules.Interest` | `/api/interests` |
-| 08 | Shortlist | Engagement | `Matrimony.Modules.Shortlist` | `/api/shortlists` |
-| 09 | Chat | Engagement | `Matrimony.Modules.Chat` | `/api/chat` |
-| 10 | Tenant | Bureau Network | `Matrimony.Modules.Tenant` | `/api/tenants` |
-| 11 | Branch | Bureau Network | `Matrimony.Modules.Branch` | `/api/branches` |
-| 12 | Matchmaker | Bureau Network | `Matrimony.Modules.Matchmaker` | `/api/matchmakers` |
-| 13 | CRM | Bureau Network | `Matrimony.Modules.Crm` | `/api/crm` |
-| 14 | Subscription | Commerce | `Matrimony.Modules.Subscription` | `/api/subscriptions` |
-| 15 | Payment | Commerce | `Matrimony.Modules.Payment` | `/api/payments` |
-| 16 | Verification | Trust & Platform | `Matrimony.Modules.Verification` | `/api/verification` |
-| 17 | Privacy & Safety | Trust & Platform | `Matrimony.Modules.PrivacySafety` | `/api/privacy-safety` |
-| 18 | Notification | Trust & Platform | `Matrimony.Modules.Notification` | `/api/notifications` |
-| 19 | Admin | Trust & Platform | `Matrimony.Modules.Admin` | `/api/admin` |
-| 20 | Reporting & Analytics | Trust & Platform | `Matrimony.Modules.Reporting` | `/api/reporting` |
+| # | Brick folder | Group | Main entity | REST route | MCP tool prefix |
+|---|--------------|-------|-------------|------------|-----------------|
+| 01 | `01.Identity` | Identity & Member | `UserAccount` | `/api/identity` | `identity_` |
+| 02 | `02.Member` | Identity & Member | `MemberAccount` | `/api/members` | `member_` |
+| 03 | `03.Profile` | Identity & Member | `MemberProfile` | `/api/profiles` | `profile_` |
+| 04 | `04.Preferences` | Identity & Member | `PartnerPreference` | `/api/preferences` | `preferences_` |
+| 05 | `05.Search` | Discovery & Matching | `SavedSearch` | `/api/search` | `search_` |
+| 06 | `06.Matching` | Discovery & Matching | `MatchCandidate` | `/api/matching` | `matching_` |
+| 07 | `07.Interest` | Engagement | `InterestRequest` | `/api/interests` | `interest_` |
+| 08 | `08.Shortlist` | Engagement | `ShortlistEntry` | `/api/shortlists` | `shortlist_` |
+| 09 | `09.Chat` | Engagement | `ChatMessage` | `/api/chat` | `chat_` |
+| 10 | `10.Tenant` | Bureau Network | `BureauTenant` | `/api/tenants` | `tenant_` |
+| 11 | `11.Branch` | Bureau Network | `BureauBranch` | `/api/branches` | `branch_` |
+| 12 | `12.Matchmaker` | Bureau Network | `MatchmakerStaff` | `/api/matchmakers` | `matchmaker_` |
+| 13 | `13.Crm` | Bureau Network | `CrmLead` | `/api/crm` | `crm_` |
+| 14 | `14.Subscription` | Commerce | `PlanSubscription` | `/api/subscriptions` | `subscription_` |
+| 15 | `15.Payment` | Commerce | `PaymentTransaction` | `/api/payments` | `payment_` |
+| 16 | `16.Verification` | Trust & Platform | `VerificationRequest` | `/api/verification` | `verification_` |
+| 17 | `17.PrivacySafety` | Trust & Platform | `AbuseReport` | `/api/privacy-safety` | `privacy_safety_` |
+| 18 | `18.Notification` | Trust & Platform | `NotificationMessage` | `/api/notifications` | `notification_` |
+| 19 | `19.Admin` | Trust & Platform | `AuditEntry` | `/api/admin` | `admin_` |
+| 20 | `20.Reporting` | Trust & Platform | `ReportDefinition` | `/api/reporting` | `reporting_` |
+
+Entity names never repeat the brick name (e.g. `MemberProfile`, not `Profile`). A class named the same as its brick's namespace segment causes C# name-resolution errors.
 
 ## 3. System Architecture (Layered View)
 
 ```
-Browser / Mobile (Member, Matchmaker, Admin)
-        |
-React + TypeScript (React Query, MUI) - Public Web / Member / Admin Portals
-        |
-API Gateway / BFF (REST + JWT + Tenant Resolution)       -> src/Host/Matrimony.Api
-        |
-.NET 8 Modular Monolith (Clean Architecture)             -> src/Modules/*
-
-AI agents (Claude, etc.)
-        |
-MCP Server (Streamable HTTP, /mcp)                       -> src/Host/Matrimony.Mcp
-        |
-Per-brick MCP tools                                      -> src/Mcp/*
-        |
-.NET 8 Modular Monolith (same modules as the API)        -> src/Modules/*
+Browser / Mobile (Member, Matchmaker, Admin)          AI agents (Claude, etc.)
+        |                                                     |
+React + TypeScript (React Query, MUI)                        |
+        |                                                     |
+Matrimony.Api  (REST + JWT + Tenant Resolution)       Matrimony.Mcp  (Streamable HTTP /mcp)
+        |                                                     |
+Matrimony.<Brick>.Api                                 Matrimony.<Brick>.Mcp
+        \__________________________   ___________________________/
+                                   \ /
+                  Matrimony.<Brick>.BusinessLogicServices
+                     /             |              \
+     Matrimony.<Brick>.Domain   .Models        .DTOs
+                     \
+              Matrimony.<Brick>.Infrastructure  ->  PostgreSQL, Redis, external services
 ```
-
-### MCP layer
-
-The MCP server is a second entry point into the same modules, for AI agents instead of browsers. It mirrors the API:
-
-| REST API | MCP |
-|----------|-----|
-| `src/Host/Matrimony.Api` | `src/Host/Matrimony.Mcp` (port 5002, endpoint `/mcp`) |
-| `Matrimony.Modules.<Brick>/Endpoints/` | `src/Mcp/Matrimony.Mcp.<Brick>/Tools/` |
-| `IModule.MapEndpoints()` | `Add<Brick>Tools()` extension |
-| Route prefix `/api/<route>` | Tool name prefix `<brick>_` (e.g. `identity_status`) |
-
-Each `Matrimony.Mcp.<Brick>` project references only its own `Matrimony.Modules.<Brick>` project. Tools are thin wrappers over the module's Application layer, just like endpoints.
 
 **Supporting services:** PostgreSQL (JSONB), Redis Cache, SignalR (Chat), Hangfire Jobs, Azure Blob Storage, Razorpay / Stripe, Email / SMS / WhatsApp.
 
-## Solution layout
+## 4. Brick layers
+
+| Project | Folders | References |
+|---------|---------|------------|
+| `Matrimony.<Brick>.Domain` | `Entities/`, `Enums/`, `Repositories/` (interfaces) | SharedKernel |
+| `Matrimony.<Brick>.Models` | `ValueObjects/` | none |
+| `Matrimony.<Brick>.DTOs` | `Responses/`, `Requests/` | none |
+| `Matrimony.<Brick>.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/` | Domain, Models, DTOs |
+| `Matrimony.<Brick>.Infrastructure` | `Repositories/` (implementations) | Domain |
+| `Matrimony.<Brick>.Api` | `Endpoints/` | BusinessLogicServices, DTOs, Infrastructure |
+| `Matrimony.<Brick>.Mcp` | `Tools/` | BusinessLogicServices, DTOs, Infrastructure |
+
+Both `Api` and `Mcp` call the same `BusinessLogicServices` interfaces, so REST and MCP behave identically.
+
+- `<Brick>BusinessLogicRegistration.Add<Brick>BusinessLogic()` registers services.
+- `<Brick>InfrastructureRegistration.Add<Brick>Infrastructure()` registers repositories.
+- `<Brick>ApiRegistration.Add<Brick>Api()` and `<Brick>McpRegistration.Add<Brick>Mcp()` call both.
+- `<Brick>Endpoints.Map<Brick>Endpoints()` maps REST routes; `<Brick>McpRegistration.Add<Brick>Tools()` registers MCP tools.
+
+Repositories are in-memory for now (`InMemory<Entity>Repository`). Replace them with EF Core / PostgreSQL implementations in each Infrastructure project.
+
+## 5. Solution layout
 
 ```
 Matrimony.sln
 src/
   BuildingBlocks/
-    Matrimony.SharedKernel/      IModule, Entity, IDomainEvent, ITenantScoped
+    Matrimony.SharedKernel/      Entity, IDomainEvent, ITenantScoped
   Host/
-    Matrimony.Api/               ASP.NET Core host: registers every module (REST)
-    Matrimony.Mcp/               MCP server host: registers every module + MCP tools
-  Mcp/
-    Matrimony.Mcp.<Brick>/       one MCP tools project per brick
-      Tools/<Brick>Tools.cs      [McpServerToolType] class
-      <Brick>McpExtensions.cs    Add<Brick>Tools()
+    Matrimony.Api/               REST host: references every Matrimony.<Brick>.Api
+    Matrimony.Mcp/               MCP host: references every Matrimony.<Brick>.Mcp
+  Bricks/
+    01.Identity/
+      Matrimony.Identity.Domain/
+      Matrimony.Identity.Models/
+      Matrimony.Identity.DTOs/
+      Matrimony.Identity.BusinessLogicServices/
+      Matrimony.Identity.Infrastructure/
+      Matrimony.Identity.Api/
+      Matrimony.Identity.Mcp/
       README.md
-  Modules/
-    Matrimony.Modules.<Brick>/   one project per brick
-      Domain/                    entities, value objects, domain events
-      Application/               use cases, DTOs, validators
-      Infrastructure/            EF Core, external clients, jobs
-      Endpoints/                 minimal API endpoints
-      <Brick>Module.cs           IModule implementation
-      README.md
+    02.Member/ ... 20.Reporting/
 docs/
-  ARCHITECTURE.md                this file
+  ARCHITECTURE.md
 ```
 
-In the `.sln`, projects are grouped into solution folders that match the brick groups: *0. Building Blocks*, *0. Host*, *1. Identity & Member*, *2. Discovery & Matching*, *3. Engagement*, *4. Bureau Network*, *5. Commerce* and *6. Trust & Platform*. The MCP projects sit under *7. MCP*, with the same group subfolders.
+In the `.sln`, solution folders follow the groups (*1. Identity & Member* to *6. Trust & Platform*), with one subfolder per brick.
 
-## Module rules
+## 6. Rules
 
-1. A module references only `Matrimony.SharedKernel`. Modules never reference each other.
-2. Modules communicate through public contracts or integration events, not by reaching into another module's data.
-3. Each module owns its own PostgreSQL schema.
-4. Entities that belong to a bureau implement `ITenantScoped`.
-5. The hosts (`Matrimony.Api`, `Matrimony.Mcp`) are the only projects that reference all modules.
-6. A `Matrimony.Mcp.<Brick>` project references only its own module. MCP tool names are prefixed with the brick name.
+1. A brick never references another brick. Cross-brick communication goes through contracts or integration events.
+2. Each brick owns its own PostgreSQL schema.
+3. Tenant-owned entities implement `ITenantScoped`.
+4. Only the hosts reference every brick.

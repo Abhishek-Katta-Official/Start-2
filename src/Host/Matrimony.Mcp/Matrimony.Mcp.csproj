@@ -5,26 +5,26 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Identity\\Matrimony.Mcp.Identity.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Member\\Matrimony.Mcp.Member.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Profile\\Matrimony.Mcp.Profile.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Preferences\\Matrimony.Mcp.Preferences.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Search\\Matrimony.Mcp.Search.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Matching\\Matrimony.Mcp.Matching.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Interest\\Matrimony.Mcp.Interest.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Shortlist\\Matrimony.Mcp.Shortlist.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Chat\\Matrimony.Mcp.Chat.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Tenant\\Matrimony.Mcp.Tenant.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Branch\\Matrimony.Mcp.Branch.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Matchmaker\\Matrimony.Mcp.Matchmaker.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Crm\\Matrimony.Mcp.Crm.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Subscription\\Matrimony.Mcp.Subscription.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Payment\\Matrimony.Mcp.Payment.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Verification\\Matrimony.Mcp.Verification.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.PrivacySafety\\Matrimony.Mcp.PrivacySafety.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Notification\\Matrimony.Mcp.Notification.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Admin\\Matrimony.Mcp.Admin.csproj" />
-    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Reporting\\Matrimony.Mcp.Reporting.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\01.Identity\\Matrimony.Identity.Mcp\\Matrimony.Identity.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\02.Member\\Matrimony.Member.Mcp\\Matrimony.Member.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\03.Profile\\Matrimony.Profile.Mcp\\Matrimony.Profile.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\04.Preferences\\Matrimony.Preferences.Mcp\\Matrimony.Preferences.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\05.Search\\Matrimony.Search.Mcp\\Matrimony.Search.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\06.Matching\\Matrimony.Matching.Mcp\\Matrimony.Matching.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\07.Interest\\Matrimony.Interest.Mcp\\Matrimony.Interest.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\08.Shortlist\\Matrimony.Shortlist.Mcp\\Matrimony.Shortlist.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\09.Chat\\Matrimony.Chat.Mcp\\Matrimony.Chat.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\10.Tenant\\Matrimony.Tenant.Mcp\\Matrimony.Tenant.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\11.Branch\\Matrimony.Branch.Mcp\\Matrimony.Branch.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\12.Matchmaker\\Matrimony.Matchmaker.Mcp\\Matrimony.Matchmaker.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\13.Crm\\Matrimony.Crm.Mcp\\Matrimony.Crm.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\14.Subscription\\Matrimony.Subscription.Mcp\\Matrimony.Subscription.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\15.Payment\\Matrimony.Payment.Mcp\\Matrimony.Payment.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\16.Verification\\Matrimony.Verification.Mcp\\Matrimony.Verification.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\17.PrivacySafety\\Matrimony.PrivacySafety.Mcp\\Matrimony.PrivacySafety.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\18.Notification\\Matrimony.Notification.Mcp\\Matrimony.Notification.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\19.Admin\\Matrimony.Admin.Mcp\\Matrimony.Admin.Mcp.csproj" />
+    <ProjectReference Include="..\\..\\Bricks\\20.Reporting\\Matrimony.Reporting.Mcp\\Matrimony.Reporting.Mcp.csproj" />
   </ItemGroup>
 
 </Project>

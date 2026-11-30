@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" Version="$(McpSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Matrimony.Matching.BusinessLogicServices\Matrimony.Matching.BusinessLogicServices.csproj" />
+    <ProjectReference Include="..\Matrimony.Matching.DTOs\Matrimony.Matching.DTOs.csproj" />
+    <ProjectReference Include="..\Matrimony.Matching.Infrastructure\Matrimony.Matching.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

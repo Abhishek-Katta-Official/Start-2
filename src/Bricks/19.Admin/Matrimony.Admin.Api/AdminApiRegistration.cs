@@ -1,0 +1,13 @@
+using Matrimony.Admin.BusinessLogicServices;
+using Matrimony.Admin.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Matrimony.Admin.Api;
+
+public static class AdminApiRegistration
+{
+    public static IServiceCollection AddAdminApi(this IServiceCollection services) =>
+        services
+            .AddAdminBusinessLogic()
+            .AddAdminInfrastructure();
+}

@@ -1,10 +1,9 @@
 # Matrimony.SharedKernel
 
-Building blocks shared by every module. Keep this small: only abstractions and primitives belong here, never business logic.
+Primitives shared by every brick's Domain project. Only abstractions belong here, never business logic.
 
-| Type | Purpose |
-|------|---------|
-| `IModule` | Contract each brick implements so the host can register services and map endpoints. |
-| `Entity` | Base entity with `Id` and domain events. |
-| `IDomainEvent` | Marker for domain events raised by entities. |
-| `ITenantScoped` | Marks entities that belong to a bureau tenant (tenant isolation). |
+| File | Kind | Purpose |
+|------|------|---------|
+| `Entity.cs` | class | Base entity with `Id` and domain events. |
+| `IDomainEvent.cs` | interface | Contract for domain events raised by entities. |
+| `ITenantScoped.cs` | interface | Marks entities owned by a bureau tenant (tenant isolation). |

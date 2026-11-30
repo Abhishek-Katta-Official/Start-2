@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Matrimony.Verification.BusinessLogicServices\Matrimony.Verification.BusinessLogicServices.csproj" />
+    <ProjectReference Include="..\Matrimony.Verification.DTOs\Matrimony.Verification.DTOs.csproj" />
+    <ProjectReference Include="..\Matrimony.Verification.Infrastructure\Matrimony.Verification.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

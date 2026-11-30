@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Matrimony.Subscription.Domain\Matrimony.Subscription.Domain.csproj" />
+    <ProjectReference Include="..\Matrimony.Subscription.Models\Matrimony.Subscription.Models.csproj" />
+    <ProjectReference Include="..\Matrimony.Subscription.DTOs\Matrimony.Subscription.DTOs.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+using Matrimony.Preferences.BusinessLogicServices;
+using Matrimony.Preferences.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Matrimony.Preferences.Api;
+
+public static class PreferencesApiRegistration
+{
+    public static IServiceCollection AddPreferencesApi(this IServiceCollection services) =>
+        services
+            .AddPreferencesBusinessLogic()
+            .AddPreferencesInfrastructure();
+}
