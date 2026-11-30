@@ -1,72 +1,103 @@
-# Reporting - Requirements
+# Reporting & Analytics - Requirements
 
 **Brick:** 20.Reporting (Trust & Platform)
-**Status:** Draft, derived from the platform diagram. Review and correct before implementation.
-**Owner:** _TBD_
+**Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
+**Database schema:** `analytics`
+**MVP:** Operational reports (members, subscriptions, revenue, interests, verification, CRM). Analytics pipeline later.
 **Last updated:** 2026-11-30
 
 ## 1. Purpose
 
-Reports and analytics: registration funnel, conversions, revenue, matchmaker performance and success stories.
+Operational reports and later analytics without overloading transactional tables: Transactional DB -> Events -> Analytics pipeline -> Reporting DB / warehouse -> Dashboards.
 
 ## 2. Actors
 
-- Platform Admin
-- Bureau Admin
+| Actor | Responsibility |
+|----|----|
+| Super Admin | Platform dashboards |
+| Branch Admin | Branch reports |
+| Finance | Revenue reports |
 
 ## 3. Portal usage
 
 | Portal | Usage |
-|--------|-------|
+|----|----|
 | Public Portal | Not used |
-| Data Entry Portal | Bureau reports |
-| Metadata Portal | Platform-wide dashboards and report definitions |
+| Data Entry Portal | Branch and matchmaker reports |
+| Metadata Portal | Platform dashboards and report definitions |
 
 ## 4. User stories
 
-| ID | Story |
-|----|-------|
-| US-20-01 | As a platform admin, I want to see the funnel from registration to paid plan. |
-| US-20-02 | As a bureau admin, I want to see each matchmaker's results. |
-| US-20-03 | As a platform admin, I want to export a report to Excel. |
+| ID | Story | Priority |
+|----|----|----|
+| US-20-01 | As a super admin, I want the funnel from registration to paid plan so that I can find drop-off. | P1 |
+| US-20-02 | As a branch admin, I want matchmaker performance reports. | P2 |
+| US-20-03 | As finance, I want revenue by plan, tenant and period, exportable to Excel. | P1 |
 
-## 5. Functional requirements
+## 5. Acceptance criteria
+
+**Tenant scope**
+
+- **Given** a branch admin opens a report **when** it loads **then** only their tenant's data is included and personal data is masked.
+
+## 6. Functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| FR-20-01 | Dashboards: registrations, verifications, interests, acceptances, chats, marriages. |
-| FR-20-02 | Revenue by plan, tenant and period. |
-| FR-20-03 | Matchmaker performance per tenant. |
-| FR-20-04 | Scheduled reports by email; export to CSV / Excel. |
+|----|----|
+| FR-20-01 | Reports: members, subscriptions, revenue, matches, interests, verification, CRM, audit. |
+| FR-20-02 | Dashboards for admin, branch, matchmaker and finance. |
+| FR-20-03 | Scheduled reports by email; CSV / Excel export. |
+| FR-20-04 | Reporting projections fed by domain events. |
 
-## 6. Business rules
+## 7. Business rules
 
 | ID | Rule |
-|----|------|
-| BR-20-01 | Bureau admins only see their tenant's data. |
-| BR-20-02 | Personal data is aggregated or masked in reports. |
+|----|----|
+| BR-20-01 | Bureau users only see their tenant. |
+| BR-20-02 | Personal data aggregated or masked. |
 
-## 7. Non-functional requirements
+## 8. Domain model
+
+**Aggregate root:** ReportDefinition
+
+| Entity | Table |
+|----|----|
+| ReportDefinition | analytics.report_definitions |
+| ReportProjection | analytics.*_projections |
+
+## 9. Domain events
+
+| Direction | Events |
+|----|----|
+| Publishes | None |
+| Consumes | all business events |
+
+## 10. Non-functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| NFR-20-01 | Reports run on a read replica or reporting schema so they don't slow down the app. |
-| NFR-20-02 | Works on mobile, tablet and laptop screens, as web and as Android / iOS apps. |
-| NFR-20-03 | Tenant isolation, audit logging and subscription feature gates apply to every operation. |
+|----|----|
+| NFR-20-01 | Reports run on projections or a read replica. |
+| NFR-20-02 | Availability 99.9% or better. |
+| NFR-20-03 | API P95 under 500 ms for normal operations; search P95 under 1 s. |
+| NFR-20-04 | Encryption in transit and at rest. |
+| NFR-20-05 | Tenant isolation is mandatory: tenant context comes from the authenticated identity, never from a client-supplied tenantId. |
+| NFR-20-06 | Every administrative and matchmaker action is audited (actor, tenant, action, entity, old and new value, IP, user agent, correlation id). |
+| NFR-20-07 | Privacy is member-controlled and enforced on the server. |
+| NFR-20-08 | DPDP Act (India) and applicable privacy obligations; soft delete is not legal erasure, so a separate anonymization workflow is required. |
+| NFR-20-09 | WCAG-oriented accessibility; OWASP-oriented security. |
+| NFR-20-10 | Logs, metrics and traces through OpenTelemetry. |
+| NFR-20-11 | Works on phone, tablet and laptop, in browsers and as Android / iOS apps. |
 
-## 8. Data
+## 11. Jira traceability
 
-- ReportDefinition: Id, Code, Name, Query, Schedule, Recipients
+- SDLC epic: [SCRUM-106 EPIC-18: Administration & Reporting](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-106) (Idea)
 
-## 9. Integration events
+## 12. Open questions
 
-- Consumes events from all bricks to build reporting tables.
+- [ ] Most important launch KPIs?
+- [ ] Power BI (or similar) instead of in-app dashboards?
 
-## 10. Acceptance criteria
+## 13. Sources
 
-_Add Given / When / Then scenarios per user story._
-
-## 11. Open questions
-
-- [ ] Which KPIs matter most at launch?
-- [ ] Use a BI tool (e.g. Power BI) instead of in-app dashboards?
+- [Planning Business Model flow PHASE: 1](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278137) (local copy: `jira/confluence/1278137-planning-business-model-flow-phase-1.md`)
+- [Planning Business Model flow PHASE: 2](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278162) (local copy: `jira/confluence/1278162-planning-business-model-flow-phase-2.md`)

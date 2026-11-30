@@ -1,79 +1,127 @@
-# Matching - Requirements
+# Matching Engine - Requirements
 
 **Brick:** 06.Matching (Discovery & Matching)
-**Status:** Draft, derived from the platform diagram. Review and correct before implementation.
-**Owner:** _TBD_
+**Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
+**Database schema:** `matching`
+**MVP:** Hard rules, weighted scoring, recommendations, matchmaker overrides. Horoscope matching and explanations in V1.
 **Last updated:** 2026-11-30
 
 ## 1. Purpose
 
-The match engine: apply hard filters, score compatibility, check horoscope match and allow matchmaker overrides, to produce personalized recommendations.
+Find the most compatible profiles: eligibility filter, hard rules, weighted compatibility scoring, optional horoscope match and matchmaker overrides, producing explained recommendations.
 
 ## 2. Actors
 
-- Member
-- Matchmaker
-- System (scheduled jobs)
+| Actor | Responsibility |
+|----|----|
+| Member | Receives recommendations |
+| Matchmaker | Overrides and curates matches |
+| Super Admin | Tunes weights and rule sets |
+| System | Scheduled recalculation |
 
 ## 3. Portal usage
 
 | Portal | Usage |
-|--------|-------|
-| Public Portal | View recommendations and match score |
+|----|----|
+| Public Portal | Recommendations with score and reasons |
 | Data Entry Portal | Review, override and send curated matches |
-| Metadata Portal | Tune scoring weights and horoscope rules |
+| Metadata Portal | Rule sets and scoring weights |
 
 ## 4. User stories
 
-| ID | Story |
-|----|-------|
-| US-06-01 | As a member, I want daily recommendations that fit my preferences. |
-| US-06-02 | As a member, I want to see why a profile was recommended. |
-| US-06-03 | As a matchmaker, I want to override the engine and suggest a match I believe in. |
-| US-06-04 | As a platform admin, I want to change scoring weights without a release. |
+| ID | Story | Priority |
+|----|----|----|
+| US-06-01 | As a member, I want daily recommendations that fit my preferences so that I don't have to search manually. | P0 |
+| US-06-02 | As a member, I want to see why a profile was recommended so that I trust the suggestions. | P2 |
+| US-06-03 | As a matchmaker, I want to add or remove candidates with a note so that my judgement is applied. | P1 |
+| US-06-04 | As a super admin, I want to change scoring weights without a release so that we can tune matching. | P1 |
 
-## 5. Functional requirements
+## 5. Acceptance criteria
+
+**US-06-01 Recommendations**
+
+- **Given** two members fail each other's Must Have rules **when** matching runs **then** neither is recommended to the other.
+- **Given** weights are Age 15, Location 15, Education 10, Career 15, Income 10, Lifestyle 10, Family 10, Preferences 10, Horoscope 5 **when** a candidate matches age, location and career only **then** the score is 45.
+
+## 6. Functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| FR-06-01 | Step 1: apply both members' hard filters (two-way match). |
-| FR-06-02 | Step 2: compute a compatibility score from soft preferences, with configurable weights. |
-| FR-06-03 | Step 3: optional horoscope compatibility (e.g. guna matching) when both members opted in. |
-| FR-06-04 | Step 4: matchmaker override to add or remove candidates with a note. |
-| FR-06-05 | Generate recommendations on a schedule (Hangfire) and when preferences or profiles change. |
-| FR-06-06 | Explain a match: list the matched criteria. |
+|----|----|
+| FR-06-01 | Pipeline: Candidate -> Eligibility filter -> Hard rules (age, gender, marital status, location, membership/visibility) -> Compatibility scoring -> Weighted score -> Recommendation. |
+| FR-06-02 | Scoring dimensions: education, career, income, lifestyle, family, preferences, horoscope. |
+| FR-06-03 | Weights and rule sets are configuration (Metadata portal), never hard-coded. |
+| FR-06-04 | Two-way matching: both members' Must Have rules apply. |
+| FR-06-05 | Horoscope compatibility when both members opted in and the tenant enables it. |
+| FR-06-06 | Matchmaker overrides (add or remove) with notes, visible only within the tenant. |
+| FR-06-07 | Match explanation listing matched and missed criteria. |
+| FR-06-08 | Recalculate on schedule (Hangfire) and on PreferencesChanged / ProfileUpdated. |
 
-## 6. Business rules
+## 7. Business rules
 
 | ID | Rule |
-|----|------|
-| BR-06-01 | Never recommend blocked, paused, married or deleted members. |
-| BR-06-02 | Do not recommend a profile the member already rejected. |
-| BR-06-03 | Matchmaker overrides are visible only within the tenant. |
+|----|----|
+| BR-06-01 | Never recommend blocked, paused, married, suspended or deleted members. |
+| BR-06-02 | Never re-recommend a profile the member rejected. |
+| BR-06-03 | Scoring is deterministic and unit-tested. |
 
-## 7. Non-functional requirements
+## 8. Domain model
+
+**Aggregate root:** MatchRecommendation
+
+| Entity | Table |
+|----|----|
+| MatchRuleSet, MatchRule | matching.match_rule_sets, matching.match_rules |
+| MatchCandidate | matching.match_candidates |
+| MatchScore | matching.match_scores |
+| MatchRecommendation | matching.match_recommendations |
+| MatchExplanation | matching.match_explanations |
+| MatchOverride | matching.match_overrides |
+| MatchEvaluation | matching.match_evaluations |
+
+### State machine
+
+```
+Candidate -> Evaluated -> Eligible -> Scored -> Recommended -> Viewed -> Shortlisted -> InterestSent -> Connected
+Also: Rejected, Expired, Blocked, Hidden, Withdrawn
+```
+
+## 9. Domain events
+
+| Direction | Events |
+|----|----|
+| Publishes | MatchRecommendationCreated |
+| Consumes | PreferencesChanged, ProfilePublished, MemberStatusChanged, MemberBlocked |
+
+## 10. Non-functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| NFR-06-01 | Recommendation refresh for all members completes overnight. |
-| NFR-06-02 | Scoring is deterministic and testable. |
-| NFR-06-03 | Works on mobile, tablet and laptop screens, as web and as Android / iOS apps. |
-| NFR-06-04 | Tenant isolation, audit logging and subscription feature gates apply to every operation. |
+|----|----|
+| NFR-06-01 | Full recalculation completes overnight. |
+| NFR-06-02 | Single member recalculation under 5 s. |
+| NFR-06-03 | Availability 99.9% or better. |
+| NFR-06-04 | API P95 under 500 ms for normal operations; search P95 under 1 s. |
+| NFR-06-05 | Encryption in transit and at rest. |
+| NFR-06-06 | Tenant isolation is mandatory: tenant context comes from the authenticated identity, never from a client-supplied tenantId. |
+| NFR-06-07 | Every administrative and matchmaker action is audited (actor, tenant, action, entity, old and new value, IP, user agent, correlation id). |
+| NFR-06-08 | Privacy is member-controlled and enforced on the server. |
+| NFR-06-09 | DPDP Act (India) and applicable privacy obligations; soft delete is not legal erasure, so a separate anonymization workflow is required. |
+| NFR-06-10 | WCAG-oriented accessibility; OWASP-oriented security. |
+| NFR-06-11 | Logs, metrics and traces through OpenTelemetry. |
+| NFR-06-12 | Works on phone, tablet and laptop, in browsers and as Android / iOS apps. |
 
-## 8. Data
+## 11. Jira traceability
 
-- MatchCandidate: Id, MemberId, CandidateMemberId, Score, Reasons, Source (Engine / Matchmaker), Status
+- SDLC epic: [SCRUM-101 EPIC-13: Matching Engine](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-101) (Idea)
 
-## 9. Integration events
+## 12. Open questions
 
-- Consumes `PreferencesChanged`, `ProfileUpdated`, `MemberStatusChanged`.
-- Publishes `RecommendationsGenerated` (consumed by Notification).
+- [ ] Horoscope method (e.g. guna milan) and minimum score?
+- [ ] Recommendations per day per plan?
+- [ ] Can Bureau A members be recommended to Bureau B members (cross-tenant matching)?
+- [ ] Should premium members get higher ranking?
 
-## 10. Acceptance criteria
+## 13. Sources
 
-_Add Given / When / Then scenarios per user story._
-
-## 11. Open questions
-
-- [ ] Which horoscope matching method and threshold?
-- [ ] How many recommendations per day per plan?
+- [Planning Business Model flow PHASE: 1](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278137) (local copy: `jira/confluence/1278137-planning-business-model-flow-phase-1.md`)
+- [Planning Business Model flow PHASE: 2](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278162) (local copy: `jira/confluence/1278162-planning-business-model-flow-phase-2.md`)
+- [ChatGPT Prompt for Epic Creation](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/491521) (local copy: `jira/confluence/491521-chatgpt-prompt-for-epic-creation.md`)

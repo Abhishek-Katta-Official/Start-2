@@ -1,76 +1,114 @@
 # Chat - Requirements
 
 **Brick:** 09.Chat (Engagement)
-**Status:** Draft, derived from the platform diagram. Review and correct before implementation.
-**Owner:** _TBD_
+**Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
+**Database schema:** `communication`
+**MVP:** One-to-one text chat with read receipts. Attachments and presence in V1.
 **Last updated:** 2026-11-30
 
 ## 1. Purpose
 
-Real-time messaging between members with an accepted interest.
+Real-time conversations between connected members. Chat is a separate technical subsystem (SignalR) because real-time traffic scales differently from REST.
 
 ## 2. Actors
 
-- Member
-- Moderator
+| Actor | Responsibility |
+|----|----|
+| Member | Chats with connections |
+| Moderator | Reviews reported conversations |
 
 ## 3. Portal usage
 
 | Portal | Usage |
-|--------|-------|
-| Public Portal | Chat with accepted matches |
-| Data Entry Portal | Moderators review reported conversations |
-| Metadata Portal | Configure chat availability per plan and moderation rules |
+|----|----|
+| Public Portal | Conversations |
+| Data Entry Portal | Moderation of reported messages |
+| Metadata Portal | Chat availability per plan, moderation rules |
 
 ## 4. User stories
 
-| ID | Story |
-|----|-------|
-| US-09-01 | As a member, I want to chat in real time with someone who accepted my interest. |
-| US-09-02 | As a member, I want to see when my message was delivered and read. |
-| US-09-03 | As a member, I want to report an abusive message. |
+| ID | Story | Priority |
+|----|----|----|
+| US-09-01 | As a member, I want to chat in real time with someone who accepted my interest. | P0 |
+| US-09-02 | As a member, I want read and typing indicators so that I know the other person is engaged. | P2 |
+| US-09-03 | As a member, I want to report a message so that abuse is handled. | P1 |
 
-## 5. Functional requirements
+## 5. Acceptance criteria
+
+**US-09-01 Chat gating**
+
+- **Given** the interest is accepted, the plan has CHAT_ENABLED, privacy allows it, there is no block and no moderation restriction **when** a member opens chat **then** the conversation is created.
+- **Given** any of those conditions fails **when** a member opens chat **then** chat is refused with the reason (for example upgrade required).
+
+## 6. Functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| FR-09-01 | One-to-one chat over SignalR with message history. |
-| FR-09-02 | Delivery and read receipts; typing indicator. |
-| FR-09-03 | Report a message (goes to Privacy & Safety). |
-| FR-09-04 | Filter or mask phone numbers and emails until contact unlock. |
-| FR-09-05 | Push notifications for new messages when the app is closed. |
+|----|----|
+| FR-09-01 | Conversations, participants, messages, attachments, read receipts, typing status, presence. |
+| FR-09-02 | Mask phone numbers and emails in messages until contact unlock. |
+| FR-09-03 | Push notification when offline. |
+| FR-09-04 | Report message; block ends the conversation. |
 
-## 6. Business rules
+## 7. Business rules
 
 | ID | Rule |
-|----|------|
-| BR-09-01 | Chat is only available after an interest is accepted. |
-| BR-09-02 | Blocking a member ends the conversation for both. |
-| BR-09-03 | Chat availability follows Subscription feature gates. |
+|----|----|
+| BR-09-01 | UNIQUE(ConversationId, MemberId) for participants. |
+| BR-09-02 | Chat requires: accepted interest + subscription permission + privacy permission + no block + no moderation restriction. |
 
-## 7. Non-functional requirements
+## 8. Domain model
+
+**Aggregate root:** Conversation
+
+| Entity | Table |
+|----|----|
+| Conversation | communication.conversations |
+| ConversationParticipant | communication.conversation_participants |
+| Message | communication.messages |
+| MessageAttachment | communication.message_attachments |
+| MessageReadReceipt | communication.message_reads |
+| UserPresence | communication.user_presence |
+
+### State machine
+
+```
+Created -> Active -> Paused -> Blocked -> Closed
+```
+
+## 9. Domain events
+
+| Direction | Events |
+|----|----|
+| Publishes | ConversationCreated, MessageSent |
+| Consumes | InterestAccepted, MemberBlocked, SubscriptionExpired |
+
+## 10. Non-functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| NFR-09-01 | Message delivery under 1 second when both are online. |
-| NFR-09-02 | Messages encrypted in transit; retained for a configurable period. |
-| NFR-09-03 | Works on mobile, tablet and laptop screens, as web and as Android / iOS apps. |
-| NFR-09-04 | Tenant isolation, audit logging and subscription feature gates apply to every operation. |
+|----|----|
+| NFR-09-01 | Delivery under 1 s when both are online. |
+| NFR-09-02 | Message retention period configurable. |
+| NFR-09-03 | Availability 99.9% or better. |
+| NFR-09-04 | API P95 under 500 ms for normal operations; search P95 under 1 s. |
+| NFR-09-05 | Encryption in transit and at rest. |
+| NFR-09-06 | Tenant isolation is mandatory: tenant context comes from the authenticated identity, never from a client-supplied tenantId. |
+| NFR-09-07 | Every administrative and matchmaker action is audited (actor, tenant, action, entity, old and new value, IP, user agent, correlation id). |
+| NFR-09-08 | Privacy is member-controlled and enforced on the server. |
+| NFR-09-09 | DPDP Act (India) and applicable privacy obligations; soft delete is not legal erasure, so a separate anonymization workflow is required. |
+| NFR-09-10 | WCAG-oriented accessibility; OWASP-oriented security. |
+| NFR-09-11 | Logs, metrics and traces through OpenTelemetry. |
+| NFR-09-12 | Works on phone, tablet and laptop, in browsers and as Android / iOS apps. |
 
-## 8. Data
+## 11. Jira traceability
 
-- ChatMessage: Id, ConversationId, SenderMemberId, Body, SentOn, DeliveredOn, ReadOn
+- SDLC epic: [SCRUM-103 EPIC-15: Communication](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-103) (Idea)
 
-## 9. Integration events
+## 12. Open questions
 
-- Consumes `InterestAccepted`, `MemberBlocked`.
-- Publishes `MessageSent` (consumed by Notification).
-
-## 10. Acceptance criteria
-
-_Add Given / When / Then scenarios per user story._
-
-## 11. Open questions
-
-- [ ] Are photo or voice messages needed?
+- [ ] Photo or voice messages?
 - [ ] Message retention period?
+
+## 13. Sources
+
+- [Planning Business Model flow PHASE: 1](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278137) (local copy: `jira/confluence/1278137-planning-business-model-flow-phase-1.md`)
+- [Planning Business Model flow PHASE: 2](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278162) (local copy: `jira/confluence/1278162-planning-business-model-flow-phase-2.md`)

@@ -1,75 +1,117 @@
 # Subscription - Requirements
 
 **Brick:** 14.Subscription (Commerce)
-**Status:** Draft, derived from the platform diagram. Review and correct before implementation.
-**Owner:** _TBD_
+**Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
+**Database schema:** `commerce`
+**MVP:** Free, Basic, Premium plans with plan features and feature gates. Elite, Luxury, Ultra Luxury, add-ons and coupons in V1.
 **Last updated:** 2026-11-30
 
 ## 1. Purpose
 
-Sell plans (Free to Luxury) and bureau service subscriptions, and enforce feature gates across every brick.
+Control commercial access. Plans are configuration: Plan -> PlanFeature -> Feature, never "if plan == Premium" in code.
 
 ## 2. Actors
 
-- Member
-- Bureau Admin
-- Platform Admin
+| Actor | Responsibility |
+|----|----|
+| Member | Buys and renews plans |
+| Super Admin / Finance | Defines plans, prices, features, coupons |
 
 ## 3. Portal usage
 
 | Portal | Usage |
-|--------|-------|
+|----|----|
 | Public Portal | Compare and buy plans |
 | Data Entry Portal | Sell bureau service packages |
-| Metadata Portal | Define plans, prices and feature gates |
+| Metadata Portal | Plans, features, add-ons, coupons |
 
 ## 4. User stories
 
-| ID | Story |
-|----|-------|
-| US-14-01 | As a member, I want to compare plans and upgrade. |
-| US-14-02 | As a platform admin, I want to define which features each plan unlocks. |
-| US-14-03 | As a member, I want to be reminded before my plan expires. |
+| ID | Story | Priority |
+|----|----|----|
+| US-14-01 | As a member, I want to compare plans and upgrade so that I get more visibility and communication. | P0 |
+| US-14-02 | As a super admin, I want to configure which features each plan unlocks so that pricing changes need no release. | P0 |
+| US-14-03 | As a member, I want a reminder before my plan expires. | P2 |
 
-## 5. Functional requirements
+## 5. Acceptance criteria
+
+**Feature gate**
+
+- **Given** a member's plan lacks CONTACT_UNLOCK **when** they unlock a contact **then** they are shown the plans that include it.
+- **Given** PaymentSucceeded is received **when** the subscription handler runs **then** the subscription becomes Active and features are enabled.
+
+## 6. Functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| FR-14-01 | Plans with price, duration and feature limits (contact unlocks, interests per day, chat, profile boost). |
-| FR-14-02 | Bureau service subscriptions for the assisted path. |
-| FR-14-03 | Feature gate check API used by other bricks. |
-| FR-14-04 | Upgrade, renew, expire; grace period. |
-| FR-14-05 | Coupons and offers. |
+|----|----|
+| FR-14-01 | Tiers (configurable): Free (explore), Basic (search + limited interests), Premium (visibility + communication), Elite (priority recommendations), Luxury (matchmaker assistance), Ultra Luxury (dedicated relationship manager). |
+| FR-14-02 | Features: CHAT_ENABLED, CONTACT_UNLOCK, ADVANCED_SEARCH, MATCHMAKER_ASSISTANCE, CONCIERGE_SERVICE, and limits (interests per day, contact unlocks, profile boosts). |
+| FR-14-03 | Add-ons, coupons and discounts. |
+| FR-14-04 | Feature-gate check used by every brick (cached). |
+| FR-14-05 | Renewal, expiry, cancellation, grace period. |
 
-## 6. Business rules
+## 7. Business rules
 
 | ID | Rule |
-|----|------|
-| BR-14-01 | Every member has exactly one active plan (Free by default). |
-| BR-14-02 | Plan changes take effect only after successful payment. |
+|----|----|
+| BR-14-01 | Every member has one active plan (Free by default) unless simultaneous subscriptions are allowed. |
+| BR-14-02 | Activation happens only through PaymentSucceeded events. |
+| BR-14-03 | Prices are configurable per tenant and branch if enabled. |
 
-## 7. Non-functional requirements
+## 8. Domain model
+
+**Aggregate root:** Subscription
+
+| Entity | Table |
+|----|----|
+| Plan, PlanFeature | commerce.plans, commerce.plan_features |
+| Subscription, SubscriptionFeature | commerce.subscriptions, commerce.subscription_features |
+| Addon, SubscriptionAddon | commerce.addons, commerce.subscription_addons |
+| Coupon, Discount | commerce.coupons, commerce.discounts |
+
+### State machine
+
+```
+Pending -> Active -> Expiring -> Expired
+Active -> Cancelled
+```
+
+## 9. Domain events
+
+| Direction | Events |
+|----|----|
+| Publishes | SubscriptionCreated, SubscriptionActivated, SubscriptionExpired |
+| Consumes | PaymentSucceeded, PaymentRefunded |
+
+## 10. Non-functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| NFR-14-01 | Feature gate checks are cached (Redis) and fast. |
-| NFR-14-02 | Works on mobile, tablet and laptop screens, as web and as Android / iOS apps. |
-| NFR-14-03 | Tenant isolation, audit logging and subscription feature gates apply to every operation. |
+|----|----|
+| NFR-14-01 | Feature-gate checks cached in Redis, under 10 ms. |
+| NFR-14-02 | Availability 99.9% or better. |
+| NFR-14-03 | API P95 under 500 ms for normal operations; search P95 under 1 s. |
+| NFR-14-04 | Encryption in transit and at rest. |
+| NFR-14-05 | Tenant isolation is mandatory: tenant context comes from the authenticated identity, never from a client-supplied tenantId. |
+| NFR-14-06 | Every administrative and matchmaker action is audited (actor, tenant, action, entity, old and new value, IP, user agent, correlation id). |
+| NFR-14-07 | Privacy is member-controlled and enforced on the server. |
+| NFR-14-08 | DPDP Act (India) and applicable privacy obligations; soft delete is not legal erasure, so a separate anonymization workflow is required. |
+| NFR-14-09 | WCAG-oriented accessibility; OWASP-oriented security. |
+| NFR-14-10 | Logs, metrics and traces through OpenTelemetry. |
+| NFR-14-11 | Works on phone, tablet and laptop, in browsers and as Android / iOS apps. |
 
-## 8. Data
+## 11. Jira traceability
 
-- PlanSubscription: Id, MemberId, PlanCode, StartsOn, EndsOn, Status
+- SDLC epic: [SCRUM-105 EPIC-17: Subscription & Payments](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-105) (Idea)
 
-## 9. Integration events
+## 12. Open questions
 
-- Consumes `PaymentSucceeded`.
-- Publishes `SubscriptionActivated`, `SubscriptionExpired`.
-
-## 10. Acceptance criteria
-
-_Add Given / When / Then scenarios per user story._
-
-## 11. Open questions
-
-- [ ] Plan names, prices and limits?
+- [ ] What exactly distinguishes Premium, Elite, Luxury and Ultra Luxury?
+- [ ] Prices and durations per tier?
 - [ ] Auto-renewal?
+- [ ] Should premium members get higher ranking?
+
+## 13. Sources
+
+- [Planning Business Model flow PHASE: 1](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278137) (local copy: `jira/confluence/1278137-planning-business-model-flow-phase-1.md`)
+- [Planning Business Model flow PHASE: 2](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278162) (local copy: `jira/confluence/1278162-planning-business-model-flow-phase-2.md`)
+- [Start Project Master Prompt](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/360449) (local copy: `jira/confluence/360449-start-project-master-prompt.md`)

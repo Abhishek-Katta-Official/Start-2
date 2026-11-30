@@ -1,72 +1,114 @@
-# Crm - Requirements
+# CRM - Requirements
 
 **Brick:** 13.Crm (Bureau Network)
-**Status:** Draft, derived from the platform diagram. Review and correct before implementation.
-**Owner:** _TBD_
+**Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
+**Database schema:** `crm`
+**MVP:** Leads, sources, assignment, follow-ups, notes, pipeline.
 **Last updated:** 2026-11-30
 
 ## 1. Purpose
 
-Track assisted members from first enquiry through meetings and family discussions to marriage.
+Track assisted customers from first enquiry to conversion and retention: leads, sources, follow-ups, calls, notes, tasks, interactions and pipeline.
 
 ## 2. Actors
 
-- Matchmaker
-- Bureau Admin
+| Actor | Responsibility |
+|----|----|
+| Matchmaker | Works leads |
+| Branch Manager | Monitors pipeline |
 
 ## 3. Portal usage
 
 | Portal | Usage |
-|--------|-------|
+|----|----|
 | Public Portal | Enquiry form for the assisted path |
-| Data Entry Portal | Leads, follow-ups, meetings, notes |
-| Metadata Portal | Configure lead stages and sources |
+| Data Entry Portal | Leads, follow-ups, calls, notes, pipeline |
+| Metadata Portal | Lead sources and stages |
 
 ## 4. User stories
 
-| ID | Story |
-|----|-------|
-| US-13-01 | As a matchmaker, I want to record a new enquiry and follow it up. |
-| US-13-02 | As a matchmaker, I want to schedule a meeting between two families and record the outcome. |
-| US-13-03 | As a bureau admin, I want to see the pipeline by stage. |
+| ID | Story | Priority |
+|----|----|----|
+| US-13-01 | As a matchmaker, I want to record an enquiry and schedule a follow-up so that leads aren't lost. | P0 |
+| US-13-02 | As a branch manager, I want to see the pipeline by stage so that I can forecast conversions. | P1 |
 
-## 5. Functional requirements
+## 5. Acceptance criteria
+
+**Lead lifecycle**
+
+- **Given** a lead is Qualified **when** the matchmaker creates the member profile **then** the lead moves to Profile Created and links to the member.
+- **Given** a follow-up is overdue **when** the matchmaker opens the dashboard **then** it appears at the top.
+
+## 6. Functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| FR-13-01 | Leads with source, stage and owner. |
-| FR-13-02 | Follow-up tasks with due dates and reminders. |
-| FR-13-03 | Meetings: participants, date, location, outcome. |
-| FR-13-04 | Notes and family discussion records per member. |
-| FR-13-05 | Convert a lead into a member. |
+|----|----|
+| FR-13-01 | Leads with source, status, owner. |
+| FR-13-02 | Activities: calls, notes, tasks, follow-ups, interactions. |
+| FR-13-03 | Lead assignment to matchmakers. |
+| FR-13-04 | Convert lead to member. |
+| FR-13-05 | Pipeline and conversion reports. |
 
-## 6. Business rules
+## 7. Business rules
 
 | ID | Rule |
-|----|------|
+|----|----|
 | BR-13-01 | CRM data is tenant-private. |
+| BR-13-02 | Lost leads keep a reason. |
 
-## 7. Non-functional requirements
+## 8. Domain model
+
+**Aggregate root:** Lead
+
+| Entity | Table |
+|----|----|
+| Lead | crm.leads |
+| LeadSource | crm.lead_sources |
+| LeadAssignment | crm.lead_assignments |
+| CrmActivity | crm.activities |
+| CrmNote, CrmTask, CrmFollowUp | crm.notes, crm.tasks, crm.followups |
+| CrmInteraction | crm.interactions |
+
+### State machine
+
+```
+New -> Contacted -> Qualified -> ProfileCreated -> SubscriptionOffered -> Subscribed -> Active -> Converted
+New -> Contacted -> Lost
+```
+
+## 9. Domain events
+
+| Direction | Events |
+|----|----|
+| Publishes | LeadConverted, MeetingScheduled |
+| Consumes | SubscriptionActivated, PaymentSucceeded |
+
+## 10. Non-functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| NFR-13-01 | Overdue follow-ups appear on the matchmaker dashboard. |
-| NFR-13-02 | Works on mobile, tablet and laptop screens, as web and as Android / iOS apps. |
-| NFR-13-03 | Tenant isolation, audit logging and subscription feature gates apply to every operation. |
+|----|----|
+| NFR-13-01 | Overdue follow-ups visible on the dashboard. |
+| NFR-13-02 | Availability 99.9% or better. |
+| NFR-13-03 | API P95 under 500 ms for normal operations; search P95 under 1 s. |
+| NFR-13-04 | Encryption in transit and at rest. |
+| NFR-13-05 | Tenant isolation is mandatory: tenant context comes from the authenticated identity, never from a client-supplied tenantId. |
+| NFR-13-06 | Every administrative and matchmaker action is audited (actor, tenant, action, entity, old and new value, IP, user agent, correlation id). |
+| NFR-13-07 | Privacy is member-controlled and enforced on the server. |
+| NFR-13-08 | DPDP Act (India) and applicable privacy obligations; soft delete is not legal erasure, so a separate anonymization workflow is required. |
+| NFR-13-09 | WCAG-oriented accessibility; OWASP-oriented security. |
+| NFR-13-10 | Logs, metrics and traces through OpenTelemetry. |
+| NFR-13-11 | Works on phone, tablet and laptop, in browsers and as Android / iOS apps. |
 
-## 8. Data
+## 11. Jira traceability
 
-- CrmLead: Id, TenantId, OwnerMatchmakerId, Source, Stage, NextFollowUpOn
+- SDLC epic: [SCRUM-104 EPIC-16: CRM & Matchmaker Operations](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-104) (Idea)
 
-## 9. Integration events
+## 12. Open questions
 
-- Publishes `MeetingScheduled` (consumed by Notification).
+- [ ] Lead sources at launch?
+- [ ] WhatsApp Business integration for follow-ups?
 
-## 10. Acceptance criteria
+## 13. Sources
 
-_Add Given / When / Then scenarios per user story._
-
-## 11. Open questions
-
-- [ ] What are the lead stages?
-- [ ] Integration with WhatsApp Business for follow-ups?
+- [Planning Business Model flow PHASE: 1](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278137) (local copy: `jira/confluence/1278137-planning-business-model-flow-phase-1.md`)
+- [Planning Business Model flow PHASE: 2](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278162) (local copy: `jira/confluence/1278162-planning-business-model-flow-phase-2.md`)

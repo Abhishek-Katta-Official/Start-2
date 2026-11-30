@@ -1,73 +1,116 @@
 # Verification - Requirements
 
 **Brick:** 16.Verification (Trust & Platform)
-**Status:** Draft, derived from the platform diagram. Review and correct before implementation.
-**Owner:** _TBD_
+**Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
+**Database schema:** `verification`
+**MVP:** Phone, email, photo and profile verification with checklist, remarks, history and badge. ID and professional verification in V1.
 **Last updated:** 2026-11-30
 
 ## 1. Purpose
 
-Verify phone numbers, photos and government IDs so members can trust each other.
+Multi-level verification so members can trust each other: profile, email, phone, identity, photo, document and professional verification.
 
 ## 2. Actors
 
-- Member
-- Matchmaker / Verifier
+| Actor | Responsibility |
+|----|----|
+| Member | Submits verifications |
+| Verification Staff / Matchmaker | Reviews and decides |
 
 ## 3. Portal usage
 
 | Portal | Usage |
-|--------|-------|
-| Public Portal | Submit verification, see badges |
-| Data Entry Portal | Review and approve verification requests |
-| Metadata Portal | Configure required verifications |
+|----|----|
+| Public Portal | Submit, see badges |
+| Data Entry Portal | Verification queue, checklist, remarks |
+| Metadata Portal | Required verifications per tenant |
 
 ## 4. User stories
 
-| ID | Story |
-|----|-------|
-| US-16-01 | As a member, I want to verify my phone so my profile goes live. |
-| US-16-02 | As a member, I want to upload my ID and get a verified badge. |
-| US-16-03 | As a verifier, I want a queue of pending documents to approve or reject. |
+| ID | Story | Priority |
+|----|----|----|
+| US-16-01 | As a member, I want to verify my phone and email so that my profile can be submitted. | P0 |
+| US-16-02 | As verification staff, I want a checklist and remarks per profile so that reviews are consistent. | P0 |
+| US-16-03 | As a member, I want a verified badge so that others trust my profile. | P1 |
 
-## 5. Functional requirements
+## 5. Acceptance criteria
+
+**Review**
+
+- **Given** a reviewer marks a document as Needs Information **when** the member opens their profile **then** they see what is needed and can resubmit.
+- **Given** a review decision is made **when** it is saved **then** it is added to verification history with reviewer and time.
+
+## 6. Functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| FR-16-01 | Phone verification by OTP. |
-| FR-16-02 | Photo verification (selfie compared with profile photo, manual or automated). |
-| FR-16-03 | Government ID upload and review. |
-| FR-16-04 | Verification badges shown on the profile. |
-| FR-16-05 | Reject with a reason and allow resubmission. |
+|----|----|
+| FR-16-01 | Verification types: profile, email, phone, identity, photo, document, professional. |
+| FR-16-02 | Verification checklist per profile. |
+| FR-16-03 | Remarks, decision and history. |
+| FR-16-04 | Badges on the profile. |
+| FR-16-05 | Resubmission after rejection or Needs Information. |
 
-## 6. Business rules
+## 7. Business rules
 
 | ID | Rule |
-|----|------|
-| BR-16-01 | ID documents are visible only to verifiers and deleted after the retention period. |
-| BR-16-02 | A profile cannot go live without phone verification. |
+|----|----|
+| BR-16-01 | Phone verification is required before profile submission. |
+| BR-16-02 | ID documents are visible only to verifiers and deleted after the retention period. |
 
-## 7. Non-functional requirements
+## 8. Domain model
+
+**Aggregate root:** VerificationCase
+
+| Entity | Table |
+|----|----|
+| Verification | verification.verifications |
+| VerificationRequest | verification.verification_requests |
+| VerificationDocument | verification.verification_documents |
+| VerificationReview | verification.verification_reviews |
+| VerificationHistory | verification.verification_history |
+
+### State machine
+
+```
+NotStarted -> Pending -> UnderReview -> Approved | Rejected | NeedsInformation
+Rejected / NeedsInformation -> Resubmission -> Pending
+```
+
+## 9. Domain events
+
+| Direction | Events |
+|----|----|
+| Publishes | VerificationSubmitted, VerificationApproved, VerificationRejected |
+| Consumes | ProfileSubmitted |
+
+## 10. Non-functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| NFR-16-01 | Documents stored encrypted in Blob Storage. |
-| NFR-16-02 | Works on mobile, tablet and laptop screens, as web and as Android / iOS apps. |
-| NFR-16-03 | Tenant isolation, audit logging and subscription feature gates apply to every operation. |
+|----|----|
+| NFR-16-01 | Documents encrypted in Blob Storage. |
+| NFR-16-02 | Availability 99.9% or better. |
+| NFR-16-03 | API P95 under 500 ms for normal operations; search P95 under 1 s. |
+| NFR-16-04 | Encryption in transit and at rest. |
+| NFR-16-05 | Tenant isolation is mandatory: tenant context comes from the authenticated identity, never from a client-supplied tenantId. |
+| NFR-16-06 | Every administrative and matchmaker action is audited (actor, tenant, action, entity, old and new value, IP, user agent, correlation id). |
+| NFR-16-07 | Privacy is member-controlled and enforced on the server. |
+| NFR-16-08 | DPDP Act (India) and applicable privacy obligations; soft delete is not legal erasure, so a separate anonymization workflow is required. |
+| NFR-16-09 | WCAG-oriented accessibility; OWASP-oriented security. |
+| NFR-16-10 | Logs, metrics and traces through OpenTelemetry. |
+| NFR-16-11 | Works on phone, tablet and laptop, in browsers and as Android / iOS apps. |
 
-## 8. Data
+## 11. Jira traceability
 
-- VerificationRequest: Id, MemberId, Type (Phone/Photo/Id), Status, ReviewedBy, ReviewedOn
+- SDLC epic: [SCRUM-102 EPIC-14: Profile Verification & Privacy](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-102) (Idea)
+- Profile verification stories: [SCRUM-69](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-69), [SCRUM-70](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-70), [SCRUM-71](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-71), [SCRUM-72](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-72), [SCRUM-73](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-73), [SCRUM-74](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-74), [SCRUM-75](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-75)
 
-## 9. Integration events
+## 12. Open questions
 
-- Publishes `VerificationApproved`, `VerificationRejected`.
+- [ ] Accepted ID types?
+- [ ] Third-party ID verification provider?
 
-## 10. Acceptance criteria
+## 13. Sources
 
-_Add Given / When / Then scenarios per user story._
-
-## 11. Open questions
-
-- [ ] Which ID types are accepted?
-- [ ] Use a third-party ID verification service?
+- [Planning Business Model flow PHASE: 2](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278162) (local copy: `jira/confluence/1278162-planning-business-model-flow-phase-2.md`)
+- [Profile Creation Requirements](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/2588673) (local copy: `jira/confluence/2588673-profile-creation-requirements.md`)
+- [Profile Creation flow Story Creation](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/2719746) (local copy: `jira/confluence/2719746-profile-creation-flow-story-creation.md`)

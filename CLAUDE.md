@@ -49,6 +49,15 @@ Each app: `src/app/` holds Expo Router screens (`_layout.tsx` wraps them in `Nav
 
 Responsive rule: `useDeviceClass()` returns `mobile` (< 768 px, bottom tab bar), `tablet` (768-1023 px, top links) or `laptop` (>= 1024 px, sidebar). Never hard-code widths in screens; use the shared components.
 
+### Jira and Confluence (`jira/`)
+
+- Jira project **SCRUM** (team-managed) and Confluence personal space hold the plan. `jira/README.md` explains every command.
+- `jira/confluence/` is a local copy of the Confluence planning pages; `jira/snapshots/BOARD.md` is the current board. Refresh them before planning work.
+- `REQUIREMENTS.md` files are generated from `jira/plan/brickRequirements.json` by `npm run jira:requirements`. Edit the JSON, not the Markdown.
+- Jira write scripts are dry-run by default. Run with `--apply` only when the user asks for Jira to be changed, and every write is logged in `jira/updates/`.
+- Credentials live only in the git-ignored `jira/.env`. Never print, commit or copy the token elsewhere.
+- Stay within the free-plan rate limits: use the throttled client in `jira/scripts/atlassianClient.mjs`, never parallel requests.
+
 ## Commands
 
 - Build backend: `dotnet build Matrimony.sln`

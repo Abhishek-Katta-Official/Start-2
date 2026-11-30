@@ -1,0 +1,65 @@
+[
+  {
+    "epicCode": "EPIC-08",
+    "type": "Task",
+    "summary": "Set up .NET 8 modular monolith with 20 brick modules",
+    "targetStatus": "Done",
+    "labels": ["backend", "architecture"],
+    "description": [
+      "Matrimony.sln with one folder per product brick under src/Bricks (01.Identity to 20.Reporting).",
+      "Each brick has Domain, Models, DTOs, BusinessLogicServices, Infrastructure, Api and Mcp projects.",
+      "Matrimony.Api host registers every brick and exposes /api/<route> endpoints with Swagger.",
+      "Repositories are in-memory until EF Core / PostgreSQL is added (EPIC-06)."
+    ]
+  },
+  {
+    "epicCode": "EPIC-08",
+    "type": "Task",
+    "summary": "Add MCP server exposing every brick as tools",
+    "targetStatus": "Done",
+    "labels": ["backend", "api"],
+    "description": [
+      "Matrimony.Mcp host (Streamable HTTP at /mcp) using the official MCP C# SDK.",
+      "Each brick has a Matrimony.<Brick>.Mcp project with list, find, create and calculate_statistics tools.",
+      "API and MCP call the same BusinessLogicServices, so both behave identically.",
+      "Authentication and tenant resolution are not wired yet (EPIC-09, EPIC-10)."
+    ]
+  },
+  {
+    "epicCode": "EPIC-08",
+    "type": "Task",
+    "summary": "Scaffold Public, Data Entry and Metadata portals (Expo web + mobile)",
+    "targetStatus": "Done",
+    "labels": ["frontend"],
+    "description": [
+      "apps/public-portal, apps/data-entry-portal and apps/metadata-portal on Expo SDK 58 (React 19, React Native 0.88, Expo Router).",
+      "Each portal runs in browsers on phone, tablet and laptop, and as Android and iOS apps.",
+      "Shared packages: @matrimony/config, @matrimony/ui (responsive NavigationShell) and @matrimony/api-client.",
+      "Typecheck, expo-doctor and web/Android bundling verified."
+    ]
+  },
+  {
+    "epicCode": "EPIC-02",
+    "type": "Task",
+    "summary": "Draft brick requirements (REQUIREMENTS.md) from Confluence",
+    "targetStatus": "In Progress",
+    "labels": ["requirements"],
+    "description": [
+      "src/Bricks/<NN.Brick>/REQUIREMENTS.md for all 20 bricks, built from the Confluence Phase 1, Phase 2 and Profile Creation pages.",
+      "Each file covers purpose, actors, portal usage, user stories, functional and non-functional requirements, business rules, domain model, state machine, events and open questions.",
+      "Needs business review and sign-off."
+    ]
+  },
+  {
+    "epicCode": "EPIC-03",
+    "type": "Task",
+    "summary": "Set up Jira and Confluence sync tooling (jira/ folder)",
+    "targetStatus": "Done",
+    "labels": ["planning", "documentation"],
+    "description": [
+      "jira/scripts pull the SCRUM board and Confluence pages into jira/snapshots and jira/confluence.",
+      "Write scripts default to dry-run and are throttled for free-plan API limits.",
+      "Every write is logged in jira/updates."
+    ]
+  }
+]

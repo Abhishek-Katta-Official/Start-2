@@ -1,0 +1,1480 @@
+[
+  {
+    "key": "SCRUM-4",
+    "type": "Subtask",
+    "status": "Idea",
+    "summary": "Subtask 2.1",
+    "parent": null,
+    "labels": [],
+    "priority": null,
+    "links": [],
+    "updated": "2026-10-02T21:14:22.689+0530"
+  },
+  {
+    "key": "SCRUM-5",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-01: Pre-Planning",
+    "parent": null,
+    "labels": [],
+    "priority": "Medium",
+    "links": [
+      "blocks SCRUM-91"
+    ],
+    "updated": "2026-12-01T00:05:34.676+0530"
+  },
+  {
+    "key": "SCRUM-6",
+    "type": "Feature",
+    "status": "Done",
+    "summary": "Create Business Model",
+    "parent": null,
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-10-07T21:45:07.397+0530"
+  },
+  {
+    "key": "SCRUM-7",
+    "type": "Feature",
+    "status": "Idea",
+    "summary": "Create Designs",
+    "parent": null,
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-10-04T21:32:15.514+0530"
+  },
+  {
+    "key": "SCRUM-9",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "Profile Creation",
+    "parent": null,
+    "labels": [],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-97",
+      "is blocked by SCRUM-98",
+      "is blocked by SCRUM-99",
+      "blocks SCRUM-100",
+      "blocks SCRUM-101",
+      "blocks SCRUM-102",
+      "blocks SCRUM-103",
+      "blocks SCRUM-104"
+    ],
+    "updated": "2026-12-01T00:05:49.148+0530"
+  },
+  {
+    "key": "SCRUM-10",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "Create Basic Profile",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:37.958+0530"
+  },
+  {
+    "key": "SCRUM-11",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-01-01 - Create Profile Creation Wizard",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:38.658+0530"
+  },
+  {
+    "key": "SCRUM-12",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-01-02 - Display Profile Creation Steps",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:39.297+0530"
+  },
+  {
+    "key": "SCRUM-13",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-01-03 - Navigate Between Profile Steps",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:39.894+0530"
+  },
+  {
+    "key": "SCRUM-14",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-01-04 - Save Profile as Draft",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:40.416+0530"
+  },
+  {
+    "key": "SCRUM-15",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-01-05 - Resume Incomplete Profile",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:40.974+0530"
+  },
+  {
+    "key": "SCRUM-16",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-02-01 - Capture Profile For Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:41.483+0530"
+  },
+  {
+    "key": "SCRUM-17",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-02-02 - Capture Candidate Basic Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:42.046+0530"
+  },
+  {
+    "key": "SCRUM-18",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-02-03 - Capture Personal Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:42.566+0530"
+  },
+  {
+    "key": "SCRUM-19",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-02-04 - Capture Location Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:43.172+0530"
+  },
+  {
+    "key": "SCRUM-20",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-02-05 - Validate Basic Profile Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:43.680+0530"
+  },
+  {
+    "key": "SCRUM-21",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-02-06 - Validate Candidate Age",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:44.238+0530"
+  },
+  {
+    "key": "SCRUM-22",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-03-01 - Capture Father Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:44.828+0530"
+  },
+  {
+    "key": "SCRUM-23",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-03-02 - Capture Mother Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:45.394+0530"
+  },
+  {
+    "key": "SCRUM-24",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-03-03 - Capture Family Details",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:45.996+0530"
+  },
+  {
+    "key": "SCRUM-25",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-03-04 - Add Sibling Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:46.559+0530"
+  },
+  {
+    "key": "SCRUM-26",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-04-01 - Capture Education Details",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:47.076+0530"
+  },
+  {
+    "key": "SCRUM-27",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-04-02 - Capture Multiple Education Records",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:47.606+0530"
+  },
+  {
+    "key": "SCRUM-28",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-04-03 - Capture Employment Details",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:48.169+0530"
+  },
+  {
+    "key": "SCRUM-29",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-04-04 - Capture Work Experience",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:48.649+0530"
+  },
+  {
+    "key": "SCRUM-30",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-04-05 - Capture Income Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:49.251+0530"
+  },
+  {
+    "key": "SCRUM-31",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-04-06 - Configure Income Visibility",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:49.876+0530"
+  },
+  {
+    "key": "SCRUM-32",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-04-07 - Capture Work Mode",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Low",
+    "links": [],
+    "updated": "2026-12-01T00:06:50.448+0530"
+  },
+  {
+    "key": "SCRUM-33",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-05-01 - Capture Lifestyle Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:51.030+0530"
+  },
+  {
+    "key": "SCRUM-34",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-05-02 - Capture Hobbies and Interests",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:51.709+0530"
+  },
+  {
+    "key": "SCRUM-35",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-05-03 - Manage Interest Master Data",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Low",
+    "links": [],
+    "updated": "2026-12-01T00:06:52.602+0530"
+  },
+  {
+    "key": "SCRUM-36",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-05-04 - Capture Religion Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:53.239+0530"
+  },
+  {
+    "key": "SCRUM-37",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-05-05 - Capture Horoscope Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:53.832+0530"
+  },
+  {
+    "key": "SCRUM-38",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-05-06 - Upload Horoscope Document",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:54.448+0530"
+  },
+  {
+    "key": "SCRUM-39",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-05-07 - Configure Horoscope Privacy",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:55.061+0530"
+  },
+  {
+    "key": "SCRUM-40",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-06-01 - Capture Partner Age Preference",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:55.616+0530"
+  },
+  {
+    "key": "SCRUM-41",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-06-02 - Capture Partner Height Preference",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:56.237+0530"
+  },
+  {
+    "key": "SCRUM-42",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-06-03 - Capture Partner Location Preference",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:56.839+0530"
+  },
+  {
+    "key": "SCRUM-43",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-06-04 - Capture Partner Education Preference",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:57.394+0530"
+  },
+  {
+    "key": "SCRUM-44",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-06-05 - Capture Partner Career Preference",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:57.922+0530"
+  },
+  {
+    "key": "SCRUM-45",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-06-06 - Capture Partner Income Preference",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:58.466+0530"
+  },
+  {
+    "key": "SCRUM-46",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-06-07 - Capture Partner Religion Preference",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:06:58.939+0530"
+  },
+  {
+    "key": "SCRUM-47",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-06-08 - Capture Partner Lifestyle Preference",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:59.437+0530"
+  },
+  {
+    "key": "SCRUM-48",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-06-09 - Capture Partner Marital Status Preference",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:59.998+0530"
+  },
+  {
+    "key": "SCRUM-49",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-06-10 - Set Preference Priority",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:00.583+0530"
+  },
+  {
+    "key": "SCRUM-50",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-06-11 - Update Partner Preferences",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:01.107+0530"
+  },
+  {
+    "key": "SCRUM-51",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-07-01 - Capture Contact Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:01.696+0530"
+  },
+  {
+    "key": "SCRUM-52",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-07-02 - Capture Address Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:02.290+0530"
+  },
+  {
+    "key": "SCRUM-53",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-07-03 - Configure Contact Privacy",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:02.857+0530"
+  },
+  {
+    "key": "SCRUM-54",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-07-04 - Configure Profile Visibility",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:03.381+0530"
+  },
+  {
+    "key": "SCRUM-55",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-07-05 - Configure Photo Visibility",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:03.888+0530"
+  },
+  {
+    "key": "SCRUM-56",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-07-06 - Configure Field-Level Privacy",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:04.401+0530"
+  },
+  {
+    "key": "SCRUM-57",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-08-01 - Upload Profile Photo",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:04.983+0530"
+  },
+  {
+    "key": "SCRUM-58",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-08-02 - Upload Additional Photos",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:05.630+0530"
+  },
+  {
+    "key": "SCRUM-59",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-08-03 - Set Primary Profile Photo",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:06.257+0530"
+  },
+  {
+    "key": "SCRUM-60",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-08-04 - Delete Profile Photo",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:06.807+0530"
+  },
+  {
+    "key": "SCRUM-61",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-08-05 - Validate Uploaded Photos",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:07.359+0530"
+  },
+  {
+    "key": "SCRUM-62",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-09-01 - Calculate Profile Completion Percentage",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:07.953+0530"
+  },
+  {
+    "key": "SCRUM-63",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-09-02 - Display Incomplete Profile Sections",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:08.517+0530"
+  },
+  {
+    "key": "SCRUM-64",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-09-03 - Configure Profile Completion Rules",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Low",
+    "links": [],
+    "updated": "2026-12-01T00:07:09.047+0530"
+  },
+  {
+    "key": "SCRUM-65",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-09-04 - Prevent Publishing Incomplete Profile",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:09.542+0530"
+  },
+  {
+    "key": "SCRUM-66",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-10-01 - Review Profile Before Submission",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:10.205+0530"
+  },
+  {
+    "key": "SCRUM-67",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-10-02 - Submit Profile for Verification",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:10.714+0530"
+  },
+  {
+    "key": "SCRUM-68",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-10-03 - Validate Mandatory Information Before Submission",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:11.264+0530"
+  },
+  {
+    "key": "SCRUM-69",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-11-01 - Verify Mobile Number",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:11.777+0530"
+  },
+  {
+    "key": "SCRUM-70",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-11-02 - Verify Email Address",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:12.377+0530"
+  },
+  {
+    "key": "SCRUM-71",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-11-03 - Create Verification Checklist",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:13.052+0530"
+  },
+  {
+    "key": "SCRUM-72",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-11-04 - Verify Profile Information",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:13.601+0530"
+  },
+  {
+    "key": "SCRUM-73",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-11-05 - Add Verification Remarks",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:14.142+0530"
+  },
+  {
+    "key": "SCRUM-74",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-11-06 - Track Verification History",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:14.671+0530"
+  },
+  {
+    "key": "SCRUM-75",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-11-07 - Display Verified Profile Badge",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:15.214+0530"
+  },
+  {
+    "key": "SCRUM-76",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-12-01 - View Profiles Pending Approval",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:15.823+0530"
+  },
+  {
+    "key": "SCRUM-77",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-12-02 - Review Complete Profile",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:16.396+0530"
+  },
+  {
+    "key": "SCRUM-78",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-12-03 - Approve Profile",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:17.006+0530"
+  },
+  {
+    "key": "SCRUM-79",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-12-04 - Reject Profile",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:17.602+0530"
+  },
+  {
+    "key": "SCRUM-80",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-12-05 - Suspend Profile",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:18.109+0530"
+  },
+  {
+    "key": "SCRUM-81",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-12-06 - Publish Approved Profile",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:18.624+0530"
+  },
+  {
+    "key": "SCRUM-82",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-12-07 - Deactivate Profile",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:19.183+0530"
+  },
+  {
+    "key": "SCRUM-83",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-13-01 - Detect Duplicate Profiles",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:19.751+0530"
+  },
+  {
+    "key": "SCRUM-84",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-13-02 - Display Potential Duplicate Profiles",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:20.347+0530"
+  },
+  {
+    "key": "SCRUM-85",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-13-03 - Prevent Accidental Duplicate Creation",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:20.928+0530"
+  },
+  {
+    "key": "SCRUM-86",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-13-04 - Allow Authorized Duplicate Override",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Low",
+    "links": [],
+    "updated": "2026-12-01T00:07:21.467+0530"
+  },
+  {
+    "key": "SCRUM-87",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-14-01 - Record Profile Changes",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:22.054+0530"
+  },
+  {
+    "key": "SCRUM-88",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-14-02 - Record Profile Status Changes",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "High",
+    "links": [],
+    "updated": "2026-12-01T00:07:22.595+0530"
+  },
+  {
+    "key": "SCRUM-89",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-14-03 - View Profile Audit History",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:23.257+0530"
+  },
+  {
+    "key": "SCRUM-90",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PF-14-04 - Track Matchmaker Profile Changes",
+    "parent": "SCRUM-9",
+    "labels": [],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:07:23.924+0530"
+  },
+  {
+    "key": "SCRUM-91",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-02: Business & Product Requirements",
+    "parent": null,
+    "labels": [
+      "requirements",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-5",
+      "blocks SCRUM-92"
+    ],
+    "updated": "2026-12-01T00:05:35.796+0530"
+  },
+  {
+    "key": "SCRUM-92",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-03: Project Planning & Delivery Management",
+    "parent": null,
+    "labels": [
+      "planning",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-91",
+      "blocks SCRUM-93"
+    ],
+    "updated": "2026-12-01T00:05:36.481+0530"
+  },
+  {
+    "key": "SCRUM-93",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-04: Solution Architecture",
+    "parent": null,
+    "labels": [
+      "architecture",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-92",
+      "blocks SCRUM-94",
+      "blocks SCRUM-96",
+      "blocks SCRUM-97"
+    ],
+    "updated": "2026-12-01T00:05:39.290+0530"
+  },
+  {
+    "key": "SCRUM-94",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-05: Domain Model & Entity Design",
+    "parent": null,
+    "labels": [
+      "domain",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-93",
+      "blocks SCRUM-95"
+    ],
+    "updated": "2026-12-01T00:05:37.897+0530"
+  },
+  {
+    "key": "SCRUM-95",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-06: Database Design",
+    "parent": null,
+    "labels": [
+      "database",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-94",
+      "blocks SCRUM-97"
+    ],
+    "updated": "2026-12-01T00:05:39.991+0530"
+  },
+  {
+    "key": "SCRUM-96",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-07: UX/UI Design",
+    "parent": null,
+    "labels": [
+      "sdlc",
+      "ui",
+      "ux"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-93",
+      "blocks SCRUM-107"
+    ],
+    "updated": "2026-12-01T00:05:53.725+0530"
+  },
+  {
+    "key": "SCRUM-97",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-08: Technical Foundation & Development Setup",
+    "parent": null,
+    "labels": [
+      "backend",
+      "devops",
+      "frontend",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-93",
+      "is blocked by SCRUM-95",
+      "blocks SCRUM-98",
+      "blocks SCRUM-99",
+      "blocks SCRUM-9",
+      "blocks SCRUM-105"
+    ],
+    "updated": "2026-12-01T00:05:50.437+0530"
+  },
+  {
+    "key": "SCRUM-98",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-09: Authentication & Authorization",
+    "parent": null,
+    "labels": [
+      "authentication",
+      "authorization",
+      "sdlc",
+      "security"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-97",
+      "blocks SCRUM-9",
+      "blocks SCRUM-106",
+      "blocks SCRUM-108"
+    ],
+    "updated": "2026-12-01T00:05:54.971+0530"
+  },
+  {
+    "key": "SCRUM-99",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-10: Multi-Tenant & Branch Management",
+    "parent": null,
+    "labels": [
+      "backend",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-97",
+      "blocks SCRUM-9",
+      "blocks SCRUM-106",
+      "blocks SCRUM-108"
+    ],
+    "updated": "2026-12-01T00:05:55.631+0530"
+  },
+  {
+    "key": "SCRUM-100",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-12: Search & Preferences",
+    "parent": null,
+    "labels": [
+      "backend",
+      "frontend",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-9",
+      "blocks SCRUM-101",
+      "blocks SCRUM-108"
+    ],
+    "updated": "2026-12-01T00:05:56.203+0530"
+  },
+  {
+    "key": "SCRUM-101",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-13: Matching Engine",
+    "parent": null,
+    "labels": [
+      "backend",
+      "matching",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-9",
+      "is blocked by SCRUM-100",
+      "is blocked by SCRUM-102",
+      "blocks SCRUM-103",
+      "blocks SCRUM-104",
+      "blocks SCRUM-108"
+    ],
+    "updated": "2026-12-01T00:05:56.832+0530"
+  },
+  {
+    "key": "SCRUM-102",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-14: Profile Verification & Privacy",
+    "parent": null,
+    "labels": [
+      "backend",
+      "sdlc",
+      "security"
+    ],
+    "priority": "Medium",
+    "links": [
+      "blocks SCRUM-101",
+      "is blocked by SCRUM-9"
+    ],
+    "updated": "2026-12-01T00:05:47.016+0530"
+  },
+  {
+    "key": "SCRUM-103",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-15: Communication",
+    "parent": null,
+    "labels": [
+      "backend",
+      "chat",
+      "notification",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-9",
+      "is blocked by SCRUM-101",
+      "blocks SCRUM-108"
+    ],
+    "updated": "2026-12-01T00:05:57.494+0530"
+  },
+  {
+    "key": "SCRUM-104",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-16: CRM & Matchmaker Operations",
+    "parent": null,
+    "labels": [
+      "backend",
+      "crm",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-9",
+      "is blocked by SCRUM-101",
+      "blocks SCRUM-106",
+      "blocks SCRUM-108"
+    ],
+    "updated": "2026-12-01T00:05:58.187+0530"
+  },
+  {
+    "key": "SCRUM-105",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-17: Subscription & Payments",
+    "parent": null,
+    "labels": [
+      "backend",
+      "payment",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-97",
+      "blocks SCRUM-106",
+      "blocks SCRUM-108"
+    ],
+    "updated": "2026-12-01T00:05:58.854+0530"
+  },
+  {
+    "key": "SCRUM-106",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-18: Administration & Reporting",
+    "parent": null,
+    "labels": [
+      "backend",
+      "frontend",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-98",
+      "is blocked by SCRUM-99",
+      "is blocked by SCRUM-104",
+      "is blocked by SCRUM-105",
+      "blocks SCRUM-108"
+    ],
+    "updated": "2026-12-01T00:05:59.712+0530"
+  },
+  {
+    "key": "SCRUM-107",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-19: Frontend Implementation (Web + Mobile)",
+    "parent": null,
+    "labels": [
+      "frontend",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-96",
+      "blocks SCRUM-108"
+    ],
+    "updated": "2026-12-01T00:05:54.376+0530"
+  },
+  {
+    "key": "SCRUM-108",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-20: System Integration",
+    "parent": null,
+    "labels": [
+      "api",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-107",
+      "is blocked by SCRUM-98",
+      "is blocked by SCRUM-99",
+      "is blocked by SCRUM-100",
+      "is blocked by SCRUM-101",
+      "is blocked by SCRUM-103",
+      "is blocked by SCRUM-104",
+      "is blocked by SCRUM-105",
+      "is blocked by SCRUM-106",
+      "blocks SCRUM-109"
+    ],
+    "updated": "2026-12-01T00:06:00.351+0530"
+  },
+  {
+    "key": "SCRUM-109",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-21: QA, Security & Performance Testing",
+    "parent": null,
+    "labels": [
+      "qa",
+      "sdlc",
+      "security",
+      "testing"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-108",
+      "blocks SCRUM-110"
+    ],
+    "updated": "2026-12-01T00:06:01.007+0530"
+  },
+  {
+    "key": "SCRUM-110",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-22: UAT & Business Validation",
+    "parent": null,
+    "labels": [
+      "sdlc",
+      "uat"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-109",
+      "blocks SCRUM-111"
+    ],
+    "updated": "2026-12-01T00:06:01.716+0530"
+  },
+  {
+    "key": "SCRUM-111",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-23: DevOps & Deployment",
+    "parent": null,
+    "labels": [
+      "deployment",
+      "devops",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-110",
+      "blocks SCRUM-112"
+    ],
+    "updated": "2026-12-01T00:06:02.294+0530"
+  },
+  {
+    "key": "SCRUM-112",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-24: Production Go-Live",
+    "parent": null,
+    "labels": [
+      "production",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-111",
+      "blocks SCRUM-113"
+    ],
+    "updated": "2026-12-01T00:06:02.876+0530"
+  },
+  {
+    "key": "SCRUM-113",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-25: Hypercare & Post-Production",
+    "parent": null,
+    "labels": [
+      "production",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-112",
+      "blocks SCRUM-114"
+    ],
+    "updated": "2026-12-01T00:06:03.555+0530"
+  },
+  {
+    "key": "SCRUM-114",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-26: Documentation & Knowledge Transfer",
+    "parent": null,
+    "labels": [
+      "documentation",
+      "sdlc"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-113"
+    ],
+    "updated": "2026-12-01T00:06:03.583+0530"
+  },
+  {
+    "key": "SCRUM-115",
+    "type": "Task",
+    "status": "Done",
+    "summary": "Set up .NET 8 modular monolith with 20 brick modules",
+    "parent": "SCRUM-97",
+    "labels": [
+      "architecture",
+      "backend"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:21.122+0530"
+  },
+  {
+    "key": "SCRUM-116",
+    "type": "Task",
+    "status": "Done",
+    "summary": "Add MCP server exposing every brick as tools",
+    "parent": "SCRUM-97",
+    "labels": [
+      "api",
+      "backend"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:23.350+0530"
+  },
+  {
+    "key": "SCRUM-117",
+    "type": "Task",
+    "status": "Done",
+    "summary": "Scaffold Public, Data Entry and Metadata portals (Expo web + mobile)",
+    "parent": "SCRUM-97",
+    "labels": [
+      "frontend"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:25.444+0530"
+  },
+  {
+    "key": "SCRUM-118",
+    "type": "Task",
+    "status": "In Progress",
+    "summary": "Draft brick requirements (REQUIREMENTS.md) from Confluence",
+    "parent": "SCRUM-91",
+    "labels": [
+      "requirements"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:28.401+0530"
+  },
+  {
+    "key": "SCRUM-119",
+    "type": "Task",
+    "status": "Done",
+    "summary": "Set up Jira and Confluence sync tooling (jira/ folder)",
+    "parent": "SCRUM-92",
+    "labels": [
+      "documentation",
+      "planning"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T00:06:30.562+0530"
+  }
+]

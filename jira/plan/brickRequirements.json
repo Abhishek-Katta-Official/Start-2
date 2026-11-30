@@ -1,0 +1,605 @@
+[
+  {
+    "folder": "01.Identity", "title": "Identity", "group": "Identity & Member", "schema": "identity", "sdlcEpic": "EPIC-09: Authentication & Authorization",
+    "mvp": "Registration, phone OTP, login, JWT + refresh, password reset, roles. MFA, social login and device management in V1.",
+    "purpose": "Answer \"who is this person and how are they allowed to access the platform?\". Identity owns users, credentials, sessions, roles and permissions. A User is not a Member: one user can act as a Member, Matchmaker, Branch Admin or System Admin.",
+    "actors": [["Guest", "Registers and verifies phone/email"], ["Member / Premium Member", "Signs in, manages sessions and devices"], ["Matchmaker, Branch Admin, Support Agent, Finance", "Staff sign-in with tenant-scoped roles"], ["Super Admin", "Manages roles and permissions"]],
+    "portals": { "public": "Register, sign in, OTP, reset password, manage devices", "dataEntry": "Staff sign in", "metadata": "Roles, permissions and permission matrix" },
+    "stories": [
+      { "text": "As a guest, I want to register with my mobile number so that I can create a profile.", "priority": "P0" },
+      { "text": "As a member, I want to sign in with a password or OTP so that I can use the platform on any device.", "priority": "P0" },
+      { "text": "As a member, I want to reset my password through OTP so that I can recover my account.", "priority": "P1" },
+      { "text": "As a member, I want to see and sign out of my active devices so that my account stays secure.", "priority": "P2" },
+      { "text": "As a super admin, I want to assign roles and permissions so that staff only reach the features their role allows.", "priority": "P1" }
+    ],
+    "acceptance": [
+      { "story": "US-01-01 Register with mobile number", "scenarios": [
+        ["a guest enters a valid mobile number", "they request an OTP", "a 6-digit OTP is sent and expires after 5 minutes"],
+        ["a guest enters the correct OTP", "they submit it", "the user is created with a verified phone and signed in"],
+        ["a mobile number already has an account", "a guest tries to register with it", "registration is refused and sign-in is offered"]
+      ] },
+      { "story": "US-01-02 Sign in", "scenarios": [
+        ["a user enters wrong credentials 5 times", "they try again", "the account is locked for 15 minutes and the attempt is logged"]
+      ] }
+    ],
+    "functional": [
+      "Register with mobile number (primary) or email; verify by OTP.",
+      "Sign in with password or OTP; Google and Apple sign-in in V1.",
+      "Issue short-lived JWT access tokens and rotating refresh tokens; revoke on sign-out and password change.",
+      "MFA (TOTP or OTP) for staff roles; optional for members.",
+      "Session and device management: list, rename and revoke sessions.",
+      "Roles: Guest, Member, Premium Member, Matchmaker, Branch Admin, Super Admin, Support Agent, Finance.",
+      "RBAC plus policy-based and resource-ownership authorization; permissions grouped in a permission matrix.",
+      "Record every sign-in attempt (success and failure) with IP and device."
+    ],
+    "rules": [
+      "One user per verified mobile number.",
+      "User is separate from Member, Matchmaker and Admin records; a user can hold several of these roles.",
+      "Staff roles always carry a tenant and, where relevant, a branch.",
+      "Authorization never relies on role-name checks in code; use permissions and policies.",
+      "Passwords are hashed (ASP.NET Core Identity defaults); OTPs are rate-limited."
+    ],
+    "aggregate": "User",
+    "entities": [["User", "identity.users"], ["UserCredential", "identity.user_credentials"], ["UserContact", "identity.user_contacts"], ["UserSession", "identity.user_sessions"], ["RefreshToken", "identity.refresh_tokens"], ["Role, Permission", "identity.roles, identity.permissions"], ["UserRole, RolePermission, UserPermission", "identity.user_roles, identity.role_permissions, identity.user_permissions"], ["LoginAttempt", "identity.login_attempts"], ["MfaConfiguration", "identity.mfa_configurations"], ["VerificationCode", "identity.verification_codes"]],
+    "states": "Registered -> PhoneVerified -> Active -> Locked / Suspended / Deactivated",
+    "events": { "publishes": ["UserRegistered", "UserVerified", "UserSignedIn", "UserLocked"], "consumes": [] },
+    "nonFunctional": ["OTP valid 5 minutes, max 3 resends per 15 minutes.", "Access token lifetime 15 minutes; refresh token 30 days with rotation."],
+    "jiraStoryGroups": [{ "title": "Related Profile stories (phone/email verification)", "prefix": "PF-11-0" }],
+    "questions": ["Which social sign-in providers at launch?", "Is MFA mandatory for Matchmaker and Branch Admin roles?", "Should family members (father, mother, guardian) get their own logins with limited permissions?"],
+    "sources": ["360449", "1278137", "1278162", "491521"]
+  },
+  {
+    "folder": "02.Member", "title": "Member", "group": "Identity & Member", "schema": "member", "sdlcEpic": "EPIC-11: Member Profile Management",
+    "mvp": "Member record, profile ownership, membership status, single tenant membership. Multi-bureau membership in V1.",
+    "purpose": "The Member is the central business aggregate: the candidate looking for a partner. It links a user to profiles, preferences, verification, subscriptions and bureau memberships, and keeps the member lifecycle.",
+    "actors": [["Candidate", "The person looking for a partner"], ["Parent / family member", "Creates or manages the profile on the candidate's behalf"], ["Matchmaker", "Creates and manages clients in the assisted path"], ["Branch Admin", "Manages members of the branch"]],
+    "portals": { "public": "Own account, pause, mark as married, delete request", "dataEntry": "Register walk-in clients, change status, assign branch", "metadata": "Lifecycle reasons, member code format" },
+    "stories": [
+      { "text": "As a parent, I want to create a profile for my daughter so that I can search on her behalf.", "priority": "P0" },
+      { "text": "As a matchmaker, I want to register a walk-in client at my branch so that I can start assisted matchmaking.", "priority": "P0" },
+      { "text": "As a member, I want to pause my account so that I am hidden while I talk to someone.", "priority": "P2" },
+      { "text": "As a member, I want to mark myself as married so that my profile leaves search and matching.", "priority": "P2" }
+    ],
+    "acceptance": [
+      { "story": "US-02-01 Family creates a profile", "scenarios": [
+        ["a signed-in father chooses Profile For = Daughter", "he completes basic information", "a member is created with CreatedBy = father, Candidate = daughter and ProfileCreationMode = Family"],
+        ["a member is created", "it is saved", "it receives a public MemberCode such as MBR-HYD-000123 and never exposes its internal id"]
+      ] }
+    ],
+    "functional": [
+      "Create a member linked to a user, with Profile For (Myself, Son, Daughter, Brother, Sister, Relative, Client, Other).",
+      "Record profile ownership: CreatedBy, OwnedBy, Candidate and ManagedBy (e.g. father creates, candidate owns, matchmaker manages).",
+      "Record ProfileCreationMode: Self, Family, Matchmaker, Admin.",
+      "Generate a public MemberCode per tenant and branch.",
+      "Keep User, Member, Profile, Membership and Verification statuses as separate fields.",
+      "Link a member to tenants through MemberTenant (membership status, source, joined date, branch, assigned matchmaker, visibility).",
+      "Pause, resume, mark as married (optional success story) and request deletion.",
+      "Deletion is a deactivation plus a separate anonymization workflow for legal erasure."
+    ],
+    "rules": [
+      "UNIQUE(UserId) for the candidate's own member record.",
+      "Paused, married, suspended and deleted members are hidden from search, matching and recommendations.",
+      "Only the owner, the manager and staff of the same tenant can change a member's status.",
+      "Never trust a tenantId sent by the client."
+    ],
+    "aggregate": "Member",
+    "entities": [["Member", "member.members"], ["MemberTenant", "member.member_tenants"], ["MemberOwnership", "member.member_ownerships"]],
+    "states": "Registered -> ProfileIncomplete -> ProfileComplete -> VerificationPending -> Verified -> Active -> Suspended / Deactivated / Married",
+    "events": { "publishes": ["MemberRegistered", "MemberStatusChanged", "MemberMarried"], "consumes": ["UserRegistered", "VerificationApproved"] },
+    "nonFunctional": ["Status changes are audited with the reason and actor."],
+    "jiraEpics": ["SCRUM-9"],
+    "jiraStoryGroups": [{ "title": "Related Profile stories (profile for, deactivation)", "prefix": "PF-02-01" }, { "title": "Deactivation", "prefix": "PF-12-07" }],
+    "questions": ["Option A (one tenant per member) or Option B (multiple tenant memberships, recommended)?", "Can a member move from one bureau to another?", "Can a member use the digital platform and a bureau at the same time?", "Should a marriage outcome be recorded?"],
+    "sources": ["1278137", "1278162", "2588673"]
+  },
+  {
+    "folder": "03.Profile", "title": "Profile", "group": "Identity & Member", "schema": "profile", "sdlcEpic": "EPIC-11: Member Profile Management",
+    "mvp": "10-step wizard, drafts, completion %, photos, submit, verification, admin approval, duplicate detection, audit (Jira PF-01 to PF-14).",
+    "purpose": "Collect a complete, structured matrimonial profile through a 10-step wizard, created by the member, family or bureau staff, saved as drafts, validated, verified and approved before it becomes searchable. Profile quality drives search, matching and assisted matchmaking.",
+    "actors": [["Member", "Creates and manages own profile"], ["Parent / family member", "Creates or manages the profile for the candidate"], ["Matchmaker", "Creates or updates profiles for clients"], ["Bureau Admin", "Reviews and approves profiles"], ["Verification Staff", "Verifies information and documents"], ["Super Admin", "Configures sections, fields and completion rules"]],
+    "portals": { "public": "Profile wizard, photos, privacy, preview and submit", "dataEntry": "Bureau-assisted profile entry, document upload, review and approval queue", "metadata": "Wizard sections, field lists, mandatory fields, completion weights, master data" },
+    "stories": [
+      { "text": "As a member, I want to complete my profile step by step and save drafts so that I can finish over several sessions.", "priority": "P0" },
+      { "text": "As a member, I want to upload photos and set each photo's visibility so that I control who sees them.", "priority": "P0" },
+      { "text": "As a member, I want to see my completion percentage and missing sections so that I know what to finish.", "priority": "P1" },
+      { "text": "As a bureau admin, I want to review, approve, reject or suspend profiles so that only genuine profiles are published.", "priority": "P0" },
+      { "text": "As a matchmaker, I want possible duplicate profiles flagged before I create one so that the database stays clean.", "priority": "P1" }
+    ],
+    "acceptance": [
+      { "story": "US-03-01 Wizard and drafts", "scenarios": [
+        ["a member completed steps 1 to 4 and closed the browser", "they sign in again", "the wizard resumes at step 5 with steps 1 to 4 filled"],
+        ["a member is on any step", "they press Save Draft", "the step is saved without mandatory-field validation for later steps"]
+      ] },
+      { "story": "US-03-04 Approval", "scenarios": [
+        ["a profile has no approved photo", "an admin tries to publish it", "publishing is refused (BR-03-02)"],
+        ["an admin rejects a profile with a reason", "the member opens it", "they see the reason and can edit and resubmit"]
+      ] }
+    ],
+    "functional": [
+      "Wizard steps: 1 Basic, 2 Personal, 3 Family, 4 Education & Career, 5 Lifestyle, 6 Religion & Horoscope, 7 Partner Preferences, 8 Contact & Privacy, 9 Photos & Documents, 10 Review & Submit; move back and forward freely.",
+      "Basic (mandatory): Profile For, First Name, Last Name, Gender, Date of Birth, Marital Status; Middle Name optional.",
+      "Personal: Height, Physical Status (Normal, Physically Challenged, Prefer Not to Say), Mother Tongue, Languages Known, Country, State, City mandatory; Weight, Body Type, Complexion, Native Place optional.",
+      "Family: father, mother (name, occupation, company, location), multiple siblings, Family Type, Family Values, Family Status (internal classification for premium bureaus).",
+      "Education (multiple records) and career: employment status, occupation, title, company, industry, location, experience, work mode (Office, Hybrid, Remote).",
+      "Income with visibility: Exact, Range (0-5, 5-10, 10-15, 15-25, 25-50, 50+ LPA) or Not Disclosed.",
+      "Lifestyle: diet, smoking, drinking, exercise; hobbies from a master list plus custom entries.",
+      "Religion: religion, community, sub-community, caste, sub-caste. Horoscope (configurable per tenant): birth date, time and place, Nakshatra, Rashi, Gothram, Manglik; document upload (PDF, JPG, PNG) stored in Blob Storage.",
+      "Photos: profile, gallery, family and additional photos; validate format, size, dimensions and quality; per-photo visibility.",
+      "Profile completion % from configurable weights: Basic 15, Personal 10, Family 15, Education 10, Career 15, Lifestyle 10, Religion/Horoscope 10, Preferences 10, Photos 5.",
+      "Submit for verification; admin review screen with approve, reject (with reason), suspend, publish and deactivate.",
+      "Duplicate detection on name, date of birth, phone and email, with an authorized override.",
+      "Audit history of every field and status change, including matchmaker changes."
+    ],
+    "rules": [
+      "BR-001: A profile cannot be published until all mandatory fields are complete.",
+      "BR-002: At least one approved profile photo is required before publishing.",
+      "BR-003: The mobile number must be verified before submission.",
+      "BR-004: A normal member cannot permanently delete a profile; use deactivation.",
+      "BR-005: Sensitive fields follow the profile's privacy settings.",
+      "BR-006: Admin and matchmaker changes are recorded in the audit history.",
+      "BR-007: A rejected profile can be edited and resubmitted.",
+      "BR-008: Only approved profiles appear in search and matching.",
+      "BR-009: Draft profiles never appear in public search.",
+      "BR-010: A suspended profile disappears from matching immediately.",
+      "The full address is never shown to other members; only city and state."
+    ],
+    "aggregate": "Profile",
+    "entities": [["MemberProfile", "profile.member_profiles"], ["PersonalDetails, PhysicalDetails", "profile.member_personal_details, profile.member_physical_details"], ["Family, FamilyMember", "profile.member_families, profile.member_family_members"], ["Education, Certification", "profile.member_educations, profile.member_certifications"], ["Employment, ProfessionalDetails", "profile.member_employments, profile.member_professional_details"], ["Lifestyle, ProfileInterest", "profile.member_lifestyle_details, profile.member_interests"], ["Horoscope", "profile.member_horoscopes"], ["Photo, ProfileDocument", "profile.member_photos, profile.member_documents"], ["ProfileAuditEntry", "profile.profile_audit_history"]],
+    "states": "Draft -> Incomplete -> Submitted -> UnderReview -> VerificationPending -> Verified -> Approved -> Published -> Active\nAny -> Rejected (editable, resubmit) | Suspended | Deactivated | Archived",
+    "extra": [{ "title": "Privacy visibility levels", "lines": ["Public, Registered Members, Verified Members, Shortlisted Members, Accepted Connections, Matchmaker Only, Private. Defaults: phone and email Private, income Accepted Connections, horoscope After Interest Accepted."] }],
+    "events": { "publishes": ["MemberProfileCompleted", "ProfileSubmitted", "MemberProfileVerified", "ProfilePublished", "ProfileSuspended"], "consumes": ["VerificationApproved", "VerificationRejected"] },
+    "nonFunctional": ["Profile page loads under 2 s on 4G.", "Photos resized and compressed on upload; files kept outside the database."],
+    "jiraEpics": ["SCRUM-9"],
+    "questions": ["Maximum photos per plan?", "Is horoscope mandatory for particular tenants or communities?", "Which fields can a family manager edit versus only the candidate?", "Is Family Status shown to members or kept internal?"],
+    "sources": ["2588673", "2719746", "1278162"]
+  },
+  {
+    "folder": "04.Preferences", "title": "Preferences", "group": "Identity & Member", "schema": "preference", "sdlcEpic": "EPIC-12: Search & Preferences",
+    "mvp": "All preference groups with priority; hard filters feed Matching.",
+    "purpose": "Capture what partner the member is looking for. Preferences set search defaults and drive the Matching Engine through priorities: Must Have (hard filter), Important and Preferred (scored).",
+    "actors": [["Member", "Sets own preferences"], ["Matchmaker", "Records the family's preferences"]],
+    "portals": { "public": "Partner preferences step and edit screen", "dataEntry": "Preferences for assisted members", "metadata": "Preference fields, value lists, default priorities" },
+    "stories": [
+      { "text": "As a member, I want to set age, height, location, education, career, income, religion, lifestyle and marital-status preferences so that I see relevant matches.", "priority": "P0" },
+      { "text": "As a member, I want to mark each preference as Must Have, Important or Preferred so that matching respects what matters most.", "priority": "P0" },
+      { "text": "As a member, I want to update my preferences at any time so that recommendations stay relevant.", "priority": "P1" }
+    ],
+    "acceptance": [
+      { "story": "US-04-02 Preference priority", "scenarios": [
+        ["a member marks Age 27-32 as Must Have", "matching runs", "no candidate outside 27-32 is recommended"],
+        ["a member marks Location Hyderabad as Important", "matching runs", "candidates outside Hyderabad can appear but with a lower score"]
+      ] }
+    ],
+    "functional": [
+      "Ranges: age, height, income.",
+      "Lists: countries, states, cities; education; occupation and industry; religion, community, caste, sub-caste; diet, smoking, drinking; marital status (Never Married, Divorced, Widowed, Separated, Any).",
+      "Family and horoscope preferences (optional, tenant-configurable).",
+      "Priority per preference: Must Have, Important, Preferred.",
+      "Suggest defaults from the member's own profile.",
+      "Raise an event when preferences change so recommendations refresh."
+    ],
+    "rules": ["Store preferences relationally, not as one JSON document; JSONB only for controlled extension attributes.", "Values must come from master data.", "Must Have preferences exclude; Important and Preferred only change the score."],
+    "aggregate": "MemberPreferences",
+    "entities": [["MemberPreferences", "preference.member_preferences"], ["AgePreference", "preference.age_preferences"], ["LocationPreference", "preference.location_preferences"], ["EducationPreference, CareerPreference, IncomePreference", "preference.education_preferences, preference.career_preferences, preference.income_preferences"], ["LifestylePreference, FamilyPreference", "preference.lifestyle_preferences, preference.family_preferences"], ["ReligiousPreference, HoroscopePreference", "preference.religious_preferences, preference.horoscope_preferences"]],
+    "events": { "publishes": ["PreferencesChanged"], "consumes": ["ProfilePublished"] },
+    "nonFunctional": ["Recommendations refresh within 15 minutes of a change."],
+    "jiraEpics": ["SCRUM-9"],
+    "jiraStoryGroups": [{ "title": "Profile wizard preference stories", "prefix": "PF-06-" }],
+    "questions": ["Can a member keep several preference sets?", "Should premium members get stricter Must Have enforcement?"],
+    "sources": ["2588673", "1278162"]
+  },
+  {
+    "folder": "05.Search", "title": "Search", "group": "Discovery & Matching", "schema": "search", "sdlcEpic": "EPIC-12: Search & Preferences",
+    "mvp": "Basic and advanced search, filters, sorting, pagination, saved searches on PostgreSQL.",
+    "purpose": "Let a member (or matchmaker) explicitly ask \"find profiles that satisfy these filters\". Search is not Matching: Matching asks \"which profiles are most compatible?\".",
+    "actors": [["Guest", "Limited preview"], ["Member / Premium Member", "Search and saved searches within plan limits"], ["Matchmaker", "Searches the tenant database including hidden fields"]],
+    "portals": { "public": "Search, filters, saved searches", "dataEntry": "Matchmaker database search", "metadata": "Available filters per plan and guest visibility" },
+    "stories": [
+      { "text": "As a member, I want to filter by age, community, location, education and income so that I find suitable profiles.", "priority": "P0" },
+      { "text": "As a member, I want to save a search and get alerts for new results so that I don't repeat it.", "priority": "P2" },
+      { "text": "As a matchmaker, I want to search all clients of my bureau so that I can shortlist candidates for families.", "priority": "P1" },
+      { "text": "As a guest, I want to browse a limited preview so that I can decide to register.", "priority": "P2" }
+    ],
+    "acceptance": [
+      { "story": "US-05-01 Filtered search", "scenarios": [
+        ["a member applies filters", "results load", "only Published, Active, non-blocked profiles matching every filter are shown, sorted and paged"],
+        ["a Free member uses an advanced filter", "they apply it", "they are asked to upgrade (ADVANCED_SEARCH feature gate)"]
+      ] }
+    ],
+    "functional": [
+      "Basic search (gender, age, religion, location) and advanced search (all profile attributes).",
+      "Sort by relevance, newest, last active; stable paging.",
+      "Search by MemberCode.",
+      "Saved searches with optional alerts; search history.",
+      "Matchmaker tenant-wide search including members hidden from public search.",
+      "Start on PostgreSQL (indexes, full-text); add a search projection and OpenSearch only when scale requires it."
+    ],
+    "rules": ["Results exclude blocked, paused, married, suspended, draft and unapproved profiles.", "Results respect privacy settings and plan feature gates.", "Guests see blurred photos and no contact details."],
+    "aggregate": "SavedSearch",
+    "entities": [["SavedSearch", "search.saved_searches"], ["SearchHistory", "search.search_history"], ["MemberSearchPreference", "search.member_search_preferences"]],
+    "events": { "publishes": ["SavedSearchMatched"], "consumes": ["ProfilePublished", "MemberStatusChanged", "MemberBlocked"] },
+    "nonFunctional": ["Search P95 under 1 s.", "Indexes on gender, date of birth, tenant, status and location."],
+    "questions": ["Which filters are free versus paid?", "When should OpenSearch be introduced (profile count threshold)?"],
+    "sources": ["1278137", "1278162"]
+  },
+  {
+    "folder": "06.Matching", "title": "Matching Engine", "group": "Discovery & Matching", "schema": "matching", "sdlcEpic": "EPIC-13: Matching Engine",
+    "mvp": "Hard rules, weighted scoring, recommendations, matchmaker overrides. Horoscope matching and explanations in V1.",
+    "purpose": "Find the most compatible profiles: eligibility filter, hard rules, weighted compatibility scoring, optional horoscope match and matchmaker overrides, producing explained recommendations.",
+    "actors": [["Member", "Receives recommendations"], ["Matchmaker", "Overrides and curates matches"], ["Super Admin", "Tunes weights and rule sets"], ["System", "Scheduled recalculation"]],
+    "portals": { "public": "Recommendations with score and reasons", "dataEntry": "Review, override and send curated matches", "metadata": "Rule sets and scoring weights" },
+    "stories": [
+      { "text": "As a member, I want daily recommendations that fit my preferences so that I don't have to search manually.", "priority": "P0" },
+      { "text": "As a member, I want to see why a profile was recommended so that I trust the suggestions.", "priority": "P2" },
+      { "text": "As a matchmaker, I want to add or remove candidates with a note so that my judgement is applied.", "priority": "P1" },
+      { "text": "As a super admin, I want to change scoring weights without a release so that we can tune matching.", "priority": "P1" }
+    ],
+    "acceptance": [
+      { "story": "US-06-01 Recommendations", "scenarios": [
+        ["two members fail each other's Must Have rules", "matching runs", "neither is recommended to the other"],
+        ["weights are Age 15, Location 15, Education 10, Career 15, Income 10, Lifestyle 10, Family 10, Preferences 10, Horoscope 5", "a candidate matches age, location and career only", "the score is 45"]
+      ] }
+    ],
+    "functional": [
+      "Pipeline: Candidate -> Eligibility filter -> Hard rules (age, gender, marital status, location, membership/visibility) -> Compatibility scoring -> Weighted score -> Recommendation.",
+      "Scoring dimensions: education, career, income, lifestyle, family, preferences, horoscope.",
+      "Weights and rule sets are configuration (Metadata portal), never hard-coded.",
+      "Two-way matching: both members' Must Have rules apply.",
+      "Horoscope compatibility when both members opted in and the tenant enables it.",
+      "Matchmaker overrides (add or remove) with notes, visible only within the tenant.",
+      "Match explanation listing matched and missed criteria.",
+      "Recalculate on schedule (Hangfire) and on PreferencesChanged / ProfileUpdated."
+    ],
+    "rules": ["Never recommend blocked, paused, married, suspended or deleted members.", "Never re-recommend a profile the member rejected.", "Scoring is deterministic and unit-tested."],
+    "aggregate": "MatchRecommendation",
+    "entities": [["MatchRuleSet, MatchRule", "matching.match_rule_sets, matching.match_rules"], ["MatchCandidate", "matching.match_candidates"], ["MatchScore", "matching.match_scores"], ["MatchRecommendation", "matching.match_recommendations"], ["MatchExplanation", "matching.match_explanations"], ["MatchOverride", "matching.match_overrides"], ["MatchEvaluation", "matching.match_evaluations"]],
+    "states": "Candidate -> Evaluated -> Eligible -> Scored -> Recommended -> Viewed -> Shortlisted -> InterestSent -> Connected\nAlso: Rejected, Expired, Blocked, Hidden, Withdrawn",
+    "events": { "publishes": ["MatchRecommendationCreated"], "consumes": ["PreferencesChanged", "ProfilePublished", "MemberStatusChanged", "MemberBlocked"] },
+    "nonFunctional": ["Full recalculation completes overnight.", "Single member recalculation under 5 s."],
+    "questions": ["Horoscope method (e.g. guna milan) and minimum score?", "Recommendations per day per plan?", "Can Bureau A members be recommended to Bureau B members (cross-tenant matching)?", "Should premium members get higher ranking?"],
+    "sources": ["1278137", "1278162", "491521"]
+  },
+  {
+    "folder": "07.Interest", "title": "Interest", "group": "Engagement", "schema": "engagement", "sdlcEpic": "EPIC-15: Communication",
+    "mvp": "Send, accept, reject, withdraw, expire with daily limits.",
+    "purpose": "Represent \"I am interested in this member\". An accepted interest connects two members and unlocks chat and the next steps.",
+    "actors": [["Member", "Sends and responds to interests"], ["Matchmaker", "Sends interests for assisted members"]],
+    "portals": { "public": "Send, accept, reject, withdraw", "dataEntry": "Interests for assisted members", "metadata": "Expiry period and daily limits per plan" },
+    "stories": [
+      { "text": "As a member, I want to send an interest with a short message so that the other person knows I'm interested.", "priority": "P0" },
+      { "text": "As a member, I want to accept or reject interests so that I control who can contact me.", "priority": "P0" },
+      { "text": "As a member, I want unanswered interests to expire so that my inbox stays clean.", "priority": "P2" }
+    ],
+    "acceptance": [
+      { "story": "US-07-01 Send interest", "scenarios": [
+        ["a member already has an active interest to the same person", "they send another", "it is refused as a duplicate"],
+        ["the receiver has blocked the sender", "the sender sends an interest", "it is refused without revealing the block"],
+        ["a Basic member reached the daily limit", "they send another", "they are asked to upgrade"]
+      ] }
+    ],
+    "functional": ["Send with optional message.", "Accept, reject, withdraw.", "Expire pending interests after a configurable number of days.", "Daily limit per plan.", "Accepted interest creates a connection and enables chat."],
+    "rules": ["No interest to self.", "No duplicate active interest: UNIQUE(SenderMemberId, ReceiverMemberId, Active).", "No interest to or from a blocked member.", "Respect privacy rules that prohibit contact."],
+    "aggregate": "Interest",
+    "entities": [["Interest", "engagement.interests"]],
+    "states": "Sent -> Accepted -> Connected\nSent -> Rejected | Withdrawn | Expired",
+    "events": { "publishes": ["InterestSent", "InterestAccepted", "InterestRejected", "InterestExpired"], "consumes": ["MemberBlocked", "MemberStatusChanged"] },
+    "nonFunctional": ["Receiver notified within 1 minute."],
+    "questions": ["Default expiry period?", "Cooling-off period before re-sending after a rejection?"],
+    "sources": ["1278162"]
+  },
+  {
+    "folder": "08.Shortlist", "title": "Shortlist", "group": "Engagement", "schema": "engagement", "sdlcEpic": "EPIC-15: Communication",
+    "mvp": "Add, remove, private notes.",
+    "purpose": "Let members privately save and organise candidates to decide later.",
+    "actors": [["Member", "Shortlists profiles"], ["Matchmaker", "Shortlists for families"]],
+    "portals": { "public": "Shortlist and notes", "dataEntry": "Shortlists for assisted members", "metadata": "Shortlist size per plan" },
+    "stories": [
+      { "text": "As a member, I want to shortlist a profile with one tap so that I can come back to it.", "priority": "P1" },
+      { "text": "As a member, I want to categorise shortlisted candidates and add private notes so that I can compare them.", "priority": "P2" }
+    ],
+    "acceptance": [
+      { "story": "US-08-01 Shortlist", "scenarios": [
+        ["a member shortlists a profile", "it is saved", "the other member is not notified"],
+        ["a shortlisted member marries or is deleted", "the shortlist loads", "the entry is removed"]
+      ] }
+    ],
+    "functional": ["Add and remove.", "Categories and private notes.", "Maximum size per plan.", "Clean up entries when the other member leaves."],
+    "rules": ["Shortlists are private unless the business enables \"who shortlisted me\".", "UNIQUE(MemberId, ShortlistedMemberId)."],
+    "aggregate": "Shortlist",
+    "entities": [["ShortlistEntry", "engagement.shortlists"]],
+    "events": { "publishes": ["ShortlistCreated"], "consumes": ["MemberStatusChanged"] },
+    "nonFunctional": ["Optimistic UI; add/remove feels instant."],
+    "questions": ["Should \"who shortlisted me\" be a paid feature?"],
+    "sources": ["1278137", "1278162"]
+  },
+  {
+    "folder": "09.Chat", "title": "Chat", "group": "Engagement", "schema": "communication", "sdlcEpic": "EPIC-15: Communication",
+    "mvp": "One-to-one text chat with read receipts. Attachments and presence in V1.",
+    "purpose": "Real-time conversations between connected members. Chat is a separate technical subsystem (SignalR) because real-time traffic scales differently from REST.",
+    "actors": [["Member", "Chats with connections"], ["Moderator", "Reviews reported conversations"]],
+    "portals": { "public": "Conversations", "dataEntry": "Moderation of reported messages", "metadata": "Chat availability per plan, moderation rules" },
+    "stories": [
+      { "text": "As a member, I want to chat in real time with someone who accepted my interest.", "priority": "P0" },
+      { "text": "As a member, I want read and typing indicators so that I know the other person is engaged.", "priority": "P2" },
+      { "text": "As a member, I want to report a message so that abuse is handled.", "priority": "P1" }
+    ],
+    "acceptance": [
+      { "story": "US-09-01 Chat gating", "scenarios": [
+        ["the interest is accepted, the plan has CHAT_ENABLED, privacy allows it, there is no block and no moderation restriction", "a member opens chat", "the conversation is created"],
+        ["any of those conditions fails", "a member opens chat", "chat is refused with the reason (for example upgrade required)"]
+      ] }
+    ],
+    "functional": ["Conversations, participants, messages, attachments, read receipts, typing status, presence.", "Mask phone numbers and emails in messages until contact unlock.", "Push notification when offline.", "Report message; block ends the conversation."],
+    "rules": ["UNIQUE(ConversationId, MemberId) for participants.", "Chat requires: accepted interest + subscription permission + privacy permission + no block + no moderation restriction."],
+    "aggregate": "Conversation",
+    "entities": [["Conversation", "communication.conversations"], ["ConversationParticipant", "communication.conversation_participants"], ["Message", "communication.messages"], ["MessageAttachment", "communication.message_attachments"], ["MessageReadReceipt", "communication.message_reads"], ["UserPresence", "communication.user_presence"]],
+    "states": "Created -> Active -> Paused -> Blocked -> Closed",
+    "events": { "publishes": ["ConversationCreated", "MessageSent"], "consumes": ["InterestAccepted", "MemberBlocked", "SubscriptionExpired"] },
+    "nonFunctional": ["Delivery under 1 s when both are online.", "Message retention period configurable."],
+    "questions": ["Photo or voice messages?", "Message retention period?"],
+    "sources": ["1278137", "1278162"]
+  },
+  {
+    "folder": "10.Tenant", "title": "Tenant", "group": "Bureau Network", "schema": "tenant", "sdlcEpic": "EPIC-10: Multi-Tenant & Branch Management",
+    "mvp": "Platform and bureau tenants, settings, branding, isolation via TenantId and EF Core global query filters.",
+    "purpose": "A tenant is a marriage bureau, franchise or partner company on the platform (or the platform itself for direct B2C). Tenants have their own staff, settings, branding and plans, and their data is isolated.",
+    "actors": [["Super Admin", "Onboards, approves and suspends tenants"], ["Tenant Admin", "Manages own settings and branding"]],
+    "portals": { "public": "Bureau branding on assisted pages", "dataEntry": "Tenant admin settings", "metadata": "Tenant onboarding, approval, suspension" },
+    "stories": [
+      { "text": "As a super admin, I want to onboard and approve a bureau so that it can operate on the platform.", "priority": "P0" },
+      { "text": "As a tenant admin, I want my logo and colours on my members' pages.", "priority": "P2" },
+      { "text": "As a super admin, I want to suspend a tenant that breaks the rules.", "priority": "P1" }
+    ],
+    "acceptance": [
+      { "story": "Tenant isolation", "scenarios": [
+        ["a Bureau A staff user is signed in", "they call any API with Bureau B's tenantId", "the server ignores it and uses the tenant from their identity"],
+        ["a tenant is suspended", "its staff try to sign in", "sign-in is refused"]
+      ] }
+    ],
+    "functional": ["Tenant types: Platform, Bureau, Franchise, Partner.", "Create, approve, activate, suspend, close.", "Settings, branding and custom domains.", "Tenant users and tenant-specific plans.", "Resolve tenant from the authenticated identity (and domain); apply EF Core global query filters."],
+    "rules": ["Every tenant-owned record carries TenantId; global records use TenantId = NULL.", "Never trust a tenantId from the client.", "UNIQUE(TenantCode).", "Start with shared database, shared schema and TenantId; database-per-tenant only for enterprise tenants later."],
+    "aggregate": "Tenant",
+    "entities": [["Tenant", "tenant.tenants"], ["TenantSetting", "tenant.tenant_settings"], ["TenantDomain", "tenant.tenant_domains"], ["TenantUser", "tenant.tenant_users"]],
+    "states": "Draft -> PendingApproval -> Active -> Suspended -> Closed",
+    "events": { "publishes": ["TenantApproved", "TenantSuspended"], "consumes": [] },
+    "nonFunctional": ["Automated tests prove no cross-tenant data access."],
+    "questions": ["Is the business B2C, B2B bureau SaaS, or both?", "Should plans be global, tenant-specific or both?", "How are bureaus charged: SaaS fee, commission, subscription or a mix?"],
+    "sources": ["1278137", "1278162"]
+  },
+  {
+    "folder": "11.Branch", "title": "Branch", "group": "Bureau Network", "schema": "tenant", "sdlcEpic": "EPIC-10: Multi-Tenant & Branch Management",
+    "mvp": "Branches with staff and members; branch finder.",
+    "purpose": "Physical branches of a tenant (e.g. Hyderabad, Karimnagar, Warangal, Bengaluru) with their own manager, matchmakers, support and finance staff, local configuration, plans, branding, leads and members.",
+    "actors": [["Member", "Chooses a branch in the assisted path"], ["Tenant Admin", "Creates branches"], ["Branch Manager", "Runs the branch"]],
+    "portals": { "public": "Find and choose a branch", "dataEntry": "Branch management, staff", "metadata": "Branch approval and local configuration" },
+    "stories": [
+      { "text": "As a member, I want to find a branch near me so that I can get assisted matchmaking.", "priority": "P1" },
+      { "text": "As a tenant admin, I want to add a branch with address, hours and staff.", "priority": "P0" }
+    ],
+    "acceptance": [
+      { "story": "Branch finder", "scenarios": [["a member allows location access", "they open the branch finder", "active branches are listed by distance"]] }
+    ],
+    "functional": ["Create and edit branches: address, geo-location, contact, hours.", "Assign manager, matchmakers, support and finance staff.", "Local plans, configuration and branding.", "Deactivate a branch and move its members and leads."],
+    "rules": ["A branch belongs to one tenant.", "UNIQUE(TenantId, BranchCode)."],
+    "aggregate": "Branch",
+    "entities": [["Branch", "tenant.branches"], ["BranchStaff", "tenant.branch_staff"]],
+    "events": { "publishes": ["BranchDeactivated"], "consumes": ["TenantSuspended"] },
+    "nonFunctional": ["Branch finder works with a typed city when location is denied."],
+    "questions": ["Will pricing differ by city or branch?", "Online booking of branch visits?"],
+    "sources": ["1278137", "1278162"]
+  },
+  {
+    "folder": "12.Matchmaker", "title": "Matchmaker", "group": "Bureau Network", "schema": "crm", "sdlcEpic": "EPIC-16: CRM & Matchmaker Operations",
+    "mvp": "Matchmaker profiles, assignment, workspace, recommendations, notes.",
+    "purpose": "The matchmaker is a first-class business role that turns the product into a marriage bureau platform: reviewing profiles, selecting candidates, recommending matches and coordinating families and meetings.",
+    "actors": [["Matchmaker", "Works assigned members"], ["Branch Manager", "Assigns members and monitors workload"]],
+    "portals": { "public": "Member sees assigned matchmaker", "dataEntry": "Matchmaker workspace", "metadata": "Workload limits" },
+    "stories": [
+      { "text": "As a branch manager, I want to assign members to matchmakers so that every client has an owner.", "priority": "P0" },
+      { "text": "As a matchmaker, I want a workspace of my members and next actions so that nothing is missed.", "priority": "P0" },
+      { "text": "As a matchmaker, I want to recommend a match to a family with a note.", "priority": "P1" }
+    ],
+    "acceptance": [
+      { "story": "Assignment", "scenarios": [["a matchmaker is at the workload limit", "a manager assigns another member", "a warning is shown and the override is audited"]] }
+    ],
+    "functional": ["Matchmaker records linked to user, tenant and branch.", "Assignment: profile review, candidate selection, recommendation, family coordination, follow-up, meeting coordination.", "Notes, tasks and follow-ups per member.", "Matchmaker recommendations (feeding Matching overrides).", "Performance metrics for Reporting."],
+    "rules": ["A matchmaker only sees members of their tenant.", "All matchmaker profile edits are audited."],
+    "aggregate": "MatchmakerAssignment",
+    "entities": [["Matchmaker", "crm.matchmakers"], ["MatchmakerAssignment", "crm.matchmaker_assignments"], ["MatchmakerNote", "crm.matchmaker_notes"], ["MatchmakerTask", "crm.matchmaker_tasks"], ["MatchmakerFollowUp", "crm.matchmaker_followups"], ["MatchmakerRecommendation", "crm.matchmaker_recommendations"]],
+    "events": { "publishes": ["MatchmakerAssigned"], "consumes": ["MemberRegistered", "LeadConverted"] },
+    "nonFunctional": ["Workspace usable on a tablet at the branch."],
+    "jiraStoryGroups": [{ "title": "Matchmaker profile audit", "prefix": "PF-14-04" }],
+    "questions": ["One active matchmaker, or primary + backup + branch supervisor?", "Are matchmakers paid commission on subscriptions or marriages?", "Do concierge customers get a dedicated relationship manager?"],
+    "sources": ["1278137", "1278162"]
+  },
+  {
+    "folder": "13.Crm", "title": "CRM", "group": "Bureau Network", "schema": "crm", "sdlcEpic": "EPIC-16: CRM & Matchmaker Operations",
+    "mvp": "Leads, sources, assignment, follow-ups, notes, pipeline.",
+    "purpose": "Track assisted customers from first enquiry to conversion and retention: leads, sources, follow-ups, calls, notes, tasks, interactions and pipeline.",
+    "actors": [["Matchmaker", "Works leads"], ["Branch Manager", "Monitors pipeline"]],
+    "portals": { "public": "Enquiry form for the assisted path", "dataEntry": "Leads, follow-ups, calls, notes, pipeline", "metadata": "Lead sources and stages" },
+    "stories": [
+      { "text": "As a matchmaker, I want to record an enquiry and schedule a follow-up so that leads aren't lost.", "priority": "P0" },
+      { "text": "As a branch manager, I want to see the pipeline by stage so that I can forecast conversions.", "priority": "P1" }
+    ],
+    "acceptance": [
+      { "story": "Lead lifecycle", "scenarios": [["a lead is Qualified", "the matchmaker creates the member profile", "the lead moves to Profile Created and links to the member"], ["a follow-up is overdue", "the matchmaker opens the dashboard", "it appears at the top"]] }
+    ],
+    "functional": ["Leads with source, status, owner.", "Activities: calls, notes, tasks, follow-ups, interactions.", "Lead assignment to matchmakers.", "Convert lead to member.", "Pipeline and conversion reports."],
+    "rules": ["CRM data is tenant-private.", "Lost leads keep a reason."],
+    "aggregate": "Lead",
+    "entities": [["Lead", "crm.leads"], ["LeadSource", "crm.lead_sources"], ["LeadAssignment", "crm.lead_assignments"], ["CrmActivity", "crm.activities"], ["CrmNote, CrmTask, CrmFollowUp", "crm.notes, crm.tasks, crm.followups"], ["CrmInteraction", "crm.interactions"]],
+    "states": "New -> Contacted -> Qualified -> ProfileCreated -> SubscriptionOffered -> Subscribed -> Active -> Converted\nNew -> Contacted -> Lost",
+    "events": { "publishes": ["LeadConverted", "MeetingScheduled"], "consumes": ["SubscriptionActivated", "PaymentSucceeded"] },
+    "nonFunctional": ["Overdue follow-ups visible on the dashboard."],
+    "questions": ["Lead sources at launch?", "WhatsApp Business integration for follow-ups?"],
+    "sources": ["1278137", "1278162"]
+  },
+  {
+    "folder": "14.Subscription", "title": "Subscription", "group": "Commerce", "schema": "commerce", "sdlcEpic": "EPIC-17: Subscription & Payments",
+    "mvp": "Free, Basic, Premium plans with plan features and feature gates. Elite, Luxury, Ultra Luxury, add-ons and coupons in V1.",
+    "purpose": "Control commercial access. Plans are configuration: Plan -> PlanFeature -> Feature, never \"if plan == Premium\" in code.",
+    "actors": [["Member", "Buys and renews plans"], ["Super Admin / Finance", "Defines plans, prices, features, coupons"]],
+    "portals": { "public": "Compare and buy plans", "dataEntry": "Sell bureau service packages", "metadata": "Plans, features, add-ons, coupons" },
+    "stories": [
+      { "text": "As a member, I want to compare plans and upgrade so that I get more visibility and communication.", "priority": "P0" },
+      { "text": "As a super admin, I want to configure which features each plan unlocks so that pricing changes need no release.", "priority": "P0" },
+      { "text": "As a member, I want a reminder before my plan expires.", "priority": "P2" }
+    ],
+    "acceptance": [
+      { "story": "Feature gate", "scenarios": [["a member's plan lacks CONTACT_UNLOCK", "they unlock a contact", "they are shown the plans that include it"], ["PaymentSucceeded is received", "the subscription handler runs", "the subscription becomes Active and features are enabled"]] }
+    ],
+    "functional": ["Tiers (configurable): Free (explore), Basic (search + limited interests), Premium (visibility + communication), Elite (priority recommendations), Luxury (matchmaker assistance), Ultra Luxury (dedicated relationship manager).", "Features: CHAT_ENABLED, CONTACT_UNLOCK, ADVANCED_SEARCH, MATCHMAKER_ASSISTANCE, CONCIERGE_SERVICE, and limits (interests per day, contact unlocks, profile boosts).", "Add-ons, coupons and discounts.", "Feature-gate check used by every brick (cached).", "Renewal, expiry, cancellation, grace period."],
+    "rules": ["Every member has one active plan (Free by default) unless simultaneous subscriptions are allowed.", "Activation happens only through PaymentSucceeded events.", "Prices are configurable per tenant and branch if enabled."],
+    "aggregate": "Subscription",
+    "entities": [["Plan, PlanFeature", "commerce.plans, commerce.plan_features"], ["Subscription, SubscriptionFeature", "commerce.subscriptions, commerce.subscription_features"], ["Addon, SubscriptionAddon", "commerce.addons, commerce.subscription_addons"], ["Coupon, Discount", "commerce.coupons, commerce.discounts"]],
+    "states": "Pending -> Active -> Expiring -> Expired\nActive -> Cancelled",
+    "events": { "publishes": ["SubscriptionCreated", "SubscriptionActivated", "SubscriptionExpired"], "consumes": ["PaymentSucceeded", "PaymentRefunded"] },
+    "nonFunctional": ["Feature-gate checks cached in Redis, under 10 ms."],
+    "questions": ["What exactly distinguishes Premium, Elite, Luxury and Ultra Luxury?", "Prices and durations per tier?", "Auto-renewal?", "Should premium members get higher ranking?"],
+    "sources": ["1278137", "1278162", "360449"]
+  },
+  {
+    "folder": "15.Payment", "title": "Payment", "group": "Commerce", "schema": "payment", "sdlcEpic": "EPIC-17: Subscription & Payments",
+    "mvp": "Razorpay checkout, idempotent webhooks, invoices, refunds. Stripe and reconciliation dashboard in V1.",
+    "purpose": "Take money safely and separately from Subscription: orders, transactions, attempts, webhooks, refunds, invoices and reconciliation. Razorpay is the primary gateway behind a provider interface so Stripe can be added later.",
+    "actors": [["Member", "Pays"], ["Branch staff", "Records offline payments"], ["Finance", "Refunds and reconciliation"]],
+    "portals": { "public": "Checkout, history, invoices", "dataEntry": "Offline (cash/UPI at branch) payments", "metadata": "Gateway settings, refunds, reconciliation" },
+    "stories": [
+      { "text": "As a member, I want to pay by UPI, card or net banking so that I can upgrade instantly.", "priority": "P0" },
+      { "text": "As a member, I want a GST invoice for each payment.", "priority": "P1" },
+      { "text": "As finance, I want daily reconciliation against the gateway so that no payment is missed.", "priority": "P1" }
+    ],
+    "acceptance": [
+      { "story": "Idempotent webhook", "scenarios": [["the gateway sends the same payment.captured webhook twice", "both are processed", "only one transaction and one PaymentSucceeded event exist"], ["a webhook signature is invalid", "it is received", "it is rejected and logged"]] }
+    ],
+    "functional": ["Orders and order items for plans and add-ons.", "Gateway provider interface; Razorpay first, Stripe later.", "Payment attempts and transactions.", "Webhook verification, storage and idempotent handling.", "Invoices with tax details; refunds (full and partial).", "Offline payments with receipts.", "Daily reconciliation records."],
+    "rules": ["Never store card data.", "Payment never writes subscription tables; it raises events.", "Webhooks are idempotent and signature-verified."],
+    "aggregate": "Order / Payment",
+    "entities": [["Order, OrderItem", "payment.orders, payment.order_items"], ["Transaction", "payment.transactions"], ["PaymentAttempt", "payment.payment_attempts"], ["PaymentWebhook", "payment.payment_webhooks"], ["Refund", "payment.refunds"], ["Invoice", "payment.invoices"], ["ReconciliationRecord", "payment.reconciliation_records"]],
+    "states": "Created -> Initiated -> Pending -> Success | Failed | Cancelled\nSuccess -> Refunded",
+    "events": { "publishes": ["PaymentInitiated", "PaymentSucceeded", "PaymentFailed", "PaymentRefunded"], "consumes": [] },
+    "nonFunctional": ["PCI-DSS scope kept minimal.", "Indexes on OrderId, GatewayTransactionId, Status."],
+    "questions": ["Launch country and currencies (international later)?", "GST details for invoices?"],
+    "sources": ["1278137", "1278162", "491521"]
+  },
+  {
+    "folder": "16.Verification", "title": "Verification", "group": "Trust & Platform", "schema": "verification", "sdlcEpic": "EPIC-14: Profile Verification & Privacy",
+    "mvp": "Phone, email, photo and profile verification with checklist, remarks, history and badge. ID and professional verification in V1.",
+    "purpose": "Multi-level verification so members can trust each other: profile, email, phone, identity, photo, document and professional verification.",
+    "actors": [["Member", "Submits verifications"], ["Verification Staff / Matchmaker", "Reviews and decides"]],
+    "portals": { "public": "Submit, see badges", "dataEntry": "Verification queue, checklist, remarks", "metadata": "Required verifications per tenant" },
+    "stories": [
+      { "text": "As a member, I want to verify my phone and email so that my profile can be submitted.", "priority": "P0" },
+      { "text": "As verification staff, I want a checklist and remarks per profile so that reviews are consistent.", "priority": "P0" },
+      { "text": "As a member, I want a verified badge so that others trust my profile.", "priority": "P1" }
+    ],
+    "acceptance": [
+      { "story": "Review", "scenarios": [["a reviewer marks a document as Needs Information", "the member opens their profile", "they see what is needed and can resubmit"], ["a review decision is made", "it is saved", "it is added to verification history with reviewer and time"]] }
+    ],
+    "functional": ["Verification types: profile, email, phone, identity, photo, document, professional.", "Verification checklist per profile.", "Remarks, decision and history.", "Badges on the profile.", "Resubmission after rejection or Needs Information."],
+    "rules": ["Phone verification is required before profile submission.", "ID documents are visible only to verifiers and deleted after the retention period."],
+    "aggregate": "VerificationCase",
+    "entities": [["Verification", "verification.verifications"], ["VerificationRequest", "verification.verification_requests"], ["VerificationDocument", "verification.verification_documents"], ["VerificationReview", "verification.verification_reviews"], ["VerificationHistory", "verification.verification_history"]],
+    "states": "NotStarted -> Pending -> UnderReview -> Approved | Rejected | NeedsInformation\nRejected / NeedsInformation -> Resubmission -> Pending",
+    "events": { "publishes": ["VerificationSubmitted", "VerificationApproved", "VerificationRejected"], "consumes": ["ProfileSubmitted"] },
+    "nonFunctional": ["Documents encrypted in Blob Storage."],
+    "jiraStoryGroups": [{ "title": "Profile verification stories", "prefix": "PF-11-" }],
+    "questions": ["Accepted ID types?", "Third-party ID verification provider?"],
+    "sources": ["1278162", "2588673", "2719746"]
+  },
+  {
+    "folder": "17.PrivacySafety", "title": "Privacy & Safety", "group": "Trust & Platform", "schema": "privacy", "sdlcEpic": "EPIC-14: Profile Verification & Privacy",
+    "mvp": "Visibility settings, contact unlock, block, report, moderation queue, consent.",
+    "purpose": "Protect sensitive personal and family information. Visibility is decided by viewer + owner + relationship + subscription + privacy setting + verification + block status + tenant policy.",
+    "actors": [["Member", "Sets privacy, blocks, reports"], ["Moderator", "Handles reports"]],
+    "portals": { "public": "Privacy settings, block, report", "dataEntry": "Moderation queue", "metadata": "Privacy defaults, abuse categories, consent texts" },
+    "stories": [
+      { "text": "As a member, I want to choose who sees my photos, contact details, income and horoscope.", "priority": "P0" },
+      { "text": "As a member, I want to block someone so that they can never contact me.", "priority": "P0" },
+      { "text": "As a moderator, I want to review reports and warn, suspend or ban members.", "priority": "P1" }
+    ],
+    "acceptance": [
+      { "story": "Visibility", "scenarios": [["a member set photos to Accepted Connections", "a non-connected member views the profile", "photos are blurred"], ["a member blocks another", "either searches, matches or chats", "they no longer see each other anywhere"]] }
+    ],
+    "functional": ["Field and photo visibility levels: Public, Registered Members, Verified Members, Shortlisted Members, Accepted Connections, Matchmaker Only, Private.", "Contact unlock (plan feature + accepted interest).", "Block and unblock.", "Report profile or message with category; moderation cases with actions.", "Consent capture and withdrawal (DPDP).", "Data erasure / anonymization requests."],
+    "rules": ["Blocking is mutual and immediate across Search, Matching, Interest and Chat.", "Privacy is enforced on the server, never only in the UI.", "Soft delete is not legal erasure."],
+    "aggregate": "PrivacySettings",
+    "entities": [["PrivacySetting", "privacy.member_privacy_settings"], ["Consent", "privacy.consents"], ["Block", "privacy.blocks"], ["Report", "privacy.reports"], ["ModerationCase", "privacy.moderation_cases"], ["ContactUnlock", "privacy.contact_unlocks"], ["VisibilityRule", "privacy.visibility_rules"]],
+    "events": { "publishes": ["MemberBlocked", "MemberReported", "MemberSuspended"], "consumes": ["InterestAccepted", "SubscriptionActivated"] },
+    "nonFunctional": ["Reports acknowledged within 24 hours."],
+    "jiraStoryGroups": [{ "title": "Profile privacy stories", "prefix": "PF-07-0" }],
+    "questions": ["Contact details: always hidden until interest accepted + unlock, or different rules for Premium/Elite?", "Automatic suspension after N reports?"],
+    "sources": ["1278137", "1278162", "2588673"]
+  },
+  {
+    "folder": "18.Notification", "title": "Notification", "group": "Trust & Platform", "schema": "notification", "sdlcEpic": "EPIC-15: Communication",
+    "mvp": "In-app, email and SMS for OTP, interests, approvals and payments. WhatsApp and push in V1.",
+    "purpose": "One provider abstraction for email, SMS, push, in-app and WhatsApp, driven by domain events and member preferences.",
+    "actors": [["Member", "Receives notifications and sets preferences"], ["Super Admin", "Manages templates"], ["System", "Delivers with retries"]],
+    "portals": { "public": "Notification centre and preferences", "dataEntry": "Staff notifications", "metadata": "Templates, channels, languages" },
+    "stories": [
+      { "text": "As a member, I want to be notified when I receive or get a response to an interest.", "priority": "P0" },
+      { "text": "As a member, I want to choose which notifications I get on which channel.", "priority": "P1" },
+      { "text": "As a super admin, I want to edit templates without a release.", "priority": "P2" }
+    ],
+    "acceptance": [
+      { "story": "Delivery", "scenarios": [["InterestAccepted is raised", "the notification handler runs", "the member is notified on each channel they enabled"], ["an SMS provider call fails", "the job retries", "it retries with back-off and records each attempt"]] }
+    ],
+    "functional": ["Channels: email, SMS, push, in-app, WhatsApp.", "Templates with placeholders per language.", "Member notification preferences per event and channel.", "Background delivery with retries (Hangfire) and delivery attempts.", "In-app notification centre with read/unread."],
+    "rules": ["Respect opt-outs and quiet hours.", "Transactional messages (OTP, payment) bypass marketing opt-outs."],
+    "aggregate": "Notification",
+    "entities": [["Template", "notification.templates"], ["Notification", "notification.notifications"], ["NotificationPreference", "notification.notification_preferences"], ["DeliveryAttempt", "notification.delivery_attempts"], ["NotificationEvent", "notification.notification_events"]],
+    "events": { "publishes": [], "consumes": ["UserRegistered", "InterestSent", "InterestAccepted", "MessageSent", "MatchRecommendationCreated", "PaymentSucceeded", "SubscriptionExpired", "VerificationApproved", "VerificationRejected", "MeetingScheduled"] },
+    "nonFunctional": ["OTP delivered within 30 s."],
+    "questions": ["SMS and WhatsApp providers?", "Supported languages at launch?"],
+    "sources": ["1278162"]
+  },
+  {
+    "folder": "19.Admin", "title": "Administration", "group": "Trust & Platform", "schema": "admin", "sdlcEpic": "EPIC-18: Administration & Reporting",
+    "mvp": "Users, roles, permissions, verification queue, configuration, master data, feature flags, audit log.",
+    "purpose": "Back office for the platform team, delivered mainly through the Metadata Portal: users, roles, permissions, verification queue, tenants, branches, plans, payments, configuration, feature flags, master data (lookup values) and audit.",
+    "actors": [["Super Admin", "Configures the platform"], ["Support Agent", "Helps members"], ["Finance", "Payments and refunds"]],
+    "portals": { "public": "Not used", "dataEntry": "Support tools", "metadata": "Main home: configuration, master data, feature flags, roles, audit" },
+    "stories": [
+      { "text": "As a super admin, I want to manage master data (religions, castes, languages, education, occupations, locations) so that forms and filters stay consistent.", "priority": "P0" },
+      { "text": "As a super admin, I want feature flags so that features can be enabled per tenant without a release.", "priority": "P1" },
+      { "text": "As a super admin, I want an audit log of every administrative change.", "priority": "P0" }
+    ],
+    "acceptance": [
+      { "story": "Audit", "scenarios": [["a matchmaker changes a profile's visibility from Private to Members Only", "the change is saved", "an audit entry records actor, tenant, old and new value, IP, user agent and correlation id"]] }
+    ],
+    "functional": ["User, role and permission management (RBAC + policy-based).", "Configuration and feature flags (global and per tenant).", "Lookup values / master data.", "Verification queue access.", "Audit log search and export."],
+    "rules": ["Never check role names in code; use permissions and policies.", "Support agents cannot see ID documents or payment details.", "Audit log is append-only."],
+    "aggregate": "Configuration",
+    "entities": [["AdminUser", "admin.admin_users"], ["Configuration", "admin.configurations"], ["FeatureFlag", "admin.feature_flags"], ["LookupValue", "admin.lookup_values"], ["AuditLog", "audit.audit_logs"]],
+    "events": { "publishes": ["ConfigurationChanged", "FeatureFlagChanged"], "consumes": ["all auditable events"] },
+    "nonFunctional": ["Configuration changes take effect within 1 minute (cache invalidation)."],
+    "jiraStoryGroups": [{ "title": "Interest master data story", "prefix": "PF-05-03" }],
+    "questions": ["Audit log retention period?", "Who can approve tenant-level configuration?"],
+    "sources": ["1278137", "1278162"]
+  },
+  {
+    "folder": "20.Reporting", "title": "Reporting & Analytics", "group": "Trust & Platform", "schema": "analytics", "sdlcEpic": "EPIC-18: Administration & Reporting",
+    "mvp": "Operational reports (members, subscriptions, revenue, interests, verification, CRM). Analytics pipeline later.",
+    "purpose": "Operational reports and later analytics without overloading transactional tables: Transactional DB -> Events -> Analytics pipeline -> Reporting DB / warehouse -> Dashboards.",
+    "actors": [["Super Admin", "Platform dashboards"], ["Branch Admin", "Branch reports"], ["Finance", "Revenue reports"]],
+    "portals": { "public": "Not used", "dataEntry": "Branch and matchmaker reports", "metadata": "Platform dashboards and report definitions" },
+    "stories": [
+      { "text": "As a super admin, I want the funnel from registration to paid plan so that I can find drop-off.", "priority": "P1" },
+      { "text": "As a branch admin, I want matchmaker performance reports.", "priority": "P2" },
+      { "text": "As finance, I want revenue by plan, tenant and period, exportable to Excel.", "priority": "P1" }
+    ],
+    "acceptance": [
+      { "story": "Tenant scope", "scenarios": [["a branch admin opens a report", "it loads", "only their tenant's data is included and personal data is masked"]] }
+    ],
+    "functional": ["Reports: members, subscriptions, revenue, matches, interests, verification, CRM, audit.", "Dashboards for admin, branch, matchmaker and finance.", "Scheduled reports by email; CSV / Excel export.", "Reporting projections fed by domain events."],
+    "rules": ["Bureau users only see their tenant.", "Personal data aggregated or masked."],
+    "aggregate": "ReportDefinition",
+    "entities": [["ReportDefinition", "analytics.report_definitions"], ["ReportProjection", "analytics.*_projections"]],
+    "events": { "publishes": [], "consumes": ["all business events"] },
+    "nonFunctional": ["Reports run on projections or a read replica."],
+    "questions": ["Most important launch KPIs?", "Power BI (or similar) instead of in-app dashboards?"],
+    "sources": ["1278137", "1278162"]
+  }
+]

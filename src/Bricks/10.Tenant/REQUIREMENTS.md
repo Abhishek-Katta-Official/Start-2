@@ -1,72 +1,115 @@
 # Tenant - Requirements
 
 **Brick:** 10.Tenant (Bureau Network)
-**Status:** Draft, derived from the platform diagram. Review and correct before implementation.
-**Owner:** _TBD_
+**Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
+**Database schema:** `tenant`
+**MVP:** Platform and bureau tenants, settings, branding, isolation via TenantId and EF Core global query filters.
 **Last updated:** 2026-11-30
 
 ## 1. Purpose
 
-Represent each marriage bureau as an isolated tenant with its own settings and branding.
+A tenant is a marriage bureau, franchise or partner company on the platform (or the platform itself for direct B2C). Tenants have their own staff, settings, branding and plans, and their data is isolated.
 
 ## 2. Actors
 
-- Platform Admin
-- Bureau Admin
+| Actor | Responsibility |
+|----|----|
+| Super Admin | Onboards, approves and suspends tenants |
+| Tenant Admin | Manages own settings and branding |
 
 ## 3. Portal usage
 
 | Portal | Usage |
-|--------|-------|
+|----|----|
 | Public Portal | Bureau branding on assisted pages |
-| Data Entry Portal | Bureau admin manages own settings |
-| Metadata Portal | Onboard, approve, suspend tenants |
+| Data Entry Portal | Tenant admin settings |
+| Metadata Portal | Tenant onboarding, approval, suspension |
 
 ## 4. User stories
 
-| ID | Story |
-|----|-------|
-| US-10-01 | As a platform admin, I want to onboard a new bureau and approve it. |
-| US-10-02 | As a bureau admin, I want my logo and colours on my members' pages. |
-| US-10-03 | As a platform admin, I want to suspend a bureau that breaks the rules. |
+| ID | Story | Priority |
+|----|----|----|
+| US-10-01 | As a super admin, I want to onboard and approve a bureau so that it can operate on the platform. | P0 |
+| US-10-02 | As a tenant admin, I want my logo and colours on my members' pages. | P2 |
+| US-10-03 | As a super admin, I want to suspend a tenant that breaks the rules. | P1 |
 
-## 5. Functional requirements
+## 5. Acceptance criteria
+
+**Tenant isolation**
+
+- **Given** a Bureau A staff user is signed in **when** they call any API with Bureau B's tenantId **then** the server ignores it and uses the tenant from their identity.
+- **Given** a tenant is suspended **when** its staff try to sign in **then** sign-in is refused.
+
+## 6. Functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| FR-10-01 | Create, approve, suspend and close tenants. |
-| FR-10-02 | Tenant settings: name, logo, colours, contact details, commission plan. |
-| FR-10-03 | Resolve the tenant from the signed-in user's token (and optionally from a subdomain). |
-| FR-10-04 | Tenant isolation: tenant-scoped data is never visible to another tenant. |
+|----|----|
+| FR-10-01 | Tenant types: Platform, Bureau, Franchise, Partner. |
+| FR-10-02 | Create, approve, activate, suspend, close. |
+| FR-10-03 | Settings, branding and custom domains. |
+| FR-10-04 | Tenant users and tenant-specific plans. |
+| FR-10-05 | Resolve tenant from the authenticated identity (and domain); apply EF Core global query filters. |
 
-## 6. Business rules
+## 7. Business rules
 
 | ID | Rule |
-|----|------|
-| BR-10-01 | Every tenant-owned entity implements `ITenantScoped`. |
-| BR-10-02 | A suspended tenant's staff cannot sign in; its members stay visible on the public platform. |
+|----|----|
+| BR-10-01 | Every tenant-owned record carries TenantId; global records use TenantId = NULL. |
+| BR-10-02 | Never trust a tenantId from the client. |
+| BR-10-03 | UNIQUE(TenantCode). |
+| BR-10-04 | Start with shared database, shared schema and TenantId; database-per-tenant only for enterprise tenants later. |
 
-## 7. Non-functional requirements
+## 8. Domain model
+
+**Aggregate root:** Tenant
+
+| Entity | Table |
+|----|----|
+| Tenant | tenant.tenants |
+| TenantSetting | tenant.tenant_settings |
+| TenantDomain | tenant.tenant_domains |
+| TenantUser | tenant.tenant_users |
+
+### State machine
+
+```
+Draft -> PendingApproval -> Active -> Suspended -> Closed
+```
+
+## 9. Domain events
+
+| Direction | Events |
+|----|----|
+| Publishes | TenantApproved, TenantSuspended |
+| Consumes | None |
+
+## 10. Non-functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| NFR-10-01 | Tenant isolation covered by automated tests. |
-| NFR-10-02 | Works on mobile, tablet and laptop screens, as web and as Android / iOS apps. |
-| NFR-10-03 | Tenant isolation, audit logging and subscription feature gates apply to every operation. |
+|----|----|
+| NFR-10-01 | Automated tests prove no cross-tenant data access. |
+| NFR-10-02 | Availability 99.9% or better. |
+| NFR-10-03 | API P95 under 500 ms for normal operations; search P95 under 1 s. |
+| NFR-10-04 | Encryption in transit and at rest. |
+| NFR-10-05 | Tenant isolation is mandatory: tenant context comes from the authenticated identity, never from a client-supplied tenantId. |
+| NFR-10-06 | Every administrative and matchmaker action is audited (actor, tenant, action, entity, old and new value, IP, user agent, correlation id). |
+| NFR-10-07 | Privacy is member-controlled and enforced on the server. |
+| NFR-10-08 | DPDP Act (India) and applicable privacy obligations; soft delete is not legal erasure, so a separate anonymization workflow is required. |
+| NFR-10-09 | WCAG-oriented accessibility; OWASP-oriented security. |
+| NFR-10-10 | Logs, metrics and traces through OpenTelemetry. |
+| NFR-10-11 | Works on phone, tablet and laptop, in browsers and as Android / iOS apps. |
 
-## 8. Data
+## 11. Jira traceability
 
-- BureauTenant: Id, Name, Branding (JSONB), Status, ApprovedOn
+- SDLC epic: [SCRUM-99 EPIC-10: Multi-Tenant & Branch Management](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-99) (Idea)
 
-## 9. Integration events
+## 12. Open questions
 
-- Publishes `TenantApproved`, `TenantSuspended`.
+- [ ] Is the business B2C, B2B bureau SaaS, or both?
+- [ ] Should plans be global, tenant-specific or both?
+- [ ] How are bureaus charged: SaaS fee, commission, subscription or a mix?
 
-## 10. Acceptance criteria
+## 13. Sources
 
-_Add Given / When / Then scenarios per user story._
-
-## 11. Open questions
-
-- [ ] Subdomain per tenant or shared domain?
-- [ ] How are bureau commissions calculated?
+- [Planning Business Model flow PHASE: 1](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278137) (local copy: `jira/confluence/1278137-planning-business-model-flow-phase-1.md`)
+- [Planning Business Model flow PHASE: 2](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278162) (local copy: `jira/confluence/1278162-planning-business-model-flow-phase-2.md`)

@@ -1,76 +1,110 @@
 # Search - Requirements
 
 **Brick:** 05.Search (Discovery & Matching)
-**Status:** Draft, derived from the platform diagram. Review and correct before implementation.
-**Owner:** _TBD_
+**Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
+**Database schema:** `search`
+**MVP:** Basic and advanced search, filters, sorting, pagination, saved searches on PostgreSQL.
 **Last updated:** 2026-11-30
 
 ## 1. Purpose
 
-Let members search and filter profiles themselves, and let matchmakers search the bureau database.
+Let a member (or matchmaker) explicitly ask "find profiles that satisfy these filters". Search is not Matching: Matching asks "which profiles are most compatible?".
 
 ## 2. Actors
 
-- Member
-- Guest (limited)
-- Matchmaker
+| Actor | Responsibility |
+|----|----|
+| Guest | Limited preview |
+| Member / Premium Member | Search and saved searches within plan limits |
+| Matchmaker | Searches the tenant database including hidden fields |
 
 ## 3. Portal usage
 
 | Portal | Usage |
-|--------|-------|
-| Public Portal | Search and filter profiles, saved searches |
+|----|----|
+| Public Portal | Search, filters, saved searches |
 | Data Entry Portal | Matchmaker database search |
-| Metadata Portal | Configure filters and what guests can see |
+| Metadata Portal | Available filters per plan and guest visibility |
 
 ## 4. User stories
 
-| ID | Story |
-|----|-------|
-| US-05-01 | As a member, I want to filter profiles by age, community, location and education. |
-| US-05-02 | As a member, I want to save a search and be told when new profiles match it. |
-| US-05-03 | As a matchmaker, I want to search all members of my bureau, including private fields. |
-| US-05-04 | As a guest, I want to browse a limited preview before registering. |
+| ID | Story | Priority |
+|----|----|----|
+| US-05-01 | As a member, I want to filter by age, community, location, education and income so that I find suitable profiles. | P0 |
+| US-05-02 | As a member, I want to save a search and get alerts for new results so that I don't repeat it. | P2 |
+| US-05-03 | As a matchmaker, I want to search all clients of my bureau so that I can shortlist candidates for families. | P1 |
+| US-05-04 | As a guest, I want to browse a limited preview so that I can decide to register. | P2 |
 
-## 5. Functional requirements
+## 5. Acceptance criteria
+
+**US-05-01 Filtered search**
+
+- **Given** a member applies filters **when** results load **then** only Published, Active, non-blocked profiles matching every filter are shown, sorted and paged.
+- **Given** a Free member uses an advanced filter **when** they apply it **then** they are asked to upgrade (ADVANCED_SEARCH feature gate).
+
+## 6. Functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| FR-05-01 | Filter by any preference field; sort by newest, last active or match score. |
-| FR-05-02 | Search by profile id. |
-| FR-05-03 | Save searches and send alerts for new results. |
-| FR-05-04 | Matchmaker search across the tenant, including members who hid their profile from public search. |
-| FR-05-05 | Paging with stable ordering. |
+|----|----|
+| FR-05-01 | Basic search (gender, age, religion, location) and advanced search (all profile attributes). |
+| FR-05-02 | Sort by relevance, newest, last active; stable paging. |
+| FR-05-03 | Search by MemberCode. |
+| FR-05-04 | Saved searches with optional alerts; search history. |
+| FR-05-05 | Matchmaker tenant-wide search including members hidden from public search. |
+| FR-05-06 | Start on PostgreSQL (indexes, full-text); add a search projection and OpenSearch only when scale requires it. |
 
-## 6. Business rules
+## 7. Business rules
 
 | ID | Rule |
-|----|------|
-| BR-05-01 | Results exclude blocked, paused, married and deleted members. |
-| BR-05-02 | Results respect the searcher's plan limits (Subscription feature gates). |
+|----|----|
+| BR-05-01 | Results exclude blocked, paused, married, suspended, draft and unapproved profiles. |
+| BR-05-02 | Results respect privacy settings and plan feature gates. |
 | BR-05-03 | Guests see blurred photos and no contact details. |
 
-## 7. Non-functional requirements
+## 8. Domain model
+
+**Aggregate root:** SavedSearch
+
+| Entity | Table |
+|----|----|
+| SavedSearch | search.saved_searches |
+| SearchHistory | search.search_history |
+| MemberSearchPreference | search.member_search_preferences |
+
+## 9. Domain events
+
+| Direction | Events |
+|----|----|
+| Publishes | SavedSearchMatched |
+| Consumes | ProfilePublished, MemberStatusChanged, MemberBlocked |
+
+## 10. Non-functional requirements
 
 | ID | Requirement |
-|----|-------------|
-| NFR-05-01 | 95th percentile search response under 500 ms. |
-| NFR-05-02 | Indexes on common filter fields; consider a search engine later. |
-| NFR-05-03 | Works on mobile, tablet and laptop screens, as web and as Android / iOS apps. |
-| NFR-05-04 | Tenant isolation, audit logging and subscription feature gates apply to every operation. |
+|----|----|
+| NFR-05-01 | Search P95 under 1 s. |
+| NFR-05-02 | Indexes on gender, date of birth, tenant, status and location. |
+| NFR-05-03 | Availability 99.9% or better. |
+| NFR-05-04 | API P95 under 500 ms for normal operations; search P95 under 1 s. |
+| NFR-05-05 | Encryption in transit and at rest. |
+| NFR-05-06 | Tenant isolation is mandatory: tenant context comes from the authenticated identity, never from a client-supplied tenantId. |
+| NFR-05-07 | Every administrative and matchmaker action is audited (actor, tenant, action, entity, old and new value, IP, user agent, correlation id). |
+| NFR-05-08 | Privacy is member-controlled and enforced on the server. |
+| NFR-05-09 | DPDP Act (India) and applicable privacy obligations; soft delete is not legal erasure, so a separate anonymization workflow is required. |
+| NFR-05-10 | WCAG-oriented accessibility; OWASP-oriented security. |
+| NFR-05-11 | Logs, metrics and traces through OpenTelemetry. |
+| NFR-05-12 | Works on phone, tablet and laptop, in browsers and as Android / iOS apps. |
 
-## 8. Data
+## 11. Jira traceability
 
-- SavedSearch: Id, MemberId, Criteria (JSONB), AlertsEnabled, LastRunOn
+- SDLC epic: [SCRUM-100 EPIC-12: Search & Preferences](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-100) (Idea)
 
-## 9. Integration events
+## 12. Open questions
 
-- Consumes `ProfilePublished`, `MemberStatusChanged`, `MemberBlocked`.
+- [ ] Which filters are free versus paid?
+- [ ] When should OpenSearch be introduced (profile count threshold)?
 
-## 10. Acceptance criteria
+## 13. Sources
 
-_Add Given / When / Then scenarios per user story._
-
-## 11. Open questions
-
-- [ ] Is a dedicated search engine (e.g. Elasticsearch / OpenSearch) needed at launch?
+- [Planning Business Model flow PHASE: 1](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278137) (local copy: `jira/confluence/1278137-planning-business-model-flow-phase-1.md`)
+- [Planning Business Model flow PHASE: 2](https://kattaabhishekofficial.atlassian.net/wiki/spaces/~7120209e95b6eea08241dca145306728421e97/pages/1278162) (local copy: `jira/confluence/1278162-planning-business-model-flow-phase-2.md`)

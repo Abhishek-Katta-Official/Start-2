@@ -10,6 +10,12 @@
     "public": "npm run web --workspace public-portal",
     "data-entry": "npm run web --workspace data-entry-portal",
     "metadata": "npm run web --workspace metadata-portal",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "jira:pull": "node --env-file=jira/.env jira/scripts/pullJira.mjs",
+    "jira:confluence": "node --env-file=jira/.env jira/scripts/pullConfluence.mjs",
+    "jira:requirements": "node jira/scripts/generateRequirements.mjs",
+    "jira:epics": "node --env-file=jira/.env jira/scripts/syncSdlcEpics.mjs",
+    "jira:log-work": "node --env-file=jira/.env jira/scripts/logCompletedWork.mjs",
+    "jira:move": "node --env-file=jira/.env jira/scripts/moveEpicStories.mjs"
   }
 }
