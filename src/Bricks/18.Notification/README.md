@@ -9,6 +9,8 @@
 
 Email, SMS, WhatsApp and in-app notifications; templates and delivery via background jobs (Hangfire).
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

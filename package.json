@@ -1,0 +1,15 @@
+{
+  "name": "matrimony",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "public": "npm run web --workspace public-portal",
+    "data-entry": "npm run web --workspace data-entry-portal",
+    "metadata": "npm run web --workspace metadata-portal",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

@@ -9,6 +9,8 @@
 
 Send, accept, decline and expire interests between members. Gates chat and contact unlock.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

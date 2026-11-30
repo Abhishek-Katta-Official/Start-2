@@ -9,6 +9,8 @@
 
 Real-time chat between members with accepted interests (SignalR), message history and moderation hooks.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

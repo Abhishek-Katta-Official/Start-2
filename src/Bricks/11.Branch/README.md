@@ -9,6 +9,8 @@
 
 Physical/local branches of a bureau tenant that members choose in the assisted path.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

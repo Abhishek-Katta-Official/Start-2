@@ -9,6 +9,8 @@
 
 Checkout, payment gateway integration (Razorpay / Stripe), invoices, refunds and webhooks.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

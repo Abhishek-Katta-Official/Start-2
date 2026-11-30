@@ -9,6 +9,8 @@
 
 Matchmaker staff: assignment to branches and members, profile verification and curated match suggestions.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

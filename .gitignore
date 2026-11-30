@@ -4,3 +4,8 @@ obj/
 *.user
 *.suo
 appsettings.*.local.json
+node_modules/
+.expo/
+dist/
+web-build/
+*.tsbuildinfo

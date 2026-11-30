@@ -9,6 +9,8 @@
 
 Members shortlist (favourite) profiles for later action.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

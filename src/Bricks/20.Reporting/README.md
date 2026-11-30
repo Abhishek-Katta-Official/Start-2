@@ -9,6 +9,8 @@
 
 Reporting and analytics: funnels, conversions, matchmaker performance and audit log queries.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

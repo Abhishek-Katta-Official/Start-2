@@ -9,6 +9,8 @@
 
 Marriage bureau tenants: onboarding, settings, branding and tenant isolation/resolution.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

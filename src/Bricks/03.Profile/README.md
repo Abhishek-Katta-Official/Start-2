@@ -9,6 +9,8 @@
 
 Biodata: personal, family, education, career, lifestyle, photos and horoscope details (flexible fields stored as PostgreSQL JSONB).
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

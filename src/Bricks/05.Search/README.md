@@ -9,6 +9,8 @@
 
 Self-service search and filter over profiles, saved searches, and the matchmaker's database search for the assisted path.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

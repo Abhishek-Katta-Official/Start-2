@@ -9,6 +9,8 @@
 
 Phone OTP, photo and government ID verification; verified badges.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

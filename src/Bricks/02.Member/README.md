@@ -9,6 +9,8 @@
 
 The member account record: lifecycle status (active, paused, married, deleted), ownership (self, parent, sibling) and tenant affiliation.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

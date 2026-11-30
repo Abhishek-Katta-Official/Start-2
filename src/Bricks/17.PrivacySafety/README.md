@@ -9,6 +9,8 @@
 
 Photo/contact visibility rules, block and report, contact unlock policy and abuse handling.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

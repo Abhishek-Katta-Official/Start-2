@@ -9,6 +9,8 @@
 
 Bureau CRM: leads, follow-ups, notes, meetings and family discussion tracking for assisted members.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

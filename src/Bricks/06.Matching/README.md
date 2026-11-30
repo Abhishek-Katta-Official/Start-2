@@ -9,6 +9,8 @@
 
 Match Engine: hard filters, compatibility score, horoscope match and matchmaker override. Produces personalized recommendations.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

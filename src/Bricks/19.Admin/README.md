@@ -9,6 +9,8 @@
 
 Platform back-office: user moderation, plan management, tenant approval and configuration.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

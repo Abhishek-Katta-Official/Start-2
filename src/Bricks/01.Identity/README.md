@@ -9,6 +9,8 @@
 
 Registration, login, JWT issuance, roles (Member, Matchmaker, Admin), password reset and external logins.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

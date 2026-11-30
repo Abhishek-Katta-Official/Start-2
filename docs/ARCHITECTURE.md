@@ -53,9 +53,10 @@ Entity names never repeat the brick name (e.g. `MemberProfile`, not `Profile`). 
 ## 3. System Architecture (Layered View)
 
 ```
-Browser / Mobile (Member, Matchmaker, Admin)          AI agents (Claude, etc.)
+Web browsers, Android, iOS (phone / tablet / laptop)  AI agents (Claude, etc.)
         |                                                     |
-React + TypeScript (React Query, MUI)                        |
+Public Portal | Data Entry Portal | Metadata Portal          |
+(Expo: React Native + react-native-web, Expo Router)         |
         |                                                     |
 Matrimony.Api  (REST + JWT + Tenant Resolution)       Matrimony.Mcp  (Streamable HTTP /mcp)
         |                                                     |
@@ -92,7 +93,33 @@ Both `Api` and `Mcp` call the same `BusinessLogicServices` interfaces, so REST a
 
 Repositories are in-memory for now (`InMemory<Entity>Repository`). Replace them with EF Core / PostgreSQL implementations in each Infrastructure project.
 
-## 5. Solution layout
+## 5. Frontend portals
+
+Three Expo universal apps in an npm workspace. Each one runs in web browsers on laptops, tablets and phones, and as installable Android and iOS apps, from a single codebase.
+
+| Portal | Folder | Users | Screens |
+|--------|--------|-------|---------|
+| Public Portal | `apps/public-portal` | Guests and members | Discover, Matches, Interests, Chat, Profile |
+| Data Entry Portal | `apps/data-entry-portal` | Matchmakers and bureau staff | Dashboard, Members, Profiles, Verification, Leads |
+| Metadata Portal | `apps/metadata-portal` | Platform admins | Overview, Master Data, Plans, Portal Settings, Tenants |
+
+The Metadata Portal controls the other two: master data (lookup lists for forms and filters), plans and feature gates, portal branding and enabled features, and tenants.
+
+| Package | Purpose |
+|---------|---------|
+| `packages/config` (`@matrimony/config`) | Colors, breakpoints, spacing and layout tokens |
+| `packages/ui` (`@matrimony/ui`) | Responsive components shared by all portals |
+| `packages/api-client` (`@matrimony/api-client`) | Typed client for `Matrimony.Api` plus React Query hooks |
+
+Responsive layout comes from `useDeviceClass()`:
+
+| Device class | Width | Navigation |
+|--------------|-------|------------|
+| `mobile` | < 768 px | Bottom tab bar |
+| `tablet` | 768-1023 px | Header links |
+| `laptop` | >= 1024 px | Sidebar |
+
+## 6. Solution layout
 
 ```
 Matrimony.sln
@@ -112,14 +139,24 @@ src/
       Matrimony.Identity.Api/
       Matrimony.Identity.Mcp/
       README.md
+      REQUIREMENTS.md
     02.Member/ ... 20.Reporting/
+apps/
+  public-portal/
+  data-entry-portal/
+  metadata-portal/
+packages/
+  config/
+  ui/
+  api-client/
 docs/
   ARCHITECTURE.md
+package.json                     npm workspaces root
 ```
 
-In the `.sln`, solution folders follow the groups (*1. Identity & Member* to *6. Trust & Platform*), with one subfolder per brick.
+In the `.sln`, solution folders mirror the disk (`src/Bricks/NN.<Brick>`), and each brick folder shows its `README.md` and `REQUIREMENTS.md`. The frontend lives outside the `.sln`; open the repo folder in VS Code or Visual Studio's "Open Folder" to work on it.
 
-## 6. Rules
+## 7. Rules
 
 1. A brick never references another brick. Cross-brick communication goes through contracts or integration events.
 2. Each brick owns its own PostgreSQL schema.

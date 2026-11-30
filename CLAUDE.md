@@ -10,7 +10,7 @@ Premium Matrimony + Marriage Bureau Platform. It supports two matchmaking paths:
 
 - Backend: .NET 8 (ASP.NET Core minimal APIs), modular monolith
 - AI access: MCP server using the official MCP C# SDK (version set once as `McpSdkVersion` in `Directory.Build.props`)
-- Frontend (planned): React + TypeScript, React Query, MUI
+- Frontend: Expo SDK 58 (React 19, React Native 0.88, Expo Router, react-native-web), TypeScript, TanStack React Query, npm workspaces. Each portal runs on web (laptop, tablet, phone browsers), Android and iOS from one codebase.
 - Data: PostgreSQL (JSONB), Redis
 - Supporting: SignalR, Hangfire, Azure Blob Storage, Razorpay / Stripe, Email / SMS / WhatsApp
 
@@ -20,7 +20,7 @@ Premium Matrimony + Marriage Bureau Platform. It supports two matchmaking paths:
 - `src/BuildingBlocks/Matrimony.SharedKernel/`: `Entity`, `IDomainEvent`, `ITenantScoped`
 - `src/Host/Matrimony.Api/`: REST host, references every brick's `.Api` project
 - `src/Host/Matrimony.Mcp/`: MCP host (Streamable HTTP at `/mcp`), references every brick's `.Mcp` project
-- `src/Bricks/NN.<Brick>/`: one folder per product brick (20 total), each containing 7 projects and a `README.md`:
+- `src/Bricks/NN.<Brick>/`: one folder per product brick (20 total), each containing 7 projects, a `README.md` and a `REQUIREMENTS.md`:
 
 | Project | Folders | References |
 |---------|---------|------------|
@@ -34,11 +34,32 @@ Premium Matrimony + Marriage Bureau Platform. It supports two matchmaking paths:
 
 The Api and Mcp projects both call the same BusinessLogicServices interfaces. Business logic lives only in BusinessLogicServices and Domain, never in endpoints or tools.
 
+`REQUIREMENTS.md` in each brick folder is the source of truth for what the brick must do. Read it before changing a brick, and update it when requirements change.
+
+### Frontend (npm workspaces at the repo root)
+
+- `apps/public-portal/`: members and guests (discover, matches, interests, chat, profile)
+- `apps/data-entry-portal/`: matchmakers and bureau staff entering and verifying member data
+- `apps/metadata-portal/`: platform admins controlling both portals (master data, plans, feature gates, portal settings, tenants)
+- `packages/config/` (`@matrimony/config`): colors, breakpoints, spacing, layout tokens
+- `packages/ui/` (`@matrimony/ui`): responsive shared components (`NavigationShell`, `ScreenContainer`, `ResponsiveGrid`, `InfoCard`, `BrickStatisticsCard`) and `useDeviceClass`
+- `packages/api-client/` (`@matrimony/api-client`): typed client for `Matrimony.Api` and React Query hooks
+
+Each app: `src/app/` holds Expo Router screens (`_layout.tsx` wraps them in `NavigationShell`), `src/constants/` holds the API base URL, navigation items and query client. Packages ship TypeScript source (`"main": "src/index.ts"`); Metro and `tsc` consume it directly.
+
+Responsive rule: `useDeviceClass()` returns `mobile` (< 768 px, bottom tab bar), `tablet` (768-1023 px, top links) or `laptop` (>= 1024 px, sidebar). Never hard-code widths in screens; use the shared components.
+
 ## Commands
 
-- Build: `dotnet build Matrimony.sln`
-- Run API: `dotnet run --project src/Host/Matrimony.Api` (Swagger at `/swagger`)
+- Build backend: `dotnet build Matrimony.sln`
+- Run API: `dotnet run --project src/Host/Matrimony.Api` (`http://localhost:5001`, Swagger at `/swagger`)
 - Run MCP server: `dotnet run --project src/Host/Matrimony.Mcp` (`http://localhost:5002/mcp`)
+- Install frontend: `npm install` (repo root)
+- Run a portal in the browser: `npm run public`, `npm run data-entry`, `npm run metadata` (repo root)
+- Run a portal on a device: `npm run android` / `npm run ios` inside `apps/<portal>`
+- Typecheck all portals: `npm run typecheck` (repo root)
+- Check Expo health: `npx expo-doctor` inside `apps/<portal>`
+- Add a frontend dependency: `npx expo install <package>` inside `apps/<portal>` (never plain `npm install`, so versions match the Expo SDK)
 
 ## Coding Rules
 
@@ -56,12 +77,21 @@ The Api and Mcp projects both call the same BusinessLogicServices interfaces. Bu
 - Each brick owns its own PostgreSQL schema. Tenant-owned entities implement `ITenantScoped`.
 - REST routes: `/api/<route>`. MCP tool names: `<brick>_<verb>` in snake_case (e.g. `profile_find`), with `ReadOnly = true` on tools that don't change data.
 
+### Frontend rules
+
+- The same rules apply to TypeScript: one exported component, hook, type or interface per file, no comments, and the same naming parts of speech.
+- Components and types are PascalCase nouns (`NavigationShell`, `InfoCardProps`); hooks start with `use` (`useDeviceClass`); functions are camelCase verbs (`createBrickClient`, `requestJson`).
+- Component props types live in their own file under `types/` (`<Component>Props.ts`).
+- Screens use `@matrimony/ui` components and `@matrimony/config` tokens; no raw colors or breakpoints in app code.
+- API calls go through `@matrimony/api-client`; never call `fetch` directly from screens.
+
 ## Adding a brick
 
-1. Create `src/Bricks/NN.<Brick>/` with the 7 projects above and a `README.md`.
+1. Create `src/Bricks/NN.<Brick>/` with the 7 projects above, a `README.md` and a `REQUIREMENTS.md`.
 2. Add `<Brick>BusinessLogicRegistration`, `<Brick>InfrastructureRegistration`, `<Brick>ApiRegistration`, `<Brick>Endpoints`, `<Brick>McpRegistration` and `<Brick>Tools`.
 3. Reference `.Api` from `Matrimony.Api.csproj` and `.Mcp` from `Matrimony.Mcp.csproj`, then call `Add<Brick>Api()` / `Map<Brick>Endpoints()` and `Add<Brick>Mcp()` / `Add<Brick>Tools()` in each `Program.cs`.
-4. Add all 7 projects to `Matrimony.sln` under the group's solution folder.
+4. Add all 7 projects to `Matrimony.sln` under `src/Bricks/NN.<Brick>`, and add `README.md` and `REQUIREMENTS.md` as solution items of that folder.
+5. Add the route to `BrickRoute` in `packages/api-client`.
 
 ## Rules for Claude
 
@@ -75,3 +105,5 @@ The Api and Mcp projects both call the same BusinessLogicServices interfaces. Bu
 
 - Repositories are in-memory (`InMemory<Entity>Repository`) until EF Core / PostgreSQL is added.
 - The MCP server has no authentication or tenant resolution yet; keep it on localhost.
+- In Development the API serves plain HTTP on port 5001 and allows CORS from the Expo web dev servers (`Cors:PortalOrigins` in `appsettings.Development.json`, ports 8081-8083).
+- Portals read the API address from `EXPO_PUBLIC_API_URL` (default `http://localhost:5001`). Phones and emulators need the computer's LAN address instead of `localhost`.

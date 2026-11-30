@@ -9,6 +9,8 @@
 
 Partner preferences: age, height, religion/caste, location, education, income. Feeds hard filters in the Matching Engine.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

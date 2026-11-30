@@ -9,6 +9,8 @@
 
 Plans (Free to Luxury) and bureau service subscriptions; feature gates enforced across every brick.
 
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ## Projects
 
 | Project | Contains | References |

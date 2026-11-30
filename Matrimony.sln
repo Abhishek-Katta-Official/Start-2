@@ -10,6 +10,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01.Identity", "01.Identity", "{7C06D4A1-275B-5B6E-45CB-DD384C96CFC1}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\01.Identity\README.md = src\Bricks\01.Identity\README.md
+		src\Bricks\01.Identity\REQUIREMENTS.md = src\Bricks\01.Identity\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Identity.Api", "src\Bricks\01.Identity\Matrimony.Identity.Api\Matrimony.Identity.Api.csproj", "{6B8CB300-39A8-4322-ADC3-053D6AB2A451}"
@@ -33,6 +34,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "02.Member", "02.Member", "{28014B54-F897-D75B-C954-605B3ED08FF0}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\02.Member\README.md = src\Bricks\02.Member\README.md
+		src\Bricks\02.Member\REQUIREMENTS.md = src\Bricks\02.Member\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Member.Api", "src\Bricks\02.Member\Matrimony.Member.Api\Matrimony.Member.Api.csproj", "{ED75B8C1-03E6-4D4C-9E30-95D87FD73E33}"
@@ -52,6 +54,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "03.Profile", "03.Profile", "{640FEC6F-85EE-D74F-0371-D4D110CFC469}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\03.Profile\README.md = src\Bricks\03.Profile\README.md
+		src\Bricks\03.Profile\REQUIREMENTS.md = src\Bricks\03.Profile\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Profile.Api", "src\Bricks\03.Profile\Matrimony.Profile.Api\Matrimony.Profile.Api.csproj", "{DEBDD9A3-68DE-4DA0-A6F4-EDE3B75D107C}"
@@ -71,6 +74,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "04.Preferences", "04.Preferences", "{7FEF49E6-1791-9B53-32E0-F9DB40765532}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\04.Preferences\README.md = src\Bricks\04.Preferences\README.md
+		src\Bricks\04.Preferences\REQUIREMENTS.md = src\Bricks\04.Preferences\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Preferences.Api", "src\Bricks\04.Preferences\Matrimony.Preferences.Api\Matrimony.Preferences.Api.csproj", "{206B31C6-F14B-4DF1-B7B6-CB21146EA57B}"
@@ -90,6 +94,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "05.Search", "05.Search", "{99C5DAB1-F9DE-AAA5-3017-B61D5A842ABA}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\05.Search\README.md = src\Bricks\05.Search\README.md
+		src\Bricks\05.Search\REQUIREMENTS.md = src\Bricks\05.Search\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Search.Api", "src\Bricks\05.Search\Matrimony.Search.Api\Matrimony.Search.Api.csproj", "{4E2A47A6-8D5B-46E9-8D5C-42906FCF756A}"
@@ -109,6 +114,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "06.Matching", "06.Matching", "{AA82BB9B-BEF2-F31D-7164-98784E179782}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\06.Matching\README.md = src\Bricks\06.Matching\README.md
+		src\Bricks\06.Matching\REQUIREMENTS.md = src\Bricks\06.Matching\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Matching.Api", "src\Bricks\06.Matching\Matrimony.Matching.Api\Matrimony.Matching.Api.csproj", "{835D675F-60B1-47B3-A249-1AA400481744}"
@@ -128,6 +134,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "07.Interest", "07.Interest", "{A6D68AAA-A764-4A46-C221-76891A545FCB}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\07.Interest\README.md = src\Bricks\07.Interest\README.md
+		src\Bricks\07.Interest\REQUIREMENTS.md = src\Bricks\07.Interest\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Interest.Api", "src\Bricks\07.Interest\Matrimony.Interest.Api\Matrimony.Interest.Api.csproj", "{D491DD5C-3E87-4E3F-88FE-6B2D18A96BB4}"
@@ -147,6 +154,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "08.Shortlist", "08.Shortlist", "{1775A89D-4378-803F-B402-38FDDD79B670}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\08.Shortlist\README.md = src\Bricks\08.Shortlist\README.md
+		src\Bricks\08.Shortlist\REQUIREMENTS.md = src\Bricks\08.Shortlist\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Shortlist.Api", "src\Bricks\08.Shortlist\Matrimony.Shortlist.Api\Matrimony.Shortlist.Api.csproj", "{C151980B-9D0F-4CC1-B7A6-45CFB9FA49E9}"
@@ -166,6 +174,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "09.Chat", "09.Chat", "{796C9AF6-3FF6-805A-49EB-6A9B391FCB0D}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\09.Chat\README.md = src\Bricks\09.Chat\README.md
+		src\Bricks\09.Chat\REQUIREMENTS.md = src\Bricks\09.Chat\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Chat.Api", "src\Bricks\09.Chat\Matrimony.Chat.Api\Matrimony.Chat.Api.csproj", "{FF3D7EBB-206C-43EB-9AD7-8601EDB5CBA0}"
@@ -185,6 +194,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "10.Tenant", "10.Tenant", "{A38EA447-39D0-4527-1CE3-3427DEF23378}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\10.Tenant\README.md = src\Bricks\10.Tenant\README.md
+		src\Bricks\10.Tenant\REQUIREMENTS.md = src\Bricks\10.Tenant\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Tenant.Api", "src\Bricks\10.Tenant\Matrimony.Tenant.Api\Matrimony.Tenant.Api.csproj", "{075FEE3E-F063-45AC-AACD-3D8E407E78D3}"
@@ -204,6 +214,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "11.Branch", "11.Branch", "{50552262-D633-B3B5-96E8-BBFAB36AE2CA}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\11.Branch\README.md = src\Bricks\11.Branch\README.md
+		src\Bricks\11.Branch\REQUIREMENTS.md = src\Bricks\11.Branch\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Branch.Api", "src\Bricks\11.Branch\Matrimony.Branch.Api\Matrimony.Branch.Api.csproj", "{3A6735B3-B168-4A51-844F-EF7F37EE11FD}"
@@ -223,6 +234,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "12.Matchmaker", "12.Matchmaker", "{77820426-F33B-77F3-9BD1-1D6F1FED42F1}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\12.Matchmaker\README.md = src\Bricks\12.Matchmaker\README.md
+		src\Bricks\12.Matchmaker\REQUIREMENTS.md = src\Bricks\12.Matchmaker\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Matchmaker.Api", "src\Bricks\12.Matchmaker\Matrimony.Matchmaker.Api\Matrimony.Matchmaker.Api.csproj", "{20987810-575A-46A6-9DA7-D45B0B1BD141}"
@@ -242,6 +254,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "13.Crm", "13.Crm", "{C901D303-B05D-155E-9E19-60403A595F99}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\13.Crm\README.md = src\Bricks\13.Crm\README.md
+		src\Bricks\13.Crm\REQUIREMENTS.md = src\Bricks\13.Crm\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Crm.Api", "src\Bricks\13.Crm\Matrimony.Crm.Api\Matrimony.Crm.Api.csproj", "{AAD29083-3FE6-483F-9D9B-14510BC4FC14}"
@@ -261,6 +274,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "14.Subscription", "14.Subscription", "{7C908E6A-E1F5-64E0-8F93-3A295471E5FC}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\14.Subscription\README.md = src\Bricks\14.Subscription\README.md
+		src\Bricks\14.Subscription\REQUIREMENTS.md = src\Bricks\14.Subscription\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Subscription.Api", "src\Bricks\14.Subscription\Matrimony.Subscription.Api\Matrimony.Subscription.Api.csproj", "{C1321ABA-F81E-467B-A69E-6737A213B59B}"
@@ -280,6 +294,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "15.Payment", "15.Payment", "{48EE0A43-BC1C-CB79-6BF9-62681C557BED}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\15.Payment\README.md = src\Bricks\15.Payment\README.md
+		src\Bricks\15.Payment\REQUIREMENTS.md = src\Bricks\15.Payment\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Payment.Api", "src\Bricks\15.Payment\Matrimony.Payment.Api\Matrimony.Payment.Api.csproj", "{6A77D79D-DB94-4CFD-86BA-3E55858FB4DB}"
@@ -299,6 +314,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "16.Verification", "16.Verification", "{EE8A1A47-6F74-EF89-88F2-170F627E051C}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\16.Verification\README.md = src\Bricks\16.Verification\README.md
+		src\Bricks\16.Verification\REQUIREMENTS.md = src\Bricks\16.Verification\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Verification.Api", "src\Bricks\16.Verification\Matrimony.Verification.Api\Matrimony.Verification.Api.csproj", "{D6737E3F-2DC8-4D3B-9AA1-4D2860AF7BB9}"
@@ -318,6 +334,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "17.PrivacySafety", "17.PrivacySafety", "{91BF5725-E543-EF66-5BF9-ADC7B8BECA4E}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\17.PrivacySafety\README.md = src\Bricks\17.PrivacySafety\README.md
+		src\Bricks\17.PrivacySafety\REQUIREMENTS.md = src\Bricks\17.PrivacySafety\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.PrivacySafety.Api", "src\Bricks\17.PrivacySafety\Matrimony.PrivacySafety.Api\Matrimony.PrivacySafety.Api.csproj", "{DFDC8AA9-AA37-4F1B-BFF0-01BE943AF372}"
@@ -337,6 +354,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "18.Notification", "18.Notification", "{A5A12BB3-33C0-38C6-A203-3164E2181292}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\18.Notification\README.md = src\Bricks\18.Notification\README.md
+		src\Bricks\18.Notification\REQUIREMENTS.md = src\Bricks\18.Notification\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Notification.Api", "src\Bricks\18.Notification\Matrimony.Notification.Api\Matrimony.Notification.Api.csproj", "{6447FAD3-64A7-408B-9F6A-A2ADD5168B7D}"
@@ -356,6 +374,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "19.Admin", "19.Admin", "{43D27DA8-5FED-16BE-E5B4-CC2D06E0DE96}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\19.Admin\README.md = src\Bricks\19.Admin\README.md
+		src\Bricks\19.Admin\REQUIREMENTS.md = src\Bricks\19.Admin\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Admin.Api", "src\Bricks\19.Admin\Matrimony.Admin.Api\Matrimony.Admin.Api.csproj", "{0DE77867-4C6F-42F8-85C7-73384AF0DC79}"
@@ -375,6 +394,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "20.Reporting", "20.Reporting", "{0381DDF5-6BD4-EC0A-FBED-6B17E259C5F5}"
 	ProjectSection(SolutionItems) = preProject
 		src\Bricks\20.Reporting\README.md = src\Bricks\20.Reporting\README.md
+		src\Bricks\20.Reporting\REQUIREMENTS.md = src\Bricks\20.Reporting\REQUIREMENTS.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Reporting.Api", "src\Bricks\20.Reporting\Matrimony.Reporting.Api\Matrimony.Reporting.Api.csproj", "{BC29B0B3-33CC-4227-832B-6B43578BC0EB}"
