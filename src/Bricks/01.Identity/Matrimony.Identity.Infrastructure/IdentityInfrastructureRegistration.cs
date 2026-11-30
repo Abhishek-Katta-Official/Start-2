@@ -12,5 +12,6 @@ public static class IdentityInfrastructureRegistration
     public static IServiceCollection AddIdentityInfrastructure(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddBrickDbContext<IdentityDbContext>(configuration, IdentityDbContext.SchemaName)
-            .AddScoped<IUserAccountRepository, UserAccountRepository>();
+            .AddScoped<IUserAccountRepository, UserAccountRepository>()
+            .AddScoped<IOtpChallengeRepository, OtpChallengeRepository>();
 }

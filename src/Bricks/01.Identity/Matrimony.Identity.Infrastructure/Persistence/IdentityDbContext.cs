@@ -13,4 +13,6 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
     protected override string Schema => SchemaName;
 
     public DbSet<UserAccount> UserAccounts => Set<UserAccount>();
+
+    public DbSet<OtpChallenge> OtpChallenges => Set<OtpChallenge>();
 }

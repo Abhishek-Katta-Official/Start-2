@@ -9,12 +9,15 @@ public sealed class BureauTenant : AuditableEntity
     {
     }
 
+    public string Name { get; private set; } = string.Empty;
+
+    public string Code { get; private set; } = string.Empty;
+
+    public string City { get; private set; } = string.Empty;
+
     public BureauTenantStatus Status { get; private set; }
 
-    public static BureauTenant Create() => new()
-    {
-        Status = BureauTenantStatus.Pending
-    };
+    public bool IsActive => Status == BureauTenantStatus.Active;
 
     public void Activate() => Status = BureauTenantStatus.Active;
 

@@ -1,6 +1,5 @@
 using Matrimony.Branch.BusinessLogicServices.Interfaces;
 using Matrimony.Branch.BusinessLogicServices.Mappers;
-using Matrimony.Branch.Domain.Entities;
 using Matrimony.Branch.Domain.Enums;
 using Matrimony.Branch.Domain.Repositories;
 using Matrimony.Branch.DTOs.Responses;
@@ -10,23 +9,19 @@ namespace Matrimony.Branch.BusinessLogicServices.Services;
 
 public sealed class BureauBranchService(IBureauBranchRepository repository) : IBureauBranchService
 {
-    public async Task<BureauBranchResponse> CreateAsync(CancellationToken cancellationToken)
-    {
-        var entity = BureauBranch.Create();
-        await repository.AddAsync(entity, cancellationToken);
-        return entity.MapToResponse();
-    }
-
     public async Task<BureauBranchResponse?> FindAsync(Guid id, CancellationToken cancellationToken)
     {
         var entity = await repository.FindAsync(id, cancellationToken);
         return entity?.MapToResponse();
     }
 
-    public async Task<IReadOnlyList<BureauBranchResponse>> ListAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<BureauBranchResponse>> ListActiveAsync(CancellationToken cancellationToken)
     {
         var entities = await repository.ListAsync(cancellationToken);
-        return entities.Select(entity => entity.MapToResponse()).ToList();
+        return entities
+            .Where(entity => entity.IsActive)
+            .Select(entity => entity.MapToResponse())
+            .ToList();
     }
 
     public async Task<BureauBranchStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken)

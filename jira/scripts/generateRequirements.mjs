@@ -5,6 +5,7 @@ const repositoryRoot = join(import.meta.dirname, '..', '..');
 const bricks = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'plan', 'brickRequirements.json'), 'utf8'));
 const issues = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'snapshots', 'issues.json'), 'utf8'));
 const confluencePages = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'confluence', 'index.json'), 'utf8'));
+const journeyPhases = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'plan', 'journeyPhases.json'), 'utf8'));
 const sdlcPlan = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'plan', 'sdlcEpics.json'), 'utf8'));
 const baseUrl = 'https://kattaabhishekofficial.atlassian.net';
 
@@ -38,6 +39,12 @@ function renderJiraSection(brick) {
       ? `- SDLC epic: [${sdlcEpic.key} ${sdlcEpic.summary}](${baseUrl}/browse/${sdlcEpic.key}) (${sdlcEpic.status})`
       : `- SDLC epic: **${brick.sdlcEpic}** (not in Jira yet; run \`npm run jira:epics -- --apply\`).`,
   ];
+
+  const phases = journeyPhases.filter((phase) => phase.bricks.includes(brick.folder));
+  if (phases.length > 0) {
+    const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    lines.push(`- Journey phases: ${phases.map((phase) => `[Phase ${phase.number} ${phase.name}](../../../docs/requirements/phase-${phase.number}-${slug(phase.name)}.md)`).join(', ')}`);
+  }
 
   for (const key of brick.jiraEpics ?? []) {
     const epic = findIssue(key);

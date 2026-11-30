@@ -7,18 +7,13 @@ namespace Matrimony.Preferences.Infrastructure.Repositories;
 
 public sealed class PartnerPreferenceRepository(PreferencesDbContext context) : IPartnerPreferenceRepository
 {
-    public async Task AddAsync(PartnerPreference entity, CancellationToken cancellationToken)
-    {
-        context.PartnerPreferences.Add(entity);
-        await context.SaveChangesAsync(cancellationToken);
-    }
+    public void Add(PartnerPreference entity) => context.PartnerPreferences.Add(entity);
 
-    public Task<PartnerPreference?> FindAsync(Guid id, CancellationToken cancellationToken) =>
-        context.PartnerPreferences.FirstOrDefaultAsync(entity => entity.Id == id, cancellationToken);
+    public Task<PartnerPreference?> FindByOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken) =>
+        context.PartnerPreferences.FirstOrDefaultAsync(preference => preference.OwnerUserId == ownerUserId, cancellationToken);
 
     public async Task<IReadOnlyList<PartnerPreference>> ListAsync(CancellationToken cancellationToken) =>
-        await context.PartnerPreferences
-            .AsNoTracking()
-            .OrderBy(entity => entity.CreatedOn)
-            .ToListAsync(cancellationToken);
+        await context.PartnerPreferences.AsNoTracking().OrderBy(preference => preference.CreatedOn).ToListAsync(cancellationToken);
+
+    public Task SaveChangesAsync(CancellationToken cancellationToken) => context.SaveChangesAsync(cancellationToken);
 }

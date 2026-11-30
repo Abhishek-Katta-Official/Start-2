@@ -28,6 +28,9 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("BranchId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("CreatedBy")
                         .HasMaxLength(128)
                         .HasColumnType("nvarchar(128)");
@@ -42,13 +45,35 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset?>("DeletedOn")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<DateTimeOffset?>("EndsOn")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<Guid?>("MatchmakerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("OwnerUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("PlanCode")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
 
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
+
+                    b.Property<DateTimeOffset>("StartsOn")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -64,9 +89,212 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Status");
+                    b.HasIndex("OwnerUserId", "Status");
 
                     b.ToTable("PlanSubscriptions", "commerce");
+                });
+
+            modelBuilder.Entity("Matrimony.Subscription.Domain.Entities.SubscriptionPlan", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("DeletedBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset?>("DeletedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int?>("DurationDays")
+                        .HasColumnType("int");
+
+                    b.PrimitiveCollection<string>("FeatureCodes")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.PrimitiveCollection<string>("Features")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<int?>("PriceInRupees")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PriceLabel")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Tagline")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset?>("UpdatedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("SubscriptionPlans", "commerce");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000501"),
+                            Code = "FREE",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCodes = "[]",
+                            Features = "[\"Basic profile\",\"Basic search\"]",
+                            IsDeleted = false,
+                            Kind = "MembershipPlan",
+                            Name = "Free",
+                            PriceInRupees = 0,
+                            PriceLabel = "₹0",
+                            SortOrder = 1,
+                            Tagline = "Explore"
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000502"),
+                            Code = "BASIC",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            DurationDays = 90,
+                            FeatureCodes = "[\"ADVANCED_SEARCH\"]",
+                            Features = "[\"Advanced search\",\"10 interests a day\"]",
+                            IsDeleted = false,
+                            Kind = "MembershipPlan",
+                            Name = "Basic",
+                            PriceInRupees = 1499,
+                            PriceLabel = "₹1,499",
+                            SortOrder = 2,
+                            Tagline = "Entry"
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000503"),
+                            Code = "PREMIUM",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            DurationDays = 90,
+                            FeatureCodes = "[\"ADVANCED_SEARCH\",\"CHAT_ENABLED\",\"CONTACT_UNLOCK\"]",
+                            Features = "[\"Chat\",\"Contact unlock\",\"More visibility\"]",
+                            IsDeleted = false,
+                            Kind = "MembershipPlan",
+                            Name = "Premium",
+                            PriceInRupees = 3999,
+                            PriceLabel = "₹3,999",
+                            SortOrder = 3,
+                            Tagline = "Serious matchmaking"
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000504"),
+                            Code = "ELITE",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            DurationDays = 180,
+                            FeatureCodes = "[\"ADVANCED_SEARCH\",\"CHAT_ENABLED\",\"CONTACT_UNLOCK\",\"PRIORITY_RECOMMENDATIONS\"]",
+                            Features = "[\"Priority recommendations\",\"Profile boost\"]",
+                            IsDeleted = false,
+                            Kind = "MembershipPlan",
+                            Name = "Elite",
+                            PriceInRupees = 7999,
+                            PriceLabel = "₹7,999",
+                            SortOrder = 4,
+                            Tagline = "High-value matchmaking"
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000505"),
+                            Code = "LUXURY",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            DurationDays = 180,
+                            FeatureCodes = "[\"ADVANCED_SEARCH\",\"CHAT_ENABLED\",\"CONTACT_UNLOCK\",\"PRIORITY_RECOMMENDATIONS\",\"MATCHMAKER_ASSISTANCE\"]",
+                            Features = "[\"Matchmaker assistance\",\"Family coordination\"]",
+                            IsDeleted = false,
+                            Kind = "MembershipPlan",
+                            Name = "Luxury",
+                            PriceInRupees = 14999,
+                            PriceLabel = "₹14,999",
+                            SortOrder = 5,
+                            Tagline = "Concierge"
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000506"),
+                            Code = "ULTRA_LUXURY",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            DurationDays = 365,
+                            FeatureCodes = "[\"ADVANCED_SEARCH\",\"CHAT_ENABLED\",\"CONTACT_UNLOCK\",\"PRIORITY_RECOMMENDATIONS\",\"MATCHMAKER_ASSISTANCE\",\"CONCIERGE_SERVICE\"]",
+                            Features = "[\"Dedicated relationship manager\"]",
+                            IsDeleted = false,
+                            Kind = "MembershipPlan",
+                            Name = "Ultra Luxury",
+                            PriceLabel = "On request",
+                            SortOrder = 6,
+                            Tagline = "Private service"
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000507"),
+                            Code = "BUREAU_SERVICE",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            DurationDays = 180,
+                            FeatureCodes = "[\"MATCHMAKER_ASSISTANCE\",\"ADVANCED_SEARCH\"]",
+                            Features = "[\"Personal matchmaker\",\"Profile verification\",\"Database search on your behalf\"]",
+                            IsDeleted = false,
+                            Kind = "BureauService",
+                            Name = "Bureau Service",
+                            PriceInRupees = 9999,
+                            PriceLabel = "₹9,999",
+                            SortOrder = 7,
+                            Tagline = "Assisted matchmaking"
+                        });
                 });
 #pragma warning restore 612, 618
         }

@@ -10,11 +10,9 @@ public sealed class PlanSubscriptionConfiguration : IEntityTypeConfiguration<Pla
     {
         builder.ToTable("PlanSubscriptions");
 
-        builder.Property(entity => entity.Status)
-            .HasConversion<string>()
-            .HasMaxLength(32)
-            .IsRequired();
-
-        builder.HasIndex(entity => entity.Status);
+        builder.Property(subscription => subscription.PlanCode).HasMaxLength(32).IsRequired();
+        builder.Property(subscription => subscription.Kind).HasConversion<string>().HasMaxLength(32).IsRequired();
+        builder.Property(subscription => subscription.Status).HasConversion<string>().HasMaxLength(32).IsRequired();
+        builder.HasIndex(subscription => new { subscription.OwnerUserId, subscription.Status });
     }
 }

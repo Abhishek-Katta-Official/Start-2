@@ -101,6 +101,7 @@ Sent -> Rejected | Withdrawn | Expired
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-103 EPIC-15: Communication](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-103) (Idea)
+- Journey phases: [Phase 4 Engagement](../../../docs/requirements/phase-4-engagement.md)
 
 ## 12. Open questions
 

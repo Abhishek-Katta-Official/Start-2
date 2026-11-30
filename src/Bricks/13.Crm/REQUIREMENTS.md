@@ -102,6 +102,7 @@ New -> Contacted -> Lost
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-104 EPIC-16: CRM & Matchmaker Operations](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-104) (Idea)
+- Journey phases: [Phase 5 Connection](../../../docs/requirements/phase-5-connection.md), [Phase 6 Outcome](../../../docs/requirements/phase-6-outcome.md)
 
 ## 12. Open questions
 

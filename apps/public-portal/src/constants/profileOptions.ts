@@ -1,0 +1,16 @@
+export const profileOptions = {
+  profileFor: ['Myself', 'Son', 'Daughter', 'Brother', 'Sister', 'Relative'],
+  genders: ['Female', 'Male'],
+  maritalStatuses: ['NeverMarried', 'Divorced', 'Widowed', 'Separated'],
+  motherTongues: ['Telugu', 'Kannada', 'Tamil', 'Hindi', 'Marathi', 'Malayalam', 'English'],
+  states: ['Telangana', 'Andhra Pradesh', 'Karnataka', 'Tamil Nadu', 'Maharashtra'],
+  cities: ['Hyderabad', 'Bengaluru', 'Karimnagar', 'Warangal', 'Vijayawada', 'Chennai', 'Pune'],
+  religions: ['Hindu', 'Muslim', 'Christian', 'Sikh', 'Jain', 'Buddhist'],
+  educations: ['B.Tech', 'M.Tech', 'MBA', 'MBBS', 'B.Com', 'CA', 'M.Sc', 'PhD'],
+  incomeRanges: ['0-5 LPA', '5-10 LPA', '10-15 LPA', '15-25 LPA', '25-50 LPA', '50+ LPA'],
+  familyTypes: ['Nuclear', 'Joint', 'Extended'],
+  familyValues: ['Traditional', 'Moderate', 'Liberal'],
+  diets: ['Vegetarian', 'NonVegetarian', 'Eggetarian', 'Vegan'],
+  habits: ['Never', 'Occasionally', 'Regularly'],
+  incomeVisibility: ['Exact', 'Range', 'NotDisclosed'],
+} as const;

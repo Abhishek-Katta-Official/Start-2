@@ -96,6 +96,7 @@ One provider abstraction for email, SMS, push, in-app and WhatsApp, driven by do
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-103 EPIC-15: Communication](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-103) (Idea)
+- Journey phases: [Phase 4 Engagement](../../../docs/requirements/phase-4-engagement.md), [Phase 5 Connection](../../../docs/requirements/phase-5-connection.md), [Phase 6 Outcome](../../../docs/requirements/phase-6-outcome.md), [Phase 7 Cross-cutting Platform](../../../docs/requirements/phase-7-cross-cutting-platform.md)
 
 ## 12. Open questions
 

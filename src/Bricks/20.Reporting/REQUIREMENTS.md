@@ -91,6 +91,7 @@ Operational reports and later analytics without overloading transactional tables
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-106 EPIC-18: Administration & Reporting](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-106) (Idea)
+- Journey phases: [Phase 6 Outcome](../../../docs/requirements/phase-6-outcome.md)
 
 ## 12. Open questions
 

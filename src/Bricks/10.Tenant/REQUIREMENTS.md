@@ -102,6 +102,7 @@ Draft -> PendingApproval -> Active -> Suspended -> Closed
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-99 EPIC-10: Multi-Tenant & Branch Management](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-99) (Idea)
+- Journey phases: [Phase 2 Matchmaking Path](../../../docs/requirements/phase-2-matchmaking-path.md), [Phase 7 Cross-cutting Platform](../../../docs/requirements/phase-7-cross-cutting-platform.md)
 
 ## 12. Open questions
 

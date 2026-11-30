@@ -11,12 +11,17 @@ public sealed class BureauBranch : AuditableEntity, ITenantScoped
 
     public Guid TenantId { get; private set; }
 
+    public string Name { get; private set; } = string.Empty;
+
+    public string City { get; private set; } = string.Empty;
+
+    public string Address { get; private set; } = string.Empty;
+
+    public string PhoneNumber { get; private set; } = string.Empty;
+
     public BureauBranchStatus Status { get; private set; }
 
-    public static BureauBranch Create() => new()
-    {
-        Status = BureauBranchStatus.Pending
-    };
+    public bool IsActive => Status == BureauBranchStatus.Active;
 
     public void Activate() => Status = BureauBranchStatus.Active;
 

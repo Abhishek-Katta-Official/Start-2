@@ -99,6 +99,7 @@ Protect sensitive personal and family information. Visibility is decided by view
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-102 EPIC-14: Profile Verification & Privacy](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-102) (Idea)
+- Journey phases: [Phase 4 Engagement](../../../docs/requirements/phase-4-engagement.md), [Phase 5 Connection](../../../docs/requirements/phase-5-connection.md), [Phase 7 Cross-cutting Platform](../../../docs/requirements/phase-7-cross-cutting-platform.md)
 - Profile privacy stories: [SCRUM-51](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-51), [SCRUM-52](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-52), [SCRUM-53](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-53), [SCRUM-54](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-54), [SCRUM-55](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-55), [SCRUM-56](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-56)
 
 ## 12. Open questions

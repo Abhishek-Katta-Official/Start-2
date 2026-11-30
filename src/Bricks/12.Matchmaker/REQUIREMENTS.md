@@ -95,6 +95,7 @@ The matchmaker is a first-class business role that turns the product into a marr
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-104 EPIC-16: CRM & Matchmaker Operations](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-104) (Idea)
+- Journey phases: [Phase 2 Matchmaking Path](../../../docs/requirements/phase-2-matchmaking-path.md), [Phase 3 Match Engine & Recommendations](../../../docs/requirements/phase-3-match-engine-recommendations.md)
 - Matchmaker profile audit: [SCRUM-90](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-90)
 
 ## 12. Open questions

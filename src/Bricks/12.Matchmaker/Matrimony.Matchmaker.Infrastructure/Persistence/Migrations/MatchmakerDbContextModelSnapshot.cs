@@ -28,6 +28,9 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("BranchId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("CreatedBy")
                         .HasMaxLength(128)
                         .HasColumnType("nvarchar(128)");
@@ -42,8 +45,18 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset?>("DeletedOn")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
+
+                    b.Property<string>("Languages")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
@@ -65,13 +78,67 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset?>("UpdatedOn")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("YearsOfExperience")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("BranchId");
 
                     b.HasIndex("Status");
 
                     b.HasIndex("TenantId");
 
+                    b.HasIndex("UserId");
+
                     b.ToTable("MatchmakerStaff", "crm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000401"),
+                            BranchId = new Guid("0193a000-0000-7000-8000-000000000301"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            DisplayName = "Lakshmi P.",
+                            IsDeleted = false,
+                            Languages = "Telugu, Hindi, English",
+                            Status = "Active",
+                            TenantId = new Guid("0193a000-0000-7000-8000-000000000200"),
+                            UserId = new Guid("0193a000-0000-7000-8000-000000000101"),
+                            YearsOfExperience = 12
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000402"),
+                            BranchId = new Guid("0193a000-0000-7000-8000-000000000302"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            DisplayName = "Kiran V.",
+                            IsDeleted = false,
+                            Languages = "Telugu, English",
+                            Status = "Active",
+                            TenantId = new Guid("0193a000-0000-7000-8000-000000000200"),
+                            UserId = new Guid("0193a000-0000-7000-8000-000000000102"),
+                            YearsOfExperience = 7
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000403"),
+                            BranchId = new Guid("0193a000-0000-7000-8000-000000000303"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            DisplayName = "Anitha R.",
+                            IsDeleted = false,
+                            Languages = "Kannada, Telugu, English",
+                            Status = "Active",
+                            TenantId = new Guid("0193a000-0000-7000-8000-000000000200"),
+                            UserId = new Guid("0193a000-0000-7000-8000-000000000103"),
+                            YearsOfExperience = 9
+                        });
                 });
 #pragma warning restore 612, 618
         }

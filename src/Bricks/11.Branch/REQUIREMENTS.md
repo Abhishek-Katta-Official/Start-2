@@ -90,6 +90,7 @@ Physical branches of a tenant (e.g. Hyderabad, Karimnagar, Warangal, Bengaluru) 
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-99 EPIC-10: Multi-Tenant & Branch Management](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-99) (Idea)
+- Journey phases: [Phase 2 Matchmaking Path](../../../docs/requirements/phase-2-matchmaking-path.md)
 
 ## 12. Open questions
 

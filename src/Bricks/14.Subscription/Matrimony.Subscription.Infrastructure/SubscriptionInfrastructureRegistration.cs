@@ -12,5 +12,6 @@ public static class SubscriptionInfrastructureRegistration
     public static IServiceCollection AddSubscriptionInfrastructure(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddBrickDbContext<SubscriptionDbContext>(configuration, SubscriptionDbContext.SchemaName)
-            .AddScoped<IPlanSubscriptionRepository, PlanSubscriptionRepository>();
+            .AddScoped<IPlanSubscriptionRepository, PlanSubscriptionRepository>()
+            .AddScoped<ISubscriptionPlanRepository, SubscriptionPlanRepository>();
 }

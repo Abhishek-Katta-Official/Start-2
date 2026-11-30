@@ -112,6 +112,7 @@ Also: Rejected, Expired, Blocked, Hidden, Withdrawn
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-101 EPIC-13: Matching Engine](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-101) (Idea)
+- Journey phases: [Phase 3 Match Engine & Recommendations](../../../docs/requirements/phase-3-match-engine-recommendations.md)
 
 ## 12. Open questions
 

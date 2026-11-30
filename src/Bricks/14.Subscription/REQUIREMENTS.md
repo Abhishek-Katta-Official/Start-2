@@ -102,6 +102,7 @@ Active -> Cancelled
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-105 EPIC-17: Subscription & Payments](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-105) (Idea)
+- Journey phases: [Phase 2 Matchmaking Path](../../../docs/requirements/phase-2-matchmaking-path.md), [Phase 4 Engagement](../../../docs/requirements/phase-4-engagement.md), [Phase 5 Connection](../../../docs/requirements/phase-5-connection.md), [Phase 7 Cross-cutting Platform](../../../docs/requirements/phase-7-cross-cutting-platform.md)
 
 ## 12. Open questions
 

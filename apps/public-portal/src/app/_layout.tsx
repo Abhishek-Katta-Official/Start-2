@@ -1,9 +1,13 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { router, Slot, usePathname, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { configureApiBaseUrl } from '@matrimony/api-client';
 import { NavigationShell, usePremiumFonts } from '@matrimony/ui';
+import { apiBaseUrl } from '../constants/apiBaseUrl';
 import { navigationItems } from '../constants/navigationItems';
 import { queryClient } from '../constants/queryClient';
+
+configureApiBaseUrl(apiBaseUrl);
 
 export default function RootLayout() {
   const pathname = usePathname();

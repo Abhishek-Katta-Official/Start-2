@@ -10,11 +10,11 @@ public sealed class PartnerPreferenceConfiguration : IEntityTypeConfiguration<Pa
     {
         builder.ToTable("PartnerPreferences");
 
-        builder.Property(entity => entity.Status)
-            .HasConversion<string>()
-            .HasMaxLength(32)
-            .IsRequired();
-
-        builder.HasIndex(entity => entity.Status);
+        builder.HasIndex(preference => preference.OwnerUserId).IsUnique();
+        builder.PrimitiveCollection(preference => preference.Religions);
+        builder.PrimitiveCollection(preference => preference.MotherTongues);
+        builder.PrimitiveCollection(preference => preference.Cities);
+        builder.PrimitiveCollection(preference => preference.Educations);
+        builder.PrimitiveCollection(preference => preference.MaritalStatuses);
     }
 }

@@ -1,4 +1,7 @@
+using System.Security.Claims;
 using Matrimony.Subscription.BusinessLogicServices.Interfaces;
+using Matrimony.Subscription.DTOs.Requests;
+using Matrimony.SharedKernel;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -11,19 +14,20 @@ public static class SubscriptionEndpoints
     {
         var group = endpoints.MapGroup("/api/subscriptions").WithTags("Subscription");
 
+        group.MapGet("/plans", async (IPlanSubscriptionService service, CancellationToken cancellationToken) =>
+            Results.Ok(await service.ListPlansAsync(cancellationToken)));
+
+        group.MapGet("/me", async (ClaimsPrincipal user, IPlanSubscriptionService service, CancellationToken cancellationToken) =>
+            Results.Ok(await service.FindMineAsync(user.ReadUserId(), cancellationToken)))
+            .RequireAuthorization(AuthorizationPolicies.SignedIn);
+
+        group.MapPost("/me", async (SubscribeRequest request, ClaimsPrincipal user, IPlanSubscriptionService service, CancellationToken cancellationToken) =>
+            Results.Ok(await service.SubscribeAsync(user.ReadUserId(), request, cancellationToken)))
+            .RequireAuthorization(AuthorizationPolicies.SignedIn);
+
         group.MapGet("/", async (IPlanSubscriptionService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.ListAsync(cancellationToken)));
-
-        group.MapGet("/{id:guid}", async (Guid id, IPlanSubscriptionService service, CancellationToken cancellationToken) =>
-            await service.FindAsync(id, cancellationToken) is { } response
-                ? Results.Ok(response)
-                : Results.NotFound());
-
-        group.MapPost("/", async (IPlanSubscriptionService service, CancellationToken cancellationToken) =>
-        {
-            var response = await service.CreateAsync(cancellationToken);
-            return Results.Created($"/api/subscriptions/{response.Id}", response);
-        });
+            Results.Ok(await service.ListAsync(cancellationToken)))
+            .RequireAuthorization(AuthorizationPolicies.Staff);
 
         group.MapGet("/statistics", async (IPlanSubscriptionService service, CancellationToken cancellationToken) =>
             Results.Ok(await service.CalculateStatisticsAsync(cancellationToken)));

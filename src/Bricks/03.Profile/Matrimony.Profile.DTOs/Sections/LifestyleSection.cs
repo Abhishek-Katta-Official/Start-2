@@ -1,0 +1,10 @@
+namespace Matrimony.Profile.DTOs.Sections;
+
+public sealed record LifestyleSection(
+    string? Religion,
+    string? Community,
+    string? Caste,
+    string? Diet,
+    string? Smoking,
+    string? Drinking,
+    string? AboutMe);

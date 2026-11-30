@@ -102,6 +102,7 @@ Created -> Active -> Paused -> Blocked -> Closed
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-103 EPIC-15: Communication](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-103) (Idea)
+- Journey phases: [Phase 5 Connection](../../../docs/requirements/phase-5-connection.md)
 
 ## 12. Open questions
 

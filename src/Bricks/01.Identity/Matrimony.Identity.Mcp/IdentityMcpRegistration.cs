@@ -10,7 +10,7 @@ public static class IdentityMcpRegistration
 {
     public static IServiceCollection AddIdentityMcp(this IServiceCollection services, IConfiguration configuration) =>
         services
-            .AddIdentityBusinessLogic()
+            .AddIdentityBusinessLogic(configuration)
             .AddIdentityInfrastructure(configuration);
 
     public static IMcpServerBuilder AddIdentityTools(this IMcpServerBuilder builder) =>

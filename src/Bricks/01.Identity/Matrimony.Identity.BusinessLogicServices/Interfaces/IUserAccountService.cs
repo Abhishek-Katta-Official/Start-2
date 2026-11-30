@@ -4,7 +4,7 @@ namespace Matrimony.Identity.BusinessLogicServices.Interfaces;
 
 public interface IUserAccountService
 {
-    Task<UserAccountResponse> CreateAsync(CancellationToken cancellationToken);
+    Task<CurrentUserResponse?> FindCurrentAsync(Guid userId, CancellationToken cancellationToken);
 
     Task<UserAccountResponse?> FindAsync(Guid id, CancellationToken cancellationToken);
 

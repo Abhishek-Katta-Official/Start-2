@@ -39,14 +39,26 @@ The Api and Mcp projects both call the same BusinessLogicServices interfaces. Bu
 
 `REQUIREMENTS.md` in each brick folder is the source of truth for what the brick must do. Read it before changing a brick, and update it when requirements change.
 
+`docs/requirements/` holds the requirements by **journey phase** (1 Onboarding, 2 Matchmaking Path, 3 Match Engine, 4 Engagement, 5 Connection, 6 Outcome, 7 Cross-cutting), generated from `jira/plan/journeyPhases.json` by `npm run jira:phases`. Each story has an ID (`JP<phase>-<nn>`), a Jira issue under its SDLC epic with label `phase-<n>`, and an `implemented` flag. Phases 1 and 2 are implemented end to end (portal -> API -> SQL Server).
+
+### Authentication, roles and cross-brick rules
+
+- Sign-in is phone OTP (`/api/identity/otp/request` + `/verify`) issuing a JWT with claims `sub` (user id), `role` and `phone_number`. Roles: `Member`, `Matchmaker`, `BranchAdmin`, `PlatformAdmin` (`MatrimonyRoles`).
+- Endpoints use `.RequireAuthorization(AuthorizationPolicies.SignedIn)` or `AuthorizationPolicies.Staff`. Read the caller with `ClaimsPrincipal.ReadUserId()` / `IsStaff()` (`ClaimsPrincipalReader`) and pass the id into the service; services never read HTTP context.
+- The **user id is the shared key** between bricks (`OwnerUserId`, `UserId`). Bricks never reference each other; when one brick needs another's decision, define a contract in SharedKernel (e.g. `IFeatureGate`, implemented by the Subscription brick and used by Profile search). The frontend orchestrates multi-brick flows (e.g. subscribe bureau service, then assign the member).
+- Business-rule failures throw `BusinessRuleException(code, message, details)`; the API host turns them into 400 problem details with `code` and `details`, and `@matrimony/api-client` turns those into `ApiError`.
+- Development only: `Jwt:SigningKey` is in `appsettings.Development.json` and `Identity:Otp:ExposeCodeInResponse` returns the OTP so the portals can show it. Production must set the key through environment or secret storage and send OTPs by SMS.
+- Seeded data (`SeedIdentifiers`): tenant Sri Lakshmi Marriage Bureau; branches Hyderabad, Karimnagar, Bengaluru; staff phones 9000000000 (PlatformAdmin), 9000000001 Lakshmi P., 9000000002 Kiran V., 9000000003 Anitha R. (Matchmakers); plans FREE, BASIC, PREMIUM, ELITE, LUXURY, ULTRA_LUXURY, BUREAU_SERVICE.
+
 ### Frontend (npm workspaces at the repo root)
 
 - `apps/public-portal/`: members and guests (discover, matches, interests, chat, profile)
 - `apps/data-entry-portal/`: matchmakers and bureau staff entering and verifying member data
 - `apps/metadata-portal/`: platform admins controlling both portals (master data, plans, feature gates, portal settings, tenants)
 - `packages/config/` (`@matrimony/config`): colors, breakpoints, spacing, layout tokens
-- `packages/ui/` (`@matrimony/ui`): responsive shared components (`NavigationShell`, `ScreenContainer`, `ResponsiveGrid`, `InfoCard`, `BrickStatisticsCard`) and `useDeviceClass`
-- `packages/api-client/` (`@matrimony/api-client`): typed client for `Matrimony.Api` and React Query hooks
+- `packages/ui/` (`@matrimony/ui`): responsive shared components (`NavigationShell`, `ScreenContainer`, `ResponsiveGrid`, `InfoCard`, `BrickStatisticsCard`, `TextField`, `ChoiceChips`, `StepIndicator`, `FormCard`, `Notice`, `ProfileSummaryCard`, `OtpSignInPanel`) and `useDeviceClass`
+- `packages/api-client/` (`@matrimony/api-client`): `configureApiBaseUrl`, session store (`sessionStore`, `useSession`), `requestJson` (adds the bearer token, throws `ApiError`), typed APIs (`identityApi`, `membersApi`, `profilesApi`, `preferencesApi`, `subscriptionsApi`, `bureauApi`) and `nullWhenNotFound`
+- Public Portal screens: Discover, Sign in, Profile, Profile wizard (8 steps), Choose path, Plans, Search, Matches, Bureau. Data Entry Portal: Sign in (staff only), Dashboard, Verification queue, Members (assigned), Profiles (database search). Screens that need a session wrap their content in `RequireSession` / `RequireStaff`.
 
 Each app: `src/app/` holds Expo Router screens (`_layout.tsx` wraps them in `NavigationShell`), `src/constants/` holds the API base URL, navigation items and query client. Packages ship TypeScript source (`"main": "src/index.ts"`); Metro and `tsc` consume it directly.
 
@@ -132,7 +144,9 @@ Responsive rule: `useDeviceClass()` returns `mobile` (< 768 px, bottom tab bar),
 
 ## Notes
 
-- `PlatformTenantContext` and `SystemUserContext` are placeholders: every request currently sees all tenants and is audited as `system`. Replace them when authentication (EPIC-09) and tenant resolution (EPIC-10) exist.
+- The API host audits with the signed-in user (`HttpUserContext`); the MCP host and design-time tools use `SystemUserContext`. `PlatformTenantContext` is still a placeholder (every request sees all tenants) until tenant resolution (EPIC-10, story JP7-06).
+- Payments are simulated: subscribing activates a plan immediately. Razorpay comes with EPIC-17 (story JP2-12).
+- The portals keep the session in `localStorage` on web; on native it lives in memory until secure storage is added.
 - The Confluence plan recommended PostgreSQL; the project uses SQL Server by decision.
 - The MCP server has no authentication or tenant resolution yet; keep it on localhost.
 - In Development the API serves plain HTTP on port 5001 and allows CORS from the Expo web dev servers (`Cors:PortalOrigins` in `appsettings.Development.json`, ports 8081-8083).

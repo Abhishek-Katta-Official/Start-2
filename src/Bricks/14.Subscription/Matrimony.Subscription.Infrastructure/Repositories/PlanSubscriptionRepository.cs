@@ -7,18 +7,16 @@ namespace Matrimony.Subscription.Infrastructure.Repositories;
 
 public sealed class PlanSubscriptionRepository(SubscriptionDbContext context) : IPlanSubscriptionRepository
 {
-    public async Task AddAsync(PlanSubscription entity, CancellationToken cancellationToken)
-    {
-        context.PlanSubscriptions.Add(entity);
-        await context.SaveChangesAsync(cancellationToken);
-    }
+    public void Add(PlanSubscription subscription) => context.PlanSubscriptions.Add(subscription);
 
-    public Task<PlanSubscription?> FindAsync(Guid id, CancellationToken cancellationToken) =>
-        context.PlanSubscriptions.FirstOrDefaultAsync(entity => entity.Id == id, cancellationToken);
+    public async Task<IReadOnlyList<PlanSubscription>> ListForOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken) =>
+        await context.PlanSubscriptions
+            .Where(subscription => subscription.OwnerUserId == ownerUserId)
+            .OrderByDescending(subscription => subscription.StartsOn)
+            .ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<PlanSubscription>> ListAsync(CancellationToken cancellationToken) =>
-        await context.PlanSubscriptions
-            .AsNoTracking()
-            .OrderBy(entity => entity.CreatedOn)
-            .ToListAsync(cancellationToken);
+        await context.PlanSubscriptions.AsNoTracking().OrderBy(subscription => subscription.CreatedOn).ToListAsync(cancellationToken);
+
+    public Task SaveChangesAsync(CancellationToken cancellationToken) => context.SaveChangesAsync(cancellationToken);
 }

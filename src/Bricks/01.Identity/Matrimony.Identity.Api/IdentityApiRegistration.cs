@@ -9,6 +9,6 @@ public static class IdentityApiRegistration
 {
     public static IServiceCollection AddIdentityApi(this IServiceCollection services, IConfiguration configuration) =>
         services
-            .AddIdentityBusinessLogic()
+            .AddIdentityBusinessLogic(configuration)
             .AddIdentityInfrastructure(configuration);
 }

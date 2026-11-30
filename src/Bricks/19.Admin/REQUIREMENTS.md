@@ -96,6 +96,7 @@ Back office for the platform team, delivered mainly through the Metadata Portal:
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-106 EPIC-18: Administration & Reporting](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-106) (Idea)
+- Journey phases: [Phase 7 Cross-cutting Platform](../../../docs/requirements/phase-7-cross-cutting-platform.md)
 - Interest master data story: [SCRUM-35](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-35)
 
 ## 12. Open questions

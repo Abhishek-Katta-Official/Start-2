@@ -122,6 +122,7 @@ Registered -> PhoneVerified -> Active -> Locked / Suspended / Deactivated
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-98 EPIC-09: Authentication & Authorization](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-98) (Idea)
+- Journey phases: [Phase 1 Onboarding](../../../docs/requirements/phase-1-onboarding.md), [Phase 7 Cross-cutting Platform](../../../docs/requirements/phase-7-cross-cutting-platform.md)
 - Related Profile stories (phone/email verification): [SCRUM-69](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-69), [SCRUM-70](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-70), [SCRUM-71](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-71), [SCRUM-72](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-72), [SCRUM-73](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-73), [SCRUM-74](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-74), [SCRUM-75](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-75)
 
 ## 12. Open questions

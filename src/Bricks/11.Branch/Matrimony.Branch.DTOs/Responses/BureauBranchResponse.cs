@@ -1,3 +1,11 @@
 namespace Matrimony.Branch.DTOs.Responses;
 
-public sealed record BureauBranchResponse(Guid Id, string Status, DateTimeOffset CreatedOn);
+public sealed record BureauBranchResponse(
+    Guid Id,
+    Guid TenantId,
+    string Name,
+    string City,
+    string Address,
+    string PhoneNumber,
+    string Status,
+    DateTimeOffset CreatedOn);

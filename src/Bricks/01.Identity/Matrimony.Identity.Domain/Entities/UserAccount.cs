@@ -9,14 +9,24 @@ public sealed class UserAccount : AuditableEntity
     {
     }
 
+    public string PhoneNumber { get; private set; } = string.Empty;
+
+    public UserRole Role { get; private set; }
+
     public UserAccountStatus Status { get; private set; }
 
-    public static UserAccount Create() => new()
+    public DateTimeOffset? LastSignInOn { get; private set; }
+
+    public bool IsLocked => Status == UserAccountStatus.Locked;
+
+    public static UserAccount Register(string phoneNumber) => new()
     {
-        Status = UserAccountStatus.Pending
+        PhoneNumber = phoneNumber,
+        Role = UserRole.Member,
+        Status = UserAccountStatus.Active
     };
 
-    public void Activate() => Status = UserAccountStatus.Active;
+    public void RecordSignIn(DateTimeOffset signedInOn) => LastSignInOn = signedInOn;
 
-    public void Archive() => Status = UserAccountStatus.Archived;
+    public void Lock() => Status = UserAccountStatus.Locked;
 }

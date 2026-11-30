@@ -5,6 +5,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Matrimony.Identity.BusinessLogicServices\Matrimony.Identity.BusinessLogicServices.csproj" />
     <ProjectReference Include="..\Matrimony.Identity.DTOs\Matrimony.Identity.DTOs.csproj" />
     <ProjectReference Include="..\Matrimony.Identity.Infrastructure\Matrimony.Identity.Infrastructure.csproj" />

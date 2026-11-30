@@ -1,4 +1,7 @@
+using System.Security.Claims;
 using Matrimony.Preferences.BusinessLogicServices.Interfaces;
+using Matrimony.Preferences.DTOs.Requests;
+using Matrimony.SharedKernel;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -11,19 +14,19 @@ public static class PreferencesEndpoints
     {
         var group = endpoints.MapGroup("/api/preferences").WithTags("Preferences");
 
-        group.MapGet("/", async (IPartnerPreferenceService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.ListAsync(cancellationToken)));
-
-        group.MapGet("/{id:guid}", async (Guid id, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
-            await service.FindAsync(id, cancellationToken) is { } response
+        group.MapGet("/me", async (ClaimsPrincipal user, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
+            await service.FindMineAsync(user.ReadUserId(), cancellationToken) is { } response
                 ? Results.Ok(response)
-                : Results.NotFound());
+                : Results.NotFound())
+            .RequireAuthorization(AuthorizationPolicies.SignedIn);
 
-        group.MapPost("/", async (IPartnerPreferenceService service, CancellationToken cancellationToken) =>
-        {
-            var response = await service.CreateAsync(cancellationToken);
-            return Results.Created($"/api/preferences/{response.Id}", response);
-        });
+        group.MapPut("/me", async (PartnerPreferenceRequest request, ClaimsPrincipal user, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
+            Results.Ok(await service.SaveMineAsync(user.ReadUserId(), request, cancellationToken)))
+            .RequireAuthorization(AuthorizationPolicies.SignedIn);
+
+        group.MapGet("/", async (IPartnerPreferenceService service, CancellationToken cancellationToken) =>
+            Results.Ok(await service.ListAsync(cancellationToken)))
+            .RequireAuthorization(AuthorizationPolicies.Staff);
 
         group.MapGet("/statistics", async (IPartnerPreferenceService service, CancellationToken cancellationToken) =>
             Results.Ok(await service.CalculateStatisticsAsync(cancellationToken)));

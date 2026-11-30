@@ -17,6 +17,8 @@
     "jira:epics": "node jira/scripts/syncSdlcEpics.mjs",
     "jira:log-work": "node jira/scripts/logCompletedWork.mjs",
     "jira:move": "node jira/scripts/moveEpicStories.mjs",
+    "jira:phases": "node jira/scripts/generatePhaseRequirements.mjs",
+    "jira:phase-stories": "node jira/scripts/syncPhaseStories.mjs",
     "design:build": "node design/scripts/buildDesign.mjs",
     "design:pull": "node design/scripts/pullFigma.mjs"
   }

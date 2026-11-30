@@ -1,4 +1,7 @@
+using Matrimony.Api.Errors;
+using Matrimony.Api.Security;
 using Matrimony.DataLayer;
+using Matrimony.SharedKernel;
 using Matrimony.Identity.Api;
 using Matrimony.Identity.Api.Endpoints;
 using Matrimony.Member.Api;
@@ -41,6 +44,12 @@ using Matrimony.Reporting.Api;
 using Matrimony.Reporting.Api.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IUserContext, HttpUserContext>();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<BusinessRuleExceptionHandler>();
+builder.Services.AddIdentityAuthentication(builder.Configuration);
 
 builder.Services
     .AddIdentityApi(builder.Configuration)
@@ -90,7 +99,10 @@ else
     app.UseHttpsRedirection();
 }
 
+app.UseExceptionHandler();
 app.UseCors();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app
     .MapIdentityEndpoints()

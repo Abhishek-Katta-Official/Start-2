@@ -28,6 +28,16 @@ namespace Matrimony.Branch.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<string>("CreatedBy")
                         .HasMaxLength(128)
                         .HasColumnType("nvarchar(128)");
@@ -44,6 +54,16 @@ namespace Matrimony.Branch.Infrastructure.Persistence.Migrations
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
@@ -72,6 +92,47 @@ namespace Matrimony.Branch.Infrastructure.Persistence.Migrations
                     b.HasIndex("TenantId");
 
                     b.ToTable("BureauBranches", "tenant");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000301"),
+                            Address = "Road No. 12, Banjara Hills, Hyderabad 500034",
+                            City = "Hyderabad",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Name = "Hyderabad - Banjara Hills",
+                            PhoneNumber = "+914012345678",
+                            Status = "Active",
+                            TenantId = new Guid("0193a000-0000-7000-8000-000000000200")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000302"),
+                            Address = "Mukarampura Main Road, Karimnagar 505001",
+                            City = "Karimnagar",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Name = "Karimnagar - Mukarampura",
+                            PhoneNumber = "+918782234567",
+                            Status = "Active",
+                            TenantId = new Guid("0193a000-0000-7000-8000-000000000200")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000303"),
+                            Address = "11th Main, Jayanagar 4th Block, Bengaluru 560011",
+                            City = "Bengaluru",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Name = "Bengaluru - Jayanagar",
+                            PhoneNumber = "+918023456789",
+                            Status = "Active",
+                            TenantId = new Guid("0193a000-0000-7000-8000-000000000200")
+                        });
                 });
 #pragma warning restore 612, 618
         }

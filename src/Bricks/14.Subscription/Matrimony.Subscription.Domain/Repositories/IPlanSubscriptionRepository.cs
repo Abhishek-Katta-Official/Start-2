@@ -4,9 +4,11 @@ namespace Matrimony.Subscription.Domain.Repositories;
 
 public interface IPlanSubscriptionRepository
 {
-    Task AddAsync(PlanSubscription entity, CancellationToken cancellationToken);
+    void Add(PlanSubscription subscription);
 
-    Task<PlanSubscription?> FindAsync(Guid id, CancellationToken cancellationToken);
+    Task<IReadOnlyList<PlanSubscription>> ListForOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<PlanSubscription>> ListAsync(CancellationToken cancellationToken);
+
+    Task SaveChangesAsync(CancellationToken cancellationToken);
 }

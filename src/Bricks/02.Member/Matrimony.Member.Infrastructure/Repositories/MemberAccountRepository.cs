@@ -7,18 +7,23 @@ namespace Matrimony.Member.Infrastructure.Repositories;
 
 public sealed class MemberAccountRepository(MemberDbContext context) : IMemberAccountRepository
 {
-    public async Task AddAsync(MemberAccount entity, CancellationToken cancellationToken)
-    {
-        context.MemberAccounts.Add(entity);
-        await context.SaveChangesAsync(cancellationToken);
-    }
+    public void Add(MemberAccount entity) => context.MemberAccounts.Add(entity);
 
     public Task<MemberAccount?> FindAsync(Guid id, CancellationToken cancellationToken) =>
-        context.MemberAccounts.FirstOrDefaultAsync(entity => entity.Id == id, cancellationToken);
+        context.MemberAccounts.FirstOrDefaultAsync(member => member.Id == id, cancellationToken);
+
+    public Task<MemberAccount?> FindByUserAsync(Guid userId, CancellationToken cancellationToken) =>
+        context.MemberAccounts.FirstOrDefaultAsync(member => member.UserId == userId, cancellationToken);
 
     public async Task<IReadOnlyList<MemberAccount>> ListAsync(CancellationToken cancellationToken) =>
+        await context.MemberAccounts.AsNoTracking().OrderBy(member => member.CreatedOn).ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<MemberAccount>> ListByMatchmakerAsync(Guid matchmakerId, CancellationToken cancellationToken) =>
         await context.MemberAccounts
             .AsNoTracking()
-            .OrderBy(entity => entity.CreatedOn)
+            .Where(member => member.MatchmakerId == matchmakerId)
+            .OrderByDescending(member => member.UpdatedOn)
             .ToListAsync(cancellationToken);
+
+    public Task SaveChangesAsync(CancellationToken cancellationToken) => context.SaveChangesAsync(cancellationToken);
 }

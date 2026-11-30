@@ -98,6 +98,7 @@ Let a member (or matchmaker) explicitly ask "find profiles that satisfy these fi
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-100 EPIC-12: Search & Preferences](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-100) (Idea)
+- Journey phases: [Phase 2 Matchmaking Path](../../../docs/requirements/phase-2-matchmaking-path.md)
 
 ## 12. Open questions
 

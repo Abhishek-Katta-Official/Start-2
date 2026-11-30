@@ -13,4 +13,6 @@ public sealed class SubscriptionDbContext(DbContextOptions<SubscriptionDbContext
     protected override string Schema => SchemaName;
 
     public DbSet<PlanSubscription> PlanSubscriptions => Set<PlanSubscription>();
+
+    public DbSet<SubscriptionPlan> SubscriptionPlans => Set<SubscriptionPlan>();
 }

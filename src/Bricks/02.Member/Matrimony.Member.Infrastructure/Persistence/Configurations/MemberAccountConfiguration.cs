@@ -10,11 +10,12 @@ public sealed class MemberAccountConfiguration : IEntityTypeConfiguration<Member
     {
         builder.ToTable("MemberAccounts");
 
-        builder.Property(entity => entity.Status)
-            .HasConversion<string>()
-            .HasMaxLength(32)
-            .IsRequired();
-
-        builder.HasIndex(entity => entity.Status);
+        builder.HasIndex(member => member.UserId).IsUnique();
+        builder.HasIndex(member => member.MatchmakerId);
+        builder.Property(member => member.ProfileFor).HasConversion<string>().HasMaxLength(32).IsRequired();
+        builder.Property(member => member.CreationMode).HasConversion<string>().HasMaxLength(32).IsRequired();
+        builder.Property(member => member.MatchmakingPath).HasConversion<string>().HasMaxLength(32).IsRequired();
+        builder.Property(member => member.Status).HasConversion<string>().HasMaxLength(32).IsRequired();
+        builder.HasIndex(member => member.Status);
     }
 }

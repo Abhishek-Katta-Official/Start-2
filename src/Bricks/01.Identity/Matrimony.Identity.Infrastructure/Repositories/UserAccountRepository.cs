@@ -7,18 +7,16 @@ namespace Matrimony.Identity.Infrastructure.Repositories;
 
 public sealed class UserAccountRepository(IdentityDbContext context) : IUserAccountRepository
 {
-    public async Task AddAsync(UserAccount entity, CancellationToken cancellationToken)
-    {
-        context.UserAccounts.Add(entity);
-        await context.SaveChangesAsync(cancellationToken);
-    }
+    public void Add(UserAccount entity) => context.UserAccounts.Add(entity);
 
     public Task<UserAccount?> FindAsync(Guid id, CancellationToken cancellationToken) =>
-        context.UserAccounts.FirstOrDefaultAsync(entity => entity.Id == id, cancellationToken);
+        context.UserAccounts.FirstOrDefaultAsync(user => user.Id == id, cancellationToken);
+
+    public Task<UserAccount?> FindByPhoneAsync(string phoneNumber, CancellationToken cancellationToken) =>
+        context.UserAccounts.FirstOrDefaultAsync(user => user.PhoneNumber == phoneNumber, cancellationToken);
 
     public async Task<IReadOnlyList<UserAccount>> ListAsync(CancellationToken cancellationToken) =>
-        await context.UserAccounts
-            .AsNoTracking()
-            .OrderBy(entity => entity.CreatedOn)
-            .ToListAsync(cancellationToken);
+        await context.UserAccounts.AsNoTracking().OrderBy(user => user.CreatedOn).ToListAsync(cancellationToken);
+
+    public Task SaveChangesAsync(CancellationToken cancellationToken) => context.SaveChangesAsync(cancellationToken);
 }

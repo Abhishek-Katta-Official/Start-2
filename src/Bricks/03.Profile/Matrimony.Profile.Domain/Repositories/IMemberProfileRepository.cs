@@ -1,12 +1,22 @@
 using Matrimony.Profile.Domain.Entities;
+using Matrimony.Profile.Domain.Enums;
+using Matrimony.Profile.Domain.Queries;
 
 namespace Matrimony.Profile.Domain.Repositories;
 
 public interface IMemberProfileRepository
 {
-    Task AddAsync(MemberProfile entity, CancellationToken cancellationToken);
+    void Add(MemberProfile entity);
 
     Task<MemberProfile?> FindAsync(Guid id, CancellationToken cancellationToken);
 
+    Task<MemberProfile?> FindByOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<MemberProfile>> ListAsync(CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<MemberProfile>> ListByStatusAsync(MemberProfileStatus status, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<MemberProfile>> SearchAsync(ProfileSearchCriteria criteria, CancellationToken cancellationToken);
+
+    Task SaveChangesAsync(CancellationToken cancellationToken);
 }

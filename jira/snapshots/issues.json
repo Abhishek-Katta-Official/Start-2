@@ -1476,5 +1476,933 @@
     "priority": "Medium",
     "links": [],
     "updated": "2026-12-01T00:06:30.562+0530"
+  },
+  {
+    "key": "SCRUM-120",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP1-01 - Browse Discover as a guest",
+    "parent": "SCRUM-107",
+    "labels": [
+      "journey",
+      "p1",
+      "phase-1",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:25.745+0530"
+  },
+  {
+    "key": "SCRUM-121",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP1-02 - Request an OTP with my mobile number",
+    "parent": "SCRUM-98",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-1",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:26.380+0530"
+  },
+  {
+    "key": "SCRUM-122",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP1-03 - Verify OTP and create my account",
+    "parent": "SCRUM-98",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-1",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:27.047+0530"
+  },
+  {
+    "key": "SCRUM-123",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP1-04 - Staff sign in with OTP",
+    "parent": "SCRUM-98",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p0",
+      "phase-1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:27.690+0530"
+  },
+  {
+    "key": "SCRUM-124",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP1-05 - Start my member record",
+    "parent": "SCRUM-9",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-1",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:28.598+0530"
+  },
+  {
+    "key": "SCRUM-125",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP1-06 - Fill the profile wizard step by step",
+    "parent": "SCRUM-9",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-1",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:29.233+0530"
+  },
+  {
+    "key": "SCRUM-126",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP1-07 - See profile completion",
+    "parent": "SCRUM-9",
+    "labels": [
+      "journey",
+      "p1",
+      "phase-1",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:29.900+0530"
+  },
+  {
+    "key": "SCRUM-127",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP1-08 - Set partner preferences in the wizard",
+    "parent": "SCRUM-100",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-1",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:30.514+0530"
+  },
+  {
+    "key": "SCRUM-128",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP1-09 - Submit my profile for verification",
+    "parent": "SCRUM-9",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-1",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:31.189+0530"
+  },
+  {
+    "key": "SCRUM-129",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP1-10 - Review the verification queue",
+    "parent": "SCRUM-102",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p0",
+      "phase-1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:31.836+0530"
+  },
+  {
+    "key": "SCRUM-130",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP1-11 - Approve and publish a profile",
+    "parent": "SCRUM-102",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p0",
+      "phase-1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:32.518+0530"
+  },
+  {
+    "key": "SCRUM-131",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP1-12 - Reject a profile with a reason",
+    "parent": "SCRUM-102",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p0",
+      "phase-1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:33.371+0530"
+  },
+  {
+    "key": "SCRUM-132",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP1-13 - Upload profile photos",
+    "parent": "SCRUM-9",
+    "labels": [
+      "journey",
+      "p1",
+      "phase-1",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:32:59.097+0530"
+  },
+  {
+    "key": "SCRUM-133",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP1-14 - Verify government ID and photo",
+    "parent": "SCRUM-102",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p1",
+      "phase-1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:00.828+0530"
+  },
+  {
+    "key": "SCRUM-134",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP2-01 - Choose my matchmaking path",
+    "parent": "SCRUM-9",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-2",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:33.966+0530"
+  },
+  {
+    "key": "SCRUM-135",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP2-02 - Compare plans from Free to Ultra Luxury",
+    "parent": "SCRUM-105",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-2",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:34.596+0530"
+  },
+  {
+    "key": "SCRUM-136",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP2-03 - Subscribe to a plan",
+    "parent": "SCRUM-105",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-2",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:35.299+0530"
+  },
+  {
+    "key": "SCRUM-137",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP2-04 - Search and filter profiles",
+    "parent": "SCRUM-100",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-2",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:35.870+0530"
+  },
+  {
+    "key": "SCRUM-138",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP2-05 - View matches from my preferences",
+    "parent": "SCRUM-101",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-2",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:36.447+0530"
+  },
+  {
+    "key": "SCRUM-139",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP2-06 - Choose a bureau branch",
+    "parent": "SCRUM-99",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-2",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:37.021+0530"
+  },
+  {
+    "key": "SCRUM-140",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP2-07 - Choose a matchmaker",
+    "parent": "SCRUM-104",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-2",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:37.605+0530"
+  },
+  {
+    "key": "SCRUM-141",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP2-08 - Subscribe to the bureau service",
+    "parent": "SCRUM-105",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-2",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:38.183+0530"
+  },
+  {
+    "key": "SCRUM-142",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP2-09 - See my assigned members",
+    "parent": "SCRUM-104",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p0",
+      "phase-2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:38.828+0530"
+  },
+  {
+    "key": "SCRUM-143",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP2-10 - Search the member database",
+    "parent": "SCRUM-104",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p0",
+      "phase-2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:39.406+0530"
+  },
+  {
+    "key": "SCRUM-144",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP2-11 - See the plan catalogue in the Metadata Portal",
+    "parent": "SCRUM-106",
+    "labels": [
+      "journey",
+      "metadata",
+      "p2",
+      "phase-2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:40.069+0530"
+  },
+  {
+    "key": "SCRUM-145",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP2-12 - Pay for a plan with Razorpay",
+    "parent": "SCRUM-105",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-2",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:22.074+0530"
+  },
+  {
+    "key": "SCRUM-146",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP2-13 - Save a search and get alerts",
+    "parent": "SCRUM-100",
+    "labels": [
+      "journey",
+      "p2",
+      "phase-2",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:23.711+0530"
+  },
+  {
+    "key": "SCRUM-147",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP3-01 - Apply two-way hard filters",
+    "parent": "SCRUM-101",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-3",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:25.504+0530"
+  },
+  {
+    "key": "SCRUM-148",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP3-02 - Score compatibility with configurable weights",
+    "parent": "SCRUM-101",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-3",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:27.310+0530"
+  },
+  {
+    "key": "SCRUM-149",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP3-03 - Match horoscopes",
+    "parent": "SCRUM-101",
+    "labels": [
+      "journey",
+      "p2",
+      "phase-3",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:28.947+0530"
+  },
+  {
+    "key": "SCRUM-150",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP3-04 - Override matches as a matchmaker",
+    "parent": "SCRUM-104",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p1",
+      "phase-3"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:30.607+0530"
+  },
+  {
+    "key": "SCRUM-151",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP3-05 - Receive daily recommendations",
+    "parent": "SCRUM-101",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-3",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:32.351+0530"
+  },
+  {
+    "key": "SCRUM-152",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP3-06 - See why a profile was recommended",
+    "parent": "SCRUM-101",
+    "labels": [
+      "journey",
+      "p2",
+      "phase-3",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:33.958+0530"
+  },
+  {
+    "key": "SCRUM-153",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP3-07 - Tune scoring weights",
+    "parent": "SCRUM-106",
+    "labels": [
+      "journey",
+      "metadata",
+      "p1",
+      "phase-3"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:35.346+0530"
+  },
+  {
+    "key": "SCRUM-154",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP4-01 - Shortlist a profile",
+    "parent": "SCRUM-103",
+    "labels": [
+      "journey",
+      "p1",
+      "phase-4",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:36.849+0530"
+  },
+  {
+    "key": "SCRUM-155",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP4-02 - Send an interest",
+    "parent": "SCRUM-103",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-4",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:40.038+0530"
+  },
+  {
+    "key": "SCRUM-156",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP4-03 - Accept or decline an interest",
+    "parent": "SCRUM-103",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-4",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:47.502+0530"
+  },
+  {
+    "key": "SCRUM-157",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP4-04 - Withdraw an interest",
+    "parent": "SCRUM-103",
+    "labels": [
+      "journey",
+      "p2",
+      "phase-4",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:49.470+0530"
+  },
+  {
+    "key": "SCRUM-158",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP4-05 - Expire unanswered interests",
+    "parent": "SCRUM-103",
+    "labels": [
+      "journey",
+      "p2",
+      "phase-4",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:51.485+0530"
+  },
+  {
+    "key": "SCRUM-159",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP4-06 - Send interests for an assisted member",
+    "parent": "SCRUM-104",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p1",
+      "phase-4"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:53.504+0530"
+  },
+  {
+    "key": "SCRUM-160",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP5-01 - Chat in real time with a connection",
+    "parent": "SCRUM-103",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-5",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:55.259+0530"
+  },
+  {
+    "key": "SCRUM-161",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP5-02 - Mask contact details in chat",
+    "parent": "SCRUM-102",
+    "labels": [
+      "journey",
+      "p1",
+      "phase-5",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:56.911+0530"
+  },
+  {
+    "key": "SCRUM-162",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP5-03 - Unlock contact details",
+    "parent": "SCRUM-102",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-5",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:33:58.489+0530"
+  },
+  {
+    "key": "SCRUM-163",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP5-04 - Report or block from a conversation",
+    "parent": "SCRUM-102",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-5",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:34:00.182+0530"
+  },
+  {
+    "key": "SCRUM-164",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP5-05 - Schedule a family meeting",
+    "parent": "SCRUM-104",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p1",
+      "phase-5"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:34:02.006+0530"
+  },
+  {
+    "key": "SCRUM-165",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP6-01 - Record family discussions",
+    "parent": "SCRUM-104",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p1",
+      "phase-6"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:34:03.605+0530"
+  },
+  {
+    "key": "SCRUM-166",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP6-02 - Mark that I'm in a relationship",
+    "parent": "SCRUM-9",
+    "labels": [
+      "journey",
+      "p1",
+      "phase-6",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:34:05.211+0530"
+  },
+  {
+    "key": "SCRUM-167",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP6-03 - Mark myself as married",
+    "parent": "SCRUM-9",
+    "labels": [
+      "journey",
+      "p1",
+      "phase-6",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:34:06.908+0530"
+  },
+  {
+    "key": "SCRUM-168",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP6-04 - Share a success story",
+    "parent": "SCRUM-9",
+    "labels": [
+      "journey",
+      "p3",
+      "phase-6",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:34:08.626+0530"
+  },
+  {
+    "key": "SCRUM-169",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP6-05 - Report marriages by branch and matchmaker",
+    "parent": "SCRUM-106",
+    "labels": [
+      "journey",
+      "metadata",
+      "p2",
+      "phase-6"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:34:10.302+0530"
+  },
+  {
+    "key": "SCRUM-170",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP7-01 - Control who sees my details",
+    "parent": "SCRUM-102",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-7",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:34:12.385+0530"
+  },
+  {
+    "key": "SCRUM-171",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP7-02 - Block a member",
+    "parent": "SCRUM-102",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-7",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:34:14.507+0530"
+  },
+  {
+    "key": "SCRUM-172",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP7-03 - Report abuse",
+    "parent": "SCRUM-102",
+    "labels": [
+      "journey",
+      "p1",
+      "phase-7",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:34:16.055+0530"
+  },
+  {
+    "key": "SCRUM-173",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP7-04 - Get notified about important events",
+    "parent": "SCRUM-103",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-7",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:34:17.684+0530"
+  },
+  {
+    "key": "SCRUM-174",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP7-05 - Audit staff actions",
+    "parent": "SCRUM-106",
+    "labels": [
+      "journey",
+      "metadata",
+      "p0",
+      "phase-7"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:40.703+0530"
+  },
+  {
+    "key": "SCRUM-175",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "JP7-06 - Isolate bureau data",
+    "parent": "SCRUM-99",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p0",
+      "phase-7"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T01:34:21.265+0530"
+  },
+  {
+    "key": "SCRUM-176",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP7-07 - Enforce plan feature gates",
+    "parent": "SCRUM-105",
+    "labels": [
+      "journey",
+      "p0",
+      "phase-7",
+      "public"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:41.274+0530"
+  },
+  {
+    "key": "SCRUM-177",
+    "type": "Story",
+    "status": "Done",
+    "summary": "JP7-08 - Role-based access to portals",
+    "parent": "SCRUM-98",
+    "labels": [
+      "data-entry",
+      "journey",
+      "p0",
+      "phase-7"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T02:01:41.912+0530"
   }
 ]

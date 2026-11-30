@@ -1,4 +1,6 @@
 using Matrimony.Tenant.Domain.Entities;
+using Matrimony.Tenant.Domain.Enums;
+using Matrimony.SharedKernel;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -16,5 +18,12 @@ public sealed class BureauTenantConfiguration : IEntityTypeConfiguration<BureauT
             .IsRequired();
 
         builder.HasIndex(entity => entity.Status);
+        builder.Ignore(entity => entity.IsActive);
+        builder.Property(entity => entity.Name).HasMaxLength(150).IsRequired();
+        builder.Property(entity => entity.Code).HasMaxLength(16).IsRequired();
+        builder.Property(entity => entity.City).HasMaxLength(100).IsRequired();
+
+        builder.HasData(
+            new { Id = SeedIdentifiers.SriLakshmiTenant, Name = "Sri Lakshmi Marriage Bureau", Code = "SLMB", City = "Hyderabad", Status = BureauTenantStatus.Active, CreatedOn = SeedIdentifiers.SeededOn, CreatedBy = "seed", IsDeleted = false });
     }
 }

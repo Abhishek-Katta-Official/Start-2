@@ -1,8 +1,8 @@
 using Matrimony.Preferences.BusinessLogicServices.Interfaces;
 using Matrimony.Preferences.BusinessLogicServices.Mappers;
 using Matrimony.Preferences.Domain.Entities;
-using Matrimony.Preferences.Domain.Enums;
 using Matrimony.Preferences.Domain.Repositories;
+using Matrimony.Preferences.DTOs.Requests;
 using Matrimony.Preferences.DTOs.Responses;
 using Matrimony.Preferences.Models.ValueObjects;
 
@@ -10,32 +10,45 @@ namespace Matrimony.Preferences.BusinessLogicServices.Services;
 
 public sealed class PartnerPreferenceService(IPartnerPreferenceRepository repository) : IPartnerPreferenceService
 {
-    public async Task<PartnerPreferenceResponse> CreateAsync(CancellationToken cancellationToken)
+    public async Task<PartnerPreferenceResponse?> FindMineAsync(Guid userId, CancellationToken cancellationToken)
     {
-        var entity = PartnerPreference.Create();
-        await repository.AddAsync(entity, cancellationToken);
-        return entity.MapToResponse();
+        var preference = await repository.FindByOwnerAsync(userId, cancellationToken);
+        return preference?.MapToResponse();
     }
 
-    public async Task<PartnerPreferenceResponse?> FindAsync(Guid id, CancellationToken cancellationToken)
+    public async Task<PartnerPreferenceResponse> SaveMineAsync(Guid userId, PartnerPreferenceRequest request, CancellationToken cancellationToken)
     {
-        var entity = await repository.FindAsync(id, cancellationToken);
-        return entity?.MapToResponse();
+        var preference = await repository.FindByOwnerAsync(userId, cancellationToken);
+        if (preference is null)
+        {
+            preference = PartnerPreference.Create(userId);
+            repository.Add(preference);
+        }
+
+        preference.Update(
+            request.MinAge,
+            request.MaxAge,
+            request.MinHeightCm,
+            request.MaxHeightCm,
+            request.Religions,
+            request.MotherTongues,
+            request.Cities,
+            request.Educations,
+            request.MaritalStatuses);
+
+        await repository.SaveChangesAsync(cancellationToken);
+        return preference.MapToResponse();
     }
 
     public async Task<IReadOnlyList<PartnerPreferenceResponse>> ListAsync(CancellationToken cancellationToken)
     {
-        var entities = await repository.ListAsync(cancellationToken);
-        return entities.Select(entity => entity.MapToResponse()).ToList();
+        var preferences = await repository.ListAsync(cancellationToken);
+        return preferences.Select(preference => preference.MapToResponse()).ToList();
     }
 
     public async Task<PartnerPreferenceStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken)
     {
-        var entities = await repository.ListAsync(cancellationToken);
-        var statistics = new PartnerPreferenceStatistics(
-            entities.Count,
-            entities.Count(entity => entity.Status == PartnerPreferenceStatus.Active),
-            entities.Count(entity => entity.Status == PartnerPreferenceStatus.Archived));
-        return statistics.MapToResponse();
+        var preferences = await repository.ListAsync(cancellationToken);
+        return new PartnerPreferenceStatistics(preferences.Count, preferences.Count, 0).MapToResponse();
     }
 }

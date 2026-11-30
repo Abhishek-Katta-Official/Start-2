@@ -107,7 +107,8 @@ Registered -> ProfileIncomplete -> ProfileComplete -> VerificationPending -> Ver
 ## 11. Jira traceability
 
 - SDLC epic: [SCRUM-9 Profile Creation](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) (Idea)
-- Existing Jira epic: [SCRUM-9 Profile Creation](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) with 81 stories.
+- Journey phases: [Phase 1 Onboarding](../../../docs/requirements/phase-1-onboarding.md), [Phase 2 Matchmaking Path](../../../docs/requirements/phase-2-matchmaking-path.md), [Phase 6 Outcome](../../../docs/requirements/phase-6-outcome.md)
+- Existing Jira epic: [SCRUM-9 Profile Creation](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) with 90 stories.
 - Related Profile stories (profile for, deactivation): [SCRUM-16](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-16)
 - Deactivation: [SCRUM-82](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-82)
 
