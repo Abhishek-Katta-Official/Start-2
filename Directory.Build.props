@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- MCP C# SDK version used by every Matrimony.Mcp.* project -->
+    <McpSdkVersion>2.4.0</McpSdkVersion>
+  </PropertyGroup>
+</Project>

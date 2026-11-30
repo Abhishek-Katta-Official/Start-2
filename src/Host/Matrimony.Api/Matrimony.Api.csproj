@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\Matrimony.SharedKernel\Matrimony.SharedKernel.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Identity\\Matrimony.Modules.Identity.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Member\\Matrimony.Modules.Member.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Profile\\Matrimony.Modules.Profile.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Preferences\\Matrimony.Modules.Preferences.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Search\\Matrimony.Modules.Search.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Matching\\Matrimony.Modules.Matching.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Interest\\Matrimony.Modules.Interest.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Shortlist\\Matrimony.Modules.Shortlist.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Chat\\Matrimony.Modules.Chat.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Tenant\\Matrimony.Modules.Tenant.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Branch\\Matrimony.Modules.Branch.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Matchmaker\\Matrimony.Modules.Matchmaker.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Crm\\Matrimony.Modules.Crm.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Subscription\\Matrimony.Modules.Subscription.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Payment\\Matrimony.Modules.Payment.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Verification\\Matrimony.Modules.Verification.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.PrivacySafety\\Matrimony.Modules.PrivacySafety.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Notification\\Matrimony.Modules.Notification.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Admin\\Matrimony.Modules.Admin.csproj" />
+    <ProjectReference Include="..\\..\\Modules\\Matrimony.Modules.Reporting\\Matrimony.Modules.Reporting.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="$(McpSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Identity\\Matrimony.Mcp.Identity.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Member\\Matrimony.Mcp.Member.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Profile\\Matrimony.Mcp.Profile.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Preferences\\Matrimony.Mcp.Preferences.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Search\\Matrimony.Mcp.Search.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Matching\\Matrimony.Mcp.Matching.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Interest\\Matrimony.Mcp.Interest.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Shortlist\\Matrimony.Mcp.Shortlist.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Chat\\Matrimony.Mcp.Chat.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Tenant\\Matrimony.Mcp.Tenant.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Branch\\Matrimony.Mcp.Branch.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Matchmaker\\Matrimony.Mcp.Matchmaker.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Crm\\Matrimony.Mcp.Crm.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Subscription\\Matrimony.Mcp.Subscription.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Payment\\Matrimony.Mcp.Payment.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Verification\\Matrimony.Mcp.Verification.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.PrivacySafety\\Matrimony.Mcp.PrivacySafety.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Notification\\Matrimony.Mcp.Notification.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Admin\\Matrimony.Mcp.Admin.csproj" />
+    <ProjectReference Include="..\\..\\Mcp\\Matrimony.Mcp.Reporting\\Matrimony.Mcp.Reporting.csproj" />
+  </ItemGroup>
+
+</Project>

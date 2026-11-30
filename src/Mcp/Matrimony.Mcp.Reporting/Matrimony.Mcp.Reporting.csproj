@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" Version="$(McpSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Modules\Matrimony.Modules.Reporting\Matrimony.Modules.Reporting.csproj" />
+  </ItemGroup>
+
+</Project>
