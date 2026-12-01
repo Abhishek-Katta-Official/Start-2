@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-98](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-98) | Build | 01.Identity | 10 | 4 | 40% |
+| [SCRUM-98](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-98) | Build | 01.Identity | 11 | 4 | 36% |
 
 ## Purpose
 
@@ -27,7 +27,7 @@ Implement registration, email and phone verification, OTP, login, JWT and refres
 | [x] Done | [SCRUM-123](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-123) | Story | JP1-04 - Staff sign in with OTP |
 | [x] Done | [SCRUM-177](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-177) | Story | JP7-08 - Role-based access to portals |
 
-## To do: missing work (6)
+## To do: missing work (7)
 
 ### [ ] BL-09-01 Refresh tokens and sign out everywhere
 
@@ -118,6 +118,7 @@ As a platform admin, I want to see and change which role can do what in each por
 
 - **Given** I open Roles and permissions **when** I untick Approve profile for Matchmaker **then** matchmakers no longer see Approve and the API refuses the action.
 - **Given** a permission changes **when** the change is saved **then** it is recorded in the audit log.
+- **Given** Edit any member field is set to Own for matchmakers and Branch for data-entry staff **when** a matchmaker edits a member who isn't assigned to them **then** the API refuses the change and the field is read-only in the Data Entry Portal.
 
 **Tasks**
 
@@ -125,6 +126,28 @@ As a platform admin, I want to see and change which role can do what in each por
 - Role-permission table per tenant
 - Permission-based policies replacing role checks
 - Matrix screen in Metadata Portal
+- Scopes per permission: none, own (assigned members), branch, all
+- Matrix per portal: Public, Data Entry, Metadata, API and MCP
+
+### [ ] BL-09-07 Manage every user from the Metadata Portal
+
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+
+As a platform admin, I want one place to find, create, invite, disable and re-enable any user (member or staff) and assign their role, tenant, branch and preference profile, so that user management is not spread across portals (extends BL-09-05).
+
+**Acceptance criteria**
+
+- **Given** I search a phone number **when** results load **then** I see the user with role, tenant, branch, preference profile, last sign-in and status.
+- **Given** I disable a user **when** they make their next request **then** their sessions end and sign-in is refused.
+- **Given** I change a staff member's role **when** they sign in again **then** their portal menus and API access follow the new role.
+
+**Tasks**
+
+- Users list across members and staff with filters
+- Create, invite, disable, enable and reset sessions endpoints
+- Assign role, tenant, branch and preference profile
+- Users screen with detail panel
+- Audit every user change
 
 ## Done in this backlog (0)
 

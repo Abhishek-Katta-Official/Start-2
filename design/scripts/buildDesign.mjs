@@ -61,6 +61,20 @@ function buildAppConfig() {
   writeConstant('breakpoints.ts', 'breakpoints', tokens.breakpoint);
   writeConstant('layout.ts', 'layout', tokens.layout);
 
+  writeConstant('portalThemes.ts', 'portalThemes', Object.fromEntries(Object.entries(tokens.themes).map(([key, theme]) => {
+    const overrides = theme.overrides ?? {};
+    return [key, {
+      name: theme.name,
+      label: theme.label,
+      navigation: theme.navigation,
+      colors: { ...Object.fromEntries(Object.entries(tokens.color).map(([colorKey, token]) => [colorKey, token.value])), ...overrides.color },
+      gradients: Object.fromEntries(Object.entries({ ...tokens.gradient, ...overrides.gradient }).map(([gradientKey, gradient]) => [gradientKey, { colors: [gradient.from, gradient.to], angle: gradient.angle }])),
+      displayFont: (overrides.font ?? tokens.font).display.expoFamily,
+      spacing: { ...tokens.spacing, ...overrides.spacing },
+      radius: { ...tokens.radius, ...overrides.radius },
+    }];
+  })));
+
   writeConstant('shadows.ts', 'shadows', Object.fromEntries(Object.entries(tokens.shadow).map(([key, shadow]) => [key, {
     boxShadow: `${shadow.x}px ${shadow.y}px ${shadow.blur}px ${shadow.spread}px ${hexToRgba(shadow.color, shadow.opacity)}`,
   }])));
@@ -71,6 +85,7 @@ function buildAppConfig() {
     "export { fontFamilies } from './fontFamilies';",
     "export { gradients } from './gradients';",
     "export { layout } from './layout';",
+    "export { portalThemes } from './portalThemes';",
     "export { radius } from './radius';",
     "export { shadows } from './shadows';",
     "export { spacing } from './spacing';",

@@ -19,7 +19,19 @@ Figma file ──(npm run design:pull)──> design/figma/exports/*.png
 | `figma/exports/` | Exported screens and a gallery `README.md`. |
 | `figma/cache/` | Cached Figma API responses (git-ignored). |
 
-## The look
+## Portal themes
+
+Each portal has its own theme in `tokens.json` under `themes` (overrides of the base tokens). The plugin builds styles, components and screens per theme, and `@matrimony/config` exports them as `portalThemes`.
+
+| Theme | Portal | Purpose | Look |
+|-------|--------|---------|------|
+| `public` · Matrimony Premium | Public | Members and guests find a partner | Wine, champagne gold, ivory; Playfair Display headlines; gradient navigation |
+| `dataEntry` · Bureau Workbench | Data Entry | Brokers enter and correct any member data | Teal `#0F6B6E` and saffron `#D9822B` on `#F3F6F6`; Inter only; compact spacing, 8 px corners, flat bordered cards; light sidebar |
+| `metadata` · Control Center | Metadata | Admins control UI, user preferences, users, permissions and back office | Graphite navy `#111827`, indigo `#4338CA`, cyan `#0EA5A4` on `#F6F7FB`; Inter only; dark sidebar; settings panels and matrices |
+
+Screen blocks in `screens.json`: `hero`, `cards`, `tabs`, `themes`, `form`, `profiles`, `checklist`, `matrix`, `settings`, `table`, `timeline`, `plans`, plus `actions` (header buttons) and `aside` (right column on laptop).
+
+## The Public Portal look
 
 - **Palette:** deep wine (`#3F0C25` → `#8E2C5A` gradient) with champagne gold (`#B8893B`) on ivory (`#FBF8F4`).
 - **Type:** Playfair Display for headlines and numbers, Inter for everything else.
@@ -45,9 +57,9 @@ The plugin builds three pages (the free plan allows three per file):
 
 | Page | Contents |
 |------|----------|
-| 01 Foundations | Color, gradient, type, spacing, radius and shadow specimens. Creates 24 color styles, 9 text styles, 2 shadow styles and a `Matrimony Premium` variable collection. |
-| 02 Components | Button (Primary, Gold, Secondary, Ghost), Badge (Verified, Premium, Pending, Rejected), Nav Item, Stat Card, Profile Card, Text Field. |
-| 03 Screens | One section per portal; every screen at Mobile 390, Tablet 834 and Laptop 1440 widths (27 frames). |
+| 01 Foundations | Color, gradient, type, spacing, radius and shadow specimens for each theme. Styles are grouped by theme (`Public/`, `Data Entry/`, `Metadata/`) with one variable collection per theme. |
+| 02 Components | Per theme: Button (Primary, Gold, Secondary, Ghost), Badge, Nav Item, Stat Card, Profile Card, Text Field. |
+| 03 Screens | One section per portal in its own theme; every screen at Mobile 390, Tablet 834 and Laptop 1440 widths (51 frames: Public 3, Data Entry 6, Metadata 8 screens). |
 
 Running the plugin again replaces everything it created earlier and leaves your own layers alone.
 

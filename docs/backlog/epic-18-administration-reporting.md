@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-106](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-106) | Build | 19.Admin, 20.Reporting, apps/metadata-portal | 14 | 3 | 21% |
+| [SCRUM-106](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-106) | Build | 19.Admin, 20.Reporting, apps/metadata-portal | 18 | 3 | 17% |
 
 ## Purpose
 
@@ -27,7 +27,7 @@ Implement admin, member, matchmaker, branch and finance dashboards, user, role a
 | [ ] To Do | [SCRUM-169](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-169) | Story | JP6-05 - Report marriages by branch and matchmaker |
 | [x] Done | [SCRUM-174](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-174) | Story | JP7-05 - Audit staff actions |
 
-## To do: missing work (10)
+## To do: missing work (14)
 
 ### [ ] BL-18-01 Manage master data
 
@@ -184,6 +184,79 @@ As a platform admin, I want to define reasons for pausing, suspending or closing
 
 - LifecycleReason master data
 - Member code format per tenant (e.g. SLB-{branch}-{number})
+
+### [ ] BL-18-11 Control each portal's UI from the Metadata Portal
+
+**Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** fullstack
+
+As a platform admin, I want to control the theme, navigation items and order, visible screens, banners and labels of the Public, Data Entry and Metadata portals, so that the whole application UI changes without a release (extends BL-18-03).
+
+**Acceptance criteria**
+
+- **Given** I hide the Chat tab in the Public Portal and publish **when** a member opens the app **then** the Chat tab is not shown and its route shows Not available.
+- **Given** I reorder the Data Entry navigation **when** a broker signs in **then** the menu follows the new order.
+- **Given** I change a label **when** I preview it **then** I see the change before publishing.
+
+**Tasks**
+
+- PortalUiConfiguration per portal (theme, navigation, screens, banners, labels) with versions
+- Public read endpoint the portals load at start
+- Portal UI screen with theme cards, navigation and screen toggles
+- Portals read navigation and visibility from the configuration
+
+### [ ] BL-18-12 Create preference profiles and allocate them to users
+
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+
+As a platform admin, I want to define preference profiles (photo and contact privacy, notification channels, language, whether the member can change them, whether a matchmaker may act for them) and allocate them to users, roles, branches or tenants, so that each group starts with the right settings.
+
+**Acceptance criteria**
+
+- **Given** the Assisted member profile is allocated to bureau-assisted members **when** a matchmaker registers a walk-in member **then** the new member gets that profile's privacy, notification and language settings.
+- **Given** a profile says members can't change a setting **when** the member opens settings **then** that setting is shown read-only.
+- **Given** I change a profile and publish **when** users allocated to it make their next request **then** the new defaults apply where they haven't overridden them.
+
+**Tasks**
+
+- PreferenceProfile entity and allocation rules (user > branch > role > tenant)
+- Resolve effective preferences through a SharedKernel contract
+- Preferences screen and allocation dialog
+- Use with BL-14-06 and BL-15-07
+
+### [ ] BL-18-13 Run back-office operations from the Metadata Portal
+
+**Status:** To Do | **Priority:** P1 | **Points:** 8 | **Area:** fullstack
+
+As a back-office administrator, I want one queue for refunds, account deletion and export requests, duplicate merges, offline payment corrections and flagged reports, so that operations are handled and audited in one place.
+
+**Acceptance criteria**
+
+- **Given** a refund is requested **when** I approve it with a reason **then** the refund goes through IPaymentGateway, the member is notified and the action is audited.
+- **Given** two accounts belong to the same person **when** I merge them **then** one account remains with both histories and the other is closed.
+
+**Tasks**
+
+- Back-office queue with item types and statuses
+- Approve or reject with reason
+- Merge duplicate accounts
+- Links to payments (BL-17-02, BL-17-05) and data requests (BL-11-02)
+
+### [ ] BL-18-14 Draft, preview, publish and roll back configuration
+
+**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
+
+As a platform admin, I want every Metadata Portal change (UI, permissions, preference profiles, limits) saved as a draft that I can preview, publish and roll back, so that mistakes never reach users unnoticed.
+
+**Acceptance criteria**
+
+- **Given** I have unpublished changes **when** I open Overview **then** I see them listed with Publish and Discard.
+- **Given** a published change causes a problem **when** I roll back to the previous version **then** users see the previous configuration on their next request.
+
+**Tasks**
+
+- Configuration versions with Draft, Scheduled, Published
+- Publish and rollback endpoints
+- Change list on Overview
 
 ## Done in this backlog (0)
 

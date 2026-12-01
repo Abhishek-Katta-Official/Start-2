@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-9](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) | Build | 02.Member, 03.Profile | 96 | 5 | 5% |
+| [SCRUM-9](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) | Build | 02.Member, 03.Profile | 100 | 5 | 5% |
 
 ## Purpose
 
@@ -113,7 +113,7 @@ Member registration and the 10-step profile wizard: personal, family, education,
 | [ ] To Do | [SCRUM-167](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-167) | Story | JP6-03 - Mark myself as married |
 | [ ] To Do | [SCRUM-168](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-168) | Story | JP6-04 - Share a success story |
 
-## To do: missing work (6)
+## To do: missing work (10)
 
 ### [ ] BL-11-01 Pause or hide my profile
 
@@ -210,6 +210,81 @@ As a matchmaker, I want to record what an assisted member and their family are l
 - Staff preferences endpoint
 - Reuse PreferencesStep in the Data Entry Portal
 - Audit who changed preferences
+
+### [ ] BL-11-07 Edit any member record from the Data Entry Portal
+
+**Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** fullstack
+
+As a broker or bureau data-entry staff member, I want to open a member and change any of their data (account, profile, family, career, horoscope, partner preferences, photos and documents, plan and engagement), so that information collected on paper or by phone is entered and corrected without the member (extends BL-11-03 and BL-11-06).
+
+**Acceptance criteria**
+
+- **Given** I open a member in my permission scope **when** I change any field in any section and save **then** the change is stored with me as the editor and the old value in the change history.
+- **Given** I change a field that was verified (phone, date of birth, ID) **when** I save **then** the verification for that field is reset and the member returns to the verification queue.
+- **Given** the member is outside my scope **when** I open the record **then** fields are read-only and the API refuses changes.
+
+**Tasks**
+
+- Staff edit endpoints per section (account, profile, family, career, horoscope, preferences, documents)
+- Member record editor with section tabs in the Data Entry Portal
+- Read-only rendering when outside scope
+- Reset verification on verified-field change
+- Permission checks through BL-09-06
+
+### [ ] BL-11-08 Show field-level change history and revert a change
+
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+
+As a branch admin, I want to see every manual change to a member's data with old and new values and revert a wrong one, so that data entry mistakes are found and fixed quickly.
+
+**Acceptance criteria**
+
+- **Given** a broker changed a member's height **when** I open the member's change history **then** I see field, old value, new value, who and when.
+- **Given** I revert a change **when** the revert is saved **then** the old value is restored and the revert is itself recorded.
+
+**Tasks**
+
+- Field-level change records for staff edits
+- Change history panel in the member editor
+- Branch-wide History screen with filters
+- Revert endpoint with permission
+
+### [ ] BL-11-09 Enter data quickly with drafts, validation and duplicate checks
+
+**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** frontend
+
+As a broker entering many profiles a day, I want keyboard-first forms that save drafts, show missing mandatory fields and warn about duplicates, so that entry is fast and accurate.
+
+**Acceptance criteria**
+
+- **Given** I tab through a section **when** I reach the end **then** focus moves to Save and next.
+- **Given** I close the editor without saving **when** I open the member again **then** my draft is restored.
+- **Given** I type a phone number that already exists **when** I leave the field **then** I am shown the existing member instead of creating a duplicate.
+
+**Tasks**
+
+- Keyboard order and Enter to save
+- Draft autosave per section
+- Missing-field summary
+- Duplicate check on phone and name plus date of birth
+
+### [ ] BL-11-10 Import members from a spreadsheet
+
+**Status:** To Do | **Priority:** P2 | **Points:** 5 | **Area:** fullstack
+
+As a bureau that moves from paper or Excel registers, I want to import members from a spreadsheet with a preview and error report, so that existing clients don't have to be typed again.
+
+**Acceptance criteria**
+
+- **Given** I upload a CSV in the template format **when** the preview loads **then** each row shows the member it will create or the errors to fix.
+- **Given** I confirm the import **when** it finishes **then** members are created as drafts assigned to the chosen matchmaker and the import is audited.
+
+**Tasks**
+
+- CSV template
+- Validation and duplicate detection
+- Preview and confirm screen
+- Import job through IBackgroundJobScheduler
 
 ## Done in this backlog (0)
 

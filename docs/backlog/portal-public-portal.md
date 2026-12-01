@@ -4,6 +4,10 @@
 
 **App:** `apps/public-portal` | **Users:** Guests and members (web, Android, iOS) | **Screens:** 17 (Done: 8, Partial: 3, Placeholder: 1, Missing: 5)
 
+**Purpose:** Members and guests find a partner themselves (Path A) or choose a bureau (Path B).
+
+**Design:** Matrimony Premium: wine, champagne gold and ivory, Playfair Display headlines, gradient navigation.
+
 ## Screens
 
 | Screen | Route | Status | Stories |

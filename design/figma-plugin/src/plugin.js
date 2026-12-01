@@ -9,11 +9,55 @@ const WEIGHT_STYLE_NAMES = {
 const DEVICES = ['mobile', 'tablet', 'laptop'];
 const COLUMNS = { mobile: 1, tablet: 2, laptop: 3 };
 
-const fonts = {};
-const paintStyles = {};
-const textStyles = {};
-const effectStyles = {};
-const components = {};
+const ASIDE_WIDTH = 360;
+const registry = {};
+let T = TOKENS;
+let THEME = null;
+let fonts = {};
+let paintStyles = {};
+let textStyles = {};
+let effectStyles = {};
+let components = {};
+
+function mergeColors(base, overrides) {
+  const merged = {};
+  Object.keys(base).forEach((key) => {
+    merged[key] = overrides && overrides[key] ? { value: overrides[key], description: base[key].description } : base[key];
+  });
+  return merged;
+}
+
+function resolveTheme(key) {
+  const theme = TOKENS.themes[key];
+  const overrides = theme.overrides || {};
+  return Object.assign({}, TOKENS, {
+    color: mergeColors(TOKENS.color, overrides.color),
+    gradient: Object.assign({}, TOKENS.gradient, overrides.gradient),
+    font: Object.assign({}, TOKENS.font, overrides.font),
+    spacing: Object.assign({}, TOKENS.spacing, overrides.spacing),
+    radius: Object.assign({}, TOKENS.radius, overrides.radius),
+    shadow: Object.assign({}, TOKENS.shadow, overrides.shadow),
+    navigation: theme.navigation,
+  });
+}
+
+function activateTheme(key) {
+  if (!registry[key]) {
+    registry[key] = { key, theme: TOKENS.themes[key], tokens: resolveTheme(key), fonts: {}, paint: {}, text: {}, effect: {}, components: {} };
+  }
+  const entry = registry[key];
+  THEME = entry.theme;
+  T = entry.tokens;
+  fonts = entry.fonts;
+  paintStyles = entry.paint;
+  textStyles = entry.text;
+  effectStyles = entry.effect;
+  components = entry.components;
+}
+
+function isLightNavigation() {
+  return T.navigation === 'light';
+}
 
 function hexToRgb(hex) {
   const value = hex.replace('#', '');
@@ -72,9 +116,9 @@ async function resolveFont(family, weight) {
 }
 
 async function loadFonts() {
-  for (const key of Object.keys(TOKENS.typography)) {
-    const spec = TOKENS.typography[key];
-    fonts[key] = await resolveFont(TOKENS.font[spec.font].family, spec.weight);
+  for (const key of Object.keys(T.typography)) {
+    const spec = T.typography[key];
+    fonts[key] = await resolveFont(T.font[spec.font].family, spec.weight);
   }
 }
 
@@ -89,7 +133,7 @@ async function removeGeneratedStyles() {
 
   try {
     const collections = await figma.variables.getLocalVariableCollectionsAsync();
-    collections.filter((collection) => collection.name === TOKENS.name).forEach((collection) => collection.remove());
+    collections.filter((collection) => collection.name.indexOf(TOKENS.name) === 0).forEach((collection) => collection.remove());
   } catch (error) {
     figma.notify('Variables are not available on this plan; styles are still created.');
   }
@@ -100,25 +144,25 @@ function titleCase(key) {
 }
 
 function createStyles() {
-  Object.keys(TOKENS.color).forEach((key) => {
+  Object.keys(T.color).forEach((key) => {
     const style = markGenerated(figma.createPaintStyle());
-    style.name = `Color/${titleCase(key)}`;
-    style.description = TOKENS.color[key].description;
-    style.paints = [solidPaint(TOKENS.color[key].value)];
+    style.name = `${THEME.name}/Color/${titleCase(key)}`;
+    style.description = T.color[key].description;
+    style.paints = [solidPaint(T.color[key].value)];
     paintStyles[key] = style;
   });
 
-  Object.keys(TOKENS.gradient).forEach((key) => {
+  Object.keys(T.gradient).forEach((key) => {
     const style = markGenerated(figma.createPaintStyle());
-    style.name = `Gradient/${titleCase(key)}`;
-    style.paints = [gradientPaint(TOKENS.gradient[key])];
+    style.name = `${THEME.name}/Gradient/${titleCase(key)}`;
+    style.paints = [gradientPaint(T.gradient[key])];
     paintStyles[`gradient${titleCase(key)}`] = style;
   });
 
-  Object.keys(TOKENS.typography).forEach((key) => {
-    const spec = TOKENS.typography[key];
+  Object.keys(T.typography).forEach((key) => {
+    const spec = T.typography[key];
     const style = markGenerated(figma.createTextStyle());
-    style.name = `Type/${titleCase(key)}`;
+    style.name = `${THEME.name}/Type/${titleCase(key)}`;
     style.fontName = fonts[key];
     style.fontSize = spec.size;
     style.lineHeight = { unit: 'PIXELS', value: spec.lineHeight };
@@ -129,11 +173,11 @@ function createStyles() {
     textStyles[key] = style;
   });
 
-  Object.keys(TOKENS.shadow).forEach((key) => {
-    const spec = TOKENS.shadow[key];
+  Object.keys(T.shadow).forEach((key) => {
+    const spec = T.shadow[key];
     const rgb = hexToRgb(spec.color);
     const style = markGenerated(figma.createEffectStyle());
-    style.name = `Shadow/${titleCase(key)}`;
+    style.name = `${THEME.name}/Shadow/${titleCase(key)}`;
     style.effects = [
       {
         type: 'DROP_SHADOW',
@@ -151,17 +195,17 @@ function createStyles() {
 
 function createVariables() {
   try {
-    const collection = figma.variables.createVariableCollection(TOKENS.name);
+    const collection = figma.variables.createVariableCollection(`${TOKENS.name} · ${THEME.name}`);
     const modeId = collection.modes[0].modeId;
     collection.renameMode(modeId, 'Light');
 
-    Object.keys(TOKENS.color).forEach((key) => {
+    Object.keys(T.color).forEach((key) => {
       const variable = figma.variables.createVariable(`color/${key}`, collection, 'COLOR');
-      const rgb = hexToRgb(TOKENS.color[key].value);
+      const rgb = hexToRgb(T.color[key].value);
       variable.setValueForMode(modeId, { r: rgb.r, g: rgb.g, b: rgb.b, a: 1 });
     });
 
-    [['spacing', TOKENS.spacing], ['radius', TOKENS.radius]].forEach(([group, values]) => {
+    [['spacing', T.spacing], ['radius', T.radius]].forEach(([group, values]) => {
       Object.keys(values).forEach((key) => {
         const variable = figma.variables.createVariable(`${group}/${key}`, collection, 'FLOAT');
         variable.setValueForMode(modeId, values[key]);
@@ -220,7 +264,7 @@ function autoLayout(name, direction, options) {
   frame.layoutMode = direction;
   frame.primaryAxisSizingMode = 'AUTO';
   frame.counterAxisSizingMode = 'AUTO';
-  frame.itemSpacing = settings.gap === undefined ? TOKENS.spacing.sm : settings.gap;
+  frame.itemSpacing = settings.gap === undefined ? T.spacing.sm : settings.gap;
   const padding = settings.padding === undefined ? 0 : settings.padding;
   frame.paddingTop = settings.paddingY === undefined ? padding : settings.paddingY;
   frame.paddingBottom = settings.paddingY === undefined ? padding : settings.paddingY;
@@ -277,11 +321,11 @@ async function createButtonComponents() {
     component.counterAxisSizingMode = 'AUTO';
     component.primaryAxisAlignItems = 'CENTER';
     component.counterAxisAlignItems = 'CENTER';
-    component.paddingLeft = TOKENS.spacing.lg;
-    component.paddingRight = TOKENS.spacing.lg;
+    component.paddingLeft = T.spacing.lg;
+    component.paddingRight = T.spacing.lg;
     component.paddingTop = 12;
     component.paddingBottom = 12;
-    component.cornerRadius = TOKENS.radius.pill;
+    component.cornerRadius = T.radius.pill;
     component.fills = [];
     if (variant.fill) {
       await fill(component, variant.fill);
@@ -318,7 +362,7 @@ async function createBadgeComponents() {
     component.paddingRight = 10;
     component.paddingTop = 4;
     component.paddingBottom = 4;
-    component.cornerRadius = TOKENS.radius.pill;
+    component.cornerRadius = T.radius.pill;
     await fill(component, variant.fill);
     const label = await text(variant.name, 'label', variant.text);
     label.name = 'Label';
@@ -336,12 +380,12 @@ async function createStatCardComponent() {
   component.resize(320, 160);
   component.counterAxisSizingMode = 'FIXED';
   component.primaryAxisSizingMode = 'AUTO';
-  component.itemSpacing = TOKENS.spacing.sm;
-  component.paddingLeft = TOKENS.spacing.lg;
-  component.paddingRight = TOKENS.spacing.lg;
-  component.paddingTop = TOKENS.spacing.lg;
-  component.paddingBottom = TOKENS.spacing.lg;
-  component.cornerRadius = TOKENS.radius.md;
+  component.itemSpacing = T.spacing.sm;
+  component.paddingLeft = T.spacing.lg;
+  component.paddingRight = T.spacing.lg;
+  component.paddingTop = T.spacing.lg;
+  component.paddingBottom = T.spacing.lg;
+  component.cornerRadius = T.radius.md;
   await fill(component, 'surface');
   await shadow(component, 'card');
 
@@ -371,12 +415,12 @@ async function createProfileCardComponent(badgeSet, buttonSet) {
   component.resize(520, 140);
   component.primaryAxisSizingMode = 'FIXED';
   component.counterAxisSizingMode = 'AUTO';
-  component.itemSpacing = TOKENS.spacing.md;
-  component.paddingLeft = TOKENS.spacing.lg;
-  component.paddingRight = TOKENS.spacing.lg;
-  component.paddingTop = TOKENS.spacing.lg;
-  component.paddingBottom = TOKENS.spacing.lg;
-  component.cornerRadius = TOKENS.radius.lg;
+  component.itemSpacing = T.spacing.md;
+  component.paddingLeft = T.spacing.lg;
+  component.paddingRight = T.spacing.lg;
+  component.paddingTop = T.spacing.lg;
+  component.paddingBottom = T.spacing.lg;
+  component.cornerRadius = T.radius.lg;
   component.counterAxisAlignItems = 'CENTER';
   await fill(component, 'surface');
   await shadow(component, 'card');
@@ -394,7 +438,7 @@ async function createProfileCardComponent(badgeSet, buttonSet) {
   avatar.appendChild(initials);
   component.appendChild(avatar);
 
-  const details = autoLayout('Details', 'VERTICAL', { gap: TOKENS.spacing.xs });
+  const details = autoLayout('Details', 'VERTICAL', { gap: T.spacing.xs });
   append(component, details, 'FILL');
   const name = await text('Name', 'headline', 'text');
   name.name = 'Name';
@@ -404,12 +448,12 @@ async function createProfileCardComponent(badgeSet, buttonSet) {
   match.name = 'Match';
   [name, meta, match].forEach((node) => append(details, node, 'FILL'));
 
-  const badges = autoLayout('Badges', 'HORIZONTAL', { gap: TOKENS.spacing.xs });
+  const badges = autoLayout('Badges', 'HORIZONTAL', { gap: T.spacing.xs });
   badges.appendChild(badgeSet.children[0].createInstance());
   badges.appendChild(badgeSet.children[1].createInstance());
   details.appendChild(badges);
 
-  const actions = autoLayout('Actions', 'VERTICAL', { gap: TOKENS.spacing.xs, align: 'MAX' });
+  const actions = autoLayout('Actions', 'VERTICAL', { gap: T.spacing.xs, align: 'MAX' });
   const sendInterest = buttonSet.children[0].createInstance();
   await setInstanceText(sendInterest, 'Label', 'Send interest');
   const shortlist = buttonSet.children[3].createInstance();
@@ -431,14 +475,21 @@ async function createNavItemComponents() {
     component.resize(216, 40);
     component.primaryAxisSizingMode = 'FIXED';
     component.counterAxisSizingMode = 'AUTO';
-    component.itemSpacing = TOKENS.spacing.sm;
+    component.itemSpacing = T.spacing.sm;
     component.counterAxisAlignItems = 'CENTER';
-    component.paddingLeft = TOKENS.spacing.md;
-    component.paddingRight = TOKENS.spacing.md;
+    component.paddingLeft = T.spacing.md;
+    component.paddingRight = T.spacing.md;
     component.paddingTop = 10;
     component.paddingBottom = 10;
-    component.cornerRadius = TOKENS.radius.sm;
-    component.fills = state === 'Active' ? [solidPaint('#FFFFFF', 0.08)] : [];
+    component.cornerRadius = T.radius.sm;
+    component.fills = [];
+    if (state === 'Active') {
+      if (isLightNavigation()) {
+        await fill(component, 'primaryLight');
+      } else {
+        component.fills = [solidPaint('#FFFFFF', 0.08)];
+      }
+    }
 
     const marker = figma.createRectangle();
     marker.name = 'Marker';
@@ -451,9 +502,11 @@ async function createNavItemComponents() {
     }
     component.appendChild(marker);
 
-    const label = await text('Navigation', 'bodyStrong', state === 'Active' ? 'goldLight' : 'onPrimary');
+    const activeColor = isLightNavigation() ? 'primary' : 'goldLight';
+    const defaultColor = isLightNavigation() ? 'mutedText' : 'onPrimary';
+    const label = await text('Navigation', 'bodyStrong', state === 'Active' ? activeColor : defaultColor);
     label.name = 'Label';
-    label.opacity = state === 'Active' ? 1 : 0.78;
+    label.opacity = state === 'Active' || isLightNavigation() ? 1 : 0.78;
     component.appendChild(label);
     built.push(component);
   }
@@ -468,14 +521,14 @@ async function createInputComponent() {
   component.resize(320, 72);
   component.counterAxisSizingMode = 'FIXED';
   component.primaryAxisSizingMode = 'AUTO';
-  component.itemSpacing = TOKENS.spacing.xs;
+  component.itemSpacing = T.spacing.xs;
   component.fills = [];
 
   const label = await text('Label', 'label', 'mutedText');
   label.name = 'Label';
   append(component, label, 'FILL');
 
-  const field = autoLayout('Field', 'HORIZONTAL', { paddingX: TOKENS.spacing.md, paddingY: 12, radius: TOKENS.radius.sm });
+  const field = autoLayout('Field', 'HORIZONTAL', { paddingX: T.spacing.md, paddingY: 12, radius: T.radius.sm });
   await fill(field, 'surface');
   await field.setStrokeStyleIdAsync(paintStyles.border.id);
   field.strokeWeight = 1;
@@ -489,7 +542,7 @@ async function createInputComponent() {
 
 async function placeInSection(page, name, x, y, content) {
   const section = markGenerated(figma.createSection());
-  section.name = name;
+  section.name = THEME ? `${THEME.name} · ${name}` : name;
   page.appendChild(section);
   section.x = x;
   section.y = y;
@@ -501,74 +554,74 @@ async function placeInSection(page, name, x, y, content) {
   return section;
 }
 
-async function buildFoundations(page) {
-  const colors = autoLayout('Colors', 'HORIZONTAL', { gap: TOKENS.spacing.md });
+async function buildFoundations(page, x) {
+  const colors = autoLayout('Colors', 'HORIZONTAL', { gap: T.spacing.md });
   colors.layoutWrap = 'WRAP';
   colors.resize(1180, 10);
   colors.primaryAxisSizingMode = 'FIXED';
   colors.counterAxisSizingMode = 'AUTO';
-  colors.counterAxisSpacing = TOKENS.spacing.md;
+  colors.counterAxisSpacing = T.spacing.md;
 
-  for (const key of Object.keys(TOKENS.color).concat(['gradientHero', 'gradientGold'])) {
-    const swatch = autoLayout(key, 'VERTICAL', { gap: TOKENS.spacing.xs, padding: TOKENS.spacing.sm, radius: TOKENS.radius.md });
+  for (const key of Object.keys(T.color).concat(['gradientHero', 'gradientGold'])) {
+    const swatch = autoLayout(key, 'VERTICAL', { gap: T.spacing.xs, padding: T.spacing.sm, radius: T.radius.md });
     await fill(swatch, 'surface');
     await shadow(swatch, 'card');
     const chip = figma.createRectangle();
     chip.resize(160, 88);
-    chip.cornerRadius = TOKENS.radius.sm;
+    chip.cornerRadius = T.radius.sm;
     await fill(chip, key);
     swatch.appendChild(chip);
     swatch.appendChild(await text(titleCase(key.replace('gradient', ''))
       + (key.indexOf('gradient') === 0 ? ' gradient' : ''), 'bodyStrong', 'text'));
     const hex = key.indexOf('gradient') === 0
-      ? `${TOKENS.gradient[key.replace('gradient', '').toLowerCase()].from} → ${TOKENS.gradient[key.replace('gradient', '').toLowerCase()].to}`
-      : TOKENS.color[key].value;
+      ? `${T.gradient[key.replace('gradient', '').toLowerCase()].from} → ${T.gradient[key.replace('gradient', '').toLowerCase()].to}`
+      : T.color[key].value;
     swatch.appendChild(await text(hex, 'caption', 'mutedText'));
     colors.appendChild(swatch);
   }
 
-  const typography = autoLayout('Typography', 'VERTICAL', { gap: TOKENS.spacing.lg });
-  for (const key of Object.keys(TOKENS.typography)) {
-    const spec = TOKENS.typography[key];
-    const row = autoLayout(key, 'HORIZONTAL', { gap: TOKENS.spacing.xl, align: 'CENTER' });
-    const meta = await text(`${titleCase(key)} · ${TOKENS.font[spec.font].family} ${spec.weight} · ${spec.size}/${spec.lineHeight}`, 'caption', 'mutedText');
+  const typography = autoLayout('Typography', 'VERTICAL', { gap: T.spacing.lg });
+  for (const key of Object.keys(T.typography)) {
+    const spec = T.typography[key];
+    const row = autoLayout(key, 'HORIZONTAL', { gap: T.spacing.xl, align: 'CENTER' });
+    const meta = await text(`${titleCase(key)} · ${T.font[spec.font].family} ${spec.weight} · ${spec.size}/${spec.lineHeight}`, 'caption', 'mutedText');
     meta.resize(320, meta.height);
     meta.textAutoResize = 'HEIGHT';
     row.appendChild(meta);
-    row.appendChild(await text('Find a partner who shares your values', key, key.indexOf('display') === 0 ? 'primaryDark' : 'text'));
+    row.appendChild(await text(THEME.specimen, key, key.indexOf('display') === 0 ? 'primaryDark' : 'text'));
     typography.appendChild(row);
   }
 
-  const scales = autoLayout('Spacing, radius and shadows', 'HORIZONTAL', { gap: TOKENS.spacing.xxl });
-  const spacing = autoLayout('Spacing', 'VERTICAL', { gap: TOKENS.spacing.sm });
-  for (const key of Object.keys(TOKENS.spacing)) {
-    const row = autoLayout(key, 'HORIZONTAL', { gap: TOKENS.spacing.md, align: 'CENTER' });
+  const scales = autoLayout('Spacing, radius and shadows', 'HORIZONTAL', { gap: T.spacing.xxl });
+  const spacing = autoLayout('Spacing', 'VERTICAL', { gap: T.spacing.sm });
+  for (const key of Object.keys(T.spacing)) {
+    const row = autoLayout(key, 'HORIZONTAL', { gap: T.spacing.md, align: 'CENTER' });
     const bar = figma.createRectangle();
-    bar.resize(Math.max(TOKENS.spacing[key] * 4, 2), 12);
+    bar.resize(Math.max(T.spacing[key] * 4, 2), 12);
     bar.cornerRadius = 2;
     await fill(bar, 'gold');
     row.appendChild(bar);
-    row.appendChild(await text(`${key} · ${TOKENS.spacing[key]}px`, 'caption', 'mutedText'));
+    row.appendChild(await text(`${key} · ${T.spacing[key]}px`, 'caption', 'mutedText'));
     spacing.appendChild(row);
   }
   scales.appendChild(spacing);
 
-  const radius = autoLayout('Radius', 'HORIZONTAL', { gap: TOKENS.spacing.md });
-  for (const key of Object.keys(TOKENS.radius)) {
-    const tile = autoLayout(key, 'VERTICAL', { gap: TOKENS.spacing.xs, align: 'CENTER' });
+  const radius = autoLayout('Radius', 'HORIZONTAL', { gap: T.spacing.md });
+  for (const key of Object.keys(T.radius)) {
+    const tile = autoLayout(key, 'VERTICAL', { gap: T.spacing.xs, align: 'CENTER' });
     const shape = figma.createRectangle();
     shape.resize(88, 88);
-    shape.cornerRadius = Math.min(TOKENS.radius[key], 44);
+    shape.cornerRadius = Math.min(T.radius[key], 44);
     await fill(shape, 'primaryLight');
     tile.appendChild(shape);
-    tile.appendChild(await text(`${key} · ${TOKENS.radius[key]}`, 'caption', 'mutedText'));
+    tile.appendChild(await text(`${key} · ${T.radius[key]}`, 'caption', 'mutedText'));
     radius.appendChild(tile);
   }
   scales.appendChild(radius);
 
-  const shadows = autoLayout('Shadows', 'HORIZONTAL', { gap: TOKENS.spacing.xl });
-  for (const key of Object.keys(TOKENS.shadow)) {
-    const tile = autoLayout(key, 'VERTICAL', { padding: TOKENS.spacing.lg, radius: TOKENS.radius.md });
+  const shadows = autoLayout('Shadows', 'HORIZONTAL', { gap: T.spacing.xl });
+  for (const key of Object.keys(T.shadow)) {
+    const tile = autoLayout(key, 'VERTICAL', { padding: T.spacing.lg, radius: T.radius.md });
     tile.resize(160, 96);
     tile.primaryAxisSizingMode = 'FIXED';
     tile.counterAxisSizingMode = 'FIXED';
@@ -581,12 +634,13 @@ async function buildFoundations(page) {
 
   let y = 0;
   for (const [name, content] of [['Colors', colors], ['Typography', typography], ['Spacing · Radius · Shadows', scales]]) {
-    const section = await placeInSection(page, name, 0, y, markGenerated(content));
+    const section = await placeInSection(page, name, x, y, markGenerated(content));
     y += section.height + 120;
   }
+  return x + 1500;
 }
 
-async function buildComponents(page) {
+async function buildComponents(page, x) {
   const buttonSet = figma.combineAsVariants(await createButtonComponents(), page);
   buttonSet.name = 'Button';
   const badgeSet = figma.combineAsVariants(await createBadgeComponents(), page);
@@ -595,15 +649,15 @@ async function buildComponents(page) {
   navSet.name = 'Nav Item';
   [buttonSet, badgeSet, navSet].forEach((set) => {
     set.layoutMode = 'HORIZONTAL';
-    set.itemSpacing = TOKENS.spacing.md;
-    set.paddingLeft = TOKENS.spacing.lg;
-    set.paddingRight = TOKENS.spacing.lg;
-    set.paddingTop = TOKENS.spacing.lg;
-    set.paddingBottom = TOKENS.spacing.lg;
+    set.itemSpacing = T.spacing.md;
+    set.paddingLeft = T.spacing.lg;
+    set.paddingRight = T.spacing.lg;
+    set.paddingTop = T.spacing.lg;
+    set.paddingBottom = T.spacing.lg;
     set.primaryAxisSizingMode = 'AUTO';
     set.counterAxisSizingMode = 'AUTO';
   });
-  await fill(navSet, 'primaryDark');
+  await fill(navSet, isLightNavigation() ? 'surface' : 'primaryDark');
 
   const statCard = await createStatCardComponent();
   const profileCard = await createProfileCardComponent(badgeSet, buttonSet);
@@ -625,31 +679,51 @@ async function buildComponents(page) {
   ];
 
   let y = 0;
+  let maxWidth = 0;
   for (const [name, nodes] of groups) {
-    const holder = markGenerated(autoLayout(name, 'HORIZONTAL', { gap: TOKENS.spacing.xl, align: 'MIN' }));
+    const holder = markGenerated(autoLayout(name, 'HORIZONTAL', { gap: T.spacing.xl, align: 'MIN' }));
     nodes.forEach((node) => holder.appendChild(node));
-    const section = await placeInSection(page, name, 0, y, holder);
+    const section = await placeInSection(page, name, x, y, holder);
+    maxWidth = Math.max(maxWidth, section.width);
     y += section.height + 120;
   }
+  return x + maxWidth + 200;
 }
 
 function variant(set, property, value) {
   return set.children.find((child) => child.name === `${property}=${value}`) || set.children[0];
 }
 
+function shellText() {
+  return isLightNavigation() ? 'primaryDark' : 'onPrimary';
+}
+
+async function paintShell(node, edge) {
+  if (!isLightNavigation()) {
+    await fill(node, 'gradientHero');
+    return;
+  }
+  await fill(node, 'surface');
+  await node.setStrokeStyleIdAsync(paintStyles.border.id);
+  node.strokeTopWeight = 0;
+  node.strokeBottomWeight = edge === 'BOTTOM' ? 1 : 0;
+  node.strokeLeftWeight = 0;
+  node.strokeRightWeight = edge === 'RIGHT' ? 1 : 0;
+}
+
 async function buildSidebar(portal, screen) {
-  const sidebar = autoLayout('Sidebar', 'VERTICAL', { gap: TOKENS.spacing.xs, paddingX: TOKENS.spacing.md, paddingY: TOKENS.spacing.xl });
-  await fill(sidebar, 'gradientHero');
-  sidebar.appendChild(await text('Matrimony', 'headline', 'onPrimary'));
+  const sidebar = autoLayout('Sidebar', 'VERTICAL', { gap: T.spacing.xs, paddingX: T.spacing.md, paddingY: T.spacing.xl });
+  await paintShell(sidebar, 'RIGHT');
+  sidebar.appendChild(await text(THEME.label, 'headline', shellText()));
   const portalLabel = await text(portal.portal, 'overline', 'gold');
   sidebar.appendChild(portalLabel);
   const spacer = figma.createFrame();
-  spacer.resize(10, TOKENS.spacing.lg);
+  spacer.resize(10, T.spacing.lg);
   spacer.fills = [];
   sidebar.appendChild(spacer);
 
   for (const label of portal.navigation) {
-    const item = variant(components.nav, 'State', label === screen.name ? 'Active' : 'Default').createInstance();
+    const item = variant(components.nav, 'State', label === (screen.navActive || screen.name) ? 'Active' : 'Default').createInstance();
     await setInstanceText(item, 'Label', label);
     sidebar.appendChild(item);
   }
@@ -658,19 +732,20 @@ async function buildSidebar(portal, screen) {
 }
 
 async function buildTopBar(portal, screen, showLinks) {
-  const bar = autoLayout('Top Bar', 'HORIZONTAL', { gap: TOKENS.spacing.lg, paddingX: TOKENS.spacing.lg, paddingY: TOKENS.spacing.md, align: 'CENTER' });
-  await fill(bar, 'gradientHero');
+  const bar = autoLayout('Top Bar', 'HORIZONTAL', { gap: T.spacing.lg, paddingX: T.spacing.lg, paddingY: T.spacing.md, align: 'CENTER' });
+  await paintShell(bar, 'BOTTOM');
   const brand = autoLayout('Brand', 'VERTICAL', { gap: 0 });
-  brand.appendChild(await text('Matrimony', 'title', 'onPrimary'));
+  brand.appendChild(await text(THEME.label, 'title', shellText()));
   brand.appendChild(await text(portal.portal, 'overline', 'gold'));
   bar.appendChild(brand);
 
   if (showLinks) {
-    const links = autoLayout('Links', 'HORIZONTAL', { gap: TOKENS.spacing.lg });
+    const links = autoLayout('Links', 'HORIZONTAL', { gap: T.spacing.lg });
     for (const label of portal.navigation) {
-      const link = await text(label, 'bodyStrong', label === screen.name ? 'goldLight' : 'onPrimary');
-      link.opacity = label === screen.name ? 1 : 0.78;
-      if (label === screen.name) {
+      const isCurrent = label === (screen.navActive || screen.name);
+      const link = await text(label, 'bodyStrong', isCurrent ? (isLightNavigation() ? 'primary' : 'goldLight') : (isLightNavigation() ? 'mutedText' : 'onPrimary'));
+      link.opacity = isCurrent || isLightNavigation() ? 1 : 0.78;
+      if (isCurrent) {
         link.textDecoration = 'UNDERLINE';
       }
       links.appendChild(link);
@@ -683,21 +758,24 @@ async function buildTopBar(portal, screen, showLinks) {
 }
 
 async function buildBottomBar(portal, screen) {
-  const bar = autoLayout('Bottom Bar', 'HORIZONTAL', { paddingY: TOKENS.spacing.sm });
+  const bar = autoLayout('Bottom Bar', 'HORIZONTAL', { paddingY: T.spacing.sm });
   await fill(bar, 'surface');
   await shadow(bar, 'raised');
 
-  for (const label of portal.navigation) {
-    const tab = autoLayout(label, 'VERTICAL', { gap: TOKENS.spacing.xxs, paddingY: TOKENS.spacing.xs, align: 'CENTER' });
+  const tabs = portal.navigation.length > 5 ? portal.navigation.slice(0, 4).concat(['More']) : portal.navigation;
+  const isActiveHidden = tabs.indexOf(screen.navActive || screen.name) === -1;
+  for (const label of tabs) {
+    const isActive = label === (screen.navActive || screen.name) || (label === 'More' && isActiveHidden);
+    const tab = autoLayout(label, 'VERTICAL', { gap: T.spacing.xxs, paddingY: T.spacing.xs, align: 'CENTER' });
     const dot = figma.createEllipse();
     dot.resize(6, 6);
-    if (label === screen.name) {
+    if (isActive) {
       await fill(dot, 'gold');
     } else {
       dot.fills = [];
     }
     tab.appendChild(dot);
-    tab.appendChild(await text(label, 'caption', label === screen.name ? 'primary' : 'mutedText'));
+    tab.appendChild(await text(label, 'caption', isActive ? 'primary' : 'mutedText'));
     append(bar, tab, 'FILL');
   }
 
@@ -705,7 +783,7 @@ async function buildBottomBar(portal, screen) {
 }
 
 async function buildHero(hero, deviceKey) {
-  const banner = autoLayout('Hero', 'VERTICAL', { gap: TOKENS.spacing.md, padding: deviceKey === 'mobile' ? TOKENS.spacing.lg : TOKENS.spacing.xxl, radius: TOKENS.radius.lg });
+  const banner = autoLayout('Hero', 'VERTICAL', { gap: T.spacing.md, padding: deviceKey === 'mobile' ? T.spacing.lg : T.spacing.xxl, radius: T.radius.lg });
   await fill(banner, 'gradientHero');
   await shadow(banner, 'raised');
   banner.appendChild(await text(hero.overline, 'overline', 'gold'));
@@ -716,7 +794,7 @@ async function buildHero(hero, deviceKey) {
   append(banner, body, 'FILL');
   body.textAutoResize = 'HEIGHT';
 
-  const actions = autoLayout('Actions', 'HORIZONTAL', { gap: TOKENS.spacing.sm });
+  const actions = autoLayout('Actions', 'HORIZONTAL', { gap: T.spacing.sm });
   const primary = variant(components.button, 'Variant', 'Gold').createInstance();
   await setInstanceText(primary, 'Label', hero.primary);
   const secondary = variant(components.button, 'Variant', 'Secondary').createInstance();
@@ -729,10 +807,10 @@ async function buildHero(hero, deviceKey) {
 
 async function buildCardGrid(cards, deviceKey, contentWidth) {
   const columns = COLUMNS[deviceKey];
-  const cardWidth = Math.floor((contentWidth - TOKENS.spacing.md * (columns - 1)) / columns);
-  const grid = autoLayout('Cards', 'HORIZONTAL', { gap: TOKENS.spacing.md });
+  const cardWidth = Math.floor((contentWidth - T.spacing.md * (columns - 1)) / columns);
+  const grid = autoLayout('Cards', 'HORIZONTAL', { gap: T.spacing.md });
   grid.layoutWrap = 'WRAP';
-  grid.counterAxisSpacing = TOKENS.spacing.md;
+  grid.counterAxisSpacing = T.spacing.md;
 
   for (const card of cards) {
     const instance = components.statCard.createInstance();
@@ -761,7 +839,7 @@ async function buildCardGrid(cards, deviceKey, contentWidth) {
 }
 
 async function buildProfiles(profiles, deviceKey) {
-  const list = autoLayout('Profiles', 'VERTICAL', { gap: TOKENS.spacing.md });
+  const list = autoLayout('Profiles', 'VERTICAL', { gap: T.spacing.md });
   list.appendChild(await text('Today\'s recommendations', 'headline', 'primaryDark'));
 
   for (const profile of profiles) {
@@ -810,24 +888,27 @@ function statusColor(status) {
   if (['active', 'approved', 'done', 'scheduled'].indexOf(value) >= 0) {
     return 'success';
   }
-  if (['overdue', 'rejected', 'needs information'].indexOf(value) >= 0) {
+  if (['published', 'paid', 'verified', 'on', 'yes'].indexOf(value) >= 0) {
+    return 'success';
+  }
+  if (['overdue', 'rejected', 'needs information', 'disabled', 'flagged', 'failed', 'off'].indexOf(value) >= 0) {
     return 'danger';
   }
   return 'warning';
 }
 
 async function buildTable(table, deviceKey) {
-  const panel = autoLayout(table.title, 'VERTICAL', { gap: 0, radius: TOKENS.radius.md });
+  const panel = autoLayout(table.title, 'VERTICAL', { gap: 0, radius: T.radius.md });
   await fill(panel, 'surface');
   await shadow(panel, 'card');
   panel.clipsContent = true;
 
-  const heading = autoLayout('Heading', 'HORIZONTAL', { paddingX: TOKENS.spacing.lg, paddingY: TOKENS.spacing.md });
+  const heading = autoLayout('Heading', 'HORIZONTAL', { paddingX: T.spacing.lg, paddingY: T.spacing.md });
   heading.appendChild(await text(table.title, 'title', 'primaryDark'));
   append(panel, heading, 'FILL');
 
   const columns = deviceKey === 'mobile' ? [0, table.columns.length - 1] : table.columns.map((_, index) => index);
-  const header = autoLayout('Header', 'HORIZONTAL', { paddingX: TOKENS.spacing.lg, paddingY: 10, gap: TOKENS.spacing.md });
+  const header = autoLayout('Header', 'HORIZONTAL', { paddingX: T.spacing.lg, paddingY: 10, gap: T.spacing.md });
   await fill(header, 'surfaceMuted');
   for (const index of columns) {
     append(header, await text(table.columns[index], 'overline', 'mutedText'), 'FILL');
@@ -835,7 +916,7 @@ async function buildTable(table, deviceKey) {
   append(panel, header, 'FILL');
 
   for (const row of table.rows) {
-    const line = autoLayout('Row', 'HORIZONTAL', { paddingX: TOKENS.spacing.lg, paddingY: 14, gap: TOKENS.spacing.md, align: 'CENTER' });
+    const line = autoLayout('Row', 'HORIZONTAL', { paddingX: T.spacing.lg, paddingY: 14, gap: T.spacing.md, align: 'CENTER' });
     line.strokeBottomWeight = 1;
     line.strokeTopWeight = 0;
     line.strokeLeftWeight = 0;
@@ -844,8 +925,8 @@ async function buildTable(table, deviceKey) {
     for (const index of columns) {
       const isStatus = index === table.columns.length - 1;
       if (isStatus) {
-        const pill = autoLayout('Status', 'HORIZONTAL', { paddingX: 10, paddingY: 4, radius: TOKENS.radius.pill });
-        pill.fills = [solidPaint(TOKENS.color[statusColor(row[index])].value, 0.12)];
+        const pill = autoLayout('Status', 'HORIZONTAL', { paddingX: 10, paddingY: 4, radius: T.radius.pill });
+        pill.fills = [solidPaint(T.color[statusColor(row[index])].value, 0.12)];
         pill.appendChild(await text(row[index], 'label', statusColor(row[index])));
         const cell = autoLayout('Cell', 'HORIZONTAL', {});
         cell.appendChild(pill);
@@ -861,13 +942,13 @@ async function buildTable(table, deviceKey) {
 }
 
 async function buildChecklist(checklist) {
-  const panel = autoLayout(checklist.title, 'VERTICAL', { gap: TOKENS.spacing.sm, padding: TOKENS.spacing.lg, radius: TOKENS.radius.md });
+  const panel = autoLayout(checklist.title, 'VERTICAL', { gap: T.spacing.sm, padding: T.spacing.lg, radius: T.radius.md });
   await fill(panel, 'surface');
   await shadow(panel, 'card');
   panel.appendChild(await text(checklist.title, 'title', 'primaryDark'));
 
   for (const item of checklist.items) {
-    const row = autoLayout(item.label, 'HORIZONTAL', { gap: TOKENS.spacing.md, paddingY: 6, align: 'CENTER' });
+    const row = autoLayout(item.label, 'HORIZONTAL', { gap: T.spacing.md, paddingY: 6, align: 'CENTER' });
     const dot = figma.createEllipse();
     dot.resize(10, 10);
     await fill(dot, item.status === 'Done' ? 'success' : 'gold');
@@ -882,15 +963,15 @@ async function buildChecklist(checklist) {
 
 async function buildPlans(plans, deviceKey, contentWidth) {
   const columns = COLUMNS[deviceKey];
-  const width = Math.floor((contentWidth - TOKENS.spacing.md * (columns - 1)) / columns);
-  const grid = autoLayout('Plans', 'HORIZONTAL', { gap: TOKENS.spacing.md });
+  const width = Math.floor((contentWidth - T.spacing.md * (columns - 1)) / columns);
+  const grid = autoLayout('Plans', 'HORIZONTAL', { gap: T.spacing.md });
   grid.layoutWrap = 'WRAP';
-  grid.counterAxisSpacing = TOKENS.spacing.md;
+  grid.counterAxisSpacing = T.spacing.md;
 
   for (const plan of plans) {
     const isFeatured = plan.name === 'Premium';
     const isLuxury = plan.name.indexOf('Luxury') >= 0;
-    const card = autoLayout(plan.name, 'VERTICAL', { gap: TOKENS.spacing.sm, padding: TOKENS.spacing.lg, radius: TOKENS.radius.lg });
+    const card = autoLayout(plan.name, 'VERTICAL', { gap: T.spacing.sm, padding: T.spacing.lg, radius: T.radius.lg });
     card.resize(width, 10);
     card.counterAxisSizingMode = 'FIXED';
     card.primaryAxisSizingMode = 'AUTO';
@@ -913,8 +994,285 @@ async function buildPlans(plans, deviceKey, contentWidth) {
   return grid;
 }
 
+
+async function buildActions(labels) {
+  const row = autoLayout('Actions', 'HORIZONTAL', { gap: T.spacing.sm });
+  row.layoutWrap = 'WRAP';
+  row.counterAxisSpacing = T.spacing.sm;
+  for (let index = 0; index < labels.length; index += 1) {
+    const button = variant(components.button, 'Variant', index === 0 ? 'Primary' : 'Secondary').createInstance();
+    await setInstanceText(button, 'Label', labels[index]);
+    row.appendChild(button);
+  }
+  return row;
+}
+
+async function buildTabs(tabs, deviceKey, activeTab, width) {
+  const row = autoLayout('Tabs', 'HORIZONTAL', { gap: T.spacing.xs, padding: T.spacing.xxs, radius: T.radius.md });
+  await fill(row, 'surfaceMuted');
+  const active = activeTab || tabs[0];
+  const rest = tabs.filter((tab) => tab !== active);
+  const visible = deviceKey === 'mobile' ? [active].concat(rest.slice(0, 2), rest.length > 2 ? [`+${rest.length - 2}`] : []) : tabs;
+  for (const label of visible) {
+    const isActive = label === active;
+    const tab = autoLayout(label, 'HORIZONTAL', { paddingX: T.spacing.md, paddingY: T.spacing.xs + 2, radius: T.radius.sm });
+    if (isActive) {
+      await fill(tab, 'surface');
+      await shadow(tab, 'card');
+    }
+    tab.appendChild(await text(label, isActive ? 'bodyStrong' : 'body', isActive ? 'primary' : 'mutedText'));
+    row.appendChild(tab);
+  }
+  if (row.width > width) {
+    row.layoutWrap = 'WRAP';
+    row.primaryAxisSizingMode = 'FIXED';
+    row.resize(width, row.height);
+    row.counterAxisSpacing = T.spacing.xs;
+  }
+  return row;
+}
+
+async function buildField(field, width) {
+  const holder = autoLayout(field.label, 'VERTICAL', { gap: T.spacing.xs });
+  const labelRow = autoLayout('Label', 'HORIZONTAL', { gap: T.spacing.xs, align: 'CENTER' });
+  labelRow.appendChild(await text(field.label + (field.required ? ' *' : ''), 'label', 'mutedText'));
+  if (field.changed) {
+    const tag = autoLayout('Edited', 'HORIZONTAL', { paddingX: 6, paddingY: 1, radius: T.radius.pill });
+    await fill(tag, 'goldLight');
+    tag.appendChild(await text('Edited', 'caption', 'gold'));
+    labelRow.appendChild(tag);
+  }
+  append(holder, labelRow, 'FILL');
+  const box = autoLayout('Field', 'HORIZONTAL', { paddingX: T.spacing.md, paddingY: T.spacing.sm + 2, radius: T.radius.sm });
+  await fill(box, field.readOnly ? 'surfaceMuted' : 'surface');
+  await box.setStrokeStyleIdAsync(paintStyles[field.changed ? 'gold' : 'border'].id);
+  box.strokeWeight = field.changed ? 1.5 : 1;
+  const value = await text(field.value, 'body', field.value ? 'text' : 'mutedText');
+  box.appendChild(value);
+  append(holder, box, 'FILL');
+  holder.resize(width, holder.height);
+  holder.counterAxisSizingMode = 'FIXED';
+  value.layoutSizingHorizontal = 'FILL';
+  value.textAutoResize = 'HEIGHT';
+  return holder;
+}
+
+async function buildForm(form, deviceKey, width) {
+  const panel = autoLayout(form.title, 'VERTICAL', { gap: T.spacing.lg, padding: T.spacing.lg, radius: T.radius.md });
+  await fill(panel, 'surface');
+  await shadow(panel, 'card');
+  const columns = deviceKey === 'mobile' ? 1 : 2;
+  const innerWidth = width - T.spacing.lg * 2;
+  const fieldWidth = Math.floor((innerWidth - T.spacing.md * (columns - 1)) / columns);
+  for (const section of form.sections) {
+    const group = autoLayout(section.title, 'VERTICAL', { gap: T.spacing.md });
+    group.appendChild(await text(section.title, 'title', 'primaryDark'));
+    const grid = autoLayout('Fields', 'HORIZONTAL', { gap: T.spacing.md });
+    grid.layoutWrap = 'WRAP';
+    grid.counterAxisSpacing = T.spacing.md;
+    for (const field of section.fields) {
+      grid.appendChild(await buildField(field, field.wide ? innerWidth : fieldWidth));
+    }
+    append(group, grid, 'FILL');
+    append(panel, group, 'FILL');
+  }
+  if (form.footer) {
+    append(panel, await buildActions(form.footer), 'FILL');
+  }
+  return panel;
+}
+
+async function buildTimeline(timeline) {
+  const panel = autoLayout(timeline.title, 'VERTICAL', { gap: T.spacing.md, padding: T.spacing.lg, radius: T.radius.md });
+  await fill(panel, 'surface');
+  await shadow(panel, 'card');
+  panel.appendChild(await text(timeline.title, 'title', 'primaryDark'));
+  for (const item of timeline.items) {
+    const row = autoLayout('Entry', 'HORIZONTAL', { gap: T.spacing.md, align: 'MIN' });
+    const dot = figma.createEllipse();
+    dot.resize(10, 10);
+    await fill(dot, 'gold');
+    row.appendChild(dot);
+    const body = autoLayout('Body', 'VERTICAL', { gap: T.spacing.xxs });
+    const what = await text(item.what, 'bodyStrong', 'text');
+    append(body, what, 'FILL');
+    what.textAutoResize = 'HEIGHT';
+    if (item.detail) {
+      const detail = await text(item.detail, 'body', 'mutedText');
+      append(body, detail, 'FILL');
+      detail.textAutoResize = 'HEIGHT';
+    }
+    append(body, await text(`${item.who} · ${item.when}`, 'caption', 'mutedText'), 'FILL');
+    append(row, body, 'FILL');
+    append(panel, row, 'FILL');
+  }
+  return panel;
+}
+
+function matrixColor(value) {
+  if (value === '✓' || value === 'All') {
+    return 'success';
+  }
+  return value === '—' ? 'mutedText' : 'warning';
+}
+
+async function buildMatrix(matrix, deviceKey) {
+  const panel = autoLayout(matrix.title, 'VERTICAL', { gap: 0, radius: T.radius.md });
+  await fill(panel, 'surface');
+  await shadow(panel, 'card');
+  panel.clipsContent = true;
+  const heading = autoLayout('Heading', 'VERTICAL', { gap: T.spacing.xxs, paddingX: T.spacing.lg, paddingY: T.spacing.md });
+  heading.appendChild(await text(matrix.title, 'title', 'primaryDark'));
+  if (matrix.legend) {
+    heading.appendChild(await text(matrix.legend, 'caption', 'mutedText'));
+  }
+  append(panel, heading, 'FILL');
+  const columnIndexes = deviceKey === 'mobile' ? [matrix.focus || 0] : matrix.columns.map((_, index) => index);
+  const header = autoLayout('Header', 'HORIZONTAL', { paddingX: T.spacing.lg, paddingY: 10, gap: T.spacing.md });
+  await fill(header, 'surfaceMuted');
+  append(header, await text('Permission', 'overline', 'mutedText'), 'FILL');
+  for (const index of columnIndexes) {
+    append(header, await text(matrix.columns[index], 'overline', 'mutedText'), 'FILL');
+  }
+  append(panel, header, 'FILL');
+  for (const row of matrix.rows) {
+    const line = autoLayout('Row', 'HORIZONTAL', { paddingX: T.spacing.lg, paddingY: 12, gap: T.spacing.md, align: 'CENTER' });
+    line.strokeTopWeight = 0;
+    line.strokeLeftWeight = 0;
+    line.strokeRightWeight = 0;
+    line.strokeBottomWeight = 1;
+    await line.setStrokeStyleIdAsync(paintStyles.border.id);
+    append(line, await text(row.label, 'bodyStrong', 'text'), 'FILL');
+    for (const index of columnIndexes) {
+      append(line, await text(row.values[index], 'bodyStrong', matrixColor(row.values[index])), 'FILL');
+    }
+    append(panel, line, 'FILL');
+  }
+  return panel;
+}
+
+async function buildToggle(isOn) {
+  const track = autoLayout('Toggle', 'HORIZONTAL', { padding: 3, radius: T.radius.pill });
+  track.primaryAxisSizingMode = 'FIXED';
+  track.resize(40, 22);
+  track.primaryAxisAlignItems = isOn ? 'MAX' : 'MIN';
+  await fill(track, isOn ? 'primary' : 'border');
+  const knob = figma.createEllipse();
+  knob.resize(16, 16);
+  await fill(knob, 'surface');
+  track.appendChild(knob);
+  return track;
+}
+
+async function buildSettingValue(value) {
+  if (value === 'On' || value === 'Off') {
+    return buildToggle(value === 'On');
+  }
+  const pill = autoLayout('Value', 'HORIZONTAL', { paddingX: T.spacing.sm + 2, paddingY: T.spacing.xs, radius: T.radius.sm });
+  await fill(pill, 'surfaceMuted');
+  await pill.setStrokeStyleIdAsync(paintStyles.border.id);
+  pill.strokeWeight = 1;
+  pill.appendChild(await text(value, 'label', 'text'));
+  return pill;
+}
+
+async function buildSettings(settings) {
+  const panel = autoLayout(settings.title, 'VERTICAL', { gap: 0, radius: T.radius.md });
+  await fill(panel, 'surface');
+  await shadow(panel, 'card');
+  const heading = autoLayout('Heading', 'VERTICAL', { gap: T.spacing.xxs, paddingX: T.spacing.lg, paddingY: T.spacing.md });
+  heading.appendChild(await text(settings.title, 'title', 'primaryDark'));
+  if (settings.subtitle) {
+    heading.appendChild(await text(settings.subtitle, 'caption', 'mutedText'));
+  }
+  append(panel, heading, 'FILL');
+  for (const item of settings.items) {
+    const row = autoLayout(item.label, 'HORIZONTAL', { gap: T.spacing.md, paddingX: T.spacing.lg, paddingY: T.spacing.md, align: 'CENTER' });
+    row.strokeTopWeight = 1;
+    row.strokeLeftWeight = 0;
+    row.strokeRightWeight = 0;
+    row.strokeBottomWeight = 0;
+    await row.setStrokeStyleIdAsync(paintStyles.border.id);
+    const copy = autoLayout('Copy', 'VERTICAL', { gap: T.spacing.xxs });
+    append(copy, await text(item.label, 'bodyStrong', 'text'), 'FILL');
+    if (item.description) {
+      const description = await text(item.description, 'caption', 'mutedText');
+      append(copy, description, 'FILL');
+      description.textAutoResize = 'HEIGHT';
+    }
+    append(row, copy, 'FILL');
+    row.appendChild(await buildSettingValue(item.value));
+    append(panel, row, 'FILL');
+  }
+  if (settings.footer) {
+    const footer = autoLayout('Footer', 'HORIZONTAL', { paddingX: T.spacing.lg, paddingY: T.spacing.md });
+    footer.appendChild(await buildActions(settings.footer));
+    append(panel, footer, 'FILL');
+  }
+  return panel;
+}
+
+async function buildThemes(themes, deviceKey, width) {
+  const columns = COLUMNS[deviceKey];
+  const cardWidth = Math.floor((width - T.spacing.md * (columns - 1)) / columns);
+  const grid = autoLayout('Themes', 'HORIZONTAL', { gap: T.spacing.md });
+  grid.layoutWrap = 'WRAP';
+  grid.counterAxisSpacing = T.spacing.md;
+  for (const key of themes) {
+    const theme = TOKENS.themes[key];
+    const palette = resolveTheme(key).color;
+    const card = autoLayout(theme.name, 'VERTICAL', { gap: T.spacing.sm, padding: T.spacing.lg, radius: T.radius.md });
+    card.resize(cardWidth, 10);
+    card.counterAxisSizingMode = 'FIXED';
+    card.primaryAxisSizingMode = 'AUTO';
+    await fill(card, 'surface');
+    await shadow(card, 'card');
+    card.appendChild(await text(`${theme.name} Portal`, 'overline', 'gold'));
+    card.appendChild(await text(theme.label, 'title', 'primaryDark'));
+    const chips = autoLayout('Palette', 'HORIZONTAL', { gap: T.spacing.xs });
+    for (const colorKey of ['primaryDark', 'primary', 'gold', 'primaryLight', 'background']) {
+      const chip = figma.createRectangle();
+      chip.resize(36, 36);
+      chip.cornerRadius = T.radius.sm;
+      chip.fills = [solidPaint(palette[colorKey].value)];
+      chip.strokes = [solidPaint('#000000', 0.08)];
+      chips.appendChild(chip);
+    }
+    card.appendChild(chips);
+    const concept = await text(theme.concept, 'caption', 'mutedText');
+    append(card, concept, 'FILL');
+    concept.textAutoResize = 'HEIGHT';
+    grid.appendChild(card);
+  }
+  return grid;
+}
+
+async function renderBlocks(blocks, container, deviceKey, width) {
+  const builders = [
+    ['hero', (value) => buildHero(value, deviceKey)],
+    ['cards', (value) => buildCardGrid(value, deviceKey, width)],
+    ['tabs', (value) => buildTabs(value, deviceKey, blocks.activeTab, width)],
+    ['themes', (value) => buildThemes(value, deviceKey, width)],
+    ['form', (value) => buildForm(value, deviceKey, width)],
+    ['profiles', (value) => buildProfiles(value, deviceKey)],
+    ['checklist', (value) => buildChecklist(value)],
+    ['matrix', (value) => buildMatrix(value, deviceKey)],
+    ['settings', (value) => buildSettings(value)],
+    ['table', (value) => buildTable(value, deviceKey)],
+    ['secondTable', (value) => buildTable(value, deviceKey)],
+    ['timeline', (value) => buildTimeline(value)],
+    ['plans', (value) => buildPlans(value, deviceKey, width)],
+  ];
+  for (const [key, build] of builders) {
+    if (blocks[key]) {
+      const node = await build(blocks[key]);
+      append(container, node, key === 'tabs' ? undefined : 'FILL');
+    }
+  }
+}
+
 async function buildScreen(portal, screen, deviceKey) {
-  const device = TOKENS.device[deviceKey];
+  const device = T.device[deviceKey];
   const isLaptop = deviceKey === 'laptop';
   const frame = markGenerated(figma.createFrame());
   frame.name = `${portal.portal} / ${screen.name} / ${titleCase(deviceKey)}`;
@@ -926,45 +1284,47 @@ async function buildScreen(portal, screen, deviceKey) {
   frame.clipsContent = true;
   await fill(frame, 'background');
 
-  const padding = deviceKey === 'mobile' ? TOKENS.spacing.md : TOKENS.spacing.xl;
-  const contentWidth = device.width - (isLaptop ? TOKENS.layout.sidebarWidth : 0) - padding * 2;
+  const padding = deviceKey === 'mobile' ? T.spacing.md : T.spacing.xl;
+  const contentWidth = device.width - (isLaptop ? T.layout.sidebarWidth : 0) - padding * 2;
 
   if (isLaptop) {
     const sidebar = await buildSidebar(portal, screen);
-    sidebar.resize(TOKENS.layout.sidebarWidth, sidebar.height);
+    sidebar.resize(T.layout.sidebarWidth, sidebar.height);
     append(frame, sidebar, 'FIXED', 'FILL');
   } else {
     append(frame, await buildTopBar(portal, screen, deviceKey === 'tablet'), 'FILL');
   }
 
-  const content = autoLayout('Content', 'VERTICAL', { gap: TOKENS.spacing.lg, padding });
+  const content = autoLayout('Content', 'VERTICAL', { gap: T.spacing.lg, padding });
   append(frame, content, 'FILL', 'HUG');
 
-  const heading = autoLayout('Heading', 'VERTICAL', { gap: TOKENS.spacing.xs });
+  const heading = autoLayout('Heading', 'VERTICAL', { gap: T.spacing.xs });
   heading.appendChild(await text(screen.overline, 'overline', 'gold'));
   heading.appendChild(await text(screen.title, deviceKey === 'mobile' ? 'displayMedium' : 'displayLarge', 'primaryDark'));
   const subtitle = await text(screen.subtitle, 'body', 'mutedText');
   append(heading, subtitle, 'FILL');
   subtitle.textAutoResize = 'HEIGHT';
+  if (screen.actions) {
+    heading.appendChild(await buildActions(deviceKey === 'mobile' ? screen.actions.slice(0, 1) : screen.actions));
+  }
   append(content, heading, 'FILL');
 
-  if (screen.hero) {
-    append(content, await buildHero(screen.hero, deviceKey), 'FILL');
-  }
-  if (screen.cards) {
-    append(content, await buildCardGrid(screen.cards, deviceKey, contentWidth), 'FILL');
-  }
-  if (screen.profiles) {
-    append(content, await buildProfiles(screen.profiles, deviceKey), 'FILL');
-  }
-  if (screen.checklist) {
-    append(content, await buildChecklist(screen.checklist), 'FILL');
-  }
-  if (screen.table) {
-    append(content, await buildTable(screen.table, deviceKey), 'FILL');
-  }
-  if (screen.plans) {
-    append(content, await buildPlans(screen.plans, deviceKey, contentWidth), 'FILL');
+  if (screen.aside && isLaptop) {
+    const columns = autoLayout('Columns', 'HORIZONTAL', { gap: T.spacing.lg, align: 'MIN' });
+    append(content, columns, 'FILL');
+    const main = autoLayout('Main', 'VERTICAL', { gap: T.spacing.lg });
+    append(columns, main, 'FILL');
+    const aside = autoLayout('Aside', 'VERTICAL', { gap: T.spacing.lg });
+    columns.appendChild(aside);
+    aside.resize(ASIDE_WIDTH, aside.height);
+    aside.counterAxisSizingMode = 'FIXED';
+    await renderBlocks(screen, main, deviceKey, contentWidth - ASIDE_WIDTH - T.spacing.lg);
+    await renderBlocks(screen.aside, aside, deviceKey, ASIDE_WIDTH);
+  } else {
+    await renderBlocks(screen, content, deviceKey, contentWidth);
+    if (screen.aside) {
+      await renderBlocks(screen.aside, content, deviceKey, contentWidth);
+    }
   }
 
   if (deviceKey === 'mobile') {
@@ -979,7 +1339,8 @@ async function buildScreens(page) {
   let screenCount = 0;
 
   for (const portal of SCREENS) {
-    const board = markGenerated(autoLayout(portal.portal, 'VERTICAL', { gap: TOKENS.spacing.xxl }));
+    activateTheme(portal.theme || 'public');
+    const board = markGenerated(autoLayout(portal.portal, 'VERTICAL', { gap: T.spacing.xxl }));
 
     for (const screen of portal.screens) {
       const row = autoLayout(screen.name, 'HORIZONTAL', { gap: 120, align: 'MIN' });
@@ -992,6 +1353,7 @@ async function buildScreens(page) {
     }
 
     const section = await placeInSection(page, `${portal.portal} · ${portal.users}`, 0, y, board);
+    section.name = `${portal.portal} · ${THEME.label} · ${portal.users}`;
     y += section.height + 200;
   }
 
@@ -999,11 +1361,15 @@ async function buildScreens(page) {
 }
 
 async function generate() {
-  figma.notify('Building Matrimony Premium design system…', { timeout: 2000 });
-  await loadFonts();
+  figma.notify('Building Matrimony design system for three portals…', { timeout: 2000 });
   await removeGeneratedStyles();
-  createStyles();
-  createVariables();
+  const themeKeys = Object.keys(TOKENS.themes);
+  for (const key of themeKeys) {
+    activateTheme(key);
+    await loadFonts();
+    createStyles();
+    createVariables();
+  }
 
   const pages = [];
   for (let index = 0; index < PAGE_NAMES.length; index += 1) {
@@ -1013,14 +1379,22 @@ async function generate() {
   }
 
   await figma.setCurrentPageAsync(pages[0]);
-  await buildFoundations(pages[0]);
+  let x = 0;
+  for (const key of themeKeys) {
+    activateTheme(key);
+    x = await buildFoundations(pages[0], x);
+  }
   await figma.setCurrentPageAsync(pages[1]);
-  await buildComponents(pages[1]);
+  x = 0;
+  for (const key of themeKeys) {
+    activateTheme(key);
+    x = await buildComponents(pages[1], x);
+  }
   await figma.setCurrentPageAsync(pages[2]);
   const screenCount = await buildScreens(pages[2]);
 
   figma.viewport.scrollAndZoomIntoView(pages[2].children.filter(isGenerated));
-  figma.closePlugin(`Matrimony Premium: ${Object.keys(paintStyles).length} colors, ${Object.keys(textStyles).length} text styles, 6 components, ${screenCount} screens.`);
+  figma.closePlugin(`Matrimony: ${themeKeys.length} portal themes, ${themeKeys.length * 6} components, ${screenCount} screens.`);
 }
 
 generate().catch((error) => {

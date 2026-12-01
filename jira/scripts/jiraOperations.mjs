@@ -42,6 +42,13 @@ export async function createIssue({ issueType, summary, description, labels = []
   return created.key;
 }
 
+export async function updateIssue(issueKey, { description, labels }) {
+  await requestAtlassian(`/rest/api/3/issue/${issueKey}`, {
+    method: 'PUT',
+    body: { fields: { description, labels } },
+  });
+}
+
 export async function transitionIssue(issueKey, issueType, targetStatus) {
   const cacheKey = `${issueType}:${targetStatus}`;
 

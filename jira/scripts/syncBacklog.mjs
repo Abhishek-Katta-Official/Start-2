@@ -1,6 +1,6 @@
 import { countRequests } from './atlassianClient.mjs';
 import { createDocument } from './createDocument.mjs';
-import { announceMode, createIssue, isApplyMode, projectKey, recordUpdate, searchIssues, transitionIssue } from './jiraOperations.mjs';
+import { announceMode, createIssue, isApplyMode, projectKey, recordUpdate, searchIssues, transitionIssue, updateIssue } from './jiraOperations.mjs';
 import { backlogSummary, readBacklog } from './readBacklog.mjs';
 
 function describeStory(epic, story) {
@@ -35,6 +35,8 @@ announceMode();
 const epics = readBacklog();
 const existing = await searchIssues(`project = ${projectKey} AND labels = backlog`, ['summary', 'status']);
 const findExisting = (story) => existing.find((issue) => issue.fields.summary.startsWith(`${story.id} - `));
+const refreshIndex = process.argv.indexOf('--refresh');
+const refreshIds = refreshIndex >= 0 ? (process.argv[refreshIndex + 1] ?? '').split(',').filter(Boolean) : [];
 const log = [];
 let created = 0;
 let moved = 0;
@@ -59,6 +61,15 @@ for (const epic of epics) {
       created += 1;
       log.push(`Created ${key} ${summary} under ${epic.key}`);
       issue = { fields: { status: { name: '' } } };
+    }
+
+    if (issue.key && refreshIds.includes(story.id)) {
+      if (isApplyMode) {
+        await updateIssue(key, { description: describeStory(epic, story), labels: labelsFor(epic, story) });
+        log.push(`Refreshed ${key} ${summary}`);
+      } else {
+        console.log(`would refresh ${key} ${summary}`);
+      }
     }
 
     if (issue.fields.status.name.toLowerCase() === story.status.toLowerCase()) {

@@ -4420,7 +4420,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T08:11:30.945+0530"
+    "updated": "2026-12-01T10:01:18.006+0530"
   },
   {
     "key": "SCRUM-304",
@@ -4693,5 +4693,190 @@
     "priority": "Medium",
     "links": [],
     "updated": "2026-12-01T08:11:57.530+0530"
+  },
+  {
+    "key": "SCRUM-320",
+    "type": "Story",
+    "status": "Done",
+    "summary": "BL-07-06 - Design a distinct look for the Data Entry and Metadata portals",
+    "parent": "SCRUM-96",
+    "labels": [
+      "backlog",
+      "design",
+      "epic-07",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T10:13:35.602+0530"
+  },
+  {
+    "key": "SCRUM-321",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-07-07 - Apply the portal themes in the Data Entry and Metadata apps",
+    "parent": "SCRUM-96",
+    "labels": [
+      "backlog",
+      "epic-07",
+      "frontend",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T10:01:17.305+0530"
+  },
+  {
+    "key": "SCRUM-322",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-09-07 - Manage every user from the Metadata Portal",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T10:01:19.617+0530"
+  },
+  {
+    "key": "SCRUM-323",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-11-07 - Edit any member record from the Data Entry Portal",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0",
+      "portal-data-entry"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T10:01:21.323+0530"
+  },
+  {
+    "key": "SCRUM-324",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-11-08 - Show field-level change history and revert a change",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0",
+      "portal-data-entry"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T10:01:22.961+0530"
+  },
+  {
+    "key": "SCRUM-325",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-11-09 - Enter data quickly with drafts, validation and duplicate checks",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "frontend",
+      "p1",
+      "portal-data-entry"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T10:01:24.504+0530"
+  },
+  {
+    "key": "SCRUM-326",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-11-10 - Import members from a spreadsheet",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p2",
+      "portal-data-entry"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T10:01:26.050+0530"
+  },
+  {
+    "key": "SCRUM-327",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-11 - Control each portal's UI from the Metadata Portal",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p0",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T10:01:27.536+0530"
+  },
+  {
+    "key": "SCRUM-328",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-12 - Create preference profiles and allocate them to users",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p0",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T10:01:29.095+0530"
+  },
+  {
+    "key": "SCRUM-329",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-13 - Run back-office operations from the Metadata Portal",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p1",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T10:01:30.556+0530"
+  },
+  {
+    "key": "SCRUM-330",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-14 - Draft, preview, publish and roll back configuration",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p1",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T10:01:32.512+0530"
   }
 ]

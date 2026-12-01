@@ -60,8 +60,8 @@ The Api and Mcp projects both call the same BusinessLogicServices interfaces. Bu
 ### Frontend (npm workspaces at the repo root)
 
 - `apps/public-portal/`: members and guests (discover, matches, interests, chat, profile)
-- `apps/data-entry-portal/`: matchmakers and bureau staff entering and verifying member data
-- `apps/metadata-portal/`: platform admins controlling both portals (master data, plans, feature gates, portal settings, tenants)
+- `apps/data-entry-portal/`: brokers, matchmakers and bureau staff enter member information manually and can change any member data within their permission scope; every change is recorded and can be reverted (design: Bureau Workbench)
+- `apps/metadata-portal/`: platform admins control the whole application UI, the preference settings allocated to users, user management and permissions, master data, plans and the back office (design: Control Center)
 - `packages/config/` (`@matrimony/config`): colors, breakpoints, spacing, layout tokens
 - `packages/ui/` (`@matrimony/ui`): responsive shared components (`NavigationShell`, `ScreenContainer`, `ResponsiveGrid`, `InfoCard`, `BrickStatisticsCard`, `TextField`, `ChoiceChips`, `StepIndicator`, `FormCard`, `Notice`, `ProfileSummaryCard`, `OtpSignInPanel`) and `useDeviceClass`
 - `packages/api-client/` (`@matrimony/api-client`): `configureApiBaseUrl`, session store (`sessionStore`, `useSession`), `requestJson` (adds the bearer token, throws `ApiError`), typed APIs (`identityApi`, `membersApi`, `profilesApi`, `preferencesApi`, `subscriptionsApi`, `bureauApi`, `matchingApi`) and `nullWhenNotFound`
@@ -89,7 +89,7 @@ To plug in a real provider: add an adapter class in its own project (e.g. `Matri
 
 ### Design system (`design/`)
 
-- `design/tokens/tokens.json` is the single source of truth for the premium look (wine `#3F0C25`/`#6B1A3F`, champagne gold `#B8893B`, ivory `#FBF8F4`; Playfair Display headlines, Inter body). `design/tokens/screens.json` describes every designed screen.
+- `design/tokens/tokens.json` is the single source of truth for the look. The base tokens are the Public Portal's premium look (wine `#3F0C25`/`#6B1A3F`, champagne gold `#B8893B`, ivory `#FBF8F4`; Playfair Display headlines, Inter body). `themes` overrides them per portal: `public` (Matrimony Premium), `dataEntry` (Bureau Workbench: teal and saffron, Inter only, compact, light sidebar) and `metadata` (Control Center: graphite navy, indigo and cyan, Inter only, dark sidebar). `design/tokens/screens.json` describes every designed screen and names each portal's `theme`; `@matrimony/config` exports the resolved themes as `portalThemes`.
 - `npm run design:build` regenerates `packages/config/src/*` (never edit those files by hand) and the Figma plugin bundle `design/figma-plugin/dist/code.js`.
 - The Figma file is created by the development plugin in `design/figma-plugin/` (the REST API cannot draw). Free plan: 3 pages per file, so the plugin uses 01 Foundations, 02 Components, 03 Screens with one section per portal.
 - `npm run design:pull` exports screen PNGs to `design/figma/exports/` with at most 2 Figma API calls and a 24-hour cache. Don't use `--force` unless the design changed; the free plan has a small monthly API budget.
