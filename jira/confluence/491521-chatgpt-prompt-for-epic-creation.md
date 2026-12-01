@@ -1,6 +1,6 @@
 # ChatGPT Prompt for Epic Creation
 
-> Confluence page 491521, version 1, pulled 2026-12-01T02:43:08.481Z
+> Confluence page 491521, version 1, pulled 2026-12-01T02:52:49.663Z
 
 👍 Yes. Your original prompt is focused on the **application requirements**, but for Jira you need a separate **Project Delivery / SDLC execution structure**.
 

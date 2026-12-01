@@ -29,7 +29,7 @@ This folder keeps the repository in step with the **SCRUM** Jira project and the
 | `npm run jira:phase-stories -- --mark-implemented` / `--apply` | Create JP stories and move implemented ones to Done (also moves unimplemented ones to To Do) | Yes with `--apply` |
 | `npm run jira:backlog` | Regenerate `docs/backlog/` (whole project: done, to do and missing, one file per epic) from `plan/backlog/*.json`, `plan/sdlcEpics.json`, `plan/journeyPhases.json` and the snapshot | No |
 | `npm run jira:backlog-sync` / `-- --apply` | Create the detailed BL-xx-yy stories under their epics (label `backlog`) and set their status | Yes with `--apply` |
-| `npm run jira:confluence-publish` / `-- --apply` | Create or update the "Project Backlog & Gap Analysis" page and one child page per epic under Start Project | Yes with `--apply` |
+| `npm run jira:confluence-publish` / `-- --apply` | Create or update, under Start Project, "Platform Requirements" (journey index, architecture, 7 phase pages, "Brick Requirements" with 20 brick pages) and "Project Backlog & Gap Analysis" (3 portal pages, 26 epic pages). Add `--requirements-only` or `--backlog-only` to publish one tree | Yes with `--apply` |
 
 Every write script is **dry-run by default** and only writes with `--apply`. Scripts look for existing issues first, so running them twice creates nothing new.
 
