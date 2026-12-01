@@ -3064,7 +3064,7 @@
   {
     "key": "SCRUM-219",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-09-05 - Manage staff accounts",
     "parent": "SCRUM-98",
     "labels": [
@@ -3075,7 +3075,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T07:57:13.240+0530"
+    "updated": "2026-12-01T21:39:15.559+0530"
   },
   {
     "key": "SCRUM-220",
@@ -3176,7 +3176,7 @@
   {
     "key": "SCRUM-226",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "BL-11-03 - Edit a member's profile as their matchmaker",
     "parent": "SCRUM-9",
     "labels": [
@@ -3187,7 +3187,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T07:57:24.076+0530"
+    "updated": "2026-12-01T21:39:17.469+0530"
   },
   {
     "key": "SCRUM-227",
@@ -3768,7 +3768,7 @@
   {
     "key": "SCRUM-263",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-18-03 - Configure portal settings",
     "parent": "SCRUM-106",
     "labels": [
@@ -3779,7 +3779,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T07:58:20.769+0530"
+    "updated": "2026-12-01T21:39:21.483+0530"
   },
   {
     "key": "SCRUM-264",
@@ -4408,7 +4408,7 @@
   {
     "key": "SCRUM-303",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-09-06 - Define roles and the permission matrix",
     "parent": "SCRUM-98",
     "labels": [
@@ -4420,7 +4420,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T10:01:18.006+0530"
+    "updated": "2026-12-01T21:39:16.171+0530"
   },
   {
     "key": "SCRUM-304",
@@ -4442,7 +4442,7 @@
   {
     "key": "SCRUM-305",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-11-05 - Register a walk-in member at the branch",
     "parent": "SCRUM-9",
     "labels": [
@@ -4454,12 +4454,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T08:11:34.500+0530"
+    "updated": "2026-12-01T21:39:18.255+0530"
   },
   {
     "key": "SCRUM-306",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-11-06 - Set partner preferences for an assisted member",
     "parent": "SCRUM-9",
     "labels": [
@@ -4471,7 +4471,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T08:11:36.227+0530"
+    "updated": "2026-12-01T21:39:18.821+0530"
   },
   {
     "key": "SCRUM-307",
@@ -4561,7 +4561,7 @@
   {
     "key": "SCRUM-312",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-16-06 - Build the matchmaker dashboard",
     "parent": "SCRUM-104",
     "labels": [
@@ -4573,7 +4573,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T08:11:46.296+0530"
+    "updated": "2026-12-01T21:39:20.910+0530"
   },
   {
     "key": "SCRUM-313",
@@ -4713,7 +4713,7 @@
   {
     "key": "SCRUM-321",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "BL-07-07 - Apply the portal themes in the Data Entry and Metadata apps",
     "parent": "SCRUM-96",
     "labels": [
@@ -4724,12 +4724,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T10:01:17.305+0530"
+    "updated": "2026-12-01T10:22:22.720+0530"
   },
   {
     "key": "SCRUM-322",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-09-07 - Manage every user from the Metadata Portal",
     "parent": "SCRUM-98",
     "labels": [
@@ -4741,12 +4741,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T10:01:19.617+0530"
+    "updated": "2026-12-01T21:39:16.809+0530"
   },
   {
     "key": "SCRUM-323",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-11-07 - Edit any member record from the Data Entry Portal",
     "parent": "SCRUM-9",
     "labels": [
@@ -4758,12 +4758,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T10:01:21.323+0530"
+    "updated": "2026-12-01T21:39:19.473+0530"
   },
   {
     "key": "SCRUM-324",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "BL-11-08 - Show field-level change history and revert a change",
     "parent": "SCRUM-9",
     "labels": [
@@ -4775,7 +4775,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T10:01:22.961+0530"
+    "updated": "2026-12-01T21:39:20.171+0530"
   },
   {
     "key": "SCRUM-325",
@@ -4814,7 +4814,7 @@
   {
     "key": "SCRUM-327",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-18-11 - Control each portal's UI from the Metadata Portal",
     "parent": "SCRUM-106",
     "labels": [
@@ -4826,12 +4826,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T10:01:27.536+0530"
+    "updated": "2026-12-01T21:39:22.158+0530"
   },
   {
     "key": "SCRUM-328",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-18-12 - Create preference profiles and allocate them to users",
     "parent": "SCRUM-106",
     "labels": [
@@ -4843,12 +4843,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T10:01:29.095+0530"
+    "updated": "2026-12-01T21:39:22.772+0530"
   },
   {
     "key": "SCRUM-329",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-18-13 - Run back-office operations from the Metadata Portal",
     "parent": "SCRUM-106",
     "labels": [
@@ -4860,12 +4860,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T10:01:30.556+0530"
+    "updated": "2026-12-01T21:39:23.538+0530"
   },
   {
     "key": "SCRUM-330",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-18-14 - Draft, preview, publish and roll back configuration",
     "parent": "SCRUM-106",
     "labels": [
@@ -4877,6 +4877,6 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T10:01:32.512+0530"
+    "updated": "2026-12-01T21:39:24.079+0530"
   }
 ]

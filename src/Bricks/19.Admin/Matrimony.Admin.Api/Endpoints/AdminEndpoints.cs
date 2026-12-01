@@ -28,6 +28,6 @@ public static class AdminEndpoints
         group.MapGet("/statistics", async (IAuditEntryService service, CancellationToken cancellationToken) =>
             Results.Ok(await service.CalculateStatisticsAsync(cancellationToken)));
 
-        return endpoints;
+        return endpoints.MapFieldChangeHistoryEndpoints().MapConfigurationEndpoints().MapBackOfficeEndpoints();
     }
 }

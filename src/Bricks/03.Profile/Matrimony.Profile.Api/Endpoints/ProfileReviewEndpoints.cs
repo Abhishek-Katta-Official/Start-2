@@ -18,5 +18,6 @@ public static class ProfileReviewEndpoints
             service.ApproveAsync(id, user.ReadUserId(), cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
         group.MapPost("/{id:guid}/reject", (Guid id, RejectProfileRequest request, ClaimsPrincipal user, IMemberProfileService service, CancellationToken cancellationToken) =>
             service.RejectAsync(id, user.ReadUserId(), request, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
+        group.MapStaffProfileEndpoints();
     }
 }

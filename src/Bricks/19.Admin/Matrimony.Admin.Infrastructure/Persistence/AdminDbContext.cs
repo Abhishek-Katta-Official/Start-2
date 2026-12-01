@@ -13,4 +13,10 @@ public sealed class AdminDbContext(DbContextOptions<AdminDbContext> options, ITe
     protected override string Schema => SchemaName;
 
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
+
+    public DbSet<FieldChangeRecord> FieldChanges => Set<FieldChangeRecord>();
+
+    public DbSet<ConfigurationDocument> ConfigurationDocuments => Set<ConfigurationDocument>();
+
+    public DbSet<BackOfficeCase> BackOfficeCases => Set<BackOfficeCase>();
 }

@@ -1,11 +1,11 @@
 import type { NavigationItem } from '@matrimony/ui';
 
 export const navigationItems: readonly NavigationItem[] = [
-  { label: 'Dashboard', path: '/' },
-  { label: 'Verification', path: '/verification' },
+  { label: 'Workspace', path: '/' },
   { label: 'Members', path: '/members' },
-  { label: 'Profiles', path: '/profiles' },
+  { label: 'Register', path: '/register' },
+  { label: 'Verification', path: '/verification' },
+  { label: 'History', path: '/history' },
   { label: 'Curate', path: '/curation' },
   { label: 'Interests', path: '/engagement' },
-  { label: 'Leads', path: '/leads' },
 ];

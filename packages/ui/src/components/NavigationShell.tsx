@@ -1,12 +1,18 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, gradients, layout, radius, shadows, spacing, typography } from '@matrimony/config';
+import { colors, gradients, layout, portalTheme, radius, spacing, typography } from '@matrimony/config';
 import { useDeviceClass } from '../hooks/useDeviceClass';
+import { MobileTabBar } from './MobileTabBar';
 import type { NavigationItem } from '../types/NavigationItem';
 import type { NavigationShellProps } from '../types/NavigationShellProps';
 
-const brandName = 'Matrimony';
+const isLightShell = portalTheme.navigation === 'light';
+const shellColors = isLightShell ? ([colors.surface, colors.surface] as const) : gradients.hero.colors;
+const shellText = isLightShell ? colors.primaryDark : colors.onPrimary;
+const linkText = isLightShell ? colors.mutedText : colors.onPrimary;
+const activeLinkText = isLightShell ? colors.primary : colors.goldLight;
+const idleOpacity = isLightShell ? 1 : 0.78;
 
 export function NavigationShell({ title, items, activePath, onNavigate, children }: NavigationShellProps) {
   const deviceClass = useDeviceClass();
@@ -17,12 +23,12 @@ export function NavigationShell({ title, items, activePath, onNavigate, children
     return (
       <View style={styles.row}>
         <LinearGradient
-          colors={gradients.hero.colors}
+          colors={shellColors}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={[styles.sidebar, { paddingTop: insets.top + spacing.xl }]}
         >
-          <Text style={styles.brand}>{brandName}</Text>
+          <Text style={styles.brand}>{portalTheme.label}</Text>
           <Text style={styles.portal}>{title}</Text>
           <View style={styles.sidebarItems}>
             {items.map((item) => (
@@ -47,13 +53,13 @@ export function NavigationShell({ title, items, activePath, onNavigate, children
   return (
     <View style={styles.column}>
       <LinearGradient
-        colors={gradients.hero.colors}
+        colors={shellColors}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[styles.header, { paddingTop: insets.top + spacing.md }]}
       >
         <View>
-          <Text style={styles.headerBrand}>{brandName}</Text>
+          <Text style={styles.headerBrand}>{portalTheme.label}</Text>
           <Text style={styles.portal}>{title}</Text>
         </View>
         {deviceClass === 'tablet' && (
@@ -72,24 +78,7 @@ export function NavigationShell({ title, items, activePath, onNavigate, children
         )}
       </LinearGradient>
       <View style={styles.content}>{children}</View>
-      {deviceClass === 'mobile' && (
-        <View style={[styles.bottomBar, { paddingBottom: insets.bottom }]}>
-          {items.map((item) => (
-            <Pressable
-              key={item.path}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: isActive(item) }}
-              onPress={() => onNavigate(item.path)}
-              style={styles.bottomBarItem}
-            >
-              <View style={[styles.dot, isActive(item) && styles.dotActive]} />
-              <Text numberOfLines={1} style={[styles.bottomBarLabel, isActive(item) && styles.bottomBarLabelActive]}>
-                {item.label}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-      )}
+      {deviceClass === 'mobile' && <MobileTabBar items={items} activePath={activePath} bottomInset={insets.bottom} onNavigate={onNavigate} />}
     </View>
   );
 }
@@ -97,9 +86,15 @@ export function NavigationShell({ title, items, activePath, onNavigate, children
 const styles = StyleSheet.create({
   row: { flex: 1, flexDirection: 'row', backgroundColor: colors.background },
   column: { flex: 1, backgroundColor: colors.background },
-  sidebar: { width: layout.sidebarWidth, paddingHorizontal: spacing.md, gap: spacing.xs },
-  brand: { ...typography.headline, color: colors.onPrimary },
-  headerBrand: { ...typography.title, color: colors.onPrimary },
+  sidebar: {
+    width: layout.sidebarWidth,
+    paddingHorizontal: spacing.md,
+    gap: spacing.xs,
+    borderRightWidth: isLightShell ? 1 : 0,
+    borderRightColor: colors.border,
+  },
+  brand: { ...typography.headline, color: shellText },
+  headerBrand: { ...typography.title, color: shellText },
   portal: { ...typography.overline, color: colors.gold },
   sidebarItems: { marginTop: spacing.lg, gap: spacing.xs },
   sidebarItem: {
@@ -110,11 +105,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     borderRadius: radius.sm,
   },
-  sidebarItemActive: { backgroundColor: 'rgba(255, 255, 255, 0.08)' },
+  sidebarItemActive: { backgroundColor: isLightShell ? colors.primaryLight : 'rgba(255, 255, 255, 0.08)' },
   marker: { width: 3, height: 18, borderRadius: 2 },
   markerActive: { backgroundColor: colors.gold },
-  sidebarLabel: { ...typography.bodyStrong, color: colors.onPrimary, opacity: 0.78 },
-  sidebarLabelActive: { color: colors.goldLight, opacity: 1 },
+  sidebarLabel: { ...typography.bodyStrong, color: linkText, opacity: idleOpacity },
+  sidebarLabelActive: { color: activeLinkText, opacity: 1 },
   header: {
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.md,
@@ -123,20 +118,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     flexWrap: 'wrap',
     gap: spacing.sm,
+    borderBottomWidth: isLightShell ? 1 : 0,
+    borderBottomColor: colors.border,
   },
   headerLinks: { flexDirection: 'row', gap: spacing.lg, flexWrap: 'wrap' },
-  headerLink: { ...typography.bodyStrong, color: colors.onPrimary, opacity: 0.78 },
-  headerLinkActive: { color: colors.goldLight, opacity: 1, textDecorationLine: 'underline' },
+  headerLink: { ...typography.bodyStrong, color: linkText, opacity: idleOpacity },
+  headerLinkActive: { color: activeLinkText, opacity: 1, textDecorationLine: 'underline' },
   content: { flex: 1 },
-  bottomBar: {
-    flexDirection: 'row',
-    backgroundColor: colors.surface,
-    minHeight: layout.bottomBarHeight,
-    ...shadows.raised,
-  },
-  bottomBarItem: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.xxs, paddingHorizontal: spacing.xs },
-  dot: { width: 6, height: 6, borderRadius: 3 },
-  dotActive: { backgroundColor: colors.gold },
-  bottomBarLabel: { ...typography.caption, color: colors.mutedText },
-  bottomBarLabelActive: { color: colors.primary, fontFamily: typography.label.fontFamily },
 });

@@ -1,17 +1,18 @@
 import { router } from 'expo-router';
-import { useSession } from '@matrimony/api-client';
+import { usePortalUi, useSession } from '@matrimony/api-client';
 import { colors } from '@matrimony/config';
 import { BrickStatisticsCard, HeroBanner, InfoCard, ResponsiveGrid, ScreenContainer } from '@matrimony/ui';
 import { apiBaseUrl } from '../constants/apiBaseUrl';
 
 export default function DiscoverScreen() {
+  const portalUi = usePortalUi('public');
   const session = useSession();
 
   return (
     <ScreenContainer overline="Public Portal" title="Discover" subtitle="Find a life partner through self-service matrimony or a local marriage bureau.">
       <HeroBanner
         overline="Trusted by families"
-        title="Find a partner who shares your values"
+        title={portalUi?.banner || 'Find a partner who shares your values'}
         body="Verified profiles, privacy you control, and expert matchmakers when you want them."
         primaryLabel={session ? 'Continue my profile' : 'Start matching'}
         secondaryLabel="Visit a bureau"

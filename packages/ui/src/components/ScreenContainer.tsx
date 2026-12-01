@@ -3,20 +3,28 @@ import { colors, layout, spacing, typography } from '@matrimony/config';
 import { useDeviceClass } from '../hooks/useDeviceClass';
 import type { ScreenContainerProps } from '../types/ScreenContainerProps';
 
-export function ScreenContainer({ title, overline, subtitle, children }: ScreenContainerProps) {
-  const isMobile = useDeviceClass() === 'mobile';
+const asideWidth = 360;
+
+export function ScreenContainer({ title, overline, subtitle, actions, aside, children }: ScreenContainerProps) {
+  const deviceClass = useDeviceClass();
+  const isMobile = deviceClass === 'mobile';
+  const hasSideColumn = !!aside && deviceClass === 'laptop';
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ padding: isMobile ? spacing.md : spacing.xl }}>
-      <View style={styles.inner}>
+      <View style={[styles.inner, aside ? styles.innerWide : null]}>
         <View style={styles.heading}>
           {overline && <Text style={styles.overline}>{overline}</Text>}
           <Text accessibilityRole="header" style={isMobile ? styles.titleMobile : styles.title}>
             {title}
           </Text>
           {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
+          {actions && <View style={styles.actions}>{actions}</View>}
         </View>
-        {children}
+        <View style={hasSideColumn ? styles.columns : styles.stack}>
+          <View style={styles.main}>{children}</View>
+          {aside && <View style={hasSideColumn ? styles.aside : styles.stack}>{aside}</View>}
+        </View>
       </View>
     </ScrollView>
   );
@@ -25,9 +33,15 @@ export function ScreenContainer({ title, overline, subtitle, children }: ScreenC
 const styles = StyleSheet.create({
   screen: { backgroundColor: colors.background },
   inner: { width: '100%', maxWidth: layout.contentMaxWidth, alignSelf: 'center', gap: spacing.lg },
+  innerWide: { maxWidth: layout.contentMaxWidth + asideWidth },
   heading: { gap: spacing.xs },
   overline: { ...typography.overline, color: colors.gold },
   title: { ...typography.displayLarge, color: colors.primaryDark },
   titleMobile: { ...typography.displayMedium, color: colors.primaryDark },
   subtitle: { ...typography.body, color: colors.mutedText },
+  actions: { marginTop: spacing.xs },
+  columns: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg },
+  stack: { gap: spacing.lg },
+  main: { flex: 1, gap: spacing.lg, minWidth: 0 },
+  aside: { width: asideWidth, gap: spacing.lg },
 });

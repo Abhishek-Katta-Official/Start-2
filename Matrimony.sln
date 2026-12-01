@@ -444,6 +444,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Matching.Tests", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Interest.Tests", "tests\Matrimony.Interest.Tests\Matrimony.Interest.Tests.csproj", "{AB4206C0-BC98-47F9-8826-AA4D49295F10}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.History.Tests", "tests\Matrimony.History.Tests\Matrimony.History.Tests.csproj", "{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -2242,6 +2244,18 @@ Global
 		{AB4206C0-BC98-47F9-8826-AA4D49295F10}.Release|x64.Build.0 = Release|Any CPU
 		{AB4206C0-BC98-47F9-8826-AA4D49295F10}.Release|x86.ActiveCfg = Release|Any CPU
 		{AB4206C0-BC98-47F9-8826-AA4D49295F10}.Release|x86.Build.0 = Release|Any CPU
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Debug|x64.Build.0 = Debug|Any CPU
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Debug|x86.Build.0 = Debug|Any CPU
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Release|x64.ActiveCfg = Release|Any CPU
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Release|x64.Build.0 = Release|Any CPU
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Release|x86.ActiveCfg = Release|Any CPU
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2419,5 +2433,6 @@ Global
 		{8B463A1D-4840-48FD-BE11-67C8669CD6B7} = {90298CBA-BD6F-3A0A-69D5-97CAD7B05E7E}
 		{9B06AE36-2090-4979-8508-B6512D4EBEB7} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{AB4206C0-BC98-47F9-8826-AA4D49295F10} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

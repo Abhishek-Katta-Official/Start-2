@@ -11,6 +11,8 @@ public interface IMemberAccountService
 
     Task<MemberAccountResponse> ChoosePathAsync(Guid userId, ChoosePathRequest request, CancellationToken cancellationToken);
 
+    Task<MemberAccountResponse> ChangeStatusAsync(Guid userId, ChangeMemberStatusRequest request, CancellationToken cancellationToken);
+
     Task<MemberAccountResponse> AssignBureauAsync(Guid userId, AssignBureauRequest request, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<MemberAccountResponse>> ListAssignedAsync(Guid matchmakerId, CancellationToken cancellationToken);

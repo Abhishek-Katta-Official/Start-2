@@ -10,6 +10,9 @@ public static class UserAccountMapper
     public static UserAccountResponse MapToResponse(this UserAccount entity) =>
         new(entity.Id, entity.PhoneNumber, entity.Role.ToString(), entity.Status.ToString(), entity.CreatedOn, entity.LastSignInOn);
 
+    public static RegisteredUserResponse MapToRegistered(this (UserAccount User, bool IsExisting) registration) =>
+        new(registration.User.MapToResponse(), registration.IsExisting);
+
     public static CurrentUserResponse MapToCurrentUser(this UserAccount entity) =>
         new(entity.Id, entity.PhoneNumber, entity.Role.ToString(), entity.Role != UserRole.Member);
 

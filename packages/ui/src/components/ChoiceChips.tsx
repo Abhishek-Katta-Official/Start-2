@@ -1,9 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, radius, spacing, typography } from '@matrimony/config';
 import { humanize } from '../formatting/humanize';
+import { FieldLabel } from './FieldLabel';
 import type { ChoiceChipsProps } from '../types/ChoiceChipsProps';
 
-export function ChoiceChips({ label, options, selected, onChange, allowsMultiple = false }: ChoiceChipsProps) {
+export function ChoiceChips({ label, options, selected, onChange, allowsMultiple = false, isRequired, isEdited }: ChoiceChipsProps) {
   const toggle = (option: string) => {
     const isSelected = selected.includes(option);
     if (allowsMultiple) {
@@ -15,7 +16,7 @@ export function ChoiceChips({ label, options, selected, onChange, allowsMultiple
 
   return (
     <View style={styles.group}>
-      <Text style={styles.label}>{label}</Text>
+      <FieldLabel label={label} isRequired={isRequired} isEdited={isEdited} />
       <View style={styles.chips}>
         {options.map((option) => {
           const isSelected = selected.includes(option);
@@ -38,7 +39,6 @@ export function ChoiceChips({ label, options, selected, onChange, allowsMultiple
 
 const styles = StyleSheet.create({
   group: { gap: spacing.xs },
-  label: { ...typography.label, color: colors.mutedText },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   chip: {
     borderRadius: radius.pill,

@@ -7,4 +7,7 @@ export interface TextFieldProps {
   keyboardType?: 'default' | 'phone-pad' | 'number-pad' | 'email-address';
   maxLength?: number;
   multiline?: boolean;
+  isRequired?: boolean;
+  isEdited?: boolean;
+  isReadOnly?: boolean;
 }

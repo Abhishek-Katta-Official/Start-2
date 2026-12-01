@@ -37,4 +37,16 @@ public sealed class UserAccount : AuditableEntity
     public void RecordSignIn(DateTimeOffset signedInOn) => LastSignInOn = signedInOn;
 
     public void Lock() => Status = UserAccountStatus.Locked;
+
+    public void ChangeStatus(UserAccountStatus status) => Status = status;
+
+    public void ChangeRole(UserRole role) => Role = role;
+
+    public void EnsureNotSelf(Guid actorUserId)
+    {
+        if (actorUserId == Id)
+        {
+            throw new BusinessRuleException("identity.self_change", "You can’t change your own role or status.");
+        }
+    }
 }

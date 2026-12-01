@@ -33,7 +33,8 @@ public static class IdentityAuthenticationRegistration
         services.AddAuthorizationBuilder()
             .AddPolicy(AuthorizationPolicies.SignedIn, policy => policy.RequireAuthenticatedUser())
             .AddPolicy(AuthorizationPolicies.Staff, policy => policy.RequireRole(MatrimonyRoles.Staff))
-            .AddPolicy(AuthorizationPolicies.PlatformAdmin, policy => policy.RequireRole(MatrimonyRoles.PlatformAdmin));
+            .AddPolicy(AuthorizationPolicies.PlatformAdmin, policy => policy.RequireRole(MatrimonyRoles.PlatformAdmin))
+            .AddPolicy(AuthorizationPolicies.Supervisor, policy => policy.RequireRole(MatrimonyRoles.Supervisors));
 
         return services;
     }

@@ -14,5 +14,5 @@ public static class AdminMcpRegistration
             .AddAdminInfrastructure(configuration);
 
     public static IMcpServerBuilder AddAdminTools(this IMcpServerBuilder builder) =>
-        builder.WithTools<AdminTools>();
+        builder.WithTools<AdminTools>().WithTools<FieldChangeHistoryTools>();
 }

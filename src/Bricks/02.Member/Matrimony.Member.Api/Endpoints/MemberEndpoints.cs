@@ -16,6 +16,7 @@ public static class MemberEndpoints
         var group = endpoints.MapGroup("/api/members").WithTags("Member");
         group.MapGroup("/me").RequireAuthorization(AuthorizationPolicies.SignedIn).MapMineEndpoints();
         group.MapStaffEndpoints();
+        group.MapStaffMemberEndpoints();
         return endpoints;
     }
 

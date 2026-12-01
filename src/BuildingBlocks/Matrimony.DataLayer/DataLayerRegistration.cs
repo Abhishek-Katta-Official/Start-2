@@ -1,4 +1,6 @@
+using Matrimony.DataLayer.History;
 using Matrimony.SharedKernel;
+using Matrimony.SharedKernel.History;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,7 +17,7 @@ public static class DataLayerRegistration
         services.AddDataLayerDefaults().ReadContextRegistry().Register(typeof(TContext));
         return services.AddDbContext<TContext>((provider, options) => options
             .UseBrickSqlServer<TContext>(connectionString, schema)
-            .AddInterceptors(provider.GetRequiredService<AuditingInterceptor>()));
+            .AddInterceptors(provider.GetRequiredService<AuditingInterceptor>(), provider.GetRequiredService<FieldChangeInterceptor>()));
     }
 
     public static string ResolveConnectionString(IConfiguration? configuration) =>
@@ -29,6 +31,13 @@ public static class DataLayerRegistration
         services.TryAddScoped<ITenantContext, PlatformTenantContext>();
         services.TryAddScoped<IUserContext, SystemUserContext>();
         services.TryAddScoped<AuditingInterceptor>();
+        return services.AddFieldChangeHistory();
+    }
+
+    private static IServiceCollection AddFieldChangeHistory(this IServiceCollection services)
+    {
+        services.TryAddScoped<FieldChangeInterceptor>();
+        services.TryAddScoped<IFieldChangeReverter, FieldChangeReverter>();
         return services;
     }
 

@@ -10,6 +10,8 @@ function describeStory(epic, story) {
     { bullets: story.acceptance.map(([given, when, then]) => `Given ${given}, when ${when}, then ${then}.`) },
     { heading: 'Tasks' },
     { bullets: story.tasks },
+    ...(story.design ? [{ heading: 'Design' }, { bullets: story.design }] : []),
+    ...(story.progress ? [{ heading: 'Progress' }, { bullets: story.progress }] : []),
     { heading: 'Details' },
     {
       bullets: [

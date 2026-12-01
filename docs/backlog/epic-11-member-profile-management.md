@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-9](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) | Build | 02.Member, 03.Profile | 100 | 5 | 5% |
+| [SCRUM-9](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) | Build | 02.Member, 03.Profile | 100 | 7 | 7% |
 
 ## Purpose
 
@@ -113,7 +113,7 @@ Member registration and the 10-step profile wizard: personal, family, education,
 | [ ] To Do | [SCRUM-167](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-167) | Story | JP6-03 - Mark myself as married |
 | [ ] To Do | [SCRUM-168](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-168) | Story | JP6-04 - Share a success story |
 
-## To do: missing work (10)
+## To do: missing work (8)
 
 ### [ ] BL-11-01 Pause or hide my profile
 
@@ -145,21 +145,6 @@ As a member, I want to delete my account and personal data, so that my right to 
 - Deletion request with cooling-off period
 - Erasure job across bricks via integration event
 
-### [ ] BL-11-03 Edit a member's profile as their matchmaker
-
-**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
-
-As a matchmaker, I want to fill and update an assisted member's profile in the Data Entry Portal, so that members who aren't online still get a complete profile.
-
-**Acceptance criteria**
-
-- **Given** I open an assigned member **when** I edit a section and save **then** the change is stored with me as the editor in the audit log.
-
-**Tasks**
-
-- Staff profile edit endpoints
-- Reuse wizard steps in the Data Entry Portal
-
 ### [ ] BL-11-04 View a full profile
 
 **Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
@@ -178,7 +163,7 @@ As a member, I want to open a profile from search or matches and see all permitt
 
 ### [ ] BL-11-05 Register a walk-in member at the branch
 
-**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
 
 As a matchmaker, I want to register a client who visits the branch, with their phone, branch and assignment to me, so that offline clients join the platform without using the app themselves.
 
@@ -194,9 +179,18 @@ As a matchmaker, I want to register a client who visits the branch, with their p
 - Register walk-in screen
 - Invitation SMS template
 
+**Design**
+
+- Figma 03 Screens: Data Entry Portal / Register
+
+**Progress**
+
+- Done: POST /api/identity/users (returns the existing member for a known phone), account, branch and matchmaker assignment, basic profile, consent check, then opens the editor
+- Open: store the consent timestamp, send the SMS invitation
+
 ### [ ] BL-11-06 Set partner preferences for an assisted member
 
-**Status:** To Do | **Priority:** P0 | **Points:** 3 | **Area:** fullstack
+**Status:** In Progress | **Priority:** P0 | **Points:** 3 | **Area:** fullstack
 
 As a matchmaker, I want to record what an assisted member and their family are looking for, including Must Haves, so that the match engine works for members who are not online.
 
@@ -211,9 +205,18 @@ As a matchmaker, I want to record what an assisted member and their family are l
 - Reuse PreferencesStep in the Data Entry Portal
 - Audit who changed preferences
 
+**Design**
+
+- Figma 03 Screens: Data Entry Portal / Edit member (Preferences tab)
+
+**Progress**
+
+- Done: staff preferences endpoint /api/preferences/members/{userId} and Preferences tab with Must Haves; changes are audited
+- Open: refuse members who are not assigned to the matchmaker
+
 ### [ ] BL-11-07 Edit any member record from the Data Entry Portal
 
-**Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** fullstack
+**Status:** In Progress | **Priority:** P0 | **Points:** 8 | **Area:** fullstack
 
 As a broker or bureau data-entry staff member, I want to open a member and change any of their data (account, profile, family, career, horoscope, partner preferences, photos and documents, plan and engagement), so that information collected on paper or by phone is entered and corrected without the member (extends BL-11-03 and BL-11-06).
 
@@ -231,23 +234,14 @@ As a broker or bureau data-entry staff member, I want to open a member and chang
 - Reset verification on verified-field change
 - Permission checks through BL-09-06
 
-### [ ] BL-11-08 Show field-level change history and revert a change
+**Design**
 
-**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+- Figma 03 Screens: Data Entry Portal / Edit member
 
-As a branch admin, I want to see every manual change to a member's data with old and new values and revert a wrong one, so that data entry mistakes are found and fixed quickly.
+**Progress**
 
-**Acceptance criteria**
-
-- **Given** a broker changed a member's height **when** I open the member's change history **then** I see field, old value, new value, who and when.
-- **Given** I revert a change **when** the revert is saved **then** the old value is restored and the revert is itself recorded.
-
-**Tasks**
-
-- Field-level change records for staff edits
-- Change history panel in the member editor
-- Branch-wide History screen with filters
-- Revert endpoint with permission
+- Done: account, profile, family, career, horoscope and lifestyle, contact and partner preferences editable by staff with history
+- Open: permission scope (own, branch, all), resetting verification when a verified field changes, photos and documents, plan and engagement tabs
 
 ### [ ] BL-11-09 Enter data quickly with drafts, validation and duplicate checks
 
@@ -286,7 +280,57 @@ As a bureau that moves from paper or Excel registers, I want to import members f
 - Preview and confirm screen
 - Import job through IBackgroundJobScheduler
 
-## Done in this backlog (0)
+## Done in this backlog (2)
 
-None yet.
+### [x] BL-11-03 Edit a member's profile as their matchmaker
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+
+As a matchmaker, I want to fill and update an assisted member's profile in the Data Entry Portal, so that members who aren't online still get a complete profile.
+
+**Acceptance criteria**
+
+- **Given** I open an assigned member **when** I edit a section and save **then** the change is stored with me as the editor in the audit log.
+
+**Tasks**
+
+- Staff profile edit endpoints
+- Reuse wizard steps in the Data Entry Portal
+
+**Design**
+
+- Figma 03 Screens: Data Entry Portal / Edit member
+
+**Progress**
+
+- Staff edit every profile section through /api/profiles/members/{userId}, in any profile status
+- Member record editor at /members/[userId] with section tabs, Edited markers and change history
+
+### [x] BL-11-08 Show field-level change history and revert a change
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+
+As a branch admin, I want to see every manual change to a member's data with old and new values and revert a wrong one, so that data entry mistakes are found and fixed quickly.
+
+**Acceptance criteria**
+
+- **Given** a broker changed a member's height **when** I open the member's change history **then** I see field, old value, new value, who and when.
+- **Given** I revert a change **when** the revert is saved **then** the old value is restored and the revert is itself recorded.
+
+**Tasks**
+
+- Field-level change records for staff edits
+- Change history panel in the member editor
+- Branch-wide History screen with filters
+- Revert endpoint with permission
+
+**Design**
+
+- Figma 03 Screens: Data Entry Portal / History and the Change history panel of Edit member
+
+**Progress**
+
+- Field-level changes captured for profile, account and partner preferences (FieldChangeInterceptor, Admin brick FieldChanges table)
+- GET /api/admin/history and POST /api/admin/history/{id}/revert (branch and platform admins); the revert is itself recorded
+- History screen with My changes, All changes, Reverted and a Selected change panel
 

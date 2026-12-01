@@ -1,27 +1,22 @@
-import { ActivityIndicator } from 'react-native';
-import { colors } from '@matrimony/config';
-import { Notice, ScreenContainer, countLabel, describeError } from '@matrimony/ui';
-import { RejectionForm } from '../components/RejectionForm';
+import { DataTable, InfoCard, ResponsiveGrid, ScreenContainer, SegmentedTabs } from '@matrimony/ui';
 import { RequireStaff } from '../components/RequireStaff';
-import { ReviewCard } from '../components/ReviewCard';
-import { useRejection } from '../hooks/useRejection';
-import { useReviewQueue } from '../hooks/useReviewQueue';
+import { ReviewQueueList } from '../components/ReviewQueueList';
+import { verificationTabs } from '../constants/verificationTabs';
+import { useVerificationScreen } from '../hooks/useVerificationScreen';
+import { mapReviewCards, mapReviewRows } from '../mappers/reviewActivityMapper';
 
-function VerificationQueue() {
-  const review = useReviewQueue();
-  const rejection = useRejection();
-  const error = describeError(review.queue.error ?? review.approve.error ?? review.reject.error);
-  return review.queue.isPending ? (
-    <ActivityIndicator color={colors.primary} />
-  ) : (
+function Verification() {
+  const view = useVerificationScreen();
+  return (
     <>
-      {error && <Notice tone="danger" title={error} />}
-      <Notice tone="info" title={countLabel(review.queue.data?.length ?? 0, 'profile waiting', 'profiles waiting')} message="Approve to publish a profile, or reject with a reason the member will see." />
-      {review.queue.data?.map((card) => (
-        <ReviewCard key={card.id} card={card} onApprove={() => review.approve.mutate(card.id)} onReject={() => rejection.begin(card.id)} />
-      ))}
-      {rejection.rejectingId && (
-        <RejectionForm rejection={rejection} onSubmit={() => review.reject.mutate({ id: rejection.rejectingId!, reason: rejection.reason }, { onSuccess: rejection.cancel })} />
+      <SegmentedTabs tabs={verificationTabs} active={view.tab} onChange={view.setTab} />
+      <ResponsiveGrid>
+        {mapReviewCards(view.review.queue.data?.length ?? 0, view.activity.approved.length, view.activity.rejected.length).map((card) => <InfoCard key={card.title} {...card} />)}
+      </ResponsiveGrid>
+      {view.tab === 'Queue' ? (
+        <ReviewQueueList review={view.review} />
+      ) : (
+        <DataTable title={view.tab} columns={['Member', 'Check', 'When', 'Status']} rows={mapReviewRows(view.tab === 'Approved today' ? view.activity.approved : view.activity.rejected, view.members)} emptyMessage="Nothing reviewed in this view today." />
       )}
     </>
   );
@@ -29,9 +24,9 @@ function VerificationQueue() {
 
 export default function VerificationScreen() {
   return (
-    <ScreenContainer overline="Phase 1 · Verification" title="Verification queue" subtitle="Profiles submitted by members, oldest first.">
+    <ScreenContainer overline="Trust & safety" title="Verification" subtitle="Check entered data against documents and correct it before approving.">
       <RequireStaff>
-        <VerificationQueue />
+        <Verification />
       </RequireStaff>
     </ScreenContainer>
   );

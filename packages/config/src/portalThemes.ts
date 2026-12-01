@@ -1,8 +1,10 @@
 export const portalThemes = {
   "public": {
+    "key": "public",
     "name": "Public",
     "label": "Matrimony Premium",
     "navigation": "dark",
+    "concept": "Premium and emotional: wine, champagne gold and ivory with serif headlines for members and families.",
     "colors": {
       "primary": "#6B1A3F",
       "primaryDark": "#3F0C25",
@@ -61,9 +63,11 @@ export const portalThemes = {
     }
   },
   "dataEntry": {
+    "key": "dataEntry",
     "name": "Data Entry",
     "label": "Bureau Workbench",
     "navigation": "light",
+    "concept": "Fast, accurate manual entry for brokers: calm teal and saffron, cool paper background, Inter only, compact spacing, bordered flat cards and dense tables and forms.",
     "colors": {
       "primary": "#0F6B6E",
       "primaryDark": "#0B3B3F",
@@ -122,9 +126,11 @@ export const portalThemes = {
     }
   },
   "metadata": {
+    "key": "metadata",
     "name": "Metadata",
     "label": "Control Center",
     "navigation": "dark",
+    "concept": "Back-office authority for platform admins: graphite navy shell, indigo actions, cyan signals, Inter only, structured settings panels, matrices and audit trails.",
     "colors": {
       "primary": "#4338CA",
       "primaryDark": "#111827",

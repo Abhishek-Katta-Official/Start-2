@@ -61,7 +61,7 @@ As a platform admin, I want to change plan prices, durations and unlocked featur
 
 ### [ ] BL-18-03 Configure portal settings
 
-**Status:** To Do | **Priority:** P2 | **Points:** 3 | **Area:** fullstack
+**Status:** In Progress | **Priority:** P2 | **Points:** 3 | **Area:** fullstack
 
 As a platform admin, I want to change banners, contact details and feature toggles per portal, so that content updates need no release.
 
@@ -73,6 +73,10 @@ As a platform admin, I want to change banners, contact details and feature toggl
 
 - PortalSetting entity
 - Portal Settings screen (placeholder today)
+
+**Progress**
+
+- Superseded in part by BL-18-11: banners and notices are configurable on the Portal UI screen
 
 ### [ ] BL-18-04 View platform dashboards
 
@@ -187,7 +191,7 @@ As a platform admin, I want to define reasons for pausing, suspending or closing
 
 ### [ ] BL-18-11 Control each portal's UI from the Metadata Portal
 
-**Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** fullstack
+**Status:** In Progress | **Priority:** P0 | **Points:** 8 | **Area:** fullstack
 
 As a platform admin, I want to control the theme, navigation items and order, visible screens, banners and labels of the Public, Data Entry and Metadata portals, so that the whole application UI changes without a release (extends BL-18-03).
 
@@ -204,9 +208,18 @@ As a platform admin, I want to control the theme, navigation items and order, vi
 - Portal UI screen with theme cards, navigation and screen toggles
 - Portals read navigation and visibility from the configuration
 
+**Design**
+
+- Figma 03 Screens: Metadata Portal / Portal UI
+
+**Progress**
+
+- Done: Portal UI screen with theme cards, visible tabs, Discover banner, maintenance notice and default language per portal; published settings read by all three portals (GET /api/admin/portal-ui/{portal})
+- Open: reorder navigation, edit labels, preview before publishing
+
 ### [ ] BL-18-12 Create preference profiles and allocate them to users
 
-**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
 
 As a platform admin, I want to define preference profiles (photo and contact privacy, notification channels, language, whether the member can change them, whether a matchmaker may act for them) and allocate them to users, roles, branches or tenants, so that each group starts with the right settings.
 
@@ -223,9 +236,18 @@ As a platform admin, I want to define preference profiles (photo and contact pri
 - Preferences screen and allocation dialog
 - Use with BL-14-06 and BL-15-07
 
+**Design**
+
+- Figma 03 Screens: Metadata Portal / Preferences
+
+**Progress**
+
+- Done: preference profiles (privacy, contact, channels, language, matchmaker may act, member may change) and allocation to users, as published configuration
+- Open: apply the effective profile to members through a SharedKernel contract
+
 ### [ ] BL-18-13 Run back-office operations from the Metadata Portal
 
-**Status:** To Do | **Priority:** P1 | **Points:** 8 | **Area:** fullstack
+**Status:** In Progress | **Priority:** P1 | **Points:** 8 | **Area:** fullstack
 
 As a back-office administrator, I want one queue for refunds, account deletion and export requests, duplicate merges, offline payment corrections and flagged reports, so that operations are handled and audited in one place.
 
@@ -241,9 +263,18 @@ As a back-office administrator, I want one queue for refunds, account deletion a
 - Merge duplicate accounts
 - Links to payments (BL-17-02, BL-17-05) and data requests (BL-11-02)
 
+**Design**
+
+- Figma 03 Screens: Metadata Portal / Back office
+
+**Progress**
+
+- Done: back-office cases (refund, data export, deletion, merge, payment correction, report) with approve, reject and flag with reason
+- Open: refunds through IPaymentGateway, merging accounts, member link on cases
+
 ### [ ] BL-18-14 Draft, preview, publish and roll back configuration
 
-**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
+**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
 
 As a platform admin, I want every Metadata Portal change (UI, permissions, preference profiles, limits) saved as a draft that I can preview, publish and roll back, so that mistakes never reach users unnoticed.
 
@@ -257,6 +288,15 @@ As a platform admin, I want every Metadata Portal change (UI, permissions, prefe
 - Configuration versions with Draft, Scheduled, Published
 - Publish and rollback endpoints
 - Change list on Overview
+
+**Design**
+
+- Figma 03 Screens: Metadata Portal / Overview
+
+**Progress**
+
+- Done: every Metadata change saved as a draft, published with a version, discarded; Overview lists configuration changes and publishes all drafts
+- Open: roll back to an earlier version, scheduled publishing
 
 ## Done in this backlog (0)
 

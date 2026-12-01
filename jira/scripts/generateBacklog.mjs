@@ -33,6 +33,8 @@ function renderStory(story) {
     '',
     ...story.tasks.map((task) => `- ${task}`),
     '',
+    ...(story.design ? ['**Design**', '', ...story.design.map((item) => `- ${item}`), ''] : []),
+    ...(story.progress ? ['**Progress**', '', ...story.progress.map((item) => `- ${item}`), ''] : []),
   ].join('\n');
 }
 

@@ -2,17 +2,20 @@ using Matrimony.Profile.Domain.Enums;
 using Matrimony.Profile.Domain.Rules;
 using Matrimony.Profile.Domain.Sections;
 using Matrimony.SharedKernel;
+using Matrimony.SharedKernel.History;
 using Matrimony.SharedKernel.Extensions;
 
 namespace Matrimony.Profile.Domain.Entities;
 
-public sealed class MemberProfile : AuditableEntity
+public sealed class MemberProfile : AuditableEntity, IChangeTracked
 {
     private MemberProfile()
     {
     }
 
     public Guid OwnerUserId { get; private set; }
+
+    Guid IChangeTracked.HistorySubjectUserId => OwnerUserId;
 
     public MemberProfileStatus Status { get; private set; }
 
@@ -38,17 +41,17 @@ public sealed class MemberProfile : AuditableEntity
 
     public static MemberProfile Create(Guid ownerUserId) => new() { OwnerUserId = ownerUserId, Status = MemberProfileStatus.Draft };
 
-    public void UpdateBasic(BasicDetails details) => Edit(() => Basic = details.Normalized());
+    public void UpdateBasic(BasicDetails details, ProfileEditor editor = ProfileEditor.Member) => Edit(editor, () => Basic = details.Normalized());
 
-    public void UpdatePersonal(PersonalDetails details) => Edit(() => Personal = details.Normalized().EnsureValid());
+    public void UpdatePersonal(PersonalDetails details, ProfileEditor editor = ProfileEditor.Member) => Edit(editor, () => Personal = details.Normalized().EnsureValid());
 
-    public void UpdateFamily(FamilyDetails details) => Edit(() => Family = details.Normalized());
+    public void UpdateFamily(FamilyDetails details, ProfileEditor editor = ProfileEditor.Member) => Edit(editor, () => Family = details.Normalized());
 
-    public void UpdateCareer(CareerDetails details) => Edit(() => Career = details.Normalized());
+    public void UpdateCareer(CareerDetails details, ProfileEditor editor = ProfileEditor.Member) => Edit(editor, () => Career = details.Normalized());
 
-    public void UpdateLifestyle(LifestyleDetails details) => Edit(() => Lifestyle = details.Normalized());
+    public void UpdateLifestyle(LifestyleDetails details, ProfileEditor editor = ProfileEditor.Member) => Edit(editor, () => Lifestyle = details.Normalized());
 
-    public void UpdateContact(ContactDetails details) => Edit(() => Contact = details.Normalized());
+    public void UpdateContact(ContactDetails details, ProfileEditor editor = ProfileEditor.Member) => Edit(editor, () => Contact = details.Normalized());
 
     public int? CalculateAge(DateOnly today) => Basic.DateOfBirth?.CalculateAgeOn(today);
 
@@ -66,9 +69,13 @@ public sealed class MemberProfile : AuditableEntity
     public void Reject(Guid reviewerUserId, string reason, DateTimeOffset now) =>
         RecordReview(MemberProfileStatus.Rejected, reviewerUserId, now, ProfileReviewRules.RequireReason(reason));
 
-    private void Edit(Action apply)
+    private void Edit(ProfileEditor editor, Action apply)
     {
-        ProfileReviewRules.EnsureEditable(Status);
+        if (editor == ProfileEditor.Member)
+        {
+            ProfileReviewRules.EnsureEditable(Status);
+        }
+
         apply();
     }
 

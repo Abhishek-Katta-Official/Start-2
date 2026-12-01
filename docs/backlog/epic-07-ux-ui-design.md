@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-96](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-96) | Design | apps/public-portal, apps/data-entry-portal, apps/metadata-portal | 7 | 3 | 43% |
+| [SCRUM-96](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-96) | Design | apps/public-portal, apps/data-entry-portal, apps/metadata-portal | 7 | 4 | 57% |
 
 ## Purpose
 
@@ -25,7 +25,7 @@ Design the complete user experience for the Public, Data Entry and Metadata port
 
 No stories in Jira before this backlog.
 
-## To do: missing work (4)
+## To do: missing work (3)
 
 ### [ ] BL-07-03 Design screens for phases 4 to 6
 
@@ -77,26 +77,7 @@ As a member on Android or iOS, I want native navigation, gestures and keyboard h
 - Keyboard avoiding
 - Safe areas and status bar
 
-### [ ] BL-07-07 Apply the portal themes in the Data Entry and Metadata apps
-
-**Status:** To Do | **Priority:** P0 | **Points:** 3 | **Area:** frontend
-
-As a developer, I want @matrimony/ui to take its colors, fonts, spacing and navigation style from the portal's theme, so that the approved Figma designs are what each app shows.
-
-**Acceptance criteria**
-
-- **Given** the Data Entry Portal starts **when** any screen opens **then** it uses the Bureau Workbench theme and the light sidebar.
-- **Given** the Metadata Portal starts **when** any screen opens **then** it uses the Control Center theme.
-- **Given** the Public Portal starts **when** any screen opens **then** it still uses Matrimony Premium.
-
-**Tasks**
-
-- Theme provider in @matrimony/ui fed by portalThemes
-- Each app selects its theme in _layout.tsx
-- Replace static colors imports in shared components with the theme
-- Light navigation variant of NavigationShell
-
-## Done in this backlog (3)
+## Done in this backlog (4)
 
 ### [x] BL-07-01 Build the premium design tokens
 
@@ -145,4 +126,23 @@ As a product owner, I want each portal to have its own design that fits its purp
 - Data Entry screens: Workspace, Members, Edit member with change history, Register walk-in, Verification, History
 - Metadata screens: Overview, Users, Permissions, Portal UI, Preferences, Back office, Master Data, Plans
 - Plugin blocks: form, tabs, timeline, permission matrix, settings, theme cards
+
+### [x] BL-07-07 Apply the portal themes in the Data Entry and Metadata apps
+
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** frontend
+
+As a developer, I want @matrimony/ui to take its colors, fonts, spacing and navigation style from the portal's theme, so that the approved Figma designs are what each app shows.
+
+**Acceptance criteria**
+
+- **Given** the Data Entry Portal starts **when** any screen opens **then** it uses the Bureau Workbench theme and the light sidebar.
+- **Given** the Metadata Portal starts **when** any screen opens **then** it uses the Control Center theme.
+- **Given** the Public Portal starts **when** any screen opens **then** it still uses Matrimony Premium.
+
+**Tasks**
+
+- Theme provider in @matrimony/ui fed by portalThemes
+- Each app selects its theme in _layout.tsx
+- Replace static colors imports in shared components with the theme
+- Light navigation variant of NavigationShell
 

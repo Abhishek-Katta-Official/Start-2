@@ -4,4 +4,6 @@ export interface ChoiceChipsProps {
   selected: readonly string[];
   onChange: (selected: string[]) => void;
   allowsMultiple?: boolean;
+  isRequired?: boolean;
+  isEdited?: boolean;
 }

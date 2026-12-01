@@ -18,9 +18,19 @@ public static class PreferencesEndpoints
             service.FindMineAsync(user.ReadUserId(), cancellationToken).ToOkOrNotFoundAsync()).RequireAuthorization(AuthorizationPolicies.SignedIn);
         group.MapPut("/me", (PartnerPreferenceRequest request, ClaimsPrincipal user, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
             service.SaveMineAsync(user.ReadUserId(), request, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.SignedIn);
+        group.MapStaffPreferenceEndpoints();
+        return endpoints;
+    }
+
+    private static void MapStaffPreferenceEndpoints(this RouteGroupBuilder group)
+    {
         group.MapGet("/", (IPartnerPreferenceService service, CancellationToken cancellationToken) =>
             service.ListAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
         group.MapGet("/statistics", (IPartnerPreferenceService service, CancellationToken cancellationToken) => service.CalculateStatisticsAsync(cancellationToken).ToOkAsync());
-        return endpoints;
+        var member = group.MapGroup("/members/{memberUserId:guid}").RequireAuthorization(AuthorizationPolicies.Staff);
+        member.MapGet("/", (Guid memberUserId, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
+            service.FindMineAsync(memberUserId, cancellationToken).ToOkOrNotFoundAsync());
+        member.MapPut("/", (Guid memberUserId, PartnerPreferenceRequest request, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
+            service.SaveMineAsync(memberUserId, request, cancellationToken).ToOkAsync());
     }
 }

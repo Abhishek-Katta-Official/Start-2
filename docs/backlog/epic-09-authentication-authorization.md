@@ -94,7 +94,7 @@ As the security lead, I want MCP tools protected by the same identity as the API
 
 ### [ ] BL-09-05 Manage staff accounts
 
-**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
 
 As a platform admin, I want to invite, change role and disable staff accounts, so that new matchmakers can start and leavers lose access.
 
@@ -108,9 +108,18 @@ As a platform admin, I want to invite, change role and disable staff accounts, s
 - Role change endpoint
 - Disable account endpoint
 
+**Design**
+
+- Figma 03 Screens: Metadata Portal / Users
+
+**Progress**
+
+- Done: change role and disable (lock) staff accounts
+- Open: invite new staff
+
 ### [ ] BL-09-06 Define roles and the permission matrix
 
-**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
 
 As a platform admin, I want to see and change which role can do what in each portal, so that branch admins, matchmakers and data-entry staff get exactly the access they need.
 
@@ -129,9 +138,18 @@ As a platform admin, I want to see and change which role can do what in each por
 - Scopes per permission: none, own (assigned members), branch, all
 - Matrix per portal: Public, Data Entry, Metadata, API and MCP
 
+**Design**
+
+- Figma 03 Screens: Metadata Portal / Permissions
+
+**Progress**
+
+- Done: editable permission matrix per portal (Data Entry, Public, Metadata, API & MCP) saved as draft and published (configuration area permissions); Supervisor policy for revert
+- Open: permission-based API policies that read the published matrix
+
 ### [ ] BL-09-07 Manage every user from the Metadata Portal
 
-**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
 
 As a platform admin, I want one place to find, create, invite, disable and re-enable any user (member or staff) and assign their role, tenant, branch and preference profile, so that user management is not spread across portals (extends BL-09-05).
 
@@ -148,6 +166,15 @@ As a platform admin, I want one place to find, create, invite, disable and re-en
 - Assign role, tenant, branch and preference profile
 - Users screen with detail panel
 - Audit every user change
+
+**Design**
+
+- Figma 03 Screens: Metadata Portal / Users
+
+**Progress**
+
+- Done: Users screen for members and staff with tabs, role change and lock/unlock (PUT /api/identity/users/{id}/role and /status, platform admins, not on yourself), preference profile allocation
+- Open: create and invite users from this screen, end active sessions immediately, tenant and branch assignment
 
 ## Done in this backlog (0)
 

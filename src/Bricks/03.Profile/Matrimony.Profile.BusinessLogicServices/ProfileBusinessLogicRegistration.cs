@@ -15,6 +15,7 @@ public static class ProfileBusinessLogicRegistration
         return services
             .AddScoped<ProfileSearchAccessGuard>()
             .AddScoped<IMemberProfileService, MemberProfileService>()
+            .AddScoped<IStaffProfileService, StaffProfileService>()
             .AddScoped<IMatchProfileSource, ProfileMatchSource>();
     }
 }

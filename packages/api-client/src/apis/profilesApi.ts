@@ -14,6 +14,7 @@ export const profilesApi = {
   search: (body: ProfileSearchRequest) => requestJson<ProfileSearchResponse>(apiUrl('profiles/search'), { method: 'POST', body: JSON.stringify(body) }),
   searchAsStaff: (body: ProfileSearchRequest) =>
     requestJson<ProfileSearchResponse>(apiUrl('profiles/staff-search'), { method: 'POST', body: JSON.stringify(body) }),
+  listAll: () => requestJson<ProfileCard[]>(apiUrl('profiles')),
   listReviewQueue: () => requestJson<ProfileCard[]>(apiUrl('profiles/review-queue')),
   approve: (profileId: string) => requestJson<ProfileCard>(apiUrl(`profiles/${profileId}/approve`), { method: 'POST' }),
   reject: (profileId: string, reason: string) =>

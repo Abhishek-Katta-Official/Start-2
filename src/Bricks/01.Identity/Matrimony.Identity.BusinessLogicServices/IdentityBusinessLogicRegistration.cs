@@ -23,6 +23,7 @@ public static class IdentityBusinessLogicRegistration
             .AddScoped<OtpChallengeGuard>()
             .AddScoped<UserAccountRegistrar>()
             .AddScoped<IUserAccountService, UserAccountService>()
+            .AddScoped<IUserAdministrationService, UserAdministrationService>()
             .AddScoped<IOtpSignInService, OtpSignInService>()
             .AddSingleton<IAccessTokenIssuer, AccessTokenIssuer>();
 }

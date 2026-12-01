@@ -9,7 +9,7 @@ const configFolder = join(repositoryRoot, 'packages', 'config', 'src');
 
 const expoWeightNames = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' };
 
-const expoFontName = (fontKey, weight) => `${tokens.font[fontKey].expoFamily}_${weight}${expoWeightNames[weight]}`;
+const expoFontName = (fonts, fontKey, weight) => `${fonts[fontKey].expoFamily}_${weight}${expoWeightNames[weight]}`;
 
 const hexToRgba = (hex, opacity) => {
   const value = hex.replace('#', '');
@@ -17,8 +17,22 @@ const hexToRgba = (hex, opacity) => {
   return `rgba(${channels.join(', ')}, ${opacity})`;
 };
 
-const writeConstant = (fileName, constantName, value) =>
-  writeFileSync(join(configFolder, fileName), `export const ${constantName} = ${JSON.stringify(value, null, 2)} as const;\n`);
+const writeConstant = (folder, fileName, constantName, value) =>
+  writeFileSync(join(folder, fileName), `export const ${constantName} = ${JSON.stringify(value, null, 2)} as const;\n`);
+
+function resolveTheme(key) {
+  const theme = tokens.themes[key];
+  const overrides = theme.overrides ?? {};
+  return {
+    meta: { key, name: theme.name, label: theme.label, navigation: theme.navigation },
+    color: Object.fromEntries(Object.entries(tokens.color).map(([colorKey, token]) => [colorKey, overrides.color?.[colorKey] ?? token.value])),
+    gradient: { ...tokens.gradient, ...overrides.gradient },
+    font: { ...tokens.font, ...overrides.font },
+    spacing: { ...tokens.spacing, ...overrides.spacing },
+    radius: { ...tokens.radius, ...overrides.radius },
+    shadow: { ...tokens.shadow, ...overrides.shadow },
+  };
+}
 
 function buildPlugin() {
   const source = readFileSync(join(designFolder, 'figma-plugin', 'src', 'plugin.js'), 'utf8');
@@ -32,60 +46,39 @@ function buildPlugin() {
   writeFileSync(join(designFolder, 'figma-plugin', 'dist', 'code.js'), bundle);
 }
 
-function buildAppConfig() {
-  mkdirSync(configFolder, { recursive: true });
-
-  writeConstant('colors.ts', 'colors', Object.fromEntries(Object.entries(tokens.color).map(([key, token]) => [key, token.value])));
-
-  writeConstant('gradients.ts', 'gradients', Object.fromEntries(
-    Object.entries(tokens.gradient).map(([key, gradient]) => [key, { colors: [gradient.from, gradient.to], angle: gradient.angle }]),
+function writeThemeFiles(theme, folder, sharedPath) {
+  mkdirSync(folder, { recursive: true });
+  writeConstant(folder, 'colors.ts', 'colors', theme.color);
+  writeConstant(folder, 'gradients.ts', 'gradients', Object.fromEntries(
+    Object.entries(theme.gradient).map(([key, gradient]) => [key, { colors: [gradient.from, gradient.to], angle: gradient.angle }]),
   ));
-
-  const fontWeights = Object.fromEntries(Object.keys(tokens.font).map((fontKey) => [
-    fontKey,
-    Object.fromEntries([...new Set(Object.values(tokens.typography).filter((style) => style.font === fontKey).map((style) => style.weight))]
-      .map((weight) => [weight, expoFontName(fontKey, weight)])),
-  ]));
-  writeConstant('fontFamilies.ts', 'fontFamilies', fontWeights);
-
-  writeConstant('typography.ts', 'typography', Object.fromEntries(Object.entries(tokens.typography).map(([key, style]) => [key, {
-    fontFamily: expoFontName(style.font, style.weight),
+  writeConstant(folder, 'typography.ts', 'typography', Object.fromEntries(Object.entries(tokens.typography).map(([key, style]) => [key, {
+    fontFamily: expoFontName(theme.font, style.font, style.weight),
     fontSize: style.size,
     lineHeight: style.lineHeight,
     letterSpacing: style.letterSpacing,
     ...(key === 'overline' ? { textTransform: 'uppercase' } : {}),
   }])));
-
-  writeConstant('spacing.ts', 'spacing', tokens.spacing);
-  writeConstant('radius.ts', 'radius', tokens.radius);
-  writeConstant('breakpoints.ts', 'breakpoints', tokens.breakpoint);
-  writeConstant('layout.ts', 'layout', tokens.layout);
-
-  writeConstant('portalThemes.ts', 'portalThemes', Object.fromEntries(Object.entries(tokens.themes).map(([key, theme]) => {
-    const overrides = theme.overrides ?? {};
-    return [key, {
-      name: theme.name,
-      label: theme.label,
-      navigation: theme.navigation,
-      colors: { ...Object.fromEntries(Object.entries(tokens.color).map(([colorKey, token]) => [colorKey, token.value])), ...overrides.color },
-      gradients: Object.fromEntries(Object.entries({ ...tokens.gradient, ...overrides.gradient }).map(([gradientKey, gradient]) => [gradientKey, { colors: [gradient.from, gradient.to], angle: gradient.angle }])),
-      displayFont: (overrides.font ?? tokens.font).display.expoFamily,
-      spacing: { ...tokens.spacing, ...overrides.spacing },
-      radius: { ...tokens.radius, ...overrides.radius },
-    }];
-  })));
-
-  writeConstant('shadows.ts', 'shadows', Object.fromEntries(Object.entries(tokens.shadow).map(([key, shadow]) => [key, {
+  writeConstant(folder, 'spacing.ts', 'spacing', theme.spacing);
+  writeConstant(folder, 'radius.ts', 'radius', theme.radius);
+  writeConstant(folder, 'shadows.ts', 'shadows', Object.fromEntries(Object.entries(theme.shadow).map(([key, shadow]) => [key, {
     boxShadow: `${shadow.x}px ${shadow.y}px ${shadow.blur}px ${shadow.spread}px ${hexToRgba(shadow.color, shadow.opacity)}`,
   }])));
-
-  writeFileSync(join(configFolder, 'index.ts'), [
-    "export { breakpoints } from './breakpoints';",
+  writeFileSync(join(folder, 'portalTheme.ts'), [
+    `import type { PortalThemeSettings } from '${sharedPath}PortalThemeSettings';`,
+    '',
+    `export const portalTheme: PortalThemeSettings = ${JSON.stringify(theme.meta, null, 2)};`,
+    '',
+  ].join('\n'));
+  writeFileSync(join(folder, 'index.ts'), [
+    `export { breakpoints } from '${sharedPath}breakpoints';`,
     "export { colors } from './colors';",
-    "export { fontFamilies } from './fontFamilies';",
+    `export { fontFamilies } from '${sharedPath}fontFamilies';`,
     "export { gradients } from './gradients';",
-    "export { layout } from './layout';",
-    "export { portalThemes } from './portalThemes';",
+    `export { layout } from '${sharedPath}layout';`,
+    "export { portalTheme } from './portalTheme';",
+    `export { portalThemes } from '${sharedPath}portalThemes';`,
+    `export type { PortalThemeSettings } from '${sharedPath}PortalThemeSettings';`,
     "export { radius } from './radius';",
     "export { shadows } from './shadows';",
     "export { spacing } from './spacing';",
@@ -94,6 +87,46 @@ function buildAppConfig() {
   ].join('\n'));
 }
 
+function buildSharedConfig() {
+  mkdirSync(configFolder, { recursive: true });
+
+  const themes = Object.keys(tokens.themes).map(resolveTheme);
+  const fontWeights = Object.fromEntries(Object.keys(tokens.font).map((fontKey) => [
+    fontKey,
+    Object.fromEntries([...new Set(Object.values(tokens.typography).filter((style) => style.font === fontKey).map((style) => style.weight))]
+      .map((weight) => [weight, expoFontName(tokens.font, fontKey, weight)])),
+  ]));
+  writeFileSync(join(configFolder, 'PortalThemeSettings.ts'), [
+    'export interface PortalThemeSettings {',
+    '  key: string;',
+    '  name: string;',
+    '  label: string;',
+    "  navigation: 'light' | 'dark';",
+    '}',
+    '',
+  ].join('\n'));
+  writeConstant(configFolder, 'fontFamilies.ts', 'fontFamilies', fontWeights);
+  writeConstant(configFolder, 'breakpoints.ts', 'breakpoints', tokens.breakpoint);
+  writeConstant(configFolder, 'layout.ts', 'layout', tokens.layout);
+  writeConstant(configFolder, 'portalThemes.ts', 'portalThemes', Object.fromEntries(themes.map((theme) => [theme.meta.key, {
+    ...theme.meta,
+    concept: tokens.themes[theme.meta.key].concept,
+    colors: theme.color,
+    gradients: Object.fromEntries(Object.entries(theme.gradient).map(([key, gradient]) => [key, { colors: [gradient.from, gradient.to], angle: gradient.angle }])),
+    displayFont: theme.font.display.expoFamily,
+    spacing: theme.spacing,
+    radius: theme.radius,
+  }])));
+}
+
+function buildAppConfig() {
+  buildSharedConfig();
+  writeThemeFiles(resolveTheme('public'), configFolder, './');
+  for (const key of Object.keys(tokens.themes).filter((themeKey) => themeKey !== 'public')) {
+    writeThemeFiles(resolveTheme(key), join(configFolder, 'themes', key), '../../');
+  }
+}
+
 buildPlugin();
 buildAppConfig();
-console.log('Built design/figma-plugin/dist/code.js and packages/config/src from design/tokens');
+console.log('Built design/figma-plugin/dist/code.js, packages/config/src and one theme folder per portal from design/tokens');

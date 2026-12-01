@@ -1,15 +1,18 @@
 using Matrimony.Member.Domain.Enums;
 using Matrimony.SharedKernel;
+using Matrimony.SharedKernel.History;
 
 namespace Matrimony.Member.Domain.Entities;
 
-public sealed class MemberAccount : AuditableEntity
+public sealed class MemberAccount : AuditableEntity, IChangeTracked
 {
     private MemberAccount()
     {
     }
 
     public Guid UserId { get; private set; }
+
+    Guid IChangeTracked.HistorySubjectUserId => UserId;
 
     public ProfileFor ProfileFor { get; private set; }
 
@@ -59,6 +62,8 @@ public sealed class MemberAccount : AuditableEntity
         BranchId = branchId;
         MatchmakerId = matchmakerId;
     }
+
+    public void ChangeStatus(MemberAccountStatus status) => Status = status;
 
     private static ProfileCreationMode ResolveCreationMode(ProfileFor profileFor) => profileFor switch
     {

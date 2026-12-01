@@ -11,4 +11,6 @@ public static class MatrimonyRoles
     public const string PlatformAdmin = "PlatformAdmin";
 
     public static readonly IReadOnlyList<string> Staff = [Matchmaker, BranchAdmin, PlatformAdmin];
+
+    public static readonly IReadOnlyList<string> Supervisors = [BranchAdmin, PlatformAdmin];
 }

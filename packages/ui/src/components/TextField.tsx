@@ -1,11 +1,12 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors, radius, spacing, typography } from '@matrimony/config';
+import { FieldLabel } from './FieldLabel';
 import type { TextFieldProps } from '../types/TextFieldProps';
 
-export function TextField({ label, value, onChangeText, placeholder, hint, keyboardType = 'default', maxLength, multiline }: TextFieldProps) {
+export function TextField({ label, value, onChangeText, placeholder, hint, keyboardType = 'default', maxLength, multiline, isRequired, isEdited, isReadOnly }: TextFieldProps) {
   return (
     <View style={styles.field}>
-      <Text style={styles.label}>{label}</Text>
+      <FieldLabel label={label} isRequired={isRequired} isEdited={isEdited} />
       <TextInput
         accessibilityLabel={label}
         value={value}
@@ -15,7 +16,8 @@ export function TextField({ label, value, onChangeText, placeholder, hint, keybo
         keyboardType={keyboardType}
         maxLength={maxLength}
         multiline={multiline}
-        style={[styles.input, multiline && styles.multiline]}
+        editable={!isReadOnly}
+        style={[styles.input, multiline && styles.multiline, isEdited && styles.edited, isReadOnly && styles.readOnly]}
       />
       {hint && <Text style={styles.hint}>{hint}</Text>}
     </View>
@@ -24,7 +26,6 @@ export function TextField({ label, value, onChangeText, placeholder, hint, keybo
 
 const styles = StyleSheet.create({
   field: { gap: spacing.xs, flexGrow: 1, minWidth: 220 },
-  label: { ...typography.label, color: colors.mutedText },
   input: {
     ...typography.body,
     color: colors.text,
@@ -36,5 +37,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   multiline: { minHeight: 96, textAlignVertical: 'top' },
+  edited: { borderColor: colors.gold, borderWidth: 1.5 },
+  readOnly: { backgroundColor: colors.surfaceMuted },
   hint: { ...typography.caption, color: colors.mutedText },
 });

@@ -16,6 +16,7 @@ public static class IdentityEndpoints
         var group = endpoints.MapGroup("/api/identity").WithTags("Identity");
         group.MapSignInEndpoints();
         group.MapAccountEndpoints();
+        group.MapUserAdministrationEndpoints();
         return endpoints;
     }
 
@@ -36,6 +37,8 @@ public static class IdentityEndpoints
             service.ListAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
         group.MapGet("/{id:guid}", (Guid id, IUserAccountService service, CancellationToken cancellationToken) =>
             service.FindAsync(id, cancellationToken).ToOkOrNotFoundAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
+        group.MapPost("/users", (RegisterUserRequest request, IUserAccountService service, CancellationToken cancellationToken) =>
+            service.RegisterAsync(request, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
         group.MapGet("/statistics", (IUserAccountService service, CancellationToken cancellationToken) =>
             service.CalculateStatisticsAsync(cancellationToken).ToOkAsync());
     }

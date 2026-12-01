@@ -36,6 +36,13 @@ public sealed class MemberAccountService(IMemberAccountRepository repository) : 
         return (await repository.SaveAsync(member, cancellationToken)).MapToResponse();
     }
 
+    public async Task<MemberAccountResponse> ChangeStatusAsync(Guid userId, ChangeMemberStatusRequest request, CancellationToken cancellationToken)
+    {
+        var member = await repository.RequireByUserAsync(userId, cancellationToken);
+        member.ChangeStatus(EnumReader.Read<MemberAccountStatus>(request.Status, "Status"));
+        return (await repository.SaveAsync(member, cancellationToken)).MapToResponse();
+    }
+
     public async Task<IReadOnlyList<MemberAccountResponse>> ListAssignedAsync(Guid matchmakerId, CancellationToken cancellationToken) =>
         (await repository.ListByMatchmakerAsync(matchmakerId, cancellationToken)).MapToResponses();
 

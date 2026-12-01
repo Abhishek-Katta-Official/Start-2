@@ -109,7 +109,7 @@ As a branch admin, I want each matchmaker's members, interests, meetings and mar
 
 ### [ ] BL-16-06 Build the matchmaker dashboard
 
-**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
 
 As a matchmaker, I want a home screen with my pending verifications, members without matches, interests awaiting a reply, follow-ups due and new leads, so that I know what to do today (the Dashboard is a placeholder now).
 
@@ -122,6 +122,15 @@ As a matchmaker, I want a home screen with my pending verifications, members wit
 - Dashboard query endpoint per matchmaker
 - Cards for queue, members, interests, follow-ups, leads
 - Branch admin variant for the whole branch
+
+**Design**
+
+- Figma 03 Screens: Data Entry Portal / Workspace
+
+**Progress**
+
+- Done: Workspace with drafts, missing fields, verification queue, interests to answer, edits today and Continue where you left off
+- Open: follow-ups and leads (CRM), branch admin variant
 
 ### [ ] BL-16-07 Configure lead sources, pipeline stages and workload limits
 
