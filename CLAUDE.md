@@ -44,6 +44,8 @@ The Api and Mcp projects both call the same BusinessLogicServices interfaces. Bu
 
 `REQUIREMENTS.md` in each brick folder is the source of truth for what the brick must do. Read it before changing a brick, and update it when requirements change.
 
+`docs/gaps/` lists what the specifications ask for that the code does not do yet (Identity brick, Data Entry and Metadata portals); update it when a gap is closed.
+
 `docs/requirements/` holds the requirements by **journey phase** (1 Onboarding, 2 Matchmaking Path, 3 Match Engine, 4 Engagement, 5 Connection, 6 Outcome, 7 Cross-cutting), generated from `jira/plan/journeyPhases.json` by `npm run jira:phases`. Each story has an ID (`JP<phase>-<nn>`), a Jira issue under its SDLC epic with label `phase-<n>`, and an `implemented` flag. Phases 1, 2, 3 and 4 are implemented end to end (portal -> API -> SQL Server).
 
 ### Authentication, roles and cross-brick rules
