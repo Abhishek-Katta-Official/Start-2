@@ -26,6 +26,14 @@ public sealed class UserAccount : AuditableEntity
         Status = UserAccountStatus.Active
     };
 
+    public void EnsureCanSignIn()
+    {
+        if (IsLocked)
+        {
+            throw new BusinessRuleException("identity.locked", "This account is locked. Contact support.");
+        }
+    }
+
     public void RecordSignIn(DateTimeOffset signedInOn) => LastSignInOn = signedInOn;
 
     public void Lock() => Status = UserAccountStatus.Locked;

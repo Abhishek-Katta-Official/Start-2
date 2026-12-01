@@ -9,6 +9,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Matrimony.Endpoints\Matrimony.Endpoints.csproj" />
     <ProjectReference Include="..\Matrimony.Identity.BusinessLogicServices\Matrimony.Identity.BusinessLogicServices.csproj" />
     <ProjectReference Include="..\Matrimony.Identity.DTOs\Matrimony.Identity.DTOs.csproj" />
     <ProjectReference Include="..\Matrimony.Identity.Infrastructure\Matrimony.Identity.Infrastructure.csproj" />

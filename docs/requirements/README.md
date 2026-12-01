@@ -41,7 +41,7 @@ flowchart LR
 |----|----|----|----|----|----|
 | [1. Onboarding](phase-1-onboarding.md) | From guest to a verified, published profile | 14 | 65 | 12 | 01.Identity, 02.Member, 03.Profile, 04.Preferences, 16.Verification |
 | [2. Matchmaking Path](phase-2-matchmaking-path.md) | Self-service matrimony or an assisted local bureau | 13 | 63 | 11 | 02.Member, 03.Profile, 04.Preferences, 05.Search, 10.Tenant, 11.Branch, 12.Matchmaker, 14.Subscription |
-| [3. Match Engine & Recommendations](phase-3-match-engine-recommendations.md) | Hard filters + score + horoscope + matchmaker override | 7 | 37 | 0 | 06.Matching, 04.Preferences, 03.Profile, 12.Matchmaker |
+| [3. Match Engine & Recommendations](phase-3-match-engine-recommendations.md) | Hard filters + score + horoscope + matchmaker override | 7 | 37 | 7 | 06.Matching, 04.Preferences, 03.Profile, 12.Matchmaker |
 | [4. Engagement](phase-4-engagement.md) | Shortlist, send interest, accept or decline | 6 | 21 | 0 | 08.Shortlist, 07.Interest, 17.PrivacySafety, 14.Subscription, 18.Notification |
 | [5. Connection](phase-5-connection.md) | Chat, contact unlock and meeting | 5 | 24 | 0 | 09.Chat, 17.PrivacySafety, 14.Subscription, 13.Crm, 18.Notification |
 | [6. Outcome](phase-6-outcome.md) | Family discussion, relationship and marriage | 5 | 17 | 0 | 13.Crm, 02.Member, 20.Reporting, 18.Notification |

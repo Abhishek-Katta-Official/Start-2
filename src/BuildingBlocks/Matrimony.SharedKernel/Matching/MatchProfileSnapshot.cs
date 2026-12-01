@@ -1,0 +1,25 @@
+namespace Matrimony.SharedKernel.Matching;
+
+public sealed record MatchProfileSnapshot(
+    Guid UserId,
+    string DisplayName,
+    string Initials,
+    string? Gender,
+    int? Age,
+    int? HeightCm,
+    string? MaritalStatus,
+    string? Religion,
+    string? MotherTongue,
+    string? City,
+    string? State,
+    string? HighestEducation,
+    string? Occupation,
+    string? AnnualIncomeRange,
+    string? Diet,
+    string? Smoking,
+    string? Drinking,
+    string? FamilyType,
+    string? FamilyValues,
+    bool HasHoroscopeOptIn,
+    string? BirthStar,
+    DateTimeOffset? UpdatedOn);

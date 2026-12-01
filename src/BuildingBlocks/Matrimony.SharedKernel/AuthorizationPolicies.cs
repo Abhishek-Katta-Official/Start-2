@@ -5,4 +5,6 @@ public static class AuthorizationPolicies
     public const string SignedIn = "SignedIn";
 
     public const string Staff = "Staff";
+
+    public const string PlatformAdmin = "PlatformAdmin";
 }

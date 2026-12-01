@@ -1,0 +1,31 @@
+using Matrimony.Api.Errors;
+using Matrimony.Api.Security;
+using Matrimony.Identity.Api;
+using Matrimony.Integrations.Registration;
+using Matrimony.SharedKernel;
+
+namespace Matrimony.Api.Composition;
+
+public static class PlatformServiceRegistration
+{
+    public static WebApplicationBuilder AddMatrimonyServices(this WebApplicationBuilder builder)
+    {
+        builder.Services.AddPlatformServices(builder.Configuration).AddBricks(builder.Configuration);
+        return builder;
+    }
+
+    private static IServiceCollection AddPlatformServices(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddHttpContextAccessor().AddScoped<IUserContext, HttpUserContext>();
+        services.AddProblemDetails().AddExceptionHandler<BusinessRuleExceptionHandler>();
+        services.AddIdentityAuthentication(configuration).AddIntegrationSockets(configuration);
+        services.AddEndpointsApiExplorer().AddSwaggerGen();
+        return services.AddPortalCors(configuration);
+    }
+
+    private static IServiceCollection AddPortalCors(this IServiceCollection services, IConfiguration configuration)
+    {
+        var portalOrigins = configuration.GetSection("Cors:PortalOrigins").Get<string[]>() ?? [];
+        return services.AddCors(options => options.AddDefaultPolicy(policy => policy.WithOrigins(portalOrigins).AllowAnyHeader().AllowAnyMethod()));
+    }
+}

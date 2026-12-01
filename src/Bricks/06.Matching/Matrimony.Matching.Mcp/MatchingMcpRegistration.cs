@@ -14,5 +14,5 @@ public static class MatchingMcpRegistration
             .AddMatchingInfrastructure(configuration);
 
     public static IMcpServerBuilder AddMatchingTools(this IMcpServerBuilder builder) =>
-        builder.WithTools<MatchingTools>();
+        builder.WithTools<MatchingTools>().WithTools<RecommendationTools>();
 }

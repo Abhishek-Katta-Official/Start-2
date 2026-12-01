@@ -9,6 +9,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Matrimony.Integrations.Abstractions\Matrimony.Integrations.Abstractions.csproj" />
     <ProjectReference Include="..\Matrimony.Identity.Domain\Matrimony.Identity.Domain.csproj" />
     <ProjectReference Include="..\Matrimony.Identity.Models\Matrimony.Identity.Models.csproj" />
     <ProjectReference Include="..\Matrimony.Identity.DTOs\Matrimony.Identity.DTOs.csproj" />

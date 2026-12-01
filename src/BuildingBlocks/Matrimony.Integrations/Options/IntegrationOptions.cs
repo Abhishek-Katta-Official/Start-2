@@ -1,0 +1,20 @@
+namespace Matrimony.Integrations.Options;
+
+public sealed class IntegrationOptions
+{
+    public const string SectionName = "Integrations";
+
+    public string Payment { get; set; } = IntegrationProviders.Simulated;
+
+    public string Notifications { get; set; } = IntegrationProviders.Log;
+
+    public string FileStorage { get; set; } = IntegrationProviders.LocalDisk;
+
+    public string LocalFileRoot { get; set; } = "App_Data/files";
+
+    public string IdentityVerification { get; set; } = IntegrationProviders.ManualReview;
+
+    public string Cache { get; set; } = IntegrationProviders.Memory;
+
+    public string BackgroundJobs { get; set; } = IntegrationProviders.InProcess;
+}

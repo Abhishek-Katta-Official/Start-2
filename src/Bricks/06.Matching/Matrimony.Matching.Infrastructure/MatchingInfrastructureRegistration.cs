@@ -12,5 +12,8 @@ public static class MatchingInfrastructureRegistration
     public static IServiceCollection AddMatchingInfrastructure(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddBrickDbContext<MatchingDbContext>(configuration, MatchingDbContext.SchemaName)
-            .AddScoped<IMatchCandidateRepository, MatchCandidateRepository>();
+            .AddScoped<IMatchCandidateRepository, MatchCandidateRepository>()
+            .AddScoped<IMatchScoringSettingsRepository, MatchScoringSettingsRepository>()
+            .AddScoped<IMatchRecommendationRepository, MatchRecommendationRepository>()
+            .AddScoped<IMatchOverrideRepository, MatchOverrideRepository>();
 }

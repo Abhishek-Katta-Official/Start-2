@@ -1,3 +1,4 @@
+using Matrimony.Subscription.BusinessLogicServices.Helpers;
 using Matrimony.Subscription.Domain.Repositories;
 using Matrimony.SharedKernel;
 
@@ -10,13 +11,7 @@ public sealed class SubscriptionFeatureGate(
 {
     public async Task<bool> IsEnabledAsync(Guid userId, string featureCode, CancellationToken cancellationToken)
     {
-        var now = timeProvider.GetUtcNow();
-        var activePlanCodes = (await subscriptions.ListForOwnerAsync(userId, cancellationToken))
-            .Where(subscription => subscription.IsActiveOn(now))
-            .Select(subscription => subscription.PlanCode)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        var catalogue = await plans.ListAsync(cancellationToken);
-        return catalogue.Any(plan => activePlanCodes.Contains(plan.Code) && plan.Unlocks(featureCode));
+        var activeCodes = (await subscriptions.ListActiveForOwnerAsync(userId, timeProvider.GetUtcNow(), cancellationToken)).Select(subscription => subscription.PlanCode).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return (await plans.ListAsync(cancellationToken)).Any(plan => activeCodes.Contains(plan.Code) && plan.Unlocks(featureCode));
     }
 }

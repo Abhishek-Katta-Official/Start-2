@@ -12,4 +12,5 @@ public sealed record PartnerPreferenceResponse(
     IReadOnlyList<string> Cities,
     IReadOnlyList<string> Educations,
     IReadOnlyList<string> MaritalStatuses,
+    IReadOnlyList<string> MustHaves,
     DateTimeOffset? UpdatedOn);

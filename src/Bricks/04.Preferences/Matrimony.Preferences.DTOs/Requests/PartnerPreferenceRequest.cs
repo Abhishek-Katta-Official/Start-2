@@ -9,4 +9,5 @@ public sealed record PartnerPreferenceRequest(
     IReadOnlyList<string>? MotherTongues,
     IReadOnlyList<string>? Cities,
     IReadOnlyList<string>? Educations,
-    IReadOnlyList<string>? MaritalStatuses);
+    IReadOnlyList<string>? MaritalStatuses,
+    IReadOnlyList<string>? MustHaves = null);

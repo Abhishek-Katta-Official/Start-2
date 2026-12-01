@@ -1,4 +1,5 @@
 using Matrimony.Member.Domain.Entities;
+using Matrimony.Member.Domain.Enums;
 using Matrimony.Member.DTOs.Responses;
 using Matrimony.Member.Models.ValueObjects;
 
@@ -17,6 +18,15 @@ public static class MemberAccountMapper
             entity.MatchmakerId,
             entity.Status.ToString(),
             entity.CreatedOn);
+
+    public static IReadOnlyList<MemberAccountResponse> MapToResponses(this IEnumerable<MemberAccount> entities) =>
+        entities.Select(entity => entity.MapToResponse()).ToList();
+
+    public static MemberAccountStatistics MapToStatistics(this IReadOnlyList<MemberAccount> members) =>
+        new(
+            members.Count,
+            members.Count(member => member.Status == MemberAccountStatus.Active),
+            members.Count(member => member.Status is MemberAccountStatus.Deactivated or MemberAccountStatus.Married));
 
     public static MemberAccountStatisticsResponse MapToResponse(this MemberAccountStatistics statistics) =>
         new(statistics.TotalCount, statistics.ActiveCount, statistics.ArchivedCount);

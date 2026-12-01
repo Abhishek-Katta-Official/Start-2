@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `matching`
 **MVP:** Hard rules, weighted scoring, recommendations, matchmaker overrides. Horoscope matching and explanations in V1.
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 
 ## 1. Purpose
 
@@ -70,13 +70,10 @@ Find the most compatible profiles: eligibility filter, hard rules, weighted comp
 
 | Entity | Table |
 |----|----|
-| MatchRuleSet, MatchRule | matching.match_rule_sets, matching.match_rules |
-| MatchCandidate | matching.match_candidates |
-| MatchScore | matching.match_scores |
-| MatchRecommendation | matching.match_recommendations |
-| MatchExplanation | matching.match_explanations |
-| MatchOverride | matching.match_overrides |
-| MatchEvaluation | matching.match_evaluations |
+| MatchScoringSettings (weights per dimension, horoscope switch, daily limit) | matching.MatchScoringSettings |
+| MatchRecommendation (score, max score, source, matched and missed criteria, matchmaker note, status) | matching.MatchRecommendations |
+| MatchOverride (Include or Exclude with a note) | matching.MatchOverrides |
+| MatchCandidate (scaffold, unused) | matching.MatchCandidates |
 
 ### State machine
 
@@ -116,8 +113,8 @@ Also: Rejected, Expired, Blocked, Hidden, Withdrawn
 
 ## 12. Open questions
 
-- [ ] Horoscope method (e.g. guna milan) and minimum score?
-- [ ] Recommendations per day per plan?
+- [ ] Horoscope method: Dina koota on birth stars is implemented; full guna milan with a minimum score?
+- [ ] Recommendations per day per plan (today one platform-wide limit)?
 - [ ] Can Bureau A members be recommended to Bureau B members (cross-tenant matching)?
 - [ ] Should premium members get higher ranking?
 

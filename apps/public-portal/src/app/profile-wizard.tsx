@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ActivityIndicator } from 'react-native';
 import { colors } from '@matrimony/config';
 import { ScreenContainer, StepIndicator } from '@matrimony/ui';
@@ -14,29 +13,22 @@ import { ReviewStep } from '../components/wizard/ReviewStep';
 import { wizardSteps } from '../constants/wizardSteps';
 import { useMyPreferences } from '../hooks/useMyPreferences';
 import { useMyProfile } from '../hooks/useMyProfile';
+import { useWizardNavigation } from '../hooks/useWizardNavigation';
+import { mapCompletedSteps } from '../mappers/completedStepsMapper';
 
 const stepComponents = [BasicStep, PersonalStep, FamilyStep, CareerStep, LifestyleStep, ContactStep, PreferencesStep, ReviewStep];
-const sectionNames = ['Basic', 'Personal', 'Family', 'Career', 'Lifestyle', 'Contact'];
 
 function Wizard() {
   const profile = useMyProfile();
   const preferences = useMyPreferences();
-  const [stepIndex, setStepIndex] = useState(0);
-
-  if (profile.isPending || preferences.isPending) {
-    return <ActivityIndicator color={colors.primary} />;
-  }
-
-  const completed = sectionNames
-    .map((name, index) => (profile.data?.completedSections.includes(name) ? index : -1))
-    .filter((index) => index >= 0)
-    .concat(preferences.data ? [6] : []);
-  const Step = stepComponents[stepIndex];
-
-  return (
+  const navigation = useWizardNavigation(wizardSteps.length);
+  const Step = stepComponents[navigation.stepIndex];
+  return profile.isPending || preferences.isPending ? (
+    <ActivityIndicator color={colors.primary} />
+  ) : (
     <>
-      <StepIndicator steps={wizardSteps} currentIndex={stepIndex} completedSteps={completed} onSelect={setStepIndex} />
-      <Step key={stepIndex} profile={profile.data ?? null} onSaved={() => setStepIndex((index) => Math.min(index + 1, wizardSteps.length - 1))} />
+      <StepIndicator steps={wizardSteps} currentIndex={navigation.stepIndex} completedSteps={mapCompletedSteps(profile.data, preferences.data)} onSelect={navigation.select} />
+      <Step key={navigation.stepIndex} profile={profile.data ?? null} onSaved={navigation.advance} />
     </>
   );
 }

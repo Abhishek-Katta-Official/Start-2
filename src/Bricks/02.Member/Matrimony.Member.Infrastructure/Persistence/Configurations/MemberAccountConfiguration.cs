@@ -1,4 +1,5 @@
 using Matrimony.Member.Domain.Entities;
+using Matrimony.DataLayer.Conventions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -9,13 +10,9 @@ public sealed class MemberAccountConfiguration : IEntityTypeConfiguration<Member
     public void Configure(EntityTypeBuilder<MemberAccount> builder)
     {
         builder.ToTable("MemberAccounts");
-
+        builder.MapEnumColumns();
         builder.HasIndex(member => member.UserId).IsUnique();
         builder.HasIndex(member => member.MatchmakerId);
-        builder.Property(member => member.ProfileFor).HasConversion<string>().HasMaxLength(32).IsRequired();
-        builder.Property(member => member.CreationMode).HasConversion<string>().HasMaxLength(32).IsRequired();
-        builder.Property(member => member.MatchmakingPath).HasConversion<string>().HasMaxLength(32).IsRequired();
-        builder.Property(member => member.Status).HasConversion<string>().HasMaxLength(32).IsRequired();
         builder.HasIndex(member => member.Status);
     }
 }

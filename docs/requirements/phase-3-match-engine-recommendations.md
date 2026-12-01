@@ -4,7 +4,7 @@
 
 | Stories | Story points | Implemented | Bricks |
 |----|----|----|----|
-| 7 | 37 | 0 of 7 | 06.Matching, 04.Preferences, 03.Profile, 12.Matchmaker |
+| 7 | 37 | 7 of 7 | 06.Matching, 04.Preferences, 03.Profile, 12.Matchmaker |
 
 ## 1. Goal
 
@@ -40,13 +40,13 @@ Profile published or preferences changed -> candidate pool -> eligibility (statu
 
 | ID | Story | Priority | Points | Portal | Epic | Jira | Status |
 |----|----|----|----|----|----|----|----|
-| JP3-01 | **Apply two-way hard filters**: As a member, I want only candidates who meet both our must-haves, so that recommendations are realistic. | P0 | 5 | Public | EPIC-13 Matching Engine | [SCRUM-147](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-147) | Planned |
-| JP3-02 | **Score compatibility with configurable weights**: As a member, I want candidates ranked by compatibility, so that the best fits come first. | P0 | 8 | Public | EPIC-13 Matching Engine | [SCRUM-148](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-148) | Planned |
-| JP3-03 | **Match horoscopes**: As a member who opted in, I want horoscope compatibility considered, so that my family's expectations are met. | P2 | 8 | Public | EPIC-13 Matching Engine | [SCRUM-149](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-149) | Planned |
-| JP3-04 | **Override matches as a matchmaker**: As a matchmaker, I want to add or remove a candidate with a note, so that my judgement is applied. | P1 | 5 | Data Entry | EPIC-16 CRM & Matchmaker Operations | [SCRUM-150](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-150) | Planned |
-| JP3-05 | **Receive daily recommendations**: As a member, I want fresh recommendations every day, so that I keep discovering people. | P0 | 5 | Public | EPIC-13 Matching Engine | [SCRUM-151](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-151) | Planned |
-| JP3-06 | **See why a profile was recommended**: As a member, I want to see why a profile was recommended, so that I trust the suggestions. | P2 | 3 | Public | EPIC-13 Matching Engine | [SCRUM-152](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-152) | Planned |
-| JP3-07 | **Tune scoring weights**: As a platform admin, I want to change weights without a release, so that we can improve matching. | P1 | 3 | Metadata | EPIC-18 Administration & Reporting | [SCRUM-153](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-153) | Planned |
+| JP3-01 | **Apply two-way hard filters**: As a member, I want only candidates who meet both our must-haves, so that recommendations are realistic. | P0 | 5 | Public | EPIC-13 Matching Engine | [SCRUM-147](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-147) | Implemented |
+| JP3-02 | **Score compatibility with configurable weights**: As a member, I want candidates ranked by compatibility, so that the best fits come first. | P0 | 8 | Public | EPIC-13 Matching Engine | [SCRUM-148](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-148) | Implemented |
+| JP3-03 | **Match horoscopes**: As a member who opted in, I want horoscope compatibility considered, so that my family's expectations are met. | P2 | 8 | Public | EPIC-13 Matching Engine | [SCRUM-149](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-149) | Implemented |
+| JP3-04 | **Override matches as a matchmaker**: As a matchmaker, I want to add or remove a candidate with a note, so that my judgement is applied. | P1 | 5 | Data Entry | EPIC-16 CRM & Matchmaker Operations | [SCRUM-150](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-150) | Implemented |
+| JP3-05 | **Receive daily recommendations**: As a member, I want fresh recommendations every day, so that I keep discovering people. | P0 | 5 | Public | EPIC-13 Matching Engine | [SCRUM-151](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-151) | Implemented |
+| JP3-06 | **See why a profile was recommended**: As a member, I want to see why a profile was recommended, so that I trust the suggestions. | P2 | 3 | Public | EPIC-13 Matching Engine | [SCRUM-152](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-152) | Implemented |
+| JP3-07 | **Tune scoring weights**: As a platform admin, I want to change weights without a release, so that we can improve matching. | P1 | 3 | Metadata | EPIC-18 Administration & Reporting | [SCRUM-153](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-153) | Implemented |
 
 ## 7. Acceptance criteria
 
@@ -100,8 +100,11 @@ Profile published or preferences changed -> candidate pool -> eligibility (statu
 ## 10. API endpoints
 
 - `GET /api/matching/recommendations`
-- `POST /api/matching/overrides`
+- `POST /api/matching/recommendations/{candidateUserId}/dismiss`
+- `GET /api/matching/members/{memberUserId}/recommendations`
+- `GET/POST /api/matching/overrides, DELETE /api/matching/overrides/{id}`
 - `GET/PUT /api/matching/weights`
+- `POST /api/matching/recalculate`
 
 ## 11. Domain events
 
@@ -113,9 +116,9 @@ Profile published or preferences changed -> candidate pool -> eligibility (statu
 
 ## 13. Open questions
 
-- [ ] Horoscope method and minimum score?
-- [ ] Recommendations per day per plan?
-- [ ] Cross-tenant matching?
+- [ ] Horoscope method: implemented as Dina koota on the 27 birth stars (pass or fail, worth the Horoscope weight); confirm with the business or move to full guna milan with a minimum score?
+- [ ] Recommendations per day per plan: one platform-wide daily limit (default 20) set in the Metadata Portal; should limits differ per plan?
+- [ ] Cross-tenant matching: the candidate pool is every published profile until tenant resolution (JP7-06) lands; should bureaus be isolated?
 
 ## 14. Brick details
 

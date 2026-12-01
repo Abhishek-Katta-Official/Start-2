@@ -7,4 +7,6 @@ public sealed record LifestyleSection(
     string? Diet,
     string? Smoking,
     string? Drinking,
-    string? AboutMe);
+    string? AboutMe,
+    string? BirthStar = null,
+    bool HasHoroscopeOptIn = false);

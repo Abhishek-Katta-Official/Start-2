@@ -1,4 +1,5 @@
 using Matrimony.Subscription.Domain.Entities;
+using Matrimony.Subscription.Domain.Enums;
 using Matrimony.Subscription.DTOs.Responses;
 using Matrimony.Subscription.Models.ValueObjects;
 
@@ -11,6 +12,9 @@ public static class PlanSubscriptionMapper
 
     public static SubscriptionPlanResponse MapToResponse(this SubscriptionPlan plan) =>
         new(plan.Code, plan.Name, plan.Tagline, plan.PriceLabel, plan.PriceInRupees, plan.Kind.ToString(), plan.DurationDays, plan.Features, plan.FeatureCodes);
+
+    public static PlanSubscriptionStatistics MapToStatistics(this IReadOnlyList<PlanSubscription> all) =>
+        new(all.Count, all.Count(subscription => subscription.Status == PlanSubscriptionStatus.Active), all.Count(subscription => subscription.Status == PlanSubscriptionStatus.Archived));
 
     public static PlanSubscriptionStatisticsResponse MapToResponse(this PlanSubscriptionStatistics statistics) =>
         new(statistics.TotalCount, statistics.ActiveCount, statistics.ArchivedCount);

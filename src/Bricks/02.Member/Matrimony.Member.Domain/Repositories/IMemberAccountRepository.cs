@@ -4,7 +4,7 @@ namespace Matrimony.Member.Domain.Repositories;
 
 public interface IMemberAccountRepository
 {
-    void Add(MemberAccount entity);
+    MemberAccount Add(MemberAccount entity);
 
     Task<MemberAccount?> FindAsync(Guid id, CancellationToken cancellationToken);
 

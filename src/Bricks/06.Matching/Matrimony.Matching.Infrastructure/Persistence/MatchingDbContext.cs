@@ -13,4 +13,10 @@ public sealed class MatchingDbContext(DbContextOptions<MatchingDbContext> option
     protected override string Schema => SchemaName;
 
     public DbSet<MatchCandidate> MatchCandidates => Set<MatchCandidate>();
+
+    public DbSet<MatchScoringSettings> MatchScoringSettings => Set<MatchScoringSettings>();
+
+    public DbSet<MatchRecommendation> MatchRecommendations => Set<MatchRecommendation>();
+
+    public DbSet<MatchOverride> MatchOverrides => Set<MatchOverride>();
 }

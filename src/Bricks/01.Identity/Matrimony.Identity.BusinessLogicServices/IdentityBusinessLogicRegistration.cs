@@ -1,3 +1,4 @@
+using Matrimony.Identity.BusinessLogicServices.Helpers;
 using Matrimony.Identity.BusinessLogicServices.Interfaces;
 using Matrimony.Identity.BusinessLogicServices.Options;
 using Matrimony.Identity.BusinessLogicServices.Services;
@@ -14,10 +15,14 @@ public static class IdentityBusinessLogicRegistration
         services.TryAddSingleton(TimeProvider.System);
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
         services.Configure<OtpOptions>(configuration.GetSection(OtpOptions.SectionName));
+        return services.AddIdentityServices();
+    }
 
-        return services
+    private static IServiceCollection AddIdentityServices(this IServiceCollection services) =>
+        services
+            .AddScoped<OtpChallengeGuard>()
+            .AddScoped<UserAccountRegistrar>()
             .AddScoped<IUserAccountService, UserAccountService>()
             .AddScoped<IOtpSignInService, OtpSignInService>()
             .AddSingleton<IAccessTokenIssuer, AccessTokenIssuer>();
-    }
 }

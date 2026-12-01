@@ -3,10 +3,9 @@ import { ActivityIndicator } from 'react-native';
 import { useMutation } from '@tanstack/react-query';
 import { profilesApi } from '@matrimony/api-client';
 import { colors } from '@matrimony/config';
-import { ChoiceChips, countLabel, FormCard, Notice, PremiumButton, ProfileSummaryCard, ScreenContainer } from '@matrimony/ui';
+import { ChoiceChips, countLabel, FormCard, Notice, PremiumButton, ProfileSummaryCard, ScreenContainer, describeError } from '@matrimony/ui';
 import { RequireStaff } from '../components/RequireStaff';
 import { searchOptions } from '../constants/searchOptions';
-import { describeError } from '../helpers/describeError';
 import { describeProfileMeta } from '../helpers/describeProfileMeta';
 
 function DatabaseSearch() {

@@ -1,63 +1,30 @@
-import { useState } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { preferencesApi } from '@matrimony/api-client';
-import { ChoiceChips, FormCard, TextField } from '@matrimony/ui';
+import { ChoiceChips, FormCard, TextField, describeError, useFormState } from '@matrimony/ui';
 import { profileOptions } from '../../constants/profileOptions';
-import { describeError } from '../../helpers/describeError';
-import { toNumberOrNull } from '../../helpers/toNumberOrNull';
 import { useMyPreferences } from '../../hooks/useMyPreferences';
+import { useSavePreferences } from '../../hooks/useSavePreferences';
+import { mapPreferencesForm, mapPreferencesRequest } from '../../mappers/preferencesFormMapper';
 import type { WizardStepProps } from '../../types/WizardStepProps';
 import { FieldRow } from '../FieldRow';
 import { StepFooter } from '../StepFooter';
 
 export function PreferencesStep({ onSaved }: WizardStepProps) {
-  const queryClient = useQueryClient();
-  const existing = useMyPreferences().data;
-  const [minAge, setMinAge] = useState(existing?.minAge ? String(existing.minAge) : '');
-  const [maxAge, setMaxAge] = useState(existing?.maxAge ? String(existing.maxAge) : '');
-  const [minHeight, setMinHeight] = useState(existing?.minHeightCm ? String(existing.minHeightCm) : '');
-  const [maxHeight, setMaxHeight] = useState(existing?.maxHeightCm ? String(existing.maxHeightCm) : '');
-  const [religions, setReligions] = useState<string[]>(existing?.religions ?? []);
-  const [motherTongues, setMotherTongues] = useState<string[]>(existing?.motherTongues ?? []);
-  const [cities, setCities] = useState<string[]>(existing?.cities ?? []);
-  const [educations, setEducations] = useState<string[]>(existing?.educations ?? []);
-  const [maritalStatuses, setMaritalStatuses] = useState<string[]>(existing?.maritalStatuses ?? []);
-
-  const saver = useMutation({
-    mutationFn: preferencesApi.saveMine,
-    onSuccess: (saved) => queryClient.setQueryData(['preferences', 'me'], saved),
-  });
-
-  const save = () =>
-    saver.mutate(
-      {
-        minAge: toNumberOrNull(minAge),
-        maxAge: toNumberOrNull(maxAge),
-        minHeightCm: toNumberOrNull(minHeight),
-        maxHeightCm: toNumberOrNull(maxHeight),
-        religions,
-        motherTongues,
-        cities,
-        educations,
-        maritalStatuses,
-      },
-      { onSuccess: onSaved },
-    );
-
+  const form = useFormState(mapPreferencesForm(useMyPreferences().data));
+  const saver = useSavePreferences();
   return (
-    <FormCard title="Partner preferences" subtitle="Age and marital status are must-haves; religion, city, education and language rank your matches.">
+    <FormCard title="Partner preferences" subtitle="Must Haves are strict two-way filters; every other preference raises a match's compatibility score.">
       <FieldRow>
-        <TextField label="Minimum age" value={minAge} onChangeText={setMinAge} keyboardType="number-pad" maxLength={2} />
-        <TextField label="Maximum age" value={maxAge} onChangeText={setMaxAge} keyboardType="number-pad" maxLength={2} />
-        <TextField label="Minimum height (cm)" value={minHeight} onChangeText={setMinHeight} keyboardType="number-pad" maxLength={3} />
-        <TextField label="Maximum height (cm)" value={maxHeight} onChangeText={setMaxHeight} keyboardType="number-pad" maxLength={3} />
+        <TextField label="Minimum age" value={form.values.minAge} onChangeText={form.bind('minAge')} keyboardType="number-pad" maxLength={2} />
+        <TextField label="Maximum age" value={form.values.maxAge} onChangeText={form.bind('maxAge')} keyboardType="number-pad" maxLength={2} />
+        <TextField label="Minimum height (cm)" value={form.values.minHeight} onChangeText={form.bind('minHeight')} keyboardType="number-pad" maxLength={3} />
+        <TextField label="Maximum height (cm)" value={form.values.maxHeight} onChangeText={form.bind('maxHeight')} keyboardType="number-pad" maxLength={3} />
       </FieldRow>
-      <ChoiceChips label="Marital status" options={profileOptions.maritalStatuses} selected={maritalStatuses} onChange={setMaritalStatuses} allowsMultiple />
-      <ChoiceChips label="Religion" options={profileOptions.religions} selected={religions} onChange={setReligions} allowsMultiple />
-      <ChoiceChips label="City" options={profileOptions.cities} selected={cities} onChange={setCities} allowsMultiple />
-      <ChoiceChips label="Education" options={profileOptions.educations} selected={educations} onChange={setEducations} allowsMultiple />
-      <ChoiceChips label="Mother tongue" options={profileOptions.motherTongues} selected={motherTongues} onChange={setMotherTongues} allowsMultiple />
-      <StepFooter isSaving={saver.isPending} error={describeError(saver.error)} onSave={save} />
+      <ChoiceChips label="Marital status" options={profileOptions.maritalStatuses} selected={form.values.maritalStatuses} onChange={form.bind('maritalStatuses')} allowsMultiple />
+      <ChoiceChips label="Religion" options={profileOptions.religions} selected={form.values.religions} onChange={form.bind('religions')} allowsMultiple />
+      <ChoiceChips label="City" options={profileOptions.cities} selected={form.values.cities} onChange={form.bind('cities')} allowsMultiple />
+      <ChoiceChips label="Education" options={profileOptions.educations} selected={form.values.educations} onChange={form.bind('educations')} allowsMultiple />
+      <ChoiceChips label="Mother tongue" options={profileOptions.motherTongues} selected={form.values.motherTongues} onChange={form.bind('motherTongues')} allowsMultiple />
+      <ChoiceChips label="Must Have (never show profiles that miss these)" options={profileOptions.mustHaves} selected={form.values.mustHaves} onChange={form.bind('mustHaves')} allowsMultiple />
+      <StepFooter isSaving={saver.isPending} error={describeError(saver.error)} onSave={() => saver.mutate(mapPreferencesRequest(form.values), { onSuccess: onSaved })} />
     </FormCard>
   );
 }

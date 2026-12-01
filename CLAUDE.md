@@ -13,16 +13,21 @@ Premium Matrimony + Marriage Bureau Platform. It supports two matchmaking paths:
 - AI access: MCP server using the official MCP C# SDK (version set once as `McpSdkVersion` in `Directory.Build.props`)
 - Frontend: Expo SDK 58 (React 19, React Native 0.88, Expo Router, react-native-web), TypeScript, TanStack React Query, npm workspaces. Each portal runs on web (laptop, tablet, phone browsers), Android and iOS from one codebase.
 - Data: SQL Server, Redis
-- Supporting: SignalR, Hangfire, Azure Blob Storage, Razorpay / Stripe, Email / SMS / WhatsApp
+- Supporting: SignalR, Hangfire, Azure Blob Storage, Razorpay / Stripe, Email / SMS / WhatsApp (behind integration sockets; development adapters until each provider is plugged in)
 
 ## Project Structure
 
 - `Matrimony.sln`: single solution file
 - `src/BuildingBlocks/Matrimony.SharedKernel/`: `Entity`, `AuditableEntity`, `IDomainEvent`, `ITenantScoped`, `IAuditable`, `ISoftDeletable`, `ITenantContext`, `IUserContext`
 - `src/BuildingBlocks/Matrimony.DataLayer/`: EF Core building blocks shared by every brick (base `MatrimonyDbContext`, `AuditingInterceptor`, soft-delete and tenant query filters, `AddBrickDbContext`, `ApplyMigrationsAsync`, design-time factory base)
+- `src/BuildingBlocks/Matrimony.SharedKernel/Extensions/`: shared extensions (`TextExtensions`, `DateExtensions`, `RequiredFields`)
+- `src/BuildingBlocks/Matrimony.Endpoints/`: endpoint result extensions (`ToOkAsync`, `ToOkOrNotFoundAsync`) used by every brick's `.Api`
+- `src/BuildingBlocks/Matrimony.Integrations.Abstractions/`: socket interfaces for external systems (see "Integration sockets")
+- `src/BuildingBlocks/Matrimony.Integrations/`: development adapters behind those sockets and `AddIntegrationSockets(configuration)`
 - `scripts/database.ps1`: add, update, list, script, remove and drop migrations for every brick
-- `src/Host/Matrimony.Api/`: REST host, references every brick's `.Api` project
-- `src/Host/Matrimony.Mcp/`: MCP host (Streamable HTTP at `/mcp`), references every brick's `.Mcp` project
+- `scripts/checkCodeRules.mjs`: checks the method-size rule in C# and TypeScript (`npm run check:rules`)
+- `src/Host/Matrimony.Api/`: REST host, references every brick's `.Api` project; `Composition/` registers bricks, platform services and the pipeline, so `Program.cs` stays a few lines
+- `src/Host/Matrimony.Mcp/`: MCP host (Streamable HTTP at `/mcp`), references every brick's `.Mcp` project; `Composition/` registers bricks and tools
 - `src/Bricks/NN.<Brick>/`: one folder per product brick (20 total), each containing 7 projects, a `README.md` and a `REQUIREMENTS.md`:
 
 | Project | Folders | References |
@@ -39,13 +44,14 @@ The Api and Mcp projects both call the same BusinessLogicServices interfaces. Bu
 
 `REQUIREMENTS.md` in each brick folder is the source of truth for what the brick must do. Read it before changing a brick, and update it when requirements change.
 
-`docs/requirements/` holds the requirements by **journey phase** (1 Onboarding, 2 Matchmaking Path, 3 Match Engine, 4 Engagement, 5 Connection, 6 Outcome, 7 Cross-cutting), generated from `jira/plan/journeyPhases.json` by `npm run jira:phases`. Each story has an ID (`JP<phase>-<nn>`), a Jira issue under its SDLC epic with label `phase-<n>`, and an `implemented` flag. Phases 1 and 2 are implemented end to end (portal -> API -> SQL Server).
+`docs/requirements/` holds the requirements by **journey phase** (1 Onboarding, 2 Matchmaking Path, 3 Match Engine, 4 Engagement, 5 Connection, 6 Outcome, 7 Cross-cutting), generated from `jira/plan/journeyPhases.json` by `npm run jira:phases`. Each story has an ID (`JP<phase>-<nn>`), a Jira issue under its SDLC epic with label `phase-<n>`, and an `implemented` flag. Phases 1, 2 and 3 are implemented end to end (portal -> API -> SQL Server).
 
 ### Authentication, roles and cross-brick rules
 
 - Sign-in is phone OTP (`/api/identity/otp/request` + `/verify`) issuing a JWT with claims `sub` (user id), `role` and `phone_number`. Roles: `Member`, `Matchmaker`, `BranchAdmin`, `PlatformAdmin` (`MatrimonyRoles`).
-- Endpoints use `.RequireAuthorization(AuthorizationPolicies.SignedIn)` or `AuthorizationPolicies.Staff`. Read the caller with `ClaimsPrincipal.ReadUserId()` / `IsStaff()` (`ClaimsPrincipalReader`) and pass the id into the service; services never read HTTP context.
+- Endpoints use `.RequireAuthorization(AuthorizationPolicies.SignedIn)`, `AuthorizationPolicies.Staff` or `AuthorizationPolicies.PlatformAdmin`. Read the caller with `ClaimsPrincipal.ReadUserId()` / `IsStaff()` (`ClaimsPrincipalReader`) and pass the id into the service; services never read HTTP context.
 - The **user id is the shared key** between bricks (`OwnerUserId`, `UserId`). Bricks never reference each other; when one brick needs another's decision, define a contract in SharedKernel (e.g. `IFeatureGate`, implemented by the Subscription brick and used by Profile search). The frontend orchestrates multi-brick flows (e.g. subscribe bureau service, then assign the member).
+- The match engine (Matching brick) reads other bricks only through `SharedKernel/Matching` contracts: `IMatchProfileSource` (Profile brick, published profile snapshots) and `IMatchPreferenceSource` (Preferences brick, preferences with `MustHaves`). Scoring rules live in `Matching.Domain/Rules` (`MustHaveFilter`, `CompatibilityScorer`, `DimensionChecks`, `HoroscopeCompatibility`) and are unit-tested in `tests/Matrimony.Matching.Tests`. Recommendations are recalculated nightly (`DailyRecalculationSchedule`, 02:00 UTC), on demand when the member's profile, preferences or the scoring weights changed since today's run, and after every matchmaker override.
 - Business-rule failures throw `BusinessRuleException(code, message, details)`; the API host turns them into 400 problem details with `code` and `details`, and `@matrimony/api-client` turns those into `ApiError`.
 - Development only: `Jwt:SigningKey` is in `appsettings.Development.json` and `Identity:Otp:ExposeCodeInResponse` returns the OTP so the portals can show it. Production must set the key through environment or secret storage and send OTPs by SMS.
 - Seeded data (`SeedIdentifiers`): tenant Sri Lakshmi Marriage Bureau; branches Hyderabad, Karimnagar, Bengaluru; staff phones 9000000000 (PlatformAdmin), 9000000001 Lakshmi P., 9000000002 Kiran V., 9000000003 Anitha R. (Matchmakers); plans FREE, BASIC, PREMIUM, ELITE, LUXURY, ULTRA_LUXURY, BUREAU_SERVICE.
@@ -57,12 +63,28 @@ The Api and Mcp projects both call the same BusinessLogicServices interfaces. Bu
 - `apps/metadata-portal/`: platform admins controlling both portals (master data, plans, feature gates, portal settings, tenants)
 - `packages/config/` (`@matrimony/config`): colors, breakpoints, spacing, layout tokens
 - `packages/ui/` (`@matrimony/ui`): responsive shared components (`NavigationShell`, `ScreenContainer`, `ResponsiveGrid`, `InfoCard`, `BrickStatisticsCard`, `TextField`, `ChoiceChips`, `StepIndicator`, `FormCard`, `Notice`, `ProfileSummaryCard`, `OtpSignInPanel`) and `useDeviceClass`
-- `packages/api-client/` (`@matrimony/api-client`): `configureApiBaseUrl`, session store (`sessionStore`, `useSession`), `requestJson` (adds the bearer token, throws `ApiError`), typed APIs (`identityApi`, `membersApi`, `profilesApi`, `preferencesApi`, `subscriptionsApi`, `bureauApi`) and `nullWhenNotFound`
-- Public Portal screens: Discover, Sign in, Profile, Profile wizard (8 steps), Choose path, Plans, Search, Matches, Bureau. Data Entry Portal: Sign in (staff only), Dashboard, Verification queue, Members (assigned), Profiles (database search). Screens that need a session wrap their content in `RequireSession` / `RequireStaff`.
+- `packages/api-client/` (`@matrimony/api-client`): `configureApiBaseUrl`, session store (`sessionStore`, `useSession`), `requestJson` (adds the bearer token, throws `ApiError`), typed APIs (`identityApi`, `membersApi`, `profilesApi`, `preferencesApi`, `subscriptionsApi`, `bureauApi`, `matchingApi`) and `nullWhenNotFound`
+- Public Portal screens: Discover, Sign in, Profile, Profile wizard (8 steps), Choose path, Plans, Search, Matches (daily recommendations with score, Why? and Not interested), Bureau. Data Entry Portal: Sign in (staff only), Dashboard, Verification queue, Members (assigned), Profiles (database search), Curate (matchmaker add or remove candidates with a note). Metadata Portal: Sign in, Matching (scoring weights, horoscope switch, daily limit, recalculate). Screens that need a session wrap their content in `RequireSession` / `RequireStaff` / `RequirePlatformAdmin`.
 
 Each app: `src/app/` holds Expo Router screens (`_layout.tsx` wraps them in `NavigationShell`), `src/constants/` holds the API base URL, navigation items and query client. Packages ship TypeScript source (`"main": "src/index.ts"`); Metro and `tsc` consume it directly.
 
 Responsive rule: `useDeviceClass()` returns `mobile` (< 768 px, bottom tab bar), `tablet` (768-1023 px, top links) or `laptop` (>= 1024 px, sidebar). Never hard-code widths in screens; use the shared components.
+
+### Integration sockets (`Matrimony.Integrations.*`)
+
+External systems are plug-in sockets: bricks depend only on the interfaces in `Matrimony.Integrations.Abstractions`, never on a vendor SDK. The hosts call `AddIntegrationSockets(configuration)`, which picks one adapter per socket from the `Integrations` section of `appsettings.json`.
+
+| Socket | Interface | Development adapter (`Integrations:*` value) | Real provider later |
+|--------|-----------|-----------------------------------------------|---------------------|
+| Payment gateway | `IPaymentGateway` | `SimulatedPaymentGateway` (`Payment: Simulated`) | Razorpay, Stripe |
+| Notifications | `INotificationChannel`, `INotificationDispatcher` | `LoggingNotificationChannel` (`Notifications: Log`) | Email, SMS, WhatsApp, push |
+| OTP delivery | `IOtpDelivery` | `SmsOtpDelivery` through the dispatcher | SMS gateway |
+| File storage | `IFileStorage` | `LocalDiskFileStorage` (`FileStorage: LocalDisk`, `LocalFileRoot`) | Azure Blob Storage |
+| ID verification | `IIdentityDocumentVerifier` | `ManualReviewDocumentVerifier` (`IdentityVerification: ManualReview`) | KYC / DigiLocker provider |
+| Cache | `ICacheStore` | `MemoryCacheStore` (`Cache: Memory`) | Redis |
+| Background jobs | `IBackgroundJobScheduler` | `InProcessBackgroundJobScheduler` (`BackgroundJobs: InProcess`) | Hangfire |
+
+To plug in a real provider: add an adapter class in its own project (e.g. `Matrimony.Integrations.Razorpay`) implementing the interface, register it for a new provider name in `IntegrationRegistration`, and set the config value. An unknown provider name fails at startup (`ProviderSelection.Require`). Keys for real providers go in environment variables or secret storage, never in `appsettings*.json`. `src/BuildingBlocks/Matrimony.Integrations/README.md` has the step-by-step guide.
 
 ### Design system (`design/`)
 
@@ -84,6 +106,7 @@ Responsive rule: `useDeviceClass()` returns `mobile` (< 768 px, bottom tab bar),
 ## Commands
 
 - Build backend: `dotnet build Matrimony.sln`
+- Test backend: `dotnet test Matrimony.sln` (unit tests live in `tests/`, which `npm run check:rules` also checks)
 - Run API: `dotnet run --project src/Host/Matrimony.Api` (`http://localhost:5001`, Swagger at `/swagger`; migrates the LocalDB database on startup in Development)
 - Database: `./scripts/database.ps1 update | add <Name> [-Brick X] | list | script | remove | drop`
 - Run MCP server: `dotnet run --project src/Host/Matrimony.Mcp` (`http://localhost:5002/mcp`)
@@ -91,6 +114,7 @@ Responsive rule: `useDeviceClass()` returns `mobile` (< 768 px, bottom tab bar),
 - Run a portal in the browser: `npm run public`, `npm run data-entry`, `npm run metadata` (repo root)
 - Run a portal on a device: `npm run android` / `npm run ios` inside `apps/<portal>`
 - Typecheck all portals: `npm run typecheck` (repo root)
+- Check the method-size rule: `npm run check:rules` (repo root; must report 0)
 - Check Expo health: `npx expo-doctor` inside `apps/<portal>`
 - Add a frontend dependency: `npx expo install <package>` inside `apps/<portal>` (never plain `npm install`, so versions match the Expo SDK)
 
@@ -109,6 +133,15 @@ Responsive rule: `useDeviceClass()` returns `mobile` (< 768 px, bottom tab bar),
 - A brick never references another brick. Cross-brick communication goes through contracts or integration events.
 - Each brick owns its own SQL Server schema, DbContext and migrations; never query another brick's tables. Tenant-owned entities implement `ITenantScoped`.
 
+### Method size, helpers, extensions and mappers
+
+- **At most 6 statements per method or function** (C# and TypeScript). A statement is a line of logic: a declaration, assignment, call, `return`, `throw`, or a control keyword (`if`, `for`, `foreach`, `while`, `switch`, `try`). `if (x) return y;` counts as 2. One expression spread over several lines (a fluent chain, an object initializer, a LINQ query, JSX markup) counts as 1, so markup may be long but logic may not.
+- **Move logic into helper classes.** When a method grows past 6 statements, extract named steps into a helper class in a `Helpers/` folder (e.g. `OtpChallengeGuard`, `ProfileMatchScorer`, `UserAccountRegistrar`), or into the entity or a domain rule class (`Domain/Rules/`) when it is a business rule. Services orchestrate; they don't compute.
+- **Use extension methods for common code.** Repeated code becomes an extension in a `<Subject>Extensions` class: shared ones in `SharedKernel/Extensions` (`TrimToNull`, `CalculateAgeOn`), data-layer conventions in `DataLayer/Conventions`, endpoint results in `Matrimony.Endpoints` (`ToOkAsync`), and per-brick ones in `Helpers/` (`MemberAccountRepositoryExtensions.RequireByUserAsync`, `ProfileSearchQueryExtensions`).
+- **Object mapping lives in separate mapper classes only.** Entity ↔ DTO mapping goes in `Mappers/<Entity>Mapper` or `<Entity>MappingExtensions` (`MapToResponse`, `MapToStatistics`); services, endpoints and tools never build DTOs inline.
+- Endpoints and MCP tools are one expression each: read the caller, call the service, map the result (`service.FindAsync(id).ToOkOrNotFoundAsync()`).
+- Exempt from the size rule: `Persistence/Migrations/`, generated `packages/config/src`, the Figma plugin and the tooling scripts in `jira/`, `design/` and `scripts/`.
+
 ### Data layer rules
 
 - Entities derive from `AuditableEntity` and never set audit, soft-delete or `TenantId` fields themselves; `AuditingInterceptor` does it.
@@ -125,27 +158,31 @@ Responsive rule: `useDeviceClass()` returns `mobile` (< 768 px, bottom tab bar),
 - Component props types live in their own file under `types/` (`<Component>Props.ts`).
 - Screens use `@matrimony/ui` components and `@matrimony/config` tokens; no raw colors or breakpoints in app code.
 - API calls go through `@matrimony/api-client`; never call `fetch` directly from screens.
+- The 6-statement rule applies to every component, hook and function. A component holds hook calls and returns markup; anything else moves out:
+  - **Data and state** go in hooks under `hooks/` (`useMatches`, `usePlans`, `useBureauSubscription`, `useReviewQueue`). Shared hooks live in `@matrimony/ui` (`useFormState`, `useAsyncAction`, `useOtpSignIn`).
+  - **Object mapping** goes in mapper files under `mappers/` (`<subject>Mapper.ts` with `mapXForm(source)` and `mapXRequest(values)`), never inline in components. Form value shapes are types under `types/forms/`.
+  - **Small pure logic** goes in `helpers/` (`toChipSelection`, `toNumberOrNull`) or in `@matrimony/ui` / `@matrimony/api-client` when more than one app needs it (`describeError`, `countLabel`, `humanize`).
+  - **Large screens** split into named components under `components/<screen>/`, each with its props type in `types/`. Prefer a ternary chain returning markup over several early `return`s.
+- Forms use `useFormState(mapXForm(source))` and bind fields with `form.bind('field')`; saving calls `mutate(mapXRequest(form.values))`.
 
 ## Adding a brick
 
 1. Create `src/Bricks/NN.<Brick>/` with the 7 projects above, a `README.md` and a `REQUIREMENTS.md`.
 2. Add `<Brick>BusinessLogicRegistration`, `<Brick>InfrastructureRegistration`, `<Brick>ApiRegistration`, `<Brick>Endpoints`, `<Brick>McpRegistration` and `<Brick>Tools`.
-3. Reference `.Api` from `Matrimony.Api.csproj` and `.Mcp` from `Matrimony.Mcp.csproj`, then call `Add<Brick>Api()` / `Map<Brick>Endpoints()` and `Add<Brick>Mcp()` / `Add<Brick>Tools()` in each `Program.cs`.
+3. Reference `.Api` from `Matrimony.Api.csproj` and `.Mcp` from `Matrimony.Mcp.csproj`, then add `Add<Brick>Api()` / `Map<Brick>Endpoints()` and `Add<Brick>Mcp()` / `Add<Brick>Tools()` to the hosts' `Composition/` classes (`BrickServiceRegistration`, `BrickEndpointMapping`, `BrickToolRegistration`).
 4. Add all 7 projects to `Matrimony.sln` under `src/Bricks/NN.<Brick>`, and add `README.md` and `REQUIREMENTS.md` as solution items of that folder.
 5. Add the route to `BrickRoute` in `packages/api-client`.
 
 ## Rules for Claude
 
-<!-- Specific instructions on how Claude should work in this repo. e.g.
-- Always run tests before saying a task is done.
-- Don't add new dependencies without asking.
-- Keep changes minimal and focused.
--->
+- Before saying a change is done, run `dotnet build Matrimony.sln` (0 warnings), `dotnet test Matrimony.sln`, `npm run typecheck` and `npm run check:rules` (0 violations).
+- Never call a payment, notification, storage, verification, cache or job vendor directly from a brick; add or use a socket in `Matrimony.Integrations.Abstractions`.
+- Keep secrets out of code and of the hosts' `appsettings*.json`.
 
 ## Notes
 
 - The API host audits with the signed-in user (`HttpUserContext`); the MCP host and design-time tools use `SystemUserContext`. `PlatformTenantContext` is still a placeholder (every request sees all tenants) until tenant resolution (EPIC-10, story JP7-06).
-- Payments are simulated: subscribing activates a plan immediately. Razorpay comes with EPIC-17 (story JP2-12).
+- Payments are simulated by `SimulatedPaymentGateway` behind `IPaymentGateway`: subscribing activates a plan immediately. Razorpay plugs into that socket with EPIC-17 (story JP2-12).
 - The portals keep the session in `localStorage` on web; on native it lives in memory until secure storage is added.
 - The Confluence plan recommended PostgreSQL; the project uses SQL Server by decision.
 - The MCP server has no authentication or tenant resolution yet; keep it on localhost.

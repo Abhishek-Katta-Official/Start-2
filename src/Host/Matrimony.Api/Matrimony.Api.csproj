@@ -5,6 +5,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\Matrimony.Integrations\Matrimony.Integrations.csproj" />
     <ProjectReference Include="..\\..\\Bricks\\01.Identity\\Matrimony.Identity.Api\\Matrimony.Identity.Api.csproj" />
     <ProjectReference Include="..\\..\\Bricks\\02.Member\\Matrimony.Member.Api\\Matrimony.Member.Api.csproj" />
     <ProjectReference Include="..\\..\\Bricks\\03.Profile\\Matrimony.Profile.Api\\Matrimony.Profile.Api.csproj" />

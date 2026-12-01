@@ -8,16 +8,16 @@ public static class DatabaseMigrator
 {
     public static async Task ApplyMigrationsAsync(this IServiceProvider services, CancellationToken cancellationToken = default)
     {
-        var registry = services.GetRequiredService<DbContextRegistry>();
-        var logger = services.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(DatabaseMigrator));
-
-        foreach (var contextType in registry.ContextTypes)
+        foreach (var contextType in services.GetRequiredService<DbContextRegistry>().ContextTypes)
         {
-            await using var scope = services.CreateAsyncScope();
-            var context = (DbContext)scope.ServiceProvider.GetRequiredService(contextType);
-
-            logger.LogInformation("Applying migrations for {Context}", contextType.Name);
-            await context.Database.MigrateAsync(cancellationToken);
+            await services.MigrateAsync(contextType, cancellationToken);
         }
+    }
+
+    private static async Task MigrateAsync(this IServiceProvider services, Type contextType, CancellationToken cancellationToken)
+    {
+        await using var scope = services.CreateAsyncScope();
+        services.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(DatabaseMigrator)).LogInformation("Applying migrations for {Context}", contextType.Name);
+        await ((DbContext)scope.ServiceProvider.GetRequiredService(contextType)).Database.MigrateAsync(cancellationToken);
     }
 }

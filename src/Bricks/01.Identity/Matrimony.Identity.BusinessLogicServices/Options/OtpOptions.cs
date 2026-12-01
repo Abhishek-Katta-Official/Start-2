@@ -7,4 +7,6 @@ public sealed class OtpOptions
     public int LifetimeMinutes { get; set; } = 5;
 
     public bool ExposeCodeInResponse { get; set; }
+
+    public TimeSpan Lifetime => TimeSpan.FromMinutes(LifetimeMinutes);
 }

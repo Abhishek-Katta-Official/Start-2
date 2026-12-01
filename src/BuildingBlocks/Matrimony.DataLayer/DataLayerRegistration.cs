@@ -8,27 +8,14 @@ namespace Matrimony.DataLayer;
 
 public static class DataLayerRegistration
 {
-    public static IServiceCollection AddBrickDbContext<TContext>(
-        this IServiceCollection services,
-        IConfiguration configuration,
-        string schema)
+    public static IServiceCollection AddBrickDbContext<TContext>(this IServiceCollection services, IConfiguration configuration, string schema)
         where TContext : MatrimonyDbContext
     {
-        services.TryAddSingleton(TimeProvider.System);
-        services.TryAddScoped<ITenantContext, PlatformTenantContext>();
-        services.TryAddScoped<IUserContext, SystemUserContext>();
-        services.TryAddScoped<AuditingInterceptor>();
-
-        var registry = FindRegistry(services);
-        registry.Register(typeof(TContext));
-
         var connectionString = ResolveConnectionString(configuration);
-
-        services.AddDbContext<TContext>((serviceProvider, options) => options
+        services.AddDataLayerDefaults().ReadContextRegistry().Register(typeof(TContext));
+        return services.AddDbContext<TContext>((provider, options) => options
             .UseBrickSqlServer<TContext>(connectionString, schema)
-            .AddInterceptors(serviceProvider.GetRequiredService<AuditingInterceptor>()));
-
-        return services;
+            .AddInterceptors(provider.GetRequiredService<AuditingInterceptor>()));
     }
 
     public static string ResolveConnectionString(IConfiguration? configuration) =>
@@ -36,17 +23,23 @@ public static class DataLayerRegistration
         ?? Environment.GetEnvironmentVariable(DatabaseConnection.EnvironmentVariableName)
         ?? DatabaseConnection.LocalDefault;
 
-    private static DbContextRegistry FindRegistry(IServiceCollection services)
+    private static IServiceCollection AddDataLayerDefaults(this IServiceCollection services)
     {
-        var existing = services.FirstOrDefault(descriptor => descriptor.ServiceType == typeof(DbContextRegistry));
+        services.TryAddSingleton(TimeProvider.System);
+        services.TryAddScoped<ITenantContext, PlatformTenantContext>();
+        services.TryAddScoped<IUserContext, SystemUserContext>();
+        services.TryAddScoped<AuditingInterceptor>();
+        return services;
+    }
 
-        if (existing?.ImplementationInstance is DbContextRegistry registry)
+    private static DbContextRegistry ReadContextRegistry(this IServiceCollection services)
+    {
+        var registry = services.FirstOrDefault(descriptor => descriptor.ServiceType == typeof(DbContextRegistry))?.ImplementationInstance as DbContextRegistry;
+        if (registry is null)
         {
-            return registry;
+            registry = new DbContextRegistry();
+            services.AddSingleton(registry);
         }
-
-        var created = new DbContextRegistry();
-        services.AddSingleton(created);
-        return created;
+        return registry;
     }
 }

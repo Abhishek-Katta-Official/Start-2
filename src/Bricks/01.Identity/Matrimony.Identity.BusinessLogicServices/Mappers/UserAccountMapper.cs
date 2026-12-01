@@ -13,6 +13,9 @@ public static class UserAccountMapper
     public static CurrentUserResponse MapToCurrentUser(this UserAccount entity) =>
         new(entity.Id, entity.PhoneNumber, entity.Role.ToString(), entity.Role != UserRole.Member);
 
+    public static UserAccountStatistics MapToStatistics(this IReadOnlyList<UserAccount> users) =>
+        new(users.Count, users.Count(user => user.Status == UserAccountStatus.Active), users.Count(user => user.Status == UserAccountStatus.Locked));
+
     public static UserAccountStatisticsResponse MapToResponse(this UserAccountStatistics statistics) =>
         new(statistics.TotalCount, statistics.ActiveCount, statistics.ArchivedCount);
 }

@@ -10,5 +10,6 @@ public static class MatchingApiRegistration
     public static IServiceCollection AddMatchingApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddMatchingBusinessLogic()
+            .AddMatchingDailyRecalculation()
             .AddMatchingInfrastructure(configuration);
 }

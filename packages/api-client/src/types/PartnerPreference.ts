@@ -8,4 +8,5 @@ export interface PartnerPreference {
   cities: string[];
   educations: string[];
   maritalStatuses: string[];
+  mustHaves: string[];
 }

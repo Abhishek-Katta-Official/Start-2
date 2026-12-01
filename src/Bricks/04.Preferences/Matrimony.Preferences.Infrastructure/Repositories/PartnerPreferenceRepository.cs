@@ -7,7 +7,7 @@ namespace Matrimony.Preferences.Infrastructure.Repositories;
 
 public sealed class PartnerPreferenceRepository(PreferencesDbContext context) : IPartnerPreferenceRepository
 {
-    public void Add(PartnerPreference entity) => context.PartnerPreferences.Add(entity);
+    public PartnerPreference Add(PartnerPreference entity) => context.PartnerPreferences.Add(entity).Entity;
 
     public Task<PartnerPreference?> FindByOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken) =>
         context.PartnerPreferences.FirstOrDefaultAsync(preference => preference.OwnerUserId == ownerUserId, cancellationToken);

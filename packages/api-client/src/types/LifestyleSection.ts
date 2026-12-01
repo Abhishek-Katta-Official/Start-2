@@ -6,4 +6,6 @@ export interface LifestyleSection {
   smoking: string | null;
   drinking: string | null;
   aboutMe: string | null;
+  birthStar: string | null;
+  hasHoroscopeOptIn: boolean;
 }

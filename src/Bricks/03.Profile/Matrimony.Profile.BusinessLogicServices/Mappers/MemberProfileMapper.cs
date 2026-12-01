@@ -1,6 +1,8 @@
+using Matrimony.Profile.BusinessLogicServices.Helpers;
 using Matrimony.Profile.Domain.Entities;
+using Matrimony.Profile.Domain.Enums;
+using Matrimony.Profile.Domain.Rules;
 using Matrimony.Profile.DTOs.Responses;
-using Matrimony.Profile.DTOs.Sections;
 using Matrimony.Profile.Models.ValueObjects;
 
 namespace Matrimony.Profile.BusinessLogicServices.Mappers;
@@ -11,47 +13,47 @@ public static class MemberProfileMapper
         new(
             profile.Id,
             profile.Status.ToString(),
-            profile.CalculateCompletionPercent(),
-            profile.ListCompletedSections().Select(section => section.ToString()).ToList(),
-            profile.ListMissingMandatoryFields(),
+            ProfileCompletion.CalculatePercent(profile),
+            ProfileCompletion.ListCompletedSections(profile).Select(section => section.ToString()).ToList(),
+            ProfileCompletion.ListMissingMandatoryFields(profile),
             profile.RejectionReason,
             profile.SubmittedOn,
             profile.ReviewedOn,
-            new BasicSection(profile.FirstName, profile.LastName, profile.Gender?.ToString(), profile.DateOfBirth, profile.MaritalStatus?.ToString()),
-            new PersonalSection(profile.HeightCm, profile.MotherTongue, profile.Country, profile.State, profile.City),
-            new FamilySection(profile.FatherName, profile.FatherOccupation, profile.MotherName, profile.MotherOccupation, profile.SiblingCount, profile.FamilyType, profile.FamilyValues),
-            new CareerSection(profile.HighestEducation, profile.EducationField, profile.Occupation, profile.Employer, profile.AnnualIncomeRange),
-            new LifestyleSection(profile.Religion, profile.Community, profile.Caste, profile.Diet, profile.Smoking, profile.Drinking, profile.AboutMe),
-            new ContactSection(profile.ContactEmail, profile.AlternatePhone, profile.IncomeVisibility));
+            profile.Basic.MapToSection(),
+            profile.Personal.MapToSection(),
+            profile.Family.MapToSection(),
+            profile.Career.MapToSection(),
+            profile.Lifestyle.MapToSection(),
+            profile.Contact.MapToSection());
 
-    public static ProfileCardResponse MapToCard(this MemberProfile profile, DateOnly today, MatchEvaluation? evaluation = null)
-    {
-        var firstName = profile.FirstName ?? "Member";
-        var lastInitial = string.IsNullOrEmpty(profile.LastName) ? string.Empty : $" {profile.LastName[0]}.";
-        var initials = $"{firstName[0]}{(string.IsNullOrEmpty(profile.LastName) ? string.Empty : profile.LastName[0].ToString())}".ToUpperInvariant();
-
-        return new ProfileCardResponse(
+    public static ProfileCardResponse MapToCard(this MemberProfile profile, DateOnly today, MatchEvaluation? evaluation = null) =>
+        new(
             profile.Id,
             profile.OwnerUserId,
-            $"{firstName}{lastInitial}",
-            initials,
+            profile.Basic.FormatDisplayName(),
+            profile.Basic.FormatInitials(),
             profile.CalculateAge(today),
-            profile.Gender?.ToString(),
-            profile.HeightCm,
-            profile.City,
-            profile.State,
-            profile.Religion,
-            profile.Community,
-            profile.MotherTongue,
-            profile.HighestEducation,
-            profile.Occupation,
-            profile.MaritalStatus?.ToString(),
+            profile.Basic.Gender?.ToString(),
+            profile.Personal.HeightCm,
+            profile.Personal.City,
+            profile.Personal.State,
+            profile.Lifestyle.Religion,
+            profile.Lifestyle.Community,
+            profile.Personal.MotherTongue,
+            profile.Career.HighestEducation,
+            profile.Career.Occupation,
+            profile.Basic.MaritalStatus?.ToString(),
             profile.Status.ToString(),
-            profile.CalculateCompletionPercent(),
+            ProfileCompletion.CalculatePercent(profile),
             profile.SubmittedOn,
             evaluation?.Score,
             evaluation?.MatchedCriteria ?? []);
-    }
+
+    public static IReadOnlyList<ProfileCardResponse> MapToCards(this IEnumerable<MemberProfile> profiles, DateOnly today) =>
+        profiles.Select(profile => profile.MapToCard(today)).ToList();
+
+    public static MemberProfileStatistics MapToStatistics(this IReadOnlyList<MemberProfile> profiles) =>
+        new(profiles.Count, profiles.Count(profile => profile.Status == MemberProfileStatus.Published), profiles.Count(profile => profile.Status == MemberProfileStatus.Suspended));
 
     public static MemberProfileStatisticsResponse MapToResponse(this MemberProfileStatistics statistics) =>
         new(statistics.TotalCount, statistics.ActiveCount, statistics.ArchivedCount);

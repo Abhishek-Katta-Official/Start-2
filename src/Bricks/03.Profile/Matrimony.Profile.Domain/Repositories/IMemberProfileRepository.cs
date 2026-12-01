@@ -6,7 +6,7 @@ namespace Matrimony.Profile.Domain.Repositories;
 
 public interface IMemberProfileRepository
 {
-    void Add(MemberProfile entity);
+    MemberProfile Add(MemberProfile entity);
 
     Task<MemberProfile?> FindAsync(Guid id, CancellationToken cancellationToken);
 

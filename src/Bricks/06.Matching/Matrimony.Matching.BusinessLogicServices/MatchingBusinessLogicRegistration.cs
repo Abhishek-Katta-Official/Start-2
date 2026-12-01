@@ -1,11 +1,27 @@
+using Matrimony.Matching.BusinessLogicServices.Helpers;
 using Matrimony.Matching.BusinessLogicServices.Interfaces;
 using Matrimony.Matching.BusinessLogicServices.Services;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Matrimony.Matching.BusinessLogicServices;
 
 public static class MatchingBusinessLogicRegistration
 {
-    public static IServiceCollection AddMatchingBusinessLogic(this IServiceCollection services) =>
-        services.AddScoped<IMatchCandidateService, MatchCandidateService>();
+    public static IServiceCollection AddMatchingBusinessLogic(this IServiceCollection services)
+    {
+        services.TryAddSingleton(TimeProvider.System);
+        return services
+            .AddScoped<IMatchCandidateService, MatchCandidateService>()
+            .AddScoped<MatchPoolLoader>()
+            .AddScoped<MemberExclusionsLoader>()
+            .AddScoped<DailyRecommendationRefresher>()
+            .AddScoped<IMatchRecalculationService, MatchRecalculationService>()
+            .AddScoped<IMatchRecommendationService, MatchRecommendationService>()
+            .AddScoped<IMatchOverrideService, MatchOverrideService>()
+            .AddScoped<IMatchScoringSettingsService, MatchScoringSettingsService>();
+    }
+
+    public static IServiceCollection AddMatchingDailyRecalculation(this IServiceCollection services) =>
+        services.AddHostedService<DailyRecalculationSchedule>();
 }

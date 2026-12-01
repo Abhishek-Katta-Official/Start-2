@@ -1,46 +1,28 @@
-import { useState } from 'react';
-import { ChoiceChips, FormCard, TextField } from '@matrimony/ui';
+import { ChoiceChips, FormCard, TextField, describeError, useFormState } from '@matrimony/ui';
 import { profileOptions } from '../../constants/profileOptions';
-import { describeError } from '../../helpers/describeError';
-import { firstOrNull } from '../../helpers/firstOrNull';
-import { toNumberOrNull } from '../../helpers/toNumberOrNull';
 import { useSaveSection } from '../../hooks/useSaveSection';
+import { mapLifestyleForm, mapLifestyleRequest } from '../../mappers/lifestyleFormMapper';
 import type { WizardStepProps } from '../../types/WizardStepProps';
 import { FieldRow } from '../FieldRow';
 import { StepFooter } from '../StepFooter';
 
 export function LifestyleStep({ profile, onSaved }: WizardStepProps) {
-  const lifestyle = profile?.lifestyle;
-  const [religion, setReligion] = useState<string[]>(lifestyle?.religion ? [lifestyle.religion] : []);
-  const [community, setCommunity] = useState(lifestyle?.community ?? '');
-  const [caste, setCaste] = useState(lifestyle?.caste ?? '');
-  const [diet, setDiet] = useState<string[]>(lifestyle?.diet ? [lifestyle.diet] : []);
-  const [smoking, setSmoking] = useState<string[]>(lifestyle?.smoking ? [lifestyle.smoking] : []);
-  const [drinking, setDrinking] = useState<string[]>(lifestyle?.drinking ? [lifestyle.drinking] : []);
-  const [aboutMe, setAboutMe] = useState(lifestyle?.aboutMe ?? '');
+  const form = useFormState(mapLifestyleForm(profile));
   const saver = useSaveSection('lifestyle');
-  const save = () => saver.mutate({
-      religion: firstOrNull(religion),
-      community,
-      caste,
-      diet: firstOrNull(diet),
-      smoking: firstOrNull(smoking),
-      drinking: firstOrNull(drinking),
-      aboutMe,
-    }, { onSuccess: onSaved });
-
   return (
     <FormCard title="Lifestyle and religion" subtitle="Religion is mandatory; everything else helps matching.">
-      <ChoiceChips label="Religion *" options={profileOptions.religions} selected={religion} onChange={setReligion} />
+      <ChoiceChips label="Religion *" options={profileOptions.religions} selected={form.values.religion} onChange={form.bind('religion')} />
       <FieldRow>
-        <TextField label="Community" value={community} onChangeText={setCommunity} />
-        <TextField label="Caste" value={caste} onChangeText={setCaste} />
+        <TextField label="Community" value={form.values.community} onChangeText={form.bind('community')} />
+        <TextField label="Caste" value={form.values.caste} onChangeText={form.bind('caste')} />
       </FieldRow>
-      <ChoiceChips label="Diet" options={profileOptions.diets} selected={diet} onChange={setDiet} />
-      <ChoiceChips label="Smoking" options={profileOptions.habits} selected={smoking} onChange={setSmoking} />
-      <ChoiceChips label="Drinking" options={profileOptions.habits} selected={drinking} onChange={setDrinking} />
-      <TextField label="About me" value={aboutMe} onChangeText={setAboutMe} multiline maxLength={2000} />
-      <StepFooter isSaving={saver.isPending} error={describeError(saver.error)} onSave={save} />
+      <ChoiceChips label="Diet" options={profileOptions.diets} selected={form.values.diet} onChange={form.bind('diet')} />
+      <ChoiceChips label="Smoking" options={profileOptions.habits} selected={form.values.smoking} onChange={form.bind('smoking')} />
+      <ChoiceChips label="Drinking" options={profileOptions.habits} selected={form.values.drinking} onChange={form.bind('drinking')} />
+      <ChoiceChips label="Use horoscope matching" options={profileOptions.horoscopeChoices} selected={form.values.horoscopeOptIn} onChange={form.bind('horoscopeOptIn')} />
+      <ChoiceChips label="Birth star (nakshatra)" options={profileOptions.birthStars} selected={form.values.birthStar} onChange={form.bind('birthStar')} />
+      <TextField label="About me"value={form.values.aboutMe} onChangeText={form.bind('aboutMe')} multiline maxLength={2000} />
+      <StepFooter isSaving={saver.isPending} error={describeError(saver.error)} onSave={() => saver.mutate(mapLifestyleRequest(form.values), { onSuccess: onSaved })} />
     </FormCard>
   );
 }

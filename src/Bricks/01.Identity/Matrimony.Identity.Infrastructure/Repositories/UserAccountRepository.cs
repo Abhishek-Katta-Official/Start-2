@@ -7,7 +7,7 @@ namespace Matrimony.Identity.Infrastructure.Repositories;
 
 public sealed class UserAccountRepository(IdentityDbContext context) : IUserAccountRepository
 {
-    public void Add(UserAccount entity) => context.UserAccounts.Add(entity);
+    public UserAccount Add(UserAccount entity) => context.UserAccounts.Add(entity).Entity;
 
     public Task<UserAccount?> FindAsync(Guid id, CancellationToken cancellationToken) =>
         context.UserAccounts.FirstOrDefaultAsync(user => user.Id == id, cancellationToken);

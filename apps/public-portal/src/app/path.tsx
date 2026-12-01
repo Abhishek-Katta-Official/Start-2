@@ -1,28 +1,15 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { router } from 'expo-router';
-import { membersApi } from '@matrimony/api-client';
 import { colors } from '@matrimony/config';
-import { InfoCard, Notice, PremiumButton, ResponsiveGrid, ScreenContainer } from '@matrimony/ui';
+import { InfoCard, Notice, PremiumButton, ResponsiveGrid, ScreenContainer, describeError } from '@matrimony/ui';
 import { RequireSession } from '../components/RequireSession';
-import { describeError } from '../helpers/describeError';
+import { useChoosePath } from '../hooks/useChoosePath';
 import { useMyProfile } from '../hooks/useMyProfile';
 
 function PathChoice() {
-  const queryClient = useQueryClient();
-  const profile = useMyProfile();
-  const chooser = useMutation({
-    mutationFn: membersApi.choosePath,
-    onSuccess: (member) => {
-      queryClient.setQueryData(['member', 'me'], member);
-      router.navigate(member.matchmakingPath === 'SelfService' ? '/plans' : '/bureau');
-    },
-  });
-
-  if (profile.data?.status !== 'Published') {
-    return <Notice tone="warning" title="Finish verification first" message="You can choose a path once a matchmaker has published your profile." />;
-  }
-
-  return (
+  const isPublished = useMyProfile().data?.status === 'Published';
+  const chooser = useChoosePath();
+  return !isPublished ? (
+    <Notice tone="warning" title="Finish verification first" message="You can choose a path once a matchmaker has published your profile." />
+  ) : (
     <>
       {chooser.error && <Notice tone="danger" title={describeError(chooser.error) ?? ''} />}
       <ResponsiveGrid>

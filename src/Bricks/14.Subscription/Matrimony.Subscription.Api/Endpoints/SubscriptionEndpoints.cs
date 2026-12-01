@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Matrimony.Subscription.BusinessLogicServices.Interfaces;
 using Matrimony.Subscription.DTOs.Requests;
+using Matrimony.Endpoints;
 using Matrimony.SharedKernel;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -13,25 +14,24 @@ public static class SubscriptionEndpoints
     public static IEndpointRouteBuilder MapSubscriptionEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/subscriptions").WithTags("Subscription");
-
-        group.MapGet("/plans", async (IPlanSubscriptionService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.ListPlansAsync(cancellationToken)));
-
-        group.MapGet("/me", async (ClaimsPrincipal user, IPlanSubscriptionService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.FindMineAsync(user.ReadUserId(), cancellationToken)))
-            .RequireAuthorization(AuthorizationPolicies.SignedIn);
-
-        group.MapPost("/me", async (SubscribeRequest request, ClaimsPrincipal user, IPlanSubscriptionService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.SubscribeAsync(user.ReadUserId(), request, cancellationToken)))
-            .RequireAuthorization(AuthorizationPolicies.SignedIn);
-
-        group.MapGet("/", async (IPlanSubscriptionService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.ListAsync(cancellationToken)))
-            .RequireAuthorization(AuthorizationPolicies.Staff);
-
-        group.MapGet("/statistics", async (IPlanSubscriptionService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.CalculateStatisticsAsync(cancellationToken)));
-
+        group.MapMemberEndpoints();
+        group.MapCatalogueEndpoints();
         return endpoints;
+    }
+
+    private static void MapMemberEndpoints(this RouteGroupBuilder group)
+    {
+        group.MapGet("/me", (ClaimsPrincipal user, IPlanSubscriptionService service, CancellationToken cancellationToken) =>
+            service.FindMineAsync(user.ReadUserId(), cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.SignedIn);
+        group.MapPost("/me", (SubscribeRequest request, ClaimsPrincipal user, IPlanSubscriptionService service, CancellationToken cancellationToken) =>
+            service.SubscribeAsync(user.ReadUserId(), request, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.SignedIn);
+    }
+
+    private static void MapCatalogueEndpoints(this RouteGroupBuilder group)
+    {
+        group.MapGet("/plans", (IPlanSubscriptionService service, CancellationToken cancellationToken) => service.ListPlansAsync(cancellationToken).ToOkAsync());
+        group.MapGet("/", (IPlanSubscriptionService service, CancellationToken cancellationToken) =>
+            service.ListAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
+        group.MapGet("/statistics", (IPlanSubscriptionService service, CancellationToken cancellationToken) => service.CalculateStatisticsAsync(cancellationToken).ToOkAsync());
     }
 }

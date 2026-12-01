@@ -4,7 +4,7 @@ namespace Matrimony.Preferences.Domain.Repositories;
 
 public interface IPartnerPreferenceRepository
 {
-    void Add(PartnerPreference entity);
+    PartnerPreference Add(PartnerPreference entity);
 
     Task<PartnerPreference?> FindByOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken);
 

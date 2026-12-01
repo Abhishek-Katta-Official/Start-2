@@ -252,11 +252,11 @@
     ],
     "rules": ["Never recommend blocked, paused, married, suspended or deleted members.", "Never re-recommend a profile the member rejected.", "Scoring is deterministic and unit-tested."],
     "aggregate": "MatchRecommendation",
-    "entities": [["MatchRuleSet, MatchRule", "matching.match_rule_sets, matching.match_rules"], ["MatchCandidate", "matching.match_candidates"], ["MatchScore", "matching.match_scores"], ["MatchRecommendation", "matching.match_recommendations"], ["MatchExplanation", "matching.match_explanations"], ["MatchOverride", "matching.match_overrides"], ["MatchEvaluation", "matching.match_evaluations"]],
+    "entities": [["MatchScoringSettings (weights per dimension, horoscope switch, daily limit)", "matching.MatchScoringSettings"], ["MatchRecommendation (score, max score, source, matched and missed criteria, matchmaker note, status)", "matching.MatchRecommendations"], ["MatchOverride (Include or Exclude with a note)", "matching.MatchOverrides"], ["MatchCandidate (scaffold, unused)", "matching.MatchCandidates"]],
     "states": "Candidate -> Evaluated -> Eligible -> Scored -> Recommended -> Viewed -> Shortlisted -> InterestSent -> Connected\nAlso: Rejected, Expired, Blocked, Hidden, Withdrawn",
     "events": { "publishes": ["MatchRecommendationCreated"], "consumes": ["PreferencesChanged", "ProfilePublished", "MemberStatusChanged", "MemberBlocked"] },
     "nonFunctional": ["Full recalculation completes overnight.", "Single member recalculation under 5 s."],
-    "questions": ["Horoscope method (e.g. guna milan) and minimum score?", "Recommendations per day per plan?", "Can Bureau A members be recommended to Bureau B members (cross-tenant matching)?", "Should premium members get higher ranking?"],
+    "questions": ["Horoscope method: Dina koota on birth stars is implemented; full guna milan with a minimum score?", "Recommendations per day per plan (today one platform-wide limit)?", "Can Bureau A members be recommended to Bureau B members (cross-tenant matching)?", "Should premium members get higher ranking?"],
     "sources": ["1278137", "1278162", "491521"]
   },
   {

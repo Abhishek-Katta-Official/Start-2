@@ -1,0 +1,69 @@
+using Matrimony.Integrations.Abstractions.Caching;
+using Matrimony.Integrations.Abstractions.Jobs;
+using Matrimony.Integrations.Abstractions.Notifications;
+using Matrimony.Integrations.Abstractions.Payments;
+using Matrimony.Integrations.Abstractions.Storage;
+using Matrimony.Integrations.Abstractions.Verification;
+using Matrimony.Integrations.Caching;
+using Matrimony.Integrations.Jobs;
+using Matrimony.Integrations.Notifications;
+using Matrimony.Integrations.Options;
+using Matrimony.Integrations.Payments;
+using Matrimony.Integrations.Storage;
+using Matrimony.Integrations.Verification;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Logging;
+
+namespace Matrimony.Integrations.Registration;
+
+public static class IntegrationRegistration
+{
+    public static IServiceCollection AddIntegrationSockets(this IServiceCollection services, IConfiguration configuration)
+    {
+        var options = configuration.GetSection(IntegrationOptions.SectionName).Get<IntegrationOptions>() ?? new IntegrationOptions();
+        services.Configure<IntegrationOptions>(configuration.GetSection(IntegrationOptions.SectionName));
+        return services
+            .AddPaymentSocket(options)
+            .AddNotificationSockets(options)
+            .AddInfrastructureSockets(options);
+    }
+
+    private static IServiceCollection AddPaymentSocket(this IServiceCollection services, IntegrationOptions options)
+    {
+        ProviderSelection.Require("Payment", options.Payment, IntegrationProviders.Simulated);
+        services.TryAddSingleton<IPaymentGateway, SimulatedPaymentGateway>();
+        return services;
+    }
+
+    private static IServiceCollection AddNotificationSockets(this IServiceCollection services, IntegrationOptions options)
+    {
+        ProviderSelection.Require("Notifications", options.Notifications, IntegrationProviders.Log);
+        foreach (var kind in Enum.GetValues<NotificationChannelKind>())
+        {
+            services.AddSingleton<INotificationChannel>(provider => new LoggingNotificationChannel(kind, provider.GetRequiredService<ILogger<LoggingNotificationChannel>>()));
+        }
+        services.TryAddSingleton<INotificationDispatcher, NotificationDispatcher>();
+        services.TryAddSingleton<IOtpDelivery, SmsOtpDelivery>();
+        return services;
+    }
+
+    private static IServiceCollection AddInfrastructureSockets(this IServiceCollection services, IntegrationOptions options)
+    {
+        ProviderSelection.Require("FileStorage", options.FileStorage, IntegrationProviders.LocalDisk);
+        ProviderSelection.Require("IdentityVerification", options.IdentityVerification, IntegrationProviders.ManualReview);
+        ProviderSelection.Require("Cache", options.Cache, IntegrationProviders.Memory);
+        ProviderSelection.Require("BackgroundJobs", options.BackgroundJobs, IntegrationProviders.InProcess);
+        services.AddMemoryCache().TryAddSingleton<IFileStorage, LocalDiskFileStorage>();
+        return services.AddDevelopmentServiceSockets();
+    }
+
+    private static IServiceCollection AddDevelopmentServiceSockets(this IServiceCollection services)
+    {
+        services.TryAddSingleton<IIdentityDocumentVerifier, ManualReviewDocumentVerifier>();
+        services.TryAddSingleton<ICacheStore, MemoryCacheStore>();
+        services.TryAddSingleton<IBackgroundJobScheduler, InProcessBackgroundJobScheduler>();
+        return services;
+    }
+}
