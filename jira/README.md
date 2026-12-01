@@ -9,6 +9,7 @@ This folder keeps the repository in step with the **SCRUM** Jira project and the
 | `plan/sdlcEpics.json` | The 26 SDLC epics, their deliverables, dependencies and bricks | Hand-edited |
 | `plan/completedWork.json` | Repository work to log in Jira | Hand-edited |
 | `plan/brickRequirements.json` | Source data for every `src/Bricks/*/REQUIREMENTS.md` | Hand-edited |
+| `plan/backlog/*.json` | Detailed backlog stories (BL-xx-yy) per SDLC epic: story, Given / When / Then, tasks, priority, points, status | Hand-edited |
 | `updates/YYYY-MM-DD.md` | Log of every change written to Jira | Write scripts |
 | `scripts/` | Node scripts (no dependencies, Node 20+) | |
 | `../appsettings.Secrets.json` | Credentials (`Atlassian` section), shared with the Figma scripts. Git-ignored; copy from `appsettings.Secrets.example.json`. | You |
@@ -24,6 +25,10 @@ This folder keeps the repository in step with the **SCRUM** Jira project and the
 | `npm run jira:epics -- --apply` | Create missing epics and "Blocks" links | Yes |
 | `npm run jira:log-work` / `-- --apply` | Create Tasks for completed repository work and set their status | Yes with `--apply` |
 | `npm run jira:move -- --epic=SCRUM-9 --from=Idea --to="To Do"` / `--apply` | Move an epic's stories between statuses | Yes with `--apply` |
+| `npm run jira:phase-stories -- --mark-implemented` / `--apply` | Create JP stories and move implemented ones to Done (also moves unimplemented ones to To Do) | Yes with `--apply` |
+| `npm run jira:backlog` | Regenerate `docs/backlog/` (whole project: done, to do and missing, one file per epic) from `plan/backlog/*.json`, `plan/sdlcEpics.json`, `plan/journeyPhases.json` and the snapshot | No |
+| `npm run jira:backlog-sync` / `-- --apply` | Create the detailed BL-xx-yy stories under their epics (label `backlog`) and set their status | Yes with `--apply` |
+| `npm run jira:confluence-publish` / `-- --apply` | Create or update the "Project Backlog & Gap Analysis" page and one child page per epic under Start Project | Yes with `--apply` |
 
 Every write script is **dry-run by default** and only writes with `--apply`. Scripts look for existing issues first, so running them twice creates nothing new.
 

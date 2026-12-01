@@ -20,6 +20,9 @@
     "jira:move": "node jira/scripts/moveEpicStories.mjs",
     "jira:phases": "node jira/scripts/generatePhaseRequirements.mjs",
     "jira:phase-stories": "node jira/scripts/syncPhaseStories.mjs",
+    "jira:backlog": "node jira/scripts/generateBacklog.mjs",
+    "jira:backlog-sync": "node jira/scripts/syncBacklog.mjs",
+    "jira:confluence-publish": "node jira/scripts/publishConfluence.mjs",
     "design:build": "node design/scripts/buildDesign.mjs",
     "design:pull": "node design/scripts/pullFigma.mjs"
   }

@@ -1912,7 +1912,7 @@
   {
     "key": "SCRUM-147",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP3-01 - Apply two-way hard filters",
     "parent": "SCRUM-101",
     "labels": [
@@ -1923,12 +1923,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:25.504+0530"
+    "updated": "2026-12-01T07:46:20.630+0530"
   },
   {
     "key": "SCRUM-148",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP3-02 - Score compatibility with configurable weights",
     "parent": "SCRUM-101",
     "labels": [
@@ -1939,12 +1939,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:27.310+0530"
+    "updated": "2026-12-01T07:46:21.837+0530"
   },
   {
     "key": "SCRUM-149",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP3-03 - Match horoscopes",
     "parent": "SCRUM-101",
     "labels": [
@@ -1955,12 +1955,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:28.947+0530"
+    "updated": "2026-12-01T07:46:22.490+0530"
   },
   {
     "key": "SCRUM-150",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP3-04 - Override matches as a matchmaker",
     "parent": "SCRUM-104",
     "labels": [
@@ -1971,12 +1971,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:30.607+0530"
+    "updated": "2026-12-01T07:46:23.176+0530"
   },
   {
     "key": "SCRUM-151",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP3-05 - Receive daily recommendations",
     "parent": "SCRUM-101",
     "labels": [
@@ -1987,12 +1987,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:32.351+0530"
+    "updated": "2026-12-01T07:46:23.896+0530"
   },
   {
     "key": "SCRUM-152",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP3-06 - See why a profile was recommended",
     "parent": "SCRUM-101",
     "labels": [
@@ -2003,12 +2003,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:33.958+0530"
+    "updated": "2026-12-01T07:46:24.604+0530"
   },
   {
     "key": "SCRUM-153",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP3-07 - Tune scoring weights",
     "parent": "SCRUM-106",
     "labels": [
@@ -2019,7 +2019,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:35.346+0530"
+    "updated": "2026-12-01T07:46:25.286+0530"
   },
   {
     "key": "SCRUM-154",
@@ -2404,5 +2404,2005 @@
     "priority": "Medium",
     "links": [],
     "updated": "2026-12-01T02:01:41.912+0530"
+  },
+  {
+    "key": "SCRUM-178",
+    "type": "Story",
+    "status": "Done",
+    "summary": "BL-01-01 - Publish the product vision and scope",
+    "parent": "SCRUM-5",
+    "labels": [
+      "backlog",
+      "epic-01",
+      "p0",
+      "product"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:11.020+0530"
+  },
+  {
+    "key": "SCRUM-179",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-01-02 - Agree stakeholders, roles and RACI",
+    "parent": "SCRUM-5",
+    "labels": [
+      "backlog",
+      "epic-01",
+      "p1",
+      "product"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:13.154+0530"
+  },
+  {
+    "key": "SCRUM-180",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-01-03 - Record budget, timeline and risk register",
+    "parent": "SCRUM-5",
+    "labels": [
+      "backlog",
+      "epic-01",
+      "p1",
+      "product"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:14.701+0530"
+  },
+  {
+    "key": "SCRUM-181",
+    "type": "Story",
+    "status": "Done",
+    "summary": "BL-02-01 - Write journey-phase requirements with acceptance criteria",
+    "parent": "SCRUM-91",
+    "labels": [
+      "backlog",
+      "epic-02",
+      "p0",
+      "product"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:16.251+0530"
+  },
+  {
+    "key": "SCRUM-182",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-02-02 - Resolve open business questions",
+    "parent": "SCRUM-91",
+    "labels": [
+      "backlog",
+      "epic-02",
+      "p0",
+      "product"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:17.963+0530"
+  },
+  {
+    "key": "SCRUM-183",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-02-03 - Define non-functional requirements",
+    "parent": "SCRUM-91",
+    "labels": [
+      "backlog",
+      "epic-02",
+      "p0",
+      "product"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:19.576+0530"
+  },
+  {
+    "key": "SCRUM-184",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-02-04 - Sign off requirements per phase",
+    "parent": "SCRUM-91",
+    "labels": [
+      "backlog",
+      "epic-02",
+      "p1",
+      "product"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:21.100+0530"
+  },
+  {
+    "key": "SCRUM-185",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-03-01 - Plan releases by journey phase",
+    "parent": "SCRUM-92",
+    "labels": [
+      "backlog",
+      "delivery",
+      "epic-03",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:22.708+0530"
+  },
+  {
+    "key": "SCRUM-186",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-03-02 - Add Code Review, UAT and Blocked statuses to the board",
+    "parent": "SCRUM-92",
+    "labels": [
+      "backlog",
+      "delivery",
+      "epic-03",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:24.177+0530"
+  },
+  {
+    "key": "SCRUM-187",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-03-03 - Agree Definition of Ready and Definition of Done",
+    "parent": "SCRUM-92",
+    "labels": [
+      "backlog",
+      "delivery",
+      "epic-03",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:25.656+0530"
+  },
+  {
+    "key": "SCRUM-188",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-03-04 - Set sprint cadence and capacity",
+    "parent": "SCRUM-92",
+    "labels": [
+      "backlog",
+      "delivery",
+      "epic-03",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:27.198+0530"
+  },
+  {
+    "key": "SCRUM-189",
+    "type": "Story",
+    "status": "Done",
+    "summary": "BL-04-01 - Document the modular monolith architecture",
+    "parent": "SCRUM-93",
+    "labels": [
+      "architecture",
+      "backlog",
+      "epic-04",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:28.833+0530"
+  },
+  {
+    "key": "SCRUM-190",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-04-02 - Record architecture decisions that differ from the blueprint",
+    "parent": "SCRUM-93",
+    "labels": [
+      "architecture",
+      "backlog",
+      "epic-04",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:30.364+0530"
+  },
+  {
+    "key": "SCRUM-191",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-04-03 - Design the API gateway / BFF layer",
+    "parent": "SCRUM-93",
+    "labels": [
+      "architecture",
+      "backlog",
+      "epic-04",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:31.712+0530"
+  },
+  {
+    "key": "SCRUM-192",
+    "type": "Story",
+    "status": "Done",
+    "summary": "BL-04-04 - Design integration sockets for external vendors",
+    "parent": "SCRUM-93",
+    "labels": [
+      "architecture",
+      "backlog",
+      "epic-04",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:33.234+0530"
+  },
+  {
+    "key": "SCRUM-193",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-04-05 - Design integration events and the outbox",
+    "parent": "SCRUM-93",
+    "labels": [
+      "architecture",
+      "backlog",
+      "epic-04",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:34.765+0530"
+  },
+  {
+    "key": "SCRUM-194",
+    "type": "Story",
+    "status": "Done",
+    "summary": "BL-05-01 - Model entities for the implemented bricks",
+    "parent": "SCRUM-94",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-05",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:36.393+0530"
+  },
+  {
+    "key": "SCRUM-195",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-05-02 - Model Interest, Shortlist and Chat entities",
+    "parent": "SCRUM-94",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-05",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:37.883+0530"
+  },
+  {
+    "key": "SCRUM-196",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-05-03 - Model Verification, Privacy & Safety and Notification entities",
+    "parent": "SCRUM-94",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-05",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:39.331+0530"
+  },
+  {
+    "key": "SCRUM-197",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-05-04 - Model Tenant, CRM, Payment, Admin and Reporting entities",
+    "parent": "SCRUM-94",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-05",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:41.100+0530"
+  },
+  {
+    "key": "SCRUM-198",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-05-05 - Publish the domain event catalogue and state machines",
+    "parent": "SCRUM-94",
+    "labels": [
+      "architecture",
+      "backlog",
+      "epic-05",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:42.526+0530"
+  },
+  {
+    "key": "SCRUM-199",
+    "type": "Story",
+    "status": "Done",
+    "summary": "BL-06-01 - Create schema-per-brick migrations",
+    "parent": "SCRUM-95",
+    "labels": [
+      "backlog",
+      "database",
+      "epic-06",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:44.058+0530"
+  },
+  {
+    "key": "SCRUM-200",
+    "type": "Story",
+    "status": "Done",
+    "summary": "BL-06-02 - Apply audit, soft-delete and tenant query filters",
+    "parent": "SCRUM-95",
+    "labels": [
+      "backlog",
+      "database",
+      "epic-06",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:45.575+0530"
+  },
+  {
+    "key": "SCRUM-201",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-06-03 - Index search and matching queries",
+    "parent": "SCRUM-95",
+    "labels": [
+      "backlog",
+      "database",
+      "epic-06",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:47.018+0530"
+  },
+  {
+    "key": "SCRUM-202",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-06-04 - Move reference data into master data tables",
+    "parent": "SCRUM-95",
+    "labels": [
+      "backlog",
+      "database",
+      "epic-06",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:48.381+0530"
+  },
+  {
+    "key": "SCRUM-203",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-06-05 - Define backup, restore and retention",
+    "parent": "SCRUM-95",
+    "labels": [
+      "backlog",
+      "database",
+      "epic-06",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:49.781+0530"
+  },
+  {
+    "key": "SCRUM-204",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-06-06 - Encrypt personal data at rest",
+    "parent": "SCRUM-95",
+    "labels": [
+      "backlog",
+      "database",
+      "epic-06",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:51.434+0530"
+  },
+  {
+    "key": "SCRUM-205",
+    "type": "Story",
+    "status": "Done",
+    "summary": "BL-07-01 - Build the premium design tokens",
+    "parent": "SCRUM-96",
+    "labels": [
+      "backlog",
+      "design",
+      "epic-07",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:53.067+0530"
+  },
+  {
+    "key": "SCRUM-206",
+    "type": "Story",
+    "status": "Done",
+    "summary": "BL-07-02 - Design screens for phases 1 to 3",
+    "parent": "SCRUM-96",
+    "labels": [
+      "backlog",
+      "design",
+      "epic-07",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:54.413+0530"
+  },
+  {
+    "key": "SCRUM-207",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-07-03 - Design screens for phases 4 to 6",
+    "parent": "SCRUM-96",
+    "labels": [
+      "backlog",
+      "design",
+      "epic-07",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:55.794+0530"
+  },
+  {
+    "key": "SCRUM-208",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-07-04 - Review accessibility",
+    "parent": "SCRUM-96",
+    "labels": [
+      "backlog",
+      "design",
+      "epic-07",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:57.335+0530"
+  },
+  {
+    "key": "SCRUM-209",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-07-05 - Polish native mobile UX",
+    "parent": "SCRUM-96",
+    "labels": [
+      "backlog",
+      "design",
+      "epic-07",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:56:58.944+0530"
+  },
+  {
+    "key": "SCRUM-210",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-08-01 - Add unit test projects for every brick",
+    "parent": "SCRUM-97",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-08",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:00.336+0530"
+  },
+  {
+    "key": "SCRUM-211",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-08-02 - Add API integration tests",
+    "parent": "SCRUM-97",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-08",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:01.742+0530"
+  },
+  {
+    "key": "SCRUM-212",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-08-03 - Store the native session securely",
+    "parent": "SCRUM-97",
+    "labels": [
+      "backlog",
+      "epic-08",
+      "frontend",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:03.282+0530"
+  },
+  {
+    "key": "SCRUM-213",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-08-04 - Add structured logging and tracing",
+    "parent": "SCRUM-97",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-08",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:04.733+0530"
+  },
+  {
+    "key": "SCRUM-214",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-08-05 - Expose health checks",
+    "parent": "SCRUM-97",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-08",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:06.137+0530"
+  },
+  {
+    "key": "SCRUM-215",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-09-01 - Refresh tokens and sign out everywhere",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-09",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:07.493+0530"
+  },
+  {
+    "key": "SCRUM-216",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-09-02 - Protect OTP from abuse",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-09",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:09.082+0530"
+  },
+  {
+    "key": "SCRUM-217",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-09-03 - Load signing keys from secret storage",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "devops",
+      "epic-09",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:10.477+0530"
+  },
+  {
+    "key": "SCRUM-218",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-09-04 - Authenticate the MCP server",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-09",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:11.824+0530"
+  },
+  {
+    "key": "SCRUM-219",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-09-05 - Manage staff accounts",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:13.240+0530"
+  },
+  {
+    "key": "SCRUM-220",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-10-01 - Resolve the tenant on every request",
+    "parent": "SCRUM-99",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-10",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:14.943+0530"
+  },
+  {
+    "key": "SCRUM-221",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-10-02 - Onboard a new bureau tenant",
+    "parent": "SCRUM-99",
+    "labels": [
+      "backlog",
+      "epic-10",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:16.445+0530"
+  },
+  {
+    "key": "SCRUM-222",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-10-03 - Manage branches",
+    "parent": "SCRUM-99",
+    "labels": [
+      "backlog",
+      "epic-10",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:17.967+0530"
+  },
+  {
+    "key": "SCRUM-223",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-10-04 - Configure features per tenant",
+    "parent": "SCRUM-99",
+    "labels": [
+      "backlog",
+      "epic-10",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:19.684+0530"
+  },
+  {
+    "key": "SCRUM-224",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-11-01 - Pause or hide my profile",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:21.087+0530"
+  },
+  {
+    "key": "SCRUM-225",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-11-02 - Delete my account and data",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:22.458+0530"
+  },
+  {
+    "key": "SCRUM-226",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-11-03 - Edit a member's profile as their matchmaker",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:24.076+0530"
+  },
+  {
+    "key": "SCRUM-227",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-11-04 - View a full profile",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:25.485+0530"
+  },
+  {
+    "key": "SCRUM-228",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-12-01 - Find a profile by its profile id",
+    "parent": "SCRUM-100",
+    "labels": [
+      "backlog",
+      "epic-12",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:26.828+0530"
+  },
+  {
+    "key": "SCRUM-229",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-12-02 - Sort and page search results",
+    "parent": "SCRUM-100",
+    "labels": [
+      "backlog",
+      "epic-12",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:28.681+0530"
+  },
+  {
+    "key": "SCRUM-230",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-12-03 - Cache search results in Redis",
+    "parent": "SCRUM-100",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-12",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:30.091+0530"
+  },
+  {
+    "key": "SCRUM-231",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-12-04 - Drive filter options from master data",
+    "parent": "SCRUM-100",
+    "labels": [
+      "backlog",
+      "epic-12",
+      "frontend",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:31.713+0530"
+  },
+  {
+    "key": "SCRUM-232",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-13-01 - Limit and prioritise recommendations by plan",
+    "parent": "SCRUM-101",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-13",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:33.086+0530"
+  },
+  {
+    "key": "SCRUM-233",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-13-02 - Score horoscopes with full guna milan",
+    "parent": "SCRUM-101",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-13",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:34.532+0530"
+  },
+  {
+    "key": "SCRUM-234",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-13-03 - Exclude blocked, paused and married members",
+    "parent": "SCRUM-101",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-13",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:35.943+0530"
+  },
+  {
+    "key": "SCRUM-235",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-13-04 - Recalculate matches on profile and preference events",
+    "parent": "SCRUM-101",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-13",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:37.340+0530"
+  },
+  {
+    "key": "SCRUM-236",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-13-05 - Notify members of new daily matches",
+    "parent": "SCRUM-101",
+    "labels": [
+      "backlog",
+      "epic-13",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:38.741+0530"
+  },
+  {
+    "key": "SCRUM-237",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-13-06 - Restrict overrides to the assigned matchmaker",
+    "parent": "SCRUM-101",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-13",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:40.206+0530"
+  },
+  {
+    "key": "SCRUM-238",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-14-01 - Store verification documents in Blob storage",
+    "parent": "SCRUM-102",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-14",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:41.749+0530"
+  },
+  {
+    "key": "SCRUM-239",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-14-02 - Verify identity with a KYC provider",
+    "parent": "SCRUM-102",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-14",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:43.336+0530"
+  },
+  {
+    "key": "SCRUM-240",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-14-03 - Moderate uploaded photos",
+    "parent": "SCRUM-102",
+    "labels": [
+      "backlog",
+      "epic-14",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:44.858+0530"
+  },
+  {
+    "key": "SCRUM-241",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-14-04 - Handle abuse reports in a moderation queue",
+    "parent": "SCRUM-102",
+    "labels": [
+      "backlog",
+      "epic-14",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:46.807+0530"
+  },
+  {
+    "key": "SCRUM-242",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-15-01 - Build the SignalR chat hub",
+    "parent": "SCRUM-103",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-15",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:48.459+0530"
+  },
+  {
+    "key": "SCRUM-243",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-15-02 - Persist messages with read receipts",
+    "parent": "SCRUM-103",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-15",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:49.870+0530"
+  },
+  {
+    "key": "SCRUM-244",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-15-03 - Send email notifications",
+    "parent": "SCRUM-103",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-15",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:51.322+0530"
+  },
+  {
+    "key": "SCRUM-245",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-15-04 - Send OTP and alerts by SMS",
+    "parent": "SCRUM-103",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-15",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:52.720+0530"
+  },
+  {
+    "key": "SCRUM-246",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-15-05 - Send WhatsApp notifications",
+    "parent": "SCRUM-103",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-15",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:54.294+0530"
+  },
+  {
+    "key": "SCRUM-247",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-15-06 - Send push notifications",
+    "parent": "SCRUM-103",
+    "labels": [
+      "backlog",
+      "epic-15",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:55.675+0530"
+  },
+  {
+    "key": "SCRUM-248",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-15-07 - Choose my notification preferences",
+    "parent": "SCRUM-103",
+    "labels": [
+      "backlog",
+      "epic-15",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:57.068+0530"
+  },
+  {
+    "key": "SCRUM-249",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-15-08 - Show an in-app notification inbox",
+    "parent": "SCRUM-103",
+    "labels": [
+      "backlog",
+      "epic-15",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:57:59.020+0530"
+  },
+  {
+    "key": "SCRUM-250",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-16-01 - Capture and track leads",
+    "parent": "SCRUM-104",
+    "labels": [
+      "backlog",
+      "epic-16",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:00.351+0530"
+  },
+  {
+    "key": "SCRUM-251",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-16-02 - Plan follow-ups and reminders",
+    "parent": "SCRUM-104",
+    "labels": [
+      "backlog",
+      "epic-16",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:01.940+0530"
+  },
+  {
+    "key": "SCRUM-252",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-16-03 - Keep a notes timeline per member",
+    "parent": "SCRUM-104",
+    "labels": [
+      "backlog",
+      "epic-16",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:03.424+0530"
+  },
+  {
+    "key": "SCRUM-253",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-16-04 - Reassign a member to another matchmaker",
+    "parent": "SCRUM-104",
+    "labels": [
+      "backlog",
+      "epic-16",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:04.844+0530"
+  },
+  {
+    "key": "SCRUM-254",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-16-05 - Show matchmaker performance",
+    "parent": "SCRUM-104",
+    "labels": [
+      "backlog",
+      "epic-16",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:06.691+0530"
+  },
+  {
+    "key": "SCRUM-255",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-17-01 - Accept international payments with Stripe",
+    "parent": "SCRUM-105",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-17",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:08.104+0530"
+  },
+  {
+    "key": "SCRUM-256",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-17-02 - Process payment webhooks idempotently",
+    "parent": "SCRUM-105",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-17",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:09.545+0530"
+  },
+  {
+    "key": "SCRUM-257",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-17-03 - Issue GST invoices",
+    "parent": "SCRUM-105",
+    "labels": [
+      "backlog",
+      "epic-17",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:11.245+0530"
+  },
+  {
+    "key": "SCRUM-258",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-17-04 - Handle renewals and expiry",
+    "parent": "SCRUM-105",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-17",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:12.651+0530"
+  },
+  {
+    "key": "SCRUM-259",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-17-05 - Refund and cancel a subscription",
+    "parent": "SCRUM-105",
+    "labels": [
+      "backlog",
+      "epic-17",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:14.432+0530"
+  },
+  {
+    "key": "SCRUM-260",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-17-06 - Offer coupons and discounts",
+    "parent": "SCRUM-105",
+    "labels": [
+      "backlog",
+      "epic-17",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:15.857+0530"
+  },
+  {
+    "key": "SCRUM-261",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-01 - Manage master data",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:17.228+0530"
+  },
+  {
+    "key": "SCRUM-262",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-02 - Edit plans and feature gates",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:19.221+0530"
+  },
+  {
+    "key": "SCRUM-263",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-03 - Configure portal settings",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:20.769+0530"
+  },
+  {
+    "key": "SCRUM-264",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-04 - View platform dashboards",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:22.188+0530"
+  },
+  {
+    "key": "SCRUM-265",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-05 - Browse the audit log",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:23.674+0530"
+  },
+  {
+    "key": "SCRUM-266",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-06 - Export data to CSV",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:25.276+0530"
+  },
+  {
+    "key": "SCRUM-267",
+    "type": "Story",
+    "status": "Done",
+    "summary": "BL-19-01 - Build the responsive navigation shell",
+    "parent": "SCRUM-107",
+    "labels": [
+      "backlog",
+      "epic-19",
+      "frontend",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:26.634+0530"
+  },
+  {
+    "key": "SCRUM-268",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-19-02 - Ship native Android and iOS builds",
+    "parent": "SCRUM-107",
+    "labels": [
+      "backlog",
+      "epic-19",
+      "frontend",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:28.400+0530"
+  },
+  {
+    "key": "SCRUM-269",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-19-03 - Handle offline and error states",
+    "parent": "SCRUM-107",
+    "labels": [
+      "backlog",
+      "epic-19",
+      "frontend",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:29.826+0530"
+  },
+  {
+    "key": "SCRUM-270",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-19-04 - Translate the portals",
+    "parent": "SCRUM-107",
+    "labels": [
+      "backlog",
+      "epic-19",
+      "frontend",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:31.219+0530"
+  },
+  {
+    "key": "SCRUM-271",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-19-05 - Wire the Metadata Portal placeholder screens",
+    "parent": "SCRUM-107",
+    "labels": [
+      "backlog",
+      "epic-19",
+      "frontend",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:32.654+0530"
+  },
+  {
+    "key": "SCRUM-272",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-20-01 - Plug Redis into the cache socket",
+    "parent": "SCRUM-108",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-20",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:34.236+0530"
+  },
+  {
+    "key": "SCRUM-273",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-20-02 - Plug Hangfire into the job socket",
+    "parent": "SCRUM-108",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-20",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:35.812+0530"
+  },
+  {
+    "key": "SCRUM-274",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-20-03 - Plug Azure Blob Storage into the file socket",
+    "parent": "SCRUM-108",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-20",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:37.089+0530"
+  },
+  {
+    "key": "SCRUM-275",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-20-04 - Plug Razorpay into the payment socket",
+    "parent": "SCRUM-108",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-20",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:38.504+0530"
+  },
+  {
+    "key": "SCRUM-276",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-20-05 - Deliver integration events between bricks",
+    "parent": "SCRUM-108",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-20",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:39.818+0530"
+  },
+  {
+    "key": "SCRUM-277",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-20-06 - Add the API gateway with tenant resolution and rate limits",
+    "parent": "SCRUM-108",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-20",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:41.249+0530"
+  },
+  {
+    "key": "SCRUM-278",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-20-07 - Test the full journey end to end",
+    "parent": "SCRUM-108",
+    "labels": [
+      "backlog",
+      "epic-20",
+      "p0",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:42.791+0530"
+  },
+  {
+    "key": "SCRUM-279",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-21-01 - Write the test strategy and regression suite",
+    "parent": "SCRUM-109",
+    "labels": [
+      "backlog",
+      "epic-21",
+      "p0",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:44.185+0530"
+  },
+  {
+    "key": "SCRUM-280",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-21-02 - Run security testing",
+    "parent": "SCRUM-109",
+    "labels": [
+      "backlog",
+      "epic-21",
+      "p0",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:45.736+0530"
+  },
+  {
+    "key": "SCRUM-281",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-21-03 - Load test search, matching and chat",
+    "parent": "SCRUM-109",
+    "labels": [
+      "backlog",
+      "epic-21",
+      "p1",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:47.106+0530"
+  },
+  {
+    "key": "SCRUM-282",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-21-04 - Check privacy compliance",
+    "parent": "SCRUM-109",
+    "labels": [
+      "backlog",
+      "epic-21",
+      "p0",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:48.987+0530"
+  },
+  {
+    "key": "SCRUM-283",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-22-01 - Write UAT scripts per journey phase",
+    "parent": "SCRUM-110",
+    "labels": [
+      "backlog",
+      "epic-22",
+      "p0",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:50.576+0530"
+  },
+  {
+    "key": "SCRUM-284",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-22-02 - Pilot with Sri Lakshmi Marriage Bureau branches",
+    "parent": "SCRUM-110",
+    "labels": [
+      "backlog",
+      "epic-22",
+      "p0",
+      "product"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:52.266+0530"
+  },
+  {
+    "key": "SCRUM-285",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-22-03 - Triage UAT defects and sign off",
+    "parent": "SCRUM-110",
+    "labels": [
+      "backlog",
+      "epic-22",
+      "p0",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:53.637+0530"
+  },
+  {
+    "key": "SCRUM-286",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-23-01 - Build a CI pipeline",
+    "parent": "SCRUM-111",
+    "labels": [
+      "backlog",
+      "devops",
+      "epic-23",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:55.375+0530"
+  },
+  {
+    "key": "SCRUM-287",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-23-02 - Provision Azure infrastructure as code",
+    "parent": "SCRUM-111",
+    "labels": [
+      "backlog",
+      "devops",
+      "epic-23",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:57.259+0530"
+  },
+  {
+    "key": "SCRUM-288",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-23-03 - Deploy continuously with migrations",
+    "parent": "SCRUM-111",
+    "labels": [
+      "backlog",
+      "devops",
+      "epic-23",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:58:58.722+0530"
+  },
+  {
+    "key": "SCRUM-289",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-23-04 - Keep secrets in Key Vault",
+    "parent": "SCRUM-111",
+    "labels": [
+      "backlog",
+      "devops",
+      "epic-23",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:00.182+0530"
+  },
+  {
+    "key": "SCRUM-290",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-23-05 - Monitor and alert",
+    "parent": "SCRUM-111",
+    "labels": [
+      "backlog",
+      "devops",
+      "epic-23",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:02.035+0530"
+  },
+  {
+    "key": "SCRUM-291",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-24-01 - Complete the production readiness checklist",
+    "parent": "SCRUM-112",
+    "labels": [
+      "backlog",
+      "devops",
+      "epic-24",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:03.611+0530"
+  },
+  {
+    "key": "SCRUM-292",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-24-02 - Migrate existing bureau members",
+    "parent": "SCRUM-112",
+    "labels": [
+      "backlog",
+      "database",
+      "epic-24",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:04.973+0530"
+  },
+  {
+    "key": "SCRUM-293",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-24-03 - Plan launch and rollback",
+    "parent": "SCRUM-112",
+    "labels": [
+      "backlog",
+      "devops",
+      "epic-24",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:07.894+0530"
+  },
+  {
+    "key": "SCRUM-294",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-24-04 - Publish the apps to the stores",
+    "parent": "SCRUM-112",
+    "labels": [
+      "backlog",
+      "epic-24",
+      "frontend",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:09.324+0530"
+  },
+  {
+    "key": "SCRUM-295",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-25-01 - Run hypercare support",
+    "parent": "SCRUM-113",
+    "labels": [
+      "backlog",
+      "delivery",
+      "epic-25",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:10.888+0530"
+  },
+  {
+    "key": "SCRUM-296",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-25-02 - Set up hotfix process",
+    "parent": "SCRUM-113",
+    "labels": [
+      "backlog",
+      "devops",
+      "epic-25",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:12.776+0530"
+  },
+  {
+    "key": "SCRUM-297",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-25-03 - Review post-launch KPIs",
+    "parent": "SCRUM-113",
+    "labels": [
+      "backlog",
+      "epic-25",
+      "p1",
+      "product"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:14.380+0530"
+  },
+  {
+    "key": "SCRUM-298",
+    "type": "Story",
+    "status": "Done",
+    "summary": "BL-26-01 - Document the repository for developers",
+    "parent": "SCRUM-114",
+    "labels": [
+      "backlog",
+      "documentation",
+      "epic-26",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:15.910+0530"
+  },
+  {
+    "key": "SCRUM-299",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-26-02 - Publish API and MCP documentation",
+    "parent": "SCRUM-114",
+    "labels": [
+      "backlog",
+      "documentation",
+      "epic-26",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:17.511+0530"
+  },
+  {
+    "key": "SCRUM-300",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-26-03 - Write user guides",
+    "parent": "SCRUM-114",
+    "labels": [
+      "backlog",
+      "documentation",
+      "epic-26",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:18.966+0530"
+  },
+  {
+    "key": "SCRUM-301",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-26-04 - Write the operations runbook",
+    "parent": "SCRUM-114",
+    "labels": [
+      "backlog",
+      "documentation",
+      "epic-26",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:20.375+0530"
+  },
+  {
+    "key": "SCRUM-302",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-26-05 - Hand over knowledge to the support team",
+    "parent": "SCRUM-114",
+    "labels": [
+      "backlog",
+      "documentation",
+      "epic-26",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T07:59:22.100+0530"
   }
 ]

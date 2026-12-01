@@ -1,6 +1,6 @@
 # Planning Business Model flow PHASE: 1
 
-> Confluence page 1278137, version 1, pulled 2026-11-30T18:15:53.406Z
+> Confluence page 1278137, version 1, pulled 2026-12-01T02:30:56.432Z
 
 https://chatgpt.com/s/t_6ac27df14e708191928390fe444d88b1
 
