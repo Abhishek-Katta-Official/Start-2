@@ -1,46 +1,35 @@
 import type { Session } from '../types/Session';
+import { refreshTokenStorage } from './refreshTokenStorage';
 
-const storageKey = 'matrimony.session';
+const legacyStorageKey = 'matrimony.session';
 const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((listener) => listener());
 
-function readStoredSession(): Session | null {
-  try {
-    const raw = globalThis.localStorage?.getItem(storageKey);
-    if (!raw) {
-      return null;
-    }
-    const session = JSON.parse(raw) as Session;
-    return Date.parse(session.expiresOn) > Date.now() ? session : null;
-  } catch {
-    return null;
-  }
+let current: Session | null = null;
+let isRestoring = true;
+
+try {
+  globalThis.localStorage?.removeItem(legacyStorageKey);
+} catch {
+  isRestoring = true;
 }
-
-function writeStoredSession(session: Session | null) {
-  try {
-    if (session) {
-      globalThis.localStorage?.setItem(storageKey, JSON.stringify(session));
-    } else {
-      globalThis.localStorage?.removeItem(storageKey);
-    }
-  } catch {
-    return;
-  }
-}
-
-let current: Session | null = readStoredSession();
 
 export const sessionStore = {
   read: (): Session | null => current,
+  readIsRestoring: (): boolean => isRestoring,
   save: (session: Session) => {
     current = session;
-    writeStoredSession(session);
-    listeners.forEach((listener) => listener());
+    void refreshTokenStorage.write(session.refreshToken ?? null).catch(() => undefined);
+    notify();
   },
   clear: () => {
     current = null;
-    writeStoredSession(null);
-    listeners.forEach((listener) => listener());
+    void refreshTokenStorage.write(null).catch(() => undefined);
+    notify();
+  },
+  markRestored: () => {
+    isRestoring = false;
+    notify();
   },
   subscribe: (listener: () => void) => {
     listeners.add(listener);

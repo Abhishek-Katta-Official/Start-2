@@ -1,21 +1,30 @@
-import { ActionRow, Notice, SettingsPanel, describeError } from '@matrimony/ui';
-import { configurationFooterActions } from '../../helpers/configurationFooterActions';
+import { useState } from 'react';
+import { ActivityIndicator } from 'react-native';
+import { colors } from '@matrimony/config';
+import { FormCard, Notice, SegmentedTabs, describeError } from '@matrimony/ui';
+import { userDetailTabs } from '../../constants/userTabs';
+import { describeUser } from '../../helpers/describeUser';
+import { useUserDetails } from '../../hooks/useUserDetails';
 import type { UserDetailPanelProps } from '../../types/UserDetailPanelProps';
-import { buildUserRows } from './buildUserRows';
+import { AccessTab } from './AccessTab';
+import { HistoryTab } from './HistoryTab';
+import { OverviewTab } from './OverviewTab';
+import { RolesTab } from './RolesTab';
+import { SessionsTab } from './SessionsTab';
 
-export function UserDetailPanel({ view }: UserDetailPanelProps) {
-  const user = view.selected;
-  return !user ? (
-    <SettingsPanel title="Selected user" subtitle="Choose a user in the list to manage their role, sign-in and preference profile." rows={[]} />
+const tabComponents = { Overview: OverviewTab, Roles: RolesTab, Access: AccessTab, Sessions: SessionsTab, History: HistoryTab } as const;
+
+export function UserDetailPanel({ userId }: UserDetailPanelProps) {
+  const view = useUserDetails(userId);
+  const [tab, setTab] = useState<string>(userDetailTabs[0]);
+  const TabContent = tabComponents[tab as keyof typeof tabComponents];
+  return !view.details.data ? (
+    <ActivityIndicator color={colors.primary} />
   ) : (
-    <>
-      {view.administration.error && <Notice tone="danger" title={describeError(view.administration.error) ?? ''} />}
-      <SettingsPanel
-        title={`Selected: ${view.directory.names.get(user.id) ?? user.phoneNumber}`}
-        subtitle={`${user.phoneNumber} · last sign-in ${user.lastSignInOn ? new Date(user.lastSignInOn).toLocaleString() : 'never'}`}
-        rows={buildUserRows(view, user)}
-        footer={<ActionRow actions={configurationFooterActions(view.allocations).slice(1, 2).map((action) => ({ ...action, label: 'Publish allocations' }))} />}
-      />
-    </>
+    <FormCard title={describeUser(view.details.data.summary)} subtitle={`${view.details.data.summary.role} · ${view.details.data.summary.status}`}>
+      {view.change.error && <Notice tone="danger" title={describeError(view.change.error) ?? ''} />}
+      <SegmentedTabs tabs={userDetailTabs} active={tab} onChange={setTab} />
+      <TabContent user={view.details.data} view={view} />
+    </FormCard>
   );
 }

@@ -1,4 +1,5 @@
 import { sessionStore } from '../session/sessionStore';
+import { platformHeaders } from './platformHeaders';
 
 export function buildRequestHeaders(init?: RequestInit): HeadersInit {
   const accessToken = sessionStore.read()?.accessToken;
@@ -6,6 +7,7 @@ export function buildRequestHeaders(init?: RequestInit): HeadersInit {
     Accept: 'application/json',
     ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
     ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    ...platformHeaders(),
     ...init?.headers,
   };
 }

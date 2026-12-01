@@ -1,0 +1,34 @@
+using Matrimony.Identity.Domain.Enums;
+using static Matrimony.Identity.Domain.Catalogue.PermissionCodes;
+
+namespace Matrimony.Identity.Domain.Catalogue;
+
+public static class RoleCatalogue
+{
+    public const string PlatformSuperAdmin = "PLATFORM_SUPER_ADMIN";
+    public const string PlatformSupport = "PLATFORM_SUPPORT";
+    public const string TenantAdmin = "TENANT_ADMIN";
+    public const string BranchAdmin = "BRANCH_ADMIN";
+    public const string Matchmaker = "MATCHMAKER";
+    public const string BranchStaff = "BRANCH_STAFF";
+    public const string Member = "MEMBER";
+
+    private static readonly string[] Self = [SessionViewSelf, SessionRevokeSelf];
+
+    private static readonly string[] MemberWork = ["MEMBER.PROFILE.VIEW", "MEMBER.PROFILE.UPDATE", "MEMBER.RECORD.REGISTER"];
+
+    private static readonly string[] Matchmaking = ["PROFILE.REVIEW.APPROVE", "MATCHING.RECOMMENDATION.VIEW", "MATCHING.OVERRIDE.MANAGE", "INTEREST.ONBEHALF.SEND", "CRM.FOLLOWUP.CREATE", "CRM.NOTE.CREATE"];
+
+    private static readonly string[] UserAdministration = [UserView, UserCreate, UserUpdate, UserUnlock, RoleView, RoleAssign, PermissionView, SessionViewAny];
+
+    public static readonly IReadOnlyList<RoleDefinition> All =
+    [
+        new(PlatformSuperAdmin, "Platform super admin", "Full control of the platform.", RoleScope.Platform, PermissionCatalogue.All.Select(permission => permission.Code).ToList()),
+        new(PlatformSupport, "Platform support", "Helps members with sign-in and account problems.", RoleScope.Platform, [.. Self, UserView, UserUnlock, SessionViewAny, SessionRevokeAny, PermissionView, "MEMBER.PROFILE.VIEW"]),
+        new(TenantAdmin, "Tenant administrator", "Runs a bureau and its branches.", RoleScope.Tenant, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, UserSuspend, UserReactivate, SessionRevokeAny, TenantAccessManage, "MEMBER.HISTORY.REVERT", "ADMIN.BACKOFFICE.DECIDE", "TENANT.CONFIGURATION.UPDATE"]),
+        new(BranchAdmin, "Branch administrator", "Runs a branch and its staff.", RoleScope.Branch, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, "MEMBER.HISTORY.REVERT"]),
+        new(Matchmaker, "Matchmaker", "Works with assisted members of a branch.", RoleScope.Branch, [.. Self, .. MemberWork, .. Matchmaking]),
+        new(BranchStaff, "Branch staff", "Enters member data at a branch.", RoleScope.Branch, [.. Self, .. MemberWork]),
+        new(Member, "Member", "A person looking for a life partner.", RoleScope.User, [.. Self]),
+    ];
+}

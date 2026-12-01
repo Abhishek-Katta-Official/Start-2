@@ -1,6 +1,6 @@
 # Phase 1: Onboarding
 
-> Confluence page 14417965, version 1, pulled 2026-12-01T02:53:01.201Z
+> Confluence page 14417965, version 2, pulled 2026-12-01T16:55:19.652Z
 
 From guest to a verified, published profile
 

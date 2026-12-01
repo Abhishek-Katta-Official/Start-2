@@ -8,11 +8,11 @@ using Microsoft.IdentityModel.JsonWebTokens;
 
 namespace Matrimony.Identity.BusinessLogicServices.Services;
 
-public sealed class AccessTokenIssuer(IOptions<JwtOptions> options, TimeProvider timeProvider) : IAccessTokenIssuer
+public sealed class AccessTokenIssuer(IOptions<JwtOptions> options, IOptions<IdentityPolicyOptions> policy, TimeProvider timeProvider) : IAccessTokenIssuer
 {
-    public AccessToken Issue(UserAccount user)
+    public AccessToken Issue(UserAccount user, Guid sessionId)
     {
-        var descriptor = TokenDescriptorFactory.Create(user, options.Value, timeProvider.GetUtcNow());
+        var descriptor = TokenDescriptorFactory.Create(user, sessionId, options.Value, policy.Value.AccessTokenMinutes, timeProvider.GetUtcNow());
         return new AccessToken(new JsonWebTokenHandler().CreateToken(descriptor), new DateTimeOffset(descriptor.Expires!.Value));
     }
 }

@@ -7,21 +7,22 @@ namespace Matrimony.Identity.BusinessLogicServices.Helpers;
 
 public static class TokenDescriptorFactory
 {
-    public static SecurityTokenDescriptor Create(UserAccount user, JwtOptions options, DateTimeOffset now) => new()
+    public static SecurityTokenDescriptor Create(UserAccount user, Guid sessionId, JwtOptions options, int lifetimeMinutes, DateTimeOffset now) => new()
     {
         Issuer = options.Issuer,
         Audience = options.Audience,
         IssuedAt = now.UtcDateTime,
         NotBefore = now.UtcDateTime,
-        Expires = now.AddMinutes(options.LifetimeMinutes).UtcDateTime,
-        Claims = CreateClaims(user),
+        Expires = now.AddMinutes(lifetimeMinutes).UtcDateTime,
+        Claims = CreateClaims(user, sessionId),
         SigningCredentials = options.CreateSigningCredentials(),
     };
 
-    private static Dictionary<string, object> CreateClaims(UserAccount user) => new()
+    private static Dictionary<string, object> CreateClaims(UserAccount user, Guid sessionId) => new()
     {
         [ClaimsPrincipalReader.UserIdClaim] = user.Id.ToString(),
         [ClaimsPrincipalReader.RoleClaim] = user.Role.ToString(),
-        [ClaimsPrincipalReader.PhoneClaim] = user.PhoneNumber,
+        [ClaimsPrincipalReader.PhoneClaim] = user.PhoneNumber ?? string.Empty,
+        [ClaimsPrincipalReader.SessionClaim] = sessionId.ToString(),
     };
 }

@@ -1,17 +1,16 @@
 using Matrimony.Identity.Domain.Entities;
-using Matrimony.Identity.Domain.Repositories;
+using Matrimony.Identity.Domain.Enums;
+using Matrimony.Identity.Domain.Values;
 
 namespace Matrimony.Identity.BusinessLogicServices.Helpers;
 
-public sealed class UserAccountRegistrar(IUserAccountRepository users)
+public sealed class UserAccountRegistrar(UserLookup lookup, AccountRegistrar registrar)
 {
-    public async Task<(UserAccount User, bool IsNewUser)> SignInAsync(string phoneNumber, DateTimeOffset now, CancellationToken cancellationToken)
+    public async Task<(UserAccount User, bool IsNewUser)> FindOrRegisterByPhoneAsync(string phoneNumber, CancellationToken cancellationToken)
     {
-        var existing = await users.FindByPhoneAsync(phoneNumber, cancellationToken);
-        var user = existing ?? users.Add(UserAccount.Register(phoneNumber));
-        user.EnsureCanSignIn();
-        user.RecordSignIn(now);
-        await users.SaveChangesAsync(cancellationToken);
-        return (user, existing is null);
+        var (existing, _) = await lookup.FindByContactAsync(new NormalizedContact(ContactType.Phone, phoneNumber), cancellationToken);
+        return existing is not null
+            ? (existing, false)
+            : (await registrar.CreateVerifiedAsync(new NormalizedContact(ContactType.Phone, phoneNumber), null, cancellationToken), true);
     }
 }

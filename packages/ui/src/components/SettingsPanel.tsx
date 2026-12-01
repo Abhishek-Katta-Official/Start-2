@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
   heading: { gap: spacing.xxs, paddingHorizontal: spacing.lg, paddingVertical: spacing.md },
   title: { ...typography.title, color: colors.primaryDark },
   row: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, borderTopWidth: 1, borderTopColor: colors.border },
-  rowStacked: { flexDirection: 'column', alignItems: 'stretch' },
+  rowStacked: { flexDirection: 'column', alignItems: 'stretch', flexWrap: 'nowrap' },
   copy: { flex: 1, minWidth: 180, gap: spacing.xxs },
   copyStacked: { flex: 0, minWidth: 0 },
   label: { ...typography.bodyStrong, color: colors.text },

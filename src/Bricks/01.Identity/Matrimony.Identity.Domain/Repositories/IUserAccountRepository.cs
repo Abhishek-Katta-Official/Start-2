@@ -1,4 +1,5 @@
 using Matrimony.Identity.Domain.Entities;
+using Matrimony.Identity.Domain.Queries;
 
 namespace Matrimony.Identity.Domain.Repositories;
 
@@ -11,6 +12,8 @@ public interface IUserAccountRepository
     Task<UserAccount?> FindByPhoneAsync(string phoneNumber, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<UserAccount>> ListAsync(CancellationToken cancellationToken);
+
+    Task<UserSearchResult> SearchAsync(UserSearchCriteria criteria, CancellationToken cancellationToken);
 
     Task SaveChangesAsync(CancellationToken cancellationToken);
 }

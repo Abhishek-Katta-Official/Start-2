@@ -7,10 +7,10 @@ using Matrimony.Identity.DTOs.Responses;
 
 namespace Matrimony.Identity.BusinessLogicServices.Services;
 
-public sealed class UserAccountService(IUserAccountRepository repository) : IUserAccountService
+public sealed class UserAccountService(IUserAccountRepository repository, UserAccountRegistrar registrar, CredentialLookup credentials, IIdentityUnitOfWork unitOfWork) : IUserAccountService
 {
     public async Task<CurrentUserResponse?> FindCurrentAsync(Guid userId, CancellationToken cancellationToken) =>
-        (await repository.FindAsync(userId, cancellationToken))?.MapToCurrentUser();
+        (await repository.FindAsync(userId, cancellationToken))?.MapToCurrentUser(await credentials.HasPasswordAsync(userId, cancellationToken));
 
     public async Task<UserAccountResponse?> FindAsync(Guid id, CancellationToken cancellationToken) =>
         (await repository.FindAsync(id, cancellationToken))?.MapToResponse();
@@ -18,8 +18,13 @@ public sealed class UserAccountService(IUserAccountRepository repository) : IUse
     public async Task<IReadOnlyList<UserAccountResponse>> ListAsync(CancellationToken cancellationToken) =>
         (await repository.ListAsync(cancellationToken)).Select(user => user.MapToResponse()).ToList();
 
-    public async Task<RegisteredUserResponse> RegisterAsync(RegisterUserRequest request, CancellationToken cancellationToken) =>
-        (await repository.FindOrRegisterAsync(PhoneNumberNormalizer.Normalize(request.PhoneNumber), cancellationToken)).MapToRegistered();
+    public async Task<RegisteredUserResponse> RegisterAsync(RegisterUserRequest request, CancellationToken cancellationToken)
+    {
+        var (user, isNewUser) = await registrar.FindOrRegisterByPhoneAsync(PhoneNumberNormalizer.Normalize(request.PhoneNumber), cancellationToken);
+        user.ChangeDisplayName(isNewUser ? request.DisplayName : user.DisplayName);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return (user, !isNewUser).MapToRegistered();
+    }
 
     public async Task<UserAccountStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken) =>
         (await repository.ListAsync(cancellationToken)).MapToStatistics().MapToResponse();

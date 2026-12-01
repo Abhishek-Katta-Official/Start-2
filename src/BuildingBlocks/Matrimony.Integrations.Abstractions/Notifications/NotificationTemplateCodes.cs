@@ -4,6 +4,12 @@ public static class NotificationTemplateCodes
 {
     public const string SignInOtp = "identity.otp";
 
+    public const string ContactVerification = "identity.contact_verification";
+
+    public const string PasswordReset = "identity.password_reset";
+
+    public const string PasswordChanged = "identity.password_changed";
+
     public const string ProfilePublished = "profile.published";
 
     public const string ProfileRejected = "profile.rejected";

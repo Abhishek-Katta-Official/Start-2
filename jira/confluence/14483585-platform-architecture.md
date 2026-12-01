@@ -1,6 +1,6 @@
 # Platform Architecture
 
-> Confluence page 14483585, version 1, pulled 2026-12-01T02:53:07.244Z
+> Confluence page 14483585, version 2, pulled 2026-12-01T16:55:25.822Z
 
 Premium Matrimony + Marriage Bureau Platform: .NET 10 + EF Core 10 (SQL Server) + Expo (React / React Native).
 

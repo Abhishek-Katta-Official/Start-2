@@ -27,7 +27,7 @@ public static class PreferencesEndpoints
         group.MapGet("/", (IPartnerPreferenceService service, CancellationToken cancellationToken) =>
             service.ListAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
         group.MapGet("/statistics", (IPartnerPreferenceService service, CancellationToken cancellationToken) => service.CalculateStatisticsAsync(cancellationToken).ToOkAsync());
-        var member = group.MapGroup("/members/{memberUserId:guid}").RequireAuthorization(AuthorizationPolicies.Staff);
+        var member = group.MapGroup("/members/{memberUserId:guid}").RequireAuthorization(AuthorizationPolicies.Permission("MEMBER.PROFILE.UPDATE"));
         member.MapGet("/", (Guid memberUserId, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
             service.FindMineAsync(memberUserId, cancellationToken).ToOkOrNotFoundAsync());
         member.MapPut("/", (Guid memberUserId, PartnerPreferenceRequest request, IPartnerPreferenceService service, CancellationToken cancellationToken) =>

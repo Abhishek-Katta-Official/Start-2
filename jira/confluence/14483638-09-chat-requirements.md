@@ -1,6 +1,6 @@
 # 09 Chat - Requirements
 
-> Confluence page 14483638, version 1, pulled 2026-12-01T02:53:08.030Z
+> Confluence page 14483638, version 2, pulled 2026-12-01T16:55:26.669Z
 
 **Brick:** 09.Chat (Engagement)
 

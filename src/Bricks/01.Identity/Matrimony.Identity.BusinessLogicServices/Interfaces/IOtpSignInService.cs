@@ -7,5 +7,5 @@ public interface IOtpSignInService
 {
     Task<OtpChallengeResponse> RequestAsync(RequestOtpRequest request, CancellationToken cancellationToken);
 
-    Task<SessionResponse> VerifyAsync(VerifyOtpRequest request, CancellationToken cancellationToken);
+    Task<SessionResponse> VerifyAsync(VerifyOtpRequest request, ClientDevice device, CancellationToken cancellationToken);
 }

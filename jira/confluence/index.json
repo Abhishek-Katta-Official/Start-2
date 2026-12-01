@@ -66,7 +66,7 @@
     "id": "14286849",
     "title": "Project Backlog & Gap Analysis",
     "parentId": "196701",
-    "version": 2,
+    "version": 7,
     "fileName": "14286849-project-backlog-gap-analysis.md"
   },
   {
@@ -94,21 +94,21 @@
     "id": "14319684",
     "title": "Phase 3: Match Engine & Recommendations",
     "parentId": "14352532",
-    "version": 1,
+    "version": 2,
     "fileName": "14319684-phase-3-match-engine-recommendations.md"
   },
   {
     "id": "14319718",
     "title": "08 Shortlist - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14319718-08-shortlist-requirements.md"
   },
   {
     "id": "14319744",
     "title": "15 Payment - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14319744-15-payment-requirements.md"
   },
   {
@@ -122,7 +122,7 @@
     "id": "14352409",
     "title": "Backlog EPIC-15: Communication",
     "parentId": "14286849",
-    "version": 2,
+    "version": 3,
     "fileName": "14352409-backlog-epic-15-communication.md"
   },
   {
@@ -143,14 +143,14 @@
     "id": "14352532",
     "title": "Platform Requirements",
     "parentId": "196701",
-    "version": 1,
+    "version": 2,
     "fileName": "14352532-platform-requirements.md"
   },
   {
     "id": "14352553",
     "title": "17 Privacy & Safety - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14352553-17-privacy-safety-requirements.md"
   },
   {
@@ -178,22 +178,29 @@
     "id": "14385223",
     "title": "Backlog Public Portal",
     "parentId": "14286849",
-    "version": 2,
+    "version": 4,
     "fileName": "14385223-backlog-public-portal.md"
   },
   {
     "id": "14385264",
     "title": "Brick Requirements",
     "parentId": "14352532",
-    "version": 1,
+    "version": 2,
     "fileName": "14385264-brick-requirements.md"
   },
   {
     "id": "14385284",
     "title": "16 Verification - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14385284-16-verification-requirements.md"
+  },
+  {
+    "id": "14385348",
+    "title": "Identity brick",
+    "parentId": "196701",
+    "version": 1,
+    "fileName": "14385348-identity-brick.md"
   },
   {
     "id": "14417921",
@@ -206,35 +213,35 @@
     "id": "14417943",
     "title": "Backlog EPIC-07: UX/UI Design",
     "parentId": "14286849",
-    "version": 2,
+    "version": 5,
     "fileName": "14417943-backlog-epic-07-ux-ui-design.md"
   },
   {
     "id": "14417965",
     "title": "Phase 1: Onboarding",
     "parentId": "14352532",
-    "version": 1,
+    "version": 2,
     "fileName": "14417965-phase-1-onboarding.md"
   },
   {
     "id": "14418013",
     "title": "10 Tenant - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14418013-10-tenant-requirements.md"
   },
   {
     "id": "14418040",
     "title": "19 Administration - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14418040-19-administration-requirements.md"
   },
   {
     "id": "14418068",
     "title": "20 Reporting & Analytics - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14418068-20-reporting-analytics-requirements.md"
   },
   {
@@ -269,21 +276,21 @@
     "id": "14450813",
     "title": "06 Matching Engine - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14450813-06-matching-engine-requirements.md"
   },
   {
     "id": "14450842",
     "title": "11 Branch - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14450842-11-branch-requirements.md"
   },
   {
     "id": "14483457",
     "title": "Backlog EPIC-09: Authentication & Authorization",
     "parentId": "14286849",
-    "version": 2,
+    "version": 4,
     "fileName": "14483457-backlog-epic-09-authentication-authorization.md"
   },
   {
@@ -311,42 +318,42 @@
     "id": "14483565",
     "title": "Backlog Metadata Portal",
     "parentId": "14286849",
-    "version": 2,
+    "version": 5,
     "fileName": "14483565-backlog-metadata-portal.md"
   },
   {
     "id": "14483585",
     "title": "Platform Architecture",
     "parentId": "14352532",
-    "version": 1,
+    "version": 2,
     "fileName": "14483585-platform-architecture.md"
   },
   {
     "id": "14483606",
     "title": "Phase 4: Engagement",
     "parentId": "14352532",
-    "version": 1,
+    "version": 2,
     "fileName": "14483606-phase-4-engagement.md"
   },
   {
     "id": "14483638",
     "title": "09 Chat - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14483638-09-chat-requirements.md"
   },
   {
     "id": "14483665",
     "title": "18 Notification - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14483665-18-notification-requirements.md"
   },
   {
     "id": "14516225",
     "title": "Backlog EPIC-11: Member Profile Management",
     "parentId": "14286849",
-    "version": 2,
+    "version": 4,
     "fileName": "14516225-backlog-epic-11-member-profile-management.md"
   },
   {
@@ -360,35 +367,35 @@
     "id": "14516455",
     "title": "Backlog EPIC-16: CRM & Matchmaker Operations",
     "parentId": "14286849",
-    "version": 2,
+    "version": 4,
     "fileName": "14516455-backlog-epic-16-crm-matchmaker-operations.md"
   },
   {
     "id": "14516491",
     "title": "Backlog EPIC-18: Administration & Reporting",
     "parentId": "14286849",
-    "version": 2,
+    "version": 4,
     "fileName": "14516491-backlog-epic-18-administration-reporting.md"
   },
   {
     "id": "14516521",
     "title": "Backlog Data Entry Portal",
     "parentId": "14286849",
-    "version": 2,
+    "version": 5,
     "fileName": "14516521-backlog-data-entry-portal.md"
   },
   {
     "id": "14516555",
     "title": "Phase 2: Matchmaking Path",
     "parentId": "14352532",
-    "version": 1,
+    "version": 2,
     "fileName": "14516555-phase-2-matchmaking-path.md"
   },
   {
     "id": "14516601",
     "title": "13 CRM - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14516601-13-crm-requirements.md"
   },
   {
@@ -409,77 +416,77 @@
     "id": "14549095",
     "title": "Phase 7: Cross-cutting Platform",
     "parentId": "14352532",
-    "version": 1,
+    "version": 2,
     "fileName": "14549095-phase-7-cross-cutting-platform.md"
   },
   {
     "id": "14549131",
     "title": "03 Profile - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14549131-03-profile-requirements.md"
   },
   {
     "id": "14549160",
     "title": "14 Subscription - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14549160-14-subscription-requirements.md"
   },
   {
     "id": "14614536",
     "title": "Phase 6: Outcome",
     "parentId": "14352532",
-    "version": 1,
+    "version": 2,
     "fileName": "14614536-phase-6-outcome.md"
   },
   {
     "id": "14614566",
     "title": "01 Identity - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14614566-01-identity-requirements.md"
   },
   {
     "id": "14614611",
     "title": "02 Member - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14614611-02-member-requirements.md"
   },
   {
     "id": "14614644",
     "title": "07 Interest - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14614644-07-interest-requirements.md"
   },
   {
     "id": "14614669",
     "title": "12 Matchmaker - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14614669-12-matchmaker-requirements.md"
   },
   {
     "id": "14680094",
     "title": "Phase 5: Connection",
     "parentId": "14352532",
-    "version": 1,
+    "version": 2,
     "fileName": "14680094-phase-5-connection.md"
   },
   {
     "id": "14680124",
     "title": "04 Preferences - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14680124-04-preferences-requirements.md"
   },
   {
     "id": "14680174",
     "title": "05 Search - Requirements",
     "parentId": "14385264",
-    "version": 1,
+    "version": 2,
     "fileName": "14680174-05-search-requirements.md"
   }
 ]

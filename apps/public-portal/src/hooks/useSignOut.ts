@@ -1,12 +1,7 @@
-import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { sessionStore } from '@matrimony/api-client';
+import { useSignOutAction } from '@matrimony/ui';
 
 export function useSignOut() {
-  const queryClient = useQueryClient();
-  return () => {
-    sessionStore.clear();
-    queryClient.clear();
-    router.replace('/');
-  };
+  const signOut = useSignOutAction(() => router.replace('/'));
+  return () => void signOut(false);
 }

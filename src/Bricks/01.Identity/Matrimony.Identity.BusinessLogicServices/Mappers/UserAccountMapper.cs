@@ -13,8 +13,11 @@ public static class UserAccountMapper
     public static RegisteredUserResponse MapToRegistered(this (UserAccount User, bool IsExisting) registration) =>
         new(registration.User.MapToResponse(), registration.IsExisting);
 
-    public static CurrentUserResponse MapToCurrentUser(this UserAccount entity) =>
-        new(entity.Id, entity.PhoneNumber, entity.Role.ToString(), entity.Role != UserRole.Member);
+    public static CurrentUserResponse MapToCurrentUser(this UserAccount entity, bool hasPassword = false) =>
+        new(entity.Id, entity.PhoneNumber, entity.Role.ToString(), entity.Role != UserRole.Member, entity.DisplayName, entity.Email, entity.Status.ToString(), entity.IsEmailVerified, entity.IsPhoneVerified, hasPassword);
+
+    public static UserSummaryResponse MapToSummary(this UserAccount entity) =>
+        new(entity.Id, entity.PublicId, entity.DisplayName, entity.Email, entity.PhoneNumber, entity.Role.ToString(), entity.Status.ToString(), entity.IsEmailVerified, entity.IsPhoneVerified, false, entity.LastSignInOn, entity.CreatedOn);
 
     public static UserAccountStatistics MapToStatistics(this IReadOnlyList<UserAccount> users) =>
         new(users.Count, users.Count(user => user.Status == UserAccountStatus.Active), users.Count(user => user.Status == UserAccountStatus.Locked));

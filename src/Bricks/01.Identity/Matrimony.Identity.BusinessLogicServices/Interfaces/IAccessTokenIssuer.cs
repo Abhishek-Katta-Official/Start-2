@@ -5,5 +5,5 @@ namespace Matrimony.Identity.BusinessLogicServices.Interfaces;
 
 public interface IAccessTokenIssuer
 {
-    AccessToken Issue(UserAccount user);
+    AccessToken Issue(UserAccount user, Guid sessionId);
 }

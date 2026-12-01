@@ -10,10 +10,10 @@ public sealed class UserAccountConfiguration : IEntityTypeConfiguration<UserAcco
     public void Configure(EntityTypeBuilder<UserAccount> builder)
     {
         builder.ToTable("UserAccounts");
-        builder.Property(user => user.PhoneNumber).HasMaxLength(16).IsRequired();
         builder.Property(user => user.Role).StoreAsRequiredString();
         builder.Property(user => user.Status).StoreAsRequiredString();
         builder.Ignore(user => user.IsLocked);
+        builder.MapColumns();
         builder.MapIndexesAndSeed();
     }
 }

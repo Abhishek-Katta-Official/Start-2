@@ -3,7 +3,7 @@ import { colors, radius, spacing, typography } from '@matrimony/config';
 import { FieldLabel } from './FieldLabel';
 import type { TextFieldProps } from '../types/TextFieldProps';
 
-export function TextField({ label, value, onChangeText, placeholder, hint, keyboardType = 'default', maxLength, multiline, isRequired, isEdited, isReadOnly }: TextFieldProps) {
+export function TextField({ label, value, onChangeText, placeholder, hint, keyboardType = 'default', maxLength, multiline, isRequired, isEdited, isReadOnly, isSecure }: TextFieldProps) {
   return (
     <View style={styles.field}>
       <FieldLabel label={label} isRequired={isRequired} isEdited={isEdited} />
@@ -17,6 +17,8 @@ export function TextField({ label, value, onChangeText, placeholder, hint, keybo
         maxLength={maxLength}
         multiline={multiline}
         editable={!isReadOnly}
+        secureTextEntry={isSecure}
+        autoCapitalize={isSecure || keyboardType === 'email-address' ? 'none' : undefined}
         style={[styles.input, multiline && styles.multiline, isEdited && styles.edited, isReadOnly && styles.readOnly]}
       />
       {hint && <Text style={styles.hint}>{hint}</Text>}

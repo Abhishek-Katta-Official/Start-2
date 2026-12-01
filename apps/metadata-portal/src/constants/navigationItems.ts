@@ -3,6 +3,7 @@ import type { NavigationItem } from '@matrimony/ui';
 export const navigationItems: readonly NavigationItem[] = [
   { label: 'Overview', path: '/' },
   { label: 'Users', path: '/users' },
+  { label: 'Roles', path: '/roles' },
   { label: 'Permissions', path: '/permissions' },
   { label: 'Portal UI', path: '/portal-ui' },
   { label: 'Preferences', path: '/preferences' },
@@ -12,4 +13,5 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Matching', path: '/matching' },
   { label: 'Engagement', path: '/engagement' },
   { label: 'Tenants', path: '/tenants' },
+  { label: 'Account', path: '/account' },
 ];

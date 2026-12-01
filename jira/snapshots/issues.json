@@ -3000,7 +3000,7 @@
   {
     "key": "SCRUM-215",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "BL-09-01 - Refresh tokens and sign out everywhere",
     "parent": "SCRUM-98",
     "labels": [
@@ -3011,12 +3011,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T07:57:07.493+0530"
+    "updated": "2026-12-01T22:26:53.554+0530"
   },
   {
     "key": "SCRUM-216",
     "type": "Story",
-    "status": "To Do",
+    "status": "In Progress",
     "summary": "BL-09-02 - Protect OTP from abuse",
     "parent": "SCRUM-98",
     "labels": [
@@ -3027,7 +3027,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T07:57:09.082+0530"
+    "updated": "2026-12-01T22:26:55.215+0530"
   },
   {
     "key": "SCRUM-217",
@@ -3075,7 +3075,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T21:39:15.559+0530"
+    "updated": "2026-12-01T22:26:55.932+0530"
   },
   {
     "key": "SCRUM-220",
@@ -4420,7 +4420,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T21:39:16.171+0530"
+    "updated": "2026-12-01T22:26:56.513+0530"
   },
   {
     "key": "SCRUM-304",
@@ -4741,7 +4741,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T21:39:16.809+0530"
+    "updated": "2026-12-01T22:26:57.250+0530"
   },
   {
     "key": "SCRUM-323",
@@ -4878,5 +4878,357 @@
     "priority": "Medium",
     "links": [],
     "updated": "2026-12-01T21:39:24.079+0530"
+  },
+  {
+    "key": "SCRUM-331",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-01 - Implement User entity and persistence",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:26:58.956+0530"
+  },
+  {
+    "key": "SCRUM-332",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-02 - Implement UserContact and normalization",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:27:00.609+0530"
+  },
+  {
+    "key": "SCRUM-333",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-03 - Implement secure password credential management",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:27:02.596+0530"
+  },
+  {
+    "key": "SCRUM-334",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-04 - Implement registration",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:27:04.161+0530"
+  },
+  {
+    "key": "SCRUM-335",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-05 - Implement email verification",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:27:05.722+0530"
+  },
+  {
+    "key": "SCRUM-336",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-06 - Implement phone verification",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:10.942+0530"
+  },
+  {
+    "key": "SCRUM-337",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-07 - Implement login and account lockout",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:12.849+0530"
+  },
+  {
+    "key": "SCRUM-338",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-08 - Implement access and refresh token management",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:14.584+0530"
+  },
+  {
+    "key": "SCRUM-339",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-09 - Implement logout and session management",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:16.280+0530"
+  },
+  {
+    "key": "SCRUM-340",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-10 - Implement password reset and change",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:19.088+0530"
+  },
+  {
+    "key": "SCRUM-341",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-11 - Implement Role and Permission entities",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:20.679+0530"
+  },
+  {
+    "key": "SCRUM-342",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-12 - Implement role-permission mapping",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:22.693+0530"
+  },
+  {
+    "key": "SCRUM-343",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "ID-13 - Implement scoped user-role assignment",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:24.901+0530"
+  },
+  {
+    "key": "SCRUM-344",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "ID-14 - Implement authorization policies",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:26.448+0530"
+  },
+  {
+    "key": "SCRUM-345",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "ID-15 - Implement tenant/branch access assignments",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:28.105+0530"
+  },
+  {
+    "key": "SCRUM-346",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "ID-16 - Implement user administration frontend",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:29.578+0530"
+  },
+  {
+    "key": "SCRUM-347",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-17 - Implement role/permission frontend",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:31.055+0530"
+  },
+  {
+    "key": "SCRUM-348",
+    "type": "Story",
+    "status": "Done",
+    "summary": "ID-18 - Implement user security settings frontend",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "frontend",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:32.610+0530"
+  },
+  {
+    "key": "SCRUM-349",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "ID-19 - Implement MFA",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:34.627+0530"
+  },
+  {
+    "key": "SCRUM-350",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "ID-20 - Implement external login providers",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:36.308+0530"
+  },
+  {
+    "key": "SCRUM-351",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "ID-21 - Implement Identity audit and monitoring",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:37.884+0530"
+  },
+  {
+    "key": "SCRUM-352",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "ID-22 - Implement Identity test suite",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "p0",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T22:28:39.551+0530"
   }
 ]

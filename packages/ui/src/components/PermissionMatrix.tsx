@@ -14,13 +14,13 @@ export function PermissionMatrix({ title, legend, columns, rows, onCycle }: Perm
       </View>
       <View style={[styles.row, styles.header]}>
         <Text style={[styles.columnLabel, styles.first]}>Permission</Text>
-        {columns.map((column) => <Text key={column} style={styles.columnLabel}>{isMobile ? column.slice(0, 6) : column}</Text>)}
+        {columns.map((column, index) => <Text key={`${column}-${index}`} style={styles.columnLabel}>{isMobile ? column.slice(0, 6) : column}</Text>)}
       </View>
       {rows.map((row) => (
         <View key={row.key} style={[styles.row, styles.line]}>
           <Text style={[styles.label, styles.first]}>{row.label}</Text>
           {row.values.map((value, index) => (
-            <Pressable key={columns[index]} accessibilityRole="button" accessibilityLabel={`${row.label} for ${columns[index]}: ${value}`} onPress={() => onCycle(row.key, index)} style={styles.cell}>
+            <Pressable key={`${columns[index]}-${index}`} accessibilityRole="button" accessibilityLabel={`${row.label} for ${columns[index]}: ${value}`} onPress={() => onCycle(row.key, index)} style={styles.cell}>
               <Text style={[styles.value, { color: scopeColor(value) }]}>{value}</Text>
             </Pressable>
           ))}

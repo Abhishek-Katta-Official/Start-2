@@ -1,11 +1,11 @@
 # Phase 4: Engagement
 
-> Confluence page 14483606, version 1, pulled 2026-12-01T02:53:07.652Z
+> Confluence page 14483606, version 2, pulled 2026-12-01T16:55:26.304Z
 
 Shortlist, send interest, accept or decline
 
 |Stories |Story points |Implemented |Bricks |
-|6 |21 |0 of 6 |08.Shortlist, 07.Interest, 17.PrivacySafety, 14.Subscription, 18.Notification |
+|6 |21 |6 of 6 |08.Shortlist, 07.Interest, 17.PrivacySafety, 14.Subscription, 18.Notification |
 
 ## 1. Goal
 
@@ -36,12 +36,12 @@ Member shortlists a profile (private) -> sends interest with a message -> receiv
 ## 6. User stories
 
 |ID |Story |Priority |Points |Portal |Epic |Jira |Status |
-|JP4-01 |**Shortlist a profile**: As a member, I want to shortlist a profile, so that I can decide later. |P1 |3 |Public |EPIC-15 Communication |SCRUM-154 |Planned |
-|JP4-02 |**Send an interest**: As a member, I want to send an interest with a message, so that the other person knows I'm interested. |P0 |5 |Public |EPIC-15 Communication |SCRUM-155 |Planned |
-|JP4-03 |**Accept or decline an interest**: As a member, I want to accept or decline interests, so that I control who can contact me. |P0 |5 |Public |EPIC-15 Communication |SCRUM-156 |Planned |
-|JP4-04 |**Withdraw an interest**: As a member, I want to withdraw an interest I sent, so that I can change my mind. |P2 |2 |Public |EPIC-15 Communication |SCRUM-157 |Planned |
-|JP4-05 |**Expire unanswered interests**: As a member, I want unanswered interests to expire, so that my inbox stays clean. |P2 |3 |Public |EPIC-15 Communication |SCRUM-158 |Planned |
-|JP4-06 |**Send interests for an assisted member**: As a matchmaker, I want to send interests on behalf of my client, so that families can connect. |P1 |3 |Data Entry |EPIC-16 CRM & Matchmaker Operations |SCRUM-159 |Planned |
+|JP4-01 |**Shortlist a profile**: As a member, I want to shortlist a profile, so that I can decide later. |P1 |3 |Public |EPIC-15 Communication |SCRUM-154 |Implemented |
+|JP4-02 |**Send an interest**: As a member, I want to send an interest with a message, so that the other person knows I'm interested. |P0 |5 |Public |EPIC-15 Communication |SCRUM-155 |Implemented |
+|JP4-03 |**Accept or decline an interest**: As a member, I want to accept or decline interests, so that I control who can contact me. |P0 |5 |Public |EPIC-15 Communication |SCRUM-156 |Implemented |
+|JP4-04 |**Withdraw an interest**: As a member, I want to withdraw an interest I sent, so that I can change my mind. |P2 |2 |Public |EPIC-15 Communication |SCRUM-157 |Implemented |
+|JP4-05 |**Expire unanswered interests**: As a member, I want unanswered interests to expire, so that my inbox stays clean. |P2 |3 |Public |EPIC-15 Communication |SCRUM-158 |Implemented |
+|JP4-06 |**Send interests for an assisted member**: As a matchmaker, I want to send interests on behalf of my client, so that families can connect. |P1 |3 |Data Entry |EPIC-16 CRM & Matchmaker Operations |SCRUM-159 |Implemented |
 
 ## 7. Acceptance criteria
 
@@ -101,8 +101,8 @@ ShortlistCreated, InterestSent, InterestAccepted, InterestRejected, InterestExpi
 
 ## 13. Open questions
 
-- ⬜ Default expiry and cooling-off periods?
-- ⬜ Interest limits per plan?
+- ⬜ Default expiry and cooling-off periods: implemented as 30 and 30 days, editable in the Metadata Portal (Engagement); confirm with the business?
+- ⬜ Interest limits per plan: implemented as free (5 a day) and paid (10 a day) tiers; should each plan have its own limit?
 
 ## 14. Brick details
 

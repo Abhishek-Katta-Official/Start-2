@@ -11,7 +11,7 @@ public static class StaffMemberEndpoints
 {
     public static void MapStaffMemberEndpoints(this RouteGroupBuilder group)
     {
-        var member = group.MapGroup("/users/{userId:guid}").RequireAuthorization(AuthorizationPolicies.Staff);
+        var member = group.MapGroup("/users/{userId:guid}").RequireAuthorization(AuthorizationPolicies.Permission("MEMBER.PROFILE.UPDATE"));
         member.MapGet("/", (Guid userId, IMemberAccountService service, CancellationToken cancellationToken) =>
             service.FindMineAsync(userId, cancellationToken).ToOkOrNotFoundAsync());
         member.MapPut("/", (Guid userId, StartMemberRequest request, IMemberAccountService service, CancellationToken cancellationToken) =>

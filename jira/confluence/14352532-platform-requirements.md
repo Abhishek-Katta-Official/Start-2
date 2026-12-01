@@ -1,6 +1,6 @@
 # Platform Requirements
 
-> Confluence page 14352532, version 1, pulled 2026-12-01T02:52:57.084Z
+> Confluence page 14352532, version 2, pulled 2026-12-01T16:55:15.247Z
 
 The platform requirements are grouped into the 7 phases of the Master User Journey. Each phase file has goals, the end-to-end flow, user stories with Given / When / Then acceptance criteria, functional requirements, business rules, APIs, events and the bricks involved.
 
@@ -45,7 +45,7 @@ flowchart LR
 |1. Onboarding |From guest to a verified, published profile |14 |65 |12 |01.Identity, 02.Member, 03.Profile, 04.Preferences, 16.Verification |
 |2. Matchmaking Path |Self-service matrimony or an assisted local bureau |13 |63 |11 |02.Member, 03.Profile, 04.Preferences, 05.Search, 10.Tenant, 11.Branch, 12.Matchmaker, 14.Subscription |
 |3. Match Engine & Recommendations |Hard filters + score + horoscope + matchmaker override |7 |37 |7 |06.Matching, 04.Preferences, 03.Profile, 12.Matchmaker |
-|4. Engagement |Shortlist, send interest, accept or decline |6 |21 |0 |08.Shortlist, 07.Interest, 17.PrivacySafety, 14.Subscription, 18.Notification |
+|4. Engagement |Shortlist, send interest, accept or decline |6 |21 |6 |08.Shortlist, 07.Interest, 17.PrivacySafety, 14.Subscription, 18.Notification |
 |5. Connection |Chat, contact unlock and meeting |5 |24 |0 |09.Chat, 17.PrivacySafety, 14.Subscription, 13.Crm, 18.Notification |
 |6. Outcome |Family discussion, relationship and marriage |5 |17 |0 |13.Crm, 02.Member, 20.Reporting, 18.Notification |
 |7. Cross-cutting Platform |Privacy & Safety | Notifications | Audit Log | Tenant Isolation | Subscription Feature Gates |8 |32 |3 |17.PrivacySafety, 18.Notification, 19.Admin, 10.Tenant, 14.Subscription, 01.Identity |

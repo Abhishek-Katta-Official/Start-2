@@ -1,29 +1,53 @@
 using Matrimony.Identity.BusinessLogicServices.Helpers;
 using Matrimony.Identity.BusinessLogicServices.Interfaces;
 using Matrimony.Identity.BusinessLogicServices.Mappers;
-using Matrimony.Identity.Domain.Entities;
 using Matrimony.Identity.Domain.Enums;
 using Matrimony.Identity.Domain.Repositories;
+using Matrimony.Identity.Domain.Rules;
 using Matrimony.Identity.DTOs.Requests;
 using Matrimony.Identity.DTOs.Responses;
-using Matrimony.SharedKernel;
 
 namespace Matrimony.Identity.BusinessLogicServices.Services;
 
-public sealed class UserAdministrationService(IUserAccountRepository repository) : IUserAdministrationService
+public sealed class UserAdministrationService(
+    IUserAccountRepository users,
+    UserLookup lookup,
+    UserDetailsReader detailsReader,
+    AccountStatusChanger statusChanger,
+    IUserSessionRepository sessions,
+    SessionLimiter limiter,
+    IIdentityUnitOfWork unitOfWork,
+    TimeProvider timeProvider) : IUserAdministrationService
 {
-    public Task<UserAccountResponse> ChangeRoleAsync(Guid userId, Guid actorUserId, ChangeUserRoleRequest request, CancellationToken cancellationToken) =>
-        UpdateAsync(userId, actorUserId, user => user.ChangeRole(EnumReader.Read<UserRole>(request.Role, "Role")), cancellationToken);
+    public async Task<UserPageResponse> SearchAsync(UserSearchRequest request, CancellationToken cancellationToken) =>
+        (await users.SearchAsync(request.MapToCriteria(), cancellationToken)).MapToPage(request.MapToCriteria());
 
-    public Task<UserAccountResponse> ChangeStatusAsync(Guid userId, Guid actorUserId, ChangeUserStatusRequest request, CancellationToken cancellationToken) =>
-        UpdateAsync(userId, actorUserId, user => user.ChangeStatus(EnumReader.Read<UserAccountStatus>(request.Status, "Status")), cancellationToken);
+    public async Task<UserDetailsResponse?> FindAsync(Guid userId, CancellationToken cancellationToken) =>
+        await users.FindAsync(userId, cancellationToken) is { } user ? await detailsReader.ReadAsync(user, cancellationToken) : null;
 
-    private async Task<UserAccountResponse> UpdateAsync(Guid userId, Guid actorUserId, Action<UserAccount> change, CancellationToken cancellationToken)
+    public async Task<UserDetailsResponse> ApplyAsync(Guid userId, Guid actorUserId, AccountAction action, AccountActionRequest request, CancellationToken cancellationToken)
     {
-        var user = await repository.RequireAsync(userId, cancellationToken);
+        var user = await lookup.RequireAsync(userId, cancellationToken);
         user.EnsureNotSelf(actorUserId);
-        change(user);
-        await repository.SaveChangesAsync(cancellationToken);
-        return user.MapToResponse();
+        await statusChanger.ChangeAsync(user, action, request.Reason, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return await detailsReader.ReadAsync(user, cancellationToken);
+    }
+
+    public async Task<UserDetailsResponse> RevokeSessionAsync(Guid userId, Guid sessionId, CancellationToken cancellationToken)
+    {
+        var session = await sessions.FindAsync(sessionId, cancellationToken);
+        if (session is null || session.UserId != userId) throw IdentityErrors.NotFound("session");
+        await limiter.RevokeAsync(session, timeProvider.GetUtcNow(), "Revoked by an administrator", cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return await detailsReader.ReadAsync(await lookup.RequireAsync(userId, cancellationToken), cancellationToken);
+    }
+
+    public async Task<UserDetailsResponse> RevokeAllSessionsAsync(Guid userId, CancellationToken cancellationToken)
+    {
+        var user = await lookup.RequireAsync(userId, cancellationToken);
+        await limiter.RevokeAllAsync(userId, null, timeProvider.GetUtcNow(), cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return await detailsReader.ReadAsync(user, cancellationToken);
     }
 }

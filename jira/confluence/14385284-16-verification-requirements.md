@@ -1,6 +1,6 @@
 # 16 Verification - Requirements
 
-> Confluence page 14385284, version 1, pulled 2026-12-01T02:52:59.914Z
+> Confluence page 14385284, version 2, pulled 2026-12-01T16:55:18.112Z
 
 **Brick:** 16.Verification (Trust & Platform)
 

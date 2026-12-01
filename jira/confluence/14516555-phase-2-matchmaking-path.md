@@ -1,6 +1,6 @@
 # Phase 2: Matchmaking Path
 
-> Confluence page 14516555, version 1, pulled 2026-12-01T02:53:10.965Z
+> Confluence page 14516555, version 2, pulled 2026-12-01T16:55:29.479Z
 
 Self-service matrimony or an assisted local bureau
 

@@ -1,6 +1,6 @@
 # 05 Search - Requirements
 
-> Confluence page 14680174, version 1, pulled 2026-12-01T02:53:16.740Z
+> Confluence page 14680174, version 2, pulled 2026-12-01T16:55:35.318Z
 
 **Brick:** 05.Search (Discovery & Matching)
 

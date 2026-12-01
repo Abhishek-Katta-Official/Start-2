@@ -2,6 +2,7 @@ using Matrimony.Identity.BusinessLogicServices.Helpers;
 using Matrimony.Identity.BusinessLogicServices.Interfaces;
 using Matrimony.Identity.BusinessLogicServices.Options;
 using Matrimony.Identity.BusinessLogicServices.Services;
+using Matrimony.SharedKernel.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -15,15 +16,33 @@ public static class IdentityBusinessLogicRegistration
         services.TryAddSingleton(TimeProvider.System);
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
         services.Configure<OtpOptions>(configuration.GetSection(OtpOptions.SectionName));
-        return services.AddIdentityServices();
+        services.Configure<IdentityPolicyOptions>(configuration.GetSection(IdentityPolicyOptions.SectionName));
+        return services.AddIdentityHelpers().AddIdentityServices();
     }
 
     private static IServiceCollection AddIdentityServices(this IServiceCollection services) =>
         services
-            .AddScoped<OtpChallengeGuard>()
-            .AddScoped<UserAccountRegistrar>()
             .AddScoped<IUserAccountService, UserAccountService>()
             .AddScoped<IUserAdministrationService, UserAdministrationService>()
             .AddScoped<IOtpSignInService, OtpSignInService>()
+            .AddScoped<IRegistrationService, RegistrationService>()
+            .AddScoped<IPasswordAuthenticationService, PasswordAuthenticationService>()
+            .AddScoped<ISessionService, SessionService>()
+            .AddScoped<IAccountService, AccountService>()
+            .AddScoped<IRoleService, RoleService>()
+            .AddScoped<IUserAccessService, UserAccessService>()
+            .AddScoped<ISessionValidator, SessionValidator>()
+            .AddScoped<IPermissionReader>(provider => provider.GetRequiredService<EffectiveAccessResolver>())
             .AddSingleton<IAccessTokenIssuer, AccessTokenIssuer>();
+
+    private static IServiceCollection AddIdentityHelpers(this IServiceCollection services) =>
+        services
+            .AddScoped<OtpChallengeGuard>().AddScoped<OtpSignInCompleter>().AddScoped<UserAccountRegistrar>().AddScoped<AccountRegistrar>()
+            .AddScoped<UserLookup>().AddScoped<RoleGranter>().AddScoped<PrimaryRoleSynchronizer>().AddScoped<EffectiveAccessResolver>()
+            .AddScoped<AssignmentGuard>().AddScoped<AccessChanges>().AddScoped<AccessReader>().AddScoped<UserDetailsReader>()
+            .AddScoped<AccountStatusChanger>().AddScoped<RoleCatalogueReader>().AddScoped<RolePermissionWriter>().AddScoped<ContactManager>()
+            .AddScoped<SessionLimiter>().AddScoped<SessionStarter>().AddScoped<SessionIssuer>().AddScoped<RefreshTokenRotator>()
+            .AddScoped<CredentialLookup>().AddScoped<CredentialWriter>().AddScoped<PasswordSignInGuard>().AddScoped<LoginAttemptRecorder>()
+            .AddScoped<ChallengeIssuer>().AddScoped<ChallengeVerifier>().AddScoped<ChallengeDelivery>().AddScoped<ContactVerificationCompleter>()
+            .AddScoped<PasswordPolicy>().AddSingleton<PasswordHashing>();
 }

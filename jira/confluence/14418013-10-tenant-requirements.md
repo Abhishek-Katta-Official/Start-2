@@ -1,6 +1,6 @@
 # 10 Tenant - Requirements
 
-> Confluence page 14418013, version 1, pulled 2026-12-01T02:53:01.510Z
+> Confluence page 14418013, version 2, pulled 2026-12-01T16:55:20.159Z
 
 **Brick:** 10.Tenant (Bureau Network)
 

@@ -1,6 +1,6 @@
 # 14 Subscription - Requirements
 
-> Confluence page 14549160, version 1, pulled 2026-12-01T02:53:13.371Z
+> Confluence page 14549160, version 2, pulled 2026-12-01T16:55:32.142Z
 
 **Brick:** 14.Subscription (Commerce)
 

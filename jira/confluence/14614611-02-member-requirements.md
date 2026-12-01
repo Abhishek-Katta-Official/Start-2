@@ -1,6 +1,6 @@
 # 02 Member - Requirements
 
-> Confluence page 14614611, version 1, pulled 2026-12-01T02:53:14.616Z
+> Confluence page 14614611, version 2, pulled 2026-12-01T16:55:33.266Z
 
 **Brick:** 02.Member (Identity & Member)
 
@@ -108,7 +108,7 @@ Registered -> ProfileIncomplete -> ProfileComplete -> VerificationPending -> Ver
 
 - SDLC epic: SCRUM-9 Profile Creation (Idea)
 - Journey phases: Phase 1 Onboarding, Phase 2 Matchmaking Path, Phase 6 Outcome
-- Existing Jira epic: SCRUM-9 Profile Creation with 90 stories.
+- Existing Jira epic: SCRUM-9 Profile Creation with 96 stories.
 - Related Profile stories (profile for, deactivation): SCRUM-16
 - Deactivation: SCRUM-82
 

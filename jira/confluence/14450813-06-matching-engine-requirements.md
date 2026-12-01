@@ -1,6 +1,6 @@
 # 06 Matching Engine - Requirements
 
-> Confluence page 14450813, version 1, pulled 2026-12-01T02:53:04.369Z
+> Confluence page 14450813, version 2, pulled 2026-12-01T16:55:22.928Z
 
 **Brick:** 06.Matching (Discovery & Matching)
 

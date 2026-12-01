@@ -1,6 +1,6 @@
 # 07 Interest - Requirements
 
-> Confluence page 14614644, version 1, pulled 2026-12-01T02:53:14.966Z
+> Confluence page 14614644, version 2, pulled 2026-12-01T16:55:33.679Z
 
 **Brick:** 07.Interest (Engagement)
 
@@ -10,7 +10,7 @@
 
 **MVP:** Send, accept, reject, withdraw, expire with daily limits.
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 
 ## 1. Purpose
 

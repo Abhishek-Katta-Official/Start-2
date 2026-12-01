@@ -26,6 +26,6 @@ public static class PlatformServiceRegistration
     private static IServiceCollection AddPortalCors(this IServiceCollection services, IConfiguration configuration)
     {
         var portalOrigins = configuration.GetSection("Cors:PortalOrigins").Get<string[]>() ?? [];
-        return services.AddCors(options => options.AddDefaultPolicy(policy => policy.WithOrigins(portalOrigins).AllowAnyHeader().AllowAnyMethod()));
+        return services.AddCors(options => options.AddDefaultPolicy(policy => policy.WithOrigins(portalOrigins).AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
     }
 }

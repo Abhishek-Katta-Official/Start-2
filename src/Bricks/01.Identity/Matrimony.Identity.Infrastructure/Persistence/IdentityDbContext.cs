@@ -15,4 +15,28 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
     public DbSet<UserAccount> UserAccounts => Set<UserAccount>();
 
     public DbSet<OtpChallenge> OtpChallenges => Set<OtpChallenge>();
+
+    public DbSet<UserContact> UserContacts => Set<UserContact>();
+
+    public DbSet<UserCredential> UserCredentials => Set<UserCredential>();
+
+    public DbSet<UserSession> UserSessions => Set<UserSession>();
+
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+
+    public DbSet<AccessRole> Roles => Set<AccessRole>();
+
+    public DbSet<AccessPermission> Permissions => Set<AccessPermission>();
+
+    public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
+
+    public DbSet<UserRoleAssignment> UserRoles => Set<UserRoleAssignment>();
+
+    public DbSet<UserPermissionOverride> UserPermissions => Set<UserPermissionOverride>();
+
+    public DbSet<LoginAttempt> LoginAttempts => Set<LoginAttempt>();
+
+    public DbSet<VerificationChallenge> VerificationChallenges => Set<VerificationChallenge>();
+
+    public DbSet<UserTenantAccess> UserTenantAccess => Set<UserTenantAccess>();
 }

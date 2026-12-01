@@ -5,4 +5,7 @@ export interface Session {
   expiresOn: string;
   user: CurrentUser;
   isNewUser: boolean;
+  sessionId: string;
+  refreshToken: string | null;
+  refreshTokenExpiresOn: string;
 }

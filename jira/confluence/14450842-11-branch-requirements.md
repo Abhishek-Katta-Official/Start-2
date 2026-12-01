@@ -1,6 +1,6 @@
 # 11 Branch - Requirements
 
-> Confluence page 14450842, version 1, pulled 2026-12-01T02:53:04.890Z
+> Confluence page 14450842, version 2, pulled 2026-12-01T16:55:23.232Z
 
 **Brick:** 11.Branch (Bureau Network)
 

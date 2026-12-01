@@ -1,6 +1,6 @@
 # 04 Preferences - Requirements
 
-> Confluence page 14680124, version 1, pulled 2026-12-01T02:53:16.358Z
+> Confluence page 14680124, version 2, pulled 2026-12-01T16:55:34.827Z
 
 **Brick:** 04.Preferences (Identity & Member)
 
@@ -97,7 +97,7 @@ Capture what partner the member is looking for. Preferences set search defaults 
 
 - SDLC epic: SCRUM-100 EPIC-12: Search & Preferences (Idea)
 - Journey phases: Phase 1 Onboarding, Phase 2 Matchmaking Path, Phase 3 Match Engine & Recommendations
-- Existing Jira epic: SCRUM-9 Profile Creation with 90 stories.
+- Existing Jira epic: SCRUM-9 Profile Creation with 96 stories.
 - Profile wizard preference stories: SCRUM-40, SCRUM-41, SCRUM-42, SCRUM-43, SCRUM-44, SCRUM-45, SCRUM-46, SCRUM-47, SCRUM-48, SCRUM-49, SCRUM-50
 
 ## 12. Open questions

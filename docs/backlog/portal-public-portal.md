@@ -13,7 +13,7 @@
 | Screen | Route | Status | Stories |
 |--------|-------|--------|---------|
 | Discover | `/` | Done | [x] JP1-01 Browse Discover as a guest |
-| Sign in | `/sign-in` | Done | [x] JP1-02 Request an OTP with my mobile number<br>[x] JP1-03 Verify OTP and create my account<br>[ ] BL-09-01 Refresh tokens and sign out everywhere<br>[ ] BL-09-02 Protect OTP from abuse |
+| Sign in | `/sign-in` | Done | [x] JP1-02 Request an OTP with my mobile number<br>[x] JP1-03 Verify OTP and create my account<br>[x] BL-09-01 Refresh tokens and sign out everywhere<br>[ ] BL-09-02 Protect OTP from abuse |
 | My profile | `/profile` | Done | [x] JP1-05 Start my member record<br>[x] JP1-07 See profile completion<br>[ ] BL-11-01 Pause or hide my profile<br>[ ] BL-11-02 Delete my account and data |
 | Profile wizard (8 steps) | `/profile-wizard` | Partial | [x] JP1-06 Fill the profile wizard step by step<br>[x] JP1-08 Set partner preferences in the wizard<br>[x] JP1-09 Submit my profile for verification<br>[ ] JP1-13 Upload profile photos<br>[ ] JP1-14 Verify government ID and photo |
 | Choose path | `/path` | Done | [x] JP2-01 Choose my matchmaking path |
@@ -30,7 +30,7 @@
 | Payments and invoices | `/payments` | Missing | [ ] BL-17-03 Issue GST invoices<br>[ ] BL-17-05 Refund and cancel a subscription |
 | Relationship, marriage and success story | `/outcome` | Missing | [ ] JP6-02 Mark that I'm in a relationship<br>[ ] JP6-03 Mark myself as married<br>[ ] JP6-04 Share a success story |
 
-## To do for this portal (32 stories)
+## To do for this portal (31 stories)
 
 ### P0
 
@@ -50,7 +50,6 @@
 
 ### P1
 
-- [ ] **BL-09-01** Refresh tokens and sign out everywhere (EPIC-09)
 - [ ] **BL-11-01** Pause or hide my profile (EPIC-11)
 - [ ] **JP1-13** Upload profile photos (EPIC-11)
 - [ ] **JP1-14** Verify government ID and photo (EPIC-14)

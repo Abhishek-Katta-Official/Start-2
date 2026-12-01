@@ -10,4 +10,5 @@ export interface TextFieldProps {
   isRequired?: boolean;
   isEdited?: boolean;
   isReadOnly?: boolean;
+  isSecure?: boolean;
 }

@@ -1,6 +1,6 @@
 # 08 Shortlist - Requirements
 
-> Confluence page 14319718, version 1, pulled 2026-12-01T02:52:54.648Z
+> Confluence page 14319718, version 2, pulled 2026-12-01T16:55:12.583Z
 
 **Brick:** 08.Shortlist (Engagement)
 
@@ -10,7 +10,7 @@
 
 **MVP:** Add, remove, private notes.
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 
 ## 1. Purpose
 

@@ -13,8 +13,7 @@ namespace Matrimony.Identity.BusinessLogicServices.Services;
 public sealed class OtpSignInService(
     IOtpChallengeRepository challenges,
     OtpChallengeGuard guard,
-    UserAccountRegistrar registrar,
-    IAccessTokenIssuer tokenIssuer,
+    OtpSignInCompleter completer,
     IOtpDelivery otpDelivery,
     IOptions<OtpOptions> options,
     TimeProvider timeProvider) : IOtpSignInService
@@ -29,13 +28,12 @@ public sealed class OtpSignInService(
         return challenge.MapToResponse(options.Value.ExposeCodeInResponse ? code : null);
     }
 
-    public async Task<SessionResponse> VerifyAsync(VerifyOtpRequest request, CancellationToken cancellationToken)
+    public async Task<SessionResponse> VerifyAsync(VerifyOtpRequest request, ClientDevice device, CancellationToken cancellationToken)
     {
         var now = timeProvider.GetUtcNow();
         var challenge = await guard.RequireUsableAsync(request.ChallengeId, now, cancellationToken);
         await guard.EnsureCodeMatchesAsync(challenge, request.Code, cancellationToken);
         challenge.Consume(now);
-        var (user, isNewUser) = await registrar.SignInAsync(challenge.PhoneNumber, now, cancellationToken);
-        return user.MapToSession(tokenIssuer.Issue(user), isNewUser);
+        return await completer.CompleteAsync(challenge.PhoneNumber, device, cancellationToken);
     }
 }

@@ -1,6 +1,6 @@
 # 15 Payment - Requirements
 
-> Confluence page 14319744, version 1, pulled 2026-12-01T02:52:55.058Z
+> Confluence page 14319744, version 2, pulled 2026-12-01T16:55:12.915Z
 
 **Brick:** 15.Payment (Commerce)
 

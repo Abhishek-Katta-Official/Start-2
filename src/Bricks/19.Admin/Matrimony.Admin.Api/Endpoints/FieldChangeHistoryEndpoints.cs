@@ -17,7 +17,7 @@ public static class FieldChangeHistoryEndpoints
         group.MapGet("/", ([AsParameters] FieldChangeHistoryRequest request, IFieldChangeHistoryService service, CancellationToken cancellationToken) =>
             service.ListAsync(request, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
         group.MapPost("/{id:guid}/revert", (Guid id, ClaimsPrincipal user, IFieldChangeHistoryService service, CancellationToken cancellationToken) =>
-            service.RevertAsync(id, user.ReadUserId(), cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Supervisor);
+            service.RevertAsync(id, user.ReadUserId(), cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Permission("MEMBER.HISTORY.REVERT"));
         return endpoints;
     }
 }

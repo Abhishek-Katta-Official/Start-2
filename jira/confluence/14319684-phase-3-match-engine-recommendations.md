@@ -1,6 +1,6 @@
 # Phase 3: Match Engine & Recommendations
 
-> Confluence page 14319684, version 1, pulled 2026-12-01T02:52:54.212Z
+> Confluence page 14319684, version 2, pulled 2026-12-01T16:55:12.174Z
 
 Hard filters + score + horoscope + matchmaker override
 

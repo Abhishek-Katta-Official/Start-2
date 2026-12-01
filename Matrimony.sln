@@ -446,6 +446,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Interest.Tests", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.History.Tests", "tests\Matrimony.History.Tests\Matrimony.History.Tests.csproj", "{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Identity.Tests", "tests\Matrimony.Identity.Tests\Matrimony.Identity.Tests.csproj", "{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -2256,6 +2258,18 @@ Global
 		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Release|x64.Build.0 = Release|Any CPU
 		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Release|x86.ActiveCfg = Release|Any CPU
 		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2}.Release|x86.Build.0 = Release|Any CPU
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}.Debug|x64.Build.0 = Debug|Any CPU
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}.Debug|x86.Build.0 = Debug|Any CPU
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}.Release|x64.ActiveCfg = Release|Any CPU
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}.Release|x64.Build.0 = Release|Any CPU
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}.Release|x86.ActiveCfg = Release|Any CPU
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2434,5 +2448,6 @@ Global
 		{9B06AE36-2090-4979-8508-B6512D4EBEB7} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{AB4206C0-BC98-47F9-8826-AA4D49295F10} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{88D0626B-CC6A-4ECD-B4A8-3E015930FCA2} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{AFDA75AF-8ABF-40AD-96B3-F3723D75935F} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

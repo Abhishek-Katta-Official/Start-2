@@ -1,6 +1,6 @@
 # 12 Matchmaker - Requirements
 
-> Confluence page 14614669, version 1, pulled 2026-12-01T02:53:15.399Z
+> Confluence page 14614669, version 2, pulled 2026-12-01T16:55:34.087Z
 
 **Brick:** 12.Matchmaker (Bureau Network)
 

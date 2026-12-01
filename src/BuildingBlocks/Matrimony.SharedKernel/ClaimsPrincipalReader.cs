@@ -10,6 +10,11 @@ public static class ClaimsPrincipalReader
 
     public const string PhoneClaim = "phone_number";
 
+    public const string SessionClaim = "sid";
+
+    public static Guid? ReadSessionId(this ClaimsPrincipal principal) =>
+        Guid.TryParse(principal.FindFirst(SessionClaim)?.Value, out var sessionId) ? sessionId : null;
+
     public static Guid ReadUserId(this ClaimsPrincipal principal)
     {
         var value = principal.FindFirst(UserIdClaim)?.Value ?? principal.FindFirst(ClaimTypes.NameIdentifier)?.Value;
