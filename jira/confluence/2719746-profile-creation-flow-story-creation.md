@@ -1,6 +1,6 @@
 # Profile Creation flow Story Creation
 
-> Confluence page 2719746, version 1, pulled 2026-12-01T02:30:57.994Z
+> Confluence page 2719746, version 1, pulled 2026-12-01T02:43:10.859Z
 
 Profile Management
 │

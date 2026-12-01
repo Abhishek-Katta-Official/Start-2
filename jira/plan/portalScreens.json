@@ -1,0 +1,76 @@
+[
+  {
+    "portal": "Public",
+    "name": "Public Portal",
+    "app": "apps/public-portal",
+    "users": "Guests and members (web, Android, iOS)",
+    "screens": [
+      { "screen": "Discover", "route": "/", "status": "Done", "stories": ["JP1-01"] },
+      { "screen": "Sign in", "route": "/sign-in", "status": "Done", "stories": ["JP1-02", "JP1-03", "BL-09-01", "BL-09-02"] },
+      { "screen": "My profile", "route": "/profile", "status": "Done", "stories": ["JP1-05", "JP1-07", "BL-11-01", "BL-11-02"] },
+      { "screen": "Profile wizard (8 steps)", "route": "/profile-wizard", "status": "Partial", "stories": ["JP1-06", "JP1-08", "JP1-09", "JP1-13", "JP1-14"] },
+      { "screen": "Choose path", "route": "/path", "status": "Done", "stories": ["JP2-01"] },
+      { "screen": "Plans", "route": "/plans", "status": "Partial", "stories": ["JP2-02", "JP2-03", "JP2-12", "BL-17-04", "BL-17-06"] },
+      { "screen": "Search", "route": "/search", "status": "Partial", "stories": ["JP2-04", "JP2-13", "BL-12-01", "BL-12-02", "BL-12-04"] },
+      { "screen": "Matches", "route": "/matches", "status": "Done", "stories": ["JP2-05", "JP3-01", "JP3-02", "JP3-03", "JP3-05", "JP3-06", "BL-13-01"] },
+      { "screen": "Bureau (branch, matchmaker, subscribe)", "route": "/bureau", "status": "Done", "stories": ["JP2-06", "JP2-07", "JP2-08"] },
+      { "screen": "Profile detail", "route": "/profiles/[id]", "status": "Missing", "stories": ["BL-11-04"] },
+      { "screen": "Shortlist", "route": "/shortlist", "status": "Missing", "stories": ["JP4-01"] },
+      { "screen": "Interests (sent and received)", "route": "/interests", "status": "Placeholder", "stories": ["JP4-02", "JP4-03", "JP4-04", "JP4-05"] },
+      { "screen": "Chat", "route": "/chat", "status": "Placeholder", "stories": ["JP5-01", "JP5-02", "JP5-03", "JP5-04", "BL-15-01", "BL-15-02"] },
+      { "screen": "Notifications", "route": "/notifications", "status": "Missing", "stories": ["JP7-04", "BL-15-08"] },
+      { "screen": "Privacy and settings", "route": "/settings", "status": "Missing", "stories": ["JP7-01", "JP7-02", "JP7-03", "BL-15-07"] },
+      { "screen": "Payments and invoices", "route": "/payments", "status": "Missing", "stories": ["BL-17-03", "BL-17-05"] },
+      { "screen": "Relationship, marriage and success story", "route": "/outcome", "status": "Missing", "stories": ["JP6-02", "JP6-03", "JP6-04"] }
+    ]
+  },
+  {
+    "portal": "Data Entry",
+    "name": "Data Entry Portal",
+    "app": "apps/data-entry-portal",
+    "users": "Matchmakers, branch admins and bureau data-entry staff",
+    "screens": [
+      { "screen": "Staff sign in", "route": "/sign-in", "status": "Done", "stories": ["JP1-04", "JP7-08"] },
+      { "screen": "Dashboard (matchmaker workspace)", "route": "/", "status": "Placeholder", "stories": ["BL-16-06"] },
+      { "screen": "Verification queue", "route": "/verification", "status": "Partial", "stories": ["JP1-10", "JP1-11", "JP1-12", "JP1-14", "BL-14-03"] },
+      { "screen": "My members", "route": "/members", "status": "Done", "stories": ["JP2-09", "BL-16-03", "BL-16-04"] },
+      { "screen": "Profiles (database search)", "route": "/profiles", "status": "Done", "stories": ["JP2-10", "BL-12-01"] },
+      { "screen": "Curate matches", "route": "/curation", "status": "Done", "stories": ["JP3-04", "BL-13-06"] },
+      { "screen": "Leads", "route": "/leads", "status": "Placeholder", "stories": ["BL-16-01", "BL-16-02"] },
+      { "screen": "Register walk-in member", "route": "/members/new", "status": "Missing", "stories": ["BL-11-05"] },
+      { "screen": "Assisted member editor (profile, preferences)", "route": "/members/[id]", "status": "Missing", "stories": ["BL-11-03", "BL-11-06"] },
+      { "screen": "Interests and shortlist for a member", "route": "/members/[id]/engagement", "status": "Missing", "stories": ["JP4-06", "BL-15-09"] },
+      { "screen": "Family meetings and discussions", "route": "/meetings", "status": "Missing", "stories": ["JP5-05", "JP6-01"] },
+      { "screen": "Sell package and record offline payment", "route": "/members/[id]/billing", "status": "Missing", "stories": ["BL-17-07", "BL-17-08"] },
+      { "screen": "Moderation queue (photos, reports, chat)", "route": "/moderation", "status": "Missing", "stories": ["BL-14-03", "BL-14-04"] },
+      { "screen": "Staff notifications", "route": "/notifications", "status": "Missing", "stories": ["BL-15-10"] },
+      { "screen": "Support tools", "route": "/support", "status": "Missing", "stories": ["BL-18-07"] },
+      { "screen": "Branch and matchmaker reports", "route": "/reports", "status": "Missing", "stories": ["BL-16-05", "JP6-05", "BL-18-06"] },
+      { "screen": "Branch management", "route": "/branch", "status": "Missing", "stories": ["BL-10-03"] }
+    ]
+  },
+  {
+    "portal": "Metadata",
+    "name": "Metadata Portal",
+    "app": "apps/metadata-portal",
+    "users": "Platform admins (and bureau admins for their tenant settings)",
+    "screens": [
+      { "screen": "Admin sign in", "route": "/sign-in", "status": "Done", "stories": ["JP7-08"] },
+      { "screen": "Overview dashboard", "route": "/", "status": "Partial", "stories": ["BL-18-04", "BL-19-05"] },
+      { "screen": "Plans and feature gates", "route": "/plans", "status": "Partial", "stories": ["JP2-11", "BL-18-02", "BL-17-06"] },
+      { "screen": "Matching (weights, horoscope, daily limit)", "route": "/matching", "status": "Done", "stories": ["JP3-07", "BL-13-01", "BL-13-02"] },
+      { "screen": "Master data", "route": "/master-data", "status": "Placeholder", "stories": ["BL-18-01", "BL-06-04"] },
+      { "screen": "Portal settings", "route": "/portal-settings", "status": "Placeholder", "stories": ["BL-18-03"] },
+      { "screen": "Tenants", "route": "/tenants", "status": "Placeholder", "stories": ["BL-10-02", "BL-10-05", "BL-10-04"] },
+      { "screen": "Staff, roles and permissions", "route": "/staff", "status": "Missing", "stories": ["BL-09-05", "BL-09-06"] },
+      { "screen": "Profile wizard configuration", "route": "/profile-configuration", "status": "Missing", "stories": ["BL-18-08", "BL-18-10"] },
+      { "screen": "Search and engagement limits per plan", "route": "/limits", "status": "Missing", "stories": ["BL-18-09"] },
+      { "screen": "Verification and privacy policy", "route": "/trust", "status": "Missing", "stories": ["BL-14-05", "BL-14-06"] },
+      { "screen": "Notification templates", "route": "/notifications", "status": "Missing", "stories": ["BL-15-11"] },
+      { "screen": "CRM configuration", "route": "/crm", "status": "Missing", "stories": ["BL-16-07"] },
+      { "screen": "Payments, refunds and reconciliation", "route": "/payments", "status": "Missing", "stories": ["BL-17-02", "BL-17-05"] },
+      { "screen": "Audit log", "route": "/audit", "status": "Missing", "stories": ["JP7-05", "BL-18-05"] },
+      { "screen": "Reports", "route": "/reports", "status": "Missing", "stories": ["JP6-05", "BL-18-04", "BL-18-06"] }
+    ]
+  }
+]

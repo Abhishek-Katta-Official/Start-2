@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-106](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-106) | Build | 19.Admin, 20.Reporting, apps/metadata-portal | 10 | 3 | 30% |
+| [SCRUM-106](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-106) | Build | 19.Admin, 20.Reporting, apps/metadata-portal | 14 | 3 | 21% |
 
 ## Purpose
 
@@ -27,7 +27,7 @@ Implement admin, member, matchmaker, branch and finance dashboards, user, role a
 | [ ] To Do | [SCRUM-169](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-169) | Story | JP6-05 - Report marriages by branch and matchmaker |
 | [x] Done | [SCRUM-174](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-174) | Story | JP7-05 - Audit staff actions |
 
-## To do: missing work (6)
+## To do: missing work (10)
 
 ### [ ] BL-18-01 Manage master data
 
@@ -118,6 +118,72 @@ As a branch admin, I want to export member and payment lists, so that I can work
 
 - CSV export endpoints
 - Export buttons
+
+### [ ] BL-18-07 Give staff support tools
+
+**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
+
+As support staff, I want to look up a member by phone, see their account status, resend an invitation and unlock a blocked sign-in, so that I can solve member calls quickly.
+
+**Acceptance criteria**
+
+- **Given** a member calls because sign-in is locked **when** I find them by phone and unlock **then** they can request a new OTP and the action is audited.
+
+**Tasks**
+
+- Member lookup by phone
+- Unlock and resend invitation actions
+- Support screen
+
+### [ ] BL-18-08 Configure profile wizard fields and completion rules
+
+**Status:** To Do | **Priority:** P1 | **Points:** 8 | **Area:** fullstack
+
+As a platform admin, I want to choose which fields each wizard section shows, which are mandatory and how much each section adds to completion, so that profile rules match each bureau (extends PF-09-03).
+
+**Acceptance criteria**
+
+- **Given** I make Caste mandatory for my tenant **when** a member submits a profile without caste **then** submission is refused listing Caste.
+- **Given** I change the Family section weight **when** a member views completion **then** the percentage uses the new weight.
+
+**Tasks**
+
+- Wizard configuration per tenant (sections, fields, mandatory, weights)
+- Use configuration in ProfileSubmissionRules and ProfileCompletion
+- Configuration screen
+
+### [ ] BL-18-09 Configure search filters and engagement limits per plan
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
+
+As a platform admin, I want to set which search filters each plan and guests can use, the interest expiry period, daily interest limits, shortlist size and chat availability per plan, so that plans differ without code changes.
+
+**Acceptance criteria**
+
+- **Given** Free members can send 5 interests a day **when** a Free member sends a sixth **then** it is refused with an upgrade message.
+- **Given** I change interest expiry to 14 days **when** a new interest is sent **then** it expires after 14 days unanswered.
+
+**Tasks**
+
+- PlanLimit settings (interests per day, shortlist size, expiry days, chat)
+- Filter availability per plan and guest
+- Read limits through IFeatureGate
+- Limits screen
+
+### [ ] BL-18-10 Configure member lifecycle reasons and member codes
+
+**Status:** To Do | **Priority:** P2 | **Points:** 2 | **Area:** fullstack
+
+As a platform admin, I want to define reasons for pausing, suspending or closing a member and the format of member codes, so that statuses are explained consistently.
+
+**Acceptance criteria**
+
+- **Given** a matchmaker suspends a member **when** they choose a reason **then** only the configured reasons are offered and the reason is stored.
+
+**Tasks**
+
+- LifecycleReason master data
+- Member code format per tenant (e.g. SLB-{branch}-{number})
 
 ## Done in this backlog (0)
 

@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-104](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-104) | Build | 12.Matchmaker, 13.Crm | 12 | 4 | 33% |
+| [SCRUM-104](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-104) | Build | 12.Matchmaker, 13.Crm | 14 | 4 | 29% |
 
 ## Purpose
 
@@ -30,7 +30,7 @@ Implement leads, lead sources and qualification, matchmaker assignment and workl
 | [ ] To Do | [SCRUM-164](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-164) | Story | JP5-05 - Schedule a family meeting |
 | [ ] To Do | [SCRUM-165](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-165) | Story | JP6-01 - Record family discussions |
 
-## To do: missing work (5)
+## To do: missing work (7)
 
 ### [ ] BL-16-01 Capture and track leads
 
@@ -106,6 +106,38 @@ As a branch admin, I want each matchmaker's members, interests, meetings and mar
 
 - Reporting query
 - Dashboard cards
+
+### [ ] BL-16-06 Build the matchmaker dashboard
+
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+
+As a matchmaker, I want a home screen with my pending verifications, members without matches, interests awaiting a reply, follow-ups due and new leads, so that I know what to do today (the Dashboard is a placeholder now).
+
+**Acceptance criteria**
+
+- **Given** I sign in to the Data Entry Portal **when** the dashboard opens **then** I see today's counts and lists, each linking to the right screen.
+
+**Tasks**
+
+- Dashboard query endpoint per matchmaker
+- Cards for queue, members, interests, follow-ups, leads
+- Branch admin variant for the whole branch
+
+### [ ] BL-16-07 Configure lead sources, pipeline stages and workload limits
+
+**Status:** To Do | **Priority:** P2 | **Points:** 3 | **Area:** fullstack
+
+As a platform admin, I want to define lead sources, pipeline stages and the maximum members per matchmaker, so that CRM and assignment fit each bureau.
+
+**Acceptance criteria**
+
+- **Given** the workload limit is 40 **when** a member chooses a matchmaker who has 40 members **then** that matchmaker is shown as full and can't be chosen.
+
+**Tasks**
+
+- LeadSource and LeadStage master data
+- Workload limit per tenant
+- Apply limit in matchmaker selection
 
 ## Done in this backlog (0)
 

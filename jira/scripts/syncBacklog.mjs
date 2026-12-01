@@ -22,7 +22,13 @@ function describeStory(epic, story) {
   ]);
 }
 
-const labelsFor = (epic, story) => ['backlog', epic.code.toLowerCase(), story.priority.toLowerCase(), story.area];
+const labelsFor = (epic, story) => [
+  'backlog',
+  epic.code.toLowerCase(),
+  story.priority.toLowerCase(),
+  story.area,
+  ...(story.portal ? [`portal-${story.portal.toLowerCase().replace(/\s+/g, '-')}`] : []),
+];
 
 announceMode();
 

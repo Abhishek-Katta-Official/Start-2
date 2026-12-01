@@ -66,189 +66,210 @@
     "id": "14286849",
     "title": "Project Backlog & Gap Analysis",
     "parentId": "196701",
-    "version": 1,
+    "version": 2,
     "fileName": "14286849-project-backlog-gap-analysis.md"
   },
   {
     "id": "14286922",
     "title": "Backlog EPIC-01: Pre-Planning",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14286922-backlog-epic-01-pre-planning.md"
   },
   {
     "id": "14319617",
     "title": "Backlog EPIC-02: Business & Product Requirements",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14319617-backlog-epic-02-business-product-requirements.md"
   },
   {
     "id": "14319641",
     "title": "Backlog EPIC-05: Domain Model & Entity Design",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14319641-backlog-epic-05-domain-model-entity-design.md"
   },
   {
     "id": "14352385",
     "title": "Backlog EPIC-03: Project Planning & Delivery Management",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14352385-backlog-epic-03-project-planning-delivery-management.md"
   },
   {
     "id": "14352409",
     "title": "Backlog EPIC-15: Communication",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14352409-backlog-epic-15-communication.md"
   },
   {
     "id": "14352445",
     "title": "Backlog EPIC-21: QA, Security & Performance Testing",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14352445-backlog-epic-21-qa-security-performance-testing.md"
   },
   {
     "id": "14352467",
     "title": "Backlog EPIC-22: UAT & Business Validation",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14352467-backlog-epic-22-uat-business-validation.md"
   },
   {
     "id": "14385153",
     "title": "Backlog EPIC-04: Solution Architecture",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14385153-backlog-epic-04-solution-architecture.md"
   },
   {
     "id": "14385175",
     "title": "Backlog EPIC-10: Multi-Tenant & Branch Management",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14385175-backlog-epic-10-multi-tenant-branch-management.md"
   },
   {
     "id": "14385201",
     "title": "Backlog EPIC-20: System Integration",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14385201-backlog-epic-20-system-integration.md"
+  },
+  {
+    "id": "14385223",
+    "title": "Backlog Public Portal",
+    "parentId": "14286849",
+    "version": 1,
+    "fileName": "14385223-backlog-public-portal.md"
   },
   {
     "id": "14417921",
     "title": "Backlog EPIC-06: Database Design",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14417921-backlog-epic-06-database-design.md"
   },
   {
     "id": "14417943",
     "title": "Backlog EPIC-07: UX/UI Design",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14417943-backlog-epic-07-ux-ui-design.md"
   },
   {
     "id": "14450689",
     "title": "Backlog EPIC-08: Technical Foundation & Development Setup",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14450689-backlog-epic-08-technical-foundation-development-setup.md"
   },
   {
     "id": "14450717",
     "title": "Backlog EPIC-19: Frontend Implementation (Web + Mobile)",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14450717-backlog-epic-19-frontend-implementation-web-mobile.md"
   },
   {
     "id": "14450741",
     "title": "Backlog EPIC-25: Hypercare & Post-Production",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14450741-backlog-epic-25-hypercare-post-production.md"
   },
   {
     "id": "14450763",
     "title": "Backlog EPIC-26: Documentation & Knowledge Transfer",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14450763-backlog-epic-26-documentation-knowledge-transfer.md"
   },
   {
     "id": "14483457",
     "title": "Backlog EPIC-09: Authentication & Authorization",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14483457-backlog-epic-09-authentication-authorization.md"
   },
   {
     "id": "14483487",
     "title": "Backlog EPIC-13: Matching Engine",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14483487-backlog-epic-13-matching-engine.md"
   },
   {
     "id": "14483521",
     "title": "Backlog EPIC-23: DevOps & Deployment",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14483521-backlog-epic-23-devops-deployment.md"
   },
   {
     "id": "14483543",
     "title": "Backlog EPIC-24: Production Go-Live",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14483543-backlog-epic-24-production-go-live.md"
+  },
+  {
+    "id": "14483565",
+    "title": "Backlog Metadata Portal",
+    "parentId": "14286849",
+    "version": 1,
+    "fileName": "14483565-backlog-metadata-portal.md"
   },
   {
     "id": "14516225",
     "title": "Backlog EPIC-11: Member Profile Management",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14516225-backlog-epic-11-member-profile-management.md"
   },
   {
     "id": "14516427",
     "title": "Backlog EPIC-12: Search & Preferences",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14516427-backlog-epic-12-search-preferences.md"
   },
   {
     "id": "14516455",
     "title": "Backlog EPIC-16: CRM & Matchmaker Operations",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14516455-backlog-epic-16-crm-matchmaker-operations.md"
   },
   {
     "id": "14516491",
     "title": "Backlog EPIC-18: Administration & Reporting",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14516491-backlog-epic-18-administration-reporting.md"
+  },
+  {
+    "id": "14516521",
+    "title": "Backlog Data Entry Portal",
+    "parentId": "14286849",
+    "version": 1,
+    "fileName": "14516521-backlog-data-entry-portal.md"
   },
   {
     "id": "14548993",
     "title": "Backlog EPIC-14: Profile Verification & Privacy",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14548993-backlog-epic-14-profile-verification-privacy.md"
   },
   {
     "id": "14549035",
     "title": "Backlog EPIC-17: Subscription & Payments",
     "parentId": "14286849",
-    "version": 1,
+    "version": 2,
     "fileName": "14549035-backlog-epic-17-subscription-payments.md"
   }
 ]

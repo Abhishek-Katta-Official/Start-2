@@ -41,6 +41,10 @@ export function readBacklog() {
   });
 }
 
+export function readPortals() {
+  return readJson(join(planFolder, 'portalScreens.json'));
+}
+
 export function readPhases() {
   return readJson(join(planFolder, 'journeyPhases.json'));
 }

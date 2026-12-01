@@ -4404,5 +4404,294 @@
     "priority": "Medium",
     "links": [],
     "updated": "2026-12-01T07:59:22.100+0530"
+  },
+  {
+    "key": "SCRUM-303",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-09-06 - Define roles and the permission matrix",
+    "parent": "SCRUM-98",
+    "labels": [
+      "backlog",
+      "epic-09",
+      "fullstack",
+      "p1",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:30.945+0530"
+  },
+  {
+    "key": "SCRUM-304",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-10-05 - Approve, suspend and reactivate tenants",
+    "parent": "SCRUM-99",
+    "labels": [
+      "backlog",
+      "epic-10",
+      "fullstack",
+      "p1",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:32.683+0530"
+  },
+  {
+    "key": "SCRUM-305",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-11-05 - Register a walk-in member at the branch",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0",
+      "portal-data-entry"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:34.500+0530"
+  },
+  {
+    "key": "SCRUM-306",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-11-06 - Set partner preferences for an assisted member",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0",
+      "portal-data-entry"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:36.227+0530"
+  },
+  {
+    "key": "SCRUM-307",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-14-05 - Configure required verifications per tenant",
+    "parent": "SCRUM-102",
+    "labels": [
+      "backlog",
+      "epic-14",
+      "fullstack",
+      "p1",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:37.911+0530"
+  },
+  {
+    "key": "SCRUM-308",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-14-06 - Configure privacy defaults, abuse categories and consent texts",
+    "parent": "SCRUM-102",
+    "labels": [
+      "backlog",
+      "epic-14",
+      "fullstack",
+      "p1",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:39.809+0530"
+  },
+  {
+    "key": "SCRUM-309",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-15-09 - Shortlist profiles for an assisted member",
+    "parent": "SCRUM-103",
+    "labels": [
+      "backlog",
+      "epic-15",
+      "fullstack",
+      "p1",
+      "portal-data-entry"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:41.599+0530"
+  },
+  {
+    "key": "SCRUM-310",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-15-10 - Notify staff about their work",
+    "parent": "SCRUM-103",
+    "labels": [
+      "backlog",
+      "epic-15",
+      "fullstack",
+      "p1",
+      "portal-data-entry"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:43.223+0530"
+  },
+  {
+    "key": "SCRUM-311",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-15-11 - Manage notification templates, channels and languages",
+    "parent": "SCRUM-103",
+    "labels": [
+      "backlog",
+      "epic-15",
+      "fullstack",
+      "p1",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:44.765+0530"
+  },
+  {
+    "key": "SCRUM-312",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-16-06 - Build the matchmaker dashboard",
+    "parent": "SCRUM-104",
+    "labels": [
+      "backlog",
+      "epic-16",
+      "fullstack",
+      "p0",
+      "portal-data-entry"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:46.296+0530"
+  },
+  {
+    "key": "SCRUM-313",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-16-07 - Configure lead sources, pipeline stages and workload limits",
+    "parent": "SCRUM-104",
+    "labels": [
+      "backlog",
+      "epic-16",
+      "fullstack",
+      "p2",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:47.827+0530"
+  },
+  {
+    "key": "SCRUM-314",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-17-07 - Sell a bureau package at the branch",
+    "parent": "SCRUM-105",
+    "labels": [
+      "backlog",
+      "epic-17",
+      "fullstack",
+      "p0",
+      "portal-data-entry"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:49.358+0530"
+  },
+  {
+    "key": "SCRUM-315",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-17-08 - Record offline payments",
+    "parent": "SCRUM-105",
+    "labels": [
+      "backlog",
+      "epic-17",
+      "fullstack",
+      "p0",
+      "portal-data-entry"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:51.028+0530"
+  },
+  {
+    "key": "SCRUM-316",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-07 - Give staff support tools",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p1",
+      "portal-data-entry"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:52.562+0530"
+  },
+  {
+    "key": "SCRUM-317",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-08 - Configure profile wizard fields and completion rules",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p1",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:54.326+0530"
+  },
+  {
+    "key": "SCRUM-318",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-09 - Configure search filters and engagement limits per plan",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p1",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:55.776+0530"
+  },
+  {
+    "key": "SCRUM-319",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "BL-18-10 - Configure member lifecycle reasons and member codes",
+    "parent": "SCRUM-106",
+    "labels": [
+      "backlog",
+      "epic-18",
+      "fullstack",
+      "p2",
+      "portal-metadata"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-01T08:11:57.530+0530"
   }
 ]

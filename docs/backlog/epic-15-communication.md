@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-103](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-103) | Build | 07.Interest, 08.Shortlist, 09.Chat, 18.Notification | 15 | 0 | 0% |
+| [SCRUM-103](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-103) | Build | 07.Interest, 08.Shortlist, 09.Chat, 18.Notification | 18 | 0 | 0% |
 
 ## Purpose
 
@@ -28,7 +28,7 @@ Implement interests, shortlist, real-time chat (SignalR) with read, typing and o
 | [ ] To Do | [SCRUM-160](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-160) | Story | JP5-01 - Chat in real time with a connection |
 | [ ] To Do | [SCRUM-173](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-173) | Story | JP7-04 - Get notified about important events |
 
-## To do: missing work (8)
+## To do: missing work (11)
 
 ### [ ] BL-15-01 Build the SignalR chat hub
 
@@ -153,6 +153,54 @@ As a member, I want a bell with unread notifications, so that I can catch up on 
 
 - Notification list and mark-read endpoints
 - Bell in NavigationShell
+
+### [ ] BL-15-09 Shortlist profiles for an assisted member
+
+**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
+
+As a matchmaker, I want to keep a shortlist for each assisted member, so that I can discuss candidates with the family before sending interests.
+
+**Acceptance criteria**
+
+- **Given** I shortlist a profile for a member **when** I open that member's shortlist **then** the profile is listed with my note and the plan's shortlist limit is applied.
+
+**Tasks**
+
+- Staff shortlist endpoints on behalf of a member
+- Shortlist panel in the Data Entry member view
+
+### [ ] BL-15-10 Notify staff about their work
+
+**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
+
+As a matchmaker, I want notifications when a profile is submitted, a member is assigned to me, an interest arrives for my member or a follow-up is due, so that I act on time.
+
+**Acceptance criteria**
+
+- **Given** a member assigned to me receives an interest **when** the event is processed **then** I get an in-app notification linking to that member.
+
+**Tasks**
+
+- Staff notification templates
+- Bell and inbox in the Data Entry Portal (reuse BL-15-08)
+
+### [ ] BL-15-11 Manage notification templates, channels and languages
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
+
+As a platform admin, I want to edit the text of every notification per channel and language, so that wording and translations change without a release.
+
+**Acceptance criteria**
+
+- **Given** I edit the Interest received template in Telugu for WhatsApp **when** a Telugu-speaking member receives an interest **then** the WhatsApp message uses my text.
+- **Given** a template uses a placeholder that doesn't exist **when** I save it **then** the save is refused.
+
+**Tasks**
+
+- NotificationTemplate entity (code, channel, language, body, version)
+- Placeholder validation
+- Preview with sample data
+- Templates screen
 
 ## Done in this backlog (0)
 

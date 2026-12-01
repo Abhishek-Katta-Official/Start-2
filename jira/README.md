@@ -9,7 +9,8 @@ This folder keeps the repository in step with the **SCRUM** Jira project and the
 | `plan/sdlcEpics.json` | The 26 SDLC epics, their deliverables, dependencies and bricks | Hand-edited |
 | `plan/completedWork.json` | Repository work to log in Jira | Hand-edited |
 | `plan/brickRequirements.json` | Source data for every `src/Bricks/*/REQUIREMENTS.md` | Hand-edited |
-| `plan/backlog/*.json` | Detailed backlog stories (BL-xx-yy) per SDLC epic: story, Given / When / Then, tasks, priority, points, status | Hand-edited |
+| `plan/backlog/*.json` | Detailed backlog stories (BL-xx-yy) per SDLC epic: story, Given / When / Then, tasks, priority, points, status, optional portal | Hand-edited |
+| `plan/portalScreens.json` | Screen inventory of the Public, Data Entry and Metadata portals: route, status (Done, Partial, Placeholder, Missing) and the JP / BL stories behind each screen | Hand-edited |
 | `updates/YYYY-MM-DD.md` | Log of every change written to Jira | Write scripts |
 | `scripts/` | Node scripts (no dependencies, Node 20+) | |
 | `../appsettings.Secrets.json` | Credentials (`Atlassian` section), shared with the Figma scripts. Git-ignored; copy from `appsettings.Secrets.example.json`. | You |

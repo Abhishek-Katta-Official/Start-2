@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-98](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-98) | Build | 01.Identity | 9 | 4 | 44% |
+| [SCRUM-98](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-98) | Build | 01.Identity | 10 | 4 | 40% |
 
 ## Purpose
 
@@ -27,7 +27,7 @@ Implement registration, email and phone verification, OTP, login, JWT and refres
 | [x] Done | [SCRUM-123](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-123) | Story | JP1-04 - Staff sign in with OTP |
 | [x] Done | [SCRUM-177](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-177) | Story | JP7-08 - Role-based access to portals |
 
-## To do: missing work (5)
+## To do: missing work (6)
 
 ### [ ] BL-09-01 Refresh tokens and sign out everywhere
 
@@ -107,6 +107,24 @@ As a platform admin, I want to invite, change role and disable staff accounts, s
 - Staff list and invite screen in Metadata Portal
 - Role change endpoint
 - Disable account endpoint
+
+### [ ] BL-09-06 Define roles and the permission matrix
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
+
+As a platform admin, I want to see and change which role can do what in each portal, so that branch admins, matchmakers and data-entry staff get exactly the access they need.
+
+**Acceptance criteria**
+
+- **Given** I open Roles and permissions **when** I untick Approve profile for Matchmaker **then** matchmakers no longer see Approve and the API refuses the action.
+- **Given** a permission changes **when** the change is saved **then** it is recorded in the audit log.
+
+**Tasks**
+
+- Permission catalogue (e.g. profile.approve, match.override, payment.offline)
+- Role-permission table per tenant
+- Permission-based policies replacing role checks
+- Matrix screen in Metadata Portal
 
 ## Done in this backlog (0)
 

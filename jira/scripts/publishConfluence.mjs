@@ -93,7 +93,10 @@ const readme = readFileSync(join(backlogFolder, 'README.md'), 'utf8');
 const rootId = await upsertPage(rootTitle, readme.replace(/^# .*\n/, ''), rootParentId);
 const log = [`${isApplyMode ? 'Published' : 'Planned'} "${rootTitle}" (${rootId})`];
 
-for (const file of readdirSync(backlogFolder).filter((name) => name.startsWith('epic-')).sort()) {
+const backlogFiles = readdirSync(backlogFolder).sort();
+const pageFiles = [...backlogFiles.filter((name) => name.startsWith('portal-')), ...backlogFiles.filter((name) => name.startsWith('epic-'))];
+
+for (const file of pageFiles) {
   const markdown = readFileSync(join(backlogFolder, file), 'utf8');
   const title = `Backlog ${titleOf(markdown)}`;
   const pageId = await upsertPage(title, markdown.replace(/^# .*\n/, ''), rootId);
