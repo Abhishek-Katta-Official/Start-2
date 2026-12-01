@@ -5,6 +5,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Master Data', path: '/master-data' },
   { label: 'Plans', path: '/plans' },
   { label: 'Matching', path: '/matching' },
+  { label: 'Engagement', path: '/engagement' },
   { label: 'Portals', path: '/portal-settings' },
   { label: 'Tenants', path: '/tenants' },
 ];

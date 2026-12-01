@@ -6,27 +6,22 @@ using ModelContextProtocol.Server;
 namespace Matrimony.Shortlist.Mcp.Tools;
 
 [McpServerToolType]
-public sealed class ShortlistTools(IShortlistEntryService service)
+public sealed class ShortlistTools(IShortlistService shortlists, IShortlistSettingsService settings)
 {
     [McpServerTool(Name = "shortlist_list", ReadOnly = true)]
-    [Description("Lists every shortlist entry record in the Shortlist brick.")]
-    public Task<IReadOnlyList<ShortlistEntryResponse>> ListAsync(CancellationToken cancellationToken) =>
-        service.ListAsync(cancellationToken);
-
-    [McpServerTool(Name = "shortlist_find", ReadOnly = true)]
-    [Description("Finds one shortlist entry record by its id.")]
-    public Task<ShortlistEntryResponse?> FindAsync(
-        [Description("The shortlist entry id.")] Guid id,
+    [Description("Lists a member's private shortlist with each candidate's summary and note, and the member's shortlist limit.")]
+    public Task<ShortlistResponse> ListAsync(
+        [Description("The member's user id.")] Guid memberUserId,
         CancellationToken cancellationToken) =>
-        service.FindAsync(id, cancellationToken);
+        shortlists.ListAsync(memberUserId, cancellationToken);
 
-    [McpServerTool(Name = "shortlist_create", Destructive = false)]
-    [Description("Creates a new shortlist entry record in the Pending status.")]
-    public Task<ShortlistEntryResponse> CreateAsync(CancellationToken cancellationToken) =>
-        service.CreateAsync(cancellationToken);
+    [McpServerTool(Name = "shortlist_read_settings", ReadOnly = true)]
+    [Description("Reads the shortlist size limits for free and paid members.")]
+    public Task<ShortlistSettingsResponse> ReadSettingsAsync(CancellationToken cancellationToken) =>
+        settings.ReadAsync(cancellationToken);
 
     [McpServerTool(Name = "shortlist_calculate_statistics", ReadOnly = true)]
-    [Description("Calculates total, active and archived shortlist entry counts.")]
+    [Description("Counts all shortlist entries.")]
     public Task<ShortlistEntryStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken) =>
-        service.CalculateStatisticsAsync(cancellationToken);
+        shortlists.CalculateStatisticsAsync(cancellationToken);
 }

@@ -4,7 +4,7 @@ import { colors, gradients, radius, shadows, spacing, typography } from '@matrim
 import type { ProfileSummaryCardProps } from '../types/ProfileSummaryCardProps';
 import { StatusBadge } from './StatusBadge';
 
-const badgeTones = { Verified: 'verified', Premium: 'premium', 'Recommended by your matchmaker': 'premium', Published: 'verified', Submitted: 'pending', Draft: 'pending', Rejected: 'rejected' } as const;
+const badgeTones = { Verified: 'verified', Premium: 'premium', 'Recommended by your matchmaker': 'premium', Published: 'verified', Submitted: 'pending', Draft: 'pending', Rejected: 'rejected', Connected: 'verified', 'Awaiting reply': 'pending', Declined: 'rejected', Withdrawn: 'pending', Expired: 'rejected', 'Sent by matchmaker': 'premium' } as const;
 
 export function ProfileSummaryCard({ name, initials, meta, matchLabel, badges = [], children }: ProfileSummaryCardProps) {
   return (

@@ -4,9 +4,17 @@ namespace Matrimony.Shortlist.Domain.Repositories;
 
 public interface IShortlistEntryRepository
 {
-    Task AddAsync(ShortlistEntry entity, CancellationToken cancellationToken);
+    ShortlistEntry Add(ShortlistEntry entity);
 
-    Task<ShortlistEntry?> FindAsync(Guid id, CancellationToken cancellationToken);
+    void Remove(ShortlistEntry entity);
+
+    Task<ShortlistEntry?> FindAsync(Guid ownerUserId, Guid candidateUserId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<ShortlistEntry>> ListForOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken);
+
+    Task<int> CountForOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<ShortlistEntry>> ListAsync(CancellationToken cancellationToken);
+
+    Task SaveChangesAsync(CancellationToken cancellationToken);
 }

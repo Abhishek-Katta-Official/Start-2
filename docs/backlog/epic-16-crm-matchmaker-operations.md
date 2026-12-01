@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-104](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-104) | Build | 12.Matchmaker, 13.Crm | 14 | 4 | 29% |
+| [SCRUM-104](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-104) | Build | 12.Matchmaker, 13.Crm | 14 | 5 | 36% |
 
 ## Purpose
 
@@ -26,7 +26,7 @@ Implement leads, lead sources and qualification, matchmaker assignment and workl
 | [x] Done | [SCRUM-142](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-142) | Story | JP2-09 - See my assigned members |
 | [x] Done | [SCRUM-143](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-143) | Story | JP2-10 - Search the member database |
 | [x] Done | [SCRUM-150](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-150) | Story | JP3-04 - Override matches as a matchmaker |
-| [ ] To Do | [SCRUM-159](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-159) | Story | JP4-06 - Send interests for an assisted member |
+| [x] Done | [SCRUM-159](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-159) | Story | JP4-06 - Send interests for an assisted member |
 | [ ] To Do | [SCRUM-164](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-164) | Story | JP5-05 - Schedule a family meeting |
 | [ ] To Do | [SCRUM-165](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-165) | Story | JP6-01 - Record family discussions |
 

@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-103](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-103) | Build | 07.Interest, 08.Shortlist, 09.Chat, 18.Notification | 18 | 0 | 0% |
+| [SCRUM-103](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-103) | Build | 07.Interest, 08.Shortlist, 09.Chat, 18.Notification | 18 | 6 | 33% |
 
 ## Purpose
 
@@ -20,15 +20,15 @@ Implement interests, shortlist, real-time chat (SignalR) with read, typing and o
 
 | Status | Key | Type | Summary |
 |--------|-----|------|---------|
-| [ ] To Do | [SCRUM-154](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-154) | Story | JP4-01 - Shortlist a profile |
-| [ ] To Do | [SCRUM-155](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-155) | Story | JP4-02 - Send an interest |
-| [ ] To Do | [SCRUM-156](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-156) | Story | JP4-03 - Accept or decline an interest |
-| [ ] To Do | [SCRUM-157](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-157) | Story | JP4-04 - Withdraw an interest |
-| [ ] To Do | [SCRUM-158](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-158) | Story | JP4-05 - Expire unanswered interests |
+| [x] Done | [SCRUM-154](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-154) | Story | JP4-01 - Shortlist a profile |
+| [x] Done | [SCRUM-155](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-155) | Story | JP4-02 - Send an interest |
+| [x] Done | [SCRUM-156](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-156) | Story | JP4-03 - Accept or decline an interest |
+| [x] Done | [SCRUM-157](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-157) | Story | JP4-04 - Withdraw an interest |
+| [x] Done | [SCRUM-158](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-158) | Story | JP4-05 - Expire unanswered interests |
 | [ ] To Do | [SCRUM-160](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-160) | Story | JP5-01 - Chat in real time with a connection |
 | [ ] To Do | [SCRUM-173](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-173) | Story | JP7-04 - Get notified about important events |
 
-## To do: missing work (11)
+## To do: missing work (10)
 
 ### [ ] BL-15-01 Build the SignalR chat hub
 
@@ -154,21 +154,6 @@ As a member, I want a bell with unread notifications, so that I can catch up on 
 - Notification list and mark-read endpoints
 - Bell in NavigationShell
 
-### [ ] BL-15-09 Shortlist profiles for an assisted member
-
-**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
-
-As a matchmaker, I want to keep a shortlist for each assisted member, so that I can discuss candidates with the family before sending interests.
-
-**Acceptance criteria**
-
-- **Given** I shortlist a profile for a member **when** I open that member's shortlist **then** the profile is listed with my note and the plan's shortlist limit is applied.
-
-**Tasks**
-
-- Staff shortlist endpoints on behalf of a member
-- Shortlist panel in the Data Entry member view
-
 ### [ ] BL-15-10 Notify staff about their work
 
 **Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
@@ -202,7 +187,20 @@ As a platform admin, I want to edit the text of every notification per channel a
 - Preview with sample data
 - Templates screen
 
-## Done in this backlog (0)
+## Done in this backlog (1)
 
-None yet.
+### [x] BL-15-09 Shortlist profiles for an assisted member
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
+
+As a matchmaker, I want to keep a shortlist for each assisted member, so that I can discuss candidates with the family before sending interests.
+
+**Acceptance criteria**
+
+- **Given** I shortlist a profile for a member **when** I open that member's shortlist **then** the profile is listed with my note and the plan's shortlist limit is applied.
+
+**Tasks**
+
+- Staff shortlist endpoints on behalf of a member
+- Shortlist panel in the Data Entry member view
 

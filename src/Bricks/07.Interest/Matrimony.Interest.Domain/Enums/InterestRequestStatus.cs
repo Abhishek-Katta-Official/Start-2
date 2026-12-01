@@ -2,7 +2,9 @@ namespace Matrimony.Interest.Domain.Enums;
 
 public enum InterestRequestStatus
 {
-    Pending,
-    Active,
-    Archived
+    Sent,
+    Accepted,
+    Declined,
+    Withdrawn,
+    Expired
 }

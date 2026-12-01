@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `engagement`
 **MVP:** Add, remove, private notes.
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 
 ## 1. Purpose
 

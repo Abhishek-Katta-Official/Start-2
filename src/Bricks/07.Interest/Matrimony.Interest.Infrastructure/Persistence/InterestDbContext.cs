@@ -1,5 +1,5 @@
-using Matrimony.Interest.Domain.Entities;
 using Matrimony.DataLayer;
+using Matrimony.Interest.Domain.Entities;
 using Matrimony.SharedKernel;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,4 +13,6 @@ public sealed class InterestDbContext(DbContextOptions<InterestDbContext> option
     protected override string Schema => SchemaName;
 
     public DbSet<InterestRequest> InterestRequests => Set<InterestRequest>();
+
+    public DbSet<EngagementSettings> EngagementSettings => Set<EngagementSettings>();
 }

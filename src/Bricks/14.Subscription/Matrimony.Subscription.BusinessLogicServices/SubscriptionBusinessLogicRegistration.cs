@@ -13,6 +13,7 @@ public static class SubscriptionBusinessLogicRegistration
         services.TryAddSingleton(TimeProvider.System);
         return services
             .AddScoped<IPlanSubscriptionService, PlanSubscriptionService>()
-            .AddScoped<IFeatureGate, SubscriptionFeatureGate>();
+            .AddScoped<IFeatureGate, SubscriptionFeatureGate>()
+            .AddScoped<IMembershipTierReader, SubscriptionMembershipTierReader>();
     }
 }

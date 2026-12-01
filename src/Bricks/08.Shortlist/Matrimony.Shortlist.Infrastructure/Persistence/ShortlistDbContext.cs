@@ -1,6 +1,6 @@
-using Matrimony.Shortlist.Domain.Entities;
 using Matrimony.DataLayer;
 using Matrimony.SharedKernel;
+using Matrimony.Shortlist.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Matrimony.Shortlist.Infrastructure.Persistence;
@@ -13,4 +13,6 @@ public sealed class ShortlistDbContext(DbContextOptions<ShortlistDbContext> opti
     protected override string Schema => SchemaName;
 
     public DbSet<ShortlistEntry> ShortlistEntries => Set<ShortlistEntry>();
+
+    public DbSet<ShortlistSettings> ShortlistSettings => Set<ShortlistSettings>();
 }

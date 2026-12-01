@@ -2024,7 +2024,7 @@
   {
     "key": "SCRUM-154",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP4-01 - Shortlist a profile",
     "parent": "SCRUM-103",
     "labels": [
@@ -2035,12 +2035,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:36.849+0530"
+    "updated": "2026-12-01T08:46:32.715+0530"
   },
   {
     "key": "SCRUM-155",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP4-02 - Send an interest",
     "parent": "SCRUM-103",
     "labels": [
@@ -2051,12 +2051,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:40.038+0530"
+    "updated": "2026-12-01T08:46:33.485+0530"
   },
   {
     "key": "SCRUM-156",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP4-03 - Accept or decline an interest",
     "parent": "SCRUM-103",
     "labels": [
@@ -2067,12 +2067,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:47.502+0530"
+    "updated": "2026-12-01T08:46:34.136+0530"
   },
   {
     "key": "SCRUM-157",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP4-04 - Withdraw an interest",
     "parent": "SCRUM-103",
     "labels": [
@@ -2083,12 +2083,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:49.470+0530"
+    "updated": "2026-12-01T08:46:34.723+0530"
   },
   {
     "key": "SCRUM-158",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP4-05 - Expire unanswered interests",
     "parent": "SCRUM-103",
     "labels": [
@@ -2099,12 +2099,12 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:51.485+0530"
+    "updated": "2026-12-01T08:46:35.329+0530"
   },
   {
     "key": "SCRUM-159",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "JP4-06 - Send interests for an assisted member",
     "parent": "SCRUM-104",
     "labels": [
@@ -2115,7 +2115,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T01:33:53.504+0530"
+    "updated": "2026-12-01T08:46:35.979+0530"
   },
   {
     "key": "SCRUM-160",
@@ -4510,7 +4510,7 @@
   {
     "key": "SCRUM-309",
     "type": "Story",
-    "status": "To Do",
+    "status": "Done",
     "summary": "BL-15-09 - Shortlist profiles for an assisted member",
     "parent": "SCRUM-103",
     "labels": [
@@ -4522,7 +4522,7 @@
     ],
     "priority": "Medium",
     "links": [],
-    "updated": "2026-12-01T08:11:41.599+0530"
+    "updated": "2026-12-01T08:46:38.526+0530"
   },
   {
     "key": "SCRUM-310",

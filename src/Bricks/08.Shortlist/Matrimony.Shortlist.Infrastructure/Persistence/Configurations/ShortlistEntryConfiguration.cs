@@ -1,4 +1,5 @@
 using Matrimony.Shortlist.Domain.Entities;
+using Matrimony.Shortlist.Domain.Rules;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -9,12 +10,8 @@ public sealed class ShortlistEntryConfiguration : IEntityTypeConfiguration<Short
     public void Configure(EntityTypeBuilder<ShortlistEntry> builder)
     {
         builder.ToTable("ShortlistEntries");
-
-        builder.Property(entity => entity.Status)
-            .HasConversion<string>()
-            .HasMaxLength(32)
-            .IsRequired();
-
-        builder.HasIndex(entity => entity.Status);
+        builder.Property(entry => entry.Note).HasMaxLength(ShortlistRules.NoteMaxLength);
+        builder.Ignore(entry => entry.IsAddedOnBehalf);
+        builder.HasIndex(entry => new { entry.OwnerUserId, entry.CandidateUserId });
     }
 }

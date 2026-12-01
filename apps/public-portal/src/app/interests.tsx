@@ -1,19 +1,27 @@
-import { colors } from '@matrimony/config';
-import { BrickStatisticsCard, ResponsiveGrid, ScreenContainer } from '@matrimony/ui';
-import { apiBaseUrl } from '../constants/apiBaseUrl';
+import { useState } from 'react';
+import { ChoiceChips, ScreenContainer } from '@matrimony/ui';
+import { InterestTab } from '../components/interests/InterestTab';
+import { ShortlistTab } from '../components/interests/ShortlistTab';
+import { RequireSession } from '../components/RequireSession';
+import { interestTabs } from '../constants/interestTabs';
+
+function InterestsView() {
+  const [selected, setSelected] = useState<string[]>([interestTabs[0]]);
+  const tab = selected[0] ?? interestTabs[0];
+  return (
+    <>
+      <ChoiceChips label="Show" options={interestTabs} selected={[tab]} onChange={(next) => setSelected(next.length > 0 ? next : [tab])} />
+      {tab === 'Shortlist' ? <ShortlistTab /> : <InterestTab direction={tab === 'Sent' ? 'Sent' : 'Received'} />}
+    </>
+  );
+}
 
 export default function InterestsScreen() {
   return (
-    <ScreenContainer overline="Public Portal" title="Interests" subtitle="Interests you sent and received.">
-      <ResponsiveGrid>
-        <BrickStatisticsCard
-          title="Interests"
-          description="Accepted interests unlock chat."
-          baseUrl={apiBaseUrl}
-          route="interests"
-          accentColor={colors.accentSapphire}
-        />
-      </ResponsiveGrid>
+    <ScreenContainer overline="Phase 4 · Engagement" title="Interests" subtitle="Interests you received and sent, and the profiles you shortlisted.">
+      <RequireSession>
+        <InterestsView />
+      </RequireSession>
     </ScreenContainer>
   );
 }
