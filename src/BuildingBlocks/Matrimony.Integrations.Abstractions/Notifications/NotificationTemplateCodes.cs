@@ -35,4 +35,6 @@ public static class NotificationTemplateCodes
     public const string MemberAccessRevoked = "member.access_revoked";
 
     public const string MemberStatusChanged = "member.status_changed";
+
+    public const string OnboardingStatusChanged = "onboarding.status_changed";
 }

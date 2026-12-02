@@ -122,3 +122,5 @@ export { useProtectedFile } from './hooks/useProtectedFile';
 export type { ProfileManagementPanelProps } from './types/ProfileManagementPanelProps';
 export type { ProfileViewCardProps } from './types/ProfileViewCardProps';
 export type { PickedUpload } from './types/PickedUpload';
+export { OnboardingProgressPanel } from './components/OnboardingProgressPanel';
+export type { OnboardingProgressPanelProps } from './types/OnboardingProgressPanelProps';

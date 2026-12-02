@@ -61,9 +61,10 @@
       "blocks SCRUM-101",
       "blocks SCRUM-102",
       "blocks SCRUM-103",
-      "blocks SCRUM-104"
+      "blocks SCRUM-104",
+      "blocks SCRUM-525"
     ],
-    "updated": "2026-12-01T00:05:49.148+0530"
+    "updated": "2026-12-03T00:01:17.162+0530"
   },
   {
     "key": "SCRUM-10",
@@ -1139,9 +1140,10 @@
     "links": [
       "is blocked by SCRUM-9",
       "blocks SCRUM-101",
-      "blocks SCRUM-108"
+      "blocks SCRUM-108",
+      "blocks SCRUM-525"
     ],
-    "updated": "2026-12-01T00:05:56.203+0530"
+    "updated": "2026-12-03T00:04:26.909+0530"
   },
   {
     "key": "SCRUM-101",
@@ -1161,9 +1163,10 @@
       "is blocked by SCRUM-102",
       "blocks SCRUM-103",
       "blocks SCRUM-104",
-      "blocks SCRUM-108"
+      "blocks SCRUM-108",
+      "blocks SCRUM-526"
     ],
-    "updated": "2026-12-01T00:05:56.832+0530"
+    "updated": "2026-12-03T00:04:28.607+0530"
   },
   {
     "key": "SCRUM-102",
@@ -7682,5 +7685,1425 @@
     "priority": "Medium",
     "links": [],
     "updated": "2026-12-02T22:53:25.897+0530"
+  },
+  {
+    "key": "SCRUM-525",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-27: Member Onboarding & Lifecycle System",
+    "parent": null,
+    "labels": [
+      "onboarding",
+      "sdlc",
+      "system"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-9",
+      "is blocked by SCRUM-100",
+      "blocks SCRUM-526"
+    ],
+    "updated": "2026-12-03T00:04:27.927+0530"
+  },
+  {
+    "key": "SCRUM-526",
+    "type": "Epic",
+    "status": "Idea",
+    "summary": "EPIC-28: Matchmaking & Engagement System",
+    "parent": null,
+    "labels": [
+      "matchmaking",
+      "sdlc",
+      "system"
+    ],
+    "priority": "Medium",
+    "links": [
+      "is blocked by SCRUM-525",
+      "is blocked by SCRUM-101"
+    ],
+    "updated": "2026-12-03T00:04:28.629+0530"
+  },
+  {
+    "key": "SCRUM-527",
+    "type": "Story",
+    "status": "Done",
+    "summary": "SYS1-01 - Introduce the System layer for cross-brick workflows",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-27",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:33.143+0530"
+  },
+  {
+    "key": "SCRUM-528",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-01.1 - src/Systems/01.MemberOnboarding with Domain, DTOs, BusinessLogicServices, Infrastructure and Api projects",
+    "parent": "SCRUM-527",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:28.859+0530"
+  },
+  {
+    "key": "SCRUM-529",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-01.2 - Own schema onboarding and migrations through scripts/database.ps1",
+    "parent": "SCRUM-527",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:30.632+0530"
+  },
+  {
+    "key": "SCRUM-530",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-01.3 - Host composition registers the system and its endpoints",
+    "parent": "SCRUM-527",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:32.148+0530"
+  },
+  {
+    "key": "SCRUM-531",
+    "type": "Story",
+    "status": "Done",
+    "summary": "SYS1-02 - Model onboarding cases, steps, transitions and issues",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-27",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:39.175+0530"
+  },
+  {
+    "key": "SCRUM-532",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-02.1 - OnboardingCase, OnboardingStep, OnboardingTransition, OnboardingIssue",
+    "parent": "SCRUM-531",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:35.954+0530"
+  },
+  {
+    "key": "SCRUM-533",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-02.2 - Workflow definition v1 with twelve steps",
+    "parent": "SCRUM-531",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:37.545+0530"
+  },
+  {
+    "key": "SCRUM-534",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-02.3 - OnboardingWorkflow, OnboardingWorkflowVersion and OnboardingExecution as stored entities",
+    "parent": "SCRUM-531",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:44.237+0530"
+  },
+  {
+    "key": "SCRUM-535",
+    "type": "Story",
+    "status": "Done",
+    "summary": "SYS1-03 - Evaluate onboarding steps from the bricks",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-27",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:45.903+0530"
+  },
+  {
+    "key": "SCRUM-536",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-03.1 - OnboardingFactsReader over IMemberAccountService, IProfileEditingService, IPartnerPreferenceService, IMemberConsentReader, IMembershipTierReader, IMemberPlacementReader",
+    "parent": "SCRUM-535",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:41.724+0530"
+  },
+  {
+    "key": "SCRUM-537",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-03.2 - OnboardingStepChecks and OnboardingStatusRule",
+    "parent": "SCRUM-535",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:43.403+0530"
+  },
+  {
+    "key": "SCRUM-538",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-03.3 - Progress from required steps",
+    "parent": "SCRUM-535",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:45.284+0530"
+  },
+  {
+    "key": "SCRUM-539",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "SYS1-04 - Start onboarding through self, family and bureau channels",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backlog",
+      "epic-27",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:52.950+0530"
+  },
+  {
+    "key": "SCRUM-540",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-04.1 - POST /api/onboarding/me/start and /members/{id}/start with channel Self, Family or Bureau",
+    "parent": "SCRUM-539",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:49.102+0530"
+  },
+  {
+    "key": "SCRUM-541",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-04.2 - Idempotent: one case per member",
+    "parent": "SCRUM-539",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:50.759+0530"
+  },
+  {
+    "key": "SCRUM-542",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-04.3 - Several profiles per account when configuration allows (MOS-003)",
+    "parent": "SCRUM-539",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:44.843+0530"
+  },
+  {
+    "key": "SCRUM-543",
+    "type": "Story",
+    "status": "Done",
+    "summary": "SYS1-05 - Gate submission, verification and approval",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-27",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:59.534+0530"
+  },
+  {
+    "key": "SCRUM-544",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-05.1 - Submit, approve and reject through IProfileLifecycleService",
+    "parent": "SCRUM-543",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:55.561+0530"
+  },
+  {
+    "key": "SCRUM-545",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-05.2 - Blocking steps listed by OnboardingEvaluator",
+    "parent": "SCRUM-543",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:57.141+0530"
+  },
+  {
+    "key": "SCRUM-546",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-05.3 - Rejection moves the case to ResubmissionRequired (MOS-012)",
+    "parent": "SCRUM-543",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:01:58.898+0530"
+  },
+  {
+    "key": "SCRUM-547",
+    "type": "Story",
+    "status": "Done",
+    "summary": "SYS1-06 - Require consent before publication",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-27",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:03.504+0530"
+  },
+  {
+    "key": "SCRUM-548",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-06.1 - IMemberConsentReader contract implemented by the Member brick",
+    "parent": "SCRUM-547",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:01.982+0530"
+  },
+  {
+    "key": "SCRUM-549",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-06.2 - Visibility settings from the Privacy & Safety brick",
+    "parent": "SCRUM-547",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:45.692+0530"
+  },
+  {
+    "key": "SCRUM-550",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "SYS1-07 - Check subscription eligibility for paid publication",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-27",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:08.048+0530"
+  },
+  {
+    "key": "SCRUM-551",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-07.1 - Optional Membership plan step from IMembershipTierReader",
+    "parent": "SCRUM-550",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:06.208+0530"
+  },
+  {
+    "key": "SCRUM-552",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-07.2 - Configuration switch that makes the plan step mandatory",
+    "parent": "SCRUM-550",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:46.320+0530"
+  },
+  {
+    "key": "SCRUM-553",
+    "type": "Story",
+    "status": "Done",
+    "summary": "SYS1-08 - Notify members on onboarding transitions",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-27",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:11.433+0530"
+  },
+  {
+    "key": "SCRUM-554",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-08.1 - OnboardingNotifier through INotificationDispatcher",
+    "parent": "SCRUM-553",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:10.767+0530"
+  },
+  {
+    "key": "SCRUM-555",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "SYS1-09 - Reflect suspension, archive and closure",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-27",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:15.648+0530"
+  },
+  {
+    "key": "SCRUM-556",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-09.1 - Suspended from member Suspended or Closed and profile Suspended or Archived",
+    "parent": "SCRUM-555",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:14.013+0530"
+  },
+  {
+    "key": "SCRUM-557",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-09.2 - Reactivation and closure actions started from the case",
+    "parent": "SCRUM-555",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:46.912+0530"
+  },
+  {
+    "key": "SCRUM-558",
+    "type": "Story",
+    "status": "Done",
+    "summary": "SYS1-10 - Allow audited administrative overrides",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backlog",
+      "epic-27",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:20.532+0530"
+  },
+  {
+    "key": "SCRUM-559",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-10.1 - Override, assign and cancel with reason; Approval and Publication cannot be overridden",
+    "parent": "SCRUM-558",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:18.236+0530"
+  },
+  {
+    "key": "SCRUM-560",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-10.2 - ONBOARDING.CASE.VIEW, MANAGE and OVERRIDE permissions",
+    "parent": "SCRUM-558",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:19.794+0530"
+  },
+  {
+    "key": "SCRUM-561",
+    "type": "Story",
+    "status": "Done",
+    "summary": "SYS1-11 - Refresh cases from brick events",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-27",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:25.206+0530"
+  },
+  {
+    "key": "SCRUM-562",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-11.1 - IProfileEventSubscriber and IMemberEventSubscriber implementations",
+    "parent": "SCRUM-561",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:23.090+0530"
+  },
+  {
+    "key": "SCRUM-563",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-11.2 - Writes only on real changes; retry on concurrent change",
+    "parent": "SCRUM-561",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:24.587+0530"
+  },
+  {
+    "key": "SCRUM-564",
+    "type": "Story",
+    "status": "Done",
+    "summary": "SYS1-12 - Onboarding dashboard and staff case workspace",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backlog",
+      "epic-27",
+      "frontend",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:31.570+0530"
+  },
+  {
+    "key": "SCRUM-565",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-12.1 - Public Portal Onboarding screen",
+    "parent": "SCRUM-564",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:27.934+0530"
+  },
+  {
+    "key": "SCRUM-566",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-12.2 - Data Entry Onboarding list with status filter and case screen with assign, submit, approve, reject, override and cancel",
+    "parent": "SCRUM-564",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:29.423+0530"
+  },
+  {
+    "key": "SCRUM-567",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-12.3 - Shared OnboardingProgressPanel",
+    "parent": "SCRUM-564",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:30.905+0530"
+  },
+  {
+    "key": "SCRUM-568",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS1-13 - Configure onboarding workflows per tenant and branch",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backlog",
+      "epic-27",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:35.556+0530"
+  },
+  {
+    "key": "SCRUM-569",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-13.1 - Workflow configuration with platform, tenant and branch levels, effective dates and versions",
+    "parent": "SCRUM-568",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:47.461+0530"
+  },
+  {
+    "key": "SCRUM-570",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-13.2 - Metadata Portal workflow editor",
+    "parent": "SCRUM-568",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:48.057+0530"
+  },
+  {
+    "key": "SCRUM-571",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS1-14 - Assignment rules, SLAs and escalation",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-27",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:38.860+0530"
+  },
+  {
+    "key": "SCRUM-572",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-14.1 - Assignment rules by branch",
+    "parent": "SCRUM-571",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:48.615+0530"
+  },
+  {
+    "key": "SCRUM-573",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-14.2 - SLA timers and escalation job",
+    "parent": "SCRUM-571",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:49.180+0530"
+  },
+  {
+    "key": "SCRUM-574",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS1-15 - Track executions, retries and failures",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-27",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:41.541+0530"
+  },
+  {
+    "key": "SCRUM-575",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-15.1 - OnboardingExecution entity and retry policy",
+    "parent": "SCRUM-574",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:49.727+0530"
+  },
+  {
+    "key": "SCRUM-576",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS1-16 - Integrate document and ID verification outcomes",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-27",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:43.793+0530"
+  },
+  {
+    "key": "SCRUM-577",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-16.1 - Verification brick contract and events",
+    "parent": "SCRUM-576",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:50.269+0530"
+  },
+  {
+    "key": "SCRUM-578",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS1-17 - Support several profiles per account when allowed",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backlog",
+      "epic-27",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:46.317+0530"
+  },
+  {
+    "key": "SCRUM-579",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-17.1 - Case keyed by member, not login, with configuration check",
+    "parent": "SCRUM-578",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:50.872+0530"
+  },
+  {
+    "key": "SCRUM-580",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "SYS1-18 - Test the onboarding system end to end",
+    "parent": "SCRUM-525",
+    "labels": [
+      "backlog",
+      "epic-27",
+      "p0",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:51.833+0530"
+  },
+  {
+    "key": "SCRUM-581",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-18.1 - 17 unit tests in tests/Matrimony.MemberOnboarding.Tests",
+    "parent": "SCRUM-580",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:48.988+0530"
+  },
+  {
+    "key": "SCRUM-582",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "SYS1-18.2 - 16-step API smoke run",
+    "parent": "SCRUM-580",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:50.382+0530"
+  },
+  {
+    "key": "SCRUM-583",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS1-18.3 - Automated integration tests in CI",
+    "parent": "SCRUM-580",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:51.414+0530"
+  },
+  {
+    "key": "SCRUM-584",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-01 - Create the Matchmaking System and case model",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-28",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:55.169+0530"
+  },
+  {
+    "key": "SCRUM-585",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-01.1 - MatchmakingCase, participants, journey, activities, assignments, outcomes, feedback and transitions in an own schema",
+    "parent": "SCRUM-584",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:51.983+0530"
+  },
+  {
+    "key": "SCRUM-586",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-01.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-584",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:52.537+0530"
+  },
+  {
+    "key": "SCRUM-587",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-02 - Check candidate eligibility",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-28",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:02:58.629+0530"
+  },
+  {
+    "key": "SCRUM-588",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-02.1 - Eligibility from member status, profile publication and plan",
+    "parent": "SCRUM-587",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:53.095+0530"
+  },
+  {
+    "key": "SCRUM-589",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-02.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-587",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:53.651+0530"
+  },
+  {
+    "key": "SCRUM-590",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-03 - Discover candidates with privacy and scope",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-28",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:01.952+0530"
+  },
+  {
+    "key": "SCRUM-591",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-03.1 - Search brick orchestration with tenant, branch, plan and property-level visibility",
+    "parent": "SCRUM-590",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:54.236+0530"
+  },
+  {
+    "key": "SCRUM-592",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-03.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-590",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:54.833+0530"
+  },
+  {
+    "key": "SCRUM-593",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-04 - Recommend candidates with explanations",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-28",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:05.514+0530"
+  },
+  {
+    "key": "SCRUM-594",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-04.1 - Matching brick recommendations, hard constraints, weights, safe explanations and a duplicate window",
+    "parent": "SCRUM-593",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:55.376+0530"
+  },
+  {
+    "key": "SCRUM-595",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-04.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-593",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:56.068+0530"
+  },
+  {
+    "key": "SCRUM-596",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-05 - Orchestrate shortlist and interest in the journey",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-28",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:09.077+0530"
+  },
+  {
+    "key": "SCRUM-597",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-05.1 - Shortlist and Interest brick calls recorded as journey activities, duplicate active interest prevention",
+    "parent": "SCRUM-596",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:56.598+0530"
+  },
+  {
+    "key": "SCRUM-598",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-05.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-596",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:57.103+0530"
+  },
+  {
+    "key": "SCRUM-599",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-06 - Gate contact reveal and chat",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-28",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:12.730+0530"
+  },
+  {
+    "key": "SCRUM-600",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-06.1 - Privacy rules before contact details; chat enabled only after acceptance",
+    "parent": "SCRUM-599",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:57.690+0530"
+  },
+  {
+    "key": "SCRUM-601",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-06.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-599",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:58.275+0530"
+  },
+  {
+    "key": "SCRUM-602",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-07 - Manage meetings and feedback",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backlog",
+      "epic-28",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:16.174+0530"
+  },
+  {
+    "key": "SCRUM-603",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-07.1 - Meeting request, schedule, reschedule, cancel and feedback",
+    "parent": "SCRUM-602",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:58.893+0530"
+  },
+  {
+    "key": "SCRUM-604",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-07.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-602",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:59.489+0530"
+  },
+  {
+    "key": "SCRUM-605",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-08 - Coordinate CRM follow-ups and several matchmakers",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backlog",
+      "epic-28",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:19.231+0530"
+  },
+  {
+    "key": "SCRUM-606",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-08.1 - CRM follow-ups per relationship and multi-matchmaker assignment",
+    "parent": "SCRUM-605",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:00.068+0530"
+  },
+  {
+    "key": "SCRUM-607",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-08.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-605",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:00.615+0530"
+  },
+  {
+    "key": "SCRUM-608",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-09 - Record journey outcomes",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-28",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:22.673+0530"
+  },
+  {
+    "key": "SCRUM-609",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-09.1 - Engaged, married, unsuccessful and closed outcomes without deleting history",
+    "parent": "SCRUM-608",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:01.131+0530"
+  },
+  {
+    "key": "SCRUM-610",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-09.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-608",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:01.680+0530"
+  },
+  {
+    "key": "SCRUM-611",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-10 - Notify participants of journey events",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-28",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:26.550+0530"
+  },
+  {
+    "key": "SCRUM-612",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-10.1 - Event-driven notifications",
+    "parent": "SCRUM-611",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:02.260+0530"
+  },
+  {
+    "key": "SCRUM-613",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-10.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-611",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:02.860+0530"
+  },
+  {
+    "key": "SCRUM-614",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-11 - Apply block, report and safety restrictions",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-28",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:29.859+0530"
+  },
+  {
+    "key": "SCRUM-615",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-11.1 - Safety restrictions across discovery, interest, chat and meetings",
+    "parent": "SCRUM-614",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:03.459+0530"
+  },
+  {
+    "key": "SCRUM-616",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-11.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-614",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:04.038+0530"
+  },
+  {
+    "key": "SCRUM-617",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-12 - Report conversion from discovery to marriage",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backlog",
+      "epic-28",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:33.338+0530"
+  },
+  {
+    "key": "SCRUM-618",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-12.1 - Funnel reports by tenant, branch and matchmaker",
+    "parent": "SCRUM-617",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:04.585+0530"
+  },
+  {
+    "key": "SCRUM-619",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-12.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-617",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:05.173+0530"
+  },
+  {
+    "key": "SCRUM-620",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-13 - Build the matchmaking workspace",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backlog",
+      "epic-28",
+      "frontend",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:36.881+0530"
+  },
+  {
+    "key": "SCRUM-621",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-13.1 - Dashboard, recommendations, compatibility details, shortlist, inbox, chat, meetings, journey timeline",
+    "parent": "SCRUM-620",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:05.808+0530"
+  },
+  {
+    "key": "SCRUM-622",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-13.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-620",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:06.554+0530"
+  },
+  {
+    "key": "SCRUM-623",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "SYS2-14 - Test the matchmaking system end to end",
+    "parent": "SCRUM-526",
+    "labels": [
+      "backlog",
+      "epic-28",
+      "p1",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:03:40.489+0530"
+  },
+  {
+    "key": "SCRUM-624",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-14.1 - Unit, integration and end-to-end journey tests",
+    "parent": "SCRUM-623",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:07.055+0530"
+  },
+  {
+    "key": "SCRUM-625",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "SYS2-14.2 - Data Entry and Public Portal screens for this step",
+    "parent": "SCRUM-623",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-03T00:04:07.702+0530"
   }
 ]

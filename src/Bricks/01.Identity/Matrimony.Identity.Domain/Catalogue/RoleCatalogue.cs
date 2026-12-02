@@ -20,13 +20,14 @@ public static class RoleCatalogue
         "MEMBER.PROFILE.VIEW", "MEMBER.PROFILE.UPDATE", "MEMBER.RECORD.REGISTER", "MEMBER.VIEW", "MEMBER.CREATE", "MEMBER.UPDATE", "MEMBER.ACTIVATE",
         "MEMBER.HISTORY.VIEW", "MEMBER.USER.VIEW", "MEMBER.USER.LINK", "MEMBER.TENANT.VIEW", "MEMBER.BRANCH.ASSIGN", "MEMBER.DELETE.REQUEST",
         "MEMBER.CONSENT.VIEW", "MEMBER.CONSENT.MANAGE", "MEMBER.ACCESS.GRANT", "MEMBER.ACCESS.REVOKE",
-        "PROFILE.VIEW", "PROFILE.CREATE", "PROFILE.UPDATE", "PROFILE.PREVIEW", "PROFILE.HISTORY.VIEW", "PROFILE.MEDIA.VIEW", "PROFILE.MEDIA.UPLOAD", "PROFILE.MEDIA.DELETE", "PROFILE.DOCUMENT.UPLOAD"
+        "PROFILE.VIEW", "PROFILE.CREATE", "PROFILE.UPDATE", "PROFILE.PREVIEW", "PROFILE.HISTORY.VIEW", "PROFILE.MEDIA.VIEW", "PROFILE.MEDIA.UPLOAD", "PROFILE.MEDIA.DELETE", "PROFILE.DOCUMENT.UPLOAD",
+        "ONBOARDING.CASE.VIEW", "ONBOARDING.CASE.MANAGE"
     ];
 
     private static readonly string[] MemberSupervision =
     [
         "MEMBER.SUSPEND", "MEMBER.REACTIVATE", "MEMBER.INACTIVATE", "MEMBER.CLOSE", "MEMBER.USER.REVOKE", "MEMBER.BRANCH.TRANSFER", "MEMBER.TAG.MANAGE", "MEMBER.DELETE.REVIEW",
-        "PROFILE.ARCHIVE", "PROFILE.RESTORE", "PROFILE.VERSION.RESTORE", "PROFILE.DOCUMENT.VIEW", "PROFILE.FIELD.SENSITIVE.VIEW"
+        "PROFILE.ARCHIVE", "PROFILE.RESTORE", "PROFILE.VERSION.RESTORE", "PROFILE.DOCUMENT.VIEW", "PROFILE.FIELD.SENSITIVE.VIEW", "ONBOARDING.CASE.OVERRIDE"
     ];
 
     private static readonly string[] Matchmaking = ["PROFILE.REVIEW.APPROVE", "PROFILE.PUBLISH", "PROFILE.UNPUBLISH", "PROFILE.MEDIA.MODERATE", "PROFILE.DOCUMENT.MODERATE", "MATCHING.RECOMMENDATION.VIEW", "MATCHING.OVERRIDE.MANAGE", "INTEREST.ONBEHALF.SEND", "CRM.FOLLOWUP.CREATE", "CRM.NOTE.CREATE"];
@@ -36,7 +37,7 @@ public static class RoleCatalogue
     public static readonly IReadOnlyList<RoleDefinition> All =
     [
         new(PlatformSuperAdmin, "Platform super admin", "Full control of the platform.", RoleScope.Platform, PermissionCatalogue.All.Select(permission => permission.Code).ToList()),
-        new(PlatformSupport, "Platform support", "Helps members with sign-in and account problems.", RoleScope.Platform, [.. Self, UserView, UserUnlock, SessionViewAny, SessionRevokeAny, PermissionView, "MEMBER.PROFILE.VIEW", "MEMBER.VIEW", "MEMBER.HISTORY.VIEW", "MEMBER.USER.VIEW", "MEMBER.TENANT.VIEW", "MEMBER.CONSENT.VIEW", "PROFILE.VIEW", "PROFILE.PREVIEW", "PROFILE.HISTORY.VIEW", "PROFILE.CONFIG.VIEW"]),
+        new(PlatformSupport, "Platform support", "Helps members with sign-in and account problems.", RoleScope.Platform, [.. Self, UserView, UserUnlock, SessionViewAny, SessionRevokeAny, PermissionView, "MEMBER.PROFILE.VIEW", "MEMBER.VIEW", "MEMBER.HISTORY.VIEW", "MEMBER.USER.VIEW", "MEMBER.TENANT.VIEW", "MEMBER.CONSENT.VIEW", "PROFILE.VIEW", "PROFILE.PREVIEW", "PROFILE.HISTORY.VIEW", "PROFILE.CONFIG.VIEW", "ONBOARDING.CASE.VIEW"]),
         new(TenantAdmin, "Tenant administrator", "Runs a bureau and its branches.", RoleScope.Tenant, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, UserSuspend, UserReactivate, SessionRevokeAny, TenantAccessManage, "MEMBER.HISTORY.REVERT", "ADMIN.BACKOFFICE.DECIDE", "TENANT.CONFIGURATION.UPDATE", "PROFILE.CONFIG.VIEW", "PROFILE.CONFIG.MANAGE", .. MemberSupervision, "MEMBER.TENANT.TRANSFER", "MEMBER.SOURCE.MANAGE"]),
         new(BranchAdmin, "Branch administrator", "Runs a branch and its staff.", RoleScope.Branch, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, .. MemberSupervision, "MEMBER.HISTORY.REVERT"]),
         new(Matchmaker, "Matchmaker", "Works with assisted members of a branch.", RoleScope.Branch, [.. Self, .. MemberWork, .. Matchmaking]),

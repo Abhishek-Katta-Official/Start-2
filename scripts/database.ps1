@@ -13,7 +13,9 @@ $ErrorActionPreference = 'Stop'
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
 $bricksFolder = Join-Path $repositoryRoot 'src/Bricks'
 
-$infrastructureProjects = Get-ChildItem -Path $bricksFolder -Directory |
+$systemsFolder = Join-Path $repositoryRoot 'src/Systems'
+
+$infrastructureProjects = @(Get-ChildItem -Path $bricksFolder -Directory) + @(Get-ChildItem -Path $systemsFolder -Directory -ErrorAction SilentlyContinue) |
     Sort-Object Name |
     Where-Object { -not $Brick -or $Brick -contains ($_.Name -replace '^\d+\.', '') } |
     ForEach-Object {

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Matrimony.Endpoints\Matrimony.Endpoints.csproj" />
+    <ProjectReference Include="..\Matrimony.MemberOnboarding.BusinessLogicServices\Matrimony.MemberOnboarding.BusinessLogicServices.csproj" />
+    <ProjectReference Include="..\Matrimony.MemberOnboarding.DTOs\Matrimony.MemberOnboarding.DTOs.csproj" />
+    <ProjectReference Include="..\Matrimony.MemberOnboarding.Infrastructure\Matrimony.MemberOnboarding.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -154,3 +154,7 @@ export type { ProfileView } from './types/ProfileView';
 export type { ProfileStatus } from './types/ProfileStatus';
 export type { UploadFile } from './types/UploadFile';
 export type { ProfileWorkspaceApi } from './types/ProfileWorkspaceApi';
+export { onboardingApi } from './apis/onboardingApi';
+export type { OnboardingCase } from './types/OnboardingCase';
+export type { OnboardingStep } from './types/OnboardingStep';
+export type { OnboardingCaseSummary } from './types/OnboardingCaseSummary';

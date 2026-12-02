@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Matrimony.Integrations.Abstractions\Matrimony.Integrations.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\Bricks\02.Member\Matrimony.Member.BusinessLogicServices\Matrimony.Member.BusinessLogicServices.csproj" />
+    <ProjectReference Include="..\..\..\Bricks\03.Profile\Matrimony.Profile.BusinessLogicServices\Matrimony.Profile.BusinessLogicServices.csproj" />
+    <ProjectReference Include="..\..\..\Bricks\04.Preferences\Matrimony.Preferences.BusinessLogicServices\Matrimony.Preferences.BusinessLogicServices.csproj" />
+    <ProjectReference Include="..\Matrimony.MemberOnboarding.Domain\Matrimony.MemberOnboarding.Domain.csproj" />
+    <ProjectReference Include="..\Matrimony.MemberOnboarding.DTOs\Matrimony.MemberOnboarding.DTOs.csproj" />
+  </ItemGroup>
+
+</Project>

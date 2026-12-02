@@ -6,6 +6,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Matches', path: '/matches' },
   { label: 'Interests', path: '/interests' },
   { label: 'Plans', path: '/plans' },
+  { label: 'Onboarding', path: '/onboarding' },
   { label: 'Profile', path: '/profile' },
   { label: 'Memberships', path: '/memberships' },
   { label: 'Account', path: '/account' },

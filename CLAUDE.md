@@ -26,6 +26,7 @@ Premium Matrimony + Marriage Bureau Platform. It supports two matchmaking paths:
 - `src/BuildingBlocks/Matrimony.Integrations/`: development adapters behind those sockets and `AddIntegrationSockets(configuration)`
 - `scripts/database.ps1`: add, update, list, script, remove and drop migrations for every brick
 - `scripts/checkCodeRules.mjs`: checks the method-size rule in C# and TypeScript (`npm run check:rules`)
+- `src/Systems/NN.<System>/`: the **System layer** above the bricks (see [docs/systems/README.md](docs/systems/README.md)). A system orchestrates a business process across bricks through their service interfaces and SharedKernel contracts, owns only its workflow records (own schema), never opens a brick DbContext, and bricks never reference systems. Projects: Domain, DTOs, BusinessLogicServices, Infrastructure, Api. `01.MemberOnboarding` (schema `onboarding`, routes `/api/onboarding`, permissions `ONBOARDING.CASE.*`) tracks one `OnboardingCase` per member from registration to publication, evaluated from Member, Profile, Preferences, consent (`IMemberConsentReader`) and plan, refreshed by profile and member event subscribers; approval goes through `IProfileLifecycleService` only when every required step is done or overridden. System 02 Matchmaking is planned (EPIC-28).
 - `src/Host/Matrimony.Api/`: REST host, references every brick's `.Api` project; `Composition/` registers bricks, platform services and the pipeline, so `Program.cs` stays a few lines
 - `src/Host/Matrimony.Mcp/`: MCP host (Streamable HTTP at `/mcp`), references every brick's `.Mcp` project; `Composition/` registers bricks and tools
 - `src/Bricks/NN.<Brick>/`: one folder per product brick (20 total), each containing 7 projects, a `README.md` and a `REQUIREMENTS.md`:
@@ -44,7 +45,7 @@ The Api and Mcp projects both call the same BusinessLogicServices interfaces. Bu
 
 `REQUIREMENTS.md` in each brick folder is the source of truth for what the brick must do. Read it before changing a brick, and update it when requirements change.
 
-`docs/gaps/` lists what the specifications ask for that the code does not do yet (Identity brick, Member brick, Profile brick, Data Entry and Metadata portals); update it when a gap is closed.
+`docs/gaps/` lists what the specifications ask for that the code does not do yet (Identity brick, Member brick, Profile brick, System layer, Data Entry and Metadata portals); update it when a gap is closed.
 
 `docs/requirements/` holds the requirements by **journey phase** (1 Onboarding, 2 Matchmaking Path, 3 Match Engine, 4 Engagement, 5 Connection, 6 Outcome, 7 Cross-cutting), generated from `jira/plan/journeyPhases.json` by `npm run jira:phases`. Each story has an ID (`JP<phase>-<nn>`), a Jira issue under its SDLC epic with label `phase-<n>`, and an `implemented` flag. Phases 1, 2, 3 and 4 are implemented end to end (portal -> API -> SQL Server).
 

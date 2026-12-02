@@ -1,5 +1,6 @@
 using Matrimony.Identity.Api.Endpoints;
 using Matrimony.Member.Api.Endpoints;
+using Matrimony.MemberOnboarding.Api.Endpoints;
 using Matrimony.Profile.Api.Endpoints;
 using Matrimony.Preferences.Api.Endpoints;
 using Matrimony.Search.Api.Endpoints;
@@ -27,6 +28,7 @@ public static class BrickEndpointMapping
         endpoints
             .MapIdentityEndpoints()
             .MapMemberEndpoints()
+            .MapMemberOnboardingEndpoints()
             .MapProfileEndpoints()
             .MapPreferencesEndpoints()
             .MapSearchEndpoints()

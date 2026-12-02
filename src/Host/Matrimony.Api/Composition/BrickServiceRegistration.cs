@@ -1,4 +1,5 @@
 using Matrimony.Identity.Api;
+using Matrimony.MemberOnboarding.Api;
 using Matrimony.Member.Api;
 using Matrimony.Profile.Api;
 using Matrimony.Preferences.Api;
@@ -27,6 +28,7 @@ public static class BrickServiceRegistration
         services
             .AddIdentityApi(configuration)
             .AddMemberApi(configuration)
+            .AddMemberOnboardingSystem(configuration)
             .AddProfileApi(configuration)
             .AddPreferencesApi(configuration)
             .AddSearchApi(configuration)

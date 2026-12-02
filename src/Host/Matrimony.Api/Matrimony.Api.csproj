@@ -8,6 +8,7 @@
     <ProjectReference Include="..\..\BuildingBlocks\Matrimony.Integrations\Matrimony.Integrations.csproj" />
     <ProjectReference Include="..\\..\\Bricks\\01.Identity\\Matrimony.Identity.Api\\Matrimony.Identity.Api.csproj" />
     <ProjectReference Include="..\\..\\Bricks\\02.Member\\Matrimony.Member.Api\\Matrimony.Member.Api.csproj" />
+    <ProjectReference Include="..\..\Systems\01.MemberOnboarding\Matrimony.MemberOnboarding.Api\Matrimony.MemberOnboarding.Api.csproj" />
     <ProjectReference Include="..\\..\\Bricks\\03.Profile\\Matrimony.Profile.Api\\Matrimony.Profile.Api.csproj" />
     <ProjectReference Include="..\\..\\Bricks\\04.Preferences\\Matrimony.Preferences.Api\\Matrimony.Preferences.Api.csproj" />
     <ProjectReference Include="..\\..\\Bricks\\05.Search\\Matrimony.Search.Api\\Matrimony.Search.Api.csproj" />
