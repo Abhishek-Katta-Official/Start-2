@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-9](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) | Build | 02.Member, 03.Profile | 159 | 53 | 33% |
+| [SCRUM-9](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) | Build | 02.Member, 03.Profile | 166 | 53 | 32% |
 
 ## Purpose
 
@@ -138,6 +138,13 @@ Member registration and the 10-step profile wizard: personal, family, education,
 | [ ] In Progress | [SCRUM-376](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-376) | Story | MEM-24 - Implement property-level configuration |
 | [x] Done | [SCRUM-377](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-377) | Story | MEM-25 - Implement Member events and outbox |
 | [ ] In Progress | [SCRUM-378](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-378) | Story | MEM-26 - Implement Member integration and security tests |
+| [ ] To Do | [SCRUM-379](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-379) | Story | MEM-27 - Edit a family member's profile from the Public Portal |
+| [ ] To Do | [SCRUM-380](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-380) | Story | MEM-28 - Let the candidate claim a family-created membership |
+| [ ] To Do | [SCRUM-381](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-381) | Story | MEM-29 - Consume member events in Search, Matching, Chat, Profile and Subscription |
+| [ ] To Do | [SCRUM-382](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-382) | Story | MEM-30 - Detect duplicates from profile similarity |
+| [ ] To Do | [SCRUM-383](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-383) | Story | MEM-31 - Reverse a member merge through a controlled recovery |
+| [ ] To Do | [SCRUM-384](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-384) | Story | MEM-32 - Save a bureau registration as a draft |
+| [ ] To Do | [SCRUM-385](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-385) | Story | MEM-33 - Require consent for account-owned family profiles |
 
 ## To do: missing work (18)
 

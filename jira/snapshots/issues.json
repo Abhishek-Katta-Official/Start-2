@@ -5646,5 +5646,117 @@
     "priority": "Medium",
     "links": [],
     "updated": "2026-12-02T10:49:25.083+0530"
+  },
+  {
+    "key": "SCRUM-379",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "MEM-27 - Edit a family member's profile from the Public Portal",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "frontend",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:56:28.050+0530"
+  },
+  {
+    "key": "SCRUM-380",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "MEM-28 - Let the candidate claim a family-created membership",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:56:29.867+0530"
+  },
+  {
+    "key": "SCRUM-381",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "MEM-29 - Consume member events in Search, Matching, Chat, Profile and Subscription",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:56:31.484+0530"
+  },
+  {
+    "key": "SCRUM-382",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "MEM-30 - Detect duplicates from profile similarity",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:56:33.319+0530"
+  },
+  {
+    "key": "SCRUM-383",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "MEM-31 - Reverse a member merge through a controlled recovery",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:56:34.942+0530"
+  },
+  {
+    "key": "SCRUM-384",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "MEM-32 - Save a bureau registration as a draft",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:56:36.381+0530"
+  },
+  {
+    "key": "SCRUM-385",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "MEM-33 - Require consent for account-owned family profiles",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:56:37.958+0530"
   }
 ]
