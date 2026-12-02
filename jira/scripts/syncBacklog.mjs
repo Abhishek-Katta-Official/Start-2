@@ -1,7 +1,7 @@
 import { countRequests } from './atlassianClient.mjs';
 import { createDocument } from './createDocument.mjs';
 import { announceMode, createIssue, isApplyMode, projectKey, recordUpdate, searchIssues, transitionIssue, updateIssue } from './jiraOperations.mjs';
-import { backlogSummary, readBacklog } from './readBacklog.mjs';
+import { backlogSummary, listSubtasks, readBacklog, taskLine } from './readBacklog.mjs';
 
 function describeStory(epic, story) {
   return createDocument([
@@ -9,7 +9,7 @@ function describeStory(epic, story) {
     { heading: 'Acceptance criteria' },
     { bullets: story.acceptance.map(([given, when, then]) => `Given ${given}, when ${when}, then ${then}.`) },
     { heading: 'Tasks' },
-    { bullets: story.tasks },
+    { bullets: story.tasks.map(taskLine) },
     ...(story.design ? [{ heading: 'Design' }, { bullets: story.design }] : []),
     ...(story.progress ? [{ heading: 'Progress' }, { bullets: story.progress }] : []),
     { heading: 'Details' },
@@ -37,6 +37,34 @@ announceMode();
 const epics = readBacklog();
 const existing = await searchIssues(`project = ${projectKey} AND labels = backlog`, ['summary', 'status']);
 const findExisting = (story) => existing.find((issue) => issue.fields.summary.startsWith(`${story.id} - `));
+const existingSubtasks = await searchIssues(`project = ${projectKey} AND labels = backlog-task`, ['summary', 'status']);
+const subtaskType = process.env.JIRA_SUBTASK_TYPE ?? 'Subtask';
+let subtasksCreated = 0;
+
+async function syncSubtasks(storyKey, story) {
+  for (const task of listSubtasks(story)) {
+    const summary = `${task.id} - ${task.title}`.slice(0, 250);
+    let issue = existingSubtasks.find((item) => item.fields.summary.startsWith(`${task.id} - `));
+    const status = task.status ?? 'To Do';
+    if (!issue) {
+      if (!isApplyMode || !storyKey) {
+        console.log(`would create subtask ${summary} -> ${status}`);
+        continue;
+      }
+      const key = await createIssue({ issueType: subtaskType, summary, description: createDocument([{ paragraph: task.title }]), labels: ['backlog-task'], parentKey: storyKey });
+      subtasksCreated += 1;
+      log.push(`Created subtask ${key} ${summary} under ${storyKey}`);
+      issue = { key, fields: { status: { name: 'To Do' } } };
+    }
+    if (issue.fields.status.name.toLowerCase() === status.toLowerCase()) continue;
+    if (!isApplyMode) {
+      console.log(`would move subtask ${issue.key} ${summary} to ${status}`);
+      continue;
+    }
+    await transitionIssue(issue.key, subtaskType, status);
+    log.push(`Moved subtask ${issue.key} ${summary} to ${status}`);
+  }
+}
 const refreshIndex = process.argv.indexOf('--refresh');
 const refreshIds = refreshIndex >= 0 ? (process.argv[refreshIndex + 1] ?? '').split(',').filter(Boolean) : [];
 const log = [];
@@ -74,6 +102,8 @@ for (const epic of epics) {
       }
     }
 
+    await syncSubtasks(key ?? issue?.key, story);
+
     if (issue.fields.status.name.toLowerCase() === story.status.toLowerCase()) {
       continue;
     }
@@ -91,4 +121,4 @@ if (log.length > 0) {
   recordUpdate('Sync detailed backlog stories', log);
 }
 
-console.log(`Created ${created}, moved ${moved}, ${countRequests()} requests.`);
+console.log(`Created ${created}, moved ${moved}, subtasks created ${subtasksCreated}, ${countRequests()} requests.`);

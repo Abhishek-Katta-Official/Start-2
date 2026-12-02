@@ -1,42 +1,77 @@
 # 03 - Profile
 
 **Group:** Identity & Member
-**Main entity:** `MemberProfile`
+**Main entity:** `MemberProfile` (aggregate root; the spec calls it `Profile`, but the brick-name rule keeps the class name)
 **REST route:** `/api/profiles`
 **MCP tool prefix:** `profile_`
 
 ## Responsibility
 
-Biodata: personal, family, education, career, lifestyle, photos and horoscope details (flexible fields stored as SQL Server JSON columns).
+The member's matrimonial profile: personal, family, education, career and income, religion and lifestyle, horoscope, contact, photos and private documents. It also covers the profile lifecycle, versions, completion and quality, field configuration, and the privacy projection that other members see. Login lives in Identity, membership in Member, and partner criteria in Preferences.
 
-Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+Specification: Confluence "Brick 03 — Profile: Detailed Functional & Technical Requirements". Jira stories PRF-01 to PRF-39 are in `jira/plan/backlog/07-profile.json`. Gaps are listed in [docs/gaps/profile-brick.md](../../../docs/gaps/profile-brick.md), and the detailed requirements are in [REQUIREMENTS.md](REQUIREMENTS.md).
 
-## Projects
+## Model
 
-| Project | Contains | References |
-|---------|----------|------------|
-| `Matrimony.Profile.Domain` | `Entities/`, `Enums/`, `Repositories/` (repository interfaces) | SharedKernel |
-| `Matrimony.Profile.Models` | `ValueObjects/` used by business logic | none |
-| `Matrimony.Profile.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
-| `Matrimony.Profile.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `ProfileBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Profile.Infrastructure` | `Persistence/ProfileDbContext` (schema `profile`, table `MemberProfiles`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `ProfileInfrastructureRegistration` | Domain, DataLayer |
-| `Matrimony.Profile.Api` | `Endpoints/`, `ProfileApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
-| `Matrimony.Profile.Mcp` | `Tools/`, `ProfileMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
+| Entity | Table | Purpose |
+|--------|-------|---------|
+| `MemberProfile` | `profile.MemberProfiles` | One profile per member (`OwnerUserId`), with these columns:<br>- `ProfileNumber` (`PRF-000001`, from the `profile.ProfileNumbers` sequence), `ProfileFor` and `ManagedBy`<br>- `Status`, `VersionNumber`, `PublishedVersionNumber`<br>- `CompletionPercent`, `QualityScore`, `IsReviewRequired`<br>- Sections stored as complex-type columns: Basic, Personal, Family, Career, Lifestyle, Horoscope, Contact |
+| `ProfileEducation` | `profile.ProfileEducations` | Qualifications; exactly one is primary |
+| `ProfileVersion` | `profile.ProfileVersions` | A JSON snapshot taken on every accepted change |
+| `ProfileMedia` | `profile.ProfileMedia` | Photos. Moderation status `Pending`, `Approved` or `Rejected`; visibility `Public`, `Registered`, `Matches`, `OnRequest` or `Private`; one primary photo |
+| `ProfileDocument` | `profile.ProfileDocuments` | Private evidence documents with review status |
+| `ProfileFieldSetting` | `profile.ProfileFieldSettings` | Field overrides at platform, tenant and branch level |
+| `ProfileOutboxMessage` | `profile.ProfileOutboxMessages` | Events published to `IProfileEventSubscriber` after commit |
+
+## Rules (`Domain/Rules`)
+
+- **Lifecycle:** Draft → Submitted → Published or Rejected. From there a profile can move to Unpublished (and back to Published), Archived (and back through Restore), or Suspended.
+- **High-impact changes:** if a member or delegate changes gender, date of birth or marital status after approval, the profile goes back to review.
+- **Editing rules:** Archived profiles can't be edited. Submitted and Suspended profiles are locked for members but staff can still edit them.
+- **Validation:** `PersonalDetailRules`, `FamilyDetailRules`, `IncomeRules`, `EducationRules` and the Horoscope pada range. Errors carry field codes, such as `basic.dateOfBirth: …`.
+- **Field configuration:**
+  - `ProfileFieldCatalogue` defines each field's code, section, kind, sensitivity, protection and platform limits.
+  - `ProfileFieldConfigurationRules` resolves platform → tenant → branch.
+  - `ProfileFieldGuardrails` rejects anything that loosens a higher level or breaks platform policy.
+  - `ProfileFieldValidation` enforces editability, ranges, lengths and patterns. Staff may change fields that members can't.
+- **Completion and quality:**
+  - `ProfileCompletion` weights each section by its required fields; optional fields never lower it.
+  - `ProfileQuality` scores required fields, consistency (`ProfileConsistency`), an approved photo, an About me of 50+ characters, and education plus career.
+- **Uploads:** `FileSignatures` and `ProfileMediaRules` accept JPG, PNG or WebP photos up to 5 MB (at most 10), and PDF, JPG or PNG documents up to 10 MB.
 
 ## REST endpoints
 
-| Method | Route | Service method |
-|--------|-------|----------------|
-| GET | `/api/profiles` | `ListAsync` |
-| GET | `/api/profiles/{id}` | `FindAsync` |
-| POST | `/api/profiles` | `CreateAsync` |
-| GET | `/api/profiles/statistics` | `CalculateStatisticsAsync` |
+The same workspace routes exist for `/api/profiles/me` (the signed-in member) and for `/api/profiles/members/{memberUserId}`. The member routes use the policy `PermissionOrMemberAccess(PROFILE.UPDATE, Profile)`: staff need the permission and the member inside their scope, and family managers need delegated profile access. A save can send `If-Match: "<versionNumber>"`; a stale version returns 409.
+
+| Method | Route (under the workspace) | Purpose |
+|--------|-----------------------------|---------|
+| GET / POST | `/` | Read the profile; create it (`profileFor`). A second create returns 409 |
+| PUT | `/basic`, `/personal`, `/family`, `/career`, `/lifestyle`, `/horoscope`, `/contact` | Save one section |
+| POST / PUT / DELETE | `/education`, `/education/{id}` | Qualifications |
+| POST | `/submit`, `/publish`, `/unpublish`, `/archive` | Lifecycle |
+| POST | `/restore` (members route only) | Restore an archived profile. Needs `PROFILE.RESTORE` |
+| GET / POST | `/versions`, `/versions/{n}/restore` | Version history |
+| GET | `/preview`, `/configuration` | Privacy projection; effective field configuration |
+| GET / POST / PUT / DELETE | `/photos`, `/photos/{id}/visibility`, `/photos/{id}/primary`, `/photos/reorder`, `/photos/{id}` | Photos (upload as multipart `file` + `kind`) |
+| GET / POST / DELETE | `/documents`, `/documents/{id}` | Private documents |
+
+The remaining endpoints sit directly under `/api/profiles`:
+
+| Method | Route | Purpose |
+|--------|-------|---------|
+| GET | `/{id}`, `/{id}/view`, `/`, `/statistics` | Card, privacy-filtered view, staff list, statistics |
+| POST | `/search`, `/staff-search` | Search |
+| GET / POST | `/review-queue`, `/{id}/approve`, `/{id}/reject` | Review. Needs `PROFILE.REVIEW.APPROVE` |
+| GET / POST | `/photos/review-queue`, `/photos/{id}/approve`, `/photos/{id}/reject` | Photo moderation. Needs `PROFILE.MEDIA.MODERATE` |
+| GET / POST | `/documents/review-queue`, `/documents/{id}/approve`, `/documents/{id}/reject` | Document review. Needs `PROFILE.DOCUMENT.MODERATE` |
+| GET | `/photos/{id}/content`, `/documents/{id}/content` | Protected file content. Access is checked per viewer |
+| GET | `/configuration/fields?tenantId&branchId` | Effective field configuration |
+| GET / PUT | `/configuration/{Platform\|Tenant\|Branch}?scopeId=` | Overrides at one level. Needs `PROFILE.CONFIG.VIEW` or `PROFILE.CONFIG.MANAGE` |
 
 ## MCP tools
 
-| Tool | Read-only | Service method |
-|------|-----------|----------------|
-| `profile_list` | Yes | `ListAsync` |
-| `profile_find` | Yes | `FindAsync` |
-| `profile_create` | No | `CreateAsync` |
-| `profile_calculate_statistics` | Yes | `CalculateStatisticsAsync` |
+These tools are read-only: `profile_list`, `profile_find`, `profile_review_queue`, `profile_search`, `profile_calculate_statistics`, `profile_list_versions`, `profile_list_effective_fields`.
+
+## Tests
+
+- `tests/Matrimony.Profile.Tests` holds the lifecycle, section rule, configuration guardrail, completion, quality and upload tests.

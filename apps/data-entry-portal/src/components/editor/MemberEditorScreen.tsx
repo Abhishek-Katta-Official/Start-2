@@ -22,7 +22,7 @@ export function MemberEditorScreen({ userId }: MemberEditorScreenProps) {
       actions={<ActionRow actions={actions} />}
       aside={<ChangeTimeline title="Change history" items={mapTimeline(history.data, header.actorContext)} />}
     >
-      {editor.record.isPending ? <ActivityIndicator color={colors.primary} /> : <EditorBody editor={editor} history={history.data} actions={actions} />}
+      {editor.record.isPending ? <ActivityIndicator color={colors.primary} /> : <EditorBody userId={userId} editor={editor} history={history.data} actions={actions} />}
     </ScreenContainer>
   );
 }

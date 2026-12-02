@@ -14,6 +14,12 @@ export const mapLifestyleForm = (profile: MyProfile | null): LifestyleFormValues
   aboutMe: toTextOrEmpty(profile?.lifestyle.aboutMe),
   birthStar: toChipSelection(profile?.lifestyle.birthStar),
   horoscopeOptIn: profile?.lifestyle.hasHoroscopeOptIn ? ['Yes'] : ['No'],
+  subCommunity: toTextOrEmpty(profile?.lifestyle.subCommunity),
+  gotra: toTextOrEmpty(profile?.lifestyle.gotra),
+  religiousPractice: toTextOrEmpty(profile?.lifestyle.religiousPractice),
+  fitnessLevel: toChipSelection(profile?.lifestyle.fitnessLevel),
+  hobbies: toTextOrEmpty(profile?.lifestyle.hobbies),
+  interests: toTextOrEmpty(profile?.lifestyle.interests),
 });
 
 export const mapLifestyleRequest = (values: LifestyleFormValues): LifestyleSection => ({
@@ -26,4 +32,10 @@ export const mapLifestyleRequest = (values: LifestyleFormValues): LifestyleSecti
   aboutMe: values.aboutMe,
   birthStar: firstOrNull(values.birthStar),
   hasHoroscopeOptIn: values.horoscopeOptIn.includes('Yes'),
+  subCommunity: values.subCommunity,
+  gotra: values.gotra,
+  religiousPractice: values.religiousPractice,
+  fitnessLevel: firstOrNull(values.fitnessLevel),
+  hobbies: values.hobbies,
+  interests: values.interests,
 });

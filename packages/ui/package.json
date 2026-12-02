@@ -17,6 +17,7 @@
     "react": "*",
     "react-native": "*",
     "react-native-safe-area-context": "*",
-    "expo-secure-store": "*"
+    "expo-secure-store": "*",
+    "expo-document-picker": "*"
   }
 }

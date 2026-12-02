@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-9](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) | Build | 02.Member, 03.Profile | 166 | 53 | 32% |
+| [SCRUM-9](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) | Build | 02.Member, 03.Profile | 244 | 79 | 32% |
 
 ## Purpose
 
@@ -145,8 +145,47 @@ Member registration and the 10-step profile wizard: personal, family, education,
 | [ ] To Do | [SCRUM-383](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-383) | Story | MEM-31 - Reverse a member merge through a controlled recovery |
 | [ ] To Do | [SCRUM-384](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-384) | Story | MEM-32 - Save a bureau registration as a draft |
 | [ ] To Do | [SCRUM-385](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-385) | Story | MEM-33 - Require consent for account-owned family profiles |
+| [x] Done | [SCRUM-386](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-386) | Story | PRF-01 - Create Profile aggregate and lifecycle |
+| [x] Done | [SCRUM-391](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-391) | Story | PRF-02 - Create Personal Details management |
+| [ ] In Progress | [SCRUM-395](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-395) | Story | PRF-03 - Create Family Details management |
+| [x] Done | [SCRUM-399](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-399) | Story | PRF-04 - Create Education management |
+| [ ] In Progress | [SCRUM-403](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-403) | Story | PRF-05 - Create Career and Income management |
+| [x] Done | [SCRUM-408](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-408) | Story | PRF-06 - Create Religion and Community management |
+| [ ] In Progress | [SCRUM-412](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-412) | Story | PRF-07 - Create Lifestyle management |
+| [ ] In Progress | [SCRUM-415](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-415) | Story | PRF-08 - Create Location management |
+| [x] Done | [SCRUM-418](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-418) | Story | PRF-09 - Create Horoscope management |
+| [ ] In Progress | [SCRUM-422](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-422) | Story | PRF-10 - Implement Profile Media and Document management |
+| [ ] In Progress | [SCRUM-429](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-429) | Story | PRF-11 - Implement Profile Versioning and History |
+| [ ] In Progress | [SCRUM-434](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-434) | Story | PRF-12 - Implement Profile Completion Engine |
+| [x] Done | [SCRUM-438](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-438) | Story | PRF-13 - Implement Profile Quality and Validation Rules |
+| [x] Done | [SCRUM-442](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-442) | Story | PRF-14 - Implement Profile Publishing Lifecycle |
+| [ ] In Progress | [SCRUM-446](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-446) | Story | PRF-15 - Implement Profile Preview and Visibility Projection |
+| [x] Done | [SCRUM-451](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-451) | Story | PRF-16 - Implement Profile Field Configuration |
+| [x] Done | [SCRUM-454](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-454) | Story | PRF-17 - Implement Tenant and Branch Configuration Overrides |
+| [ ] To Do | [SCRUM-458](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-458) | Story | PRF-18 - Implement Custom Profile Fields |
+| [x] Done | [SCRUM-461](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-461) | Story | PRF-19 - Implement Profile Permissions and Audit |
+| [ ] In Progress | [SCRUM-466](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-466) | Story | PRF-20 - Integrate Profile Events with Search and Matching |
+| [x] Done | [SCRUM-470](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-470) | Story | PRF-21 - Implement Member Profile Frontend |
+| [x] Done | [SCRUM-474](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-474) | Story | PRF-22 - Implement Matchmaker Profile Management |
+| [x] Done | [SCRUM-477](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-477) | Story | PRF-23 - Implement Admin Profile Review |
+| [ ] In Progress | [SCRUM-480](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-480) | Story | PRF-24 - Implement Profile Configuration UI |
+| [ ] In Progress | [SCRUM-484](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-484) | Story | PRF-25 - Implement Profile Integration and Security Tests |
+| [ ] To Do | [SCRUM-488](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-488) | Story | PRF-26 - Record individual family members |
+| [ ] To Do | [SCRUM-491](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-491) | Story | PRF-27 - Record multiple career records |
+| [ ] To Do | [SCRUM-494](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-494) | Story | PRF-28 - Record languages known and hobbies from master data |
+| [ ] To Do | [SCRUM-497](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-497) | Story | PRF-29 - Record typed locations with visibility |
+| [ ] To Do | [SCRUM-499](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-499) | Story | PRF-30 - Process uploaded images safely |
+| [ ] To Do | [SCRUM-503](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-503) | Story | PRF-31 - Serve media through signed short-lived URLs |
+| [ ] To Do | [SCRUM-505](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-505) | Story | PRF-32 - Keep the published snapshot while a draft is edited |
+| [ ] To Do | [SCRUM-507](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-507) | Story | PRF-33 - Configure completion weights and approval policy per tenant |
+| [ ] To Do | [SCRUM-510](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-510) | Story | PRF-34 - Version and publish profile configuration |
+| [ ] To Do | [SCRUM-513](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-513) | Story | PRF-35 - Apply matches-only and on-request visibility |
+| [ ] To Do | [SCRUM-515](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-515) | Story | PRF-36 - Consume profile events in Search, Matching and Verification |
+| [ ] To Do | [SCRUM-518](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-518) | Story | PRF-37 - Use master-data lookups for profile choices |
+| [ ] To Do | [SCRUM-520](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-520) | Story | PRF-38 - Automate API integration tests and sensitive-read logging |
+| [ ] To Do | [SCRUM-523](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-523) | Story | PRF-39 - Drive member forms from the effective configuration |
 
-## To do: missing work (18)
+## To do: missing work (44)
 
 ### [ ] BL-11-01 Pause or hide my profile
 
@@ -533,7 +572,560 @@ As the platform, I want the server to require terms and privacy consent for ever
 - Confluence: Member Management section 4.13
 - docs/gaps/member-brick.md #12
 
-## Done in this backlog (25)
+### [ ] PRF-03 Create Family Details management
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
+
+As a member, I want to describe my family background, so that families can judge compatibility.
+
+**Acceptance criteria**
+
+- **Given** married brothers exceed brothers **when** the family section is saved **then** it is refused.
+- **Given** brothers and sisters are entered **when** the section is saved **then** the sibling count is their sum.
+
+**Tasks**
+
+- [x] Family status, brothers, sisters, married counts, family income, native place, description
+- [x] FamilyDetailRules count validation
+- [ ] ProfileFamilyMember records with per-person visibility
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 C
+
+**Progress**
+
+- Counts and background done; individual family-member records are PRF-26.
+
+### [ ] PRF-05 Create Career and Income management
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
+
+As a member, I want to record my work and income range without exposing exact figures, so that I stay private.
+
+**Acceptance criteria**
+
+- **Given** income disclosure is Not disclosed **when** the career section is saved **then** the range and amounts are cleared.
+- **Given** minimum income exceeds maximum **when** it is saved **then** it is refused.
+
+**Tasks**
+
+- [x] Employment type, job title, industry, work city and country
+- [x] Income disclosure, ISO currency, minimum and maximum with IncomeRules
+- [x] Employer and exact income never in the public projection
+- [ ] Multiple career records
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 E
+
+**Progress**
+
+- Single career record done; multiple records are PRF-27.
+
+### [ ] PRF-07 Create Lifestyle management
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
+
+As a member, I want to describe my lifestyle and interests, so that matches understand me.
+
+**Acceptance criteria**
+
+- **Given** a member saves hobbies and interests **when** they open the preview **then** both are shown.
+
+**Tasks**
+
+- [x] Fitness level, hobbies, interests
+- [ ] Languages known as records, not comma text
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 G
+
+**Progress**
+
+- Languages known is PRF-28.
+
+### [ ] PRF-08 Create Location management
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
+
+As a member, I want my current, native, birth and work locations recorded at city level, so that matches see where I am without my address.
+
+**Acceptance criteria**
+
+- **Given** a member saves current city and native place **when** another member views the profile **then** only city and state are shown.
+
+**Tasks**
+
+- [x] Current location, native place, work city, birth place
+- [ ] Typed ProfileLocation records with postal code and visibility
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 H
+
+**Progress**
+
+- Typed location records are PRF-29.
+
+### [ ] PRF-10 Implement Profile Media and Document management
+
+**Status:** In Progress | **Priority:** P0 | **Points:** 13 | **Area:** fullstack
+
+As a member, I want to upload photos and private documents that are checked before anyone sees them, so that my profile is trusted and safe.
+
+**Acceptance criteria**
+
+- **Given** a text file renamed .jpg is uploaded **when** the upload runs **then** it is rejected (PF-011).
+- **Given** a valid photo is uploaded **when** another member requests it **then** it is hidden until approved (PF-012, PF-013).
+- **Given** a member uploads a document **when** another member requests it **then** access is denied (PF-014).
+
+**Tasks**
+
+- [x] ProfileMedia and ProfileDocument entities through the IFileStorage socket
+- [x] File signature check, size and count limits
+- [x] Primary photo, visibility, reorder, delete; protected content endpoints
+- [x] Moderation queues for photos and documents in the Data Entry Portal
+- [ ] EXIF and GPS removal, thumbnails, malware scan
+- [ ] Signed short-lived URLs with Azure Blob Storage
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 J, 5.5, 7.3
+
+**Progress**
+
+- Image processing is PRF-30; signed URLs PRF-31.
+
+### [ ] PRF-11 Implement Profile Versioning and History
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** backend
+
+As a member, I want every accepted change kept as a version I can restore, so that nothing is lost.
+
+**Acceptance criteria**
+
+- **Given** a member restores an older version **when** the restore runs **then** a new version is created from it (PF-023).
+
+**Tasks**
+
+- [x] ProfileVersion snapshots for every accepted update
+- [x] List and restore endpoints; restore checks locked fields
+- [x] Versions tab in the shared panel
+- [ ] Serve the published snapshot while a draft edit is pending
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 A.2
+
+**Progress**
+
+- Published-snapshot separation is PRF-32.
+
+### [ ] PRF-12 Implement Profile Completion Engine
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** backend
+
+As a member, I want completion weighted by section and driven by required fields, so that it reflects what matters.
+
+**Acceptance criteria**
+
+- **Given** only Basic is complete **when** completion is calculated **then** it is 15 percent.
+- **Given** optional fields are empty **when** a section is calculated **then** they do not lower it.
+
+**Tasks**
+
+- [x] Section weights and required-field completion in ProfileCompletion
+- [x] Completion stored on the profile and backfilled by a startup job
+- [ ] Tenant-configurable section weights
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.4
+
+**Progress**
+
+- Configurable weights are PRF-33.
+
+### [ ] PRF-15 Implement Profile Preview and Visibility Projection
+
+**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+
+As a member, I want other members to see only what is allowed, so that private details stay private.
+
+**Acceptance criteria**
+
+- **Given** another member views a profile **when** the view loads **then** date of birth, employer, caste and exact income are absent (PF-022).
+
+**Tasks**
+
+- [x] GET /api/profiles/{id}/view and /me/preview built from effective configuration
+- [x] Staff with PROFILE.FIELD.SENSITIVE.VIEW see private fields
+- [x] ProfileViewCard and the Public Portal profile view screen
+- [ ] Matches-only and on-request photo visibility
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.7, 7.5
+
+**Progress**
+
+- Matches and on-request visibility are PRF-35.
+
+### [ ] PRF-18 Implement Custom Profile Fields
+
+**Status:** To Do | **Priority:** P2 | **Points:** 8 | **Area:** fullstack
+
+As a bureau, I want tenant-defined custom fields validated against their definition, so that we can capture extra details without schema changes.
+
+**Acceptance criteria**
+
+- **Given** a tenant defines a custom field **when** a member saves a value **then** it is validated and stored as JSON.
+
+**Tasks**
+
+- [ ] ProfileCustomFieldValue entity and definitions
+- [ ] Custom fields in forms and projection
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 K.17
+
+### [ ] PRF-20 Integrate Profile Events with Search and Matching
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** backend
+
+As the platform, I want profile changes published reliably, so that search and matching stay current.
+
+**Acceptance criteria**
+
+- **Given** a profile section changes **when** the save commits **then** a ProfileSectionUpdated outbox event is written and dispatched (PF-021).
+
+**Tasks**
+
+- [x] ProfileOutboxMessages with dispatcher and hourly sweep
+- [x] IProfileEventSubscriber contract; notification subscriber
+- [ ] Search and Matching subscribers
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.8
+
+**Progress**
+
+- Subscribers in other bricks are PRF-36.
+
+### [ ] PRF-24 Implement Profile Configuration UI
+
+**Status:** In Progress | **Priority:** P2 | **Points:** 5 | **Area:** frontend
+
+As a platform admin, I want to configure profile fields per level, so that bureaus get the form they need.
+
+**Acceptance criteria**
+
+- **Given** an admin picks a branch and a field **when** they save an override **then** the effective table shows it with the inherited label.
+
+**Tasks**
+
+- [x] Metadata Portal Profile fields screen with scope, section and override form
+- [x] Reset to inherited
+- [ ] Member form preview and configuration publish
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 6.6
+
+**Progress**
+
+- Preview and publish are PRF-34.
+
+### [ ] PRF-25 Implement Profile Integration and Security Tests
+
+**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** qa
+
+As the team, I want automated tests for profile rules and APIs, so that regressions are caught.
+
+**Acceptance criteria**
+
+- **Given** the test suite runs **when** it finishes **then** the Brick 03 acceptance scenarios pass.
+
+**Tasks**
+
+- [x] 46 domain unit tests in tests/Matrimony.Profile.Tests
+- [x] 42-step API smoke run covering PF-001 to PF-026
+- [ ] Automated API integration tests in CI
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 10, 13
+
+**Progress**
+
+- CI integration tests are PRF-38.
+
+### [ ] PRF-26 Record individual family members
+
+**Status:** To Do | **Priority:** P2 | **Points:** 5 | **Area:** fullstack
+
+As a member, I want to list family members with their own visibility, so that families see who they will meet.
+
+**Acceptance criteria**
+
+- **Given** a member adds a brother with visibility Matchmaker only **when** another member views the profile **then** the brother is not shown.
+
+**Tasks**
+
+- [ ] ProfileFamilyMember entity and endpoints
+- [ ] Family members editor and projection
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 C.5
+
+### [ ] PRF-27 Record multiple career records
+
+**Status:** To Do | **Priority:** P2 | **Points:** 3 | **Area:** fullstack
+
+As a member, I want several jobs listed with one primary, so that my career history is clear.
+
+**Acceptance criteria**
+
+- **Given** two career records exist **when** one is marked primary **then** cards show the primary occupation.
+
+**Tasks**
+
+- [ ] ProfileCareer collection with primary rule
+- [ ] Career records editor
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 E.7
+
+### [ ] PRF-28 Record languages known and hobbies from master data
+
+**Status:** To Do | **Priority:** P2 | **Points:** 3 | **Area:** fullstack
+
+As a member, I want to pick languages and hobbies from lists, so that they can be searched.
+
+**Acceptance criteria**
+
+- **Given** a member picks Telugu and English **when** they save **then** both are stored as separate records.
+
+**Tasks**
+
+- [ ] Language and hobby association tables
+- [ ] Master data lists in the Metadata Portal
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 G
+
+### [ ] PRF-29 Record typed locations with visibility
+
+**Status:** To Do | **Priority:** P2 | **Points:** 3 | **Area:** fullstack
+
+As a member, I want current, native, birth and work locations with their own visibility, so that I control what is shown.
+
+**Acceptance criteria**
+
+- **Given** the native location is private **when** another member views the profile **then** it is hidden.
+
+**Tasks**
+
+- [ ] ProfileLocation records with type, postal code and visibility
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 H
+
+### [ ] PRF-30 Process uploaded images safely
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** backend
+
+As the platform, I want GPS metadata removed, thumbnails generated and files scanned, so that photos are safe to show.
+
+**Acceptance criteria**
+
+- **Given** a photo with GPS EXIF is uploaded **when** processing finishes **then** the stored image has no location metadata.
+
+**Tasks**
+
+- [ ] Image processing socket and adapter (EXIF strip, resize, thumbnail)
+- [ ] Malware scanning socket
+- [ ] Background job for processing
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.5
+
+### [ ] PRF-31 Serve media through signed short-lived URLs
+
+**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** backend
+
+As the platform, I want private files served through expiring links, so that storage credentials and permanent URLs never leak.
+
+**Acceptance criteria**
+
+- **Given** a viewer opens a photo **when** the link is issued **then** it expires after a few minutes.
+
+**Tasks**
+
+- [ ] Azure Blob adapter for IFileStorage with SAS read URLs
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 7.3, 9.1
+
+### [ ] PRF-32 Keep the published snapshot while a draft is edited
+
+**Status:** To Do | **Priority:** P2 | **Points:** 5 | **Area:** backend
+
+As a member, I want my published profile to stay as approved while I edit a draft, so that discovery is never half-edited.
+
+**Acceptance criteria**
+
+- **Given** a published profile is edited **when** another member views it **then** they see the published version until the change is approved.
+
+**Tasks**
+
+- [ ] Projection and search read from the published version snapshot
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 A.2
+
+### [ ] PRF-33 Configure completion weights and approval policy per tenant
+
+**Status:** To Do | **Priority:** P2 | **Points:** 3 | **Area:** fullstack
+
+As a bureau admin, I want to set section weights and whether publication needs approval, so that the rules match our service.
+
+**Acceptance criteria**
+
+- **Given** a tenant disables approval **when** a member submits **then** the profile is published when hard checks pass.
+
+**Tasks**
+
+- [ ] Section weight settings with platform guardrails
+- [ ] Approval-required policy per tenant
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.3, 4.4
+
+### [ ] PRF-34 Version and publish profile configuration
+
+**Status:** To Do | **Priority:** P2 | **Points:** 5 | **Area:** fullstack
+
+As a platform admin, I want configuration drafts, effective dates and a member form preview, so that changes are reviewed before they apply.
+
+**Acceptance criteria**
+
+- **Given** an admin publishes a configuration version **when** members open the form **then** the new labels apply from the effective date.
+
+**Tasks**
+
+- [ ] ProfileConfigurationVersion with effective dates
+- [ ] Member form preview in the Metadata Portal
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 6.5, 6.6
+
+### [ ] PRF-35 Apply matches-only and on-request visibility
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
+
+As a member, I want photos and fields shown only to matches or on request, so that I share step by step.
+
+**Acceptance criteria**
+
+- **Given** a photo is Matches only **when** a member without an accepted interest views **then** the photo is hidden.
+
+**Tasks**
+
+- [ ] Visibility check through Interest and Privacy & Safety contracts
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 J.13, 4.7
+
+### [ ] PRF-36 Consume profile events in Search, Matching and Verification
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** backend
+
+As the platform, I want other bricks to react to profile events and send trust signals back, so that indexes and scores stay correct.
+
+**Acceptance criteria**
+
+- **Given** a profile is unpublished **when** the event is dispatched **then** Matching drops it from recommendations immediately.
+
+**Tasks**
+
+- [ ] Matching and Search IProfileEventSubscriber implementations
+- [ ] Verification signals in the quality score
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.7, 4.8
+
+### [ ] PRF-37 Use master-data lookups for profile choices
+
+**Status:** To Do | **Priority:** P2 | **Points:** 5 | **Area:** fullstack
+
+As a platform admin, I want profile choices to come from managed lookups, so that values are consistent.
+
+**Acceptance criteria**
+
+- **Given** a religion is selected **when** communities load **then** only that religion's communities are offered.
+
+**Tasks**
+
+- [ ] Lookup tables and IDs for marital status, education level, religion hierarchy and locations
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2
+
+### [ ] PRF-38 Automate API integration tests and sensitive-read logging
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** qa
+
+As the team, I want the profile smoke scenarios in CI and sensitive reads logged, so that security stays verified.
+
+**Acceptance criteria**
+
+- **Given** CI runs **when** the integration suite finishes **then** PF-001 to PF-026 are checked against a test database.
+
+**Tasks**
+
+- [ ] WebApplicationFactory test project
+- [ ] Access log for sensitive profile fields
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 9.1, 10
+
+### [ ] PRF-39 Drive member forms from the effective configuration
+
+**Status:** To Do | **Priority:** P2 | **Points:** 3 | **Area:** frontend
+
+As a member, I want the wizard to show my bureau's labels, hidden fields and required markers, so that it matches the server rules.
+
+**Acceptance criteria**
+
+- **Given** a tenant renames height **when** a member opens the wizard **then** the field shows the tenant label.
+
+**Tasks**
+
+- [ ] Wizard and Data Entry editor read /profiles/me/configuration
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.4, 6
+
+## Done in this backlog (38)
 
 ### [x] BL-11-03 Edit a member's profile as their matchmaker
 
@@ -1154,4 +1746,322 @@ As another brick, I want Member events published reliably after commit, so that 
 **Progress**
 
 - Done: transactional outbox, dispatcher, notification subscriber; consumers in other bricks are a follow-up (gap #3).
+
+### [x] PRF-01 Create Profile aggregate and lifecycle
+
+**Status:** Done | **Priority:** P0 | **Points:** 8 | **Area:** backend
+
+As the platform, I want one stable Profile per member with a number, owner, status, version and metrics, so that every brick reads the same matrimonial record.
+
+**Acceptance criteria**
+
+- **Given** a member creates a profile **when** it is saved **then** it is Draft at version 1 with a PRF- number (PF-001).
+- **Given** a profile already exists **when** a second create is sent **then** it is refused with 409 profile.already_exists (PF-002).
+
+**Tasks**
+
+- [x] ProfileNumber from the profile.ProfileNumbers sequence, ProfileFor, ManagedBy, VersionNumber, CompletionPercent, QualityScore
+- [x] Statuses Unpublished and Archived; row-version concurrency and If-Match version check
+- [x] Migration ProfileBrickSpecification with backfill of numbers for existing profiles
+- [x] POST /api/profiles/me and /members/{id} create endpoints
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 A, 4.1
+
+**Progress**
+
+- Done: MemberProfile extended, PRF-000001.. backfilled.
+
+### [x] PRF-02 Create Personal Details management
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+
+As a member, I want to record my personal biodata with server validation, so that my profile is accurate.
+
+**Acceptance criteria**
+
+- **Given** a member enters a future date of birth **when** they save **then** the server rejects it with field code basic.dateOfBirth (PF-006).
+- **Given** marital status is Never married **when** children are entered **then** the save is refused.
+
+**Tasks**
+
+- [x] Middle name, display name, number of children, children living with, physical status, headline
+- [x] Past-date and conditional children validation in PersonalDetailRules
+- [x] Wizard Basic and Personal steps show children only for divorced, widowed or separated
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 B
+
+**Progress**
+
+- Done.
+
+### [x] PRF-04 Create Education management
+
+**Status:** Done | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
+
+As a member, I want to add several qualifications and mark one primary, so that my education is complete.
+
+**Acceptance criteria**
+
+- **Given** a member adds two qualifications and marks the second primary **when** they save **then** only the second is primary.
+
+**Tasks**
+
+- [x] ProfileEducation table owned by the profile; one primary rule
+- [x] POST/PUT/DELETE /education endpoints with year validation
+- [x] Education tab in the shared profile management panel
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 D
+
+**Progress**
+
+- Done.
+
+### [x] PRF-06 Create Religion and Community management
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
+
+As a member, I want to record religion and community details that stay private by default, so that sensitive data is protected.
+
+**Acceptance criteria**
+
+- **Given** a member saves caste and gotra **when** another member views the profile **then** caste and gotra are not shown.
+
+**Tasks**
+
+- [x] Sub-community, gotra, religious practice
+- [x] Sensitive classification and private-by-default in the field catalogue
+- [ ] Dependent community lookups from master data
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 F
+
+**Progress**
+
+- Done; lookup hierarchy is PRF-37.
+
+### [x] PRF-09 Create Horoscope management
+
+**Status:** Done | **Priority:** P2 | **Points:** 3 | **Area:** fullstack
+
+As a member, I want to record optional horoscope details with their accuracy, so that matching can use them honestly.
+
+**Acceptance criteria**
+
+- **Given** birth time accuracy is Unknown **when** the section is saved **then** birth time is cleared and the profile is marked uncertain.
+- **Given** pada is 5 **when** it is saved **then** it is refused.
+
+**Tasks**
+
+- [x] HoroscopeDetails section: availability, birth time and accuracy, birth place, rashi, pada, manglik, notes
+- [x] Wizard Horoscope step and Data Entry fields
+- [x] Birth time and place private by default
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 I
+
+**Progress**
+
+- Done.
+
+### [x] PRF-13 Implement Profile Quality and Validation Rules
+
+**Status:** Done | **Priority:** P2 | **Points:** 3 | **Area:** backend
+
+As a bureau, I want a quality score from data validity and trust signals, never from personal attributes, so that profiles improve fairly.
+
+**Acceptance criteria**
+
+- **Given** an approved photo is added **when** quality is calculated **then** it rises by 20.
+
+**Tasks**
+
+- [x] ProfileQuality and ProfileConsistency rules
+- [x] Quality issues shown in the overview
+- [ ] Verification-brick trust signals
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.5
+
+**Progress**
+
+- Done; verification signals tracked in PRF-36.
+
+### [x] PRF-14 Implement Profile Publishing Lifecycle
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+
+As a member, I want to submit, publish, unpublish and archive my profile, so that I control when I am discoverable.
+
+**Acceptance criteria**
+
+- **Given** a member unpublishes **when** search runs **then** the profile is not returned (PF-010).
+- **Given** date of birth changes after publication **when** it is saved **then** the profile returns to review (PF-015).
+- **Given** a profile is archived **when** discovery runs **then** it is not eligible (PF-026).
+
+**Tasks**
+
+- [x] Submit, approve, reject, publish again, unpublish, archive, restore
+- [x] High-impact change sends a published profile back to review
+- [ ] Approval required per tenant setting
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.3
+
+**Progress**
+
+- Done; per-tenant approval policy is PRF-33.
+
+### [x] PRF-16 Implement Profile Field Configuration
+
+**Status:** Done | **Priority:** P1 | **Points:** 8 | **Area:** backend
+
+As a platform admin, I want a catalogue of profile fields with guardrails, so that configuration never breaks security or storage.
+
+**Acceptance criteria**
+
+- **Given** a tenant renames height **when** the effective configuration is read **then** the tenant label is used (PF-017).
+- **Given** configuration hides a field **when** the profile is saved **then** the stored value is kept (PF-019).
+
+**Tasks**
+
+- [x] ProfileFieldCatalogue with kinds, sensitivity, protection and platform limits
+- [x] Server validation of editability, ranges, lengths and patterns with field codes
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 K, 6
+
+**Progress**
+
+- Done.
+
+### [x] PRF-17 Implement Tenant and Branch Configuration Overrides
+
+**Status:** Done | **Priority:** P1 | **Points:** 5 | **Area:** backend
+
+As a bureau admin, I want to override labels and rules for my bureau or branch within platform guardrails, so that the form fits our process.
+
+**Acceptance criteria**
+
+- **Given** a branch makes date of birth public **when** it is saved **then** it is rejected (PF-018).
+
+**Tasks**
+
+- [x] ProfileFieldSetting overrides per platform, tenant and branch
+- [x] Guardrails: protected, private, read-only and required can only tighten
+- [ ] Configuration versioning, effective dates and publish
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 6.4, 6.5
+
+**Progress**
+
+- Versioning is PRF-34.
+
+### [x] PRF-19 Implement Profile Permissions and Audit
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** backend
+
+As the platform, I want every profile action authorised by PROFILE permissions and scope, so that staff only reach members they serve.
+
+**Acceptance criteria**
+
+- **Given** a member opens another member's workspace **when** the request runs **then** it is denied (PF-003).
+- **Given** branch staff open a member outside their bureau **when** the request runs **then** it is denied (PF-025).
+
+**Tasks**
+
+- [x] 22 PROFILE.* permissions seeded and granted to roles
+- [x] Permission-or-member-access policy now checks the staff scope
+- [x] Field changes recorded by the history interceptor
+- [ ] Logging of sensitive-field reads
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 8
+
+**Progress**
+
+- Sensitive-read logging is PRF-38.
+
+### [x] PRF-21 Implement Member Profile Frontend
+
+**Status:** Done | **Priority:** P0 | **Points:** 8 | **Area:** frontend
+
+As a member, I want to manage every part of my profile in the Public Portal, so that I can keep it complete.
+
+**Acceptance criteria**
+
+- **Given** a member opens My Profile **when** the page loads **then** they see completion by section, quality, versions, photos, documents and preview.
+
+**Tasks**
+
+- [x] Nine-step wizard with the new fields and a Horoscope step
+- [x] Shared ProfileManagementPanel in @matrimony/ui
+- [ ] Configuration-driven labels and required markers in the wizard
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.2-5.5
+
+**Progress**
+
+- Configuration-driven wizard is PRF-39.
+
+### [x] PRF-22 Implement Matchmaker Profile Management
+
+**Status:** Done | **Priority:** P1 | **Points:** 5 | **Area:** frontend
+
+As a matchmaker, I want to edit assigned members' profiles and manage their photos and versions, so that I can serve them.
+
+**Acceptance criteria**
+
+- **Given** a matchmaker opens a member **when** they choose Photos, versions & status **then** they can upload, restore and submit for review.
+
+**Tasks**
+
+- [x] All new fields in the Data Entry editor
+- [x] Profile management tab with lifecycle, education, photos, documents, versions and preview
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.6
+
+**Progress**
+
+- Done.
+
+### [x] PRF-23 Implement Admin Profile Review
+
+**Status:** Done | **Priority:** P1 | **Points:** 5 | **Area:** frontend
+
+As verification staff, I want queues for profiles, photos and documents, so that I can approve or reject with reasons.
+
+**Acceptance criteria**
+
+- **Given** a photo is pending **when** staff approve it **then** it becomes visible under its visibility.
+
+**Tasks**
+
+- [x] Photos and Documents tabs on the Verification screen
+- [x] Reject with a reason the member sees
+
+**Design**
+
+- Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.6
+
+**Progress**
+
+- Done.
 

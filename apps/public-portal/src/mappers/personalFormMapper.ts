@@ -11,6 +11,8 @@ export const mapPersonalForm = (profile: MyProfile | null): PersonalFormValues =
   country: profile?.personal.country ?? 'India',
   state: toChipSelection(profile?.personal.state),
   city: toChipSelection(profile?.personal.city),
+  physicalStatus: toTextOrEmpty(profile?.personal.physicalStatus),
+  headline: toTextOrEmpty(profile?.personal.headline),
 });
 
 export const mapPersonalRequest = (values: PersonalFormValues): PersonalSection => ({
@@ -19,4 +21,6 @@ export const mapPersonalRequest = (values: PersonalFormValues): PersonalSection 
   country: values.country || null,
   state: firstOrNull(values.state),
   city: firstOrNull(values.city),
+  physicalStatus: values.physicalStatus,
+  headline: values.headline,
 });

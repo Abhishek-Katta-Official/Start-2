@@ -10,6 +10,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Back office', path: '/back-office' },
   { label: 'Master Data', path: '/master-data' },
   { label: 'Member settings', path: '/member-settings' },
+  { label: 'Profile fields', path: '/profile-settings' },
   { label: 'Plans', path: '/plans' },
   { label: 'Matching', path: '/matching' },
   { label: 'Engagement', path: '/engagement' },

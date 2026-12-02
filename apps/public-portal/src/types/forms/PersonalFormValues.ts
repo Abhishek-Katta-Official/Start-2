@@ -4,4 +4,6 @@ export interface PersonalFormValues {
   country: string;
   state: string[];
   city: string[];
+  physicalStatus: string;
+  headline: string;
 }

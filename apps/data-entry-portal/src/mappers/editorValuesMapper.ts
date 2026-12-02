@@ -15,6 +15,7 @@ const sourcesOf = ({ account, profile, preferences }: MemberRecordSources): Reco
   family: profile?.family as SourceObject,
   career: profile?.career as SourceObject,
   lifestyle: profile?.lifestyle as SourceObject,
+  horoscope: profile?.horoscope as SourceObject,
   contact: profile?.contact as SourceObject,
   preferences: (preferences ?? undefined) as SourceObject,
 });

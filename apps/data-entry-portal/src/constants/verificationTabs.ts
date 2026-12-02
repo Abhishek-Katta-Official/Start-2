@@ -1,1 +1,1 @@
-export const verificationTabs = ['Queue', 'Approved today', 'Rejected today'] as const;
+export const verificationTabs = ['Queue', 'Photos', 'Documents', 'Approved today', 'Rejected today'] as const;

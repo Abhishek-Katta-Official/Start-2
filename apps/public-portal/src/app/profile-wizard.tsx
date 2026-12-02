@@ -6,6 +6,7 @@ import { BasicStep } from '../components/wizard/BasicStep';
 import { CareerStep } from '../components/wizard/CareerStep';
 import { ContactStep } from '../components/wizard/ContactStep';
 import { FamilyStep } from '../components/wizard/FamilyStep';
+import { HoroscopeStep } from '../components/wizard/HoroscopeStep';
 import { LifestyleStep } from '../components/wizard/LifestyleStep';
 import { PersonalStep } from '../components/wizard/PersonalStep';
 import { PreferencesStep } from '../components/wizard/PreferencesStep';
@@ -16,7 +17,7 @@ import { useMyProfile } from '../hooks/useMyProfile';
 import { useWizardNavigation } from '../hooks/useWizardNavigation';
 import { mapCompletedSteps } from '../mappers/completedStepsMapper';
 
-const stepComponents = [BasicStep, PersonalStep, FamilyStep, CareerStep, LifestyleStep, ContactStep, PreferencesStep, ReviewStep];
+const stepComponents = [BasicStep, PersonalStep, FamilyStep, CareerStep, LifestyleStep, HoroscopeStep, ContactStep, PreferencesStep, ReviewStep];
 
 function Wizard() {
   const profile = useMyProfile();
@@ -35,7 +36,7 @@ function Wizard() {
 
 export default function ProfileWizardScreen() {
   return (
-    <ScreenContainer overline="Phase 1 · Profile creation" title="Profile wizard" subtitle="Eight short steps. Every step saves as a draft.">
+    <ScreenContainer overline="Phase 1 · Profile creation" title="Profile wizard" subtitle="Nine short steps. Every step saves as a draft.">
       <RequireSession>
         <Wizard />
       </RequireSession>

@@ -55,6 +55,12 @@ export const isBacklogSummary = (summary) => /^BL-\d{2}-\d{2} - /.test(summary);
 
 export const backlogSummary = (story) => `${story.id} - ${story.title}`;
 
+export const taskText = (task) => (typeof task === 'string' ? task : task.title);
+
+export const taskLine = (task) => (typeof task === 'string' ? task : `[${task.status === 'Done' ? 'x' : task.status === 'In Progress' ? '~' : ' '}] ${task.title}`);
+
+export const listSubtasks = (story) => story.tasks.map((task, index) => ({ ...task, id: `${story.id}.${index + 1}` })).filter((task) => typeof task.title === 'string');
+
 export function countStatuses(epic) {
   const existing = epic.jiraChildren.filter((issue) => !isBacklogSummary(issue.summary));
   const existingDone = existing.filter((issue) => issue.status === 'Done').length;

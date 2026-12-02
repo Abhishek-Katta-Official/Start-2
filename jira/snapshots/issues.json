@@ -5758,5 +5758,1929 @@
     "priority": "Medium",
     "links": [],
     "updated": "2026-12-02T10:56:37.958+0530"
+  },
+  {
+    "key": "SCRUM-386",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-01 - Create Profile aggregate and lifecycle",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:23.703+0530"
+  },
+  {
+    "key": "SCRUM-387",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-01.1 - ProfileNumber from the profile.ProfileNumbers sequence, ProfileFor, ManagedBy, VersionNumber, CompletionPercent, QualityScore",
+    "parent": "SCRUM-386",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:17.453+0530"
+  },
+  {
+    "key": "SCRUM-388",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-01.2 - Statuses Unpublished and Archived; row-version concurrency and If-Match version check",
+    "parent": "SCRUM-386",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:19.248+0530"
+  },
+  {
+    "key": "SCRUM-389",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-01.3 - Migration ProfileBrickSpecification with backfill of numbers for existing profiles",
+    "parent": "SCRUM-386",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:20.838+0530"
+  },
+  {
+    "key": "SCRUM-390",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-01.4 - POST /api/profiles/me and /members/{id} create endpoints",
+    "parent": "SCRUM-386",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:22.561+0530"
+  },
+  {
+    "key": "SCRUM-391",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-02 - Create Personal Details management",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:29.806+0530"
+  },
+  {
+    "key": "SCRUM-392",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-02.1 - Middle name, display name, number of children, children living with, physical status, headline",
+    "parent": "SCRUM-391",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:26.144+0530"
+  },
+  {
+    "key": "SCRUM-393",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-02.2 - Past-date and conditional children validation in PersonalDetailRules",
+    "parent": "SCRUM-391",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:27.662+0530"
+  },
+  {
+    "key": "SCRUM-394",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-02.3 - Wizard Basic and Personal steps show children only for divorced, widowed or separated",
+    "parent": "SCRUM-391",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:29.180+0530"
+  },
+  {
+    "key": "SCRUM-395",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "PRF-03 - Create Family Details management",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:35.737+0530"
+  },
+  {
+    "key": "SCRUM-396",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-03.1 - Family status, brothers, sisters, married counts, family income, native place, description",
+    "parent": "SCRUM-395",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:32.327+0530"
+  },
+  {
+    "key": "SCRUM-397",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-03.2 - FamilyDetailRules count validation",
+    "parent": "SCRUM-395",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:33.746+0530"
+  },
+  {
+    "key": "SCRUM-398",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-03.3 - ProfileFamilyMember records with per-person visibility",
+    "parent": "SCRUM-395",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:00.559+0530"
+  },
+  {
+    "key": "SCRUM-399",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-04 - Create Education management",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:42.599+0530"
+  },
+  {
+    "key": "SCRUM-400",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-04.1 - ProfileEducation table owned by the profile; one primary rule",
+    "parent": "SCRUM-399",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:38.512+0530"
+  },
+  {
+    "key": "SCRUM-401",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-04.2 - POST/PUT/DELETE /education endpoints with year validation",
+    "parent": "SCRUM-399",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:40.125+0530"
+  },
+  {
+    "key": "SCRUM-402",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-04.3 - Education tab in the shared profile management panel",
+    "parent": "SCRUM-399",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:41.830+0530"
+  },
+  {
+    "key": "SCRUM-403",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "PRF-05 - Create Career and Income management",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:50.342+0530"
+  },
+  {
+    "key": "SCRUM-404",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-05.1 - Employment type, job title, industry, work city and country",
+    "parent": "SCRUM-403",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:45.436+0530"
+  },
+  {
+    "key": "SCRUM-405",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-05.2 - Income disclosure, ISO currency, minimum and maximum with IncomeRules",
+    "parent": "SCRUM-403",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:47.128+0530"
+  },
+  {
+    "key": "SCRUM-406",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-05.3 - Employer and exact income never in the public projection",
+    "parent": "SCRUM-403",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:48.874+0530"
+  },
+  {
+    "key": "SCRUM-407",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-05.4 - Multiple career records",
+    "parent": "SCRUM-403",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:01.212+0530"
+  },
+  {
+    "key": "SCRUM-408",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-06 - Create Religion and Community management",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:56.110+0530"
+  },
+  {
+    "key": "SCRUM-409",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-06.1 - Sub-community, gotra, religious practice",
+    "parent": "SCRUM-408",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:52.867+0530"
+  },
+  {
+    "key": "SCRUM-410",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-06.2 - Sensitive classification and private-by-default in the field catalogue",
+    "parent": "SCRUM-408",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:54.471+0530"
+  },
+  {
+    "key": "SCRUM-411",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-06.3 - Dependent community lookups from master data",
+    "parent": "SCRUM-408",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:01.893+0530"
+  },
+  {
+    "key": "SCRUM-412",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "PRF-07 - Create Lifestyle management",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:00.288+0530"
+  },
+  {
+    "key": "SCRUM-413",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-07.1 - Fitness level, hobbies, interests",
+    "parent": "SCRUM-412",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:49:58.819+0530"
+  },
+  {
+    "key": "SCRUM-414",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-07.2 - Languages known as records, not comma text",
+    "parent": "SCRUM-412",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:02.516+0530"
+  },
+  {
+    "key": "SCRUM-415",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "PRF-08 - Create Location management",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:04.962+0530"
+  },
+  {
+    "key": "SCRUM-416",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-08.1 - Current location, native place, work city, birth place",
+    "parent": "SCRUM-415",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:03.061+0530"
+  },
+  {
+    "key": "SCRUM-417",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-08.2 - Typed ProfileLocation records with postal code and visibility",
+    "parent": "SCRUM-415",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:03.067+0530"
+  },
+  {
+    "key": "SCRUM-418",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-09 - Create Horoscope management",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:11.331+0530"
+  },
+  {
+    "key": "SCRUM-419",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-09.1 - HoroscopeDetails section: availability, birth time and accuracy, birth place, rashi, pada, manglik, notes",
+    "parent": "SCRUM-418",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:07.477+0530"
+  },
+  {
+    "key": "SCRUM-420",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-09.2 - Wizard Horoscope step and Data Entry fields",
+    "parent": "SCRUM-418",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:09.081+0530"
+  },
+  {
+    "key": "SCRUM-421",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-09.3 - Birth time and place private by default",
+    "parent": "SCRUM-418",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:10.697+0530"
+  },
+  {
+    "key": "SCRUM-422",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "PRF-10 - Implement Profile Media and Document management",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:21.508+0530"
+  },
+  {
+    "key": "SCRUM-423",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-10.1 - ProfileMedia and ProfileDocument entities through the IFileStorage socket",
+    "parent": "SCRUM-422",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:13.931+0530"
+  },
+  {
+    "key": "SCRUM-424",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-10.2 - File signature check, size and count limits",
+    "parent": "SCRUM-422",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:15.531+0530"
+  },
+  {
+    "key": "SCRUM-425",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-10.3 - Primary photo, visibility, reorder, delete; protected content endpoints",
+    "parent": "SCRUM-422",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:17.235+0530"
+  },
+  {
+    "key": "SCRUM-426",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-10.4 - Moderation queues for photos and documents in the Data Entry Portal",
+    "parent": "SCRUM-422",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:18.932+0530"
+  },
+  {
+    "key": "SCRUM-427",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-10.5 - EXIF and GPS removal, thumbnails, malware scan",
+    "parent": "SCRUM-422",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:03.643+0530"
+  },
+  {
+    "key": "SCRUM-428",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-10.6 - Signed short-lived URLs with Azure Blob Storage",
+    "parent": "SCRUM-422",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:04.174+0530"
+  },
+  {
+    "key": "SCRUM-429",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "PRF-11 - Implement Profile Versioning and History",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:29.310+0530"
+  },
+  {
+    "key": "SCRUM-430",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-11.1 - ProfileVersion snapshots for every accepted update",
+    "parent": "SCRUM-429",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:24.282+0530"
+  },
+  {
+    "key": "SCRUM-431",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-11.2 - List and restore endpoints; restore checks locked fields",
+    "parent": "SCRUM-429",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:25.916+0530"
+  },
+  {
+    "key": "SCRUM-432",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-11.3 - Versions tab in the shared panel",
+    "parent": "SCRUM-429",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:27.632+0530"
+  },
+  {
+    "key": "SCRUM-433",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-11.4 - Serve the published snapshot while a draft edit is pending",
+    "parent": "SCRUM-429",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:04.716+0530"
+  },
+  {
+    "key": "SCRUM-434",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "PRF-12 - Implement Profile Completion Engine",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:35.423+0530"
+  },
+  {
+    "key": "SCRUM-435",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-12.1 - Section weights and required-field completion in ProfileCompletion",
+    "parent": "SCRUM-434",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:32.174+0530"
+  },
+  {
+    "key": "SCRUM-436",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-12.2 - Completion stored on the profile and backfilled by a startup job",
+    "parent": "SCRUM-434",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:33.759+0530"
+  },
+  {
+    "key": "SCRUM-437",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-12.3 - Tenant-configurable section weights",
+    "parent": "SCRUM-434",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:05.344+0530"
+  },
+  {
+    "key": "SCRUM-438",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-13 - Implement Profile Quality and Validation Rules",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:40.721+0530"
+  },
+  {
+    "key": "SCRUM-439",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-13.1 - ProfileQuality and ProfileConsistency rules",
+    "parent": "SCRUM-438",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:37.635+0530"
+  },
+  {
+    "key": "SCRUM-440",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-13.2 - Quality issues shown in the overview",
+    "parent": "SCRUM-438",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:39.244+0530"
+  },
+  {
+    "key": "SCRUM-441",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-13.3 - Verification-brick trust signals",
+    "parent": "SCRUM-438",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:05.883+0530"
+  },
+  {
+    "key": "SCRUM-442",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-14 - Implement Profile Publishing Lifecycle",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:46.665+0530"
+  },
+  {
+    "key": "SCRUM-443",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-14.1 - Submit, approve, reject, publish again, unpublish, archive, restore",
+    "parent": "SCRUM-442",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:43.400+0530"
+  },
+  {
+    "key": "SCRUM-444",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-14.2 - High-impact change sends a published profile back to review",
+    "parent": "SCRUM-442",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:45.104+0530"
+  },
+  {
+    "key": "SCRUM-445",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-14.3 - Approval required per tenant setting",
+    "parent": "SCRUM-442",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:06.628+0530"
+  },
+  {
+    "key": "SCRUM-446",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "PRF-15 - Implement Profile Preview and Visibility Projection",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:53.570+0530"
+  },
+  {
+    "key": "SCRUM-447",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-15.1 - GET /api/profiles/{id}/view and /me/preview built from effective configuration",
+    "parent": "SCRUM-446",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:49.102+0530"
+  },
+  {
+    "key": "SCRUM-448",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-15.2 - Staff with PROFILE.FIELD.SENSITIVE.VIEW see private fields",
+    "parent": "SCRUM-446",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:50.589+0530"
+  },
+  {
+    "key": "SCRUM-449",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-15.3 - ProfileViewCard and the Public Portal profile view screen",
+    "parent": "SCRUM-446",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:52.002+0530"
+  },
+  {
+    "key": "SCRUM-450",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-15.4 - Matches-only and on-request photo visibility",
+    "parent": "SCRUM-446",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:07.191+0530"
+  },
+  {
+    "key": "SCRUM-451",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-16 - Implement Profile Field Configuration",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:58.765+0530"
+  },
+  {
+    "key": "SCRUM-452",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-16.1 - ProfileFieldCatalogue with kinds, sensitivity, protection and platform limits",
+    "parent": "SCRUM-451",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:56.475+0530"
+  },
+  {
+    "key": "SCRUM-453",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-16.2 - Server validation of editability, ranges, lengths and patterns with field codes",
+    "parent": "SCRUM-451",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:50:58.170+0530"
+  },
+  {
+    "key": "SCRUM-454",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-17 - Implement Tenant and Branch Configuration Overrides",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:04.516+0530"
+  },
+  {
+    "key": "SCRUM-455",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-17.1 - ProfileFieldSetting overrides per platform, tenant and branch",
+    "parent": "SCRUM-454",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:01.255+0530"
+  },
+  {
+    "key": "SCRUM-456",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-17.2 - Guardrails: protected, private, read-only and required can only tighten",
+    "parent": "SCRUM-454",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:02.859+0530"
+  },
+  {
+    "key": "SCRUM-457",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-17.3 - Configuration versioning, effective dates and publish",
+    "parent": "SCRUM-454",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:07.899+0530"
+  },
+  {
+    "key": "SCRUM-458",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-18 - Implement Custom Profile Fields",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:08.914+0530"
+  },
+  {
+    "key": "SCRUM-459",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-18.1 - ProfileCustomFieldValue entity and definitions",
+    "parent": "SCRUM-458",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:08.544+0530"
+  },
+  {
+    "key": "SCRUM-460",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-18.2 - Custom fields in forms and projection",
+    "parent": "SCRUM-458",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:09.141+0530"
+  },
+  {
+    "key": "SCRUM-461",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-19 - Implement Profile Permissions and Audit",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:16.064+0530"
+  },
+  {
+    "key": "SCRUM-462",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-19.1 - 22 PROFILE.* permissions seeded and granted to roles",
+    "parent": "SCRUM-461",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:11.409+0530"
+  },
+  {
+    "key": "SCRUM-463",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-19.2 - Permission-or-member-access policy now checks the staff scope",
+    "parent": "SCRUM-461",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:12.889+0530"
+  },
+  {
+    "key": "SCRUM-464",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-19.3 - Field changes recorded by the history interceptor",
+    "parent": "SCRUM-461",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:14.475+0530"
+  },
+  {
+    "key": "SCRUM-465",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-19.4 - Logging of sensitive-field reads",
+    "parent": "SCRUM-461",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:09.721+0530"
+  },
+  {
+    "key": "SCRUM-466",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "PRF-20 - Integrate Profile Events with Search and Matching",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:21.692+0530"
+  },
+  {
+    "key": "SCRUM-467",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-20.1 - ProfileOutboxMessages with dispatcher and hourly sweep",
+    "parent": "SCRUM-466",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:18.532+0530"
+  },
+  {
+    "key": "SCRUM-468",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-20.2 - IProfileEventSubscriber contract; notification subscriber",
+    "parent": "SCRUM-466",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:20.075+0530"
+  },
+  {
+    "key": "SCRUM-469",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-20.3 - Search and Matching subscribers",
+    "parent": "SCRUM-466",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:10.392+0530"
+  },
+  {
+    "key": "SCRUM-470",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-21 - Implement Member Profile Frontend",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "frontend",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:27.561+0530"
+  },
+  {
+    "key": "SCRUM-471",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-21.1 - Nine-step wizard with the new fields and a Horoscope step",
+    "parent": "SCRUM-470",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:24.040+0530"
+  },
+  {
+    "key": "SCRUM-472",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-21.2 - Shared ProfileManagementPanel in @matrimony/ui",
+    "parent": "SCRUM-470",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:25.694+0530"
+  },
+  {
+    "key": "SCRUM-473",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-21.3 - Configuration-driven labels and required markers in the wizard",
+    "parent": "SCRUM-470",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:11.053+0530"
+  },
+  {
+    "key": "SCRUM-474",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-22 - Implement Matchmaker Profile Management",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "frontend",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:32.760+0530"
+  },
+  {
+    "key": "SCRUM-475",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-22.1 - All new fields in the Data Entry editor",
+    "parent": "SCRUM-474",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:30.426+0530"
+  },
+  {
+    "key": "SCRUM-476",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-22.2 - Profile management tab with lifecycle, education, photos, documents, versions and preview",
+    "parent": "SCRUM-474",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:32.124+0530"
+  },
+  {
+    "key": "SCRUM-477",
+    "type": "Story",
+    "status": "Done",
+    "summary": "PRF-23 - Implement Admin Profile Review",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "frontend",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:37.760+0530"
+  },
+  {
+    "key": "SCRUM-478",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-23.1 - Photos and Documents tabs on the Verification screen",
+    "parent": "SCRUM-477",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:35.495+0530"
+  },
+  {
+    "key": "SCRUM-479",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-23.2 - Reject with a reason the member sees",
+    "parent": "SCRUM-477",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:37.082+0530"
+  },
+  {
+    "key": "SCRUM-480",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "PRF-24 - Implement Profile Configuration UI",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "frontend",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:43.437+0530"
+  },
+  {
+    "key": "SCRUM-481",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-24.1 - Metadata Portal Profile fields screen with scope, section and override form",
+    "parent": "SCRUM-480",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:40.476+0530"
+  },
+  {
+    "key": "SCRUM-482",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-24.2 - Reset to inherited",
+    "parent": "SCRUM-480",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:41.933+0530"
+  },
+  {
+    "key": "SCRUM-483",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-24.3 - Member form preview and configuration publish",
+    "parent": "SCRUM-480",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:11.687+0530"
+  },
+  {
+    "key": "SCRUM-484",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "PRF-25 - Implement Profile Integration and Security Tests",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "p0",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:49.032+0530"
+  },
+  {
+    "key": "SCRUM-485",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-25.1 - 46 domain unit tests in tests/Matrimony.Profile.Tests",
+    "parent": "SCRUM-484",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:46.003+0530"
+  },
+  {
+    "key": "SCRUM-486",
+    "type": "Subtask",
+    "status": "Done",
+    "summary": "PRF-25.2 - 42-step API smoke run covering PF-001 to PF-026",
+    "parent": "SCRUM-484",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:47.570+0530"
+  },
+  {
+    "key": "SCRUM-487",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-25.3 - Automated API integration tests in CI",
+    "parent": "SCRUM-484",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:12.374+0530"
+  },
+  {
+    "key": "SCRUM-488",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-26 - Record individual family members",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:52.597+0530"
+  },
+  {
+    "key": "SCRUM-489",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-26.1 - ProfileFamilyMember entity and endpoints",
+    "parent": "SCRUM-488",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:13.063+0530"
+  },
+  {
+    "key": "SCRUM-490",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-26.2 - Family members editor and projection",
+    "parent": "SCRUM-488",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:13.652+0530"
+  },
+  {
+    "key": "SCRUM-491",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-27 - Record multiple career records",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:51:55.979+0530"
+  },
+  {
+    "key": "SCRUM-492",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-27.1 - ProfileCareer collection with primary rule",
+    "parent": "SCRUM-491",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:14.256+0530"
+  },
+  {
+    "key": "SCRUM-493",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-27.2 - Career records editor",
+    "parent": "SCRUM-491",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:14.877+0530"
+  },
+  {
+    "key": "SCRUM-494",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-28 - Record languages known and hobbies from master data",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:52:00.044+0530"
+  },
+  {
+    "key": "SCRUM-495",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-28.1 - Language and hobby association tables",
+    "parent": "SCRUM-494",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:15.532+0530"
+  },
+  {
+    "key": "SCRUM-496",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-28.2 - Master data lists in the Metadata Portal",
+    "parent": "SCRUM-494",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:16.050+0530"
+  },
+  {
+    "key": "SCRUM-497",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-29 - Record typed locations with visibility",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:52:02.573+0530"
+  },
+  {
+    "key": "SCRUM-498",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-29.1 - ProfileLocation records with type, postal code and visibility",
+    "parent": "SCRUM-497",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:16.651+0530"
+  },
+  {
+    "key": "SCRUM-499",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-30 - Process uploaded images safely",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:52:07.311+0530"
+  },
+  {
+    "key": "SCRUM-500",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-30.1 - Image processing socket and adapter (EXIF strip, resize, thumbnail)",
+    "parent": "SCRUM-499",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:17.200+0530"
+  },
+  {
+    "key": "SCRUM-501",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-30.2 - Malware scanning socket",
+    "parent": "SCRUM-499",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:17.732+0530"
+  },
+  {
+    "key": "SCRUM-502",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-30.3 - Background job for processing",
+    "parent": "SCRUM-499",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:18.279+0530"
+  },
+  {
+    "key": "SCRUM-503",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-31 - Serve media through signed short-lived URLs",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:52:09.775+0530"
+  },
+  {
+    "key": "SCRUM-504",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-31.1 - Azure Blob adapter for IFileStorage with SAS read URLs",
+    "parent": "SCRUM-503",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:18.838+0530"
+  },
+  {
+    "key": "SCRUM-505",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-32 - Keep the published snapshot while a draft is edited",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:52:12.397+0530"
+  },
+  {
+    "key": "SCRUM-506",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-32.1 - Projection and search read from the published version snapshot",
+    "parent": "SCRUM-505",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:19.462+0530"
+  },
+  {
+    "key": "SCRUM-507",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-33 - Configure completion weights and approval policy per tenant",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:52:15.961+0530"
+  },
+  {
+    "key": "SCRUM-508",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-33.1 - Section weight settings with platform guardrails",
+    "parent": "SCRUM-507",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:20.116+0530"
+  },
+  {
+    "key": "SCRUM-509",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-33.2 - Approval-required policy per tenant",
+    "parent": "SCRUM-507",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:20.710+0530"
+  },
+  {
+    "key": "SCRUM-510",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-34 - Version and publish profile configuration",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:52:19.452+0530"
+  },
+  {
+    "key": "SCRUM-511",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-34.1 - ProfileConfigurationVersion with effective dates",
+    "parent": "SCRUM-510",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:21.519+0530"
+  },
+  {
+    "key": "SCRUM-512",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-34.2 - Member form preview in the Metadata Portal",
+    "parent": "SCRUM-510",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:22.121+0530"
+  },
+  {
+    "key": "SCRUM-513",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-35 - Apply matches-only and on-request visibility",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:52:21.751+0530"
+  },
+  {
+    "key": "SCRUM-514",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-35.1 - Visibility check through Interest and Privacy & Safety contracts",
+    "parent": "SCRUM-513",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:22.682+0530"
+  },
+  {
+    "key": "SCRUM-515",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-36 - Consume profile events in Search, Matching and Verification",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:52:25.097+0530"
+  },
+  {
+    "key": "SCRUM-516",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-36.1 - Matching and Search IProfileEventSubscriber implementations",
+    "parent": "SCRUM-515",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:23.257+0530"
+  },
+  {
+    "key": "SCRUM-517",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-36.2 - Verification signals in the quality score",
+    "parent": "SCRUM-515",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:23.827+0530"
+  },
+  {
+    "key": "SCRUM-518",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-37 - Use master-data lookups for profile choices",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:52:28.041+0530"
+  },
+  {
+    "key": "SCRUM-519",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-37.1 - Lookup tables and IDs for marital status, education level, religion hierarchy and locations",
+    "parent": "SCRUM-518",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:24.304+0530"
+  },
+  {
+    "key": "SCRUM-520",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-38 - Automate API integration tests and sensitive-read logging",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "p1",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:52:31.515+0530"
+  },
+  {
+    "key": "SCRUM-521",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-38.1 - WebApplicationFactory test project",
+    "parent": "SCRUM-520",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:24.858+0530"
+  },
+  {
+    "key": "SCRUM-522",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-38.2 - Access log for sensitive profile fields",
+    "parent": "SCRUM-520",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:25.425+0530"
+  },
+  {
+    "key": "SCRUM-523",
+    "type": "Story",
+    "status": "To Do",
+    "summary": "PRF-39 - Drive member forms from the effective configuration",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "frontend",
+      "p2"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:52:34.549+0530"
+  },
+  {
+    "key": "SCRUM-524",
+    "type": "Subtask",
+    "status": "To Do",
+    "summary": "PRF-39.1 - Wizard and Data Entry editor read /profiles/me/configuration",
+    "parent": "SCRUM-523",
+    "labels": [
+      "backlog-task"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T22:53:25.897+0530"
   }
 ]

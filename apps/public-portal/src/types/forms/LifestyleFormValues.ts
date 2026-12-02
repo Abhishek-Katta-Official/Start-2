@@ -8,4 +8,10 @@ export interface LifestyleFormValues {
   aboutMe: string;
   birthStar: string[];
   horoscopeOptIn: string[];
+  subCommunity: string;
+  gotra: string;
+  religiousPractice: string;
+  fitnessLevel: string[];
+  hobbies: string;
+  interests: string;
 }

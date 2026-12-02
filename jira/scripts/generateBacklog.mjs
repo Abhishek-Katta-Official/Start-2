@@ -1,6 +1,6 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { architectureComponents, countStatuses, isBacklogSummary, readBacklog, readPhases, readPortals, slugify } from './readBacklog.mjs';
+import { architectureComponents, countStatuses, isBacklogSummary, readBacklog, readPhases, readPortals, slugify, taskLine } from './readBacklog.mjs';
 
 const outputFolder = join(import.meta.dirname, '..', '..', 'docs', 'backlog');
 const epics = readBacklog();
@@ -31,7 +31,7 @@ function renderStory(story) {
     '',
     '**Tasks**',
     '',
-    ...story.tasks.map((task) => `- ${task}`),
+    ...story.tasks.map((task) => `- ${taskLine(task)}`),
     '',
     ...(story.design ? ['**Design**', '', ...story.design.map((item) => `- ${item}`), ''] : []),
     ...(story.progress ? ['**Progress**', '', ...story.progress.map((item) => `- ${item}`), ''] : []),

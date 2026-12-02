@@ -142,7 +142,11 @@
       "Profile completion % from configurable weights: Basic 15, Personal 10, Family 15, Education 10, Career 15, Lifestyle 10, Religion/Horoscope 10, Preferences 10, Photos 5.",
       "Submit for verification; admin review screen with approve, reject (with reason), suspend, publish and deactivate.",
       "Duplicate detection on name, date of birth, phone and email, with an authorized override.",
-      "Audit history of every field and status change, including matchmaker changes."
+      "Audit history of every field and status change, including matchmaker changes.",
+      "Brick 03 specification (implemented): stable Profile aggregate with PRF- number, ProfileFor, ManagedBy, version, completion and quality; lifecycle Draft, Submitted, Published, Rejected, Suspended, Unpublished, Archived.",
+      "Every accepted update creates a ProfileVersion snapshot; restoring a version creates a new version.",
+      "Field catalogue with platform, tenant and branch overrides (label, help, placeholder, order, visible, editable, required, public, searchable, ranges, lengths, pattern) under platform guardrails.",
+      "Privacy projection for other members and a preview of it; photos and private documents with moderation; PROFILE.* permissions with staff scope; outbox events."
     ],
     "rules": [
       "BR-001: A profile cannot be published until all mandatory fields are complete.",
@@ -164,6 +168,7 @@
     "events": { "publishes": ["MemberProfileCompleted", "ProfileSubmitted", "MemberProfileVerified", "ProfilePublished", "ProfileSuspended"], "consumes": ["VerificationApproved", "VerificationRejected"] },
     "nonFunctional": ["Profile page loads under 2 s on 4G.", "Photos resized and compressed on upload; files kept outside the database."],
     "jiraEpics": ["SCRUM-9"],
+    "jiraStoryGroups": [{ "title": "Profile (Brick 03 detailed specification)", "prefix": "PRF-" }],
     "questions": ["Maximum photos per plan?", "Is horoscope mandatory for particular tenants or communities?", "Which fields can a family manager edit versus only the candidate?", "Is Family Status shown to members or kept internal?"],
     "sources": ["2588673", "2719746", "1278162"]
   },
