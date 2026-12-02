@@ -1,6 +1,6 @@
 # 04 Preferences - Requirements
 
-> Confluence page 14680124, version 2, pulled 2026-12-01T16:55:34.827Z
+> Confluence page 14680124, version 2, pulled 2026-12-02T04:22:00.087Z
 
 **Brick:** 04.Preferences (Identity & Member)
 

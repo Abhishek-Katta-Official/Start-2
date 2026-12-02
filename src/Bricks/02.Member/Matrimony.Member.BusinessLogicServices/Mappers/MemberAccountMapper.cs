@@ -11,12 +11,22 @@ public static class MemberAccountMapper
         new(
             entity.Id,
             entity.UserId,
+            entity.PublicId,
+            entity.MemberNumber,
+            entity.MemberType.ToString(),
             entity.ProfileFor.ToString(),
             entity.CreationMode.ToString(),
             entity.MatchmakingPath.ToString(),
             entity.BranchId,
             entity.MatchmakerId,
             entity.Status.ToString(),
+            entity.RegisteredOn,
+            entity.ActivatedOn,
+            entity.SuspendedOn,
+            entity.ClosedOn,
+            entity.ClosureReasonCode,
+            entity.IsTestRecord,
+            entity.MergedIntoMemberId,
             entity.CreatedOn);
 
     public static IReadOnlyList<MemberAccountResponse> MapToResponses(this IEnumerable<MemberAccount> entities) =>
@@ -26,7 +36,7 @@ public static class MemberAccountMapper
         new(
             members.Count,
             members.Count(member => member.Status == MemberAccountStatus.Active),
-            members.Count(member => member.Status is MemberAccountStatus.Deactivated or MemberAccountStatus.Married));
+            members.Count(member => member.Status is MemberAccountStatus.Closed or MemberAccountStatus.Merged or MemberAccountStatus.Inactive));
 
     public static MemberAccountStatisticsResponse MapToResponse(this MemberAccountStatistics statistics) =>
         new(statistics.TotalCount, statistics.ActiveCount, statistics.ArchivedCount);

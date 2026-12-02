@@ -16,7 +16,7 @@ public static class IdentityAuthenticationRegistration
     {
         var settings = configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>() ?? new JwtOptions();
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options => ConfigureBearer(options, settings));
-        services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>().AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
+        services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>().AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>().AddScoped<IAuthorizationHandler, MemberAccessAuthorizationHandler>();
         services.AddAuthorizationBuilder()
             .AddPolicy(AuthorizationPolicies.SignedIn, policy => policy.RequireAuthenticatedUser())
             .AddPolicy(AuthorizationPolicies.Staff, policy => policy.RequireRole(MatrimonyRoles.Staff))

@@ -1,6 +1,6 @@
 # 19 Administration - Requirements
 
-> Confluence page 14418040, version 2, pulled 2026-12-01T16:55:20.439Z
+> Confluence page 14418040, version 2, pulled 2026-12-02T04:21:45.174Z
 
 **Brick:** 19.Admin (Trust & Platform)
 

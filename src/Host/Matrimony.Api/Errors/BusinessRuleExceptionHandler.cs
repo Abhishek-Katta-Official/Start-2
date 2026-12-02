@@ -13,7 +13,7 @@ public sealed class BusinessRuleExceptionHandler(IProblemDetailsService problemD
             return false;
         }
 
-        httpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
+        httpContext.Response.StatusCode = BusinessRuleStatusCodes.For(rule.Code);
 
         return await problemDetails.TryWriteAsync(new ProblemDetailsContext
         {
@@ -21,7 +21,7 @@ public sealed class BusinessRuleExceptionHandler(IProblemDetailsService problemD
             Exception = exception,
             ProblemDetails = new ProblemDetails
             {
-                Status = StatusCodes.Status400BadRequest,
+                Status = httpContext.Response.StatusCode,
                 Title = rule.Message,
                 Type = rule.Code,
                 Extensions =

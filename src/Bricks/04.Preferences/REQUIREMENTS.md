@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `preference`
 **MVP:** All preference groups with priority; hard filters feed Matching.
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-02
 
 ## 1. Purpose
 
@@ -99,7 +99,7 @@ Capture what partner the member is looking for. Preferences set search defaults 
 
 - SDLC epic: [SCRUM-100 EPIC-12: Search & Preferences](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-100) (Idea)
 - Journey phases: [Phase 1 Onboarding](../../../docs/requirements/phase-1-onboarding.md), [Phase 2 Matchmaking Path](../../../docs/requirements/phase-2-matchmaking-path.md), [Phase 3 Match Engine & Recommendations](../../../docs/requirements/phase-3-match-engine-recommendations.md)
-- Existing Jira epic: [SCRUM-9 Profile Creation](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) with 96 stories.
+- Existing Jira epic: [SCRUM-9 Profile Creation](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) with 126 stories.
 - Profile wizard preference stories: [SCRUM-40](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-40), [SCRUM-41](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-41), [SCRUM-42](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-42), [SCRUM-43](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-43), [SCRUM-44](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-44), [SCRUM-45](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-45), [SCRUM-46](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-46), [SCRUM-47](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-47), [SCRUM-48](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-48), [SCRUM-49](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-49), [SCRUM-50](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-50)
 
 ## 12. Open questions

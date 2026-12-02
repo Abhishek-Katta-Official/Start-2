@@ -1,6 +1,6 @@
 # 02 Member - Requirements
 
-> Confluence page 14614611, version 2, pulled 2026-12-01T16:55:33.266Z
+> Confluence page 14614611, version 2, pulled 2026-12-02T04:21:58.547Z
 
 **Brick:** 02.Member (Identity & Member)
 

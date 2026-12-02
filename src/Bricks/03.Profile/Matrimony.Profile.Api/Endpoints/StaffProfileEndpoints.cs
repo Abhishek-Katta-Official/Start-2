@@ -2,6 +2,7 @@ using Matrimony.Endpoints;
 using Matrimony.Profile.BusinessLogicServices.Interfaces;
 using Matrimony.Profile.DTOs.Sections;
 using Matrimony.SharedKernel;
+using Matrimony.SharedKernel.Members;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 
@@ -11,7 +12,7 @@ public static class StaffProfileEndpoints
 {
     public static void MapStaffProfileEndpoints(this RouteGroupBuilder group)
     {
-        var member = group.MapGroup("/members/{memberUserId:guid}").RequireAuthorization(AuthorizationPolicies.Permission("MEMBER.PROFILE.UPDATE"));
+        var member = group.MapGroup("/members/{memberUserId:guid}").RequireAuthorization(AuthorizationPolicies.PermissionOrMemberAccess("MEMBER.PROFILE.UPDATE", MemberAccessArea.Profile));
         member.MapGet("/", (Guid memberUserId, IStaffProfileService service, CancellationToken cancellationToken) => service.FindAsync(memberUserId, cancellationToken).ToOkOrNotFoundAsync());
         member.MapPut("/basic", (Guid memberUserId, BasicSection section, IStaffProfileService service, CancellationToken cancellationToken) => service.SaveBasicAsync(memberUserId, section, cancellationToken).ToOkAsync());
         member.MapPut("/personal", (Guid memberUserId, PersonalSection section, IStaffProfileService service, CancellationToken cancellationToken) => service.SavePersonalAsync(memberUserId, section, cancellationToken).ToOkAsync());

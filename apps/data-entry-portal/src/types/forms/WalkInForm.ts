@@ -7,4 +7,6 @@ export interface WalkInForm {
   branchId: string;
   matchmakerId: string;
   consent: string;
+  externalReference: string;
+  sourceCode: string;
 }

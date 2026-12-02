@@ -3,12 +3,14 @@ import { requestJson } from '../requestJson';
 import type { AcceptedResponse } from '../types/AcceptedResponse';
 import type { CurrentUser } from '../types/CurrentUser';
 import type { OtpChallenge } from '../types/OtpChallenge';
+import type { RegisteredUser } from '../types/RegisteredUser';
 import type { Session } from '../types/Session';
 import type { VerificationChallenge } from '../types/VerificationChallenge';
 
 const post = (body: object = {}) => ({ method: 'POST', body: JSON.stringify(body) });
 
 export const identityApi = {
+  registerDependent: (displayName: string) => requestJson<RegisteredUser>(apiUrl('identity/dependents'), post({ displayName })),
   requestOtp: (phoneNumber: string) => requestJson<OtpChallenge>(apiUrl('identity/otp/request'), post({ phoneNumber })),
   verifyOtp: (challengeId: string, code: string) => requestJson<Session>(apiUrl('identity/otp/verify'), post({ challengeId, code })),
   login: (identifier: string, password: string) => requestJson<Session>(apiUrl('identity/login'), post({ identifier, password })),

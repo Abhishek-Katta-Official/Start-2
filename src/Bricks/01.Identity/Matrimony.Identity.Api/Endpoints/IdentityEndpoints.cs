@@ -20,5 +20,6 @@ public static class IdentityEndpoints
     {
         group.MapUserAdministrationEndpoints();
         group.MapRoleEndpoints();
+        group.MapDependentEndpoints();
     }
 }

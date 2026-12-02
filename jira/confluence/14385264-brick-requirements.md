@@ -1,6 +1,6 @@
 # Brick Requirements
 
-> Confluence page 14385264, version 2, pulled 2026-12-01T16:55:17.702Z
+> Confluence page 14385264, version 2, pulled 2026-12-02T04:21:42.048Z
 
 Requirements for each of the 20 product bricks (modular monolith modules). Generated in the repository from jira/plan/brickRequirements.json by npm run jira:requirements; each brick folder holds the same file as REQUIREMENTS.md.
 

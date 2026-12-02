@@ -6,7 +6,7 @@ const tabFilters: Record<string, MemberFilter> = {
   'Assigned to me': (entry, myMatchmakerId) => !!myMatchmakerId && entry.matchmakerId === myMatchmakerId,
   Drafts: (entry) => entry.profileStatus === null || entry.profileStatus === 'Draft',
   'Missing fields': (entry) => entry.completion < 100,
-  Paused: (entry) => entry.accountStatus === 'Paused',
+  Inactive: (entry) => entry.accountStatus === 'Inactive',
 };
 
 const matchesSearch = (entry: MemberDirectoryEntry, search: string) =>

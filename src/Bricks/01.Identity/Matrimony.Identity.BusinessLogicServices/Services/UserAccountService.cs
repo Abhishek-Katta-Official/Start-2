@@ -7,7 +7,7 @@ using Matrimony.Identity.DTOs.Responses;
 
 namespace Matrimony.Identity.BusinessLogicServices.Services;
 
-public sealed class UserAccountService(IUserAccountRepository repository, UserAccountRegistrar registrar, CredentialLookup credentials, IIdentityUnitOfWork unitOfWork) : IUserAccountService
+public sealed class UserAccountService(IUserAccountRepository repository, UserAccountRegistrar registrar, DependentAccountRegistrar dependents, CredentialLookup credentials, IIdentityUnitOfWork unitOfWork) : IUserAccountService
 {
     public async Task<CurrentUserResponse?> FindCurrentAsync(Guid userId, CancellationToken cancellationToken) =>
         (await repository.FindAsync(userId, cancellationToken))?.MapToCurrentUser(await credentials.HasPasswordAsync(userId, cancellationToken));
@@ -24,6 +24,13 @@ public sealed class UserAccountService(IUserAccountRepository repository, UserAc
         user.ChangeDisplayName(isNewUser ? request.DisplayName : user.DisplayName);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return (user, !isNewUser).MapToRegistered();
+    }
+
+    public async Task<RegisteredUserResponse> RegisterDependentAsync(Guid managerUserId, RegisterDependentRequest request, CancellationToken cancellationToken)
+    {
+        var user = await dependents.CreateUnclaimedAsync(managerUserId, request.DisplayName, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return (user, false).MapToRegistered();
     }
 
     public async Task<UserAccountStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken) =>

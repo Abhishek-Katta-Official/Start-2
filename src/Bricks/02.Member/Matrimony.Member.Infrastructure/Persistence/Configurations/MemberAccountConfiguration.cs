@@ -10,9 +10,10 @@ public sealed class MemberAccountConfiguration : IEntityTypeConfiguration<Member
     public void Configure(EntityTypeBuilder<MemberAccount> builder)
     {
         builder.ToTable("MemberAccounts");
-        builder.MapEnumColumns();
+        builder.MapColumns();
         builder.HasIndex(member => member.UserId).IsUnique();
-        builder.HasIndex(member => member.MatchmakerId);
-        builder.HasIndex(member => member.Status);
+        builder.HasIndex(member => member.PublicId).IsUnique();
+        builder.HasIndex(member => member.MemberNumber).IsUnique();
+        builder.HasIndex(member => new { member.Status, member.MemberType, member.RegisteredOn });
     }
 }

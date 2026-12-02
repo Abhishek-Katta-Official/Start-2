@@ -13,5 +13,7 @@ public interface IUserAccountService
 
     Task<RegisteredUserResponse> RegisterAsync(RegisterUserRequest request, CancellationToken cancellationToken);
 
+    Task<RegisteredUserResponse> RegisterDependentAsync(Guid managerUserId, RegisterDependentRequest request, CancellationToken cancellationToken);
+
     Task<UserAccountStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken);
 }

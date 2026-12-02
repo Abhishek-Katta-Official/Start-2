@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `profile`
 **MVP:** 10-step wizard, drafts, completion %, photos, submit, verification, admin approval, duplicate detection, audit (Jira PF-01 to PF-14).
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-02
 
 ## 1. Purpose
 
@@ -140,7 +140,7 @@ Public, Registered Members, Verified Members, Shortlisted Members, Accepted Conn
 
 - SDLC epic: [SCRUM-9 Profile Creation](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) (Idea)
 - Journey phases: [Phase 1 Onboarding](../../../docs/requirements/phase-1-onboarding.md), [Phase 2 Matchmaking Path](../../../docs/requirements/phase-2-matchmaking-path.md), [Phase 3 Match Engine & Recommendations](../../../docs/requirements/phase-3-match-engine-recommendations.md)
-- Existing Jira epic: [SCRUM-9 Profile Creation](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) with 96 stories.
+- Existing Jira epic: [SCRUM-9 Profile Creation](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) with 126 stories.
 
 ## 12. Open questions
 

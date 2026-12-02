@@ -12,5 +12,17 @@ public static class MemberInfrastructureRegistration
     public static IServiceCollection AddMemberInfrastructure(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddBrickDbContext<MemberDbContext>(configuration, MemberDbContext.SchemaName)
-            .AddScoped<IMemberAccountRepository, MemberAccountRepository>();
+            .AddScoped<IMemberUnitOfWork, MemberUnitOfWork>()
+            .AddScoped<IMemberAccountRepository, MemberAccountRepository>()
+            .AddScoped<IMemberUserRepository, MemberUserRepository>()
+            .AddScoped<IMemberAccessGrantRepository, MemberAccessGrantRepository>()
+            .AddScoped<IMemberTenantRepository, MemberTenantRepository>()
+            .AddScoped<IMemberStatusHistoryRepository, MemberStatusHistoryRepository>()
+            .AddScoped<IMemberRegistrationRepository, MemberRegistrationRepository>()
+            .AddScoped<IMemberRecordRepository, MemberRecordRepository>()
+            .AddScoped<IMemberTagRepository, MemberTagRepository>()
+            .AddScoped<IMemberDeletionRequestRepository, MemberDeletionRequestRepository>()
+            .AddScoped<IMemberNumberSequenceRepository, MemberNumberSequenceRepository>()
+            .AddScoped<IMemberOutboxRepository, MemberOutboxRepository>()
+            .AddScoped<IMemberFieldSettingRepository, MemberFieldSettingRepository>();
 }

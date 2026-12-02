@@ -1,6 +1,6 @@
 # Identity brick
 
-> Confluence page 14385348, version 1, pulled 2026-12-01T16:55:18.573Z
+> Confluence page 14385348, version 1, pulled 2026-12-02T04:21:43.245Z
 
 # **Brick 01 - Identity**
 

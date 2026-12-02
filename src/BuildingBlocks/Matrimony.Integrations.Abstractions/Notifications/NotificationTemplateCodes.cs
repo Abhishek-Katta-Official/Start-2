@@ -19,4 +19,16 @@ public static class NotificationTemplateCodes
     public const string InterestAccepted = "interest.accepted";
 
     public const string InterestDeclined = "interest.declined";
+
+    public const string MemberCreated = "member.created";
+
+    public const string MemberUserLinked = "member.user_linked";
+
+    public const string MemberUserUnlinked = "member.user_unlinked";
+
+    public const string MemberAccessGranted = "member.access_granted";
+
+    public const string MemberAccessRevoked = "member.access_revoked";
+
+    public const string MemberStatusChanged = "member.status_changed";
 }

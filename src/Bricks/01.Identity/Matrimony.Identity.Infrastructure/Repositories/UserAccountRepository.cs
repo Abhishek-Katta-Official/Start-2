@@ -28,5 +28,8 @@ public sealed class UserAccountRepository(IdentityDbContext context) : IUserAcco
         return new UserSearchResult(users, total);
     }
 
+    public Task<int> CountCreatedByAsync(Guid creatorUserId, CancellationToken cancellationToken) =>
+        context.UserAccounts.CountAsync(user => user.CreatedBy == creatorUserId.ToString(), cancellationToken);
+
     public Task SaveChangesAsync(CancellationToken cancellationToken) => context.SaveChangesAsync(cancellationToken);
 }

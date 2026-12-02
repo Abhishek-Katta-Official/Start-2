@@ -9,6 +9,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Preferences', path: '/preferences' },
   { label: 'Back office', path: '/back-office' },
   { label: 'Master Data', path: '/master-data' },
+  { label: 'Member settings', path: '/member-settings' },
   { label: 'Plans', path: '/plans' },
   { label: 'Matching', path: '/matching' },
   { label: 'Engagement', path: '/engagement' },

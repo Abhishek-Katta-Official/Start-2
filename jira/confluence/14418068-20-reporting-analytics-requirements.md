@@ -1,6 +1,6 @@
 # 20 Reporting & Analytics - Requirements
 
-> Confluence page 14418068, version 2, pulled 2026-12-01T16:55:20.980Z
+> Confluence page 14418068, version 2, pulled 2026-12-02T04:21:45.604Z
 
 **Brick:** 20.Reporting (Trust & Platform)
 

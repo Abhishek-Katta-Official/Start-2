@@ -1,6 +1,6 @@
 # Phase 7: Cross-cutting Platform
 
-> Confluence page 14549095, version 2, pulled 2026-12-01T16:55:31.061Z
+> Confluence page 14549095, version 2, pulled 2026-12-02T04:21:56.370Z
 
 Privacy & Safety | Notifications | Audit Log | Tenant Isolation | Subscription Feature Gates
 

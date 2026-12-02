@@ -1,4 +1,5 @@
 using Matrimony.Member.Domain.Entities;
+using Matrimony.Member.Domain.Queries;
 
 namespace Matrimony.Member.Domain.Repositories;
 
@@ -10,9 +11,15 @@ public interface IMemberAccountRepository
 
     Task<MemberAccount?> FindByUserAsync(Guid userId, CancellationToken cancellationToken);
 
+    Task<MemberAccount?> FindByNumberAsync(string memberNumber, CancellationToken cancellationToken);
+
+    Task<MemberAccount?> FindByPublicIdAsync(Guid publicId, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<MemberAccount>> ListAsync(CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<MemberAccount>> ListByIdsAsync(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<MemberAccount>> ListByMatchmakerAsync(Guid matchmakerId, CancellationToken cancellationToken);
 
-    Task SaveChangesAsync(CancellationToken cancellationToken);
+    Task<MemberSearchResult> SearchAsync(MemberSearchCriteria criteria, CancellationToken cancellationToken);
 }

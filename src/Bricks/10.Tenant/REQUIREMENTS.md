@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `tenant`
 **MVP:** Platform and bureau tenants, settings, branding, isolation via TenantId and EF Core global query filters.
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-02
 
 ## 1. Purpose
 

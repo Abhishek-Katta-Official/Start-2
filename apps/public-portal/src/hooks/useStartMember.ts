@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { membersApi, type MemberAccount } from '@matrimony/api-client';
+import type { MemberAccount } from '@matrimony/api-client';
+import { startMembership } from '../helpers/startMembership';
 
 export function useStartMember() {
   const queryClient = useQueryClient();
@@ -8,5 +9,5 @@ export function useStartMember() {
     queryClient.setQueryData(['member', 'me'], saved);
     router.navigate('/profile-wizard');
   };
-  return useMutation({ mutationFn: membersApi.start, onSuccess });
+  return useMutation({ mutationFn: ({ profileFor, consents }: { profileFor: string; consents: string[] }) => startMembership(profileFor, consents), onSuccess });
 }

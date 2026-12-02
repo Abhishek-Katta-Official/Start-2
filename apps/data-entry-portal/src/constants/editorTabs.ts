@@ -9,7 +9,7 @@ export const editorTabs: readonly EditorTab[] = [
     name: 'Account',
     sections: [{ title: 'Account details', fields: [
       field('account', 'profileFor', 'Profile for', 'choice', { options: [...profileOptions.profileFor, 'Client'] }),
-      field('account', 'status', 'Account status', 'choice', { options: ['Active', 'Paused', 'Married', 'Deactivated'] }),
+      field('account', 'status', 'Account status', 'choice', { options: ['Pending', 'Incomplete', 'Active', 'Inactive', 'Suspended'] }),
       field('account', 'matchmakingPath', 'Matchmaking path', 'text', { isReadOnly: true }),
     ] }],
   },

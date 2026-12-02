@@ -20,6 +20,10 @@ export function WalkInFormCard({ registration }: WalkInFormCardProps) {
         <ChoiceChips label="Branch" options={bureau.branches.map((branch) => branch.name)} selected={nameOf(bureau.branches, values.branchId, (branch) => branch.name)} onChange={(selected) => form.bind('branchId')(idOf(bureau.branches, selected[0], (branch) => branch.name))} isRequired />
         <ChoiceChips label="Assign matchmaker" options={matchmakers.map((matchmaker) => matchmaker.displayName)} selected={nameOf(matchmakers, values.matchmakerId, (matchmaker) => matchmaker.displayName)} onChange={(selected) => form.bind('matchmakerId')(idOf(matchmakers, selected[0], (matchmaker) => matchmaker.displayName))} isRequired />
       </FormSection>
+      <FormSection title="Registration">
+        <ChoiceChips label={registration.field('memberSourceCode').label} options={(registration.sources.data ?? []).filter((source) => source.isActive).map((source) => source.name)} selected={(registration.sources.data ?? []).filter((source) => source.code === form.values.sourceCode).map((source) => source.name)} onChange={(selected) => form.bind('sourceCode')(registration.sources.data?.find((source) => source.name === selected[0])?.code ?? 'WALK_IN')} isRequired />
+        {registration.field('externalMemberReference').visible && <TextField label={registration.field('externalMemberReference').label} value={form.values.externalReference} onChangeText={form.bind('externalReference')} hint={registration.field('externalMemberReference').helpText ?? undefined} placeholder={registration.field('externalMemberReference').placeholder ?? undefined} isRequired={registration.field('externalMemberReference').required} />}
+      </FormSection>
       <FormSection title="Consent">
         <ChoiceChips label="Client agreed to the terms and signed the consent form" options={['Yes']} selected={form.values.consent ? [form.values.consent] : []} onChange={(selected) => form.bind('consent')(selected[0] ?? '')} isRequired />
       </FormSection>

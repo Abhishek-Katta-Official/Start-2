@@ -1,6 +1,6 @@
 # Phase 4: Engagement
 
-> Confluence page 14483606, version 2, pulled 2026-12-01T16:55:26.304Z
+> Confluence page 14483606, version 2, pulled 2026-12-02T04:21:51.283Z
 
 Shortlist, send interest, accept or decline
 

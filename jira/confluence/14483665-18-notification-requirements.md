@@ -1,6 +1,6 @@
 # 18 Notification - Requirements
 
-> Confluence page 14483665, version 2, pulled 2026-12-01T16:55:27.124Z
+> Confluence page 14483665, version 2, pulled 2026-12-02T04:21:52.157Z
 
 **Brick:** 18.Notification (Trust & Platform)
 

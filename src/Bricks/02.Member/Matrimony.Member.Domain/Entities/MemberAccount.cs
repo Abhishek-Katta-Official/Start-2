@@ -1,6 +1,10 @@
 using Matrimony.Member.Domain.Enums;
+using Matrimony.Member.Domain.Events;
+using Matrimony.Member.Domain.Rules;
+using Matrimony.Member.Domain.Values;
 using Matrimony.SharedKernel;
 using Matrimony.SharedKernel.History;
+using Matrimony.SharedKernel.Members;
 
 namespace Matrimony.Member.Domain.Entities;
 
@@ -14,6 +18,12 @@ public sealed class MemberAccount : AuditableEntity, IChangeTracked
 
     Guid IChangeTracked.HistorySubjectUserId => UserId;
 
+    public Guid PublicId { get; private set; } = Guid.NewGuid();
+
+    public string MemberNumber { get; private set; } = string.Empty;
+
+    public MemberType MemberType { get; private set; }
+
     public ProfileFor ProfileFor { get; private set; }
 
     public ProfileCreationMode CreationMode { get; private set; }
@@ -26,20 +36,42 @@ public sealed class MemberAccount : AuditableEntity, IChangeTracked
 
     public MemberAccountStatus Status { get; private set; }
 
-    public static MemberAccount Start(Guid userId, ProfileFor profileFor) => new()
+    public DateTimeOffset RegisteredOn { get; private set; }
+
+    public DateTimeOffset? ActivatedOn { get; private set; }
+
+    public DateTimeOffset? SuspendedOn { get; private set; }
+
+    public DateTimeOffset? ClosedOn { get; private set; }
+
+    public string? ClosureReasonCode { get; private set; }
+
+    public string? ClosureRemarks { get; private set; }
+
+    public bool IsTestRecord { get; private set; }
+
+    public Guid? MergedIntoMemberId { get; private set; }
+
+    public bool IsTerminal => MemberLifecycle.IsTerminal(Status);
+
+    public static MemberAccount Register(Guid userId, MemberType memberType, ProfileFor profileFor, string memberNumber, MemberAccountStatus initialStatus, ChangeContext context)
     {
-        UserId = userId,
-        ProfileFor = profileFor,
-        CreationMode = ResolveCreationMode(profileFor),
-        MatchmakingPath = MatchmakingPath.NotChosen,
-        Status = MemberAccountStatus.Active
-    };
+        var member = new MemberAccount { UserId = userId, MemberType = memberType, MemberNumber = memberNumber, Status = initialStatus, RegisteredOn = context.Now, MatchmakingPath = MatchmakingPath.NotChosen };
+        member.ChangeProfileFor(profileFor);
+        member.ActivatedOn = initialStatus == MemberAccountStatus.Active ? context.Now : null;
+        member.Raise(member.CreateEvent(MemberEventTypes.MemberCreated, context, null, ("memberNumber", memberNumber), ("memberType", memberType.ToString())));
+        return member;
+    }
 
     public void ChangeProfileFor(ProfileFor profileFor)
     {
         ProfileFor = profileFor;
-        CreationMode = ResolveCreationMode(profileFor);
+        CreationMode = profileFor switch { ProfileFor.Myself => ProfileCreationMode.Self, ProfileFor.Client => ProfileCreationMode.Matchmaker, _ => ProfileCreationMode.Family };
     }
+
+    public void ChangeMemberType(MemberType memberType) => MemberType = memberType;
+
+    public void MarkTestRecord(bool isTestRecord) => IsTestRecord = isTestRecord;
 
     public void ChoosePath(MatchmakingPath path)
     {
@@ -49,11 +81,7 @@ public sealed class MemberAccount : AuditableEntity, IChangeTracked
         }
 
         MatchmakingPath = path;
-        if (path == MatchmakingPath.SelfService)
-        {
-            BranchId = null;
-            MatchmakerId = null;
-        }
+        (BranchId, MatchmakerId) = path == MatchmakingPath.SelfService ? (null, null) : (BranchId, MatchmakerId);
     }
 
     public void AssignBureau(Guid branchId, Guid matchmakerId)
@@ -63,12 +91,51 @@ public sealed class MemberAccount : AuditableEntity, IChangeTracked
         MatchmakerId = matchmakerId;
     }
 
-    public void ChangeStatus(MemberAccountStatus status) => Status = status;
+    public void ServeFromBranch(Guid? branchId) => BranchId = branchId;
 
-    private static ProfileCreationMode ResolveCreationMode(ProfileFor profileFor) => profileFor switch
+    public MemberStatusHistory Apply(LifecycleAction action, StatusReason reason, ChangeContext context)
     {
-        ProfileFor.Myself => ProfileCreationMode.Self,
-        ProfileFor.Client => ProfileCreationMode.Matchmaker,
-        _ => ProfileCreationMode.Family
-    };
+        EnsureOpen();
+        var previous = Status;
+        Status = MemberLifecycle.Resolve(previous, action);
+        StampStatusDates(reason, context.Now);
+        RaiseStatusEvent(previous, reason, context);
+        return MemberStatusHistory.Record(Id, previous, Status, reason, context);
+    }
+
+    public MemberStatusHistory MarkMerged(Guid targetMemberId, StatusReason reason, ChangeContext context)
+    {
+        if (!MemberLifecycle.CanMerge(Status)) throw RecordErrors.MergeNotAllowed();
+        var previous = Status;
+        (Status, MergedIntoMemberId, ClosedOn) = (MemberAccountStatus.Merged, targetMemberId, context.Now);
+        Raise(CreateEvent(MemberEventTypes.MemberMerged, context, null, ("targetMemberId", targetMemberId.ToString())));
+        return MemberStatusHistory.Record(Id, previous, Status, reason, context);
+    }
+
+    public void RecordEvent(string eventType, ChangeContext context, Guid? targetUserId, params (string Key, string? Value)[] data) =>
+        Raise(CreateEvent(eventType, context, targetUserId, data));
+
+    public void EnsureOpen()
+    {
+        if (IsTerminal) throw MemberErrors.Terminal();
+    }
+
+    private void StampStatusDates(StatusReason reason, DateTimeOffset now)
+    {
+        ActivatedOn = Status == MemberAccountStatus.Active && ActivatedOn is null ? now : ActivatedOn;
+        SuspendedOn = Status == MemberAccountStatus.Suspended ? now : Status == MemberAccountStatus.Active ? null : SuspendedOn;
+        ClosedOn = Status == MemberAccountStatus.Closed ? now : ClosedOn;
+        (ClosureReasonCode, ClosureRemarks) = Status == MemberAccountStatus.Closed ? (reason.ReasonCode, reason.Remarks) : (ClosureReasonCode, ClosureRemarks);
+    }
+
+    private void RaiseStatusEvent(MemberAccountStatus previous, StatusReason reason, ChangeContext context)
+    {
+        if (MemberStatusEvents.EventFor(previous, Status) is { } eventType)
+        {
+            Raise(CreateEvent(eventType, context, null, ("previousStatus", previous.ToString()), ("newStatus", Status.ToString()), ("reasonCode", reason.ReasonCode)));
+        }
+    }
+
+    private MemberDomainEvent CreateEvent(string eventType, ChangeContext context, Guid? targetUserId, params (string Key, string? Value)[] data) =>
+        new(eventType, Id, UserId, targetUserId, data.ToDictionary(pair => pair.Key, pair => pair.Value), context.Now);
 }

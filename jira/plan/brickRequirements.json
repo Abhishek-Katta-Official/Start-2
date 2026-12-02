@@ -50,47 +50,61 @@
   },
   {
     "folder": "02.Member", "title": "Member", "group": "Identity & Member", "schema": "member", "sdlcEpic": "EPIC-11: Member Profile Management",
-    "mvp": "Member record, profile ownership, membership status, single tenant membership. Multi-bureau membership in V1.",
-    "purpose": "The Member is the central business aggregate: the candidate looking for a partner. It links a user to profiles, preferences, verification, subscriptions and bureau memberships, and keeps the member lifecycle.",
-    "actors": [["Candidate", "The person looking for a partner"], ["Parent / family member", "Creates or manages the profile on the candidate's behalf"], ["Matchmaker", "Creates and manages clients in the assisted path"], ["Branch Admin", "Manages members of the branch"]],
-    "portals": { "public": "Own account, pause, mark as married, delete request", "dataEntry": "Register walk-in clients, change status, assign branch", "metadata": "Lifecycle reasons, member code format" },
+    "mvp": "Member business record with immutable member number, lifecycle state machine and status history, self, family-managed and bureau-assisted registration, linked users and delegated access, one primary bureau with branch history, consents, tags, relationships, closure/deletion requests, merge, outbox events and field configuration.",
+    "purpose": "The Member brick manages the person registered as a customer of the platform: business identity (member number, type, status), membership lifecycle, account ownership and delegated management, bureau and branch association, registration source and channel. Login lives in Identity and biodata in Profile; Member only references them by user id.",
+    "actors": [["Candidate", "The person looking for a partner; owns the membership (SELF)"], ["Parent / guardian / representative", "Registers and manages a membership with explicitly granted access"], ["Branch staff / matchmaker", "Registers walk-ins for their bureau and branch"], ["Branch / tenant admin", "Suspends, transfers, closes and tags members of their scope"], ["Platform admin", "Merges duplicates, reviews deletion, configures numbers and fields"]],
+    "portals": {"public": "My memberships dashboard, family-managed registration, member workspace (linked users, access grants, consents, requests, history), accept invitation, consent at profile start", "dataEntry": "Memberships list (server-side filters, sorting, paging), member workspace with lifecycle actions, bureau and branch transfer, relationships, tags, merge; walk-in registration creates a bureau-assisted member", "metadata": "Member settings: registration sources, tags, number sequences, field configuration (platform, tenant, branch), closure and deletion reviews"},
     "stories": [
-      { "text": "As a parent, I want to create a profile for my daughter so that I can search on her behalf.", "priority": "P0" },
-      { "text": "As a matchmaker, I want to register a walk-in client at my branch so that I can start assisted matchmaking.", "priority": "P0" },
-      { "text": "As a member, I want to pause my account so that I am hidden while I talk to someone.", "priority": "P2" },
-      { "text": "As a member, I want to mark myself as married so that my profile leaves search and matching.", "priority": "P2" }
+      {"text": "As a person, I want to register my own membership with the required consents so that I can start my profile.", "priority": "P0"},
+      {"text": "As a parent, I want to create a membership for my daughter and choose exactly what I may do for her.", "priority": "P0"},
+      {"text": "As branch staff, I want to register a walk-in for my bureau and branch with a branch member number.", "priority": "P0"},
+      {"text": "As a member manager, I want to invite family members and grant expiring access, and revoke it at any time.", "priority": "P0"},
+      {"text": "As an administrator, I want member status to change only through approved transitions with a recorded reason.", "priority": "P0"},
+      {"text": "As a member, I want to request closure or deletion and have it reviewed.", "priority": "P0"},
+      {"text": "As a platform admin, I want to merge a confirmed duplicate without deleting the source record.", "priority": "P1"}
     ],
     "acceptance": [
-      { "story": "US-02-01 Family creates a profile", "scenarios": [
-        ["a signed-in father chooses Profile For = Daughter", "he completes basic information", "a member is created with CreatedBy = father, Candidate = daughter and ProfileCreationMode = Family"],
-        ["a member is created", "it is saved", "it receives a public MemberCode such as MBR-HYD-000123 and never exposes its internal id"]
-      ] }
+      {"story": "MEM-05 Family-managed registration", "scenarios": [["a signed-in parent registers a membership for a daughter", "the registration completes", "a FamilyManaged member with its own member key and number is created and the parent is the primary PARENT manager with only the access chosen"], ["the parent was not given profile access", "the parent edits the daughter's profile", "the request is refused with 403"]]},
+      {"story": "MEM-02 Member numbers", "scenarios": [["ten walk-ins are registered at the same time", "numbers are issued", "every number is unique (e.g. BLR-MBR-000001 to BLR-MBR-000010)"]]},
+      {"story": "MEM-11 Lifecycle", "scenarios": [["a member is Suspended", "staff suspend again", "the request is rejected as an invalid transition and no history is written"]]},
+      {"story": "MEM-09 Tenant isolation", "scenarios": [["a Hyderabad matchmaker searches members", "results load", "only members of their bureau or branch appear and other members return 403"]]}
     ],
     "functional": [
-      "Create a member linked to a user, with Profile For (Myself, Son, Daughter, Brother, Sister, Relative, Client, Other).",
-      "Record profile ownership: CreatedBy, OwnedBy, Candidate and ManagedBy (e.g. father creates, candidate owns, matchmaker manages).",
-      "Record ProfileCreationMode: Self, Family, Matchmaker, Admin.",
-      "Generate a public MemberCode per tenant and branch.",
-      "Keep User, Member, Profile, Membership and Verification statuses as separate fields.",
-      "Link a member to tenants through MemberTenant (membership status, source, joined date, branch, assigned matchmaker, visibility).",
-      "Pause, resume, mark as married (optional success story) and request deletion.",
-      "Deletion is a deactivation plus a separate anonymization workflow for legal erasure."
+      "Register members through three kinds: Self, FamilyManaged (dependent account created by the manager in Identity) and BureauAssisted (staff; tenant and branch derived from the staff scope). Idempotent with an idempotency key.",
+      "Issue unique member numbers from branch, tenant or platform sequences (atomic UPDATE ... OUTPUT; optional yearly reset).",
+      "Record the registration source and channel (MemberRegistration, MemberSource) and the consents captured (MemberConsent, append-only).",
+      "Lifecycle: Pending, Incomplete, Active, Inactive, Suspended, ClosureRequested, DeletionRequested, Closed, Merged; every change writes MemberStatusHistory in the same transaction.",
+      "Link several Identity users to a member (MemberUser) with relationship, primary flag and explicit access flags; invitations by code; revoked links stay in history; at least one primary manager.",
+      "Delegate expiring access (MemberAccessGrant: Membership, Profile, Communication, FullManagement); a user can't grant access they don't hold; Profile and Preferences enforce it through IMemberAccessReader.",
+      "Associate members with bureaus (MemberTenant, one active primary) and branches (MemberBranchHistory); transfers close the old record and create a new one.",
+      "Relate member records (MemberRelationship), tag members (MemberTag, MemberTagAssignment), request closure/deletion (MemberDeletionRequest) and merge duplicates (MemberMergeHistory).",
+      "Publish 15 member events through a transactional outbox (MemberOutboxMessage) to IMemberEventSubscriber implementations.",
+      "Configure member fields per platform, tenant and branch (MemberFieldSetting) without loosening higher-level restrictions."
     ],
     "rules": [
-      "UNIQUE(UserId) for the candidate's own member record.",
-      "Paused, married, suspended and deleted members are hidden from search, matching and recommendations.",
-      "Only the owner, the manager and staff of the same tenant can change a member's status.",
-      "Never trust a tenantId sent by the client."
+      "Member number, public id, status and registration date are system-managed and never editable.",
+      "A relationship type never grants access by itself; access comes only from link flags or grants.",
+      "Staff see a member only through an active tenant association or current branch in their scope (IStaffScopeReader); platform-wide roles see all.",
+      "A branch must belong to the member's tenant; moving to another bureau is a tenant transfer.",
+      "Only one open closure or deletion request per member; deletion is completed by the privacy workflow, financial records are retained.",
+      "Merging never deletes the source member; it becomes Merged and resolves to the retained member for reads."
     ],
     "aggregate": "Member",
-    "entities": [["Member", "member.members"], ["MemberTenant", "member.member_tenants"], ["MemberOwnership", "member.member_ownerships"]],
-    "states": "Registered -> ProfileIncomplete -> ProfileComplete -> VerificationPending -> Verified -> Active -> Suspended / Deactivated / Married",
-    "events": { "publishes": ["MemberRegistered", "MemberStatusChanged", "MemberMarried"], "consumes": ["UserRegistered", "VerificationApproved"] },
-    "nonFunctional": ["Status changes are audited with the reason and actor."],
+    "entities": [["MemberAccount (spec Member)", "member.MemberAccounts"], ["MemberNumberSequence", "member.MemberNumberSequences"], ["MemberUser", "member.MemberUsers"], ["MemberTenant", "member.MemberTenants"], ["MemberBranchHistory", "member.MemberBranchHistory"], ["MemberStatusHistory", "member.MemberStatusHistory"], ["MemberRegistration", "member.MemberRegistrations"], ["MemberSource", "member.MemberSources"], ["MemberRelationship", "member.MemberRelationships"], ["MemberAccessGrant", "member.MemberAccessGrants"], ["MemberConsent", "member.MemberConsents"], ["MemberTag", "member.MemberTags"], ["MemberTagAssignment", "member.MemberTagAssignments"], ["MemberMergeHistory", "member.MemberMergeHistory"], ["MemberDeletionRequest", "member.MemberDeletionRequests"], ["MemberOutboxMessage", "member.MemberOutboxMessages"], ["MemberFieldSetting", "member.MemberFieldSettings"]],
+    "states": "Pending -> Incomplete -> Active <-> Inactive; Active <-> Suspended; Active/Inactive -> ClosureRequested | DeletionRequested -> Closed (or back to Active when rejected); open member -> Merged",
+    "events": {"publishes": ["MemberCreated", "MemberActivated", "MemberSuspended", "MemberReactivated", "MemberInactivated", "MemberClosed", "MemberUserLinked", "MemberUserUnlinked", "MemberTenantAssociated", "MemberTenantTransferred", "MemberBranchTransferred", "MemberAccessGranted", "MemberAccessRevoked", "MemberMerged", "MemberDeletionRequested"], "consumes": []},
+    "nonFunctional": ["Member numbers unique under concurrent registration (atomic sequence + unique index).", "Tenant isolation enforced server-side.", "Optimistic concurrency (rowversion) returns 409.", "Server-side paging, sorting and filtering for member search.", "Events published reliably after commit through the outbox."],
     "jiraEpics": ["SCRUM-9"],
-    "jiraStoryGroups": [{ "title": "Related Profile stories (profile for, deactivation)", "prefix": "PF-02-01" }, { "title": "Deactivation", "prefix": "PF-12-07" }],
-    "questions": ["Option A (one tenant per member) or Option B (multiple tenant memberships, recommended)?", "Can a member move from one bureau to another?", "Can a member use the digital platform and a bureau at the same time?", "Should a marriage outcome be recorded?"],
-    "sources": ["1278137", "1278162", "2588673"]
+    "jiraStoryGroups": [{"title": "Related Profile stories (profile for, deactivation)", "prefix": "PF-02-01"},{"title": "Deactivation", "prefix": "PF-12-07"},{"title": "Member Management (Brick 02 specification)", "prefix": "MEM-"}],
+    "questions": [
+      "Decided: one primary bureau with historical and secondary associations.",
+      "Decided: self, parent/guardian and bureau staff can create members.",
+      "Decided: one login can manage many members, and many logins can manage one member with delegated permissions.",
+      "Decided: transfers between bureaus with approval and history; one active branch per bureau.",
+      "Decided: configurable global, tenant and branch member number sequences.",
+      "Open: claiming an unclaimed family-managed account by the candidate's own login (currently linked through an invitation)."
+    ],
+    "sources": ["1278137", "1278162", "2588673", "15499265"]
   },
   {
     "folder": "03.Profile", "title": "Profile", "group": "Identity & Member", "schema": "profile", "sdlcEpic": "EPIC-11: Member Profile Management",

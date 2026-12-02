@@ -15,7 +15,17 @@ public static class RoleCatalogue
 
     private static readonly string[] Self = [SessionViewSelf, SessionRevokeSelf];
 
-    private static readonly string[] MemberWork = ["MEMBER.PROFILE.VIEW", "MEMBER.PROFILE.UPDATE", "MEMBER.RECORD.REGISTER"];
+    private static readonly string[] MemberWork =
+    [
+        "MEMBER.PROFILE.VIEW", "MEMBER.PROFILE.UPDATE", "MEMBER.RECORD.REGISTER", "MEMBER.VIEW", "MEMBER.CREATE", "MEMBER.UPDATE", "MEMBER.ACTIVATE",
+        "MEMBER.HISTORY.VIEW", "MEMBER.USER.VIEW", "MEMBER.USER.LINK", "MEMBER.TENANT.VIEW", "MEMBER.BRANCH.ASSIGN", "MEMBER.DELETE.REQUEST",
+        "MEMBER.CONSENT.VIEW", "MEMBER.CONSENT.MANAGE", "MEMBER.ACCESS.GRANT", "MEMBER.ACCESS.REVOKE"
+    ];
+
+    private static readonly string[] MemberSupervision =
+    [
+        "MEMBER.SUSPEND", "MEMBER.REACTIVATE", "MEMBER.INACTIVATE", "MEMBER.CLOSE", "MEMBER.USER.REVOKE", "MEMBER.BRANCH.TRANSFER", "MEMBER.TAG.MANAGE", "MEMBER.DELETE.REVIEW"
+    ];
 
     private static readonly string[] Matchmaking = ["PROFILE.REVIEW.APPROVE", "MATCHING.RECOMMENDATION.VIEW", "MATCHING.OVERRIDE.MANAGE", "INTEREST.ONBEHALF.SEND", "CRM.FOLLOWUP.CREATE", "CRM.NOTE.CREATE"];
 
@@ -24,9 +34,9 @@ public static class RoleCatalogue
     public static readonly IReadOnlyList<RoleDefinition> All =
     [
         new(PlatformSuperAdmin, "Platform super admin", "Full control of the platform.", RoleScope.Platform, PermissionCatalogue.All.Select(permission => permission.Code).ToList()),
-        new(PlatformSupport, "Platform support", "Helps members with sign-in and account problems.", RoleScope.Platform, [.. Self, UserView, UserUnlock, SessionViewAny, SessionRevokeAny, PermissionView, "MEMBER.PROFILE.VIEW"]),
-        new(TenantAdmin, "Tenant administrator", "Runs a bureau and its branches.", RoleScope.Tenant, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, UserSuspend, UserReactivate, SessionRevokeAny, TenantAccessManage, "MEMBER.HISTORY.REVERT", "ADMIN.BACKOFFICE.DECIDE", "TENANT.CONFIGURATION.UPDATE"]),
-        new(BranchAdmin, "Branch administrator", "Runs a branch and its staff.", RoleScope.Branch, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, "MEMBER.HISTORY.REVERT"]),
+        new(PlatformSupport, "Platform support", "Helps members with sign-in and account problems.", RoleScope.Platform, [.. Self, UserView, UserUnlock, SessionViewAny, SessionRevokeAny, PermissionView, "MEMBER.PROFILE.VIEW", "MEMBER.VIEW", "MEMBER.HISTORY.VIEW", "MEMBER.USER.VIEW", "MEMBER.TENANT.VIEW", "MEMBER.CONSENT.VIEW"]),
+        new(TenantAdmin, "Tenant administrator", "Runs a bureau and its branches.", RoleScope.Tenant, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, UserSuspend, UserReactivate, SessionRevokeAny, TenantAccessManage, "MEMBER.HISTORY.REVERT", "ADMIN.BACKOFFICE.DECIDE", "TENANT.CONFIGURATION.UPDATE", .. MemberSupervision, "MEMBER.TENANT.TRANSFER", "MEMBER.SOURCE.MANAGE"]),
+        new(BranchAdmin, "Branch administrator", "Runs a branch and its staff.", RoleScope.Branch, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, .. MemberSupervision, "MEMBER.HISTORY.REVERT"]),
         new(Matchmaker, "Matchmaker", "Works with assisted members of a branch.", RoleScope.Branch, [.. Self, .. MemberWork, .. Matchmaking]),
         new(BranchStaff, "Branch staff", "Enters member data at a branch.", RoleScope.Branch, [.. Self, .. MemberWork]),
         new(Member, "Member", "A person looking for a life partner.", RoleScope.User, [.. Self]),

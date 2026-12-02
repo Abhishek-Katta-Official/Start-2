@@ -15,5 +15,7 @@ public interface IUserAccountRepository
 
     Task<UserSearchResult> SearchAsync(UserSearchCriteria criteria, CancellationToken cancellationToken);
 
+    Task<int> CountCreatedByAsync(Guid creatorUserId, CancellationToken cancellationToken);
+
     Task SaveChangesAsync(CancellationToken cancellationToken);
 }

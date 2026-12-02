@@ -1,6 +1,6 @@
 # 03 Profile - Requirements
 
-> Confluence page 14549131, version 2, pulled 2026-12-01T16:55:31.497Z
+> Confluence page 14549131, version 2, pulled 2026-12-02T04:21:56.759Z
 
 **Brick:** 03.Profile (Identity & Member)
 

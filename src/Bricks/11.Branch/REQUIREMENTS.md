@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `tenant`
 **MVP:** Branches with staff and members; branch finder.
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-02
 
 ## 1. Purpose
 

@@ -10,5 +10,6 @@ public static class MemberApiRegistration
     public static IServiceCollection AddMemberApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddMemberBusinessLogic()
+            .AddMemberOutboxDispatch()
             .AddMemberInfrastructure(configuration);
 }

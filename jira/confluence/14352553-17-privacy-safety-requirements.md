@@ -1,6 +1,6 @@
 # 17 Privacy & Safety - Requirements
 
-> Confluence page 14352553, version 2, pulled 2026-12-01T16:55:15.656Z
+> Confluence page 14352553, version 2, pulled 2026-12-02T04:21:39.741Z
 
 **Brick:** 17.PrivacySafety (Trust & Platform)
 

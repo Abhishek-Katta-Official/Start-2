@@ -5,9 +5,10 @@ What the requirement specifications ask for and what the code does not do yet. E
 | File | Scope | Source of requirements |
 |------|-------|------------------------|
 | [identity-brick.md](identity-brick.md) | Brick 01 Identity & Access Management | Confluence "Identity brick" (requirement specification 01.01), stories ID-01 to ID-22 |
+| [member-brick.md](member-brick.md) | Brick 02 Member Management | Confluence "Member Management" (Brick 02), stories MEM-01 to MEM-26 |
 | [data-entry-portal.md](data-entry-portal.md) | Data Entry Portal (Bureau Workbench) | Figma 03 Screens › Data Entry Portal, EPIC-11 and EPIC-16 stories |
 | [metadata-portal.md](metadata-portal.md) | Metadata Portal (Control Center) | Figma 03 Screens › Metadata Portal, EPIC-09 and EPIC-18 stories |
 
 Status legend: **Done** (built and verified), **Partial** (built, some rules missing), **Missing** (not built).
 
-Last reviewed: 2026-12-01.
+Last reviewed: 2026-12-02.

@@ -1,6 +1,6 @@
 # Platform Requirements
 
-> Confluence page 14352532, version 2, pulled 2026-12-01T16:55:15.247Z
+> Confluence page 14352532, version 2, pulled 2026-12-02T04:21:39.398Z
 
 The platform requirements are grouped into the 7 phases of the Master User Journey. Each phase file has goals, the end-to-end flow, user stories with Given / When / Then acceptance criteria, functional requirements, business rules, APIs, events and the bricks involved.
 

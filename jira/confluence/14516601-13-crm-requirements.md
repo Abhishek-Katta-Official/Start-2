@@ -1,6 +1,6 @@
 # 13 CRM - Requirements
 
-> Confluence page 14516601, version 2, pulled 2026-12-01T16:55:29.890Z
+> Confluence page 14516601, version 2, pulled 2026-12-02T04:21:55.144Z
 
 **Brick:** 13.Crm (Bureau Network)
 

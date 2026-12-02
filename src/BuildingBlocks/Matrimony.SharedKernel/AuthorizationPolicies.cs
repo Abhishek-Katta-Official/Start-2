@@ -1,3 +1,5 @@
+using Matrimony.SharedKernel.Members;
+
 namespace Matrimony.SharedKernel;
 
 public static class AuthorizationPolicies
@@ -12,5 +14,9 @@ public static class AuthorizationPolicies
 
     public const string PermissionPrefix = "permission:";
 
+    public const string MemberAccessPrefix = "member-access:";
+
     public static string Permission(string permissionCode) => PermissionPrefix + permissionCode;
+
+    public static string PermissionOrMemberAccess(string permissionCode, MemberAccessArea area) => $"{MemberAccessPrefix}{area}:{permissionCode}";
 }

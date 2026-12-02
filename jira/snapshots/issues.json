@@ -5230,5 +5230,421 @@
     "priority": "Medium",
     "links": [],
     "updated": "2026-12-01T22:28:39.551+0530"
+  },
+  {
+    "key": "SCRUM-353",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-01 - Implement Member entity and persistence",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:48:53.697+0530"
+  },
+  {
+    "key": "SCRUM-354",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-02 - Implement member number generation",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:48:55.062+0530"
+  },
+  {
+    "key": "SCRUM-355",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-03 - Implement MemberRegistration and sources",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:48:56.343+0530"
+  },
+  {
+    "key": "SCRUM-356",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-04 - Implement self-registration",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:48:57.689+0530"
+  },
+  {
+    "key": "SCRUM-357",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-05 - Implement family-managed registration",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:48:58.951+0530"
+  },
+  {
+    "key": "SCRUM-358",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-06 - Implement bureau-assisted registration",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:00.257+0530"
+  },
+  {
+    "key": "SCRUM-359",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-07 - Implement MemberUser relationships",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:01.372+0530"
+  },
+  {
+    "key": "SCRUM-360",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-08 - Implement delegated access grants",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:02.627+0530"
+  },
+  {
+    "key": "SCRUM-361",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-09 - Implement MemberTenant association",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:03.873+0530"
+  },
+  {
+    "key": "SCRUM-362",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-10 - Implement branch assignment history",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:05.114+0530"
+  },
+  {
+    "key": "SCRUM-363",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-11 - Implement member lifecycle",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:06.292+0530"
+  },
+  {
+    "key": "SCRUM-364",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-12 - Implement status history",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:07.686+0530"
+  },
+  {
+    "key": "SCRUM-365",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-13 - Implement MemberRelationship",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:08.981+0530"
+  },
+  {
+    "key": "SCRUM-366",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-14 - Implement MemberConsent",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:10.100+0530"
+  },
+  {
+    "key": "SCRUM-367",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-15 - Implement member tags",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:11.315+0530"
+  },
+  {
+    "key": "SCRUM-368",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-16 - Implement duplicate detection",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:12.652+0530"
+  },
+  {
+    "key": "SCRUM-369",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-17 - Implement member merge",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:13.775+0530"
+  },
+  {
+    "key": "SCRUM-370",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-18 - Implement closure/deletion request workflow",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:14.936+0530"
+  },
+  {
+    "key": "SCRUM-371",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-19 - Implement Member APIs",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:16.110+0530"
+  },
+  {
+    "key": "SCRUM-372",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-20 - Implement member dashboard",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "frontend",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:17.258+0530"
+  },
+  {
+    "key": "SCRUM-373",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "MEM-21 - Implement member list and detail pages",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "frontend",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:19.029+0530"
+  },
+  {
+    "key": "SCRUM-374",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-22 - Implement linked-user management frontend",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "frontend",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:20.184+0530"
+  },
+  {
+    "key": "SCRUM-375",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-23 - Implement tenant/branch management frontend",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "frontend",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:21.522+0530"
+  },
+  {
+    "key": "SCRUM-376",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "MEM-24 - Implement property-level configuration",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "fullstack",
+      "p1"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:22.925+0530"
+  },
+  {
+    "key": "SCRUM-377",
+    "type": "Story",
+    "status": "Done",
+    "summary": "MEM-25 - Implement Member events and outbox",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backend",
+      "backlog",
+      "epic-11",
+      "p0"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:23.973+0530"
+  },
+  {
+    "key": "SCRUM-378",
+    "type": "Story",
+    "status": "In Progress",
+    "summary": "MEM-26 - Implement Member integration and security tests",
+    "parent": "SCRUM-9",
+    "labels": [
+      "backlog",
+      "epic-11",
+      "p0",
+      "qa"
+    ],
+    "priority": "Medium",
+    "links": [],
+    "updated": "2026-12-02T10:49:25.083+0530"
   }
 ]

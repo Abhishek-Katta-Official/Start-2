@@ -1,6 +1,6 @@
 # 01 Identity - Requirements
 
-> Confluence page 14614566, version 2, pulled 2026-12-01T16:55:32.808Z
+> Confluence page 14614566, version 2, pulled 2026-12-02T04:21:58.081Z
 
 **Brick:** 01.Identity (Identity & Member)
 

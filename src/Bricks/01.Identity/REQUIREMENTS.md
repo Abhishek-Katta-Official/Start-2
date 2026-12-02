@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `identity`
 **MVP:** Registration, phone OTP, login, JWT + refresh, password reset, roles. MFA, social login and device management in V1.
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-02
 
 ## 1. Purpose
 

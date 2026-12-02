@@ -1,6 +1,6 @@
 # 08 Shortlist - Requirements
 
-> Confluence page 14319718, version 2, pulled 2026-12-01T16:55:12.583Z
+> Confluence page 14319718, version 2, pulled 2026-12-02T04:21:36.647Z
 
 **Brick:** 08.Shortlist (Engagement)
 

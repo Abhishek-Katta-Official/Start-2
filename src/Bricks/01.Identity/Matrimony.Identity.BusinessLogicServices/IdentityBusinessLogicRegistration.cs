@@ -3,6 +3,7 @@ using Matrimony.Identity.BusinessLogicServices.Interfaces;
 using Matrimony.Identity.BusinessLogicServices.Options;
 using Matrimony.Identity.BusinessLogicServices.Services;
 using Matrimony.SharedKernel.Authorization;
+using Matrimony.SharedKernel.Directory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -32,6 +33,8 @@ public static class IdentityBusinessLogicRegistration
             .AddScoped<IRoleService, RoleService>()
             .AddScoped<IUserAccessService, UserAccessService>()
             .AddScoped<ISessionValidator, SessionValidator>()
+            .AddScoped<IStaffScopeReader, StaffScopeReader>()
+            .AddScoped<IUserDirectory, UserDirectory>()
             .AddScoped<IPermissionReader>(provider => provider.GetRequiredService<EffectiveAccessResolver>())
             .AddSingleton<IAccessTokenIssuer, AccessTokenIssuer>();
 
@@ -44,5 +47,5 @@ public static class IdentityBusinessLogicRegistration
             .AddScoped<SessionLimiter>().AddScoped<SessionStarter>().AddScoped<SessionIssuer>().AddScoped<RefreshTokenRotator>()
             .AddScoped<CredentialLookup>().AddScoped<CredentialWriter>().AddScoped<PasswordSignInGuard>().AddScoped<LoginAttemptRecorder>()
             .AddScoped<ChallengeIssuer>().AddScoped<ChallengeVerifier>().AddScoped<ChallengeDelivery>().AddScoped<ContactVerificationCompleter>()
-            .AddScoped<PasswordPolicy>().AddSingleton<PasswordHashing>();
+            .AddScoped<PasswordPolicy>().AddScoped<DependentAccountRegistrar>().AddSingleton<PasswordHashing>();
 }

@@ -5,6 +5,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Matrimony.Integrations.Abstractions\Matrimony.Integrations.Abstractions.csproj" />
     <ProjectReference Include="..\Matrimony.Member.Domain\Matrimony.Member.Domain.csproj" />
     <ProjectReference Include="..\Matrimony.Member.Models\Matrimony.Member.Models.csproj" />
     <ProjectReference Include="..\Matrimony.Member.DTOs\Matrimony.Member.DTOs.csproj" />
