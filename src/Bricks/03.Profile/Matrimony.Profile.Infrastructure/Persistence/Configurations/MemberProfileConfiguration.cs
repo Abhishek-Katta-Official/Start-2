@@ -1,5 +1,5 @@
-using Matrimony.Profile.Domain.Entities;
 using Matrimony.DataLayer.Conventions;
+using Matrimony.Profile.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -13,7 +13,7 @@ public sealed class MemberProfileConfiguration : IEntityTypeConfiguration<Member
         builder.HasIndex(profile => profile.OwnerUserId).IsUnique();
         builder.Property(profile => profile.Status).StoreAsRequiredString();
         builder.HasIndex(profile => profile.Status);
-        builder.Property(profile => profile.RejectionReason).HasMaxLength(500);
+        builder.MapCoreColumns();
         builder.MapSections();
     }
 }

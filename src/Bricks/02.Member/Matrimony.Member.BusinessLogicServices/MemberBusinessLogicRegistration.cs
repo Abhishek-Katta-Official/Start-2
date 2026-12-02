@@ -30,6 +30,7 @@ public static class MemberBusinessLogicRegistration
             .AddScoped<IMemberMergeService, MemberMergeService>()
             .AddScoped<IMemberAdministrationService, MemberAdministrationService>()
             .AddScoped<IMemberAccessReader, MemberAccessReader>()
+            .AddScoped<IMemberPlacementReader, MemberPlacementReader>()
             .AddScoped<IMemberEventSubscriber, MemberNotificationSubscriber>()
             .AddScoped<MemberOutboxDispatcher>();
 

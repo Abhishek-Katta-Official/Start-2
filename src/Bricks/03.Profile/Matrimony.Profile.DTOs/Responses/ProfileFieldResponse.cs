@@ -1,0 +1,25 @@
+namespace Matrimony.Profile.DTOs.Responses;
+
+public sealed record ProfileFieldResponse(
+    string Code,
+    string Section,
+    string Kind,
+    string Label,
+    string DefaultLabel,
+    string? HelpText,
+    string? Placeholder,
+    int DisplayOrder,
+    bool Visible,
+    bool Editable,
+    bool Required,
+    bool PubliclyVisible,
+    bool Searchable,
+    decimal? MinValue,
+    decimal? MaxValue,
+    int? MinLength,
+    int? MaxLength,
+    string? Pattern,
+    bool IsSensitive,
+    bool IsProtected,
+    bool AllowsPublic,
+    string? OptionsSource);

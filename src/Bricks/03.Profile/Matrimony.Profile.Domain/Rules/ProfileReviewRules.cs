@@ -17,9 +17,9 @@ public static class ProfileReviewRules
     public static string RequireReason(string? reason) =>
         reason.TrimToNull() ?? throw new BusinessRuleException("profile.reason_required", "Give the member a reason for the rejection.");
 
-    public static void EnsureEditable(MemberProfileStatus status)
+    public static void EnsureEditable(MemberProfileStatus status, ProfileEditor editor)
     {
-        if (status is MemberProfileStatus.Submitted or MemberProfileStatus.Suspended)
+        if (status == MemberProfileStatus.Archived || (editor != ProfileEditor.Staff && status is MemberProfileStatus.Submitted or MemberProfileStatus.Suspended))
         {
             throw new BusinessRuleException("profile.locked", $"The profile is {status} and cannot be edited right now.");
         }

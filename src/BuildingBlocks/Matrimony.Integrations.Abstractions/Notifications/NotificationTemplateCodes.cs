@@ -14,6 +14,10 @@ public static class NotificationTemplateCodes
 
     public const string ProfileRejected = "profile.rejected";
 
+    public const string ProfileStatusChanged = "profile.status_changed";
+
+    public const string ProfileMediaReviewed = "profile.media_reviewed";
+
     public const string InterestReceived = "interest.received";
 
     public const string InterestAccepted = "interest.accepted";

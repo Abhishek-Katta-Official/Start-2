@@ -7,4 +7,12 @@ public sealed record FamilySection(
     string? MotherOccupation,
     int? SiblingCount,
     string? FamilyType,
-    string? FamilyValues);
+    string? FamilyValues,
+    string? FamilyStatus = null,
+    int? BrothersCount = null,
+    int? SistersCount = null,
+    int? MarriedBrothersCount = null,
+    int? MarriedSistersCount = null,
+    string? FamilyIncomeRange = null,
+    string? NativePlace = null,
+    string? Description = null);

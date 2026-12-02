@@ -1,26 +1,28 @@
 using Matrimony.Profile.Domain.Entities;
 using Matrimony.Profile.Domain.Enums;
+using Matrimony.Profile.Domain.Values;
 
 namespace Matrimony.Profile.Domain.Rules;
 
 public static class ProfileCompletion
 {
-    public static IReadOnlyList<ProfileSection> ListCompletedSections(MemberProfile profile) =>
-        ListSectionStates(profile).Where(state => state.IsComplete).Select(state => state.Section).ToList();
+    public static ProfileCompletionResult Calculate(MemberProfile profile, IReadOnlyList<EffectiveProfileField> fields)
+    {
+        var visible = fields.Where(field => field.Visible).ToList();
+        var sections = ProfileFieldCatalogue.SectionWeights.Select(weight => CalculateSection(profile, weight.Key, weight.Value, visible.Where(field => field.Section == weight.Key).ToList())).ToList();
+        var missing = visible.Where(field => field.Required && !ProfileFieldValues.IsFilled(field.Definition.Read(profile))).Select(field => new MissingProfileField(field.Code, field.Label)).ToList();
+        var percent = (int)Math.Round(sections.Sum(section => section.Weight * section.Percent) / (double)ProfileFieldCatalogue.SectionWeights.Values.Sum());
+        return new ProfileCompletionResult(percent, sections, missing, visible.Count(field => field.Required));
+    }
 
-    public static int CalculatePercent(MemberProfile profile) =>
-        (int)Math.Round(ListCompletedSections(profile).Count * 100.0 / Enum.GetValues<ProfileSection>().Length);
+    private static SectionCompletion CalculateSection(MemberProfile profile, ProfileSection section, int weight, IReadOnlyList<EffectiveProfileField> fields)
+    {
+        var required = fields.Where(field => field.Required).ToList();
+        var missing = required.Where(field => !ProfileFieldValues.IsFilled(field.Definition.Read(profile))).Select(field => field.Code).ToList();
+        var percent = required.Count > 0 ? (int)Math.Round((required.Count - missing.Count) * 100.0 / required.Count) : AnyFilledPercent(profile, fields);
+        return new SectionCompletion(section, weight, percent, missing);
+    }
 
-    public static IReadOnlyList<string> ListMissingMandatoryFields(MemberProfile profile) =>
-        [.. profile.Basic.ListMissingMandatoryFields(), .. profile.Personal.ListMissingMandatoryFields(), .. profile.Lifestyle.ListMissingMandatoryFields()];
-
-    private static (ProfileSection Section, bool IsComplete)[] ListSectionStates(MemberProfile profile) =>
-    [
-        (ProfileSection.Basic, profile.Basic.IsComplete),
-        (ProfileSection.Personal, profile.Personal.IsComplete),
-        (ProfileSection.Family, profile.Family.IsComplete),
-        (ProfileSection.Career, profile.Career.IsComplete),
-        (ProfileSection.Lifestyle, profile.Lifestyle.IsComplete),
-        (ProfileSection.Contact, profile.Contact.IsComplete),
-    ];
+    private static int AnyFilledPercent(MemberProfile profile, IReadOnlyList<EffectiveProfileField> fields) =>
+        fields.Any(field => ProfileFieldValues.IsFilled(field.Definition.Read(profile))) ? 100 : 0;
 }

@@ -1,23 +1,46 @@
 import type { BasicSection } from './BasicSection';
 import type { CareerSection } from './CareerSection';
 import type { ContactSection } from './ContactSection';
+import type { EducationRecord } from './EducationRecord';
 import type { FamilySection } from './FamilySection';
+import type { HoroscopeSection } from './HoroscopeSection';
 import type { LifestyleSection } from './LifestyleSection';
 import type { PersonalSection } from './PersonalSection';
+import type { ProfileMedia } from './ProfileMedia';
+import type { ProfileStatus } from './ProfileStatus';
+import type { SectionCompletion } from './SectionCompletion';
 
 export interface MyProfile {
   id: string;
-  status: 'Draft' | 'Submitted' | 'Published' | 'Rejected' | 'Suspended';
+  ownerUserId: string;
+  profileNumber: string;
+  profileFor: string;
+  managedBy: string;
+  status: ProfileStatus;
+  versionNumber: number;
+  publishedVersionNumber: number | null;
   completionPercent: number;
+  qualityScore: number;
+  isReviewRequired: boolean;
   completedSections: string[];
+  sectionCompletion: SectionCompletion[];
   missingFields: string[];
+  missingFieldCodes: string[];
+  qualityIssues: string[];
   rejectionReason: string | null;
   submittedOn: string | null;
   reviewedOn: string | null;
+  publishedOn: string | null;
+  unpublishReason: string | null;
+  archivedOn: string | null;
+  updatedOn: string | null;
   basic: BasicSection;
   personal: PersonalSection;
   family: FamilySection;
   career: CareerSection;
   lifestyle: LifestyleSection;
+  horoscope: HoroscopeSection;
   contact: ContactSection;
+  educations: EducationRecord[];
+  photos: ProfileMedia[];
 }

@@ -21,6 +21,9 @@ public sealed class LocalDiskFileStorage(IOptions<IntegrationOptions> options, I
     public Task<Uri> CreateReadUrlAsync(string key, TimeSpan lifetime, CancellationToken cancellationToken) =>
         Task.FromResult(new Uri(LocalFileKeys.ResolvePath(Root, key)));
 
+    public Task<Stream> OpenReadAsync(string key, CancellationToken cancellationToken) =>
+        Task.FromResult<Stream>(File.OpenRead(LocalFileKeys.ResolvePath(Root, key)));
+
     public Task DeleteAsync(string key, CancellationToken cancellationToken)
     {
         File.Delete(LocalFileKeys.ResolvePath(Root, key));

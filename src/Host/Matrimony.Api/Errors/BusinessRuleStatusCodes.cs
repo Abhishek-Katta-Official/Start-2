@@ -9,6 +9,12 @@ public static class BusinessRuleStatusCodes
         ["member.concurrent_change"] = StatusCodes.Status409Conflict,
         ["member.conflict"] = StatusCodes.Status409Conflict,
         ["member.already_registered"] = StatusCodes.Status409Conflict,
+        ["profile.not_found"] = StatusCodes.Status404NotFound,
+        ["profile.media_not_found"] = StatusCodes.Status404NotFound,
+        ["profile.forbidden"] = StatusCodes.Status403Forbidden,
+        ["profile.already_exists"] = StatusCodes.Status409Conflict,
+        ["profile.concurrent_change"] = StatusCodes.Status409Conflict,
+        ["profile.conflict"] = StatusCodes.Status409Conflict,
     };
 
     public static int For(string code) => StatusByCode.GetValueOrDefault(code, StatusCodes.Status400BadRequest);

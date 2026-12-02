@@ -4,4 +4,6 @@ export interface PersonalSection {
   country: string | null;
   state: string | null;
   city: string | null;
+  physicalStatus: string | null;
+  headline: string | null;
 }

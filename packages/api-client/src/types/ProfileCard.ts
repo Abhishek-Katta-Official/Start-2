@@ -19,4 +19,6 @@ export interface ProfileCard {
   submittedOn: string | null;
   matchScore: number | null;
   matchedCriteria: string[];
+  profileNumber?: string | null;
+  qualityScore?: number | null;
 }

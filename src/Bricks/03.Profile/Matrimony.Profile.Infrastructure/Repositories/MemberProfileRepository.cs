@@ -13,10 +13,10 @@ public sealed class MemberProfileRepository(ProfileDbContext context) : IMemberP
     public MemberProfile Add(MemberProfile entity) => context.MemberProfiles.Add(entity).Entity;
 
     public Task<MemberProfile?> FindAsync(Guid id, CancellationToken cancellationToken) =>
-        context.MemberProfiles.FirstOrDefaultAsync(profile => profile.Id == id, cancellationToken);
+        context.MemberProfiles.Include(profile => profile.Educations).FirstOrDefaultAsync(profile => profile.Id == id, cancellationToken);
 
     public Task<MemberProfile?> FindByOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken) =>
-        context.MemberProfiles.FirstOrDefaultAsync(profile => profile.OwnerUserId == ownerUserId, cancellationToken);
+        context.MemberProfiles.Include(profile => profile.Educations).FirstOrDefaultAsync(profile => profile.OwnerUserId == ownerUserId, cancellationToken);
 
     public async Task<IReadOnlyList<MemberProfile>> ListAsync(CancellationToken cancellationToken) =>
         await context.MemberProfiles.AsNoTracking().OrderBy(profile => profile.CreatedOn).ToListAsync(cancellationToken);
@@ -24,8 +24,9 @@ public sealed class MemberProfileRepository(ProfileDbContext context) : IMemberP
     public async Task<IReadOnlyList<MemberProfile>> ListByStatusAsync(MemberProfileStatus status, CancellationToken cancellationToken) =>
         await context.MemberProfiles.AsNoTracking().Where(profile => profile.Status == status).OrderBy(profile => profile.SubmittedOn).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<MemberProfile>> ListWithoutMetricsAsync(int take, CancellationToken cancellationToken) =>
+        await context.MemberProfiles.Include(profile => profile.Educations).Where(profile => profile.CompletionPercent == 0 && profile.QualityScore == 0).OrderBy(profile => profile.CreatedOn).Take(take).ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyList<MemberProfile>> SearchAsync(ProfileSearchCriteria criteria, CancellationToken cancellationToken) =>
         await context.MemberProfiles.AsNoTracking().ApplyCriteria(criteria).OrderByDescending(profile => profile.ReviewedOn).Take(criteria.Limit).ToListAsync(cancellationToken);
-
-    public Task SaveChangesAsync(CancellationToken cancellationToken) => context.SaveChangesAsync(cancellationToken);
 }

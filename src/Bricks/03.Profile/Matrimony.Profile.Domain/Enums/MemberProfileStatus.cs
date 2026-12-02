@@ -6,5 +6,7 @@ public enum MemberProfileStatus
     Submitted,
     Published,
     Rejected,
-    Suspended
+    Suspended,
+    Unpublished,
+    Archived
 }

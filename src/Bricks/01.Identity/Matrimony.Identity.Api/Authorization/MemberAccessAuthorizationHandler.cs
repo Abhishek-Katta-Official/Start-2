@@ -1,5 +1,4 @@
 using Matrimony.SharedKernel;
-using Matrimony.SharedKernel.Authorization;
 using Matrimony.SharedKernel.Members;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -16,18 +15,10 @@ public sealed class MemberAccessAuthorizationHandler(IHttpContextAccessor access
     {
         var services = accessor.HttpContext?.RequestServices;
         var actorUserId = Guid.TryParse(context.User.FindFirst(ClaimsPrincipalReader.UserIdClaim)?.Value, out var id) ? id : Guid.Empty;
-        if (services is null || actorUserId == Guid.Empty) return;
-        if (await HasPermissionAsync(services, actorUserId, requirement) || await CanActForMemberAsync(services, actorUserId, requirement)) context.Succeed(requirement);
+        var memberUserId = Guid.TryParse(MemberRouteKeys.Select(key => accessor.HttpContext?.GetRouteValue(key)?.ToString()).FirstOrDefault(value => value is not null), out var member) ? member : Guid.Empty;
+        if (services is not null && actorUserId != Guid.Empty && memberUserId != Guid.Empty && (await StaffMemberScope.HasScopedPermissionAsync(services, actorUserId, memberUserId, requirement.PermissionCode) || await CanActForMemberAsync(services, actorUserId, memberUserId, requirement))) context.Succeed(requirement);
     }
 
-    private static Task<bool> HasPermissionAsync(IServiceProvider services, Guid actorUserId, MemberAccessRequirement requirement) =>
-        services.GetRequiredService<IPermissionReader>().HasPermissionAsync(actorUserId, requirement.PermissionCode, CancellationToken.None);
-
-    private async Task<bool> CanActForMemberAsync(IServiceProvider services, Guid actorUserId, MemberAccessRequirement requirement)
-    {
-        var routeValue = MemberRouteKeys.Select(key => accessor.HttpContext?.GetRouteValue(key)?.ToString()).FirstOrDefault(value => value is not null);
-        var reader = services.GetService<IMemberAccessReader>();
-        return reader is not null && Guid.TryParse(routeValue, out var memberUserId)
-            && await reader.CanActForAsync(actorUserId, memberUserId, requirement.Area, CancellationToken.None);
-    }
+    private static async Task<bool> CanActForMemberAsync(IServiceProvider services, Guid actorUserId, Guid memberUserId, MemberAccessRequirement requirement) =>
+        services.GetService<IMemberAccessReader>() is { } reader && await reader.CanActForAsync(actorUserId, memberUserId, requirement.Area, CancellationToken.None);
 }

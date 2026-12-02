@@ -1,0 +1,36 @@
+using Matrimony.Profile.Domain.Enums;
+using Matrimony.SharedKernel;
+
+namespace Matrimony.Profile.Domain.Rules;
+
+public static class ProfileErrors
+{
+    public static BusinessRuleException InvalidField(string fieldCode, string message) =>
+        new("profile.invalid_fields", message, [$"{fieldCode}: {message}"]);
+
+    public static BusinessRuleException InvalidFields(IReadOnlyList<string> details) =>
+        new("profile.invalid_fields", "Some fields are not valid. Correct them and save again.", details);
+
+    public static BusinessRuleException NotFound() => new("profile.not_found", "Profile not found.");
+
+    public static BusinessRuleException AlreadyExists() => new("profile.already_exists", "This member already has a profile. Update it instead of creating another.");
+
+    public static BusinessRuleException ConcurrentChange() => new("profile.concurrent_change", "Someone else changed this profile. Reload it and try again.");
+
+    public static BusinessRuleException Forbidden() => new("profile.forbidden", "You are not allowed to do this for this profile.");
+
+    public static BusinessRuleException InvalidTransition(string action, MemberProfileStatus status) =>
+        new("profile.invalid_transition", $"A {status} profile cannot be {action}.");
+
+    public static BusinessRuleException ReviewRequired() =>
+        new("profile.review_required", "Important details changed since the profile was approved. Submit it for review before publishing.");
+
+    public static BusinessRuleException Incomplete(IReadOnlyList<string> missingFields) =>
+        new("profile.incomplete", "Complete the mandatory fields first.", missingFields);
+
+    public static BusinessRuleException InvalidUpload(string message) => new("profile.invalid_upload", message);
+
+    public static BusinessRuleException MediaNotFound() => new("profile.media_not_found", "Photo or document not found.");
+
+    public static BusinessRuleException ConfigurationRejected(string message) => new("profile.configuration_rejected", message);
+}

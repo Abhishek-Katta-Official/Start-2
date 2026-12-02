@@ -20,4 +20,6 @@ public sealed record ProfileCardResponse(
     int CompletionPercent,
     DateTimeOffset? SubmittedOn,
     int? MatchScore,
-    IReadOnlyList<string> MatchedCriteria);
+    IReadOnlyList<string> MatchedCriteria,
+    string? ProfileNumber = null,
+    decimal? QualityScore = null);

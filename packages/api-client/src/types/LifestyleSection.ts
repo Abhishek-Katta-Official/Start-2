@@ -8,4 +8,10 @@ export interface LifestyleSection {
   aboutMe: string | null;
   birthStar: string | null;
   hasHoroscopeOptIn: boolean;
+  subCommunity: string | null;
+  gotra: string | null;
+  religiousPractice: string | null;
+  fitnessLevel: string | null;
+  hobbies: string | null;
+  interests: string | null;
 }

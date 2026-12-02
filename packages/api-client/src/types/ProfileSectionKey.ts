@@ -1,1 +1,1 @@
-export type ProfileSectionKey = 'basic' | 'personal' | 'family' | 'career' | 'lifestyle' | 'contact';
+export type ProfileSectionKey = 'basic' | 'personal' | 'family' | 'career' | 'lifestyle' | 'horoscope' | 'contact';

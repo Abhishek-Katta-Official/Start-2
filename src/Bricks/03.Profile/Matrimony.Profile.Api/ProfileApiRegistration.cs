@@ -10,5 +10,6 @@ public static class ProfileApiRegistration
     public static IServiceCollection AddProfileApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddProfileBusinessLogic()
+            .AddProfileOutboxDispatch()
             .AddProfileInfrastructure(configuration);
 }

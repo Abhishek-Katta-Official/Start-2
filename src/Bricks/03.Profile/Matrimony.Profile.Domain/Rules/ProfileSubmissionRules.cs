@@ -6,16 +6,16 @@ namespace Matrimony.Profile.Domain.Rules;
 
 public static class ProfileSubmissionRules
 {
-    public static void EnsureSubmittable(MemberProfile profile, DateOnly today)
+    public static void EnsureSubmittable(MemberProfile profile, IReadOnlyList<string> missingFields, DateOnly today)
     {
         EnsureSubmittableStatus(profile.Status);
-        EnsureComplete(ProfileCompletion.ListMissingMandatoryFields(profile));
+        EnsureComplete(missingFields);
         EnsureOldEnough(profile, today);
     }
 
     private static void EnsureSubmittableStatus(MemberProfileStatus status)
     {
-        if (status is not (MemberProfileStatus.Draft or MemberProfileStatus.Rejected))
+        if (status is not (MemberProfileStatus.Draft or MemberProfileStatus.Rejected or MemberProfileStatus.Unpublished))
         {
             throw new BusinessRuleException("profile.not_submittable", $"A {status} profile cannot be submitted.");
         }

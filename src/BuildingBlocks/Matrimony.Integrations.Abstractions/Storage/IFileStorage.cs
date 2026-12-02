@@ -6,5 +6,7 @@ public interface IFileStorage
 
     Task<Uri> CreateReadUrlAsync(string key, TimeSpan lifetime, CancellationToken cancellationToken);
 
+    Task<Stream> OpenReadAsync(string key, CancellationToken cancellationToken);
+
     Task DeleteAsync(string key, CancellationToken cancellationToken);
 }
