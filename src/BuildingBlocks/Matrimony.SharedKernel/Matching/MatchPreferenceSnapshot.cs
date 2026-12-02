@@ -12,8 +12,15 @@ public sealed record MatchPreferenceSnapshot(
     IReadOnlyList<string> Educations,
     IReadOnlyList<string> MaritalStatuses,
     IReadOnlyList<string> MustHaves,
-    DateTimeOffset? UpdatedOn)
+    DateTimeOffset? UpdatedOn,
+    IReadOnlyList<MatchPreferenceExclusion>? Exclusions = null,
+    IReadOnlyList<string>? PassWhenUnknown = null,
+    int? VersionNumber = null)
 {
     public static MatchPreferenceSnapshot Open(Guid userId) =>
         new(userId, null, null, null, null, [], [], [], [], [], [], null);
+
+    public IReadOnlyList<MatchPreferenceExclusion> ListExclusions() => Exclusions ?? [];
+
+    public bool PassesWhenUnknown(string criterion) => PassWhenUnknown?.Contains(criterion, StringComparer.OrdinalIgnoreCase) == true;
 }

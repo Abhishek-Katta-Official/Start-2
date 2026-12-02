@@ -1,4 +1,6 @@
+using Matrimony.DataLayer.Conventions;
 using Matrimony.Preferences.Domain.Entities;
+using Matrimony.Preferences.Infrastructure.Persistence.Conversions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -10,6 +12,16 @@ public sealed class PartnerPreferenceConfiguration : IEntityTypeConfiguration<Pa
     {
         builder.ToTable("PartnerPreferences");
         builder.HasIndex(preference => preference.OwnerUserId).IsUnique();
-        builder.ComplexProperty(preference => preference.Criteria, criteria => criteria.ToJson());
+        builder.HasIndex(preference => preference.PreferenceNumber).IsUnique().HasFilter("[PreferenceNumber] IS NOT NULL");
+        builder.HasIndex(preference => new { preference.Status, preference.EffectiveTo });
+        builder.Property(preference => preference.PreferenceNumber).HasMaxLength(30);
+        builder.Property(preference => preference.Name).HasMaxLength(100).IsRequired();
+        builder.Property(preference => preference.Description).HasMaxLength(500);
+        builder.Property(preference => preference.Status).StoreAsRequiredString(20);
+        builder.Property(preference => preference.Visibility).StoreAsRequiredString(20);
+        builder.Property(preference => preference.Criteria).HasColumnName("DraftCriteria").StoreAsCriteriaJson();
+        builder.Property(preference => preference.PublishedCriteria).StoreAsCriteriaJson();
+        builder.Property(preference => preference.LegacyCriteria).HasColumnType("nvarchar(max)");
+        builder.Ignore(preference => preference.NeedsNewVersion);
     }
 }

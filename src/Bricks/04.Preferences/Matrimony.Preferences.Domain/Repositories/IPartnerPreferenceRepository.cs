@@ -10,5 +10,9 @@ public interface IPartnerPreferenceRepository
 
     Task<IReadOnlyList<PartnerPreference>> ListAsync(CancellationToken cancellationToken);
 
-    Task SaveChangesAsync(CancellationToken cancellationToken);
+    Task<IReadOnlyList<PartnerPreference>> ListInEffectAsync(DateTimeOffset now, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<PartnerPreference>> ListDueForExpiryAsync(DateTimeOffset now, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<PartnerPreference>> ListLegacyAsync(int take, CancellationToken cancellationToken);
 }

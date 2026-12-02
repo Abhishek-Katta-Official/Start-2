@@ -30,6 +30,7 @@ public static class ProfileBusinessLogicRegistration
             .AddScoped<IProfileConfigurationService, ProfileConfigurationService>()
             .AddScoped<IProfileViewService, ProfileViewService>()
             .AddScoped<IMatchProfileSource, ProfileMatchSource>()
+            .AddScoped<IProfileReferenceReader, ProfileReferenceReader>()
             .AddScoped<IProfileEventSubscriber, ProfileNotificationSubscriber>()
             .AddScoped<ProfileOutboxDispatcher>()
             .AddScoped<ProfileMetricsBackfill>();
