@@ -10,5 +10,6 @@ public static class PreferencesApiRegistration
     public static IServiceCollection AddPreferencesApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddPreferencesBusinessLogic()
+            .AddPreferenceSchedule()
             .AddPreferencesInfrastructure(configuration);
 }

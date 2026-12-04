@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-100](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-100) | Build | 04.Preferences, 05.Search | 7 | 2 | 29% |
+| [SCRUM-100](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-100) | Build | 04.Preferences, 05.Search | 34 | 14 | 41% |
 
 ## Purpose
 
@@ -25,7 +25,7 @@ Implement partner preferences with priority (Must Have, Important, Preferred), b
 | [x] Done | [SCRUM-137](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-137) | Story | JP2-04 - Search and filter profiles |
 | [ ] To Do | [SCRUM-146](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-146) | Story | JP2-13 - Save a search and get alerts |
 
-## To do: missing work (4)
+## To do: missing work (19)
 
 ### [ ] BL-12-01 Find a profile by its profile id
 
@@ -87,7 +87,645 @@ As a platform admin, I want search filters to use master data, so that new citie
 - Replace constants/profileOptions.ts and searchOptions.ts with the catalogue API
 - Cache catalogue in React Query
 
-## Done in this backlog (0)
+### [ ] PREF-04 Implement Basic Partner Criteria
 
-None yet.
+**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** fullstack
+
+As a member, I want to set age, height, marital status, children and mother tongue with an importance, so that matches respect the basics.
+
+**Acceptance criteria**
+
+- **Given** a member enters minimum age 30 and maximum 24 **when** they save **then** it is rejected (PR-004).
+- **Given** a member sets age 25-30 as Must have **when** they save **then** it is saved as a hard filter (PR-007).
+
+**Tasks**
+
+- [x] AGE, HEIGHT_CM, MARITAL_STATUS, CHILDREN_STATUS, GENDER, MOTHER_TONGUE in PreferenceFieldCatalogue
+- [x] Range validation against platform limits (age 18-80, height 120-230 cm)
+- [ ] Show height in feet and inches in the editor with consistent conversion
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 3.2 A
+
+**Progress**
+
+- Height is edited in centimetres only.
+
+### [ ] PREF-05 Implement Religion and Community Criteria
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
+
+As a member, I want to set religion, community, caste and gotra criteria privately, so that sensitive choices stay protected.
+
+**Acceptance criteria**
+
+- **Given** a member picks a community **when** no religion criterion exists **then** activation is blocked with preferences.parent_missing.
+- **Given** staff without PREFERENCE.SENSITIVE.VIEW **when** open the member's preferences **then** religion values are hidden.
+
+**Tasks**
+
+- [x] RELIGION, COMMUNITY, SUB_COMMUNITY, CASTE, SUB_CASTE, GOTRA, RELIGIOUS_PRACTICE marked sensitive
+- [x] Parent field check (community needs religion, sub-caste needs caste)
+- [ ] Validate community values against a religion taxonomy from master data
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 3.2 B
+
+**Progress**
+
+- Taxonomy-level checks wait for the shared lookup service.
+
+### [ ] PREF-06 Implement Education Criteria
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
+
+As a member, I want to set education level and qualifications, so that education is compared fairly.
+
+**Acceptance criteria**
+
+- **Given** a member sets EDUCATION_LEVEL Masters **when** they save **then** it is saved with an allowed option.
+
+**Tasks**
+
+- [x] EDUCATION_LEVEL (ranked option list), QUALIFICATION, SPECIALIZATION, UNIVERSITY_TYPE, EDUCATION_COUNTRY
+- [ ] Matching compares education level by rank
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 3.2 C
+
+**Progress**
+
+- Matching uses QUALIFICATION against the profile's highest education.
+
+### [ ] PREF-07 Implement Career and Income Criteria
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
+
+As a member, I want to set occupation and income criteria with an explicit currency, so that amounts are never compared across currencies.
+
+**Acceptance criteria**
+
+- **Given** a member saves an income range without currency **when** they save **then** it is rejected.
+
+**Tasks**
+
+- [x] EMPLOYMENT_TYPE, OCCUPATION, INDUSTRY, JOB_LEVEL, ANNUAL_INCOME (currency required), CURRENCY, WORK_COUNTRY, WORK_LOCATION
+- [ ] Income matching with an exchange-rate source and unknown-income policy
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 3.2 D
+
+**Progress**
+
+- Income criteria are captured; Matching does not use them yet.
+
+### [ ] PREF-08 Implement Location and Relocation Criteria
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** fullstack
+
+As a member, I want to set countries, states, cities, native place and relocation, so that location is matched without exposing exact addresses.
+
+**Acceptance criteria**
+
+- **Given** a member selects Hyderabad, Bengaluru and hyderabad **when** they save **then** two cities are stored (PR-005).
+
+**Tasks**
+
+- [x] PREFERRED_COUNTRY, PREFERRED_STATE, PREFERRED_CITY, PREFERRED_REGION, LOCATION_RADIUS_KM (off by default), RELOCATION_ACCEPTABLE, NATIVE_LOCATION, NRI_ACCEPTABLE
+- [ ] Radius matching with geocoded centres and relocation-aware city matching
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 3.2 E
+
+**Progress**
+
+- Radius and relocation are captured only.
+
+### [ ] PREF-12 Implement Custom Preference Criteria
+
+**Status:** To Do | **Priority:** P2 | **Points:** 8 | **Area:** fullstack
+
+As a bureau, I want to add approved custom questions as criteria, so that bureau-specific needs are captured safely.
+
+**Acceptance criteria**
+
+- **Given** a tenant defines a custom boolean criterion **when** members of that tenant open Criteria **then** the field appears with its label and allowed modes.
+
+**Tasks**
+
+- [ ] Tenant-scoped custom field definitions with approved data types, modes and privacy class
+- [ ] Merge custom fields into the effective configuration
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 3.2 I
+
+**Progress**
+
+- Not started.
+
+### [ ] PREF-17 Implement Preference Field Configuration
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** backend
+
+As an administrator, I want to configure labels, availability, modes and limits of every preference field.
+
+**Acceptance criteria**
+
+- **Given** the platform renames HEIGHT_CM **when** a member opens Criteria **then** the new label is shown (PR-020).
+
+**Tasks**
+
+- [x] PreferenceFieldSetting per Platform/Tenant/Branch and PreferenceConfigurationRevision history
+- [x] GET /configuration/fields, /sections, /{scope}; PUT /{scope}
+- [ ] Section-level configuration (order, visibility, required for activation)
+- [ ] Cache effective configuration by tenant, branch and version
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, sections 3.1 F, 7
+
+**Progress**
+
+- Each save publishes a new revision immediately; there is no separate draft.
+
+### [ ] PREF-19 Implement Preference Templates
+
+**Status:** In Progress | **Priority:** P2 | **Points:** 5 | **Area:** fullstack
+
+As staff, I want reusable templates that start a member's draft without overwriting anything.
+
+**Acceptance criteria**
+
+- **Given** a member already has an age criterion **when** a template with age and diet is applied **then** only diet is added.
+
+**Tasks**
+
+- [x] PreferenceTemplate (Platform/Tenant), create, update, publish, apply as draft
+- [ ] Template management screen and template picker in the editor
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 3.3 H, 8.4
+
+**Progress**
+
+- API complete; no screens yet.
+
+### [ ] PREF-21 Integrate Preferences with Search
+
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** backend
+
+As a member, I want search to start from my active preferences and exclusions, so that results fit what I asked for.
+
+**Acceptance criteria**
+
+- **Given** a member searches with preferences **when** the search runs **then** hard filters and exclusions from the active version are applied.
+
+**Tasks**
+
+- [ ] Search brick reads the active version through a SharedKernel contract
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 5.1
+
+**Progress**
+
+- Search still lives in the Profile brick and does not use preferences.
+
+### [ ] PREF-22 Integrate Preferences with Matching
+
+**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** backend
+
+As the match engine, I want only active published versions with exclusions and unknown-data policies.
+
+**Acceptance criteria**
+
+- **Given** a candidate's value is excluded **when** matching runs **then** the candidate is filtered out.
+- **Given** a candidate's must-have value is unknown and the field passes unknown **when** matching runs **then** the candidate stays.
+
+**Tasks**
+
+- [x] PreferenceMatchSource returns only in-effect sets from PublishedCriteria
+- [x] MatchPreferenceSnapshot gains Exclusions, PassWhenUnknown and VersionNumber; MustHaveFilter applies them
+- [ ] Store the preference version on each recommendation; use criterion weights and priority in scoring
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 5.2
+
+**Progress**
+
+- Recommendations do not yet record the preference version.
+
+### [ ] PREF-23 Implement Matchmaker Preference Management
+
+**Status:** In Progress | **Priority:** P1 | **Points:** 8 | **Area:** fullstack
+
+As a matchmaker, I want to manage assisted members' preferences without silently changing what they marked non-negotiable.
+
+**Acceptance criteria**
+
+- **Given** a matchmaker changes a non-negotiable age **when** they save **then** it is refused with preferences.non_negotiable (PR-016).
+
+**Tasks**
+
+- [x] Staff edits through /members/{id} with scope check; non-negotiable guard
+- [x] Preferences tab in the Data Entry member editor
+- [ ] Candidate-specific exception request and member approval (Matching or Matchmaker brick)
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, sections 4.9, 6.7
+
+**Progress**
+
+- Exception workflow (PR-017, PR-018) not built.
+
+### [ ] PREF-24 Implement Member Preference Wizard
+
+**Status:** In Progress | **Priority:** P0 | **Points:** 8 | **Area:** frontend
+
+As a member, I want a guided editor by section with importance and help text, and a review before activating.
+
+**Acceptance criteria**
+
+- **Given** a member opens Preferences **when** they choose a section **then** only enabled fields are shown with their allowed modes.
+
+**Tasks**
+
+- [x] PreferenceManagementPanel in @matrimony/ui: overview, criteria by section, versions, history
+- [x] Public Portal Preferences screen; profile wizard saves and activates
+- [ ] Step-by-step wizard with skip and final review screen
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, sections 6.2–6.6
+
+**Progress**
+
+- Section editor shipped; step wizard pending.
+
+### [ ] PREF-25 Implement Preference Administration UI
+
+**Status:** In Progress | **Priority:** P2 | **Points:** 5 | **Area:** frontend
+
+As an administrator, I want screens for field settings, history and templates.
+
+**Acceptance criteria**
+
+- **Given** an admin opens Preference fields **when** they pick a bureau **then** they see effective fields, overrides and revision history.
+
+**Tasks**
+
+- [x] Metadata Portal Preference fields screen with scope, overrides and history
+- [ ] Templates and section configuration screens; member-form preview
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 6.8
+
+**Progress**
+
+- Field configuration screen done.
+
+### [ ] PREF-26 Implement Preference Security and Authorization
+
+**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** backend
+
+As the platform, I want preference access checked per member, delegate and staff scope, with sensitive criteria protected.
+
+**Acceptance criteria**
+
+- **Given** a member who is not linked **when** reads another member's preferences **then** access is denied (PR-025).
+- **Given** staff outside the member's branch **when** read the preferences **then** access is denied (PR-026).
+
+**Tasks**
+
+- [x] 18 PREFERENCE.* permissions seeded with role grants
+- [x] PreferenceAccessGuard for member, delegate and scoped staff; sensitive redaction
+- [ ] Rate limits on configuration and bulk endpoints
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, sections 9, 10.1
+
+**Progress**
+
+- Rate limiting is not configured.
+
+### [ ] PREF-27 Implement Preference Integration and Regression Tests
+
+**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** qa
+
+As the team, I want automated tests for every acceptance scenario.
+
+**Acceptance criteria**
+
+- **Given** the test suite runs **when** rules change **then** regressions are caught.
+
+**Tasks**
+
+- [x] tests/Matrimony.Preferences.Tests: 41 unit tests for validation, conflicts, completion, lifecycle, configuration, negotiation and legacy conversion
+- [x] Matching exclusion and unknown-policy tests
+- [ ] Automated API integration tests in CI (the 32-step smoke script is manual today)
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 11
+
+**Progress**
+
+- Unit tests and a manual end-to-end script pass.
+
+## Done in this backlog (12)
+
+### [x] PREF-01 Design Preference domain model and aggregate
+
+**Status:** Done | **Priority:** P0 | **Points:** 8 | **Area:** backend
+
+As the platform, I want one primary preference set per member with a number, profile link, status, revision and criteria, so that Search and Matching read one consistent source of partner criteria.
+
+**Acceptance criteria**
+
+- **Given** a member with a profile creates preferences **when** they save **then** a Draft set with a PREF- number is created (PR-001).
+- **Given** a set already exists **when** a second create is sent **then** it is refused with 409 preferences.already_exists (PR-002).
+
+**Tasks**
+
+- [x] PartnerPreference extended as the spec's PreferenceSet: number from preference.PreferenceNumbers, ProfileId, Name, Status, Visibility, Revision, dates, completion
+- [x] Draft criteria and published criteria stored as typed JSON; PreferenceVersion snapshot per activation
+- [x] Migration PreferenceSetSpecification with background import of the earlier flat preferences (version 1, Import)
+- [x] Profile and member eligibility checks through IProfileReferenceReader and IMemberStatusReader
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, sections 2.1, 3.1 A–C
+
+**Progress**
+
+- Done: existing rows imported and published as version 1.
+
+### [x] PREF-02 Implement PreferenceSet lifecycle
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** backend
+
+As a member, I want my preferences to move through Draft, Active, Paused, Expired and Archived, so that only what I activated is used.
+
+**Acceptance criteria**
+
+- **Given** a member pauses active preferences **when** matching runs **then** they are not used (PR-014).
+- **Given** an archived set **when** is restored **then** it returns as Paused when it has a published version.
+
+**Tasks**
+
+- [x] PreferenceLifecycle transition table and PreferenceSetStatus
+- [x] POST /activate, /pause, /archive, /restore, /confirm on /me and /members/{id}
+- [x] Members whose account is suspended, closed or merged cannot create or activate
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 4.3
+
+**Progress**
+
+- Done.
+
+### [x] PREF-03 Implement PreferenceVersion and history
+
+**Status:** Done | **Priority:** P1 | **Points:** 5 | **Area:** backend
+
+As a member, I want every activation kept as an immutable version, so that the platform can explain which criteria produced a recommendation.
+
+**Acceptance criteria**
+
+- **Given** a member activates twice **when** they list versions **then** two versions exist and only the latest is Published (PR-024).
+
+**Tasks**
+
+- [x] PreferenceVersion with ChangeType Created, MemberEdit, DelegateEdit, MatchmakerEdit, AdminEdit, Import and Published/Superseded status
+- [x] GET /versions, /versions/{n}, /active-version
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 3.1 B, 8.3
+
+**Progress**
+
+- Done.
+
+### [x] PREF-09 Implement Lifestyle Criteria
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
+
+As a member, I want to set diet, smoking, drinking and other lifestyle criteria, so that I can exclude what matters without punishing undisclosed values.
+
+**Acceptance criteria**
+
+- **Given** a member excludes Regularly smoking **when** a candidate's smoking is undisclosed **then** the candidate is not excluded.
+
+**Tasks**
+
+- [x] DIET, SMOKING, DRINKING, FITNESS_LEVEL, HOBBIES, LANGUAGES, LIFESTYLE_VALUES
+- [x] Exclusions reach Matching through MatchPreferenceSnapshot.Exclusions
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 3.2 F
+
+**Progress**
+
+- Done.
+
+### [x] PREF-10 Implement Family Criteria
+
+**Status:** Done | **Priority:** P2 | **Points:** 2 | **Area:** fullstack
+
+As a member, I want optional family criteria, so that families can state expectations.
+
+**Acceptance criteria**
+
+- **Given** a member writes family expectations **when** they save **then** the text is informational and never a search filter.
+
+**Tasks**
+
+- [x] FAMILY_TYPE, FAMILY_STATUS, FAMILY_VALUES, FAMILY_LOCATION, FAMILY_DESCRIPTION (informational only)
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 3.2 G
+
+**Progress**
+
+- Done.
+
+### [x] PREF-11 Implement Horoscope Criteria
+
+**Status:** Done | **Priority:** P2 | **Points:** 3 | **Area:** fullstack
+
+As a bureau, I want horoscope criteria available but off by default, so that only bureaus that need them switch them on.
+
+**Acceptance criteria**
+
+- **Given** horoscope fields are off **when** a member adds a Rashi criterion **then** it is refused (PR-022).
+- **Given** the platform switches Rashi on **when** the member opens Criteria **then** Rashi is available.
+
+**Tasks**
+
+- [x] HOROSCOPE_REQUIRED, RASHI, NAKSHATRA, MANGLIK_STATUS, HOROSCOPE_COMPATIBILITY, HOROSCOPE_MATCH_REQUIRED, disabled by default
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 3.2 H
+
+**Progress**
+
+- Compatibility stays in Matching.
+
+### [x] PREF-13 Implement Matching Modes and Operators
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** backend
+
+As a member, I want to mark each criterion as Must have, Preferred, Acceptable, Excluded or For reference, so that matching respects what matters.
+
+**Acceptance criteria**
+
+- **Given** a criterion uses an operator its data type does not support **when** it is saved **then** it is rejected.
+- **Given** a member saves an Excluded criterion **when** they save **then** it is stored as an explicit exclusion (PR-009).
+
+**Tasks**
+
+- [x] PreferenceMatchMode and PreferenceOperator with per-type operator and mode rules
+- [x] Weights kept only for Preferred and Acceptable
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, sections 1.3, 4.6–4.8
+
+**Progress**
+
+- Done.
+
+### [x] PREF-14 Implement Preference Validation and Conflict Detection
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** backend
+
+As the platform, I want every criterion validated and contradictions rejected, so that Search and Matching never resolve them differently.
+
+**Acceptance criteria**
+
+- **Given** age Must have 25-30 and age Excluded 27 **when** the member activates **then** activation is blocked (PR-010).
+- **Given** a member selects an option that is not allowed **when** they save **then** it is rejected (PR-006).
+
+**Tasks**
+
+- [x] PreferenceCriterionValidation and PreferenceValueChecks
+- [x] PreferenceConflictDetection: duplicate, impossible must-haves, must-have vs excluded, missing parent
+- [x] POST /validate returns completion, issues and stricter fields
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, sections 4.2, 4.4, 4.12
+
+**Progress**
+
+- Done.
+
+### [x] PREF-15 Implement Preference Completion Engine
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** backend
+
+As a member, I want to see how complete my preferences are, without optional sections pulling it down.
+
+**Acceptance criteria**
+
+- **Given** a member answers only basic criteria **when** completion is calculated **then** it is 31% and optional sections never lower it.
+
+**Tasks**
+
+- [x] PreferenceCompletion with section weights 25/10/15/15/15/10/5/5; No preference counts as answered
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 4.11
+
+**Progress**
+
+- Done.
+
+### [x] PREF-16 Implement Preference Activation and Expiry
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** backend
+
+As a member, I want changes used only after I activate them, and an end date that stops them even if a job fails.
+
+**Acceptance criteria**
+
+- **Given** a member edits active preferences **when** matching runs **then** the published version is still used until activation (PR-013).
+- **Given** the end date passes **when** matching runs before the expiry job **then** the set is not used (PR-029).
+
+**Tasks**
+
+- [x] PreferenceActivationRules: no blocking issues; confirmation when exclusions grow
+- [x] Daily PreferenceExpiryRunner at 00:30 UTC plus in-effect check on every read
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, sections 4.3, 4.6
+
+**Progress**
+
+- Done.
+
+### [x] PREF-18 Implement Tenant and Branch Overrides
+
+**Status:** Done | **Priority:** P1 | **Points:** 5 | **Area:** backend
+
+As a bureau, I want to tighten preference fields for my branches without breaking platform rules.
+
+**Acceptance criteria**
+
+- **Given** a branch turns off AGE **when** it saves **then** the configuration is rejected (PR-021).
+- **Given** a tenant turns off DIET **when** a branch tries to turn it on **then** it is rejected.
+
+**Tasks**
+
+- [x] PreferenceFieldConfigurationRules and PreferenceFieldGuardrails (narrow only, platform fields locked)
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 7.2–7.6
+
+**Progress**
+
+- Done.
+
+### [x] PREF-20 Implement Preference Audit and Version Restore
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
+
+As a member or supervisor, I want every change audited and older versions restorable into the draft.
+
+**Acceptance criteria**
+
+- **Given** a member restores version 1 **when** they open the draft **then** it holds version 1 criteria and still needs activation (PR-015).
+
+**Tasks**
+
+- [x] PreferenceChangeAudit per criterion with source, actor, reason and correlation id; sensitive values hidden for staff without permission
+- [x] GET /history and POST /versions/{n}/restore
+
+**Design**
+
+- Confluence: Brick 04 — Preferences, section 3.1 G
+
+**Progress**
+
+- Done.
 

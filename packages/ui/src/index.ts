@@ -115,6 +115,8 @@ export type { MemberWorkspaceProps } from './types/MemberWorkspaceProps';
 export { useMemberFields } from './hooks/useMemberFields';
 export { ProfileManagementPanel } from './components/profiles/ProfileManagementPanel';
 export { ProfileViewCard } from './components/profiles/ProfileViewCard';
+export { PreferenceManagementPanel } from './components/preferences/PreferenceManagementPanel';
+export type { PreferenceManagementPanelProps } from './types/PreferenceManagementPanelProps';
 export { ProtectedPhoto } from './components/profiles/ProtectedPhoto';
 export { pickUploadFile } from './helpers/pickUploadFile';
 export { openDataUrl } from './helpers/openDataUrl';

@@ -24,6 +24,14 @@ public sealed class PreferenceFieldResolver(IPreferenceFieldSettingRepository se
         branchId is { } branch ? await ReadLayerAsync(PreferenceConfigurationScope.Branch, branch, cancellationToken) : [],
     ];
 
+    public async Task<IReadOnlyList<IReadOnlyList<PreferenceFieldOverride>>> ReadParentLayersAsync(PreferenceConfigurationScope scope, Guid? tenantId, CancellationToken cancellationToken)
+    {
+        if (scope == PreferenceConfigurationScope.Platform) return [];
+        var platform = await ReadLayerAsync(PreferenceConfigurationScope.Platform, null, cancellationToken);
+        var tenant = scope == PreferenceConfigurationScope.Branch && tenantId is { } id ? await ReadLayerAsync(PreferenceConfigurationScope.Tenant, id, cancellationToken) : [];
+        return [platform, tenant];
+    }
+
     public async Task<IReadOnlyList<PreferenceFieldOverride>> ReadLayerAsync(PreferenceConfigurationScope scope, Guid? scopeId, CancellationToken cancellationToken) =>
         (await settings.ListAsync(scope, scopeId, cancellationToken)).Select(setting => setting.ToOverride()).ToList();
 

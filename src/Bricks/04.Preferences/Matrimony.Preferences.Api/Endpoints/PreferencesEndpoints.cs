@@ -1,7 +1,8 @@
 using System.Security.Claims;
-using Matrimony.Preferences.BusinessLogicServices.Interfaces;
-using Matrimony.Preferences.DTOs.Requests;
 using Matrimony.Endpoints;
+using Matrimony.Preferences.Api.Helpers;
+using Matrimony.Preferences.BusinessLogicServices.Interfaces;
+using Matrimony.Preferences.Domain.Rules;
 using Matrimony.SharedKernel;
 using Matrimony.SharedKernel.Members;
 using Microsoft.AspNetCore.Builder;
@@ -15,23 +16,26 @@ public static class PreferencesEndpoints
     public static IEndpointRouteBuilder MapPreferencesEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/preferences").WithTags("Preferences");
-        group.MapGet("/me", (ClaimsPrincipal user, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
-            service.FindMineAsync(user.ReadUserId(), cancellationToken).ToOkOrNotFoundAsync()).RequireAuthorization(AuthorizationPolicies.SignedIn);
-        group.MapPut("/me", (PartnerPreferenceRequest request, ClaimsPrincipal user, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
-            service.SaveMineAsync(user.ReadUserId(), request, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.SignedIn);
-        group.MapStaffPreferenceEndpoints();
+        group.MapWorkspaces();
+        group.MapStaffEndpoints();
+        group.MapConfigurationEndpoints();
+        group.MapTemplateEndpoints();
         return endpoints;
     }
 
-    private static void MapStaffPreferenceEndpoints(this RouteGroupBuilder group)
+    private static void MapWorkspaces(this RouteGroupBuilder group)
     {
-        group.MapGet("/", (IPartnerPreferenceService service, CancellationToken cancellationToken) =>
-            service.ListAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
-        group.MapGet("/statistics", (IPartnerPreferenceService service, CancellationToken cancellationToken) => service.CalculateStatisticsAsync(cancellationToken).ToOkAsync());
-        var member = group.MapGroup("/members/{memberUserId:guid}").RequireAuthorization(AuthorizationPolicies.PermissionOrMemberAccess("MEMBER.PROFILE.UPDATE", MemberAccessArea.Profile));
-        member.MapGet("/", (Guid memberUserId, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
-            service.FindMineAsync(memberUserId, cancellationToken).ToOkOrNotFoundAsync());
-        member.MapPut("/", (Guid memberUserId, PartnerPreferenceRequest request, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
-            service.SaveMineAsync(memberUserId, request, cancellationToken).ToOkAsync());
+        group.MapGroup("/me").RequireAuthorization(AuthorizationPolicies.SignedIn).MapWorkspaceEndpoints(PreferenceTargets.Mine);
+        group.MapGroup($"/members/{{{PreferenceTargets.MemberRouteValue}:guid}}").RequireAuthorization(AuthorizationPolicies.PermissionOrMemberAccess(PreferencePermissions.View, MemberAccessArea.Profile)).MapWorkspaceEndpoints(PreferenceTargets.Member);
+    }
+
+    private static void MapStaffEndpoints(this RouteGroupBuilder group)
+    {
+        group.MapGet("/", (ClaimsPrincipal user, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
+            service.ListAsync(user.ReadUserId(), cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Permission(PreferencePermissions.View));
+        group.MapGet("/statistics", (IPartnerPreferenceService service, CancellationToken cancellationToken) =>
+            service.CalculateStatisticsAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
+        group.MapGet("/shared/{ownerUserId:guid}", (Guid ownerUserId, IPartnerPreferenceService service, CancellationToken cancellationToken) =>
+            service.FindSharedAsync(ownerUserId, cancellationToken).ToOkOrNotFoundAsync()).RequireAuthorization(AuthorizationPolicies.SignedIn);
     }
 }

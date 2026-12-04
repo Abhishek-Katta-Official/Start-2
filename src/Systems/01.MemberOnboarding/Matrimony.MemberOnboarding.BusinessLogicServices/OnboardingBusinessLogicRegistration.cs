@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel.Preferences;
 using Matrimony.MemberOnboarding.BusinessLogicServices.Helpers;
 using Matrimony.MemberOnboarding.BusinessLogicServices.Interfaces;
 using Matrimony.MemberOnboarding.BusinessLogicServices.Services;
@@ -18,6 +19,7 @@ public static class OnboardingBusinessLogicRegistration
             .AddScoped<OnboardingScopeFilter>().AddScoped<OnboardingProfileActions>()
             .AddScoped<IOnboardingService, OnboardingService>()
             .AddScoped<IProfileEventSubscriber, OnboardingProfileEventSubscriber>()
-            .AddScoped<IMemberEventSubscriber, OnboardingMemberEventSubscriber>();
+            .AddScoped<IMemberEventSubscriber, OnboardingMemberEventSubscriber>()
+            .AddScoped<IPreferenceEventSubscriber, OnboardingPreferenceEventSubscriber>();
     }
 }

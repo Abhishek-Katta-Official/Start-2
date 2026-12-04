@@ -468,6 +468,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.MemberOnboarding.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.MemberOnboarding.Tests", "tests\Matrimony.MemberOnboarding.Tests\Matrimony.MemberOnboarding.Tests.csproj", "{0E039FBB-97F5-4FF7-B173-A5D17B0D3040}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Preferences.Tests", "tests\Matrimony.Preferences.Tests\Matrimony.Preferences.Tests.csproj", "{55941C2F-F07D-4B50-B0D8-B37E7641264B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -2386,6 +2388,18 @@ Global
 		{0E039FBB-97F5-4FF7-B173-A5D17B0D3040}.Release|x64.Build.0 = Release|Any CPU
 		{0E039FBB-97F5-4FF7-B173-A5D17B0D3040}.Release|x86.ActiveCfg = Release|Any CPU
 		{0E039FBB-97F5-4FF7-B173-A5D17B0D3040}.Release|x86.Build.0 = Release|Any CPU
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B}.Debug|x64.Build.0 = Debug|Any CPU
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B}.Debug|x86.Build.0 = Debug|Any CPU
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B}.Release|x64.ActiveCfg = Release|Any CPU
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B}.Release|x64.Build.0 = Release|Any CPU
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B}.Release|x86.ActiveCfg = Release|Any CPU
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2575,5 +2589,6 @@ Global
 		{EE0072BF-3A08-4830-87E5-3ED486C078D7} = {691052B7-4A06-AEAF-31E7-6CBEB6C8DBE0}
 		{B5CCA169-796F-4258-BEDD-77FE73E4636A} = {691052B7-4A06-AEAF-31E7-6CBEB6C8DBE0}
 		{0E039FBB-97F5-4FF7-B173-A5D17B0D3040} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{55941C2F-F07D-4B50-B0D8-B37E7641264B} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

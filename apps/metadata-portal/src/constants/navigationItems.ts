@@ -11,6 +11,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Master Data', path: '/master-data' },
   { label: 'Member settings', path: '/member-settings' },
   { label: 'Profile fields', path: '/profile-settings' },
+  { label: 'Preference fields', path: '/preference-fields' },
   { label: 'Plans', path: '/plans' },
   { label: 'Matching', path: '/matching' },
   { label: 'Engagement', path: '/engagement' },

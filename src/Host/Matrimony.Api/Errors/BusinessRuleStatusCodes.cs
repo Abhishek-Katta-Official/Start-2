@@ -15,6 +15,14 @@ public static class BusinessRuleStatusCodes
         ["profile.already_exists"] = StatusCodes.Status409Conflict,
         ["profile.concurrent_change"] = StatusCodes.Status409Conflict,
         ["profile.conflict"] = StatusCodes.Status409Conflict,
+        ["preferences.not_found"] = StatusCodes.Status404NotFound,
+        ["preferences.criterion_not_found"] = StatusCodes.Status404NotFound,
+        ["preferences.version_not_found"] = StatusCodes.Status404NotFound,
+        ["preferences.template_not_found"] = StatusCodes.Status404NotFound,
+        ["preferences.forbidden"] = StatusCodes.Status403Forbidden,
+        ["preferences.already_exists"] = StatusCodes.Status409Conflict,
+        ["preferences.concurrent_change"] = StatusCodes.Status409Conflict,
+        ["preferences.conflict"] = StatusCodes.Status409Conflict,
     };
 
     public static int For(string code) => StatusByCode.GetValueOrDefault(code, StatusCodes.Status400BadRequest);

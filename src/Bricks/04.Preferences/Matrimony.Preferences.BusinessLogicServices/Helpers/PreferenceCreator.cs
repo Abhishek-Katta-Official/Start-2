@@ -11,8 +11,7 @@ public sealed class PreferenceCreator(IPartnerPreferenceRepository repository, I
 {
     public async Task<PartnerPreference> CreateAsync(PreferenceCommand command, string? name, string? description, CancellationToken cancellationToken)
     {
-        if (await repository.FindByOwnerAsync(command.MemberUserId, cancellationToken) is not null) throw PreferenceErrors.AlreadyExists();
-        await eligibility.EnsureEligibleAsync(command.MemberUserId, cancellationToken);
+        await EnsureNewAsync(command.MemberUserId, cancellationToken);
         var profileId = await eligibility.RequireProfileIdAsync(command.MemberUserId, cancellationToken);
         var preference = repository.Add(PartnerPreference.Create(command.MemberUserId, profileId, await unitOfWork.NextPreferenceNumberAsync(cancellationToken), name.TrimToNull(), description.TrimToNull()));
         Announce(preference, command.Actor);
@@ -24,6 +23,12 @@ public sealed class PreferenceCreator(IPartnerPreferenceRepository repository, I
         var existing = await repository.FindByOwnerAsync(command.MemberUserId, cancellationToken);
         existing?.EnsureRevision(command.ExpectedRevision);
         return existing ?? await CreateAsync(command, null, null, cancellationToken);
+    }
+
+    private async Task EnsureNewAsync(Guid memberUserId, CancellationToken cancellationToken)
+    {
+        if (await repository.FindByOwnerAsync(memberUserId, cancellationToken) is not null) throw PreferenceErrors.AlreadyExists();
+        await eligibility.EnsureEligibleAsync(memberUserId, cancellationToken);
     }
 
     private void Announce(PartnerPreference preference, PreferenceActor actor)

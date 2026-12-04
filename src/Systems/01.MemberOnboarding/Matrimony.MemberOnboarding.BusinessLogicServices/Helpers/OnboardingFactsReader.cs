@@ -19,7 +19,7 @@ public sealed class OnboardingFactsReader(IMemberAccountService members, IProfil
 
     private async Task<RelatedOnboardingFacts> ReadRelatedAsync(Guid memberUserId, CancellationToken cancellationToken)
     {
-        var hasPreferences = await preferences.FindMineAsync(memberUserId, cancellationToken) is not null;
+        var hasPreferences = (await preferences.FindMineAsync(memberUserId, cancellationToken))?.Status == "Active";
         var placement = await placements.ReadAsync(memberUserId, cancellationToken);
         return new RelatedOnboardingFacts(hasPreferences, await consents.ListActiveConsentsAsync(memberUserId, cancellationToken), await tiers.HasPaidPlanAsync(memberUserId, cancellationToken), placement.TenantId, placement.BranchId);
     }

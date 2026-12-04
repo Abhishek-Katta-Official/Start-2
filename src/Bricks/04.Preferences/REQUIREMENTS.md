@@ -3,19 +3,21 @@
 **Brick:** 04.Preferences (Identity & Member)
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `preference`
-**MVP:** All preference groups with priority; hard filters feed Matching.
+**MVP:** One preference set per member with criteria, importance modes, versions and explicit activation; Matching uses only the active published version.
 **Last updated:** 2026-12-02
 
 ## 1. Purpose
 
-Capture what partner the member is looking for. Preferences set search defaults and drive the Matching Engine through priorities: Must Have (hard filter), Important and Preferred (scored).
+Capture what partner the member is looking for as criteria with an importance (Must have, Preferred, Acceptable, Excluded, For reference). Criteria are edited in a draft and published as immutable versions that Search and Matching consume; Profile owns the member's own biodata and Matching owns scoring.
 
 ## 2. Actors
 
 | Actor | Responsibility |
 |----|----|
-| Member | Sets own preferences |
-| Matchmaker | Records the family's preferences |
+| Member | Sets and activates own preferences |
+| Family delegate | Manages preferences with profile access |
+| Matchmaker | Edits negotiable criteria for assisted members |
+| Platform / bureau admin | Configures fields, limits and templates |
 
 ## 3. Portal usage
 
@@ -29,48 +31,63 @@ Capture what partner the member is looking for. Preferences set search defaults 
 
 | ID | Story | Priority |
 |----|----|----|
-| US-04-01 | As a member, I want to set age, height, location, education, career, income, religion, lifestyle and marital-status preferences so that I see relevant matches. | P0 |
-| US-04-02 | As a member, I want to mark each preference as Must Have, Important or Preferred so that matching respects what matters most. | P0 |
-| US-04-03 | As a member, I want to update my preferences at any time so that recommendations stay relevant. | P1 |
+| US-04-01 | As a member, I want to set partner criteria in every section and choose how important each one is so that matching respects what matters. | P0 |
+| US-04-02 | As a member, I want my changes saved as a draft and used only after I activate them so that half-finished edits never affect my matches. | P0 |
+| US-04-03 | As a member, I want to see versions and history and restore an earlier version so that I can undo changes. | P1 |
+| US-04-04 | As a matchmaker, I want to edit an assisted member's negotiable criteria without changing what they marked non-negotiable. | P1 |
+| US-04-05 | As an administrator, I want to configure labels, availability, modes and limits per platform, bureau and branch. | P1 |
 
 ## 5. Acceptance criteria
 
-**US-04-02 Preference priority**
+**PREF-14 Validation and conflicts**
 
-- **Given** a member marks Age 27-32 as Must Have **when** matching runs **then** no candidate outside 27-32 is recommended.
-- **Given** a member marks Location Hyderabad as Important **when** matching runs **then** candidates outside Hyderabad can appear but with a lower score.
+- **Given** age Must have 25-30 and age Excluded 27 **when** the member activates **then** activation is blocked.
+- **Given** minimum age 30 and maximum 24 **when** the member saves **then** the criterion is rejected.
+
+**PREF-16 Activation and expiry**
+
+- **Given** a member edits active preferences **when** matching runs **then** the published version is still used until activation.
+- **Given** the end date passed **when** matching runs before the expiry job **then** the set is not used.
+
+**PREF-18 Overrides**
+
+- **Given** a branch turns off AGE **when** it saves **then** the configuration is rejected.
 
 ## 6. Functional requirements
 
 | ID | Requirement |
 |----|----|
-| FR-04-01 | Ranges: age, height, income. |
-| FR-04-02 | Lists: countries, states, cities; education; occupation and industry; religion, community, caste, sub-caste; diet, smoking, drinking; marital status (Never Married, Divorced, Widowed, Separated, Any). |
-| FR-04-03 | Family and horoscope preferences (optional, tenant-configurable). |
-| FR-04-04 | Priority per preference: Must Have, Important, Preferred. |
-| FR-04-05 | Suggest defaults from the member's own profile. |
-| FR-04-06 | Raise an event when preferences change so recommendations refresh. |
+| FR-04-01 | 52 standard fields in 8 sections: basic, religion and community, education, career and income, location, lifestyle, family, horoscope (off by default). |
+| FR-04-02 | Each criterion has a mode, operator, values or range, weight (scored modes only), priority, negotiable flag and explicit No preference. |
+| FR-04-03 | Draft, Active, Paused, Expired and Archived; activation publishes an immutable version; restoring copies a version into the draft. |
+| FR-04-04 | Completion by section weights; optional sections never lower it. |
+| FR-04-05 | Field configuration per platform, tenant and branch with revision history; lower levels only narrow. |
+| FR-04-06 | Templates that add criteria to a draft without overwriting. |
+| FR-04-07 | Change audit per criterion; events through an outbox with field codes only. |
 
 ## 7. Business rules
 
 | ID | Rule |
 |----|----|
-| BR-04-01 | Store preferences relationally, not as one JSON document; JSONB only for controlled extension attributes. |
-| BR-04-02 | Values must come from master data. |
-| BR-04-03 | Must Have preferences exclude; Important and Preferred only change the score. |
+| BR-04-01 | A blank criterion never rejects candidates; missing candidate data follows the field's unknown-data policy. |
+| BR-04-02 | Contradictions (required and excluded, impossible must-haves, child without parent) block activation. |
+| BR-04-03 | Changes that exclude more candidates need explicit confirmation; staff cannot change non-negotiable criteria. |
+| BR-04-04 | Sensitive criteria (religion, community, caste, gotra) are private and need PREFERENCE.SENSITIVE.VIEW for staff. |
+| BR-04-05 | Search and Matching use only an active, in-effect published version. |
 
 ## 8. Domain model
 
-**Aggregate root:** MemberPreferences
+**Aggregate root:** PartnerPreference (PreferenceSet)
 
 | Entity | Table |
 |----|----|
-| MemberPreferences | preference.member_preferences |
-| AgePreference | preference.age_preferences |
-| LocationPreference | preference.location_preferences |
-| EducationPreference, CareerPreference, IncomePreference | preference.education_preferences, preference.career_preferences, preference.income_preferences |
-| LifestylePreference, FamilyPreference | preference.lifestyle_preferences, preference.family_preferences |
-| ReligiousPreference, HoroscopePreference | preference.religious_preferences, preference.horoscope_preferences |
+| PartnerPreference | preference.PartnerPreferences |
+| PreferenceVersion | preference.PreferenceVersions |
+| PreferenceChangeAudit | preference.PreferenceChangeAudits |
+| PreferenceFieldSetting | preference.PreferenceFieldSettings |
+| PreferenceConfigurationRevision | preference.PreferenceConfigurationRevisions |
+| PreferenceTemplate | preference.PreferenceTemplates |
+| PreferenceOutboxMessage | preference.PreferenceOutboxMessages |
 
 ## 9. Domain events
 
