@@ -1,6 +1,6 @@
-import { preferencesApi, profilesApi } from '@matrimony/api-client';
-import { ActionRow, Notice, PreferenceManagementPanel, ProfileManagementPanel, SegmentedTabs, describeError } from '@matrimony/ui';
-import { editorTabNames, preferenceManagementTab, profileManagementTab } from '../../constants/editorTabNames';
+import { preferencesApi, profilesApi, searchApi } from '@matrimony/api-client';
+import { ActionRow, CandidateSearchPanel, Notice, PreferenceManagementPanel, ProfileManagementPanel, SegmentedTabs, describeError } from '@matrimony/ui';
+import { candidateSearchTab, editorTabNames, preferenceManagementTab, profileManagementTab } from '../../constants/editorTabNames';
 import { editorTabs } from '../../constants/editorTabs';
 import { describeSaveState } from '../../helpers/describeSaveState';
 import { listEditedKeys } from '../../helpers/listEditedKeys';
@@ -18,6 +18,8 @@ export function EditorBody({ userId, editor, history, actions }: EditorBodyProps
         <ProfileManagementPanel api={profilesApi.forMember(userId)} cacheKey={userId} canRestoreArchived />
       ) : editor.tab === preferenceManagementTab ? (
         <PreferenceManagementPanel api={preferencesApi.forMember(userId)} cacheKey={userId} />
+      ) : editor.tab === candidateSearchTab ? (
+        <CandidateSearchPanel api={searchApi.forMember(userId)} cacheKey={`member-${userId}`} />
       ) : (
         <>
           <MemberEditorForm

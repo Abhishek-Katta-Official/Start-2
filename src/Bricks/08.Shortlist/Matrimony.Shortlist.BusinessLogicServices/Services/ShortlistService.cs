@@ -7,7 +7,7 @@ using Matrimony.Shortlist.DTOs.Responses;
 
 namespace Matrimony.Shortlist.BusinessLogicServices.Services;
 
-public sealed class ShortlistService(IShortlistEntryRepository entries, ShortlistAdder adder, ShortlistReader reader) : IShortlistService
+public sealed class ShortlistService(IMemberShortlistRepository shortlists, IShortlistEntryRepository entries, ShortlistAdder adder, ShortlistReader reader) : IShortlistService
 {
     public Task<ShortlistResponse> ListAsync(Guid ownerUserId, CancellationToken cancellationToken) =>
         reader.ReadAsync(ownerUserId, cancellationToken);
@@ -20,7 +20,8 @@ public sealed class ShortlistService(IShortlistEntryRepository entries, Shortlis
 
     public async Task<ShortlistResponse> RemoveAsync(Guid ownerUserId, Guid candidateUserId, CancellationToken cancellationToken)
     {
-        if (await entries.FindAsync(ownerUserId, candidateUserId, cancellationToken) is { } entry)
+        if (await shortlists.FindDefaultAsync(ownerUserId, cancellationToken) is { } shortlist
+            && await entries.FindInShortlistAsync(shortlist.Id, candidateUserId, cancellationToken) is { } entry)
         {
             entries.Remove(entry);
             await entries.SaveChangesAsync(cancellationToken);

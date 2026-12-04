@@ -28,6 +28,6 @@ public static class PrivacySafetyEndpoints
         group.MapGet("/statistics", async (IAbuseReportService service, CancellationToken cancellationToken) =>
             Results.Ok(await service.CalculateStatisticsAsync(cancellationToken)));
 
-        return endpoints;
+        return endpoints.MapBlockEndpoints();
     }
 }

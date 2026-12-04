@@ -13,4 +13,6 @@ public sealed class PrivacySafetyDbContext(DbContextOptions<PrivacySafetyDbConte
     protected override string Schema => SchemaName;
 
     public DbSet<AbuseReport> AbuseReports => Set<AbuseReport>();
+
+    public DbSet<MemberBlock> MemberBlocks => Set<MemberBlock>();
 }

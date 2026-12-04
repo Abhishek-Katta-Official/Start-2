@@ -1,5 +1,5 @@
-using Matrimony.Search.Domain.Entities;
 using Matrimony.DataLayer;
+using Matrimony.Search.Domain.Entities;
 using Matrimony.SharedKernel;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,4 +13,12 @@ public sealed class SearchDbContext(DbContextOptions<SearchDbContext> options, I
     protected override string Schema => SchemaName;
 
     public DbSet<SavedSearch> SavedSearches => Set<SavedSearch>();
+
+    public DbSet<CandidateSearchDocument> CandidateSearchDocuments => Set<CandidateSearchDocument>();
+
+    public DbSet<SearchExecution> SearchExecutions => Set<SearchExecution>();
+
+    public DbSet<SearchFieldSetting> SearchFieldSettings => Set<SearchFieldSetting>();
+
+    public DbSet<SearchConfigurationRevision> SearchConfigurationRevisions => Set<SearchConfigurationRevision>();
 }

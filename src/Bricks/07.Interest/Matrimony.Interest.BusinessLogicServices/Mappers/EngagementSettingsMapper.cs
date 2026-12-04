@@ -1,10 +1,21 @@
-using Matrimony.Interest.Domain.Entities;
+using Matrimony.Interest.Domain.Values;
+using Matrimony.Interest.DTOs.Requests;
 using Matrimony.Interest.DTOs.Responses;
 
 namespace Matrimony.Interest.BusinessLogicServices.Mappers;
 
 public static class EngagementSettingsMapper
 {
-    public static EngagementSettingsResponse MapToResponse(this EngagementSettings settings) =>
-        new(settings.InterestExpiryDays, settings.CoolingOffDays, settings.FreeDailyInterestLimit, settings.PaidDailyInterestLimit, settings.UpdatedOn);
+    public static EngagementSettingsResponse MapToEngagementSettings(this InterestPolicySettings settings, DateTimeOffset? updatedOn) =>
+        new(settings.ExpirationDays, settings.ReinterestCooldownDays, settings.FreeDailyRequests, settings.PaidDailyRequests, updatedOn);
+
+    public static InterestPolicySettings MapToSettings(this EngagementSettingsRequest request, InterestPolicySettings current) =>
+        current with
+        {
+            ExpirationDays = request.InterestExpiryDays,
+            ReinterestCooldownDays = request.CoolingOffDays,
+            FreeDailyRequests = request.FreeDailyInterestLimit,
+            PaidDailyRequests = request.PaidDailyInterestLimit,
+            ReminderDaysBeforeExpiry = Math.Min(current.ReminderDaysBeforeExpiry, Math.Max(request.InterestExpiryDays - 1, 0)),
+        };
 }

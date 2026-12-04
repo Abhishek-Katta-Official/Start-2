@@ -23,6 +23,16 @@ public static class BusinessRuleStatusCodes
         ["preferences.already_exists"] = StatusCodes.Status409Conflict,
         ["preferences.concurrent_change"] = StatusCodes.Status409Conflict,
         ["preferences.conflict"] = StatusCodes.Status409Conflict,
+        ["interest.not_found"] = StatusCodes.Status404NotFound,
+        ["interest.connection_not_found"] = StatusCodes.Status404NotFound,
+        ["interest.policy_not_found"] = StatusCodes.Status404NotFound,
+        ["interest.forbidden"] = StatusCodes.Status403Forbidden,
+        ["interest.not_authorized"] = StatusCodes.Status403Forbidden,
+        ["interest.concurrency_conflict"] = StatusCodes.Status409Conflict,
+        ["interest.already_accepted"] = StatusCodes.Status409Conflict,
+        ["search.forbidden"] = StatusCodes.Status403Forbidden,
+        ["search.saved_not_found"] = StatusCodes.Status404NotFound,
+        ["search.history_not_found"] = StatusCodes.Status404NotFound,
     };
 
     public static int For(string code) => StatusByCode.GetValueOrDefault(code, StatusCodes.Status400BadRequest);

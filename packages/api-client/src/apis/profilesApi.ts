@@ -18,7 +18,6 @@ export const profilesApi = {
   saveSection: (section: ProfileSectionKey, body: object): Promise<MyProfile> => mine.saveSection(section, body),
   submit: () => mine.submit(),
   view: (profileId: string) => requestJson<ProfileView>(apiUrl(`profiles/${profileId}/view`)),
-  search: (body: ProfileSearchRequest) => requestJson<ProfileSearchResponse>(apiUrl('profiles/search'), { method: 'POST', body: JSON.stringify(body) }),
   searchAsStaff: (body: ProfileSearchRequest) =>
     requestJson<ProfileSearchResponse>(apiUrl('profiles/staff-search'), { method: 'POST', body: JSON.stringify(body) }),
   listAll: () => requestJson<ProfileCard[]>(apiUrl('profiles')),

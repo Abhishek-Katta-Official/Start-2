@@ -34,6 +34,16 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md) and [Phase 3](../../..
 
 Weights, the horoscope switch and the daily limit live in `MatchScoringSettings` and are edited in the Metadata Portal. Recommendations are rebuilt nightly at 02:00 UTC (`DailyRecalculationSchedule` through `IBackgroundJobScheduler`), on read when the member's profile, preferences or the weights changed since today's run, and after every override.
 
+## Criterion evaluator (algorithm 1.0.0)
+
+`Domain/Evaluation` implements the detailed specification (see [docs/gaps/matching-brick.md](../../../docs/gaps/matching-brick.md)). `MatchPairEvaluator` evaluates both directions with each member's published criteria (`MatchPreferenceSnapshot.Criteria`), then combines them:
+
+- **Per criterion:** `CriterionEvaluatorRegistry` picks the approved evaluator for the field (`MatchingAlgorithmCatalogue.Initial`) and returns one of eight outcomes with a reason code. Unknown and undisclosed values follow the criterion's `MatchUnknownPolicy`.
+- **Per direction:** the weighted score of Preferred criteria, coverage, eligibility from Must Have and Excluded criteria (separate from the score), status, and the preference, profile and algorithm versions.
+- **Mutual:** the geometric mean of both scores, only when both directions are Completed and both are eligible.
+
+Recommendations still use the dimension scorer below until MAT-23.
+
 ## Projects
 
 | Project | Contains | References |

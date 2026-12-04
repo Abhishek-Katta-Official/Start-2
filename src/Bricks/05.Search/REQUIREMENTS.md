@@ -3,63 +3,84 @@
 **Brick:** 05.Search (Discovery & Matching)
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `search`
-**MVP:** Basic and advanced search, filters, sorting, pagination, saved searches on SQL Server.
-**Last updated:** 2026-12-02
+**MVP:** Basic, advanced, preference and combined search over a SQL Server candidate projection, with configurable filters, block and discoverability rules, tenant scope, compatibility scores, saved searches, history and daily alerts.
+**Last updated:** 2026-12-04
 
 ## 1. Purpose
 
-Let a member (or matchmaker) explicitly ask "find profiles that satisfy these filters". Search is not Matching: Matching asks "which profiles are most compatible?".
+Let a member, family delegate or matchmaker explicitly ask "find profiles that satisfy these filters". Search is not Matching: Matching asks "which profiles are most compatible?" and Search only borrows its score. Search never reads another brick's tables; it keeps its own candidate projection refreshed from Profile and Member events.
 
 ## 2. Actors
 
 | Actor | Responsibility |
 |----|----|
-| Guest | Limited preview |
-| Member / Premium Member | Search and saved searches within plan limits |
-| Matchmaker | Searches the tenant database including hidden fields |
+| Member | Searches with filters, preferences or both; saves searches and alerts |
+| Family delegate | Searches for a member they manage (profile access) |
+| Matchmaker | Searches for assisted members inside their branch scope |
+| Bureau staff | Searches the whole bureau database including staff-only filters |
+| Platform / bureau admin | Configures filters per platform, bureau and branch and watches the index |
 
 ## 3. Portal usage
 
 | Portal | Usage |
 |----|----|
-| Public Portal | Search, filters, saved searches |
-| Data Entry Portal | Matchmaker database search |
-| Metadata Portal | Available filters per plan and guest visibility |
+| Public Portal | Search with Search, Saved and History tabs |
+| Data Entry Portal | Search for member tab in the member editor |
+| Metadata Portal | Search filters: overrides, revisions, index health and rebuild |
 
 ## 4. User stories
 
 | ID | Story | Priority |
 |----|----|----|
-| US-05-01 | As a member, I want to filter by age, community, location, education and income so that I find suitable profiles. | P0 |
-| US-05-02 | As a member, I want to save a search and get alerts for new results so that I don't repeat it. | P2 |
-| US-05-03 | As a matchmaker, I want to search all clients of my bureau so that I can shortlist candidates for families. | P1 |
-| US-05-04 | As a guest, I want to browse a limited preview so that I can decide to register. | P2 |
+| US-05-01 | As a member, I want to filter by age, religion, location, education, career, lifestyle and family so that I find suitable profiles. | P0 |
+| US-05-02 | As a member, I want to search with my active partner preferences, alone or with my own filters, so that results fit what I asked for. | P0 |
+| US-05-03 | As a member, I want blocked people, hidden and suspended members never to appear so that I feel safe. | P0 |
+| US-05-04 | As a member, I want to save a search and get alerts for new results so that I don't repeat it. | P1 |
+| US-05-05 | As a matchmaker, I want to search for an assisted member and across my bureau so that I can shortlist candidates for families. | P1 |
+| US-05-06 | As an administrator, I want to rename, hide, disable and narrow filters per bureau and branch so that each bureau searches its own way. | P1 |
 
 ## 5. Acceptance criteria
 
-**US-05-01 Filtered search**
+**SR-001 Filtered search**
 
-- **Given** a member applies filters **when** results load **then** only Published, Active, non-blocked profiles matching every filter are shown, sorted and paged.
-- **Given** a Free member uses an advanced filter **when** they apply it **then** they are asked to upgrade (ADVANCED_SEARCH feature gate).
+- **Given** a member applies filters **when** results load **then** only Published profiles of active members matching every filter (any value within a filter) are shown, sorted and paged.
+- **Given** a Free member uses an advanced filter **when** they search **then** search.upgrade_required is returned (ADVANCED_SEARCH feature gate).
+
+**SR-010 Preference search**
+
+- **Given** a member has no active preferences **when** they search by preferences **then** search.preference_not_active is returned.
+- **Given** preference age 25-30 and manual age 35-40 **when** a combined search runs **then** search.contradictory_filters is returned.
+
+**SR-020 Privacy**
+
+- **Given** A blocked B **when** either of them searches **then** the other is never returned.
+- **Given** a member's own profile is not published **when** they search **then** search.profile_not_published is returned.
+
+**SR-030 Configuration**
+
+- **Given** a branch switches on a filter its bureau turned off **when** it saves **then** search.configuration_rejected is returned.
 
 ## 6. Functional requirements
 
 | ID | Requirement |
 |----|----|
-| FR-05-01 | Basic search (gender, age, religion, location) and advanced search (all profile attributes). |
-| FR-05-02 | Sort by relevance, newest, last active; stable paging. |
-| FR-05-03 | Search by MemberCode. |
-| FR-05-04 | Saved searches with optional alerts; search history. |
-| FR-05-05 | Matchmaker tenant-wide search including members hidden from public search. |
-| FR-05-06 | Start on SQL Server (indexes, full-text search); add a search projection and OpenSearch only when scale requires it. |
+| FR-05-01 | Modes Basic, Advanced, Preference and Combined; 35 catalogue fields in 9 sections with operators Equals, NotEquals, Between, GreaterThan, LessThan, In, NotIn, Contains, Exists and NotExists. |
+| FR-05-02 | AND across filters, OR within one filter; each filter can include profiles that left the field empty. |
+| FR-05-03 | Preference mode builds filters from the active published preference version (must-haves and exclusions) and reports criteria it could not use. |
+| FR-05-04 | Sorts: recently updated, recently joined, age, height, compatibility (Matching score). Pages of 20 (max 50) within the first 1,000 results. |
+| FR-05-05 | Saved searches (max 20 open) with pause, resume, archive, run, and daily or weekly in-app new-match alerts. |
+| FR-05-06 | Search history for 90 days, removable by the member; sensitive filters redacted for staff without SEARCH.AUDIT.VIEW. |
+| FR-05-07 | Filter overrides per platform, bureau and branch with revisions; lower levels only narrow. |
+| FR-05-08 | Candidate projection refreshed from profile and member events, rebuilt at startup and reconciled nightly; health and rebuild endpoints. |
 
 ## 7. Business rules
 
 | ID | Rule |
 |----|----|
-| BR-05-01 | Results exclude blocked, paused, married, suspended, draft and unapproved profiles. |
-| BR-05-02 | Results respect privacy settings and plan feature gates. |
-| BR-05-03 | Guests see blurred photos and no contact details. |
+| BR-05-01 | Results exclude the searching member, blocks in both directions, unpublished profiles and inactive, suspended, closing, closed or merged members; status is re-checked when results are returned. |
+| BR-05-02 | Members search only discoverable candidates; staff search inside their staff scope and may use staff-only filters. |
+| BR-05-03 | Sensitive filters (religion, community, caste, income) never offer suggestion lists; caste, income and horoscope are off until the platform enables them. |
+| BR-05-04 | Cards never carry contact details. |
 
 ## 8. Domain model
 
@@ -67,23 +88,25 @@ Let a member (or matchmaker) explicitly ask "find profiles that satisfy these fi
 
 | Entity | Table |
 |----|----|
-| SavedSearch | search.saved_searches |
-| SearchHistory | search.search_history |
-| MemberSearchPreference | search.member_search_preferences |
+| CandidateSearchDocument | search.CandidateSearchDocuments |
+| SavedSearch | search.SavedSearches |
+| SearchExecution | search.SearchExecutions |
+| SearchFieldSetting | search.SearchFieldSettings |
+| SearchConfigurationRevision | search.SearchConfigurationRevisions |
 
 ## 9. Domain events
 
 | Direction | Events |
 |----|----|
-| Publishes | SavedSearchMatched |
-| Consumes | ProfilePublished, MemberStatusChanged, MemberBlocked |
+| Publishes | search.new_matches notification |
+| Consumes | Profile events (IProfileEventSubscriber), Member events (IMemberEventSubscriber) |
 
 ## 10. Non-functional requirements
 
 | ID | Requirement |
 |----|----|
-| NFR-05-01 | Search P95 under 1 s. |
-| NFR-05-02 | Indexes on gender, date of birth, tenant, status and location. |
+| NFR-05-01 | Search P95 under 1 s; 5 s timeout returns search.timeout. |
+| NFR-05-02 | Indexes on discoverability, update time, tenant and branch. |
 | NFR-05-03 | Availability 99.9% or better. |
 | NFR-05-04 | API P95 under 500 ms for normal operations; search P95 under 1 s. |
 | NFR-05-05 | Encryption in transit and at rest. |
@@ -102,8 +125,8 @@ Let a member (or matchmaker) explicitly ask "find profiles that satisfy these fi
 
 ## 12. Open questions
 
-- [ ] Which filters are free versus paid?
-- [ ] When should OpenSearch be introduced (profile count threshold)?
+- [ ] When should OpenSearch replace the SQL Server projection (profile count threshold)?
+- [ ] Should alerts also go by email or push, and should immediate alerts exist?
 
 ## 13. Sources
 

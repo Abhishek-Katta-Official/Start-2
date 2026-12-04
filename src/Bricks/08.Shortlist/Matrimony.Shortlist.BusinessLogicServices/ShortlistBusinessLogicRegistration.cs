@@ -12,9 +12,16 @@ public static class ShortlistBusinessLogicRegistration
     {
         services.TryAddSingleton(TimeProvider.System);
         return services
+            .AddScoped<DefaultShortlistProvider>()
+            .AddScoped<ShortlistCapacityGuard>()
             .AddScoped<ShortlistAdder>()
             .AddScoped<ShortlistReader>()
+            .AddScoped<ShortlistSummaryReader>()
+            .AddScoped<ShortlistItemReader>()
+            .AddScoped<ShortlistItemAdder>()
             .AddScoped<IShortlistService, ShortlistService>()
+            .AddScoped<IMemberShortlistService, MemberShortlistService>()
+            .AddScoped<IShortlistItemService, ShortlistItemService>()
             .AddScoped<IShortlistSettingsService, ShortlistSettingsService>();
     }
 }

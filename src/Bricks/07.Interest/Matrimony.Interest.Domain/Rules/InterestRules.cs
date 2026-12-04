@@ -1,36 +1,25 @@
-using Matrimony.Interest.Domain.Enums;
+using Matrimony.Interest.Domain.Values;
 using Matrimony.SharedKernel;
-using Matrimony.SharedKernel.Extensions;
 
 namespace Matrimony.Interest.Domain.Rules;
 
 public static class InterestRules
 {
-    public const int MessageMaxLength = 500;
-
     public static Guid EnsureDifferentMembers(Guid senderUserId, Guid receiverUserId) =>
         senderUserId != receiverUserId
             ? receiverUserId
-            : throw new BusinessRuleException("interest.to_self", "You can't send an interest to yourself.");
+            : throw new BusinessRuleException("interest.self_request", "You can't send an interest to yourself.");
 
-    public static string? NormalizeMessage(string? message) =>
-        message.TrimToNull() is { Length: > MessageMaxLength }
-            ? throw new BusinessRuleException("interest.message_too_long", $"The message can be at most {MessageMaxLength} characters.")
-            : message.TrimToNull();
-
-    public static void EnsureParticipant(Guid expectedUserId, Guid actingUserId, string action)
+    public static void EnsureActsFor(Guid expectedMemberUserId, InterestActor? actor, string role)
     {
-        if (expectedUserId != actingUserId)
-        {
-            throw new BusinessRuleException("interest.not_participant", $"Only the {action} of this interest can do that.");
-        }
+        if (actor is not null && actor.Source != Enums.InterestSource.Admin && actor.MemberUserId != expectedMemberUserId) throw InterestErrors.NotAuthorized(role);
     }
 
-    public static void EnsureAwaitingReply(InterestRequestStatus status, DateTimeOffset expiresOn, DateTimeOffset now)
+    public static void EnsureNotExpired(DateTimeOffset expiresOn, DateTimeOffset now)
     {
-        if (status != InterestRequestStatus.Sent || expiresOn <= now)
-        {
-            throw new BusinessRuleException("interest.not_awaiting_reply", "This interest is no longer waiting for a reply.");
-        }
+        if (expiresOn <= now) throw InterestErrors.Expired();
     }
+
+    public static string EnsureReason(string? reason) =>
+        string.IsNullOrWhiteSpace(reason) ? throw new BusinessRuleException("interest.reason_required", "Give a reason for this action.") : reason.Trim();
 }

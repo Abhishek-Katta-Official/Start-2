@@ -3,6 +3,7 @@ using Matrimony.Profile.BusinessLogicServices.Interfaces;
 using Matrimony.Profile.BusinessLogicServices.Services;
 using Matrimony.SharedKernel.Matching;
 using Matrimony.SharedKernel.Profiles;
+using Matrimony.SharedKernel.Search;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -30,6 +31,7 @@ public static class ProfileBusinessLogicRegistration
             .AddScoped<IProfileConfigurationService, ProfileConfigurationService>()
             .AddScoped<IProfileViewService, ProfileViewService>()
             .AddScoped<IMatchProfileSource, ProfileMatchSource>()
+            .AddScoped<ISearchCandidateSource, ProfileSearchCandidateSource>()
             .AddScoped<IProfileReferenceReader, ProfileReferenceReader>()
             .AddScoped<IProfileEventSubscriber, ProfileNotificationSubscriber>()
             .AddScoped<ProfileOutboxDispatcher>()
@@ -37,7 +39,7 @@ public static class ProfileBusinessLogicRegistration
 
     private static IServiceCollection AddProfileHelpers(this IServiceCollection services) =>
         services
-            .AddScoped<ProfileSearchAccessGuard>().AddScoped<ProfileClock>().AddScoped<ProfileFieldConfigurationResolver>().AddScoped<ProfileEventWriter>()
+            .AddScoped<ProfileClock>().AddScoped<ProfileFieldConfigurationResolver>().AddScoped<ProfileEventWriter>()
             .AddScoped<ProfileVersionRecorder>().AddScoped<ProfileMetricsRefresher>().AddScoped<ProfileChangeCommitter>().AddScoped<ProfileCreator>()
             .AddScoped<ProfileLoader>().AddScoped<ProfileEditRecorder>().AddScoped<ProfileResponseBuilder>().AddScoped<ProfileSectionEditor>()
             .AddScoped<ProfileLifecycleRunner>().AddScoped<ProfileRegistrar>().AddScoped<ProfileFileStore>().AddScoped<StaffScopeGuard>()

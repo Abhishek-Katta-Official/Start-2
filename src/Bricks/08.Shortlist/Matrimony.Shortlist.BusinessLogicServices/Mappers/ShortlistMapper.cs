@@ -24,12 +24,12 @@ public static class ShortlistMapper
 
     public static ShortlistResponse MapToShortlist(this IReadOnlyList<ShortlistEntry> entries, IReadOnlyDictionary<Guid, MatchProfileSnapshot> people, int limit, bool hasPaidPlan) =>
         new(
-            entries.Where(entry => people.ContainsKey(entry.CandidateUserId)).Select(entry => entry.MapToResponse(people[entry.CandidateUserId])).ToList(),
+            entries.Where(entry => people.ContainsKey(entry.CandidateUserId)).OrderByDescending(entry => entry.CreatedOn).Select(entry => entry.MapToResponse(people[entry.CandidateUserId])).ToList(),
             limit,
             hasPaidPlan);
 
     public static ShortlistSettingsResponse MapToResponse(this ShortlistSettings settings) =>
-        new(settings.FreeLimit, settings.PaidLimit, settings.UpdatedOn);
+        new(settings.FreeLimit, settings.PaidLimit, settings.UpdatedOn, settings.MaxShortlists);
 
     public static ShortlistEntryStatisticsResponse MapToStatisticsResponse(this IReadOnlyList<ShortlistEntry> entries)
     {

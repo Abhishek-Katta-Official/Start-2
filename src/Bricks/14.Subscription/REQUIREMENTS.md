@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `commerce`
 **MVP:** Free, Basic, Premium plans with plan features and feature gates. Elite, Luxury, Ultra Luxury, add-ons and coupons in V1.
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-04
 
 ## 1. Purpose
 

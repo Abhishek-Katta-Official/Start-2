@@ -1,5 +1,9 @@
+import type { InterestAction } from './InterestAction';
+import type { InterestStatus } from './InterestStatus';
+
 export interface Interest {
   id: string;
+  interestNumber: string;
   direction: 'Received' | 'Sent';
   otherUserId: string;
   otherDisplayName: string;
@@ -9,9 +13,13 @@ export interface Interest {
   otherReligion: string | null;
   otherOccupation: string | null;
   message: string | null;
-  status: 'Sent' | 'Accepted' | 'Declined' | 'Withdrawn' | 'Expired';
+  status: InterestStatus;
+  source: 'Self' | 'Family' | 'Matchmaker' | 'Admin';
   sentOn: string;
   expiresOn: string;
   respondedOn: string | null;
+  closedOn: string | null;
   isSentOnBehalf: boolean;
+  connectionId: string | null;
+  availableActions: InterestAction[];
 }

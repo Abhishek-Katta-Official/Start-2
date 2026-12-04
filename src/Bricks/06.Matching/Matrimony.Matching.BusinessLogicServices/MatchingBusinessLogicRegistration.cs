@@ -1,6 +1,7 @@
 using Matrimony.Matching.BusinessLogicServices.Helpers;
 using Matrimony.Matching.BusinessLogicServices.Interfaces;
 using Matrimony.Matching.BusinessLogicServices.Services;
+using Matrimony.SharedKernel.Matching;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -19,7 +20,8 @@ public static class MatchingBusinessLogicRegistration
             .AddScoped<IMatchRecalculationService, MatchRecalculationService>()
             .AddScoped<IMatchRecommendationService, MatchRecommendationService>()
             .AddScoped<IMatchOverrideService, MatchOverrideService>()
-            .AddScoped<IMatchScoringSettingsService, MatchScoringSettingsService>();
+            .AddScoped<IMatchScoringSettingsService, MatchScoringSettingsService>()
+            .AddScoped<IMatchScoreReader, MatchScoreReader>();
     }
 
     public static IServiceCollection AddMatchingDailyRecalculation(this IServiceCollection services) =>

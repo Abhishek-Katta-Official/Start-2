@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `notification`
 **MVP:** In-app, email and SMS for OTP, interests, approvals and payments. WhatsApp and push in V1.
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-04
 
 ## 1. Purpose
 

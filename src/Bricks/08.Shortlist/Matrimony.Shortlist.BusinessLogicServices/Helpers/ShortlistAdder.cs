@@ -1,36 +1,32 @@
-using Matrimony.SharedKernel;
-using Matrimony.SharedKernel.Matching;
 using Matrimony.Shortlist.Domain.Entities;
 using Matrimony.Shortlist.Domain.Repositories;
-using Matrimony.Shortlist.Domain.Rules;
+using Matrimony.Shortlist.Domain.Values;
 using Matrimony.Shortlist.DTOs.Requests;
 
 namespace Matrimony.Shortlist.BusinessLogicServices.Helpers;
 
 public sealed class ShortlistAdder(
     IShortlistEntryRepository entries,
-    IShortlistSettingsRepository settings,
-    IMatchProfileSource profiles,
-    IMembershipTierReader tiers,
+    DefaultShortlistProvider defaults,
+    ShortlistCapacityGuard capacity,
     TimeProvider timeProvider)
 {
     public async Task AddOrUpdateNoteAsync(Guid ownerUserId, Guid actorUserId, ShortlistEntryRequest request, CancellationToken cancellationToken)
     {
-        var existing = await entries.FindAsync(ownerUserId, request.CandidateUserId, cancellationToken);
+        var shortlist = await defaults.EnsureAsync(ownerUserId, actorUserId, cancellationToken);
+        var existing = await entries.FindInShortlistAsync(shortlist.Id, request.CandidateUserId, cancellationToken);
+        existing?.ChangeNote(request.Note);
         if (existing is null)
         {
-            await AddNewAsync(ownerUserId, actorUserId, request, cancellationToken);
+            await AddNewAsync(shortlist, actorUserId, new ShortlistEntryDraft(request.CandidateUserId, request.Note), cancellationToken);
         }
-        existing?.ChangeNote(request.Note);
         await entries.SaveChangesAsync(cancellationToken);
     }
 
-    private async Task AddNewAsync(Guid ownerUserId, Guid actorUserId, ShortlistEntryRequest request, CancellationToken cancellationToken)
+    private async Task AddNewAsync(MemberShortlist shortlist, Guid actorUserId, ShortlistEntryDraft draft, CancellationToken cancellationToken)
     {
-        await profiles.EnsurePublishedAsync(request.CandidateUserId, cancellationToken);
-        var hasPaidPlan = await tiers.HasPaidPlanAsync(ownerUserId, cancellationToken);
-        var limit = (await settings.ReadCurrentAsync(cancellationToken)).LimitFor(hasPaidPlan);
-        ShortlistRules.EnsureWithinLimit(await entries.CountForOwnerAsync(ownerUserId, cancellationToken), limit, hasPaidPlan);
-        entries.Add(ShortlistEntry.Create(ownerUserId, request.CandidateUserId, request.Note, actorUserId, timeProvider.GetUtcNow()));
+        await capacity.EnsureCanAddAsync(shortlist, draft.CandidateUserId, cancellationToken);
+        entries.Add(ShortlistEntry.Create(shortlist, draft, actorUserId, await entries.CountInShortlistAsync(shortlist.Id, cancellationToken), timeProvider.GetUtcNow()));
+        shortlist.Touch(timeProvider.GetUtcNow());
     }
 }

@@ -1,4 +1,5 @@
 using Matrimony.Shortlist.Domain.Entities;
+using Matrimony.Shortlist.Domain.Enums;
 using Matrimony.Shortlist.Domain.Rules;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -11,7 +12,14 @@ public sealed class ShortlistEntryConfiguration : IEntityTypeConfiguration<Short
     {
         builder.ToTable("ShortlistEntries");
         builder.Property(entry => entry.Note).HasMaxLength(ShortlistRules.NoteMaxLength);
+        builder.Property(entry => entry.Source).HasConversion<string>().HasMaxLength(20);
+        builder.Property(entry => entry.Priority).HasConversion<string>().HasMaxLength(20);
+        builder.Property(entry => entry.ReviewStatus).HasConversion<string>().HasMaxLength(30);
         builder.Ignore(entry => entry.IsAddedOnBehalf);
+        builder.HasOne<MemberShortlist>().WithMany().HasForeignKey(entry => entry.ShortlistId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(entry => new { entry.ShortlistId, entry.CandidateUserId }).IsUnique().HasFilter("[IsDeleted] = 0");
+        builder.HasIndex(entry => new { entry.ShortlistId, entry.DisplayOrder });
         builder.HasIndex(entry => new { entry.OwnerUserId, entry.CandidateUserId });
+        builder.HasIndex(entry => entry.CandidateUserId);
     }
 }

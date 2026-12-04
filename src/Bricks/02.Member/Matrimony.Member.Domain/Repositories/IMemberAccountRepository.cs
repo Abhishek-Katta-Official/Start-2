@@ -19,6 +19,8 @@ public interface IMemberAccountRepository
 
     Task<IReadOnlyList<MemberAccount>> ListByIdsAsync(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<MemberAccount>> ListByUsersAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<MemberAccount>> ListByMatchmakerAsync(Guid matchmakerId, CancellationToken cancellationToken);
 
     Task<MemberSearchResult> SearchAsync(MemberSearchCriteria criteria, CancellationToken cancellationToken);

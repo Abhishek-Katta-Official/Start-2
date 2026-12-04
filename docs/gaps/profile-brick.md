@@ -35,7 +35,7 @@ Last reviewed: 2026-12-02.
 | 8 | Tenant-configurable completion weights and "approval required" policy (approval is always required today) | PRF-33 |
 | 9 | Configuration versions, effective dates, publish and member form preview; overrides apply immediately | PRF-34 |
 | 10 | Matches-only and on-request photo visibility (treated as hidden), per-field member privacy choices | PRF-35 |
-| 11 | Search, Matching and Verification subscribers for profile events; verification signals in quality | PRF-36 |
+| 11 | Matching and Verification subscribers for profile events; verification signals in quality (the Search subscriber is built) | PRF-36 |
 | 12 | Lookup IDs from master data (marital status, education level, religion → community hierarchy, locations); values are stored as text | PRF-37 |
 | 13 | Automated API integration tests in CI; logging of sensitive-field reads | PRF-38 |
 | 14 | Wizard and Data Entry editor read the effective configuration for labels, hidden fields and required markers | PRF-39 |

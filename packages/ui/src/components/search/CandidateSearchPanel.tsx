@@ -1,0 +1,35 @@
+import { ActivityIndicator } from 'react-native';
+import { colors } from '@matrimony/config';
+import { useCandidateSearch } from '../../hooks/useCandidateSearch';
+import type { CandidateSearchPanelProps } from '../../types/CandidateSearchPanelProps';
+import { ChangeError } from '../members/ChangeError';
+import { SegmentedTabs } from '../SegmentedTabs';
+import { SavedSearchList } from './SavedSearchList';
+import { SaveSearchForm } from './SaveSearchForm';
+import { SearchFilterForm } from './SearchFilterForm';
+import { SearchHistoryList } from './SearchHistoryList';
+import { SearchResultList } from './SearchResultList';
+
+export function CandidateSearchPanel({ api, cacheKey, renderActions }: CandidateSearchPanelProps) {
+  const search = useCandidateSearch(api, cacheKey);
+  return search.filters.isPending ? (
+    <ActivityIndicator color={colors.primary} />
+  ) : (
+    <>
+      <ChangeError error={search.filters.error ? search.filters.error.message : null} />
+      <SegmentedTabs tabs={search.tabs} active={search.tab} onChange={search.setTab} />
+      <ChangeError error={search.execution.action.error ?? search.action.error} />
+      {search.tab === 'Search' ? (
+        <>
+          <SearchFilterForm search={search} />
+          <SearchResultList search={search} renderActions={renderActions} />
+          <SaveSearchForm onSave={search.save} />
+        </>
+      ) : search.tab === 'Saved' ? (
+        <SavedSearchList search={search} />
+      ) : (
+        <SearchHistoryList search={search} />
+      )}
+    </>
+  );
+}

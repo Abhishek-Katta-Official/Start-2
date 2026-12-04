@@ -1,26 +1,23 @@
 using Matrimony.Interest.Domain.Entities;
 using Matrimony.Interest.Domain.Enums;
 using Matrimony.Interest.DTOs.Responses;
-using Matrimony.Interest.Models.ValueObjects;
 using Matrimony.SharedKernel.Matching;
 
 namespace Matrimony.Interest.BusinessLogicServices.Mappers;
 
 public static class InterestMapper
 {
-    public const string Received = "Received";
+    public const string ProfileNotAvailable = "Profile not available";
 
-    public const string Sent = "Sent";
-
-    public static InterestResponse MapToResponse(this InterestRequest entity, Guid memberUserId, IReadOnlyDictionary<Guid, MatchProfileSnapshot> people)
+    public static InterestResponse MapToResponse(this InterestRequest entity, Guid viewerUserId, IReadOnlyDictionary<Guid, MatchProfileSnapshot> people, IReadOnlyList<string> actions)
     {
-        var otherUserId = entity.SenderUserId == memberUserId ? entity.ReceiverUserId : entity.SenderUserId;
-        var other = people.GetValueOrDefault(otherUserId);
+        var other = people.GetValueOrDefault(entity.OtherMember(viewerUserId));
         return new(
             entity.Id,
-            entity.SenderUserId == memberUserId ? Sent : Received,
-            otherUserId,
-            other?.DisplayName ?? "Profile not available",
+            entity.InterestNumber,
+            (entity.SenderUserId == viewerUserId ? InterestDirection.Sent : InterestDirection.Received).ToString(),
+            entity.OtherMember(viewerUserId),
+            other?.DisplayName ?? ProfileNotAvailable,
             other?.Initials ?? "?",
             other?.Age,
             other?.City,
@@ -28,26 +25,21 @@ public static class InterestMapper
             other?.Occupation,
             entity.Message,
             entity.Status.ToString(),
+            entity.Source.ToString(),
             entity.SentOn,
             entity.ExpiresOn,
             entity.RespondedOn,
-            entity.IsSentOnBehalf);
+            entity.ClosedOn,
+            entity.IsSentOnBehalf,
+            entity.ConnectionId,
+            actions);
     }
 
-    public static InterestInboxResponse MapToInbox(this IReadOnlyList<InterestRequest> entities, Guid memberUserId, IReadOnlyDictionary<Guid, MatchProfileSnapshot> people, int sentToday, int dailyLimit, bool hasPaidPlan) =>
-        new(
-            entities.Where(entity => entity.ReceiverUserId == memberUserId && entity.Status != InterestRequestStatus.Withdrawn).Select(entity => entity.MapToResponse(memberUserId, people)).ToList(),
-            entities.Where(entity => entity.SenderUserId == memberUserId).Select(entity => entity.MapToResponse(memberUserId, people)).ToList(),
-            sentToday,
-            dailyLimit,
-            hasPaidPlan);
+    public static InterestCaseResponse MapToCase(this InterestRequest entity) =>
+        new(entity.Id, entity.InterestNumber, entity.SenderUserId, entity.ReceiverUserId, entity.Status.ToString(), entity.Source.ToString(), entity.SentOn, entity.ExpiresOn, entity.ClosureReason, entity.PolicyVersion);
 
-    public static InterestRequestStatisticsResponse MapToStatisticsResponse(this IReadOnlyList<InterestRequest> entities)
-    {
-        var statistics = new InterestRequestStatistics(
-            entities.Count,
-            entities.Count(entity => entity.Status is InterestRequestStatus.Sent or InterestRequestStatus.Accepted),
-            entities.Count(entity => entity.Status is not (InterestRequestStatus.Sent or InterestRequestStatus.Accepted)));
-        return new(statistics.TotalCount, statistics.ActiveCount, statistics.ArchivedCount);
-    }
+    public static string? DescribeVisibleReply(this InterestRequest entity, Guid viewerUserId) =>
+        entity.Replies.FirstOrDefault(reply => reply.IsCurrent) is { } reply && (viewerUserId == entity.ReceiverUserId || reply.ReplyType == InterestReplyType.Accept)
+            ? reply.Message
+            : null;
 }

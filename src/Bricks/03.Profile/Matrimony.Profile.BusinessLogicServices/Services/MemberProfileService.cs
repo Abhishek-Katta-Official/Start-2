@@ -8,15 +8,9 @@ using Matrimony.Profile.DTOs.Responses;
 
 namespace Matrimony.Profile.BusinessLogicServices.Services;
 
-public sealed class MemberProfileService(IMemberProfileRepository repository, ProfileSearchAccessGuard searchGuard, ProfileClock clock) : IMemberProfileService
+public sealed class MemberProfileService(IMemberProfileRepository repository, ProfileClock clock) : IMemberProfileService
 {
     private static readonly IReadOnlyList<MemberProfileStatus> StaffSearchStatuses = Enum.GetValues<MemberProfileStatus>().Where(status => status != MemberProfileStatus.Archived).ToList();
-
-    public async Task<ProfileSearchResponse> SearchAsync(Guid userId, ProfileSearchRequest request, CancellationToken cancellationToken)
-    {
-        await searchGuard.EnsureCanSearchAsync(userId, request, cancellationToken);
-        return await RunSearchAsync(request, [MemberProfileStatus.Published], userId, cancellationToken);
-    }
 
     public Task<ProfileSearchResponse> SearchAsStaffAsync(ProfileSearchRequest request, CancellationToken cancellationToken) =>
         RunSearchAsync(request, StaffSearchStatuses, null, cancellationToken);

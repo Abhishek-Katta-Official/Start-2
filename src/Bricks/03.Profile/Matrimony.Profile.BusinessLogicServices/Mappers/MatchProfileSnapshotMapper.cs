@@ -29,5 +29,6 @@ public static class MatchProfileSnapshotMapper
             profile.Family.FamilyValues,
             profile.Lifestyle.HasHoroscopeOptIn,
             profile.Lifestyle.BirthStar,
-            profile.UpdatedOn ?? profile.CreatedOn);
+            profile.UpdatedOn ?? profile.CreatedOn,
+            profile.PublishedVersionNumber ?? profile.VersionNumber);
 }

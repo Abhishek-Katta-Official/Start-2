@@ -15,6 +15,18 @@ public static class RoleCatalogue
 
     private static readonly string[] Self = [SessionViewSelf, SessionRevokeSelf];
 
+    private static readonly string[] InterestAssistance =
+    [
+        "INTEREST.VIEW.SENT", "INTEREST.VIEW.RECEIVED", "INTEREST.VIEW.DETAIL", "INTEREST.HISTORY.VIEW", "INTEREST.CONNECTION.VIEW", "INTEREST.CONNECTION.CLOSE",
+        "INTEREST.MATCHMAKER.SEND", "INTEREST.MATCHMAKER.MANAGE"
+    ];
+
+    private static readonly string[] InterestSelf =
+    [
+        "INTEREST.VIEW.SENT", "INTEREST.VIEW.RECEIVED", "INTEREST.VIEW.DETAIL", "INTEREST.SEND", "INTEREST.ACCEPT", "INTEREST.DECLINE", "INTEREST.WITHDRAW",
+        "INTEREST.REQUEST_INFORMATION", "INTEREST.RESPOND_INFORMATION", "INTEREST.REMIND", "INTEREST.CONNECTION.VIEW", "INTEREST.CONNECTION.CLOSE", "INTEREST.HISTORY.VIEW"
+    ];
+
     private static readonly string[] MemberWork =
     [
         "MEMBER.PROFILE.VIEW", "MEMBER.PROFILE.UPDATE", "MEMBER.RECORD.REGISTER", "MEMBER.VIEW", "MEMBER.CREATE", "MEMBER.UPDATE", "MEMBER.ACTIVATE",
@@ -23,28 +35,32 @@ public static class RoleCatalogue
         "PROFILE.VIEW", "PROFILE.CREATE", "PROFILE.UPDATE", "PROFILE.PREVIEW", "PROFILE.HISTORY.VIEW", "PROFILE.MEDIA.VIEW", "PROFILE.MEDIA.UPLOAD", "PROFILE.MEDIA.DELETE", "PROFILE.DOCUMENT.UPLOAD",
         "ONBOARDING.CASE.VIEW", "ONBOARDING.CASE.MANAGE",
         "PREFERENCE.VIEW", "PREFERENCE.CREATE", "PREFERENCE.UPDATE", "PREFERENCE.ACTIVATE", "PREFERENCE.PAUSE", "PREFERENCE.HISTORY.VIEW", "PREFERENCE.TEMPLATE.VIEW",
-        "PREFERENCE.MATCHMAKER.VIEW", "PREFERENCE.MATCHMAKER.EDIT", "PREFERENCE.OVERRIDE.REQUEST"
+        "PREFERENCE.MATCHMAKER.VIEW", "PREFERENCE.MATCHMAKER.EDIT", "PREFERENCE.OVERRIDE.REQUEST",
+        "SEARCH.BASIC", "SEARCH.ADVANCED", "SEARCH.PREFERENCE", "SEARCH.VIEW_RESULTS", "SEARCH.SAVED.CREATE", "SEARCH.SAVED.VIEW", "SEARCH.SAVED.UPDATE", "SEARCH.SAVED.DELETE",
+        "SEARCH.HISTORY.VIEW", "SEARCH.ALERT.MANAGE", "SEARCH.MATCHMAKER.EXECUTE", "SEARCH.TENANT.EXECUTE"
     ];
 
     private static readonly string[] MemberSupervision =
     [
         "MEMBER.SUSPEND", "MEMBER.REACTIVATE", "MEMBER.INACTIVATE", "MEMBER.CLOSE", "MEMBER.USER.REVOKE", "MEMBER.BRANCH.TRANSFER", "MEMBER.TAG.MANAGE", "MEMBER.DELETE.REVIEW",
         "PROFILE.ARCHIVE", "PROFILE.RESTORE", "PROFILE.VERSION.RESTORE", "PROFILE.DOCUMENT.VIEW", "PROFILE.FIELD.SENSITIVE.VIEW", "ONBOARDING.CASE.OVERRIDE",
-        "PREFERENCE.ARCHIVE", "PREFERENCE.VERSION.RESTORE", "PREFERENCE.SENSITIVE.VIEW", "PREFERENCE.DELETE"
+        "PREFERENCE.ARCHIVE", "PREFERENCE.VERSION.RESTORE", "PREFERENCE.SENSITIVE.VIEW", "PREFERENCE.DELETE",
+        "SEARCH.HISTORY.DELETE", "SEARCH.AUDIT.VIEW", "SEARCH.CONFIG.VIEW",
+        "INTEREST.CANCEL", "INTEREST.MODERATION.VIEW", "INTEREST.MODERATION.MANAGE", "INTEREST.AUDIT.VIEW", "INTEREST.CONFIG.VIEW"
     ];
 
-    private static readonly string[] Matchmaking = ["PROFILE.REVIEW.APPROVE", "PROFILE.PUBLISH", "PROFILE.UNPUBLISH", "PROFILE.MEDIA.MODERATE", "PROFILE.DOCUMENT.MODERATE", "MATCHING.RECOMMENDATION.VIEW", "MATCHING.OVERRIDE.MANAGE", "INTEREST.ONBEHALF.SEND", "CRM.FOLLOWUP.CREATE", "CRM.NOTE.CREATE"];
+    private static readonly string[] Matchmaking = ["PROFILE.REVIEW.APPROVE", "PROFILE.PUBLISH", "PROFILE.UNPUBLISH", "PROFILE.MEDIA.MODERATE", "PROFILE.DOCUMENT.MODERATE", "MATCHING.RECOMMENDATION.VIEW", "MATCHING.OVERRIDE.MANAGE", "INTEREST.ONBEHALF.SEND", "CRM.FOLLOWUP.CREATE", "CRM.NOTE.CREATE", .. InterestAssistance];
 
     private static readonly string[] UserAdministration = [UserView, UserCreate, UserUpdate, UserUnlock, RoleView, RoleAssign, PermissionView, SessionViewAny];
 
     public static readonly IReadOnlyList<RoleDefinition> All =
     [
         new(PlatformSuperAdmin, "Platform super admin", "Full control of the platform.", RoleScope.Platform, PermissionCatalogue.All.Select(permission => permission.Code).ToList()),
-        new(PlatformSupport, "Platform support", "Helps members with sign-in and account problems.", RoleScope.Platform, [.. Self, UserView, UserUnlock, SessionViewAny, SessionRevokeAny, PermissionView, "MEMBER.PROFILE.VIEW", "MEMBER.VIEW", "MEMBER.HISTORY.VIEW", "MEMBER.USER.VIEW", "MEMBER.TENANT.VIEW", "MEMBER.CONSENT.VIEW", "PROFILE.VIEW", "PROFILE.PREVIEW", "PROFILE.HISTORY.VIEW", "PROFILE.CONFIG.VIEW", "ONBOARDING.CASE.VIEW", "PREFERENCE.VIEW", "PREFERENCE.CONFIG.VIEW"]),
-        new(TenantAdmin, "Tenant administrator", "Runs a bureau and its branches.", RoleScope.Tenant, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, UserSuspend, UserReactivate, SessionRevokeAny, TenantAccessManage, "MEMBER.HISTORY.REVERT", "ADMIN.BACKOFFICE.DECIDE", "TENANT.CONFIGURATION.UPDATE", "PROFILE.CONFIG.VIEW", "PROFILE.CONFIG.MANAGE", "PREFERENCE.CONFIG.VIEW", "PREFERENCE.CONFIG.MANAGE", "PREFERENCE.CONFIG.PUBLISH", "PREFERENCE.TEMPLATE.MANAGE", .. MemberSupervision, "MEMBER.TENANT.TRANSFER", "MEMBER.SOURCE.MANAGE"]),
+        new(PlatformSupport, "Platform support", "Helps members with sign-in and account problems.", RoleScope.Platform, [.. Self, UserView, UserUnlock, SessionViewAny, SessionRevokeAny, PermissionView, "MEMBER.PROFILE.VIEW", "MEMBER.VIEW", "MEMBER.HISTORY.VIEW", "MEMBER.USER.VIEW", "MEMBER.TENANT.VIEW", "MEMBER.CONSENT.VIEW", "PROFILE.VIEW", "PROFILE.PREVIEW", "PROFILE.HISTORY.VIEW", "PROFILE.CONFIG.VIEW", "ONBOARDING.CASE.VIEW", "PREFERENCE.VIEW", "PREFERENCE.CONFIG.VIEW", "SEARCH.CONFIG.VIEW", "INTEREST.CONFIG.VIEW", "INTEREST.MODERATION.VIEW"]),
+        new(TenantAdmin, "Tenant administrator", "Runs a bureau and its branches.", RoleScope.Tenant, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, UserSuspend, UserReactivate, SessionRevokeAny, TenantAccessManage, "MEMBER.HISTORY.REVERT", "ADMIN.BACKOFFICE.DECIDE", "TENANT.CONFIGURATION.UPDATE", "PROFILE.CONFIG.VIEW", "PROFILE.CONFIG.MANAGE", "PREFERENCE.CONFIG.VIEW", "PREFERENCE.CONFIG.MANAGE", "PREFERENCE.CONFIG.PUBLISH", "PREFERENCE.TEMPLATE.MANAGE", "SEARCH.CONFIG.MANAGE", "SEARCH.CONFIG.PUBLISH", "INTEREST.CONFIG.MANAGE", "INTEREST.CONFIG.PUBLISH", .. MemberSupervision, "MEMBER.TENANT.TRANSFER", "MEMBER.SOURCE.MANAGE"]),
         new(BranchAdmin, "Branch administrator", "Runs a branch and its staff.", RoleScope.Branch, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, .. MemberSupervision, "MEMBER.HISTORY.REVERT"]),
         new(Matchmaker, "Matchmaker", "Works with assisted members of a branch.", RoleScope.Branch, [.. Self, .. MemberWork, .. Matchmaking]),
         new(BranchStaff, "Branch staff", "Enters member data at a branch.", RoleScope.Branch, [.. Self, .. MemberWork]),
-        new(Member, "Member", "A person looking for a life partner.", RoleScope.User, [.. Self]),
+        new(Member, "Member", "A person looking for a life partner.", RoleScope.User, [.. Self, .. InterestSelf]),
     ];
 }

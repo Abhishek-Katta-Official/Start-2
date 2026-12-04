@@ -10,5 +10,6 @@ public static class SearchApiRegistration
     public static IServiceCollection AddSearchApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddSearchBusinessLogic()
+            .AddSearchSchedule()
             .AddSearchInfrastructure(configuration);
 }

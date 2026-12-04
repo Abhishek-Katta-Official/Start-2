@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `admin`
 **MVP:** Users, roles, permissions, verification queue, configuration, master data, feature flags, audit log.
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-04
 
 ## 1. Purpose
 

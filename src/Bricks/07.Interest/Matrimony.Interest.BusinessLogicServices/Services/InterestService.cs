@@ -1,57 +1,56 @@
 using Matrimony.Interest.BusinessLogicServices.Helpers;
 using Matrimony.Interest.BusinessLogicServices.Interfaces;
 using Matrimony.Interest.BusinessLogicServices.Mappers;
-using Matrimony.Interest.Domain.Entities;
-using Matrimony.Interest.Domain.Repositories;
-using Matrimony.Interest.DTOs.Requests;
+using Matrimony.Interest.Domain.Rules;
+using Matrimony.Interest.Domain.Values;
 using Matrimony.Interest.DTOs.Responses;
 
 namespace Matrimony.Interest.BusinessLogicServices.Services;
 
 public sealed class InterestService(
-    IInterestRequestRepository interests,
-    IEngagementSettingsRepository settings,
-    InterestSendGuard guard,
-    InterestChangeRecorder recorder,
+    InterestAccessGuard access,
+    InterestSafetyEnforcer safety,
+    IInterestMaintenanceService maintenance,
     InterestInboxReader inbox,
-    InterestExpirer expirer,
-    TimeProvider timeProvider) : IInterestService
+    InterestSummaryReader summaries,
+    InterestPolicyReader policies,
+    InterestLoader loader,
+    InterestResponseBuilder responses) : IInterestService
 {
-    public async Task<InterestInboxResponse> ListInboxAsync(Guid memberUserId, CancellationToken cancellationToken)
+    public async Task<InterestInboxResponse> ListInboxAsync(InterestActor actor, CancellationToken cancellationToken)
     {
-        await expirer.ExpireDueAsync(cancellationToken);
-        return await inbox.ReadAsync(memberUserId, cancellationToken);
+        await PrepareAsync(actor, InterestPermissions.ViewReceived, cancellationToken);
+        return await inbox.ReadAsync(actor.MemberUserId, cancellationToken);
     }
 
-    public async Task<InterestInboxResponse> SendAsync(Guid memberUserId, Guid actorUserId, SendInterestRequest request, CancellationToken cancellationToken)
+    public async Task<InterestPageResponse> ListAsync(InterestActor actor, string? direction, string? status, int? page, int? pageSize, CancellationToken cancellationToken)
     {
-        var current = await settings.ReadCurrentAsync(cancellationToken);
-        var now = timeProvider.GetUtcNow();
-        await guard.EnsureCanSendAsync(memberUserId, request.ReceiverUserId, current, now, cancellationToken);
-        var interest = interests.Add(InterestRequest.Send(memberUserId, request.ReceiverUserId, request.Message, actorUserId, now, current.InterestExpiryDays));
-        await recorder.SaveAsync(interest, cancellationToken);
-        return await inbox.ReadAsync(memberUserId, cancellationToken);
+        await PrepareAsync(actor, InterestPermissions.ViewSent, cancellationToken);
+        return await inbox.ReadPageAsync(InterestListQueryFactory.Create(actor.MemberUserId, direction, status, page, pageSize), Math.Max(page ?? 1, 1), cancellationToken);
     }
 
-    public Task<InterestInboxResponse> AcceptAsync(Guid memberUserId, Guid actorUserId, Guid interestId, CancellationToken cancellationToken) =>
-        ChangeAsync(memberUserId, interestId, interest => interest.Accept(memberUserId, actorUserId, timeProvider.GetUtcNow()), cancellationToken);
-
-    public Task<InterestInboxResponse> DeclineAsync(Guid memberUserId, Guid actorUserId, Guid interestId, CancellationToken cancellationToken) =>
-        ChangeAsync(memberUserId, interestId, interest => interest.Decline(memberUserId, actorUserId, timeProvider.GetUtcNow()), cancellationToken);
-
-    public Task<InterestInboxResponse> WithdrawAsync(Guid memberUserId, Guid actorUserId, Guid interestId, CancellationToken cancellationToken) =>
-        ChangeAsync(memberUserId, interestId, interest => interest.Withdraw(memberUserId, actorUserId, timeProvider.GetUtcNow()), cancellationToken);
-
-    public Task<int> ExpireDueAsync(CancellationToken cancellationToken) => expirer.ExpireDueAsync(cancellationToken);
-
-    public async Task<InterestRequestStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken) =>
-        (await interests.ListAsync(cancellationToken)).MapToStatisticsResponse();
-
-    private async Task<InterestInboxResponse> ChangeAsync(Guid memberUserId, Guid interestId, Action<InterestRequest> change, CancellationToken cancellationToken)
+    public async Task<InterestSummaryResponse> SummarizeAsync(InterestActor actor, CancellationToken cancellationToken)
     {
-        var interest = await interests.RequireAsync(interestId, cancellationToken);
-        change(interest);
-        await recorder.SaveAsync(interest, cancellationToken);
-        return await inbox.ReadAsync(memberUserId, cancellationToken);
+        await access.EnsureAsync(actor, InterestPermissions.ViewReceived, cancellationToken);
+        return await summaries.ReadAsync(actor.MemberUserId, (await policies.ReadForMemberAsync(actor.MemberUserId, cancellationToken)).Settings, cancellationToken);
+    }
+
+    public async Task<InterestDetailResponse> FindAsync(InterestActor actor, Guid interestId, CancellationToken cancellationToken)
+    {
+        await access.EnsureAsync(actor, InterestPermissions.ViewDetail, cancellationToken);
+        return await responses.BuildDetailAsync(await loader.RequireForMemberAsync(interestId, actor.MemberUserId, cancellationToken), actor.MemberUserId, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<InterestHistoryResponse>> ListHistoryAsync(InterestActor actor, Guid interestId, CancellationToken cancellationToken)
+    {
+        await access.EnsureAsync(actor, InterestPermissions.HistoryView, cancellationToken);
+        return (await loader.RequireForMemberAsync(interestId, actor.MemberUserId, cancellationToken)).MapToHistory(actor.MemberUserId);
+    }
+
+    private async Task PrepareAsync(InterestActor actor, string staffPermission, CancellationToken cancellationToken)
+    {
+        await access.EnsureAsync(actor, staffPermission, cancellationToken);
+        await safety.EnforceForMemberAsync(actor.MemberUserId, cancellationToken);
+        await maintenance.ExpireDueAsync(cancellationToken);
     }
 }

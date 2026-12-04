@@ -10,6 +10,6 @@ public static class InterestApiRegistration
     public static IServiceCollection AddInterestApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddInterestBusinessLogic()
-            .AddInterestDailyExpiry()
+            .AddInterestSchedule()
             .AddInterestInfrastructure(configuration);
 }

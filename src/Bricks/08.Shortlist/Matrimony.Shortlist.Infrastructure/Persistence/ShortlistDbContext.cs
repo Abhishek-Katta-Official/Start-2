@@ -12,6 +12,8 @@ public sealed class ShortlistDbContext(DbContextOptions<ShortlistDbContext> opti
 
     protected override string Schema => SchemaName;
 
+    public DbSet<MemberShortlist> MemberShortlists => Set<MemberShortlist>();
+
     public DbSet<ShortlistEntry> ShortlistEntries => Set<ShortlistEntry>();
 
     public DbSet<ShortlistSettings> ShortlistSettings => Set<ShortlistSettings>();

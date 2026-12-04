@@ -1,21 +1,17 @@
-using Matrimony.Interest.DTOs.Requests;
+using Matrimony.Interest.Domain.Values;
 using Matrimony.Interest.DTOs.Responses;
 
 namespace Matrimony.Interest.BusinessLogicServices.Interfaces;
 
 public interface IInterestService
 {
-    Task<InterestInboxResponse> ListInboxAsync(Guid memberUserId, CancellationToken cancellationToken);
+    Task<InterestInboxResponse> ListInboxAsync(InterestActor actor, CancellationToken cancellationToken);
 
-    Task<InterestInboxResponse> SendAsync(Guid memberUserId, Guid actorUserId, SendInterestRequest request, CancellationToken cancellationToken);
+    Task<InterestPageResponse> ListAsync(InterestActor actor, string? direction, string? status, int? page, int? pageSize, CancellationToken cancellationToken);
 
-    Task<InterestInboxResponse> AcceptAsync(Guid memberUserId, Guid actorUserId, Guid interestId, CancellationToken cancellationToken);
+    Task<InterestSummaryResponse> SummarizeAsync(InterestActor actor, CancellationToken cancellationToken);
 
-    Task<InterestInboxResponse> DeclineAsync(Guid memberUserId, Guid actorUserId, Guid interestId, CancellationToken cancellationToken);
+    Task<InterestDetailResponse> FindAsync(InterestActor actor, Guid interestId, CancellationToken cancellationToken);
 
-    Task<InterestInboxResponse> WithdrawAsync(Guid memberUserId, Guid actorUserId, Guid interestId, CancellationToken cancellationToken);
-
-    Task<int> ExpireDueAsync(CancellationToken cancellationToken);
-
-    Task<InterestRequestStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken);
+    Task<IReadOnlyList<InterestHistoryResponse>> ListHistoryAsync(InterestActor actor, Guid interestId, CancellationToken cancellationToken);
 }

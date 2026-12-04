@@ -7,4 +7,9 @@ public sealed class MemberStatusReader(IMemberAccountRepository accounts) : IMem
 {
     public async Task<string?> FindStatusAsync(Guid memberUserId, CancellationToken cancellationToken) =>
         (await accounts.FindByUserAsync(memberUserId, cancellationToken))?.Status.ToString();
+
+    public async Task<IReadOnlyDictionary<Guid, string>> ListStatusesAsync(IReadOnlyCollection<Guid> memberUserIds, CancellationToken cancellationToken) =>
+        memberUserIds.Count == 0
+            ? new Dictionary<Guid, string>()
+            : (await accounts.ListByUsersAsync(memberUserIds, cancellationToken)).GroupBy(member => member.UserId).ToDictionary(group => group.Key, group => group.First().Status.ToString());
 }

@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `preference`
 **MVP:** One preference set per member with criteria, importance modes, versions and explicit activation; Matching uses only the active published version.
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-04
 
 ## 1. Purpose
 

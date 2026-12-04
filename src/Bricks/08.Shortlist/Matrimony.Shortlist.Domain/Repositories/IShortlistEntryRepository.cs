@@ -8,11 +8,17 @@ public interface IShortlistEntryRepository
 
     void Remove(ShortlistEntry entity);
 
-    Task<ShortlistEntry?> FindAsync(Guid ownerUserId, Guid candidateUserId, CancellationToken cancellationToken);
+    Task<ShortlistEntry?> FindAsync(Guid entryId, CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<ShortlistEntry>> ListForOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken);
+    Task<ShortlistEntry?> FindInShortlistAsync(Guid shortlistId, Guid candidateUserId, CancellationToken cancellationToken);
 
-    Task<int> CountForOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken);
+    Task<IReadOnlyList<ShortlistEntry>> ListInShortlistAsync(Guid shortlistId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<ShortlistEntry>> ListTrackedInShortlistAsync(Guid shortlistId, CancellationToken cancellationToken);
+
+    Task<int> CountInShortlistAsync(Guid shortlistId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyDictionary<Guid, int>> CountByShortlistAsync(Guid ownerUserId, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<ShortlistEntry>> ListAsync(CancellationToken cancellationToken);
 

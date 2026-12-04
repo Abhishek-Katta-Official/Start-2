@@ -15,10 +15,13 @@ public sealed record MatchPreferenceSnapshot(
     DateTimeOffset? UpdatedOn,
     IReadOnlyList<MatchPreferenceExclusion>? Exclusions = null,
     IReadOnlyList<string>? PassWhenUnknown = null,
-    int? VersionNumber = null)
+    int? VersionNumber = null,
+    IReadOnlyList<MatchCriterion>? Criteria = null)
 {
     public static MatchPreferenceSnapshot Open(Guid userId) =>
         new(userId, null, null, null, null, [], [], [], [], [], [], null);
+
+    public IReadOnlyList<MatchCriterion> ListCriteria() => Criteria ?? [];
 
     public IReadOnlyList<MatchPreferenceExclusion> ListExclusions() => Exclusions ?? [];
 

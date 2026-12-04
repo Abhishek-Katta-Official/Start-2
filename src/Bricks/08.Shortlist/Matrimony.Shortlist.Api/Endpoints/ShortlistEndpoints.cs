@@ -10,6 +10,7 @@ public static class ShortlistEndpoints
     {
         var group = endpoints.MapGroup("/api/shortlists").WithTags("Shortlist");
         group.MapMemberShortlistEndpoints();
+        group.MapShortlistListEndpoints();
         group.MapAssistedShortlistEndpoints();
         group.MapShortlistSettingsEndpoints();
         return endpoints;

@@ -22,4 +22,5 @@ public sealed record MatchProfileSnapshot(
     string? FamilyValues,
     bool HasHoroscopeOptIn,
     string? BirthStar,
-    DateTimeOffset? UpdatedOn);
+    DateTimeOffset? UpdatedOn,
+    int? VersionNumber = null);

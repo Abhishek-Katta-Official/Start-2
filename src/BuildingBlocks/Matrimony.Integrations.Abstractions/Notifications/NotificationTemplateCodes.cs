@@ -24,6 +24,18 @@ public static class NotificationTemplateCodes
 
     public const string InterestDeclined = "interest.declined";
 
+    public const string InterestWithdrawn = "interest.withdrawn";
+
+    public const string InterestInformationRequested = "interest.information_requested";
+
+    public const string InterestInformationResponded = "interest.information_responded";
+
+    public const string InterestReminder = "interest.reminder";
+
+    public const string InterestExpired = "interest.expired";
+
+    public const string InterestCancelled = "interest.cancelled";
+
     public const string MemberCreated = "member.created";
 
     public const string MemberUserLinked = "member.user_linked";
@@ -37,4 +49,6 @@ public static class NotificationTemplateCodes
     public const string MemberStatusChanged = "member.status_changed";
 
     public const string OnboardingStatusChanged = "onboarding.status_changed";
+
+    public const string SearchNewMatches = "search.new_matches";
 }

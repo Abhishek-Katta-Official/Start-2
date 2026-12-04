@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `profile`
 **MVP:** 10-step wizard, drafts, completion %, photos, submit, verification, admin approval, duplicate detection, audit (Jira PF-01 to PF-14).
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-04
 
 ## 1. Purpose
 

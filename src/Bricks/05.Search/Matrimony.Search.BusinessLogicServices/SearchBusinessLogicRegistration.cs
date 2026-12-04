@@ -1,11 +1,53 @@
+using Matrimony.Search.BusinessLogicServices.Helpers;
 using Matrimony.Search.BusinessLogicServices.Interfaces;
 using Matrimony.Search.BusinessLogicServices.Services;
+using Matrimony.SharedKernel.Members;
+using Matrimony.SharedKernel.Profiles;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Matrimony.Search.BusinessLogicServices;
 
 public static class SearchBusinessLogicRegistration
 {
-    public static IServiceCollection AddSearchBusinessLogic(this IServiceCollection services) =>
-        services.AddScoped<ISavedSearchService, SavedSearchService>();
+    public static IServiceCollection AddSearchBusinessLogic(this IServiceCollection services)
+    {
+        services.TryAddSingleton(TimeProvider.System);
+        return services
+            .AddSearchHelpers()
+            .AddScoped<ICandidateSearchService, CandidateSearchService>()
+            .AddScoped<ISavedSearchService, SavedSearchService>()
+            .AddScoped<ISearchHistoryService, SearchHistoryService>()
+            .AddScoped<ISearchConfigurationService, SearchConfigurationService>()
+            .AddScoped<ISearchIndexService, SearchIndexService>()
+            .AddScoped<SearchIndexRebuilder>()
+            .AddScoped<SearchHistoryPurger>()
+            .AddScoped<SavedSearchAlertRunner>()
+            .AddScoped<IProfileEventSubscriber, SearchProfileEventSubscriber>()
+            .AddScoped<IMemberEventSubscriber, SearchMemberEventSubscriber>();
+    }
+
+    public static IServiceCollection AddSearchSchedule(this IServiceCollection services) =>
+        services.AddHostedService<SearchSchedule>();
+
+    private static IServiceCollection AddSearchHelpers(this IServiceCollection services) =>
+        services
+            .AddSingleton<SearchClock>()
+            .AddScoped<SearchPermissionGuard>()
+            .AddScoped<SearchContextResolver>()
+            .AddScoped<SearchFieldResolver>()
+            .AddScoped<SearchFeatureGuard>()
+            .AddScoped<SearchPlanner>()
+            .AddScoped<MatchScoreEnricher>()
+            .AddScoped<CandidateFinder>()
+            .AddScoped<CandidateProjectionBuilder>()
+            .AddScoped<CandidateEligibilityChecker>()
+            .AddScoped<SearchExecutionRecorder>()
+            .AddScoped<SearchRunner>()
+            .AddScoped<SearchOptionsReader>()
+            .AddScoped<SavedSearchLoader>()
+            .AddScoped<SavedSearchDefinitionReader>()
+            .AddScoped<SavedSearchMatchLister>()
+            .AddScoped<SearchConfigurationAuthority>()
+            .AddScoped<SearchFieldSettingWriter>();
 }

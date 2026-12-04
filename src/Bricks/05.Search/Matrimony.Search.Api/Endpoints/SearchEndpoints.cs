@@ -1,4 +1,7 @@
-using Matrimony.Search.BusinessLogicServices.Interfaces;
+using Matrimony.Search.Api.Helpers;
+using Matrimony.Search.Domain.Rules;
+using Matrimony.SharedKernel;
+using Matrimony.SharedKernel.Members;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -10,24 +13,22 @@ public static class SearchEndpoints
     public static IEndpointRouteBuilder MapSearchEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/search").WithTags("Search");
-
-        group.MapGet("/", async (ISavedSearchService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.ListAsync(cancellationToken)));
-
-        group.MapGet("/{id:guid}", async (Guid id, ISavedSearchService service, CancellationToken cancellationToken) =>
-            await service.FindAsync(id, cancellationToken) is { } response
-                ? Results.Ok(response)
-                : Results.NotFound());
-
-        group.MapPost("/", async (ISavedSearchService service, CancellationToken cancellationToken) =>
-        {
-            var response = await service.CreateAsync(cancellationToken);
-            return Results.Created($"/api/search/{response.Id}", response);
-        });
-
-        group.MapGet("/statistics", async (ISavedSearchService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.CalculateStatisticsAsync(cancellationToken)));
-
+        group.MapMemberWorkspaces();
+        group.MapGroup("/staff").RequireAuthorization(AuthorizationPolicies.Permission(SearchPermissions.TenantExecute)).MapSearchExecutionEndpoints(SearchTargets.Staff);
+        group.MapSearchConfigurationEndpoints();
+        group.MapSearchIndexEndpoints();
         return endpoints;
+    }
+
+    private static void MapMemberWorkspaces(this RouteGroupBuilder group)
+    {
+        var mine = group.MapGroup("/me").RequireAuthorization(AuthorizationPolicies.SignedIn);
+        var member = group.MapGroup($"/members/{{{SearchTargets.MemberRouteValue}:guid}}").RequireAuthorization(AuthorizationPolicies.PermissionOrMemberAccess(SearchPermissions.MatchmakerExecute, MemberAccessArea.Profile));
+        foreach (var (workspace, target) in new[] { (mine, SearchTargets.Mine), (member, SearchTargets.Member) })
+        {
+            workspace.MapSearchExecutionEndpoints(target);
+            workspace.MapSavedSearchEndpoints(target);
+            workspace.MapHistoryEndpoints(target);
+        }
     }
 }

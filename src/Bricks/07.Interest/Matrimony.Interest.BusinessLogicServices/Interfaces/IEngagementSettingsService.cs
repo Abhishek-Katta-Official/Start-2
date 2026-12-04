@@ -7,5 +7,5 @@ public interface IEngagementSettingsService
 {
     Task<EngagementSettingsResponse> ReadAsync(CancellationToken cancellationToken);
 
-    Task<EngagementSettingsResponse> UpdateAsync(EngagementSettingsRequest request, CancellationToken cancellationToken);
+    Task<EngagementSettingsResponse> UpdateAsync(Guid userId, EngagementSettingsRequest request, CancellationToken cancellationToken);
 }

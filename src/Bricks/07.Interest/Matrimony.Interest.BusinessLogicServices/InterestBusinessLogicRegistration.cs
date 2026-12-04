@@ -1,6 +1,7 @@
 using Matrimony.Interest.BusinessLogicServices.Helpers;
 using Matrimony.Interest.BusinessLogicServices.Interfaces;
 using Matrimony.Interest.BusinessLogicServices.Services;
+using Matrimony.SharedKernel.Interests;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -11,15 +12,32 @@ public static class InterestBusinessLogicRegistration
     public static IServiceCollection AddInterestBusinessLogic(this IServiceCollection services)
     {
         services.TryAddSingleton(TimeProvider.System);
-        return services
-            .AddScoped<InterestSendGuard>()
-            .AddScoped<InterestChangeRecorder>()
-            .AddScoped<InterestInboxReader>()
-            .AddScoped<InterestExpirer>()
-            .AddScoped<IInterestService, InterestService>()
-            .AddScoped<IEngagementSettingsService, EngagementSettingsService>();
+        services.TryAddScoped<IConnectionCapabilityReader, ClosedConnectionCapabilityReader>();
+        return services.AddInterestHelpers().AddInterestServices();
     }
 
-    public static IServiceCollection AddInterestDailyExpiry(this IServiceCollection services) =>
-        services.AddHostedService<InterestExpirySchedule>();
+    public static IServiceCollection AddInterestSchedule(this IServiceCollection services) =>
+        services.AddHostedService<InterestSchedule>();
+
+    private static IServiceCollection AddInterestServices(this IServiceCollection services) =>
+        services
+            .AddScoped<IInterestService, InterestService>()
+            .AddScoped<IInterestActionService, InterestActionService>()
+            .AddScoped<IInterestConnectionService, InterestConnectionService>()
+            .AddScoped<IInterestModerationService, InterestModerationService>()
+            .AddScoped<IInterestPolicyService, InterestPolicyService>()
+            .AddScoped<IEngagementSettingsService, EngagementSettingsService>()
+            .AddScoped<IInterestMaintenanceService, InterestMaintenanceService>()
+            .AddScoped<InterestOutboxDispatcher>()
+            .AddScoped<IInterestEventSubscriber, InterestNotificationSubscriber>();
+
+    private static IServiceCollection AddInterestHelpers(this IServiceCollection services) =>
+        services
+            .AddScoped<InterestClock>().AddScoped<InterestStaffScope>().AddScoped<InterestAccessGuard>().AddScoped<InterestPolicyReader>()
+            .AddScoped<InterestEligibilityGuard>().AddScoped<InterestSendHistoryReader>().AddScoped<InterestEventWriter>().AddScoped<InterestAuditWriter>()
+            .AddScoped<InterestCommitter>().AddScoped<InterestConnector>().AddScoped<InterestLoader>().AddScoped<InterestPeople>()
+            .AddScoped<InterestSummaryReader>().AddScoped<InterestConnectionViews>().AddScoped<InterestResponseBuilder>().AddScoped<InterestInboxReader>()
+            .AddScoped<InterestSafetyEnforcer>().AddScoped<InterestSafetyGate>().AddScoped<InterestActionRunner>().AddScoped<InterestReciprocator>()
+            .AddScoped<InterestOpener>().AddScoped<InterestSender>().AddScoped<InterestModerationRecorder>().AddScoped<InterestPolicyAuthority>()
+            .AddScoped<InterestPolicyPublisher>();
 }

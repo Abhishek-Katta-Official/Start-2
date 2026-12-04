@@ -12,6 +12,7 @@ public static class PreferenceMatchSnapshotMapper
         return new MatchPreferenceSnapshot(
             preference.OwnerUserId, flat.MinAge, flat.MaxAge, flat.MinHeightCm, flat.MaxHeightCm,
             flat.Religions, flat.MotherTongues, flat.Cities, flat.Educations, flat.MaritalStatuses, flat.ListMustHaves(),
-            preference.PublishedOn, PreferenceMatchRules.ListExclusions(preference.PublishedCriteria), PreferenceMatchRules.ListPassWhenUnknown(flat.ListMustHaves()), preference.CurrentVersionNumber);
+            preference.PublishedOn, PreferenceMatchRules.ListExclusions(preference.PublishedCriteria), PreferenceMatchRules.ListPassWhenUnknown(flat.ListMustHaves()), preference.CurrentVersionNumber,
+            PreferenceMatchRules.ListMatchCriteria(preference.PublishedCriteria));
     }
 }

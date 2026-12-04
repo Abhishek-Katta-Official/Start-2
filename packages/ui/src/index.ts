@@ -117,6 +117,10 @@ export { ProfileManagementPanel } from './components/profiles/ProfileManagementP
 export { ProfileViewCard } from './components/profiles/ProfileViewCard';
 export { PreferenceManagementPanel } from './components/preferences/PreferenceManagementPanel';
 export type { PreferenceManagementPanelProps } from './types/PreferenceManagementPanelProps';
+export { CandidateSearchPanel } from './components/search/CandidateSearchPanel';
+export { SearchCandidateCard } from './components/search/SearchCandidateCard';
+export type { CandidateSearchPanelProps } from './types/CandidateSearchPanelProps';
+export type { SearchCandidateCardProps } from './types/SearchCandidateCardProps';
 export { ProtectedPhoto } from './components/profiles/ProtectedPhoto';
 export { pickUploadFile } from './helpers/pickUploadFile';
 export { openDataUrl } from './helpers/openDataUrl';

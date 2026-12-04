@@ -1,6 +1,8 @@
 using Matrimony.SharedKernel;
+using Matrimony.Shortlist.Domain.Enums;
 using Matrimony.Shortlist.Domain.Events;
 using Matrimony.Shortlist.Domain.Rules;
+using Matrimony.Shortlist.Domain.Values;
 
 namespace Matrimony.Shortlist.Domain.Entities;
 
@@ -10,28 +12,50 @@ public sealed class ShortlistEntry : AuditableEntity
     {
     }
 
+    public Guid ShortlistId { get; private set; }
+
     public Guid OwnerUserId { get; private set; }
 
     public Guid CandidateUserId { get; private set; }
 
     public string? Note { get; private set; }
 
+    public ShortlistItemSource Source { get; private set; }
+
+    public ShortlistPriority Priority { get; private set; }
+
+    public ShortlistReviewStatus ReviewStatus { get; private set; }
+
+    public int DisplayOrder { get; private set; }
+
     public Guid AddedByUserId { get; private set; }
 
     public bool IsAddedOnBehalf => AddedByUserId != OwnerUserId;
 
-    public static ShortlistEntry Create(Guid ownerUserId, Guid candidateUserId, string? note, Guid addedByUserId, DateTimeOffset now)
+    public static ShortlistEntry Create(MemberShortlist shortlist, ShortlistEntryDraft draft, Guid addedByUserId, int displayOrder, DateTimeOffset now)
     {
         var entry = new ShortlistEntry
         {
-            OwnerUserId = ownerUserId,
-            CandidateUserId = ShortlistRules.EnsureNotSelf(ownerUserId, candidateUserId),
-            Note = ShortlistRules.NormalizeNote(note),
+            ShortlistId = shortlist.EnsureActive().Id,
+            OwnerUserId = shortlist.OwnerUserId,
+            CandidateUserId = ShortlistRules.EnsureNotSelf(shortlist.OwnerUserId, draft.CandidateUserId),
+            Note = ShortlistRules.NormalizeNote(draft.Note),
+            Source = draft.Source,
+            Priority = draft.Priority,
+            ReviewStatus = draft.ReviewStatus,
+            DisplayOrder = displayOrder,
             AddedByUserId = addedByUserId,
         };
-        entry.Raise(new ShortlistCreated(entry.Id, ownerUserId, candidateUserId, now));
+        entry.Raise(new ShortlistCreated(entry.Id, shortlist.OwnerUserId, draft.CandidateUserId, now));
         return entry;
     }
 
     public void ChangeNote(string? note) => Note = ShortlistRules.NormalizeNote(note);
+
+    public void Organize(ShortlistPriority? priority, ShortlistReviewStatus? reviewStatus, int? displayOrder)
+    {
+        Priority = priority ?? Priority;
+        ReviewStatus = reviewStatus ?? ReviewStatus;
+        DisplayOrder = displayOrder ?? DisplayOrder;
+    }
 }

@@ -193,37 +193,57 @@
   },
   {
     "folder": "05.Search", "title": "Search", "group": "Discovery & Matching", "schema": "search", "sdlcEpic": "EPIC-12: Search & Preferences",
-    "mvp": "Basic and advanced search, filters, sorting, pagination, saved searches on SQL Server.",
-    "purpose": "Let a member (or matchmaker) explicitly ask \"find profiles that satisfy these filters\". Search is not Matching: Matching asks \"which profiles are most compatible?\".",
-    "actors": [["Guest", "Limited preview"], ["Member / Premium Member", "Search and saved searches within plan limits"], ["Matchmaker", "Searches the tenant database including hidden fields"]],
-    "portals": { "public": "Search, filters, saved searches", "dataEntry": "Matchmaker database search", "metadata": "Available filters per plan and guest visibility" },
+    "mvp": "Basic, advanced, preference and combined search over a SQL Server candidate projection, with configurable filters, block and discoverability rules, tenant scope, compatibility scores, saved searches, history and daily alerts.",
+    "purpose": "Let a member, family delegate or matchmaker explicitly ask \"find profiles that satisfy these filters\". Search is not Matching: Matching asks \"which profiles are most compatible?\" and Search only borrows its score. Search never reads another brick's tables; it keeps its own candidate projection refreshed from Profile and Member events.",
+    "actors": [["Member", "Searches with filters, preferences or both; saves searches and alerts"], ["Family delegate", "Searches for a member they manage (profile access)"], ["Matchmaker", "Searches for assisted members inside their branch scope"], ["Bureau staff", "Searches the whole bureau database including staff-only filters"], ["Platform / bureau admin", "Configures filters per platform, bureau and branch and watches the index"]],
+    "portals": { "public": "Search with Search, Saved and History tabs", "dataEntry": "Search for member tab in the member editor", "metadata": "Search filters: overrides, revisions, index health and rebuild" },
     "stories": [
-      { "text": "As a member, I want to filter by age, community, location, education and income so that I find suitable profiles.", "priority": "P0" },
-      { "text": "As a member, I want to save a search and get alerts for new results so that I don't repeat it.", "priority": "P2" },
-      { "text": "As a matchmaker, I want to search all clients of my bureau so that I can shortlist candidates for families.", "priority": "P1" },
-      { "text": "As a guest, I want to browse a limited preview so that I can decide to register.", "priority": "P2" }
+      { "text": "As a member, I want to filter by age, religion, location, education, career, lifestyle and family so that I find suitable profiles.", "priority": "P0" },
+      { "text": "As a member, I want to search with my active partner preferences, alone or with my own filters, so that results fit what I asked for.", "priority": "P0" },
+      { "text": "As a member, I want blocked people, hidden and suspended members never to appear so that I feel safe.", "priority": "P0" },
+      { "text": "As a member, I want to save a search and get alerts for new results so that I don't repeat it.", "priority": "P1" },
+      { "text": "As a matchmaker, I want to search for an assisted member and across my bureau so that I can shortlist candidates for families.", "priority": "P1" },
+      { "text": "As an administrator, I want to rename, hide, disable and narrow filters per bureau and branch so that each bureau searches its own way.", "priority": "P1" }
     ],
     "acceptance": [
-      { "story": "US-05-01 Filtered search", "scenarios": [
-        ["a member applies filters", "results load", "only Published, Active, non-blocked profiles matching every filter are shown, sorted and paged"],
-        ["a Free member uses an advanced filter", "they apply it", "they are asked to upgrade (ADVANCED_SEARCH feature gate)"]
+      { "story": "SR-001 Filtered search", "scenarios": [
+        ["a member applies filters", "results load", "only Published profiles of active members matching every filter (any value within a filter) are shown, sorted and paged"],
+        ["a Free member uses an advanced filter", "they search", "search.upgrade_required is returned (ADVANCED_SEARCH feature gate)"]
+      ] },
+      { "story": "SR-010 Preference search", "scenarios": [
+        ["a member has no active preferences", "they search by preferences", "search.preference_not_active is returned"],
+        ["preference age 25-30 and manual age 35-40", "a combined search runs", "search.contradictory_filters is returned"]
+      ] },
+      { "story": "SR-020 Privacy", "scenarios": [
+        ["A blocked B", "either of them searches", "the other is never returned"],
+        ["a member's own profile is not published", "they search", "search.profile_not_published is returned"]
+      ] },
+      { "story": "SR-030 Configuration", "scenarios": [
+        ["a branch switches on a filter its bureau turned off", "it saves", "search.configuration_rejected is returned"]
       ] }
     ],
     "functional": [
-      "Basic search (gender, age, religion, location) and advanced search (all profile attributes).",
-      "Sort by relevance, newest, last active; stable paging.",
-      "Search by MemberCode.",
-      "Saved searches with optional alerts; search history.",
-      "Matchmaker tenant-wide search including members hidden from public search.",
-      "Start on SQL Server (indexes, full-text search); add a search projection and OpenSearch only when scale requires it."
+      "Modes Basic, Advanced, Preference and Combined; 35 catalogue fields in 9 sections with operators Equals, NotEquals, Between, GreaterThan, LessThan, In, NotIn, Contains, Exists and NotExists.",
+      "AND across filters, OR within one filter; each filter can include profiles that left the field empty.",
+      "Preference mode builds filters from the active published preference version (must-haves and exclusions) and reports criteria it could not use.",
+      "Sorts: recently updated, recently joined, age, height, compatibility (Matching score). Pages of 20 (max 50) within the first 1,000 results.",
+      "Saved searches (max 20 open) with pause, resume, archive, run, and daily or weekly in-app new-match alerts.",
+      "Search history for 90 days, removable by the member; sensitive filters redacted for staff without SEARCH.AUDIT.VIEW.",
+      "Filter overrides per platform, bureau and branch with revisions; lower levels only narrow.",
+      "Candidate projection refreshed from profile and member events, rebuilt at startup and reconciled nightly; health and rebuild endpoints."
     ],
-    "rules": ["Results exclude blocked, paused, married, suspended, draft and unapproved profiles.", "Results respect privacy settings and plan feature gates.", "Guests see blurred photos and no contact details."],
+    "rules": [
+      "Results exclude the searching member, blocks in both directions, unpublished profiles and inactive, suspended, closing, closed or merged members; status is re-checked when results are returned.",
+      "Members search only discoverable candidates; staff search inside their staff scope and may use staff-only filters.",
+      "Sensitive filters (religion, community, caste, income) never offer suggestion lists; caste, income and horoscope are off until the platform enables them.",
+      "Cards never carry contact details."
+    ],
     "aggregate": "SavedSearch",
-    "entities": [["SavedSearch", "search.saved_searches"], ["SearchHistory", "search.search_history"], ["MemberSearchPreference", "search.member_search_preferences"]],
-    "events": { "publishes": ["SavedSearchMatched"], "consumes": ["ProfilePublished", "MemberStatusChanged", "MemberBlocked"] },
-    "nonFunctional": ["Search P95 under 1 s.", "Indexes on gender, date of birth, tenant, status and location."],
-    "questions": ["Which filters are free versus paid?", "When should OpenSearch be introduced (profile count threshold)?"],
-    "sources": ["1278137", "1278162"]
+    "entities": [["CandidateSearchDocument", "search.CandidateSearchDocuments"], ["SavedSearch", "search.SavedSearches"], ["SearchExecution", "search.SearchExecutions"], ["SearchFieldSetting", "search.SearchFieldSettings"], ["SearchConfigurationRevision", "search.SearchConfigurationRevisions"]],
+    "events": { "publishes": ["search.new_matches notification"], "consumes": ["Profile events (IProfileEventSubscriber)", "Member events (IMemberEventSubscriber)"] },
+    "nonFunctional": ["Search P95 under 1 s; 5 s timeout returns search.timeout.", "Indexes on discoverability, update time, tenant and branch."],
+    "questions": ["When should OpenSearch replace the SQL Server projection (profile count threshold)?", "Should alerts also go by email or push, and should immediate alerts exist?"],
+    "sources": ["1278137", "1278162", "05. Search — Detailed Functional & Technical Requirements"]
   },
   {
     "folder": "06.Matching", "title": "Matching Engine", "group": "Discovery & Matching", "schema": "matching", "sdlcEpic": "EPIC-13: Matching Engine",

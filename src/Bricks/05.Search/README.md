@@ -1,42 +1,78 @@
 # 05 - Search
 
 **Group:** Discovery & Matching
-**Main entity:** `SavedSearch`
+**Main entities:** `CandidateSearchDocument` (projection), `SavedSearch`, `SearchExecution`
 **REST route:** `/api/search`
 **MCP tool prefix:** `search_`
 
 ## Responsibility
 
-Self-service search and filter over profiles, saved searches, and the matchmaker's database search for the assisted path.
+Explicit, filter-driven search over published profiles for members, family delegates, matchmakers and bureau staff: basic, advanced, preference-based and combined search, saved searches with alerts, search history, and filter configuration per platform, bureau and branch. Search is not Matching: it only borrows Matching's score for sorting and display.
 
-Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
+Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md). Backlog: SRCH-01..SRCH-33 in `jira/plan/backlog/11-search.json`. Open gaps: [docs/gaps/search-brick.md](../../../docs/gaps/search-brick.md).
+
+## How it works
+
+- **Projection.** `CandidateSearchDocument` (schema `search`) holds one row per profile owner with the searchable facts (`CandidateFacts`), profile and member status, tenant and branch, and `IsDiscoverable`. It is built only through SharedKernel contracts: `ISearchCandidateSource` (Profile), `IMemberStatusReader` and `IMemberPlacementReader` (Member). `SearchProfileEventSubscriber` and `SearchMemberEventSubscriber` enqueue a refresh job; `SearchSchedule` rebuilds the projection at startup and reconciles it nightly at 04:00 UTC.
+- **Fields.** `SearchFieldCatalogue` defines 35 fields in 9 sections with data type, operators, options, limits and flags (advanced, sensitive, staff-only, enabled by default). `SearchFieldSetting` overrides per Platform, Tenant and Branch resolve through `SearchFieldConfigurationRules`; `SearchFieldGuardrails` let lower levels only narrow, and only the platform can switch on default-off fields (caste, income, horoscope).
+- **Planning.** `SearchPlanner` normalises and validates filters (`SearchFilterValidation`, `SearchContradictionRules`), applies the `ADVANCED_SEARCH` feature gate, and for Preference or Combined mode turns the active preference version (`IMatchPreferenceSource`) into filters (`PreferenceSearchFilters`).
+- **Execution.** `CandidateFinder` builds expression-tree predicates from the catalogue (`CandidatePredicates`: AND across filters, OR within one, optional unknown values), excludes the member and blocks in both directions (`IMemberBlockReader`, PrivacySafety), keeps members to discoverable candidates and staff to their scope, sorts stably and pages (20 by default, 50 max, first 1,000 results). Compatibility sorting and scores come from `IMatchScoreReader` (Matching) and degrade gracefully. `CandidateEligibilityChecker` re-checks status when results are returned. Every run is stored as a `SearchExecution`.
+- **Saved searches and alerts.** Up to 20 open saved searches per member; `SavedSearchAlertRunner` (03:15 UTC) sends an in-app `search.new_matches` notification for new candidates of daily or weekly searches. History older than 90 days is purged at 03:45 UTC.
+- **Access.** `SearchContextResolver` decides the actor: the member (own published profile required), a delegate with profile access, a matchmaker covering the member (`SEARCH.MATCHMAKER.EXECUTE`), or staff searching their scope (`SEARCH.TENANT.EXECUTE`). Other `SEARCH.*` permissions guard saved searches, history, configuration, audit and index rebuilds for staff.
 
 ## Projects
 
 | Project | Contains | References |
 |---------|----------|------------|
-| `Matrimony.Search.Domain` | `Entities/`, `Enums/`, `Repositories/` (repository interfaces) | SharedKernel |
-| `Matrimony.Search.Models` | `ValueObjects/` used by business logic | none |
-| `Matrimony.Search.DTOs` | `Responses/` (and later `Requests/`) returned to callers | none |
-| `Matrimony.Search.BusinessLogicServices` | `Interfaces/`, `Services/`, `Mappers/`, `SearchBusinessLogicRegistration` | Domain, Models, DTOs |
-| `Matrimony.Search.Infrastructure` | `Persistence/SearchDbContext` (schema `search`, table `SavedSearches`), `Persistence/Configurations/`, `Persistence/Migrations/`, `Repositories/` (EF Core, SQL Server), `SearchInfrastructureRegistration` | Domain, DataLayer |
-| `Matrimony.Search.Api` | `Endpoints/`, `SearchApiRegistration` | BusinessLogicServices, DTOs, Infrastructure |
+| `Matrimony.Search.Domain` | `Entities/`, `Enums/`, `Values/`, `Rules/` (catalogue, validation, predicates, configuration rules), `Repositories/` | SharedKernel |
+| `Matrimony.Search.Models` | `ValueObjects/` (`SavedSearchStatistics`) | none |
+| `Matrimony.Search.DTOs` | `Requests/`, `Responses/` | none |
+| `Matrimony.Search.BusinessLogicServices` | `Interfaces/`, `Services/` (services, jobs, subscribers, `SearchSchedule`), `Helpers/`, `Mappers/`, `SearchBusinessLogicRegistration` | Domain, Models, DTOs, Integrations.Abstractions |
+| `Matrimony.Search.Infrastructure` | `Persistence/SearchDbContext` (schema `search`), `Configurations/`, `Conversions/`, `Migrations/`, `Querying/`, `Repositories/`, `SearchInfrastructureRegistration` | Domain, DataLayer |
+| `Matrimony.Search.Api` | `Endpoints/`, `Helpers/` (`SearchTargets`), `SearchApiRegistration` | Endpoints, BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Search.Mcp` | `Tools/`, `SearchMcpRegistration` | BusinessLogicServices, DTOs, Infrastructure |
 
 ## REST endpoints
 
-| Method | Route | Service method |
-|--------|-------|----------------|
-| GET | `/api/search` | `ListAsync` |
-| GET | `/api/search/{id}` | `FindAsync` |
-| POST | `/api/search` | `CreateAsync` |
-| GET | `/api/search/statistics` | `CalculateStatisticsAsync` |
+The same workspace routes exist under `/api/search/me` (signed in), `/api/search/members/{memberUserId}` (`SEARCH.MATCHMAKER.EXECUTE` or member access) and, for search only, `/api/search/staff` (`SEARCH.TENANT.EXECUTE`).
+
+| Method | Route (relative to the workspace) | Purpose |
+|--------|-----------------------------------|---------|
+| GET | `/filters` | Filters in effect for the caller, with upgrade flags |
+| GET | `/filters/{fieldCode}/options` | Fixed options or suggestions (never for sensitive fields) |
+| POST | `/validate` | List every filter issue without searching |
+| POST | `/execute` | Run a search |
+| GET, POST | `/saved` | List or create saved searches |
+| GET, PUT, DELETE | `/saved/{id}` | Read, change or archive a saved search |
+| POST | `/saved/{id}/pause`, `/resume`, `/execute` | Alerts on/off, run |
+| GET, DELETE | `/history`, `/history/{id}` | List, remove or clear history |
+
+| Method | Route | Permission |
+|--------|-------|------------|
+| GET | `/api/search/configuration/fields?tenantId&branchId` | `SEARCH.CONFIG.VIEW` |
+| GET, PUT | `/api/search/configuration/{scope}?scopeId` | `SEARCH.CONFIG.VIEW` / `SEARCH.CONFIG.PUBLISH` |
+| GET | `/api/search/configuration/{scope}/revisions?scopeId` | `SEARCH.CONFIG.VIEW` |
+| GET | `/api/search/index/health` | `SEARCH.CONFIG.VIEW` |
+| POST | `/api/search/index/rebuild` | `SEARCH.INDEX.REBUILD` |
+| GET | `/api/search/statistics` | Staff |
+
+Errors: `search.forbidden` 403, `search.saved_not_found` and `search.history_not_found` 404, every other `search.*` code 400.
 
 ## MCP tools
 
 | Tool | Read-only | Service method |
 |------|-----------|----------------|
-| `search_list` | Yes | `ListAsync` |
-| `search_find` | Yes | `FindAsync` |
-| `search_create` | No | `CreateAsync` |
-| `search_calculate_statistics` | Yes | `CalculateStatisticsAsync` |
+| `search_list_fields` | Yes | `ISearchConfigurationService.ListEffectiveFieldsAsync` |
+| `search_read_index_health` | Yes | `ISearchIndexService.ReadHealthAsync` |
+| `search_rebuild_index` | No | `ISearchIndexService.RebuildAsync` |
+| `search_calculate_statistics` | Yes | `ISavedSearchService.CalculateStatisticsAsync` |
+
+## Portals
+
+- Public Portal: Search screen (`CandidateSearchPanel` from `@matrimony/ui` with Search, Saved and History tabs, plus interest and shortlist actions on every card).
+- Data Entry Portal: member editor tab "Search for member".
+- Metadata Portal: Search filters screen (scope overrides, revisions, index health and rebuild).
+
+## Tests
+
+`tests/Matrimony.Search.Tests`: validation, contradictions, predicates (AND/OR, unknown values, inclusive age bounds, discoverability), preference conversion, configuration guardrails, paging and saved-search rules.

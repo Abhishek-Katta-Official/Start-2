@@ -30,6 +30,9 @@ public sealed class MemberAccountRepository(MemberDbContext context) : IMemberAc
     public async Task<IReadOnlyList<MemberAccount>> ListByIdsAsync(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken) =>
         await context.MemberAccounts.Where(member => ids.Contains(member.Id)).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<MemberAccount>> ListByUsersAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken) =>
+        await context.MemberAccounts.AsNoTracking().Where(member => userIds.Contains(member.UserId)).ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyList<MemberAccount>> ListByMatchmakerAsync(Guid matchmakerId, CancellationToken cancellationToken) =>
         await context.MemberAccounts
             .AsNoTracking()

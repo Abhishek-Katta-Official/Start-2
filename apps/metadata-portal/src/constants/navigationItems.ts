@@ -12,6 +12,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Member settings', path: '/member-settings' },
   { label: 'Profile fields', path: '/profile-settings' },
   { label: 'Preference fields', path: '/preference-fields' },
+  { label: 'Search filters', path: '/search-fields' },
   { label: 'Plans', path: '/plans' },
   { label: 'Matching', path: '/matching' },
   { label: 'Engagement', path: '/engagement' },

@@ -12,6 +12,7 @@ public static class ShortlistInfrastructureRegistration
     public static IServiceCollection AddShortlistInfrastructure(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddBrickDbContext<ShortlistDbContext>(configuration, ShortlistDbContext.SchemaName)
+            .AddScoped<IMemberShortlistRepository, MemberShortlistRepository>()
             .AddScoped<IShortlistEntryRepository, ShortlistEntryRepository>()
             .AddScoped<IShortlistSettingsRepository, ShortlistSettingsRepository>();
 }

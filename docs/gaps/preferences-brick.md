@@ -83,7 +83,7 @@ These are the spec's recommended defaults.
 | Draft or publish configuration | Partial | Each save is published immediately as a new revision. There are no effective dates and no cache. | PREF-17 |
 | `PreferenceCriterionOption` table | Not planned | Values are stored inside the criterion JSON. The spec allows this ("keep editable criteria in a draft aggregate"). | PREF-01 |
 | Template screens | Missing | The API is complete. There's no admin screen and no picker in the editor. | PREF-19, PREF-25 |
-| Search | Missing | Profile search doesn't read the active preference version. | PREF-21 |
+| Search | Done | The Search brick builds Preference and Combined searches from the active published version (must-haves and exclusions) through `IMatchPreferenceSource`. | PREF-21 |
 | Recommendation version | Missing | Recommendations don't store the preference version. Criterion weights and priority aren't used in scoring. | PREF-22 |
 | Unknown policy Review | Partial | Review passes the candidate but nothing flags them for manual review. | PREF-22 |
 | Matchmaker exceptions | Missing | No candidate-specific exception request or member approval (PR-017, PR-018). | PREF-23 |
