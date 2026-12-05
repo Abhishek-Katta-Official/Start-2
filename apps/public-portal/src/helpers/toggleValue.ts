@@ -1,0 +1,3 @@
+export function toggleValue(values: readonly string[], value: string): string[] {
+  return values.includes(value) ? values.filter((current) => current !== value) : [...values, value];
+}

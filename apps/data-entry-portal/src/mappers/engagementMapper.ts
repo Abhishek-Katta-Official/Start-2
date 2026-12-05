@@ -3,7 +3,7 @@ import type { CurationMember } from '../types/CurationMember';
 import type { InterestDraft } from '../types/InterestDraft';
 
 const hasOpenInterest = (inbox: InterestInbox | undefined, candidateUserId: string) =>
-  [...(inbox?.received ?? []), ...(inbox?.sent ?? [])].some((item) => item.otherUserId === candidateUserId && (item.status === 'Sent' || item.status === 'Accepted'));
+  [...(inbox?.received ?? []), ...(inbox?.sent ?? [])].some((item) => item.otherUserId === candidateUserId && (item.status === 'Pending' || item.status === 'Accepted'));
 
 export const listEngageableCandidates = (published: ProfileCard[], member: CurationMember, inbox: InterestInbox | undefined): ProfileCard[] =>
   published.filter((card) => card.ownerUserId !== member.userId && card.gender !== member.gender && !hasOpenInterest(inbox, card.ownerUserId));

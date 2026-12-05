@@ -13,6 +13,5 @@ public interface IMemberShortlistRepository
     Task<MemberShortlist?> FindDefaultAsync(Guid ownerUserId, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<MemberShortlist>> ListForOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken);
-
     Task SaveChangesAsync(CancellationToken cancellationToken);
 }

@@ -14,6 +14,11 @@ public sealed class InterestPolicyConfiguration : IEntityTypeConfiguration<Inter
         builder.Property(policy => policy.Status).StoreAsRequiredString(16);
         builder.Property(policy => policy.Notes).HasMaxLength(InterestPolicy.NotesMaxLength);
         builder.ComplexProperty(policy => policy.Settings);
+        ConfigureIndexes(builder);
+    }
+
+    private static void ConfigureIndexes(EntityTypeBuilder<InterestPolicy> builder)
+    {
         builder.HasIndex(policy => new { policy.Scope, policy.ScopeId, policy.Version }).IsUnique();
         builder.HasIndex(policy => new { policy.Scope, policy.ScopeId, policy.Status });
     }

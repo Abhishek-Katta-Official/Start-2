@@ -1,5 +1,7 @@
 using Matrimony.SharedKernel.Matching;
 using Matrimony.Shortlist.Domain.Entities;
+using Matrimony.Shortlist.Domain.Values;
+using Matrimony.Shortlist.DTOs.Requests;
 using Matrimony.Shortlist.DTOs.Responses;
 using Matrimony.Shortlist.Models.ValueObjects;
 
@@ -29,7 +31,37 @@ public static class ShortlistMapper
             hasPaidPlan);
 
     public static ShortlistSettingsResponse MapToResponse(this ShortlistSettings settings) =>
-        new(settings.FreeLimit, settings.PaidLimit, settings.UpdatedOn, settings.MaxShortlists);
+        new(
+            settings.FreeLimit,
+            settings.PaidLimit,
+            settings.UpdatedOn,
+            settings.MaxShortlists,
+            settings.AllowNotes,
+            settings.MaxNotesPerCandidate,
+            settings.NoteMaxLength,
+            settings.AllowCustomTags,
+            settings.MaxTagsPerMember,
+            settings.MaxTagsPerCandidate,
+            settings.AllowComparison,
+            settings.MaxCandidatesForComparison,
+            settings.AllowReminders,
+            settings.MaxRemindersPerCandidate);
+
+    public static ShortlistSettingsChange MapToChange(this ShortlistSettingsRequest request) =>
+        new(
+            request.FreeLimit,
+            request.PaidLimit,
+            request.MaxShortlists,
+            request.AllowNotes,
+            request.MaxNotesPerCandidate,
+            request.NoteMaxLength,
+            request.AllowCustomTags,
+            request.MaxTagsPerMember,
+            request.MaxTagsPerCandidate,
+            request.AllowComparison,
+            request.MaxCandidatesForComparison,
+            request.AllowReminders,
+            request.MaxRemindersPerCandidate);
 
     public static ShortlistEntryStatisticsResponse MapToStatisticsResponse(this IReadOnlyList<ShortlistEntry> entries)
     {

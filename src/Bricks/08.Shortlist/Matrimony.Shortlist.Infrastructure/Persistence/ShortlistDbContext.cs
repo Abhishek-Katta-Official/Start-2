@@ -17,4 +17,16 @@ public sealed class ShortlistDbContext(DbContextOptions<ShortlistDbContext> opti
     public DbSet<ShortlistEntry> ShortlistEntries => Set<ShortlistEntry>();
 
     public DbSet<ShortlistSettings> ShortlistSettings => Set<ShortlistSettings>();
+
+    public DbSet<ShortlistNote> ShortlistNotes => Set<ShortlistNote>();
+
+    public DbSet<ShortlistTag> ShortlistTags => Set<ShortlistTag>();
+
+    public DbSet<ShortlistItemTag> ShortlistItemTags => Set<ShortlistItemTag>();
+
+    public DbSet<ShortlistReminder> ShortlistReminders => Set<ShortlistReminder>();
+
+    public DbSet<ShortlistActivity> ShortlistActivities => Set<ShortlistActivity>();
+
+    public DbSet<ShortlistOutboxMessage> ShortlistOutboxMessages => Set<ShortlistOutboxMessage>();
 }

@@ -312,27 +312,40 @@
   },
   {
     "folder": "08.Shortlist", "title": "Shortlist", "group": "Engagement", "schema": "engagement", "sdlcEpic": "EPIC-15: Communication",
-    "mvp": "Add, remove, private notes.",
-    "purpose": "Let members privately save and organise candidates to decide later.",
-    "actors": [["Member", "Shortlists profiles"], ["Matchmaker", "Shortlists for families"]],
-    "portals": { "public": "Shortlist and notes", "dataEntry": "Shortlists for assisted members", "metadata": "Shortlist size per plan" },
+    "mvp": "Named private shortlists, add/remove, priority and review status, private notes, tags, comparison of 2-4 candidates, reminders, settings and activity history (spec \"08. Shortlist\", SH-01 to SH-40, phases 1-3).",
+    "purpose": "Let members, families and matchmakers privately save, organise, compare and follow up the candidates they are considering, without telling the candidate.",
+    "actors": [["Member", "Creates shortlists, saves, organises, compares and follows up candidates"], ["Family member", "Manages a shortlist with delegated access (phase 4)"], ["Matchmaker", "Shortlists and follows up candidates for assisted members"], ["Platform Admin", "Configures limits and features"]],
+    "portals": { "public": "Shortlists dashboard, list detail with filters, priority, review status, tags, notes, reminders and comparison", "dataEntry": "Shortlists for assisted members", "metadata": "Shortlist size per plan, number of lists, notes, tags, comparison and reminder limits and switches" },
     "stories": [
-      { "text": "As a member, I want to shortlist a profile with one tap so that I can come back to it.", "priority": "P1" },
-      { "text": "As a member, I want to categorise shortlisted candidates and add private notes so that I can compare them.", "priority": "P2" }
+      { "text": "As a member, I want to shortlist a profile with one tap so that I can come back to it.", "priority": "P0" },
+      { "text": "As a member, I want several named shortlists so that I can group candidates (for example Strong matches, Family review).", "priority": "P1" },
+      { "text": "As a member, I want to set priority and review status and add tags and private notes so that I can track my decision.", "priority": "P1" },
+      { "text": "As a member, I want to compare two to four shortlisted candidates side by side so that I can decide between them.", "priority": "P1" },
+      { "text": "As a member, I want reminders on shortlisted candidates so that I follow up on time.", "priority": "P2" },
+      { "text": "As a member, I want to share a shortlist with my family so that we can decide together.", "priority": "P2" }
     ],
     "acceptance": [
       { "story": "US-08-01 Shortlist", "scenarios": [
         ["a member shortlists a profile", "it is saved", "the other member is not notified"],
-        ["a shortlisted member marries or is deleted", "the shortlist loads", "the entry is removed"]
+        ["a candidate blocks the member or unpublishes the profile", "the shortlist loads", "the entry shows as Not available and cannot be compared"],
+        ["a member asks for their data to be deleted", "the deletion event is processed", "their shortlists are removed and other members' entries for them are removed"]
+      ] },
+      { "story": "US-08-04 Comparison", "scenarios": [
+        ["a member selects one candidate", "they compare", "the request is refused with shortlist.invalid_comparison_count"],
+        ["the members are not connected", "they compare", "income and horoscope show Not available"]
+      ] },
+      { "story": "US-08-05 Reminders", "scenarios": [
+        ["a reminder is due", "the five-minute job runs", "the member gets an in-app notification and the reminder is marked Sent"],
+        ["a candidate is removed from the shortlist", "the removal is saved", "its open reminders are cancelled"]
       ] }
     ],
-    "functional": ["Add and remove.", "Categories and private notes.", "Maximum size per plan.", "Clean up entries when the other member leaves."],
-    "rules": ["Shortlists are private unless the business enables \"who shortlisted me\".", "UNIQUE(MemberId, ShortlistedMemberId)."],
-    "aggregate": "Shortlist",
-    "entities": [["ShortlistEntry", "engagement.shortlists"]],
-    "events": { "publishes": ["ShortlistCreated"], "consumes": ["MemberStatusChanged"] },
-    "nonFunctional": ["Optimistic UI; add/remove feels instant."],
-    "questions": ["Should \"who shortlisted me\" be a paid feature?"],
+    "functional": ["Named shortlists: create, rename, archive, restore, delete, reorder; one default list per member.", "Add and remove candidates; the same candidate may be in several lists, once per list.", "Priority (Low, Normal, High, Urgent) and review status (Saved to Archived), custom order and sorting.", "Private notes (limit and length configurable); author recorded.", "System tags and custom tags; assign and unassign per item; filter by tag, priority and status.", "Compare 2 to 4 candidates with privacy-aware fields; compatibility from Matching.", "Reminders (Review, Family discussion, Follow up, Custom) with time zone; complete, dismiss, cancel; due reminders notify in-app.", "Append-only activity history and transactional outbox events.", "Maximum sizes and feature switches in settings.", "Clean up when a member is deleted."],
+    "rules": ["Shortlists are private; the candidate is never notified.", "UNIQUE(ShortlistId, CandidateUserId) among active entries.", "Blocked or unpublished candidates show as Not available.", "Income and horoscope are compared only when the members are connected.", "Lowering a limit never removes existing data; it applies to new actions."],
+    "aggregate": "MemberShortlist",
+    "entities": [["MemberShortlist", "engagement.MemberShortlists"], ["ShortlistEntry", "engagement.ShortlistEntries"], ["ShortlistNote", "engagement.ShortlistNotes"], ["ShortlistTag", "engagement.ShortlistTags"], ["ShortlistItemTag", "engagement.ShortlistItemTags"], ["ShortlistReminder", "engagement.ShortlistReminders"], ["ShortlistActivity", "engagement.ShortlistActivities"], ["ShortlistOutboxMessage", "engagement.ShortlistOutboxMessages"], ["ShortlistSettings", "engagement.ShortlistSettings"]],
+    "events": { "publishes": ["ShortlistCreated", "ShortlistUpdated", "ShortlistArchived", "ShortlistRestored", "ShortlistDeleted", "CandidateAddedToShortlist", "CandidateRemovedFromShortlist", "ShortlistPriorityChanged", "ShortlistReviewStatusChanged", "ShortlistNoteCreated", "ShortlistTagAssigned", "ShortlistReminderScheduled", "ShortlistReminderDue", "ShortlistReminderCompleted"], "consumes": ["MemberDeletionRequested"] },
+    "nonFunctional": ["Optimistic concurrency on every record (409 shortlist.concurrent_change).", "Item lists are paged (50 by default, 100 at most).", "Notes and tag names never appear in event payloads."],
+    "questions": ["Should \"who shortlisted me\" be a paid feature?", "Which family relationships may edit a shared shortlist, and which only view it?"],
     "sources": ["1278137", "1278162"]
   },
   {

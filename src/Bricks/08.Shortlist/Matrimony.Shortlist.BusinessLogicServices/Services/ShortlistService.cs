@@ -7,7 +7,13 @@ using Matrimony.Shortlist.DTOs.Responses;
 
 namespace Matrimony.Shortlist.BusinessLogicServices.Services;
 
-public sealed class ShortlistService(IMemberShortlistRepository shortlists, IShortlistEntryRepository entries, ShortlistAdder adder, ShortlistReader reader) : IShortlistService
+public sealed class ShortlistService(
+    IMemberShortlistRepository shortlists,
+    IShortlistEntryRepository entries,
+    ShortlistAdder adder,
+    ShortlistReader reader,
+    ShortlistItemRemover remover,
+    ShortlistCommitter committer) : IShortlistService
 {
     public Task<ShortlistResponse> ListAsync(Guid ownerUserId, CancellationToken cancellationToken) =>
         reader.ReadAsync(ownerUserId, cancellationToken);
@@ -18,13 +24,13 @@ public sealed class ShortlistService(IMemberShortlistRepository shortlists, ISho
         return await reader.ReadAsync(ownerUserId, cancellationToken);
     }
 
-    public async Task<ShortlistResponse> RemoveAsync(Guid ownerUserId, Guid candidateUserId, CancellationToken cancellationToken)
+    public async Task<ShortlistResponse> RemoveAsync(Guid ownerUserId, Guid actorUserId, Guid candidateUserId, CancellationToken cancellationToken)
     {
         if (await shortlists.FindDefaultAsync(ownerUserId, cancellationToken) is { } shortlist
             && await entries.FindInShortlistAsync(shortlist.Id, candidateUserId, cancellationToken) is { } entry)
         {
-            entries.Remove(entry);
-            await entries.SaveChangesAsync(cancellationToken);
+            await remover.RemoveAsync([entry], actorUserId, cancellationToken);
+            await committer.CommitAsync(cancellationToken);
         }
         return await reader.ReadAsync(ownerUserId, cancellationToken);
     }

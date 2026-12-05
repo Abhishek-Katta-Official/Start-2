@@ -52,10 +52,17 @@ public sealed class ShortlistEntry : AuditableEntity
 
     public void ChangeNote(string? note) => Note = ShortlistRules.NormalizeNote(note);
 
-    public void Organize(ShortlistPriority? priority, ShortlistReviewStatus? reviewStatus, int? displayOrder)
+    public IReadOnlyList<ShortlistActivityRecord> Organize(Guid actorUserId, ShortlistPriority? priority, ShortlistReviewStatus? reviewStatus, int? displayOrder)
     {
+        var changes = ShortlistEntryChanges.Describe(this, actorUserId, priority, reviewStatus);
         Priority = priority ?? Priority;
         ReviewStatus = reviewStatus ?? ReviewStatus;
         DisplayOrder = displayOrder ?? DisplayOrder;
+        return changes;
     }
+
+    public void MoveTo(int displayOrder) => DisplayOrder = displayOrder;
+
+    public ShortlistActivityRecord ToActivity(Guid actorUserId, ShortlistActivityAction action, string? detail = null) =>
+        new(ShortlistId, Id, OwnerUserId, actorUserId, action, detail);
 }

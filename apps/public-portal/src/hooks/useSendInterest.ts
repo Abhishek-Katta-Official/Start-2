@@ -5,6 +5,6 @@ export function useSendInterest() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (body: SendInterestRequest) => interestsApi.send(body),
-    onSuccess: (inbox) => queryClient.setQueryData(['interests', 'me'], inbox),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['interests', 'me'] }),
   });
 }

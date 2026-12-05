@@ -17,7 +17,7 @@ public static class AssistedShortlistEndpoints
             service.ListAsync(memberUserId, cancellationToken).ToOkAsync());
         assisted.MapPost("/", (Guid memberUserId, ShortlistEntryRequest request, ClaimsPrincipal user, IShortlistService service, CancellationToken cancellationToken) =>
             service.AddAsync(memberUserId, user.ReadUserId(), request, cancellationToken).ToOkAsync());
-        assisted.MapDelete("/{candidateUserId:guid}", (Guid memberUserId, Guid candidateUserId, IShortlistService service, CancellationToken cancellationToken) =>
-            service.RemoveAsync(memberUserId, candidateUserId, cancellationToken).ToOkAsync());
+        assisted.MapDelete("/{candidateUserId:guid}", (Guid memberUserId, Guid candidateUserId, ClaimsPrincipal user, IShortlistService service, CancellationToken cancellationToken) =>
+            service.RemoveAsync(memberUserId, user.ReadUserId(), candidateUserId, cancellationToken).ToOkAsync());
     }
 }

@@ -32,6 +32,9 @@ public static class ShortlistListEndpoints
             service.RestoreAsync(user.ReadUserId(), shortlistId, cancellationToken).ToOkAsync());
         lists.MapDelete("/{shortlistId:guid}", (Guid shortlistId, ClaimsPrincipal user, IMemberShortlistService service, CancellationToken cancellationToken) =>
             service.DeleteAsync(user.ReadUserId(), shortlistId, cancellationToken).ToNoContentAsync());
+        lists.MapGet("/{shortlistId:guid}", (Guid shortlistId, ClaimsPrincipal user, IMemberShortlistService service, CancellationToken cancellationToken) =>
+            service.FindAsync(user.ReadUserId(), shortlistId, cancellationToken).ToOkAsync());
         lists.MapShortlistItemEndpoints();
+        lists.MapShortlistOrganizationEndpoints();
     }
 }

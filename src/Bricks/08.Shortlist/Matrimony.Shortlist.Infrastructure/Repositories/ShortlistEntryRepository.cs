@@ -39,5 +39,11 @@ public sealed class ShortlistEntryRepository(ShortlistDbContext context) : IShor
     public async Task<IReadOnlyList<ShortlistEntry>> ListAsync(CancellationToken cancellationToken) =>
         await context.ShortlistEntries.AsNoTracking().ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<ShortlistEntry>> ListForOwnerAsync(Guid ownerUserId, IReadOnlyCollection<Guid> entryIds, CancellationToken cancellationToken) =>
+        await context.ShortlistEntries.AsNoTracking().Where(entry => entry.OwnerUserId == ownerUserId && entryIds.Contains(entry.Id)).ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<ShortlistEntry>> ListTrackedInvolvingAsync(Guid userId, CancellationToken cancellationToken) =>
+        await context.ShortlistEntries.Where(entry => entry.OwnerUserId == userId || entry.CandidateUserId == userId).ToListAsync(cancellationToken);
+
     public Task SaveChangesAsync(CancellationToken cancellationToken) => context.SaveChangesAsync(cancellationToken);
 }

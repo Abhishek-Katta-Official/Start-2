@@ -16,7 +16,7 @@ public sealed class ShortlistSettingsService(IShortlistSettingsRepository reposi
     public async Task<ShortlistSettingsResponse> UpdateAsync(ShortlistSettingsRequest request, CancellationToken cancellationToken)
     {
         var settings = await repository.FindCurrentAsync(cancellationToken) ?? repository.Add(ShortlistSettings.CreateDefault());
-        settings.Update(request.FreeLimit, request.PaidLimit, request.MaxShortlists);
+        settings.Update(request.MapToChange());
         await repository.SaveChangesAsync(cancellationToken);
         return settings.MapToResponse();
     }

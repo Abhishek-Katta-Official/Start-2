@@ -6,7 +6,7 @@ export function useInterestInbox() {
   const inbox = useQuery({ queryKey: ['interests', 'me'], queryFn: () => interestsApi.readInbox() });
   const act = useMutation({
     mutationFn: ({ interestId, action }: { interestId: string; action: InterestAction }) => interestsApi.act(interestId, action),
-    onSuccess: (updated) => queryClient.setQueryData(['interests', 'me'], updated),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['interests', 'me'] }),
   });
   return { inbox, act, onAct: (interestId: string, action: InterestAction) => act.mutate({ interestId, action }) };
 }

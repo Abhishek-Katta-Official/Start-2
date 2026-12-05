@@ -22,5 +22,9 @@ public interface IShortlistEntryRepository
 
     Task<IReadOnlyList<ShortlistEntry>> ListAsync(CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<ShortlistEntry>> ListForOwnerAsync(Guid ownerUserId, IReadOnlyCollection<Guid> entryIds, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<ShortlistEntry>> ListTrackedInvolvingAsync(Guid userId, CancellationToken cancellationToken);
+
     Task SaveChangesAsync(CancellationToken cancellationToken);
 }

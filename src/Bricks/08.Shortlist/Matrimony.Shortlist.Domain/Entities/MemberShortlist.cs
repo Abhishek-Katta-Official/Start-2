@@ -1,6 +1,7 @@
 using Matrimony.SharedKernel;
 using Matrimony.Shortlist.Domain.Enums;
 using Matrimony.Shortlist.Domain.Rules;
+using Matrimony.Shortlist.Domain.Values;
 
 namespace Matrimony.Shortlist.Domain.Entities;
 
@@ -78,6 +79,9 @@ public sealed class MemberShortlist : AuditableEntity
     public void Touch(DateTimeOffset now) => LastActivityOn = now;
 
     public void MoveTo(int displayOrder) => DisplayOrder = displayOrder;
+
+    public ShortlistActivityRecord ToActivity(Guid actorUserId, ShortlistActivityAction action, string? detail = null) =>
+        new(Id, null, OwnerUserId, actorUserId, action, detail);
 
     private void EnsureNotDefault()
     {

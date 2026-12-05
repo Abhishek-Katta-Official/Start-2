@@ -2,7 +2,7 @@ import type { Interest } from '@matrimony/api-client';
 import type { InterestActionOption } from '../types/InterestActionOption';
 
 export function listInterestActions(interest: Interest): InterestActionOption[] {
-  return interest.status !== 'Sent'
+  return interest.status !== 'Pending'
     ? []
     : interest.direction === 'Received'
       ? [

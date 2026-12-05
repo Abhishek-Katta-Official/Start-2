@@ -1,5 +1,3 @@
-using Matrimony.SharedKernel;
-using Matrimony.SharedKernel.Matching;
 using Matrimony.Shortlist.Domain.Entities;
 using Matrimony.Shortlist.Domain.Repositories;
 using Matrimony.Shortlist.Domain.Rules;
@@ -17,14 +15,12 @@ public static class ShortlistRepositoryExtensions
     public static async Task<ShortlistEntry> RequireOwnedAsync(this IShortlistEntryRepository repository, Guid ownerUserId, Guid entryId, CancellationToken cancellationToken) =>
         await repository.FindAsync(entryId, cancellationToken) is { } entry && entry.OwnerUserId == ownerUserId ? entry : throw ShortlistErrors.ItemNotFound();
 
-    public static async Task EnsurePublishedAsync(this IMatchProfileSource profiles, Guid userId, CancellationToken cancellationToken)
-    {
-        if (await profiles.FindPublishedAsync(userId, cancellationToken) is null)
-        {
-            throw new BusinessRuleException("shortlist.profile_not_available", "This profile is not available.");
-        }
-    }
+    public static async Task<ShortlistNote> RequireOwnedAsync(this IShortlistNoteRepository repository, Guid ownerUserId, Guid noteId, CancellationToken cancellationToken) =>
+        await repository.FindAsync(noteId, cancellationToken) is { } note && note.OwnerUserId == ownerUserId ? note : throw ShortlistErrors.NoteNotFound();
 
-    public static async Task<IReadOnlyDictionary<Guid, MatchProfileSnapshot>> MapPublishedByUserAsync(this IMatchProfileSource profiles, CancellationToken cancellationToken) =>
-        (await profiles.ListPublishedAsync(cancellationToken)).ToDictionary(profile => profile.UserId);
+    public static async Task<ShortlistTag> RequireOwnedAsync(this IShortlistTagRepository repository, Guid ownerUserId, Guid tagId, CancellationToken cancellationToken) =>
+        await repository.FindAsync(tagId, cancellationToken) is { } tag && tag.OwnerUserId == ownerUserId ? tag : throw ShortlistErrors.TagNotFound();
+
+    public static async Task<ShortlistReminder> RequireOwnedAsync(this IShortlistReminderRepository repository, Guid ownerUserId, Guid reminderId, CancellationToken cancellationToken) =>
+        await repository.FindAsync(reminderId, cancellationToken) is { } reminder && reminder.OwnerUserId == ownerUserId ? reminder : throw ShortlistErrors.ReminderNotFound();
 }

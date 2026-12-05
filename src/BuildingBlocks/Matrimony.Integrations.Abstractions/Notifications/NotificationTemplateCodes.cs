@@ -51,4 +51,6 @@ public static class NotificationTemplateCodes
     public const string OnboardingStatusChanged = "onboarding.status_changed";
 
     public const string SearchNewMatches = "search.new_matches";
+
+    public const string ShortlistReminder = "shortlist.reminder";
 }

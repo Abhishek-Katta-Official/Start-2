@@ -1,7 +1,9 @@
 namespace Matrimony.Integrations.Jobs;
 
-public sealed record DailyCronSchedule(TimeOnly RunsAtUtc)
+public sealed record DailyCronSchedule(TimeOnly RunsAtUtc) : IRecurringSchedule
 {
+    public string Description => $"daily at {RunsAtUtc} UTC";
+
     public static DailyCronSchedule? Read(string cronExpression) =>
         cronExpression.Split(' ', StringSplitOptions.RemoveEmptyEntries) is [var minuteText, var hourText, "*", "*", "*"]
         && int.TryParse(minuteText, out var minute) && minute is >= 0 and < 60

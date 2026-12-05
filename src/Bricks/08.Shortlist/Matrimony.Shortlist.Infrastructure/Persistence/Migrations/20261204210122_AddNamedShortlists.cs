@@ -90,6 +90,22 @@ namespace Matrimony.Shortlist.Infrastructure.Persistence.Migrations
                     table.PrimaryKey("PK_MemberShortlists", x => x.Id);
                 });
 
+            migrationBuilder.Sql("""
+                INSERT INTO [engagement].[MemberShortlists] ([Id], [OwnerUserId], [Name], [IsDefault], [Status], [DisplayOrder], [CreatedByUserId], [LastActivityOn], [CreatedOn], [IsDeleted])
+                SELECT NEWID(), [OwnerUserId], N'My Shortlist', 1, N'Active', 0, [OwnerUserId], SYSDATETIMEOFFSET(), SYSDATETIMEOFFSET(), 0
+                FROM (SELECT DISTINCT [OwnerUserId] FROM [engagement].[ShortlistEntries]) AS [Owners];
+
+                UPDATE [Entries]
+                SET [ShortlistId] = [Lists].[Id],
+                    [Source] = CASE WHEN [Entries].[Source] = N'' THEN N'Manual' ELSE [Entries].[Source] END,
+                    [Priority] = CASE WHEN [Entries].[Priority] = N'' THEN N'Normal' ELSE [Entries].[Priority] END,
+                    [ReviewStatus] = CASE WHEN [Entries].[ReviewStatus] = N'' THEN N'Saved' ELSE [Entries].[ReviewStatus] END
+                FROM [engagement].[ShortlistEntries] AS [Entries]
+                INNER JOIN [engagement].[MemberShortlists] AS [Lists] ON [Lists].[OwnerUserId] = [Entries].[OwnerUserId] AND [Lists].[IsDefault] = 1;
+
+                UPDATE [engagement].[ShortlistSettings] SET [MaxShortlists] = 10 WHERE [MaxShortlists] = 0;
+                """);
+
             migrationBuilder.CreateIndex(
                 name: "IX_ShortlistEntries_CandidateUserId",
                 schema: "engagement",

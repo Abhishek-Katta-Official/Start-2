@@ -1,4 +1,5 @@
 using Matrimony.SharedKernel.Matching;
+using Matrimony.Shortlist.BusinessLogicServices.Helpers;
 using Matrimony.Shortlist.Domain.Entities;
 using Matrimony.Shortlist.Domain.Enums;
 using Matrimony.Shortlist.Domain.Rules;
@@ -22,7 +23,7 @@ public static class ShortlistItemMapper
     public static ShortlistSummaryResponse MapToSummary(this MemberShortlist shortlist, int candidateCount) =>
         new(shortlist.Id, shortlist.Name, shortlist.Description, shortlist.IsDefault, shortlist.Status.ToString(), shortlist.DisplayOrder, candidateCount, shortlist.LastActivityOn);
 
-    public static ShortlistItemResponse MapToItem(this ShortlistEntry entry, MatchProfileSnapshot? candidate, bool isAlreadySaved) =>
+    public static ShortlistItemResponse MapToItem(this ShortlistEntry entry, MatchProfileSnapshot? candidate, bool isAlreadySaved, ShortlistItemExtras extras) =>
         new(
             entry.Id,
             entry.ShortlistId,
@@ -36,12 +37,18 @@ public static class ShortlistItemMapper
             entry.IsAddedOnBehalf,
             isAlreadySaved,
             candidate is not null,
-            candidate is null ? null : new ShortlistCandidateResponse(candidate.DisplayName, candidate.Initials, candidate.Age, candidate.City, candidate.HighestEducation, candidate.Occupation));
+            candidate is null ? null : new ShortlistCandidateResponse(candidate.DisplayName, candidate.Initials, candidate.Age, candidate.City, candidate.HighestEducation, candidate.Occupation),
+            extras.TagsFor(entry.Id).Select(tag => tag.MapToResponse()).ToList(),
+            extras.NoteCounts.GetValueOrDefault(entry.Id),
+            extras.ReminderCounts.GetValueOrDefault(entry.Id));
 
-    public static ShortlistItemsResponse MapToItems(this MemberShortlist shortlist, IReadOnlyList<ShortlistEntry> items, IReadOnlyDictionary<Guid, MatchProfileSnapshot> people, ShortlistCapacity capacity) =>
+    public static ShortlistItemsResponse MapToItems(this MemberShortlist shortlist, ShortlistItemPage page, int candidateCount, IReadOnlyDictionary<Guid, MatchProfileSnapshot> people, ShortlistItemExtras extras, ShortlistCapacity capacity) =>
         new(
-            shortlist.MapToSummary(items.Count),
-            items.Select(item => item.MapToItem(people.GetValueOrDefault(item.CandidateUserId), false)).ToList(),
+            shortlist.MapToSummary(candidateCount),
+            page.Items.Select(item => item.MapToItem(people.GetValueOrDefault(item.CandidateUserId), false, extras)).ToList(),
             capacity.Limit,
-            capacity.HasPaidPlan);
+            capacity.HasPaidPlan,
+            page.TotalCount,
+            page.Page,
+            page.PageSize);
 }

@@ -10,5 +10,6 @@ public static class ShortlistApiRegistration
     public static IServiceCollection AddShortlistApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddShortlistBusinessLogic()
+            .AddShortlistSchedule()
             .AddShortlistInfrastructure(configuration);
 }

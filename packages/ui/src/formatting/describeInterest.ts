@@ -1,11 +1,16 @@
 import type { Interest } from '@matrimony/api-client';
 
 const statusLabels: Record<Interest['status'], string> = {
-  Sent: 'Awaiting reply',
+  Pending: 'Awaiting reply',
   Accepted: 'Connected',
   Declined: 'Declined',
   Withdrawn: 'Withdrawn',
   Expired: 'Expired',
+  Cancelled: 'Cancelled',
+  InformationRequested: 'More information requested',
+  ResponseReceived: 'Information shared',
+  Blocked: 'Closed',
+  UnderReview: 'Under review',
 };
 
 const formatDate = (value: string) => new Date(value).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
@@ -27,7 +32,7 @@ export function describeInterestNote(interest: Interest): string | undefined {
     ? 'You are connected. Chat and contact details open in the next release.'
     : interest.message
       ? `“${interest.message}”`
-      : interest.status === 'Sent'
+      : interest.status === 'Pending'
         ? `Waiting for a reply until ${formatDate(interest.expiresOn)}`
         : undefined;
 }

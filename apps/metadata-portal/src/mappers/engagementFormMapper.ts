@@ -9,6 +9,17 @@ export const mapEngagementForm = (interest: EngagementSettings, shortlist: Short
   paidDailyInterestLimit: `${interest.paidDailyInterestLimit}`,
   freeShortlistLimit: `${shortlist.freeLimit}`,
   paidShortlistLimit: `${shortlist.paidLimit}`,
+  maxShortlists: `${shortlist.maxShortlists ?? 10}`,
+  maxNotesPerCandidate: `${shortlist.maxNotesPerCandidate ?? 20}`,
+  noteMaxLength: `${shortlist.noteMaxLength ?? 1000}`,
+  maxTagsPerMember: `${shortlist.maxTagsPerMember ?? 30}`,
+  maxTagsPerCandidate: `${shortlist.maxTagsPerCandidate ?? 10}`,
+  maxCandidatesForComparison: `${shortlist.maxCandidatesForComparison ?? 4}`,
+  maxRemindersPerCandidate: `${shortlist.maxRemindersPerCandidate ?? 5}`,
+  allowNotes: shortlist.allowNotes ?? true,
+  allowCustomTags: shortlist.allowCustomTags ?? true,
+  allowComparison: shortlist.allowComparison ?? true,
+  allowReminders: shortlist.allowReminders ?? true,
 });
 
 export const mapInterestSettingsRequest = (values: EngagementFormValues): EngagementSettings => ({
@@ -21,4 +32,15 @@ export const mapInterestSettingsRequest = (values: EngagementFormValues): Engage
 export const mapShortlistSettingsRequest = (values: EngagementFormValues): ShortlistSettings => ({
   freeLimit: toWholeNumber(values.freeShortlistLimit),
   paidLimit: toWholeNumber(values.paidShortlistLimit),
+  maxShortlists: toWholeNumber(values.maxShortlists),
+  allowNotes: values.allowNotes,
+  maxNotesPerCandidate: toWholeNumber(values.maxNotesPerCandidate),
+  noteMaxLength: toWholeNumber(values.noteMaxLength),
+  allowCustomTags: values.allowCustomTags,
+  maxTagsPerMember: toWholeNumber(values.maxTagsPerMember),
+  maxTagsPerCandidate: toWholeNumber(values.maxTagsPerCandidate),
+  allowComparison: values.allowComparison,
+  maxCandidatesForComparison: toWholeNumber(values.maxCandidatesForComparison),
+  allowReminders: values.allowReminders,
+  maxRemindersPerCandidate: toWholeNumber(values.maxRemindersPerCandidate),
 });

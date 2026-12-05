@@ -1,5 +1,6 @@
 using Matrimony.Shortlist.BusinessLogicServices.Mappers;
 using Matrimony.Shortlist.Domain.Entities;
+using Matrimony.Shortlist.Domain.Enums;
 using Matrimony.Shortlist.Domain.Repositories;
 using Matrimony.Shortlist.Domain.Values;
 using Matrimony.Shortlist.DTOs.Requests;
@@ -12,6 +13,8 @@ public sealed class ShortlistItemAdder(
     IShortlistEntryRepository entries,
     ShortlistCapacityGuard capacity,
     ShortlistItemReader reader,
+    ShortlistJournal journal,
+    ShortlistCommitter committer,
     TimeProvider timeProvider)
 {
     public async Task<ShortlistItemResponse> AddAsync(Guid ownerUserId, Guid actorUserId, Guid shortlistId, ShortlistItemRequest request, CancellationToken cancellationToken)
@@ -22,12 +25,13 @@ public sealed class ShortlistItemAdder(
         return await reader.ReadItemAsync(existing ?? await AddNewAsync(shortlist, actorUserId, draft, cancellationToken), existing is not null, cancellationToken);
     }
 
-    private async Task<ShortlistEntry> AddNewAsync(MemberShortlist shortlist, Guid actorUserId, ShortlistEntryDraft draft, CancellationToken cancellationToken)
+    public async Task<ShortlistEntry> AddNewAsync(MemberShortlist shortlist, Guid actorUserId, ShortlistEntryDraft draft, CancellationToken cancellationToken)
     {
         await capacity.EnsureCanAddAsync(shortlist, draft.CandidateUserId, cancellationToken);
         var entry = entries.Add(ShortlistEntry.Create(shortlist, draft, actorUserId, await entries.CountInShortlistAsync(shortlist.Id, cancellationToken), timeProvider.GetUtcNow()));
         shortlist.Touch(timeProvider.GetUtcNow());
-        await entries.SaveChangesAsync(cancellationToken);
+        journal.RecordEntry(entry, actorUserId, ShortlistActivityAction.CandidateAdded, entry.Source.ToString());
+        await committer.CommitAsync(cancellationToken);
         return entry;
     }
 }

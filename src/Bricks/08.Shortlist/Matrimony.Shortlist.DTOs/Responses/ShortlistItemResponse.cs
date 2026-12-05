@@ -13,4 +13,7 @@ public sealed record ShortlistItemResponse(
     bool IsAddedOnBehalf,
     bool IsAlreadySaved,
     bool IsAvailable,
-    ShortlistCandidateResponse? Candidate);
+    ShortlistCandidateResponse? Candidate,
+    IReadOnlyList<ShortlistTagResponse> Tags,
+    int NoteCount,
+    int OpenReminderCount);

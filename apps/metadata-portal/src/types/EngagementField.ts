@@ -1,6 +1,6 @@
-import type { EngagementFormValues } from './forms/EngagementFormValues';
+import type { EngagementNumberKey } from './EngagementNumberKey';
 
 export interface EngagementField {
-  key: keyof EngagementFormValues;
+  key: EngagementNumberKey;
   label: string;
 }

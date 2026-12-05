@@ -17,6 +17,6 @@ public static class MemberShortlistEndpoints
         group.MapPost("/", (ShortlistEntryRequest request, ClaimsPrincipal user, IShortlistService service, CancellationToken cancellationToken) =>
             service.AddAsync(user.ReadUserId(), user.ReadUserId(), request, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.SignedIn);
         group.MapDelete("/{candidateUserId:guid}", (Guid candidateUserId, ClaimsPrincipal user, IShortlistService service, CancellationToken cancellationToken) =>
-            service.RemoveAsync(user.ReadUserId(), candidateUserId, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.SignedIn);
+            service.RemoveAsync(user.ReadUserId(), user.ReadUserId(), candidateUserId, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.SignedIn);
     }
 }

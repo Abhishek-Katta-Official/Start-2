@@ -5,13 +5,17 @@ namespace Matrimony.Shortlist.BusinessLogicServices.Interfaces;
 
 public interface IShortlistItemService
 {
-    Task<ShortlistItemsResponse> ListAsync(Guid ownerUserId, Guid shortlistId, CancellationToken cancellationToken);
+    Task<ShortlistItemsResponse> ListAsync(Guid ownerUserId, Guid shortlistId, ShortlistItemQuery? query, CancellationToken cancellationToken);
+
+    Task<ShortlistItemResponse> FindAsync(Guid ownerUserId, Guid itemId, CancellationToken cancellationToken);
 
     Task<ShortlistItemResponse> AddAsync(Guid ownerUserId, Guid actorUserId, Guid shortlistId, ShortlistItemRequest request, CancellationToken cancellationToken);
 
-    Task<ShortlistItemResponse> UpdateAsync(Guid ownerUserId, Guid itemId, ShortlistItemUpdateRequest request, CancellationToken cancellationToken);
+    Task<ShortlistItemResponse> UpdateAsync(Guid ownerUserId, Guid actorUserId, Guid itemId, ShortlistItemUpdateRequest request, CancellationToken cancellationToken);
 
-    Task RemoveAsync(Guid ownerUserId, Guid itemId, CancellationToken cancellationToken);
+    Task RemoveAsync(Guid ownerUserId, Guid actorUserId, Guid itemId, CancellationToken cancellationToken);
 
     Task<ShortlistItemsResponse> ReorderAsync(Guid ownerUserId, Guid shortlistId, ShortlistReorderRequest request, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<ShortlistActivityResponse>> ListActivityAsync(Guid ownerUserId, Guid itemId, CancellationToken cancellationToken);
 }

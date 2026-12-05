@@ -10,4 +10,11 @@ export const interestFields: readonly EngagementField[] = [
 export const shortlistFields: readonly EngagementField[] = [
   { key: 'freeShortlistLimit', label: 'Shortlist size (free members)' },
   { key: 'paidShortlistLimit', label: 'Shortlist size (paid plans)' },
+  { key: 'maxShortlists', label: 'Shortlists per member' },
+  { key: 'maxNotesPerCandidate', label: 'Notes per candidate' },
+  { key: 'noteMaxLength', label: 'Characters per note' },
+  { key: 'maxTagsPerMember', label: 'Custom tags per member' },
+  { key: 'maxTagsPerCandidate', label: 'Tags per candidate' },
+  { key: 'maxCandidatesForComparison', label: 'Profiles in one comparison' },
+  { key: 'maxRemindersPerCandidate', label: 'Open reminders per candidate' },
 ];

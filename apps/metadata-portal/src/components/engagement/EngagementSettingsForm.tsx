@@ -1,5 +1,6 @@
-import { FormCard, Notice, PremiumButton, ResponsiveGrid, TextField, describeError, useFormState } from '@matrimony/ui';
+import { FormCard, Notice, PremiumButton, ResponsiveGrid, TextField, ToggleSwitch, describeError, useFormState } from '@matrimony/ui';
 import { interestFields, shortlistFields } from '../../constants/engagementFields';
+import { shortlistToggles } from '../../constants/engagementToggles';
 import { useSaveEngagementSettings } from '../../hooks/useSaveEngagementSettings';
 import { mapEngagementForm } from '../../mappers/engagementFormMapper';
 import type { EngagementSettingsFormProps } from '../../types/EngagementSettingsFormProps';
@@ -16,12 +17,15 @@ export function EngagementSettingsForm({ interest, shortlist }: EngagementSettin
           ))}
         </ResponsiveGrid>
       </FormCard>
-      <FormCard title="Shortlist" subtitle="How many profiles a member can keep on their private shortlist.">
+      <FormCard title="Shortlist" subtitle="Limits and features of private shortlists: lists, notes, tags, comparison and reminders. Lower limits apply to new actions only.">
         <ResponsiveGrid>
           {shortlistFields.map((field) => (
             <TextField key={field.key} label={field.label} value={form.values[field.key]} onChangeText={form.bind(field.key)} keyboardType="number-pad" maxLength={5} />
           ))}
         </ResponsiveGrid>
+        {shortlistToggles.map((toggle) => (
+          <ToggleSwitch key={toggle.key} label={toggle.label} value={form.values[toggle.key]} onChange={form.bind(toggle.key)} />
+        ))}
         {saver.isSuccess && <Notice tone="success" title="Saved. New limits apply to the next interest or shortlist action." />}
         {saver.error && <Notice tone="danger" title={describeError(saver.error) ?? ''} />}
         <PremiumButton label={saver.isPending ? 'Saving…' : 'Save settings'} variant="gold" onPress={() => saver.mutate(form.values)} />

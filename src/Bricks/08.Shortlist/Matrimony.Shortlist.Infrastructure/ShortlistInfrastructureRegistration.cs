@@ -14,5 +14,12 @@ public static class ShortlistInfrastructureRegistration
             .AddBrickDbContext<ShortlistDbContext>(configuration, ShortlistDbContext.SchemaName)
             .AddScoped<IMemberShortlistRepository, MemberShortlistRepository>()
             .AddScoped<IShortlistEntryRepository, ShortlistEntryRepository>()
-            .AddScoped<IShortlistSettingsRepository, ShortlistSettingsRepository>();
+            .AddScoped<IShortlistSettingsRepository, ShortlistSettingsRepository>()
+            .AddScoped<IShortlistNoteRepository, ShortlistNoteRepository>()
+            .AddScoped<IShortlistTagRepository, ShortlistTagRepository>()
+            .AddScoped<IShortlistItemTagRepository, ShortlistItemTagRepository>()
+            .AddScoped<IShortlistReminderRepository, ShortlistReminderRepository>()
+            .AddScoped<IShortlistActivityRepository, ShortlistActivityRepository>()
+            .AddScoped<IShortlistOutboxRepository, ShortlistOutboxRepository>()
+            .AddScoped<IShortlistUnitOfWork, ShortlistUnitOfWork>();
 }

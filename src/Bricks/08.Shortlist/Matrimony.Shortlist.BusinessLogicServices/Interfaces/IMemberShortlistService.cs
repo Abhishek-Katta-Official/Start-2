@@ -7,6 +7,8 @@ public interface IMemberShortlistService
 {
     Task<IReadOnlyList<ShortlistSummaryResponse>> ListAsync(Guid ownerUserId, CancellationToken cancellationToken);
 
+    Task<ShortlistSummaryResponse> FindAsync(Guid ownerUserId, Guid shortlistId, CancellationToken cancellationToken);
+
     Task<ShortlistSummaryResponse> CreateAsync(Guid ownerUserId, Guid actorUserId, ShortlistListRequest request, CancellationToken cancellationToken);
 
     Task<ShortlistSummaryResponse> UpdateAsync(Guid ownerUserId, Guid shortlistId, ShortlistListRequest request, CancellationToken cancellationToken);

@@ -9,7 +9,7 @@ public interface IShortlistService
 
     Task<ShortlistResponse> AddAsync(Guid ownerUserId, Guid actorUserId, ShortlistEntryRequest request, CancellationToken cancellationToken);
 
-    Task<ShortlistResponse> RemoveAsync(Guid ownerUserId, Guid candidateUserId, CancellationToken cancellationToken);
+    Task<ShortlistResponse> RemoveAsync(Guid ownerUserId, Guid actorUserId, Guid candidateUserId, CancellationToken cancellationToken);
 
     Task<ShortlistEntryStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken);
 }

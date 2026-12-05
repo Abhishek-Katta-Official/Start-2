@@ -1,5 +1,4 @@
 using Matrimony.SharedKernel;
-using Matrimony.SharedKernel.Matching;
 using Matrimony.Shortlist.Domain.Entities;
 using Matrimony.Shortlist.Domain.Repositories;
 using Matrimony.Shortlist.Domain.Rules;
@@ -10,7 +9,7 @@ namespace Matrimony.Shortlist.BusinessLogicServices.Helpers;
 public sealed class ShortlistCapacityGuard(
     IShortlistEntryRepository entries,
     IShortlistSettingsRepository settings,
-    IMatchProfileSource profiles,
+    ShortlistAvailability availability,
     IMembershipTierReader tiers)
 {
     public async Task<ShortlistCapacity> ReadAsync(Guid ownerUserId, CancellationToken cancellationToken)
@@ -22,7 +21,7 @@ public sealed class ShortlistCapacityGuard(
     public async Task EnsureCanAddAsync(MemberShortlist shortlist, Guid candidateUserId, CancellationToken cancellationToken)
     {
         ShortlistRules.EnsureNotSelf(shortlist.OwnerUserId, candidateUserId);
-        await profiles.EnsurePublishedAsync(candidateUserId, cancellationToken);
+        await availability.EnsureDiscoverableAsync(shortlist.OwnerUserId, candidateUserId, cancellationToken);
         var capacity = await ReadAsync(shortlist.OwnerUserId, cancellationToken);
         ShortlistRules.EnsureWithinLimit(await entries.CountInShortlistAsync(shortlist.Id, cancellationToken), capacity.Limit, capacity.HasPaidPlan);
     }

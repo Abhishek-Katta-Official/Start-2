@@ -22,10 +22,14 @@ public sealed class InterestSafetyEnforcer(
     {
         var blocked = await blocks.ListBlockedRelationsAsync(memberUserId, cancellationToken);
         if (blocked.Count == 0) return;
-        var change = clock.Change(null, BlockReason);
+        await BlockAllAsync(memberUserId, blocked, clock.Change(null, BlockReason), cancellationToken);
+        await committer.CommitAsync(cancellationToken);
+    }
+
+    private async Task BlockAllAsync(Guid memberUserId, IReadOnlyList<Guid> blocked, InterestChange change, CancellationToken cancellationToken)
+    {
         (await interests.ListOpenInvolvingAsync(memberUserId, blocked, cancellationToken)).ToList().ForEach(interest => BlockRequest(interest, change));
         (await connections.ListForMemberAsync(memberUserId, cancellationToken)).Where(connection => blocked.Contains(connection.OtherMember(memberUserId))).ToList().ForEach(connection => BlockConnection(connection, change));
-        await committer.CommitAsync(cancellationToken);
     }
 
     public bool BlockRequest(InterestRequest interest, InterestChange change)
