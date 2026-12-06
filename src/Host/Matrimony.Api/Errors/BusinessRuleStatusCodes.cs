@@ -33,6 +33,18 @@ public static class BusinessRuleStatusCodes
         ["search.forbidden"] = StatusCodes.Status403Forbidden,
         ["search.saved_not_found"] = StatusCodes.Status404NotFound,
         ["search.history_not_found"] = StatusCodes.Status404NotFound,
+        ["tenant.not_found"] = StatusCodes.Status404NotFound,
+        ["tenant.invitation_not_found"] = StatusCodes.Status404NotFound,
+        ["tenant.provisioning_not_found"] = StatusCodes.Status404NotFound,
+        ["tenant.forbidden"] = StatusCodes.Status403Forbidden,
+        ["tenant.suspended"] = StatusCodes.Status403Forbidden,
+        ["tenant.code_taken"] = StatusCodes.Status409Conflict,
+        ["tenant.invalid_transition"] = StatusCodes.Status409Conflict,
+        ["tenant.not_ready"] = StatusCodes.Status409Conflict,
+        ["tenant.concurrent_change"] = StatusCodes.Status409Conflict,
+        ["tenant.conflict"] = StatusCodes.Status409Conflict,
+        ["tenant.closed"] = StatusCodes.Status409Conflict,
+        ["identity.tenant_suspended"] = StatusCodes.Status403Forbidden,
     };
 
     public static int For(string code) => StatusByCode.GetValueOrDefault(code, StatusCodes.Status400BadRequest);

@@ -1,3 +1,4 @@
+using Matrimony.Api.Security;
 using Matrimony.DataLayer;
 
 namespace Matrimony.Api.Composition;
@@ -10,8 +11,7 @@ public static class ApplicationPipeline
         app.UseDevelopmentTools();
         app.UseExceptionHandler();
         app.UseCors();
-        app.UseAuthentication();
-        app.UseAuthorization();
+        app.UseRequestSecurity();
     }
 
     private static async Task ApplyMigrationsWhenConfiguredAsync(this WebApplication app)

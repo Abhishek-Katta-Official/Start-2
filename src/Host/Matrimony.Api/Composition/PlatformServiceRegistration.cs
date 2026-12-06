@@ -16,7 +16,7 @@ public static class PlatformServiceRegistration
 
     private static IServiceCollection AddPlatformServices(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddHttpContextAccessor().AddScoped<IUserContext, HttpUserContext>();
+        services.AddHttpContextAccessor().AddScoped<IUserContext, HttpUserContext>().AddScoped<ITenantContext, HttpTenantContext>();
         services.AddProblemDetails().AddExceptionHandler<BusinessRuleExceptionHandler>();
         services.AddIdentityAuthentication(configuration).AddIntegrationSockets(configuration);
         services.AddEndpointsApiExplorer().AddSwaggerGen();

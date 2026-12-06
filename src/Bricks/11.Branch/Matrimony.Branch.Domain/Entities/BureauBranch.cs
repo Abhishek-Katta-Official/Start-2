@@ -23,6 +23,14 @@ public sealed class BureauBranch : AuditableEntity, ITenantScoped
 
     public bool IsActive => Status == BureauBranchStatus.Active;
 
+    public static BureauBranch OpenDefault(Guid tenantId, string name, string city) => new()
+    {
+        TenantId = tenantId,
+        Name = name.Trim(),
+        City = city.Trim(),
+        Status = BureauBranchStatus.Active
+    };
+
     public void Activate() => Status = BureauBranchStatus.Active;
 
     public void Archive() => Status = BureauBranchStatus.Archived;

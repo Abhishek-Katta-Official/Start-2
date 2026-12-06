@@ -9,4 +9,6 @@ public interface IBureauBranchRepository
     Task<BureauBranch?> FindAsync(Guid id, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<BureauBranch>> ListAsync(CancellationToken cancellationToken);
+
+    Task<BureauBranch?> FindFirstOfTenantAcrossScopesForProvisioningAsync(Guid tenantId, CancellationToken cancellationToken);
 }

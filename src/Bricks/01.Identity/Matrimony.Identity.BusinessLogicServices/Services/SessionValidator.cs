@@ -1,9 +1,11 @@
+using Matrimony.Identity.BusinessLogicServices.Helpers;
+using Matrimony.Identity.Domain.Enums;
 using Matrimony.Identity.Domain.Repositories;
 using Matrimony.SharedKernel.Authorization;
 
 namespace Matrimony.Identity.BusinessLogicServices.Services;
 
-public sealed class SessionValidator(IUserSessionRepository sessions, IUserAccountRepository users, TimeProvider timeProvider) : ISessionValidator
+public sealed class SessionValidator(IUserSessionRepository sessions, IUserAccountRepository users, TenantSuspensionGuard tenantGuard, TimeProvider timeProvider) : ISessionValidator
 {
     private static readonly TimeSpan ActivityResolution = TimeSpan.FromMinutes(5);
 
@@ -17,7 +19,7 @@ public sealed class SessionValidator(IUserSessionRepository sessions, IUserAccou
     }
 
     private async Task<bool> IsUserActiveAsync(Guid userId, DateTimeOffset now, CancellationToken cancellationToken) =>
-        await users.FindAsync(userId, cancellationToken) is { } user && user.CanStaySignedIn(now);
+        await users.FindAsync(userId, cancellationToken) is { } user && user.CanStaySignedIn(now) && (user.Role == UserRole.Member || !await tenantGuard.IsBlockedAsync(userId, cancellationToken));
 
     private Task TouchAsync(Domain.Entities.UserSession session, DateTimeOffset now, CancellationToken cancellationToken)
     {

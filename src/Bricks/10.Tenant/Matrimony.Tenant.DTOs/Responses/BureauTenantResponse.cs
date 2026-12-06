@@ -5,5 +5,6 @@ public sealed record BureauTenantResponse(
     string Name,
     string Code,
     string City,
+    string TenantType,
     string Status,
     DateTimeOffset CreatedOn);

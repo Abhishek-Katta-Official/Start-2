@@ -2,7 +2,9 @@ namespace Matrimony.Tenant.Domain.Enums;
 
 public enum BureauTenantStatus
 {
-    Pending,
+    Provisioning,
     Active,
-    Archived
+    Suspended,
+    ClosurePending,
+    Closed
 }

@@ -1,0 +1,27 @@
+namespace Matrimony.Tenant.DTOs.Responses;
+
+public sealed record TenantDetailsResponse(
+    Guid Id,
+    string Code,
+    string TenantType,
+    string Status,
+    string LegalName,
+    string DisplayName,
+    string City,
+    string CountryCode,
+    string DefaultCurrency,
+    string DefaultTimeZone,
+    string DefaultCulture,
+    string? PrimaryContactName,
+    string? PrimaryContactEmail,
+    string? PrimaryContactPhone,
+    string? RegistrationReference,
+    DateTimeOffset CreatedOn,
+    DateTimeOffset? ActivatedOn,
+    DateTimeOffset? SuspendedOn,
+    DateTimeOffset? ClosureRequestedOn,
+    DateTimeOffset? ClosedOn,
+    string Version,
+    IReadOnlyList<string> AvailableActions,
+    IReadOnlyList<string> MissingReadinessChecks,
+    TenantProvisioningResponse? Provisioning);

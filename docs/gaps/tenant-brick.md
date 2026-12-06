@@ -1,135 +1,100 @@
 # Tenant brick: gaps
 
-This file compares "10. Tenant" ([docs/specs/10-tenant.md](../specs/10-tenant.md), read with [00-platform-baseline.md](../specs/00-platform-baseline.md)) and the brick's `REQUIREMENTS.md` with the code in `src/Bricks/10.Tenant`, the tenant plumbing in SharedKernel and DataLayer, the api-client and the Metadata Portal. The spec's stories are TEN-01 to TEN-15 (acceptance criteria TEN-001 to TEN-015). Only the scaffold exists today: one read-only entity with three anonymous read endpoints. Rough coverage: about 5 %.
+This file compares "10. Tenant" ([docs/specs/10-tenant.md](../specs/10-tenant.md), read with [00-platform-baseline.md](../specs/00-platform-baseline.md)) and the brick's `REQUIREMENTS.md` with the code in `src/Bricks/10.Tenant`, the tenant plumbing in SharedKernel, DataLayer and the API host, the api-client and the Metadata Portal. The spec's stories are TEN-01 to TEN-15 (acceptance criteria TEN-001 to TEN-015). The P0 foundation (model, lifecycle, provisioning, tenant resolution, suspension, events, platform UI) is built; domains, branding, configuration, support access and closure workflow are not. Rough coverage: about 55 %.
 
-Last reviewed: 2026-12-05.
+Last reviewed: 2026-12-06.
 
 ## Decisions taken
 
-These are the places where the project's rules (CLAUDE.md) replace the spec. None of them is implemented yet; they are the rules the implementation must follow.
-
-| # | Decision | What the code does or must do |
-|---|----------|-------------------------------|
-| 1 | Routes | The spec uses `/api/v1/tenants`. The project has no versioned routes: everything goes under `/api/tenants` (already the group in `TenantEndpoints`). |
-| 2 | Database | The spec recommends PostgreSQL. The project uses SQL Server with one schema per brick (`tenant`, `TenantDbContext`). Shared database with `TenantId` columns stays the MVP model (BR-10-04). |
-| 3 | Error codes | Codes follow `tenant.<reason>` through `BusinessRuleException` (`tenant.code_taken`, `tenant.invalid_transition`, `tenant.not_ready`, ...) instead of the spec's names. |
-| 4 | Frontend | The spec says React web. Screens go in the Expo Metadata Portal (platform) and Data Entry Portal (tenant self-service). |
-| 5 | Vendors | Domain verification (DNS), branding asset scanning and invitation e-mail must go through integration sockets (`IFileStorage`, `INotificationDispatcher`, a new DNS-verification socket), never a vendor SDK. |
-| 6 | Entity name | The aggregate is `BureauTenant` (CLAUDE.md: an entity name must not equal the brick name). The spec's `Tenant` maps to it. |
-| 7 | Tenant roles and users | Role definitions, role assignments and `UserTenantAccess` already live in Identity. The spec's `TenantUser` must not duplicate them: Tenant owns the membership/invitation lifecycle and calls Identity through a SharedKernel contract for the role assignment (`RoleAssignmentReference`). To be confirmed when TEN-06 starts. |
-| 8 | Two requirement sources disagree | `REQUIREMENTS.md` (Draft v2) has tenant types Platform/Bureau/Franchise/Partner and states Draft → PendingApproval → Active → Suspended → Closed; the baseline spec has BUREAU/FRANCHISE/AGENCY/ENTERPRISE/INTERNAL and PROVISIONING → ACTIVE → SUSPENDED → CLOSURE_PENDING → CLOSED. The code has neither (Pending/Active/Archived). The baseline spec should win; `jira/plan/brickRequirements.json` needs updating to match. |
+| # | Decision | What the code does |
+|---|----------|--------------------|
+| 1 | Routes | `/api/tenants` instead of `/api/v1/tenants`. Project extensions: `GET /manage` (platform list), `GET /current` (own tenant from the resolved context), `GET /{id}/details` (full record; `GET /{id}` stays a public summary for the Public Portal), `GET /{id}/history`, `POST /{id}/provisioning/resume`, `POST /{id}/closure/complete`, `GET /{id}/invitations`, `POST /invitations/accept`. |
+| 2 | Database | SQL Server, schema `tenant`, shared database with `TenantId` columns. Concurrency uses the platform `RowVersion` column (exposed as `version`, sent back as `expectedVersion`). |
+| 3 | Error codes | `tenant.<reason>` through `BusinessRuleException`; mapped in the API host's `BusinessRuleStatusCodes`. Sign-in refusal is `identity.tenant_suspended` (403). |
+| 4 | Frontend | Expo Metadata Portal `/tenants` instead of a React web app. |
+| 5 | Vendors | The invitation token goes out only through `INotificationDispatcher` (template `tenant.invitation`, e-mail channel); the development adapter logs field names, never values. |
+| 6 | Entity name | The aggregate is `BureauTenant`; the spec's `Tenant`. `Name` was renamed to `DisplayName` (column renamed, data kept). |
+| 7 | Tenant roles and users | Roles and `UserTenantAccess` stay in Identity. Accepting an owner invitation calls `ITenantAccessGranter` (SharedKernel, implemented by Identity's `TenantAccessGranter`), which assigns `TENANT_ADMIN` at tenant scope and a default tenant access row (idempotent). Tenant keeps `TenantUser` as the membership record (`RoleAssignmentReference` = role code). |
+| 8 | Requirement sources | The baseline spec won: types Bureau/Franchise/Agency/Enterprise/Internal and states Provisioning/Active/Suspended/ClosurePending/Closed. `jira/plan/brickRequirements.json` and `REQUIREMENTS.md` were updated. Old `Pending` rows become `Provisioning`, `Archived` become `Closed` (migration backfill). |
+| 9 | Closure | `POST /{id}/close` moves to `ClosurePending`; `POST /{id}/closure/complete` moves to `Closed` only with `confirmExportAndRetention: true`. The export, retention and legal-hold workflow itself is not built (TEN-14). |
+| 10 | Tenant resolution | Resolution is per request in the API host (`TenantResolutionMiddleware` + `HttpTenantContext`, Tenant's `TenantContextResolver`). Members and anonymous callers get platform scope (members can belong to several bureaus and browse every bureau's branches); staff without a tenant get `Guid.Empty`, which matches no row. Background jobs and hosted services get platform scope because they run in their own DI scope. The MCP host keeps `PlatformTenantContext` (no authentication there yet). |
+| 11 | Provisioning steps without a provider | "Initial roles" is a no-op (system roles are global in Identity), "configuration template" waits for TEN-09 and "subscription link" waits for TEN-12; the steps exist so the job order matches the spec and can be filled in later. |
+| 12 | Readiness | Activation requires valid details, a finished provisioning job (or none, for legacy tenants) and an open invitation or active tenant user. |
 
 ## What exists today
 
 | Area | Status | Evidence |
 |------|--------|----------|
-| Schema and DbContext | Partial | `Matrimony.Tenant.Infrastructure/Persistence/TenantDbContext.cs` (schema `tenant`, one `DbSet`), migrations `20261130185559_InitialCreate` and `20261130202029_JourneyPhases1And2`. |
-| Tenant entity | Partial | `Matrimony.Tenant.Domain/Entities/BureauTenant.cs`: `Name`, `Code` (16), `City`, `Status` (`Pending`, `Active`, `Archived` in `Enums/BureauTenantStatus.cs`, stored as string). `Activate()` and `Archive()` exist but nothing calls them. No legal name, type, country, currency, time zone, culture, contact, registration reference, lifecycle timestamps or row version. |
-| Seed | Done | `Persistence/Seeds/BureauTenantSeed.cs`: Sri Lakshmi Marriage Bureau (`SLMB`), Active. |
-| Read API | Partial | `Matrimony.Tenant.Api/Endpoints/TenantEndpoints.cs`: `GET /api/tenants` (active only), `GET /api/tenants/{id}`, `GET /api/tenants/statistics`. All three are anonymous (no `RequireAuthorization`), and endpoints are lambdas rather than `ToOkAsync` one-expressions. |
-| Service | Partial | `BusinessLogicServices/Services/BureauTenantService.cs`: find, list active (filters in memory after loading every row), statistics. No create or lifecycle operations. |
-| Tenant directory contract | Done (basic) | `SharedKernel/Directory/ITenantDirectory.cs` (`IsActiveTenantAsync`), implemented by `BusinessLogicServices/Services/TenantDirectory.cs`, used by Member's `Helpers/TenantScopeGuard.cs`. |
-| MCP tools | Partial | `Matrimony.Tenant.Mcp/Tools/TenantTools.cs`: `tenant_list`, `tenant_find`, `tenant_calculate_statistics` (read-only). The MCP host has no authentication. |
-| Tenant context | Placeholder | `SharedKernel/ITenantContext.cs` (`Guid? TenantId`); the only implementation is `DataLayer/PlatformTenantContext.cs`, which always returns `null`, registered by `DataLayerRegistration.AddDataLayerDefaults`. No host overrides it. |
-| Query filter | Partial | `DataLayer/Conventions/QueryFilterFactory.cs` adds `CurrentTenantId == null OR entity.TenantId == CurrentTenantId` for `ITenantScoped` entities. Because the context is always `null`, the filter never restricts anything. |
-| Tenant stamping on insert | Partial | `DataLayer/Auditing/EntityEntryAuditing.AssignTenant` fills `TenantId` only when empty and a tenant is known, which is never today. |
-| Tenant-scoped entities | Partial | Only four entities implement `ITenantScoped`: `MemberTenant` (Member), `BureauBranch` (Branch), `MatchmakerStaff` (Matchmaker), `CrmLead` (Crm). Profiles, preferences, interests, shortlists, chat, subscriptions and so on carry no `TenantId`. |
-| Staff scope (Identity) | Done (outside brick) | `Identity.Domain/Entities/UserTenantAccess.cs`, `Identity.BusinessLogicServices/Services/StaffScopeReader.cs` (`IStaffScopeReader`), used by Member/Profile/Preferences/Search guards. This is the only working tenant-isolation mechanism. |
-| Permissions | Partial | Only `TENANT.CONFIGURATION.UPDATE` exists (`Identity.Domain/Catalogue/PermissionCatalogue.cs`), granted to the Tenant administrator role and used by no endpoint. |
-| api-client | Partial | `packages/api-client/src/types/Tenant.ts` (`id`, `name`, `code`, `city`, `status`), `bureauApi.listTenants`, `usersApi.listTenants` (returns `unknown[]`), `'tenants'` in `BrickRoute`. |
-| Metadata Portal | Partial | `apps/metadata-portal/src/app/tenants.tsx` shows three `BrickStatisticsCard`s (tenants, branches, admin counts). No list, detail, create, approve or suspend. Tenant pickers in `components/users/AccessTab.tsx` and the field-settings panels read the tenant list. |
-| Tests | Missing | No `tests/Matrimony.Tenant.Tests` project. |
-| Docs | Stale | `src/Bricks/10.Tenant/README.md` lists `POST /api/tenants` (`CreateAsync`) and the `tenant_create` tool; neither exists. |
-
-## Coverage by spec section
-
-| Spec section | Status | Notes |
-|--------------|--------|-------|
-| 10.2 Tenancy model | Partial | Shared database plus `TenantId` columns on four entities; tenant is never resolved from claims, host or selection. |
-| 10.3 Entities | Partial (1 of 9) | `BureauTenant` only, with 3 of ~19 fields. Missing `TenantUser`, `TenantDomain`, `TenantInvitation`, `TenantBranding`, `TenantConfiguration`, `TenantProvisioningJob`, `TenantStatusHistory`, `TenantAudit`. |
-| 10.4 Lifecycle and provisioning | Missing | No state machine, transitions, provisioning steps, readiness checks, idempotency or events. |
-| 10.5 Isolation | Partial | Query-filter plumbing exists but is inert; service-level staff-scope checks exist in some bricks (Identity scope). No tenant-scoped cache keys, storage keys or jobs; no support access; no cross-tenant tests. |
-| 10.5 Configuration | Missing (in this brick) | Profile, Preferences and Search have their own Platform → Tenant → Branch field-setting overrides with guardrails; there is no generic `TenantConfiguration` with allowlist, versions or publish. |
-| 10.6 APIs | Partial (2 of 22) | `GET /` and `GET /{id}` exist, unauthenticated. All write, lifecycle, users, invitations, domains, configuration, provisioning and audit routes are missing. |
-| 10.7 Frontend | Missing | Only a statistics card. None of the eleven screens exist. |
-| 10.7 Permissions | Missing | 0 of 18 `TENANT.*` permissions; `TENANT.CONFIGURATION.UPDATE` exists under a non-spec name. |
-| Events | Missing | No outbox; none of `TenantCreated`, `TenantActivated`, `TenantSuspended`, `TenantClosed`. |
+| Tenant model (TEN-01) | Done | `Domain/Entities/BureauTenant.cs` (code, legal/display name, type, status, country, currency, time zone, culture, contact, registration reference, lifecycle timestamps, row version); unique index on `Code`; migration `TenantLifecycleAndProvisioning` with backfill; seeded Sri Lakshmi Marriage Bureau stays `Active` with the same id. |
+| Status history and audit | Done | `TenantStatusHistory`, `TenantAuditEntry` (actor, reason, safe change summary of field names); `GET /{id}/history`, `GET /{id}/audit`. |
+| Lifecycle (TEN-04) | Done | `Domain/Rules/TenantLifecycle.cs`, `Helpers/TenantLifecycleChanger.cs`; reason required for suspend/reactivate/close; readiness gate on activation; `expectedVersion` check. |
+| Provisioning (TEN-02) | Done | `TenantCreator`, `ProvisioningRunner`, `ProvisioningStepExecutor`; idempotency key (unique), resumable steps, failure code and retry count, `IBranchProvisioner` for the default branch (Branch `BranchProvisioner`, finds before it creates). |
+| Owner invitation (TEN-03) | Done | `TenantInvitation` stores a SHA-256 hash only; 7-day expiry; resend (new token), revoke, accept. |
+| Tenant users (TEN-06) | Partial | `TenantUser` written on acceptance; unique current row per tenant/user; `GET /{id}/users`. No suspend/remove of tenant users yet. |
+| Permissions | Done | 18 `TENANT.*` permissions in Identity's catalogue (migration `AddTenantPermissions`). Platform super admin has all; platform support has `VIEW.PLATFORM`, `AUDIT.VIEW`; tenant admin has `VIEW.OWN`, `USER.*`, `BRANDING.MANAGE`, `CONFIG.VIEW`, `AUDIT.VIEW`; branch admin has `VIEW.OWN`. `TENANT.CONFIGURATION.UPDATE` is kept for compatibility. |
+| Tenant resolution (TEN-05, JP7-06) | Done | `SharedKernel/Tenancy` (`ITenantContextResolver`, `TenantResolution`, `TenantHeaders`), `Services/TenantContextResolver.cs`, `Domain/Rules/TenantScopeRules.cs`, host `Security/TenantResolutionMiddleware.cs`, `Security/HttpTenantContext.cs`. `PlatformTenantContext` is now only the default for the MCP host, design-time tools and tests. |
+| Suspended tenant staff | Done | `ITenantStatusReader` (Tenant) used by Identity's `TenantSuspensionGuard` in `SessionIssuer` (sign-in), `RefreshTokenRotator` (refresh) and `SessionValidator` (every request for non-members): staff whose tenants are all suspended or closed are refused and their sessions end. |
+| Events (outbox) | Done | `TenantOutboxMessages`, `TenantOutboxDispatcher`, `TenantOutboxSchedule`, `ITenantEventSubscriber`, `TenantEventTypes`. No subscribers yet. |
+| API authorization | Done | All routes need sign-in (host fallback policy plus group policy); platform-only operations check permission and platform scope; tenant routes check `TenantScopeRules.Covers`. |
+| MCP tools | Partial | Read-only `tenant_list`, `tenant_find`, `tenant_calculate_statistics`; no write tools while the MCP host has no authentication. |
+| Metadata Portal (TEN-10) | Partial | `/tenants`: status tabs, counts, list, details with readiness, lifecycle actions with reason, retry provisioning, create form, invitations (send, resend, revoke), status history and audit. api-client `tenantsApi`, `tenantKeys`, tenant types. No edit-details form, users table or accept-invitation screen yet. |
+| Tests (TEN-15) | Partial | `tests/Matrimony.Tenant.Tests` (56 tests: lifecycle, codes, details, readiness, provisioning, invitations, resolution and cross-tenant substitution) and `tests/Matrimony.Identity.Tests/TenantAccessRulesTests.cs`. No HTTP-level substitution tests across every tenant-aware route. |
 
 ## Acceptance criteria
 
 | ID | Criterion | Status | Evidence or gap |
 |----|-----------|--------|-----------------|
-| TEN-001 | Tenant code unique and immutable | Partial | `Code` has a private setter, but there is no unique index (snapshot only indexes `Status`) and no create path that validates it. |
-| TEN-002 | Only platform authority creates a tenant | Missing | No create endpoint; existing endpoints are anonymous. |
-| TEN-003 | Provisioning retry creates no duplicates | Missing | No provisioning. |
-| TEN-004 | Activation requires readiness checks | Missing | `Activate()` sets the status unconditionally and is unused. |
-| TEN-005 | Owner invitation token stored hashed | Missing | No invitations. |
-| TEN-006 | Unverified domain cannot route | Missing | No domains, no host-based resolution. |
-| TEN-007 | TenantId substitution cannot cross tenant | Partial | Member/Profile/Preferences/Search check the caller's `StaffScope`; the global filter is inert and most bricks have no `TenantId`. Tenant endpoints themselves accept any id from anyone. |
-| TEN-008 | Cache, jobs and object storage tenant-scoped | Missing | `ICacheStore`, `IFileStorage` and `IBackgroundJobScheduler` take plain keys and carry no tenant. |
-| TEN-009 | Suspension does not delete data | Missing | No suspend operation. |
-| TEN-010 | Reactivation is authorized | Missing | No reactivate operation. |
-| TEN-011 | Unsafe configuration key rejected | Missing | No tenant configuration. |
-| TEN-012 | Tenant cannot weaken platform guardrails | Partial (elsewhere) | Guardrails exist for field settings in Profile, Preferences and Search; nothing generic in Tenant. |
-| TEN-013 | Published configuration versioned | Missing | No tenant configuration versions. |
-| TEN-014 | Closure follows retention/export policy | Missing | No closure. |
-| TEN-015 | Support access scoped and audited | Missing | No JIT support access; `UserTenantAccess` grants can expire but are not justified or audited as support access. |
+| TEN-001 | Tenant code unique and immutable | Done | `TenantCodeRules`, private setter, unique index, `tenant.code_taken`. |
+| TEN-002 | Only platform authority creates a tenant | Done | `TENANT.CREATE` policy plus `TenantAccessGuard.EnsurePlatformAsync` (platform scope). |
+| TEN-003 | Provisioning retry creates no duplicates | Done | Idempotency key replay, per-step progress, invitation reuse, `BranchProvisioner` find-before-create. |
+| TEN-004 | Activation requires readiness checks | Done | `TenantReadiness`, `tenant.not_ready` with missing checks. |
+| TEN-005 | Owner token stored hashed | Done | `InvitationTokens.Hash`, unique `TokenHash`. |
+| TEN-006 | Unverified domain cannot route | Missing | No domains (TEN-07). |
+| TEN-007 | TenantId substitution cannot cross tenant | Partial | `X-Tenant-Id` outside scope is refused; tenant routes check scope; global filters now use the resolved tenant. Bricks with no `TenantId` column still rely on their own scope checks. |
+| TEN-008 | Cache, jobs, object storage tenant-scoped | Missing | Sockets carry no tenant; jobs run with platform scope. |
+| TEN-009 | Suspension does not delete data | Done | Status change only; sign-in refused. |
+| TEN-010 | Reactivation is authorized | Partial | `TENANT.REACTIVATE`, platform scope, reason. No billing/policy check (needs Subscription, TEN-12). |
+| TEN-011 | Unsafe configuration key rejected | Missing | No tenant configuration (TEN-09). |
+| TEN-012 | Tenant cannot weaken platform guardrails | Partial (elsewhere) | Field-setting guardrails in Profile, Preferences, Search. |
+| TEN-013 | Published configuration versioned | Missing | TEN-09. |
+| TEN-014 | Closure follows retention/export policy | Partial | Two-step closure with explicit confirmation; no export, retention or legal-hold workflow. |
+| TEN-015 | Support access scoped and audited | Missing | TEN-13. |
 
 ## Gaps
 
-### P0: foundation and isolation
+### P0
 
-| Area | Status | Gap | Story / acceptance |
-|------|--------|-----|--------------------|
-| Unauthenticated tenant API | Missing | `GET /api/tenants`, `/{id}` and `/statistics` have no authorization, and MCP tools are open. Add `TENANT.VIEW.PLATFORM` / `TENANT.VIEW.OWN` checks; own-tenant reads resolve the tenant from the caller's scope. Note: tenant pickers in the Metadata Portal and public bureau lists call `GET /api/tenants` and need an authorised or public-summary route. | TEN-05, TEN-007 |
-| Tenant context resolution | Missing | `PlatformTenantContext` returns `null` for every request, so the global filter and `AssignTenant` never apply. Add an HTTP tenant context in the API host (from `IStaffScopeReader` default tenant or an authorised `X-Tenant` selection validated against `UserTenantAccess`; later verified domain), platform roles keep `null` only where explicitly allowed. Requires a SharedKernel contract and an additive change in the host's `Composition/`. | TEN-05, TEN-007 |
-| Data model | Missing | Extend `BureauTenant` (legal/display name, `TenantType`, spec status set, country, currency, time zone, culture, primary contact, registration reference, activated/suspended/closed timestamps, row version), unique index on `Code`, backfill the seeded row. Add `TenantStatusHistory` and `TenantAudit`. | TEN-01, TEN-001 |
-| Lifecycle | Missing | State machine in `Domain/Rules` (Provisioning → Active ↔ Suspended → ClosurePending → Closed), endpoints `activate`, `suspend`, `reactivate`, `close`, `PUT /{id}`, history with actor and reason, `tenant.*` errors. Suspended tenant staff must be refused at sign-in (`REQUIREMENTS.md` acceptance) through an Identity check against `ITenantDirectory`. | TEN-04, TEN-009, TEN-010 |
-| Create and provisioning | Missing | `POST /api/tenants` (platform only), `TenantProvisioningJob` with idempotency key and resumable steps (owner invitation, roles, configuration template, default branch, subscription link, readiness, activate). | TEN-02, TEN-002, TEN-003, TEN-004 |
-| Permissions | Missing | Add the 18 `TENANT.*` permissions to Identity's catalogue (Identity brick change, additive) and map `TENANT.CONFIGURATION.UPDATE` to `TENANT.CONFIG.MANAGE`. | TEN-05, TEN-06 |
-| Events and outbox | Missing | `TenantOutboxMessages` saved with the state change; `TenantCreated`, `TenantActivated`, `TenantSuspended`, `TenantClosed`; `ITenantEventSubscriber` in SharedKernel so Branch, Identity and Subscription can react. | TEN-02, TEN-04 |
-| Cross-tenant tests | Missing | `tests/Matrimony.Tenant.Tests` for lifecycle rules, plus tests that substitute another tenant's id on every tenant-aware route. | TEN-15, TEN-007, NFR-10-01 |
+| Area | Status | Gap | Story |
+|------|--------|-----|-------|
+| Cross-tenant HTTP tests | Missing | Integration tests that call every tenant-aware route with another tenant's id (needs a test host). | TEN-15, NFR-10-01 |
+| Tenant columns in other bricks | Missing (other bricks) | Only `MemberTenant`, `BureauBranch`, `MatchmakerStaff`, `CrmLead` and Tenant's own records implement `ITenantScoped`; owning bricks must add `TenantId` where data is tenant-owned. | TEN-05 |
 
-### P1: users, invitations, configuration, integration
+### P1
 
-| Area | Status | Gap | Story / acceptance |
-|------|--------|-----|--------------------|
-| Owner invitation | Missing | `TenantInvitation` with hashed token, expiry, resend, revoke and accept; delivery through `INotificationDispatcher`. | TEN-03, TEN-005 |
-| Tenant users | Missing | `TenantUser` (Invited/Active/Suspended/Removed, one active row per tenant and user), `GET /{id}/users`; role assignment delegated to Identity through a contract (decision 7). | TEN-06 |
-| Tenant configuration | Missing | `TenantConfiguration` with a schema allowlist, typed values, draft/publish, immutable versions, effective dates and guardrails against platform minimums; `GET /{id}/configuration`, `PUT .../{key}`, `POST .../publish`. Decide how this relates to the per-brick field settings and Admin's `ConfigurationDocument`. | TEN-09, TEN-011, TEN-012, TEN-013 |
-| Branch integration | Missing | Default branch during provisioning needs a create contract implemented by Branch (Branch has read endpoints only and `IBranchDirectory` is read-only). | TEN-11 |
-| Subscription integration | Missing | Tenant/customer subscription link during provisioning and on reactivation (billing check) needs a Subscription contract. | TEN-12, TEN-010 |
-| Audit and support access | Missing | `GET /{id}/audit`; JIT support access (scoped, time-limited, justified, audited) with `TENANT.SUPPORT.ACCESS`. | TEN-13, TEN-015 |
-| Admin UI (platform) | Missing | Metadata Portal: tenant list, create, detail (overview, legal details, status actions), users and invitations, audit. api-client `tenantsApi`, `tenantKeys`, full `Tenant` type. | TEN-10 |
-| Tenant-scoped sockets | Missing | Tenant prefix for cache keys and storage keys, tenant id carried in `BackgroundWork`; additive changes to `Matrimony.Integrations.Abstractions`. | TEN-05, TEN-008 |
+| Area | Status | Gap | Story |
+|------|--------|-----|-------|
+| Tenant configuration | Missing | `TenantConfiguration` with allowlist, typed values, draft/publish, versions, guardrails; `GET/PUT /{id}/configuration`, `POST .../publish`. | TEN-09 |
+| Subscription integration | Missing | Subscription contract for the provisioning "subscription link" step and the billing check on reactivation. | TEN-12, TEN-010 |
+| Audit and support access | Partial | Audit list exists; JIT support access (scoped, time-limited, justified) with `TENANT.SUPPORT.ACCESS` is missing. | TEN-13, TEN-015 |
+| Tenant users management | Partial | Suspend/remove tenant users and sync with Identity role revocation; last-access tracking. | TEN-06 |
+| Tenant-scoped sockets | Missing | Tenant prefix for cache and storage keys, tenant id in `BackgroundWork`. | TEN-05, TEN-008 |
+| Admin UI | Partial | Metadata Portal edit-details form and users table; accept-invitation screen in the Public / Data Entry portal; development delivery of the invitation token (today it only goes through the notification socket). | TEN-10, TEN-03 |
+| Event subscribers | Missing | Branch, Identity and Subscription do not subscribe to tenant events yet. | TEN-02, TEN-04 |
+| Resolution cost | Open | Each staff request reads the staff scope and tenant status (3 small queries); add caching through `ICacheStore` if needed. | NFR |
 
-### P2: domains, branding, closure
+### P2
 
-| Area | Status | Gap | Story / acceptance |
-|------|--------|-----|--------------------|
-| Domains | Missing | `TenantDomain` (custom/subdomain, verification method and status, primary), `GET/POST /{id}/domains`, `POST .../verify` through a DNS-verification socket; host-based tenant resolution only for verified domains. | TEN-07, TEN-006 |
-| Branding | Missing | `TenantBranding` (display name, logo and favicon keys via `IFileStorage` with signature/scan checks, approved colour tokens, tagline, public contact, theme version); Public Portal bureau branding on assisted pages (US-10-02). | TEN-08 |
-| Closure | Missing | Closure workflow with export, retention, deletion and legal hold before `Closed`; closure/export status screen. | TEN-14, TEN-014 |
-| Tenant self-service UI | Missing | Data Entry Portal tenant settings (branding, domains, users, effective configuration, subscription summary) for tenant admins. | TEN-10 |
-| Separate database per tenant | Not planned | Enterprise isolation option (BR-10-04, spec 10.2); out of MVP. | - |
-| Requirements sync | Stale | `jira/plan/brickRequirements.json` (and so `REQUIREMENTS.md`) and `README.md` disagree with the baseline spec and the code (decision 8, README routes). | - |
+| Area | Status | Gap | Story |
+|------|--------|-----|-------|
+| Domains | Missing | `TenantDomain`, verification socket, host-based resolution for verified domains only. | TEN-07, TEN-006 |
+| Branding | Missing | `TenantBranding` with scanned assets through `IFileStorage`; Public Portal bureau branding. | TEN-08 |
+| Closure workflow | Partial | Export, retention, deletion and legal hold before `Closed`; status screen. | TEN-14 |
+| Tenant self-service UI | Missing | Data Entry Portal tenant settings for tenant admins (`GET /api/tenants/current` is ready). | TEN-10 |
+| Separate database per tenant | Not planned | Enterprise option. | - |
 
-## Risky points in the current code
+## Behaviour other bricks must know
 
-1. Tenant endpoints and MCP tools are open to anonymous callers: anyone can list tenants, read any tenant by id and read statistics.
-2. The global tenant filter looks like protection but never filters (`PlatformTenantContext.TenantId` is always `null`, and `null` means "all tenants"). Isolation today depends entirely on service-level `StaffScope` checks in Member, Profile, Preferences and Search; bricks without such checks (Branch, Matchmaker, Crm lists) return every tenant's rows.
-3. Once a real tenant context is plugged in, a `null` tenant will still mean "see everything". The resolver must make platform-wide access explicit, or a missing tenant on a staff request silently widens access.
-4. `TenantDirectory.IsActiveTenantAsync` is the only lifecycle signal other bricks read; nothing changes a status, so a tenant can never be suspended and staff of a suspended tenant can still sign in.
-5. `Code` has no unique index, so TEN-001 is not enforced at the database.
-
-## Suggested implementation order
-
-1. TEN-01: extend `BureauTenant`, unique code, status history, audit, outbox; migration with backfill of the seeded tenant; unit tests for rules.
-2. TEN-05 (part 1): secure the existing endpoints and tools with `TENANT.*` permissions (Identity catalogue, additive) and own-tenant resolution from `IStaffScopeReader`.
-3. TEN-04: lifecycle endpoints and rules, `TenantSuspended`/`TenantActivated` events, sign-in refusal for suspended tenants (Identity consumes `ITenantDirectory`).
-4. TEN-02, TEN-03: platform create, provisioning job with idempotent steps, owner invitation with hashed token.
-5. TEN-11, TEN-12: Branch and Subscription contracts for default branch and subscription link; readiness checks gate activation (TEN-004).
-6. TEN-10: Metadata Portal tenant list, create, detail and status actions; api-client `tenantsApi`.
-7. TEN-05 (part 2), TEN-15: HTTP tenant context in the API host, tenant-scoped sockets, cross-tenant substitution tests.
-8. TEN-06, TEN-09, TEN-13: tenant users, versioned configuration with guardrails, audit and JIT support access.
-9. TEN-07, TEN-08, TEN-14: domains, branding, closure.
+1. `ITenantContext.TenantId` is now real in the API host: staff requests are filtered to their tenant by the global query filter; staff without a tenant see no tenant-scoped rows (`Guid.Empty`); members, anonymous callers, platform staff and background jobs keep `null` (all tenants).
+2. Staff may pick one of their tenants with the `X-Tenant-Id` header; any other value returns 403 `tenant.forbidden`.
+3. Staff of a suspended or closed tenant cannot sign in (`identity.tenant_suspended`) and their sessions end on the next request.
+4. `IBranchProvisioner`, `ITenantAccessGranter`, `ITenantStatusReader`, `ITenantContextResolver` and `ITenantEventSubscriber` live in `SharedKernel/Tenancy`.

@@ -5,7 +5,7 @@ using Matrimony.Identity.Models.ValueObjects;
 
 namespace Matrimony.Identity.BusinessLogicServices.Helpers;
 
-public sealed class RefreshTokenRotator(IUserSessionRepository sessions, IUserAccountRepository users, SessionStarter starter, SessionLimiter limiter, IIdentityUnitOfWork unitOfWork, TimeProvider timeProvider)
+public sealed class RefreshTokenRotator(IUserSessionRepository sessions, IUserAccountRepository users, SessionStarter starter, SessionLimiter limiter, IIdentityUnitOfWork unitOfWork, TenantSuspensionGuard tenantGuard, TimeProvider timeProvider)
 {
     public async Task<(UserAccount User, UserSession Session, IssuedRefreshToken Issued)> RotateAsync(string? rawToken, string? ipAddress, CancellationToken cancellationToken)
     {
@@ -37,6 +37,7 @@ public sealed class RefreshTokenRotator(IUserSessionRepository sessions, IUserAc
     {
         var session = await sessions.FindAsync(token.SessionId, cancellationToken);
         var user = await users.FindAsync(token.UserId, cancellationToken);
-        return session is not null && session.IsActive(now) && user is not null && user.CanStaySignedIn(now) ? (session, user) : throw IdentityErrors.SessionExpired();
+        var isValid = session is not null && session.IsActive(now) && user is not null && user.CanStaySignedIn(now) && !await tenantGuard.IsBlockedAsync(user.Id, cancellationToken);
+        return isValid ? (session!, user!) : throw IdentityErrors.SessionExpired();
     }
 }

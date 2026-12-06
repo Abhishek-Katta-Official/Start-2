@@ -227,3 +227,14 @@ export type { ShortlistReminderRequest } from './types/ShortlistReminderRequest'
 export type { ShortlistSummary } from './types/ShortlistSummary';
 export type { ShortlistTag } from './types/ShortlistTag';
 export type { ShortlistTagRequest } from './types/ShortlistTagRequest';
+export { tenantsApi } from './apis/tenantsApi';
+export { tenantKeys } from './tenantKeys';
+export type { CreateTenantRequest } from './types/CreateTenantRequest';
+export type { TenantAuditEntry } from './types/TenantAuditEntry';
+export type { TenantDetails } from './types/TenantDetails';
+export type { TenantInvitation } from './types/TenantInvitation';
+export type { TenantLifecycleRequest } from './types/TenantLifecycleRequest';
+export type { TenantLifecycleRoute } from './types/TenantLifecycleRoute';
+export type { TenantProvisioning } from './types/TenantProvisioning';
+export type { TenantStatusChange } from './types/TenantStatusChange';
+export type { TenantUser } from './types/TenantUser';

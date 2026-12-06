@@ -377,28 +377,35 @@
   },
   {
     "folder": "10.Tenant", "title": "Tenant", "group": "Bureau Network", "schema": "tenant", "sdlcEpic": "EPIC-10: Multi-Tenant & Branch Management",
-    "mvp": "Platform and bureau tenants, settings, branding, isolation via TenantId and EF Core global query filters.",
+    "mvp": "Bureau tenants with lifecycle (Provisioning, Active, Suspended, ClosurePending, Closed), platform-only idempotent provisioning, hashed owner invitations, and tenant resolution from the signed-in identity that feeds the EF Core global query filters.",
     "purpose": "A tenant is a marriage bureau, franchise or partner company on the platform (or the platform itself for direct B2C). Tenants have their own staff, settings, branding and plans, and their data is isolated.",
-    "actors": [["Super Admin", "Onboards, approves and suspends tenants"], ["Tenant Admin", "Manages own settings and branding"]],
-    "portals": { "public": "Bureau branding on assisted pages", "dataEntry": "Tenant admin settings", "metadata": "Tenant onboarding, approval, suspension" },
+    "actors": [["Platform Admin", "Creates, provisions, activates, suspends, reactivates and closes tenants"], ["Tenant Admin", "Views own tenant, invites users and manages own settings and branding"]],
+    "portals": { "public": "Bureau branding on assisted pages", "dataEntry": "Tenant admin settings", "metadata": "Tenant creation, provisioning, activation, suspension, closure, invitations and audit" },
     "stories": [
-      { "text": "As a super admin, I want to onboard and approve a bureau so that it can operate on the platform.", "priority": "P0" },
-      { "text": "As a tenant admin, I want my logo and colours on my members' pages.", "priority": "P2" },
-      { "text": "As a super admin, I want to suspend a tenant that breaks the rules.", "priority": "P1" }
+      { "text": "As a platform admin, I want to create a bureau with a unique, immutable code and have it provisioned (owner invitation, default branch, readiness checks) idempotently so that retries never duplicate anything.", "priority": "P0" },
+      { "text": "As a platform admin, I want to activate a provisioned bureau only when it passes readiness checks.", "priority": "P0" },
+      { "text": "As a platform admin, I want to suspend a tenant that breaks the rules, keeping its data, so that its staff can no longer sign in or act.", "priority": "P0" },
+      { "text": "As a bureau owner, I want to accept my invitation so that I become the tenant administrator.", "priority": "P1" },
+      { "text": "As a tenant admin, I want my logo and colours on my members' pages.", "priority": "P2" }
     ],
     "acceptance": [
       { "story": "Tenant isolation", "scenarios": [
-        ["a Bureau A staff user is signed in", "they call any API with Bureau B's tenantId", "the server ignores it and uses the tenant from their identity"],
-        ["a tenant is suspended", "its staff try to sign in", "sign-in is refused"]
+        ["a Bureau A staff user is signed in", "they send Bureau B's id in X-Tenant-Id or call a Bureau B tenant route", "the request is refused (tenant.forbidden) and their scope stays Bureau A"],
+        ["a staff user has no tenant and no platform scope", "they call any API", "tenant-scoped queries return nothing instead of every tenant"],
+        ["a tenant is suspended", "its staff try to sign in or use an existing session", "sign-in is refused (identity.tenant_suspended) and the session ends"]
+      ] },
+      { "story": "Provisioning and activation", "scenarios": [
+        ["a create request is retried with the same idempotency key", "it is sent again", "the same tenant is returned and no second branch, invitation or job is created"],
+        ["a tenant is still provisioning or has no owner", "a platform admin activates it", "activation is refused with tenant.not_ready and the missing checks"]
       ] }
     ],
-    "functional": ["Tenant types: Platform, Bureau, Franchise, Partner.", "Create, approve, activate, suspend, close.", "Settings, branding and custom domains.", "Tenant users and tenant-specific plans.", "Resolve tenant from the authenticated identity (and domain); apply EF Core global query filters."],
-    "rules": ["Every tenant-owned record carries TenantId; global records use TenantId = NULL.", "Never trust a tenantId from the client.", "UNIQUE(TenantCode).", "Start with shared database, shared schema and TenantId; database-per-tenant only for enterprise tenants later."],
-    "aggregate": "Tenant",
-    "entities": [["Tenant", "tenant.tenants"], ["TenantSetting", "tenant.tenant_settings"], ["TenantDomain", "tenant.tenant_domains"], ["TenantUser", "tenant.tenant_users"]],
-    "states": "Draft -> PendingApproval -> Active -> Suspended -> Closed",
-    "events": { "publishes": ["TenantApproved", "TenantSuspended"], "consumes": [] },
-    "nonFunctional": ["Automated tests prove no cross-tenant data access."],
+    "functional": ["Tenant types: Bureau, Franchise, Agency, Enterprise, Internal.", "Create (platform only) with resumable provisioning; activate after readiness checks; suspend, reactivate, start and complete closure, each with reason, status history and audit.", "Owner and staff invitations with hashed tokens, resend, revoke and accept (grants the tenant administrator role through Identity).", "Resolve tenant from the authenticated identity (staff scope, optional authorised X-Tenant-Id); platform admins and members get explicit platform scope; apply EF Core global query filters.", "Settings, branding and custom domains (later)."],
+    "rules": ["Every tenant-owned record carries TenantId; global records use TenantId = NULL.", "Never trust a tenantId from the client: X-Tenant-Id is only a selection checked against the caller's scope.", "UNIQUE(TenantCode); the code never changes.", "A staff request without a resolvable tenant never widens to all tenants.", "Suspension never deletes data.", "Invitation tokens are stored only as SHA-256 hashes.", "Start with shared database, shared schema and TenantId; database-per-tenant only for enterprise tenants later."],
+    "aggregate": "BureauTenant",
+    "entities": [["BureauTenant", "tenant.BureauTenants"], ["TenantStatusHistory", "tenant.TenantStatusHistory"], ["TenantAuditEntry", "tenant.TenantAuditEntries"], ["TenantProvisioningJob", "tenant.TenantProvisioningJobs"], ["TenantInvitation", "tenant.TenantInvitations"], ["TenantUser", "tenant.TenantUsers"], ["TenantOutboxMessage", "tenant.TenantOutboxMessages"]],
+    "states": "Provisioning -> Active -> Suspended -> Active; Provisioning/Active/Suspended -> ClosurePending -> Closed",
+    "events": { "publishes": ["TenantCreated", "TenantActivated", "TenantSuspended", "TenantReactivated", "TenantClosureRequested", "TenantClosed", "TenantUpdated"], "consumes": [] },
+    "nonFunctional": ["Automated tests prove no cross-tenant data access (tenant substitution is refused).", "Lifecycle changes, outbox messages and audit are saved in one transaction."],
     "questions": ["Is the business B2C, B2B bureau SaaS, or both?", "Should plans be global, tenant-specific or both?", "How are bureaus charged: SaaS fee, commission, subscription or a mix?"],
     "sources": ["1278137", "1278162"]
   },

@@ -16,6 +16,9 @@ public sealed class BureauBranchRepository(BranchDbContext context) : IBureauBra
     public Task<BureauBranch?> FindAsync(Guid id, CancellationToken cancellationToken) =>
         context.BureauBranches.FirstOrDefaultAsync(entity => entity.Id == id, cancellationToken);
 
+    public Task<BureauBranch?> FindFirstOfTenantAcrossScopesForProvisioningAsync(Guid tenantId, CancellationToken cancellationToken) =>
+        context.BureauBranches.IgnoreQueryFilters().Where(entity => entity.TenantId == tenantId && !entity.IsDeleted).OrderBy(entity => entity.CreatedOn).FirstOrDefaultAsync(cancellationToken);
+
     public async Task<IReadOnlyList<BureauBranch>> ListAsync(CancellationToken cancellationToken) =>
         await context.BureauBranches
             .AsNoTracking()

@@ -1,3 +1,4 @@
+using Matrimony.Endpoints;
 using Matrimony.SharedKernel;
 using Matrimony.Tenant.BusinessLogicServices.Interfaces;
 using Microsoft.AspNetCore.Builder;
@@ -10,19 +11,14 @@ public static class TenantEndpoints
 {
     public static IEndpointRouteBuilder MapTenantEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/tenants").WithTags("Tenant");
-
-        group.MapGet("/", async (IBureauTenantService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.ListActiveAsync(cancellationToken)));
-
-        group.MapGet("/{id:guid}", async (Guid id, IBureauTenantService service, CancellationToken cancellationToken) =>
-            await service.FindAsync(id, cancellationToken) is { } response
-                ? Results.Ok(response)
-                : Results.NotFound());
-
-        group.MapGet("/statistics", async (IBureauTenantService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.CalculateStatisticsAsync(cancellationToken))).RequireAuthorization(AuthorizationPolicies.Staff);
-
+        var group = endpoints.MapGroup("/api/tenants").WithTags("Tenant").RequireAuthorization(AuthorizationPolicies.SignedIn);
+        group.MapGet("/", (IBureauTenantService service, CancellationToken cancellationToken) =>
+            service.ListActiveAsync(cancellationToken).ToOkAsync());
+        group.MapGet("/{id:guid}", (Guid id, IBureauTenantService service, CancellationToken cancellationToken) =>
+            service.FindAsync(id, cancellationToken).ToOkOrNotFoundAsync());
+        group.MapGet("/statistics", (IBureauTenantService service, CancellationToken cancellationToken) =>
+            service.CalculateStatisticsAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
+        group.MapTenantAdministrationEndpoints().MapTenantLifecycleEndpoints().MapTenantMembershipEndpoints();
         return endpoints;
     }
 }

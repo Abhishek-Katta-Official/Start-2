@@ -10,5 +10,6 @@ public static class TenantApiRegistration
     public static IServiceCollection AddTenantApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddTenantBusinessLogic()
+            .AddTenantOutboxDispatch()
             .AddTenantInfrastructure(configuration);
 }

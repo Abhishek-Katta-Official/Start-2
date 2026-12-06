@@ -3,5 +3,7 @@ export interface Tenant {
   name: string;
   code: string;
   city: string;
+  tenantType: string;
   status: string;
+  createdOn: string;
 }

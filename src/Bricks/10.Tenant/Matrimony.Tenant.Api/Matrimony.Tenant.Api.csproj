@@ -5,6 +5,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Matrimony.Endpoints\Matrimony.Endpoints.csproj" />
     <ProjectReference Include="..\Matrimony.Tenant.BusinessLogicServices\Matrimony.Tenant.BusinessLogicServices.csproj" />
     <ProjectReference Include="..\Matrimony.Tenant.DTOs\Matrimony.Tenant.DTOs.csproj" />
     <ProjectReference Include="..\Matrimony.Tenant.Infrastructure\Matrimony.Tenant.Infrastructure.csproj" />

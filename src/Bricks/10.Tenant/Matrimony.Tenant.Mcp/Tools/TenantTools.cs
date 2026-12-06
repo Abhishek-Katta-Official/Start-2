@@ -9,19 +9,19 @@ namespace Matrimony.Tenant.Mcp.Tools;
 public sealed class TenantTools(IBureauTenantService service)
 {
     [McpServerTool(Name = "tenant_list", ReadOnly = true)]
-    [Description("Lists every active tenant record.")]
+    [Description("Lists every active tenant (bureau) as a public summary.")]
     public Task<IReadOnlyList<BureauTenantResponse>> ListAsync(CancellationToken cancellationToken) =>
         service.ListActiveAsync(cancellationToken);
 
     [McpServerTool(Name = "tenant_find", ReadOnly = true)]
-    [Description("Finds one tenant record by its id.")]
+    [Description("Finds one tenant summary by its id.")]
     public Task<BureauTenantResponse?> FindAsync(
-        [Description("The record id.")] Guid id,
+        [Description("The tenant id.")] Guid id,
         CancellationToken cancellationToken) =>
         service.FindAsync(id, cancellationToken);
 
     [McpServerTool(Name = "tenant_calculate_statistics", ReadOnly = true)]
-    [Description("Calculates total, active and archived tenant counts.")]
+    [Description("Calculates total, active, provisioning, suspended and closed tenant counts.")]
     public Task<BureauTenantStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken) =>
         service.CalculateStatisticsAsync(cancellationToken);
 }
