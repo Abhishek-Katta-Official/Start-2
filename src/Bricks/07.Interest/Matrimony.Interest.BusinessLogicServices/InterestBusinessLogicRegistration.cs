@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel.Safety;
 using Matrimony.Interest.BusinessLogicServices.Helpers;
 using Matrimony.Interest.BusinessLogicServices.Interfaces;
 using Matrimony.Interest.BusinessLogicServices.Services;
@@ -29,7 +30,8 @@ public static class InterestBusinessLogicRegistration
             .AddScoped<IEngagementSettingsService, EngagementSettingsService>()
             .AddScoped<IInterestMaintenanceService, InterestMaintenanceService>()
             .AddScoped<InterestOutboxDispatcher>()
-            .AddScoped<IInterestEventSubscriber, InterestNotificationSubscriber>();
+            .AddScoped<IInterestEventSubscriber, InterestNotificationSubscriber>()
+            .AddScoped<IPrivacySafetyEventSubscriber, InterestPrivacySafetySubscriber>();
 
     private static IServiceCollection AddInterestHelpers(this IServiceCollection services) =>
         services

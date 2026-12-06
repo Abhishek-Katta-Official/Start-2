@@ -1,6 +1,6 @@
+using Matrimony.DataLayer.Conventions;
 using Matrimony.Subscription.Domain.Entities;
 using Matrimony.Subscription.Infrastructure.Persistence.Seeds;
-using Matrimony.DataLayer.Conventions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -10,9 +10,9 @@ public sealed class SubscriptionPlanConfiguration : IEntityTypeConfiguration<Sub
 {
     public void Configure(EntityTypeBuilder<SubscriptionPlan> builder)
     {
-        builder.ToTable("SubscriptionPlans");
-        builder.HasIndex(plan => plan.Code).IsUnique();
-        builder.MapPlanColumns();
-        builder.HasData(SubscriptionPlanSeed.Create());
+        builder.ToTable("SubscriptionPlans").MapPlanColumns().MapPlanIndexes();
+        builder.HasMany(plan => plan.Entitlements).WithOne().HasForeignKey(entitlement => entitlement.SubscriptionPlanId).OnDelete(DeleteBehavior.Cascade);
+        builder.Navigation(plan => plan.Entitlements).UsePropertyAccessMode(PropertyAccessMode.Field).AutoInclude();
+        builder.HasData(SubscriptionPlanSeed.CreatePlans());
     }
 }

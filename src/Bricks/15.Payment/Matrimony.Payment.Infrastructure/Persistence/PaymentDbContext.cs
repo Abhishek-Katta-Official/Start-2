@@ -1,5 +1,5 @@
-using Matrimony.Payment.Domain.Entities;
 using Matrimony.DataLayer;
+using Matrimony.Payment.Domain.Entities;
 using Matrimony.SharedKernel;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,7 +10,21 @@ public sealed class PaymentDbContext(DbContextOptions<PaymentDbContext> options,
 {
     public const string SchemaName = "payment";
 
+    public const string OrderNumberSequence = "PaymentOrderNumbers";
+
     protected override string Schema => SchemaName;
 
+    public DbSet<PaymentOrder> PaymentOrders => Set<PaymentOrder>();
+
     public DbSet<PaymentTransaction> PaymentTransactions => Set<PaymentTransaction>();
+
+    public DbSet<PaymentWebhookReceipt> PaymentWebhookReceipts => Set<PaymentWebhookReceipt>();
+
+    public DbSet<PaymentOutboxMessage> PaymentOutboxMessages => Set<PaymentOutboxMessage>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+        modelBuilder.HasSequence<long>(OrderNumberSequence, SchemaName).StartsAt(1).IncrementsBy(1);
+    }
 }

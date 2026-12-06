@@ -10,5 +10,6 @@ public static class SubscriptionApiRegistration
     public static IServiceCollection AddSubscriptionApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddSubscriptionBusinessLogic()
+            .AddSubscriptionSchedule()
             .AddSubscriptionInfrastructure(configuration);
 }

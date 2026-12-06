@@ -1,7 +1,7 @@
+using Matrimony.DataLayer;
 using Matrimony.Subscription.Domain.Repositories;
 using Matrimony.Subscription.Infrastructure.Persistence;
 using Matrimony.Subscription.Infrastructure.Repositories;
-using Matrimony.DataLayer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,5 +13,8 @@ public static class SubscriptionInfrastructureRegistration
         services
             .AddBrickDbContext<SubscriptionDbContext>(configuration, SubscriptionDbContext.SchemaName)
             .AddScoped<IPlanSubscriptionRepository, PlanSubscriptionRepository>()
-            .AddScoped<ISubscriptionPlanRepository, SubscriptionPlanRepository>();
+            .AddScoped<ISubscriptionPlanRepository, SubscriptionPlanRepository>()
+            .AddScoped<ISubscriptionOutboxRepository, SubscriptionOutboxRepository>()
+            .AddScoped<ISubscriptionUnitOfWork, SubscriptionUnitOfWork>()
+            .AddScoped<ISubscriptionNumberSequence, SubscriptionNumberSequence>();
 }

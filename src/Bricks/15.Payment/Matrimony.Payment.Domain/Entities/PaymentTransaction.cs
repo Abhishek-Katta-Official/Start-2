@@ -9,14 +9,26 @@ public sealed class PaymentTransaction : AuditableEntity
     {
     }
 
+    public Guid PaymentOrderId { get; private set; }
+
+    public PaymentTransactionType TransactionType { get; private set; }
+
     public PaymentTransactionStatus Status { get; private set; }
 
-    public static PaymentTransaction Create() => new()
-    {
-        Status = PaymentTransactionStatus.Pending
-    };
+    public string? GatewayReference { get; private set; }
 
-    public void Activate() => Status = PaymentTransactionStatus.Active;
+    public long AmountMinorUnits { get; private set; }
 
-    public void Archive() => Status = PaymentTransactionStatus.Archived;
+    public string Currency { get; private set; } = string.Empty;
+
+    public string? FailureCode { get; private set; }
+
+    public DateTimeOffset OccurredOn { get; private set; }
+
+    public static PaymentTransaction Record(PaymentOrder order, PaymentTransactionType type, PaymentTransactionStatus status, DateTimeOffset now) =>
+        new()
+        {
+            PaymentOrderId = order.Id, TransactionType = type, Status = status, GatewayReference = order.GatewayPaymentReference, AmountMinorUnits = order.AmountMinorUnits,
+            Currency = order.Currency, FailureCode = order.FailureCode, OccurredOn = now,
+        };
 }

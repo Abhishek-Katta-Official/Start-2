@@ -2,7 +2,13 @@ namespace Matrimony.Subscription.Domain.Enums;
 
 public enum PlanSubscriptionStatus
 {
-    Pending,
+    PendingPayment,
+    Trialing,
     Active,
-    Archived
+    PastDue,
+    GracePeriod,
+    Paused,
+    Cancelled,
+    Expired,
+    Suspended
 }

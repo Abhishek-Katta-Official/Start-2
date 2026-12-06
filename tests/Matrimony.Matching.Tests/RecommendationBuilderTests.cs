@@ -24,6 +24,21 @@ public sealed class RecommendationBuilderTests
     }
 
     [Fact]
+    public void NeverRecommendsAWithheldCandidateEvenAsAMatchmakerPick()
+    {
+        var pick = MatchOverride.Create(MatchTestData.MemberId, MatchTestData.CandidateId, MatchOverrideKind.Include, "Families know each other", Guid.NewGuid());
+        var built = Build(MatchTestData.Groom, new MemberExclusions(new HashSet<Guid>(), [pick], new HashSet<Guid> { MatchTestData.CandidateId }));
+        Assert.Empty(built);
+    }
+
+    [Fact]
+    public void RecommendsNobodyToARestrictedMember()
+    {
+        var built = Build(MatchTestData.Groom, new MemberExclusions(new HashSet<Guid>(), [], new HashSet<Guid>(), IsMemberRestricted: true));
+        Assert.Empty(built);
+    }
+
+    [Fact]
     public void MatchmakerPickAppearsWithNoteEvenWhenMustHavesFail()
     {
         var pick = MatchOverride.Create(MatchTestData.MemberId, MatchTestData.CandidateId, MatchOverrideKind.Include, "Families know each other", Guid.NewGuid());

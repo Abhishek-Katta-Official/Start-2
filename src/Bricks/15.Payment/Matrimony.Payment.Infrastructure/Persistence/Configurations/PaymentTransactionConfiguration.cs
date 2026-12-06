@@ -1,3 +1,4 @@
+using Matrimony.DataLayer.Conventions;
 using Matrimony.Payment.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -9,12 +10,10 @@ public sealed class PaymentTransactionConfiguration : IEntityTypeConfiguration<P
     public void Configure(EntityTypeBuilder<PaymentTransaction> builder)
     {
         builder.ToTable("PaymentTransactions");
-
-        builder.Property(entity => entity.Status)
-            .HasConversion<string>()
-            .HasMaxLength(32)
-            .IsRequired();
-
-        builder.HasIndex(entity => entity.Status);
+        builder.Property(transaction => transaction.TransactionType).StoreAsRequiredString(20);
+        builder.Property(transaction => transaction.Status).StoreAsRequiredString(20);
+        builder.Property(transaction => transaction.GatewayReference).HasMaxLength(100);
+        builder.Property(transaction => transaction.Currency).HasMaxLength(3).IsRequired();
+        builder.HasIndex(transaction => new { transaction.PaymentOrderId, transaction.OccurredOn });
     }
 }

@@ -1,3 +1,4 @@
+using Matrimony.DataLayer.Conventions;
 using Matrimony.Subscription.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -8,11 +9,9 @@ public sealed class PlanSubscriptionConfiguration : IEntityTypeConfiguration<Pla
 {
     public void Configure(EntityTypeBuilder<PlanSubscription> builder)
     {
-        builder.ToTable("PlanSubscriptions");
-
-        builder.Property(subscription => subscription.PlanCode).HasMaxLength(32).IsRequired();
-        builder.Property(subscription => subscription.Kind).HasConversion<string>().HasMaxLength(32).IsRequired();
-        builder.Property(subscription => subscription.Status).HasConversion<string>().HasMaxLength(32).IsRequired();
+        builder.ToTable("PlanSubscriptions").MapSubscriptionColumns();
+        builder.HasIndex(subscription => subscription.SubscriptionNumber).IsUnique().HasFilter("[IsDeleted] = 0");
         builder.HasIndex(subscription => new { subscription.OwnerUserId, subscription.Status });
+        builder.HasIndex(subscription => new { subscription.Status, subscription.EndsOn });
     }
 }

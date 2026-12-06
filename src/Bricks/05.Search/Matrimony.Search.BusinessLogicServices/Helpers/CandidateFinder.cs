@@ -7,7 +7,7 @@ using Matrimony.SharedKernel.Safety;
 
 namespace Matrimony.Search.BusinessLogicServices.Helpers;
 
-public sealed class CandidateFinder(ICandidateSearchDocumentRepository documents, IMemberBlockReader blocks, MatchScoreEnricher scores, SearchClock clock)
+public sealed class CandidateFinder(ICandidateSearchDocumentRepository documents, IPrivacyPolicyDecider privacy, MatchScoreEnricher scores, SearchClock clock)
 {
     public static readonly TimeSpan Timeout = TimeSpan.FromSeconds(5);
 
@@ -35,7 +35,7 @@ public sealed class CandidateFinder(ICandidateSearchDocumentRepository documents
             sort == SearchSort.Compatibility ? SearchSort.RecentlyUpdated : sort);
 
     private async Task<IReadOnlyList<Guid>> ListExcludedAsync(SearchContext context, CancellationToken cancellationToken) =>
-        context.MemberUserId is { } memberUserId ? [memberUserId, .. await blocks.ListBlockedRelationsAsync(memberUserId, cancellationToken)] : [];
+        context.MemberUserId is { } memberUserId ? [memberUserId, .. (await privacy.ListWithheldSubjectsAsync(memberUserId, PrivacyActions.Discover, cancellationToken)).RequireActorAllowed()] : [];
 
     private async Task<CandidateResults> FindWithinAsync(SearchRun run, CandidateQuery query, CancellationToken cancellationToken) =>
         run.Sort == SearchSort.Compatibility && run.Context.MemberUserId is { } memberUserId

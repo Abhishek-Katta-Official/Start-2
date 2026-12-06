@@ -4,7 +4,15 @@ namespace Matrimony.Subscription.Domain.Repositories;
 
 public interface ISubscriptionPlanRepository
 {
-    Task<IReadOnlyList<SubscriptionPlan>> ListAsync(CancellationToken cancellationToken);
+    void Add(SubscriptionPlan plan);
 
-    Task<SubscriptionPlan?> FindByCodeAsync(string code, CancellationToken cancellationToken);
+    Task<IReadOnlyList<SubscriptionPlan>> ListPublishedAsync(CancellationToken cancellationToken);
+
+    Task<SubscriptionPlan?> FindPublishedByCodeAsync(string code, CancellationToken cancellationToken);
+
+    Task<SubscriptionPlan?> FindAsync(Guid planVersionId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<SubscriptionPlan>> ListVersionsAsync(string code, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<SubscriptionPlan>> ListByIdsAsync(IReadOnlyCollection<Guid> planVersionIds, CancellationToken cancellationToken);
 }

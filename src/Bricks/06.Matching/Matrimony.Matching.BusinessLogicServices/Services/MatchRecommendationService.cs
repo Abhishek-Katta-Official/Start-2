@@ -13,6 +13,7 @@ public sealed class MatchRecommendationService(
     IMatchProfileSource profiles,
     DailyRecommendationRefresher refresher,
     IMatchRecommendationRepository recommendations,
+    MatchPrivacyGuard privacy,
     TimeProvider timeProvider) : IMatchRecommendationService
 {
     public async Task<IReadOnlyList<MatchRecommendationResponse>> ListTodayAsync(Guid memberUserId, CancellationToken cancellationToken)
@@ -34,6 +35,6 @@ public sealed class MatchRecommendationService(
     private async Task<IReadOnlyList<MatchRecommendationResponse>> ListCardsAsync(Guid memberUserId, CancellationToken cancellationToken)
     {
         var today = await recommendations.ListActiveForMemberOnAsync(memberUserId, timeProvider.GetUtcNow().ToDateOnly(), cancellationToken);
-        return today.MapToResponses(await profiles.MapPublishedByUserAsync(cancellationToken));
+        return (await privacy.KeepVisibleAsync(memberUserId, today, cancellationToken)).MapToResponses(await profiles.MapPublishedByUserAsync(cancellationToken));
     }
 }

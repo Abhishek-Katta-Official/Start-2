@@ -1,7 +1,7 @@
+using Matrimony.DataLayer;
 using Matrimony.Payment.Domain.Repositories;
 using Matrimony.Payment.Infrastructure.Persistence;
 using Matrimony.Payment.Infrastructure.Repositories;
-using Matrimony.DataLayer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,5 +12,8 @@ public static class PaymentInfrastructureRegistration
     public static IServiceCollection AddPaymentInfrastructure(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddBrickDbContext<PaymentDbContext>(configuration, PaymentDbContext.SchemaName)
-            .AddScoped<IPaymentTransactionRepository, PaymentTransactionRepository>();
+            .AddScoped<IPaymentOrderRepository, PaymentOrderRepository>()
+            .AddScoped<IPaymentLedgerRepository, PaymentLedgerRepository>()
+            .AddScoped<IPaymentOrderNumberSequence, PaymentOrderNumberSequence>()
+            .AddScoped<IPaymentUnitOfWork, PaymentUnitOfWork>();
 }

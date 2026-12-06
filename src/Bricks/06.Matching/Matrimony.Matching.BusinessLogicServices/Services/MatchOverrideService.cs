@@ -11,13 +11,14 @@ namespace Matrimony.Matching.BusinessLogicServices.Services;
 public sealed class MatchOverrideService(
     IMatchOverrideRepository overrides,
     IMatchProfileSource profiles,
-    IMatchRecalculationService recalculation) : IMatchOverrideService
+    IMatchRecalculationService recalculation,
+    MatchPrivacyGuard privacy) : IMatchOverrideService
 {
     public async Task<MatchOverrideResponse> AddAsync(Guid matchmakerUserId, MatchOverrideRequest request, CancellationToken cancellationToken)
     {
         await profiles.RequirePublishedAsync(request.MemberUserId, cancellationToken);
         var candidate = await profiles.RequirePublishedAsync(request.CandidateUserId, cancellationToken);
-        var saved = await overrides.ReplaceAsync(request.MapToEntity(matchmakerUserId), cancellationToken);
+        var saved = await overrides.ReplaceAsync(await privacy.RequireAllowedAsync(request.MapToEntity(matchmakerUserId), cancellationToken), cancellationToken);
         await recalculation.RecalculateForAsync(request.MemberUserId, cancellationToken);
         return saved.MapToResponse(candidate);
     }

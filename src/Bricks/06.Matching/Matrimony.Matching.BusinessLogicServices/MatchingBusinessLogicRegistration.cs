@@ -16,6 +16,7 @@ public static class MatchingBusinessLogicRegistration
             .AddScoped<IMatchCandidateService, MatchCandidateService>()
             .AddScoped<MatchPoolLoader>()
             .AddScoped<MemberExclusionsLoader>()
+            .AddScoped<MatchPrivacyGuard>()
             .AddScoped<DailyRecommendationRefresher>()
             .AddScoped<IMatchRecalculationService, MatchRecalculationService>()
             .AddScoped<IMatchRecommendationService, MatchRecommendationService>()
