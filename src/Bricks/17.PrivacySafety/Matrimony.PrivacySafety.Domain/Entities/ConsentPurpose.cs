@@ -1,4 +1,5 @@
 using Matrimony.PrivacySafety.Domain.Enums;
+using Matrimony.PrivacySafety.Domain.Values;
 using Matrimony.SharedKernel;
 
 namespace Matrimony.PrivacySafety.Domain.Entities;
@@ -30,6 +31,14 @@ public sealed class ConsentPurpose : AuditableEntity
     public DateTimeOffset? EffectiveTo { get; private set; }
 
     public int DisplayOrder { get; private set; }
+
+    public static ConsentPurpose Define(ConsentPurposeDefinition definition, DateTimeOffset effectiveFrom) =>
+        new()
+        {
+            Code = definition.Code.Trim().ToUpperInvariant(), Name = definition.Name, Description = definition.Description, Category = definition.Category,
+            IsRequired = definition.IsRequired, CurrentTextVersion = 1, AllowedChannels = string.Join(',', definition.AllowedChannels),
+            ValidityDays = definition.ValidityDays, EffectiveFrom = effectiveFrom, DisplayOrder = definition.DisplayOrder,
+        };
 
     public IReadOnlyList<ConsentCaptureChannel> ListAllowedChannels() =>
         AllowedChannels.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(Enum.Parse<ConsentCaptureChannel>).ToList();

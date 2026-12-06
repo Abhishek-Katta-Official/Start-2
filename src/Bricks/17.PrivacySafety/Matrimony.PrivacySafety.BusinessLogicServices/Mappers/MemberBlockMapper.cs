@@ -5,5 +5,5 @@ namespace Matrimony.PrivacySafety.BusinessLogicServices.Mappers;
 
 public static class MemberBlockMapper
 {
-    public static MemberBlockResponse MapToResponse(this MemberBlock block) => new(block.BlockedUserId, block.Reason, block.BlockedOn);
+    public static MemberBlockResponse MapToResponse(this MemberBlock block) => new(block.BlockedUserId, block.ReasonCode?.ToString(), block.Reason, block.BlockedOn);
 }

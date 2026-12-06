@@ -1,4 +1,6 @@
+using Matrimony.DataLayer.Conventions;
 using Matrimony.PrivacySafety.Domain.Entities;
+using Matrimony.PrivacySafety.Domain.Rules;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -9,8 +11,10 @@ public sealed class MemberBlockConfiguration : IEntityTypeConfiguration<MemberBl
     public void Configure(EntityTypeBuilder<MemberBlock> builder)
     {
         builder.ToTable("MemberBlocks");
-        builder.Property(block => block.Reason).HasMaxLength(500);
+        builder.Property(block => block.Status).StoreAsRequiredString(20);
+        builder.Property(block => block.ReasonCode).StoreAsString(40);
+        builder.Property(block => block.Reason).HasMaxLength(MemberBlockRules.MaximumReasonLength);
         builder.HasIndex(block => new { block.BlockerUserId, block.BlockedUserId }).IsUnique().HasFilter("[IsDeleted] = 0");
-        builder.HasIndex(block => block.BlockedUserId);
+        builder.HasIndex(block => new { block.BlockedUserId, block.Status });
     }
 }

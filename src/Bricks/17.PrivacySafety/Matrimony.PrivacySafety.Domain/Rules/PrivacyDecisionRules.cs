@@ -12,6 +12,11 @@ public static class PrivacyDecisionRules
 
     private static readonly IReadOnlySet<RestrictionType> ActorSuspended = new HashSet<RestrictionType> { RestrictionType.TemporarySuspension, RestrictionType.PermanentRestriction };
 
+    public static readonly IReadOnlyList<RestrictionType> WithholdingRestrictions = [.. SubjectWithdrawn, RestrictionType.AccountReview];
+
+    public static IReadOnlyList<ProfileDiscoverability> HiddenDiscoverabilitiesFor(string action) =>
+        Enum.GetValues<ProfileDiscoverability>().Where(discoverability => IsHiddenFrom(action, discoverability)).ToList();
+
     public static PrivacyRuling Decide(PrivacyDecisionFacts facts) =>
         facts switch
         {

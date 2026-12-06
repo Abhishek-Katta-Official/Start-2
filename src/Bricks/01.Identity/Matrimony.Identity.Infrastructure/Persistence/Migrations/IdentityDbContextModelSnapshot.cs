@@ -2630,6 +2630,342 @@ namespace Matrimony.Identity.Infrastructure.Persistence.Migrations
                             ModuleCode = "TENANT",
                             Name = "Support access to tenants",
                             Resource = "SUPPORT"
+                        },
+                        new
+                        {
+                            Id = new Guid("61c6e6e8-4ac4-a492-29e1-addcc60704fa"),
+                            Action = "VIEW",
+                            Code = "PRIVACY.PREFERENCES.VIEW",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "See a member's privacy settings.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = false,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "View privacy settings",
+                            Resource = "PREFERENCES"
+                        },
+                        new
+                        {
+                            Id = new Guid("15ecead4-214f-de83-f5cf-b79bf8bb531f"),
+                            Action = "UPDATE",
+                            Code = "PRIVACY.PREFERENCES.UPDATE",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Change privacy settings on behalf of a member.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = false,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "Change privacy settings",
+                            Resource = "PREFERENCES"
+                        },
+                        new
+                        {
+                            Id = new Guid("9d6214ad-591f-fd73-7f4f-fe01c7351f84"),
+                            Action = "VIEW",
+                            Code = "PRIVACY.CONSENT.VIEW",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "See the consent history of members in your scope.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = false,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "View consents",
+                            Resource = "CONSENT"
+                        },
+                        new
+                        {
+                            Id = new Guid("d891f544-698b-35ca-db82-1058fac3d35a"),
+                            Action = "GRANT",
+                            Code = "PRIVACY.CONSENT.GRANT",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Record consents captured at the branch or by an administrator.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = false,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "Record consents",
+                            Resource = "CONSENT"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca5a1a3b-83b6-311e-9078-373712048761"),
+                            Action = "WITHDRAW",
+                            Code = "PRIVACY.CONSENT.WITHDRAW",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Record a consent withdrawal for a member.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = false,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "Withdraw consents",
+                            Resource = "CONSENT"
+                        },
+                        new
+                        {
+                            Id = new Guid("fb856cf7-525b-a972-5509-161bf515c349"),
+                            Action = "CREATE",
+                            Code = "PRIVACY.BLOCK.CREATE",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Block another member.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = false,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "Block members",
+                            Resource = "BLOCK"
+                        },
+                        new
+                        {
+                            Id = new Guid("cc256d03-5593-3eff-23fa-05c444ef4002"),
+                            Action = "OWN",
+                            Code = "PRIVACY.BLOCK.VIEW.OWN",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "See the members you blocked.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = false,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "View own blocks",
+                            Resource = "BLOCK"
+                        },
+                        new
+                        {
+                            Id = new Guid("4e421ef7-d91e-9473-55b0-4809e42bc2e3"),
+                            Action = "REVOKE",
+                            Code = "PRIVACY.BLOCK.REVOKE",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Remove a member's block through the safety process.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = true,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "Revoke blocks",
+                            Resource = "BLOCK"
+                        },
+                        new
+                        {
+                            Id = new Guid("1a6bbd89-2ec3-1e44-c4ce-447d94c838c4"),
+                            Action = "CREATE",
+                            Code = "SAFETY.REPORT.CREATE",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Report a profile, photo, message or behaviour.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = false,
+                            IsSystemPermission = true,
+                            ModuleCode = "SAFETY",
+                            Name = "Report members",
+                            Resource = "REPORT"
+                        },
+                        new
+                        {
+                            Id = new Guid("95afed96-6c2e-9c11-4a23-f3e0ea338756"),
+                            Action = "OWN",
+                            Code = "SAFETY.REPORT.VIEW.OWN",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "See the status of reports you made.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = false,
+                            IsSystemPermission = true,
+                            ModuleCode = "SAFETY",
+                            Name = "View own reports",
+                            Resource = "REPORT"
+                        },
+                        new
+                        {
+                            Id = new Guid("ebe745f8-bd1e-4009-26f3-51c9d6bc438c"),
+                            Action = "VIEW",
+                            Code = "SAFETY.MODERATION.VIEW",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "See the moderation queue, cases and their evidence (every view is audited).",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = true,
+                            IsSystemPermission = true,
+                            ModuleCode = "SAFETY",
+                            Name = "View moderation cases",
+                            Resource = "MODERATION"
+                        },
+                        new
+                        {
+                            Id = new Guid("6a07080d-4639-1459-8570-98b7e8cdc068"),
+                            Action = "ASSIGN",
+                            Code = "SAFETY.MODERATION.ASSIGN",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Assign moderation cases to moderators.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = false,
+                            IsSystemPermission = true,
+                            ModuleCode = "SAFETY",
+                            Name = "Assign moderation cases",
+                            Resource = "MODERATION"
+                        },
+                        new
+                        {
+                            Id = new Guid("ffdd79db-137f-7adc-5f2a-6aad71e54779"),
+                            Action = "ACTION",
+                            Code = "SAFETY.MODERATION.ACTION",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Record moderation actions, issue, approve and lift restrictions.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = true,
+                            IsSystemPermission = true,
+                            ModuleCode = "SAFETY",
+                            Name = "Moderate members",
+                            Resource = "MODERATION"
+                        },
+                        new
+                        {
+                            Id = new Guid("988a5c1b-f632-a5e8-aa59-ca9d849ca218"),
+                            Action = "REVIEW",
+                            Code = "SAFETY.MODERATION.APPEAL.REVIEW",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Uphold or overturn appealed restrictions.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = true,
+                            IsSystemPermission = true,
+                            ModuleCode = "SAFETY",
+                            Name = "Decide appeals",
+                            Resource = "MODERATION"
+                        },
+                        new
+                        {
+                            Id = new Guid("b1812133-0c66-8332-10e2-2e3abe31bba9"),
+                            Action = "CREATE",
+                            Code = "PRIVACY.DATA_REQUEST.CREATE",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Ask for access, correction, export or erasure of your data.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = false,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "Request own data",
+                            Resource = "DATA_REQUEST"
+                        },
+                        new
+                        {
+                            Id = new Guid("b3fa8d31-58b8-02f9-cc98-bfdc6ea4fa15"),
+                            Action = "OWN",
+                            Code = "PRIVACY.DATA_REQUEST.VIEW.OWN",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "See the status of your data requests.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = false,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "View own data requests",
+                            Resource = "DATA_REQUEST"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2a9fb67-9986-34d7-3abc-523746570b49"),
+                            Action = "PROCESS",
+                            Code = "PRIVACY.DATA_REQUEST.PROCESS",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Verify, review and complete data-subject requests.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = true,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "Process data requests",
+                            Resource = "DATA_REQUEST"
+                        },
+                        new
+                        {
+                            Id = new Guid("957feb4c-eed9-010e-78e1-a9bc12cb210a"),
+                            Action = "MANAGE",
+                            Code = "PRIVACY.POLICY.MANAGE",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Publish consent wording and privacy policy versions.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = true,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "Manage privacy policy",
+                            Resource = "POLICY"
+                        },
+                        new
+                        {
+                            Id = new Guid("8a8b82b6-1351-cdbb-4cbe-657dfe9e123a"),
+                            Action = "MANAGE",
+                            Code = "PRIVACY.RETENTION.MANAGE",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Change retention periods and legal holds.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = true,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "Manage retention",
+                            Resource = "RETENTION"
+                        },
+                        new
+                        {
+                            Id = new Guid("9fc76028-622c-7e63-6200-f19f6a6a885b"),
+                            Action = "MANAGE",
+                            Code = "PRIVACY.INCIDENT.MANAGE",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Record and resolve privacy incidents.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = true,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "Manage privacy incidents",
+                            Resource = "INCIDENT"
+                        },
+                        new
+                        {
+                            Id = new Guid("05fd6381-3e73-b63c-2d31-89b35f2056e0"),
+                            Action = "VIEW",
+                            Code = "PRIVACY.AUDIT.VIEW",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "See the privacy and safety audit trail and policy decisions.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsHighPrivilege = true,
+                            IsSystemPermission = true,
+                            ModuleCode = "PRIVACY",
+                            Name = "View privacy audit",
+                            Resource = "AUDIT"
                         });
                 });
 
@@ -4636,6 +4972,216 @@ namespace Matrimony.Identity.Infrastructure.Persistence.Migrations
                         },
                         new
                         {
+                            Id = new Guid("6b69b718-d31d-564a-f7e7-62b03f66270b"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("61c6e6e8-4ac4-a492-29e1-addcc60704fa"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("32c74a24-d904-aa9d-23aa-77ea7c611c12"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("15ecead4-214f-de83-f5cf-b79bf8bb531f"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("e7414a08-16fc-5321-430b-063119323811"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("9d6214ad-591f-fd73-7f4f-fe01c7351f84"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("b20a327d-a9c5-613d-2fe3-0c5b61d0d513"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("d891f544-698b-35ca-db82-1058fac3d35a"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("1e26e542-ec6b-7876-fa69-9aa089305a54"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("ca5a1a3b-83b6-311e-9078-373712048761"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("cc1b0ac0-fc4d-1891-d977-ac7140df7bc3"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("fb856cf7-525b-a972-5509-161bf515c349"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("8a2198df-7e4e-b327-e916-12b83f3cbd05"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("cc256d03-5593-3eff-23fa-05c444ef4002"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("885b9dc7-9124-5bcf-003d-9f128c40b499"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("4e421ef7-d91e-9473-55b0-4809e42bc2e3"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("d65118ba-b16b-ee04-fd83-8fcb6844bcc9"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("1a6bbd89-2ec3-1e44-c4ce-447d94c838c4"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("24076abd-9fd5-4ec0-0745-fcd1bdddcec7"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("95afed96-6c2e-9c11-4a23-f3e0ea338756"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("b4d085ff-75db-54cc-7bff-74d7cbb8acc8"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("ebe745f8-bd1e-4009-26f3-51c9d6bc438c"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("4d5f4640-3c86-5dce-c07f-3618ec73a3b6"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("6a07080d-4639-1459-8570-98b7e8cdc068"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("1db788e5-4dd5-9033-ca6a-4d86a6ac1a3c"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("ffdd79db-137f-7adc-5f2a-6aad71e54779"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("4e82e1a0-eb6a-0797-99f7-70bc9d04a923"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("988a5c1b-f632-a5e8-aa59-ca9d849ca218"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("1ec8cdda-62aa-c18f-9c5f-76ac49ca5b66"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("b1812133-0c66-8332-10e2-2e3abe31bba9"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("fd3b9445-e1ee-7c8a-87ea-b191bb63c1bd"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("b3fa8d31-58b8-02f9-cc98-bfdc6ea4fa15"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("831ddd84-4347-8729-cbb7-4f5ac5f14f81"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("a2a9fb67-9986-34d7-3abc-523746570b49"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("817edc6b-a9c1-2934-cb15-de8e08d4cafb"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("957feb4c-eed9-010e-78e1-a9bc12cb210a"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("ea3edbff-fb14-a147-a6f0-765553d0c1e6"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("8a8b82b6-1351-cdbb-4cbe-657dfe9e123a"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("2927cb84-4169-a640-ed23-9a26a998a8d0"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("9fc76028-622c-7e63-6200-f19f6a6a885b"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
+                            Id = new Guid("ed5e789a-0d57-cfc0-13ed-e0d6dd07787c"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("05fd6381-3e73-b63c-2d31-89b35f2056e0"),
+                            RoleId = new Guid("5bbd2d14-d52b-2034-0e19-9c37c399b9ac")
+                        },
+                        new
+                        {
                             Id = new Guid("07546f1d-8c3f-8541-a1df-9e4afe53826d"),
                             AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             CreatedBy = "seed",
@@ -4882,6 +5428,26 @@ namespace Matrimony.Identity.Infrastructure.Persistence.Migrations
                             CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             PermissionId = new Guid("531cb521-1106-f3b2-2011-4dbd5deaf05d"),
+                            RoleId = new Guid("32b2e4b8-c2f0-cd58-7514-514c54e75f2f")
+                        },
+                        new
+                        {
+                            Id = new Guid("e22fb974-35bc-71c7-bc09-3dba84a2e5d7"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("9d6214ad-591f-fd73-7f4f-fe01c7351f84"),
+                            RoleId = new Guid("32b2e4b8-c2f0-cd58-7514-514c54e75f2f")
+                        },
+                        new
+                        {
+                            Id = new Guid("e266448d-8acc-9d3a-b5ab-9b18c76e747f"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("ebe745f8-bd1e-4009-26f3-51c9d6bc438c"),
                             RoleId = new Guid("32b2e4b8-c2f0-cd58-7514-514c54e75f2f")
                         },
                         new
@@ -5482,6 +6048,26 @@ namespace Matrimony.Identity.Infrastructure.Persistence.Migrations
                             CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             PermissionId = new Guid("212ca2a5-81ce-2896-3613-1ab4c2e5cf0e"),
+                            RoleId = new Guid("0787070e-5f75-d514-1c34-90a7d58c6b2e")
+                        },
+                        new
+                        {
+                            Id = new Guid("615a5db5-047e-51ab-d618-ee0cfe2191ec"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("9d6214ad-591f-fd73-7f4f-fe01c7351f84"),
+                            RoleId = new Guid("0787070e-5f75-d514-1c34-90a7d58c6b2e")
+                        },
+                        new
+                        {
+                            Id = new Guid("f06ac6c0-8ee1-3c03-78e7-dafe99ca64a9"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("d891f544-698b-35ca-db82-1058fac3d35a"),
                             RoleId = new Guid("0787070e-5f75-d514-1c34-90a7d58c6b2e")
                         },
                         new
@@ -6186,6 +6772,86 @@ namespace Matrimony.Identity.Infrastructure.Persistence.Migrations
                         },
                         new
                         {
+                            Id = new Guid("542ebe1a-30a6-1758-4ddb-8a541e38677e"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("ebe745f8-bd1e-4009-26f3-51c9d6bc438c"),
+                            RoleId = new Guid("0787070e-5f75-d514-1c34-90a7d58c6b2e")
+                        },
+                        new
+                        {
+                            Id = new Guid("f4922b2b-0536-1c90-0736-a98cef5ad382"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("6a07080d-4639-1459-8570-98b7e8cdc068"),
+                            RoleId = new Guid("0787070e-5f75-d514-1c34-90a7d58c6b2e")
+                        },
+                        new
+                        {
+                            Id = new Guid("ef6d059d-e09b-b36e-30bf-73dfd011b07c"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("ffdd79db-137f-7adc-5f2a-6aad71e54779"),
+                            RoleId = new Guid("0787070e-5f75-d514-1c34-90a7d58c6b2e")
+                        },
+                        new
+                        {
+                            Id = new Guid("1c60929d-dc43-88d7-b629-09fa03c92547"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("988a5c1b-f632-a5e8-aa59-ca9d849ca218"),
+                            RoleId = new Guid("0787070e-5f75-d514-1c34-90a7d58c6b2e")
+                        },
+                        new
+                        {
+                            Id = new Guid("3a742646-9153-8c61-0ae5-2f92e20cb136"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("ca5a1a3b-83b6-311e-9078-373712048761"),
+                            RoleId = new Guid("0787070e-5f75-d514-1c34-90a7d58c6b2e")
+                        },
+                        new
+                        {
+                            Id = new Guid("fc886959-075e-abd9-f330-a77fee105563"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("4e421ef7-d91e-9473-55b0-4809e42bc2e3"),
+                            RoleId = new Guid("0787070e-5f75-d514-1c34-90a7d58c6b2e")
+                        },
+                        new
+                        {
+                            Id = new Guid("08e3635b-5233-8360-83fa-275b5cdd52d1"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("a2a9fb67-9986-34d7-3abc-523746570b49"),
+                            RoleId = new Guid("0787070e-5f75-d514-1c34-90a7d58c6b2e")
+                        },
+                        new
+                        {
+                            Id = new Guid("39a4335c-bc45-cdca-2783-940b6c5923c3"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("05fd6381-3e73-b63c-2d31-89b35f2056e0"),
+                            RoleId = new Guid("0787070e-5f75-d514-1c34-90a7d58c6b2e")
+                        },
+                        new
+                        {
                             Id = new Guid("39392a72-b101-ea20-4702-20a2542e5834"),
                             AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             CreatedBy = "seed",
@@ -6786,6 +7452,26 @@ namespace Matrimony.Identity.Infrastructure.Persistence.Migrations
                         },
                         new
                         {
+                            Id = new Guid("63fd4efe-5a33-045c-8c08-fea45dcc26a1"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("9d6214ad-591f-fd73-7f4f-fe01c7351f84"),
+                            RoleId = new Guid("f4878066-cf0a-dd6c-913a-b6568aa01f3c")
+                        },
+                        new
+                        {
+                            Id = new Guid("2f4f106d-6352-03ee-31f6-d7d0402b2d61"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("d891f544-698b-35ca-db82-1058fac3d35a"),
+                            RoleId = new Guid("f4878066-cf0a-dd6c-913a-b6568aa01f3c")
+                        },
+                        new
+                        {
                             Id = new Guid("1e0df977-68c1-f6e2-cce6-d425f857f8be"),
                             AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             CreatedBy = "seed",
@@ -7242,6 +7928,36 @@ namespace Matrimony.Identity.Infrastructure.Persistence.Migrations
                             CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             PermissionId = new Guid("b297ea21-2f3c-ca9b-6749-4956a47fda54"),
+                            RoleId = new Guid("f4878066-cf0a-dd6c-913a-b6568aa01f3c")
+                        },
+                        new
+                        {
+                            Id = new Guid("2ae95aab-5ce6-cfa4-aa78-571d43001d70"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("ebe745f8-bd1e-4009-26f3-51c9d6bc438c"),
+                            RoleId = new Guid("f4878066-cf0a-dd6c-913a-b6568aa01f3c")
+                        },
+                        new
+                        {
+                            Id = new Guid("236c9389-08f2-8a63-9e9d-2df17c894fd1"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("6a07080d-4639-1459-8570-98b7e8cdc068"),
+                            RoleId = new Guid("f4878066-cf0a-dd6c-913a-b6568aa01f3c")
+                        },
+                        new
+                        {
+                            Id = new Guid("8e1127fa-e098-33c3-3cc9-4c6ecf545124"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("ffdd79db-137f-7adc-5f2a-6aad71e54779"),
                             RoleId = new Guid("f4878066-cf0a-dd6c-913a-b6568aa01f3c")
                         },
                         new
@@ -7762,6 +8478,26 @@ namespace Matrimony.Identity.Infrastructure.Persistence.Migrations
                             CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             PermissionId = new Guid("212ca2a5-81ce-2896-3613-1ab4c2e5cf0e"),
+                            RoleId = new Guid("2092c44f-cd44-baf7-4e85-030d11cd234e")
+                        },
+                        new
+                        {
+                            Id = new Guid("a4911e15-dcfb-be08-ea57-27e31272cfaa"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("9d6214ad-591f-fd73-7f4f-fe01c7351f84"),
+                            RoleId = new Guid("2092c44f-cd44-baf7-4e85-030d11cd234e")
+                        },
+                        new
+                        {
+                            Id = new Guid("ff8f2e69-6f90-a9f9-2a57-dd0217055d00"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("d891f544-698b-35ca-db82-1058fac3d35a"),
                             RoleId = new Guid("2092c44f-cd44-baf7-4e85-030d11cd234e")
                         },
                         new
@@ -8466,6 +9202,26 @@ namespace Matrimony.Identity.Infrastructure.Persistence.Migrations
                         },
                         new
                         {
+                            Id = new Guid("a5ab810f-150f-3be2-f51c-3499d2ac1e05"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("9d6214ad-591f-fd73-7f4f-fe01c7351f84"),
+                            RoleId = new Guid("9ab26169-71b1-381f-0f79-d6e4398f6fbe")
+                        },
+                        new
+                        {
+                            Id = new Guid("2a8899a1-9f9e-2202-e54a-6c9acfc624c7"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("d891f544-698b-35ca-db82-1058fac3d35a"),
+                            RoleId = new Guid("9ab26169-71b1-381f-0f79-d6e4398f6fbe")
+                        },
+                        new
+                        {
                             Id = new Guid("e6abb23f-0d9f-1a9c-be00-f9888da2b9d5"),
                             AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             CreatedBy = "seed",
@@ -8612,6 +9368,66 @@ namespace Matrimony.Identity.Infrastructure.Persistence.Migrations
                             CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             PermissionId = new Guid("db75d129-5da5-f05f-8e1b-4138625d417b"),
+                            RoleId = new Guid("48a9a682-24d0-445f-796c-061bda42683c")
+                        },
+                        new
+                        {
+                            Id = new Guid("75710e55-8614-802d-63bc-75ff34a731e6"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("fb856cf7-525b-a972-5509-161bf515c349"),
+                            RoleId = new Guid("48a9a682-24d0-445f-796c-061bda42683c")
+                        },
+                        new
+                        {
+                            Id = new Guid("8764aa88-caf9-a847-cb23-0d844f1b5cd0"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("cc256d03-5593-3eff-23fa-05c444ef4002"),
+                            RoleId = new Guid("48a9a682-24d0-445f-796c-061bda42683c")
+                        },
+                        new
+                        {
+                            Id = new Guid("6b4c2f89-a631-26ec-55bd-615bad970941"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("1a6bbd89-2ec3-1e44-c4ce-447d94c838c4"),
+                            RoleId = new Guid("48a9a682-24d0-445f-796c-061bda42683c")
+                        },
+                        new
+                        {
+                            Id = new Guid("266b2b49-43eb-23c4-9dfc-7dfd591df0dd"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("95afed96-6c2e-9c11-4a23-f3e0ea338756"),
+                            RoleId = new Guid("48a9a682-24d0-445f-796c-061bda42683c")
+                        },
+                        new
+                        {
+                            Id = new Guid("73677853-2dae-1fdd-f5df-6d9fff504b4b"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("b1812133-0c66-8332-10e2-2e3abe31bba9"),
+                            RoleId = new Guid("48a9a682-24d0-445f-796c-061bda42683c")
+                        },
+                        new
+                        {
+                            Id = new Guid("f37a84b3-3ade-e64a-1820-b0fc25144ae0"),
+                            AssignedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            PermissionId = new Guid("b3fa8d31-58b8-02f9-cc98-bfdc6ea4fa15"),
                             RoleId = new Guid("48a9a682-24d0-445f-796c-061bda42683c")
                         });
                 });

@@ -1,3 +1,4 @@
+using Matrimony.PrivacySafety.BusinessLogicServices.Helpers;
 using Matrimony.PrivacySafety.BusinessLogicServices.Interfaces;
 using Matrimony.PrivacySafety.BusinessLogicServices.Services;
 using Matrimony.SharedKernel.Safety;
@@ -11,9 +12,33 @@ public static class PrivacySafetyBusinessLogicRegistration
     public static IServiceCollection AddPrivacySafetyBusinessLogic(this IServiceCollection services)
     {
         services.TryAddSingleton(TimeProvider.System);
-        return services
-            .AddScoped<IAbuseReportService, AbuseReportService>()
-            .AddScoped<IMemberBlockService, MemberBlockService>()
-            .AddScoped<IMemberBlockReader, MemberBlockReader>();
+        return services.AddPrivacySafetyHelpers().AddPrivacySafetyServices();
     }
+
+    public static IServiceCollection AddPrivacySafetySchedule(this IServiceCollection services) =>
+        services.AddHostedService<PrivacySafetySchedule>();
+
+    private static IServiceCollection AddPrivacySafetyServices(this IServiceCollection services) =>
+        services
+            .AddScoped<IMemberBlockService, MemberBlockService>()
+            .AddScoped<IConsentService, ConsentService>()
+            .AddScoped<IPrivacyPreferenceService, PrivacyPreferenceService>()
+            .AddScoped<ISafetyReportService, SafetyReportService>()
+            .AddScoped<IModerationService, ModerationService>()
+            .AddScoped<IRestrictionService, RestrictionService>()
+            .AddScoped<IDataSubjectRequestService, DataSubjectRequestService>()
+            .AddScoped<IPrivacyOversightService, PrivacyOversightService>()
+            .AddScoped<IMemberBlockReader, MemberBlockReader>()
+            .AddScoped<IConsentReader, ConsentReader>()
+            .AddScoped<IPrivacyPolicyDecider, PrivacyPolicyDecider>()
+            .AddScoped<PrivacySafetyOutboxDispatcher>()
+            .AddScoped<RestrictionExpiryRunner>();
+
+    private static IServiceCollection AddPrivacySafetyHelpers(this IServiceCollection services) =>
+        services
+            .AddScoped<PrivacySafetyRecorder>().AddScoped<PrivacySafetyCommitter>().AddScoped<BlockRecorder>().AddScoped<ConsentCapturer>()
+            .AddScoped<ConsentTextPublisher>().AddScoped<PrivacyDecisionFactsReader>().AddScoped<WithheldSubjectsReader>().AddScoped<SafetyReportIntake>()
+            .AddScoped<ModerationCaseRouter>().AddScoped<ModerationScope>().AddScoped<CaseReportFollower>().AddScoped<RestrictionEvents>()
+            .AddScoped<RestrictionIssuer>().AddScoped<ModerationActionTaker>().AddScoped<RestrictionLoader>().AddScoped<AppealHandler>()
+            .AddScoped<DataSubjectRequestHandler>();
 }

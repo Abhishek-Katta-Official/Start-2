@@ -23,6 +23,11 @@ public static class ModerationActionRules
     {
         if (string.IsNullOrWhiteSpace(reasonCode)) throw PrivacySafetyErrors.Invalid("reason_required", "Choose a resolution reason.");
         if (action == ModerationActionType.PermanentRestriction && severity < SafetySeverity.High) throw PrivacySafetyErrors.Invalid("insufficient_evidence", "A permanent restriction needs a high-severity case.");
+        EnsureDuration(action, durationDays);
+    }
+
+    public static void EnsureDuration(ModerationActionType action, int? durationDays)
+    {
         if (action == ModerationActionType.TemporarySuspension && durationDays is not (>= 1 and <= MaximumTemporaryDays)) throw PrivacySafetyErrors.Invalid("invalid_duration", $"A temporary suspension lasts 1 to {MaximumTemporaryDays} days.");
         if (durationDays is < 1 or > MaximumTemporaryDays) throw PrivacySafetyErrors.Invalid("invalid_duration", $"A restriction lasts 1 to {MaximumTemporaryDays} days or has no end.");
     }

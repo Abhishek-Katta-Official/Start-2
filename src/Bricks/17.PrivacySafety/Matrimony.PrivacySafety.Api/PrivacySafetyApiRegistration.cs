@@ -10,5 +10,6 @@ public static class PrivacySafetyApiRegistration
     public static IServiceCollection AddPrivacySafetyApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddPrivacySafetyBusinessLogic()
+            .AddPrivacySafetySchedule()
             .AddPrivacySafetyInfrastructure(configuration);
 }

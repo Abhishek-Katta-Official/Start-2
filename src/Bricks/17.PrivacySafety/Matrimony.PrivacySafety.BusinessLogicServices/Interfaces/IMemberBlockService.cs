@@ -10,4 +10,6 @@ public interface IMemberBlockService
     Task<bool> UnblockAsync(Guid userId, Guid blockedUserId, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<MemberBlockResponse>> ListAsync(Guid userId, CancellationToken cancellationToken);
+
+    Task<bool> RevokeAsStaffAsync(Guid actorUserId, RevokeBlockRequest request, CancellationToken cancellationToken);
 }
