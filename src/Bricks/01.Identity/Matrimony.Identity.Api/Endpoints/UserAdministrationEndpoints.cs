@@ -16,7 +16,7 @@ public static class UserAdministrationEndpoints
     public static void MapUserAdministrationEndpoints(this RouteGroupBuilder group)
     {
         group.MapGet("/", (IUserAccountService service, CancellationToken cancellationToken) => service.ListAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
-        group.MapGet("/statistics", (IUserAccountService service, CancellationToken cancellationToken) => service.CalculateStatisticsAsync(cancellationToken).ToOkAsync());
+        group.MapGet("/statistics", (IUserAccountService service, CancellationToken cancellationToken) => service.CalculateStatisticsAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
         group.MapGet("/users", ([AsParameters] UserSearchRequest request, IUserAdministrationService service, CancellationToken cancellationToken) => service.SearchAsync(request, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Permission(PermissionCodes.UserView));
         group.MapPost("/users", (RegisterUserRequest request, IUserAccountService service, CancellationToken cancellationToken) => service.RegisterAsync(request, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Permission("MEMBER.RECORD.REGISTER"));
         group.MapGet("/users/{userId:guid}", (Guid userId, IUserAdministrationService service, CancellationToken cancellationToken) => service.FindAsync(userId, cancellationToken).ToOkOrNotFoundAsync()).RequireAuthorization(AuthorizationPolicies.Permission(PermissionCodes.UserView));

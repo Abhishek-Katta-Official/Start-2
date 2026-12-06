@@ -10,7 +10,7 @@ public sealed class LoggingNotificationChannel(NotificationChannelKind kind, ILo
 
     public Task<NotificationReceipt> SendAsync(NotificationMessage message, CancellationToken cancellationToken)
     {
-        logger.LogInformation("{Channel} to {Recipient}: {Template} {@Values}", kind, message.Recipient, message.TemplateCode, message.Values);
+        logger.LogInformation("{Channel} notification {Template} with fields {Fields}", kind, message.TemplateCode, string.Join(',', message.Values.Keys));
         return Task.FromResult(new NotificationReceipt("Log", Guid.CreateVersion7().ToString("N"), true));
     }
 }

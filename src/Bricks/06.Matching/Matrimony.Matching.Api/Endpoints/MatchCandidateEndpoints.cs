@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel;
 using Matrimony.Endpoints;
 using Matrimony.Matching.BusinessLogicServices.Interfaces;
 using Microsoft.AspNetCore.Builder;
@@ -20,6 +21,6 @@ public static class MatchCandidateEndpoints
             return Results.Created($"/api/matching/{response.Id}", response);
         });
         group.MapGet("/statistics", (IMatchCandidateService service, CancellationToken cancellationToken) =>
-            service.CalculateStatisticsAsync(cancellationToken).ToOkAsync());
+            service.CalculateStatisticsAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
     }
 }

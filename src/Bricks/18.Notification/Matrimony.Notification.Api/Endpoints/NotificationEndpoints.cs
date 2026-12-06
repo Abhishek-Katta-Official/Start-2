@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel;
 using Matrimony.Notification.BusinessLogicServices.Interfaces;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -9,7 +10,7 @@ public static class NotificationEndpoints
 {
     public static IEndpointRouteBuilder MapNotificationEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/notifications").WithTags("Notification");
+        var group = endpoints.MapGroup("/api/notifications").WithTags("Notification").RequireAuthorization(AuthorizationPolicies.Staff);
 
         group.MapGet("/", async (INotificationMessageService service, CancellationToken cancellationToken) =>
             Results.Ok(await service.ListAsync(cancellationToken)));

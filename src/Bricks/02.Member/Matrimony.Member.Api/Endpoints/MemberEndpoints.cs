@@ -52,7 +52,7 @@ public static class MemberEndpoints
         group.MapGet("/", (ClaimsPrincipal user, IMemberAccountService service, CancellationToken cancellationToken) =>
             service.ListAsync(user.ReadUserId(), cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
         group.MapGet("/statistics", (IMemberAccountService service, CancellationToken cancellationToken) =>
-            service.CalculateStatisticsAsync(cancellationToken).ToOkAsync());
+            service.CalculateStatisticsAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
         group.MapGet("/options", (IMemberAccountService service) => Results.Ok(service.ReadOptions())).RequireAuthorization(AuthorizationPolicies.SignedIn);
         group.MapGet("/search", ([AsParameters] MemberSearchRequest request, ClaimsPrincipal user, IMemberAccountService service, CancellationToken cancellationToken) =>
             service.SearchAsync(user.ReadUserId(), request, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Permission("MEMBER.VIEW"));

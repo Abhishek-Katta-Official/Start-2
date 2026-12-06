@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel;
 using Matrimony.Chat.BusinessLogicServices.Interfaces;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -9,7 +10,7 @@ public static class ChatEndpoints
 {
     public static IEndpointRouteBuilder MapChatEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/chat").WithTags("Chat");
+        var group = endpoints.MapGroup("/api/chat").WithTags("Chat").RequireAuthorization(AuthorizationPolicies.Staff);
 
         group.MapGet("/", async (IChatMessageService service, CancellationToken cancellationToken) =>
             Results.Ok(await service.ListAsync(cancellationToken)));

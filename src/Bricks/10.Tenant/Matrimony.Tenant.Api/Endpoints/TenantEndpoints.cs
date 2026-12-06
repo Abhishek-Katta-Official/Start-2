@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel;
 using Matrimony.Tenant.BusinessLogicServices.Interfaces;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -20,7 +21,7 @@ public static class TenantEndpoints
                 : Results.NotFound());
 
         group.MapGet("/statistics", async (IBureauTenantService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.CalculateStatisticsAsync(cancellationToken)));
+            Results.Ok(await service.CalculateStatisticsAsync(cancellationToken))).RequireAuthorization(AuthorizationPolicies.Staff);
 
         return endpoints;
     }

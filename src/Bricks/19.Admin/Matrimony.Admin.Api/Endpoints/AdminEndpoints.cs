@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel;
 using Matrimony.Admin.BusinessLogicServices.Interfaces;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -9,7 +10,7 @@ public static class AdminEndpoints
 {
     public static IEndpointRouteBuilder MapAdminEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/admin").WithTags("Admin");
+        var group = endpoints.MapGroup("/api/admin").WithTags("Admin").RequireAuthorization(AuthorizationPolicies.Staff);
 
         group.MapGet("/", async (IAuditEntryService service, CancellationToken cancellationToken) =>
             Results.Ok(await service.ListAsync(cancellationToken)));

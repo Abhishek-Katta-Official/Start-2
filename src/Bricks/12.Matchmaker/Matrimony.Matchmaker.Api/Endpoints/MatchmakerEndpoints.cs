@@ -28,7 +28,7 @@ public static class MatchmakerEndpoints
                 : Results.NotFound());
 
         group.MapGet("/statistics", async (IMatchmakerStaffService service, CancellationToken cancellationToken) =>
-            Results.Ok(await service.CalculateStatisticsAsync(cancellationToken)));
+            Results.Ok(await service.CalculateStatisticsAsync(cancellationToken))).RequireAuthorization(AuthorizationPolicies.Staff);
 
         return endpoints;
     }

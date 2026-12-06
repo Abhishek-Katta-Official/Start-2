@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel;
 using Matrimony.Verification.BusinessLogicServices.Interfaces;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -9,7 +10,7 @@ public static class VerificationEndpoints
 {
     public static IEndpointRouteBuilder MapVerificationEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/verification").WithTags("Verification");
+        var group = endpoints.MapGroup("/api/verification").WithTags("Verification").RequireAuthorization(AuthorizationPolicies.Staff);
 
         group.MapGet("/", async (IVerificationRequestService service, CancellationToken cancellationToken) =>
             Results.Ok(await service.ListAsync(cancellationToken)));

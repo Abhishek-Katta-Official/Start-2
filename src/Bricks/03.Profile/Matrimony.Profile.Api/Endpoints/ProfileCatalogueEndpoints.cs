@@ -18,6 +18,6 @@ public static class ProfileCatalogueEndpoints
         group.MapGet("/", (IMemberProfileService service, CancellationToken cancellationToken) =>
             service.ListAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
         group.MapGet("/statistics", (IMemberProfileService service, CancellationToken cancellationToken) =>
-            service.CalculateStatisticsAsync(cancellationToken).ToOkAsync());
+            service.CalculateStatisticsAsync(cancellationToken).ToOkAsync()).AllowAnonymous();
     }
 }

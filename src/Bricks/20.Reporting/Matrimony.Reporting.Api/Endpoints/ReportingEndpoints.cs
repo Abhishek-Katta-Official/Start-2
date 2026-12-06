@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel;
 using Matrimony.Reporting.BusinessLogicServices.Interfaces;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -9,7 +10,7 @@ public static class ReportingEndpoints
 {
     public static IEndpointRouteBuilder MapReportingEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/reporting").WithTags("Reporting");
+        var group = endpoints.MapGroup("/api/reporting").WithTags("Reporting").RequireAuthorization(AuthorizationPolicies.Staff);
 
         group.MapGet("/", async (IReportDefinitionService service, CancellationToken cancellationToken) =>
             Results.Ok(await service.ListAsync(cancellationToken)));

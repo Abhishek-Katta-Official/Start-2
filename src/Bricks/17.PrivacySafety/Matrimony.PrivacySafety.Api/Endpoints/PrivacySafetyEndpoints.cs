@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel;
 using Matrimony.PrivacySafety.BusinessLogicServices.Interfaces;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -9,7 +10,7 @@ public static class PrivacySafetyEndpoints
 {
     public static IEndpointRouteBuilder MapPrivacySafetyEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/privacy-safety").WithTags("PrivacySafety");
+        var group = endpoints.MapGroup("/api/privacy-safety").WithTags("PrivacySafety").RequireAuthorization(AuthorizationPolicies.Staff);
 
         group.MapGet("/", async (IAbuseReportService service, CancellationToken cancellationToken) =>
             Results.Ok(await service.ListAsync(cancellationToken)));

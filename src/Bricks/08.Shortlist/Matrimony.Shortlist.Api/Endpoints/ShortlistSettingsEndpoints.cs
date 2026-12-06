@@ -16,6 +16,6 @@ public static class ShortlistSettingsEndpoints
         group.MapPut("/settings", (ShortlistSettingsRequest request, IShortlistSettingsService service, CancellationToken cancellationToken) =>
             service.UpdateAsync(request, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.PlatformAdmin);
         group.MapGet("/statistics", (IShortlistService service, CancellationToken cancellationToken) =>
-            service.CalculateStatisticsAsync(cancellationToken).ToOkAsync());
+            service.CalculateStatisticsAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
     }
 }

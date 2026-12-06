@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel;
 using Matrimony.Crm.BusinessLogicServices.Interfaces;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -9,7 +10,7 @@ public static class CrmEndpoints
 {
     public static IEndpointRouteBuilder MapCrmEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/crm").WithTags("Crm");
+        var group = endpoints.MapGroup("/api/crm").WithTags("Crm").RequireAuthorization(AuthorizationPolicies.Staff);
 
         group.MapGet("/", async (ICrmLeadService service, CancellationToken cancellationToken) =>
             Results.Ok(await service.ListAsync(cancellationToken)));

@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel;
 using Matrimony.Payment.BusinessLogicServices.Interfaces;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -9,7 +10,7 @@ public static class PaymentEndpoints
 {
     public static IEndpointRouteBuilder MapPaymentEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/payments").WithTags("Payment");
+        var group = endpoints.MapGroup("/api/payments").WithTags("Payment").RequireAuthorization(AuthorizationPolicies.Staff);
 
         group.MapGet("/", async (IPaymentTransactionService service, CancellationToken cancellationToken) =>
             Results.Ok(await service.ListAsync(cancellationToken)));

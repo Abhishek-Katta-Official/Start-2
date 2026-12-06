@@ -29,9 +29,9 @@ public static class SubscriptionEndpoints
 
     private static void MapCatalogueEndpoints(this RouteGroupBuilder group)
     {
-        group.MapGet("/plans", (IPlanSubscriptionService service, CancellationToken cancellationToken) => service.ListPlansAsync(cancellationToken).ToOkAsync());
+        group.MapGet("/plans", (IPlanSubscriptionService service, CancellationToken cancellationToken) => service.ListPlansAsync(cancellationToken).ToOkAsync()).AllowAnonymous();
         group.MapGet("/", (IPlanSubscriptionService service, CancellationToken cancellationToken) =>
             service.ListAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
-        group.MapGet("/statistics", (IPlanSubscriptionService service, CancellationToken cancellationToken) => service.CalculateStatisticsAsync(cancellationToken).ToOkAsync());
+        group.MapGet("/statistics", (IPlanSubscriptionService service, CancellationToken cancellationToken) => service.CalculateStatisticsAsync(cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.Staff);
     }
 }

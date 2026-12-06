@@ -15,9 +15,9 @@ public static class RecoveryEndpoints
     public static void MapRecoveryEndpoints(this RouteGroupBuilder group)
     {
         group.MapPost("/password/forgot", (ForgotPasswordRequest request, IPasswordAuthenticationService service, CancellationToken cancellationToken) =>
-            service.ForgotAsync(request, cancellationToken).ToOkAsync());
+            service.ForgotAsync(request, cancellationToken).ToOkAsync()).AllowAnonymous();
         group.MapPost("/password/reset", (ResetPasswordRequest request, IPasswordAuthenticationService service, CancellationToken cancellationToken) =>
-            service.ResetAsync(request, cancellationToken).ToOkAsync());
+            service.ResetAsync(request, cancellationToken).ToOkAsync()).AllowAnonymous();
         group.MapPost("/password/change", (ChangePasswordRequest request, ClaimsPrincipal user, IPasswordAuthenticationService service, CancellationToken cancellationToken) =>
             service.ChangeAsync(user.ReadUserId(), user.ReadSessionId(), request, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.SignedIn);
         group.MapPost("/logout", (ClaimsPrincipal user, HttpContext http, ISessionService service, CancellationToken cancellationToken) =>
