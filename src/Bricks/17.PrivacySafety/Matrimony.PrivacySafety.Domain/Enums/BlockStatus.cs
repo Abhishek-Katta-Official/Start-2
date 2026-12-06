@@ -1,8 +1,7 @@
 namespace Matrimony.PrivacySafety.Domain.Enums;
 
-public enum AbuseReportStatus
+public enum BlockStatus
 {
-    Pending,
     Active,
-    Archived
+    Revoked
 }

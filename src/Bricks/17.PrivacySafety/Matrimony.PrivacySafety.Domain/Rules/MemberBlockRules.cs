@@ -1,5 +1,3 @@
-using Matrimony.SharedKernel;
-
 namespace Matrimony.PrivacySafety.Domain.Rules;
 
 public static class MemberBlockRules
@@ -8,7 +6,7 @@ public static class MemberBlockRules
 
     public static void EnsureCanBlock(Guid blockerUserId, Guid blockedUserId, string? reason)
     {
-        if (blockerUserId == blockedUserId || blockedUserId == Guid.Empty) throw new BusinessRuleException("privacy.invalid_block", "Choose another member to block.");
-        if (reason?.Length > MaximumReasonLength) throw new BusinessRuleException("privacy.invalid_block", $"The reason can be at most {MaximumReasonLength} characters.");
+        if (blockerUserId == blockedUserId || blockedUserId == Guid.Empty) throw PrivacySafetyErrors.Invalid("invalid_block", "Choose another member to block.");
+        if (reason?.Length > MaximumReasonLength) throw PrivacySafetyErrors.Invalid("invalid_block", $"The reason can be at most {MaximumReasonLength} characters.");
     }
 }
