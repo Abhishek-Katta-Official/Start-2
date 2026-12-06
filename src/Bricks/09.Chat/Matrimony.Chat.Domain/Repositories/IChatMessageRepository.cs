@@ -4,9 +4,15 @@ namespace Matrimony.Chat.Domain.Repositories;
 
 public interface IChatMessageRepository
 {
-    Task AddAsync(ChatMessage entity, CancellationToken cancellationToken);
+    void Add(ChatMessage message);
 
-    Task<ChatMessage?> FindAsync(Guid id, CancellationToken cancellationToken);
+    Task<ChatMessage?> FindAsync(Guid messageId, CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<ChatMessage>> ListAsync(CancellationToken cancellationToken);
+    Task<ChatMessage?> FindByClientIdAsync(Guid conversationId, Guid senderUserId, string clientMessageId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<ChatMessage>> ListBeforeAsync(Guid conversationId, long? beforeSequence, int take, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<ChatMessage>> ListAfterAsync(Guid conversationId, long afterSequence, int take, CancellationToken cancellationToken);
+
+    Task<int> CountAsync(CancellationToken cancellationToken);
 }

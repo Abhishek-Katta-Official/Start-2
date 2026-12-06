@@ -12,5 +12,9 @@ public static class ChatInfrastructureRegistration
     public static IServiceCollection AddChatInfrastructure(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddBrickDbContext<ChatDbContext>(configuration, ChatDbContext.SchemaName)
-            .AddScoped<IChatMessageRepository, ChatMessageRepository>();
+            .AddScoped<IConversationRepository, ConversationRepository>()
+            .AddScoped<IChatMessageRepository, ChatMessageRepository>()
+            .AddScoped<IChatOutboxRepository, ChatOutboxRepository>()
+            .AddScoped<IConversationNumberSequence, ConversationNumberSequence>()
+            .AddScoped<IChatUnitOfWork, ChatUnitOfWork>();
 }

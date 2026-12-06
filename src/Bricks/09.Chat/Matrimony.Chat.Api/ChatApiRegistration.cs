@@ -10,5 +10,6 @@ public static class ChatApiRegistration
     public static IServiceCollection AddChatApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddChatBusinessLogic()
+            .AddChatSchedule()
             .AddChatInfrastructure(configuration);
 }

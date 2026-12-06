@@ -52,6 +52,8 @@ public static class RoleCatalogue
 
     private static readonly string[] Matchmaking = ["PROFILE.REVIEW.APPROVE", "PROFILE.PUBLISH", "PROFILE.UNPUBLISH", "PROFILE.MEDIA.MODERATE", "PROFILE.DOCUMENT.MODERATE", "MATCHING.RECOMMENDATION.VIEW", "MATCHING.OVERRIDE.MANAGE", "INTEREST.ONBEHALF.SEND", "CRM.FOLLOWUP.CREATE", "CRM.NOTE.CREATE", .. InterestAssistance];
 
+    private static readonly string[] ChatSelf = ["CHAT.CONVERSATION.VIEW", "CHAT.CONVERSATION.CREATE", "CHAT.MESSAGE.SEND", "CHAT.MESSAGE.EDIT", "CHAT.MESSAGE.DELETE", "CHAT.MESSAGE.READ", "CHAT.ATTACHMENT.UPLOAD", "CHAT.ATTACHMENT.DOWNLOAD", "CHAT.CONVERSATION.MUTE", "CHAT.CONVERSATION.ARCHIVE", "CHAT.REPORT.CREATE"];
+
     private static readonly string[] CommerceSelf = ["SUBSCRIPTION.CATALOG.VIEW", "SUBSCRIPTION.CREATE", "SUBSCRIPTION.VIEW.OWN", "SUBSCRIPTION.CANCEL", "SUBSCRIPTION.USAGE.VIEW", "PAYMENT.ORDER.CREATE", "PAYMENT.ORDER.VIEW.OWN", "PAYMENT.INVOICE.VIEW.OWN", "PAYMENT.REFUND.REQUEST"];
 
     private static readonly string[] PrivacySelf = ["PRIVACY.BLOCK.CREATE", "PRIVACY.BLOCK.VIEW.OWN", "SAFETY.REPORT.CREATE", "SAFETY.REPORT.VIEW.OWN", "PRIVACY.DATA_REQUEST.CREATE", "PRIVACY.DATA_REQUEST.VIEW.OWN"];
@@ -70,6 +72,6 @@ public static class RoleCatalogue
         new(BranchAdmin, "Branch administrator", "Runs a branch and its staff.", RoleScope.Branch, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, .. MemberSupervision, "MEMBER.HISTORY.REVERT", "TENANT.VIEW.OWN", .. SafetyModeration]),
         new(Matchmaker, "Matchmaker", "Works with assisted members of a branch.", RoleScope.Branch, [.. Self, .. MemberWork, .. Matchmaking]),
         new(BranchStaff, "Branch staff", "Enters member data at a branch.", RoleScope.Branch, [.. Self, .. MemberWork]),
-        new(Member, "Member", "A person looking for a life partner.", RoleScope.User, [.. Self, .. InterestSelf, .. PrivacySelf, .. CommerceSelf]),
+        new(Member, "Member", "A person looking for a life partner.", RoleScope.User, [.. Self, .. InterestSelf, .. PrivacySelf, .. CommerceSelf, .. ChatSelf]),
     ];
 }

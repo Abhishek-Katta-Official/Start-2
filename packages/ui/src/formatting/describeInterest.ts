@@ -29,7 +29,7 @@ export function describeInterestMeta(interest: Interest): string {
 
 export function describeInterestNote(interest: Interest): string | undefined {
   return interest.status === 'Accepted'
-    ? 'You are connected. Chat and contact details open in the next release.'
+    ? 'You are connected. Open Chat to start a conversation.'
     : interest.message
       ? `“${interest.message}”`
       : interest.status === 'Pending'

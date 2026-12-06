@@ -1,19 +1,13 @@
-import { colors } from '@matrimony/config';
-import { BrickStatisticsCard, ResponsiveGrid, ScreenContainer } from '@matrimony/ui';
-import { apiBaseUrl } from '../constants/apiBaseUrl';
+import { ScreenContainer } from '@matrimony/ui';
+import { RequireSession } from '../../components/RequireSession';
+import { ChatDashboard } from '../../components/chat/ChatDashboard';
 
 export default function ChatScreen() {
   return (
-    <ScreenContainer overline="Public Portal" title="Chat" subtitle="Conversations with members who accepted your interest.">
-      <ResponsiveGrid>
-        <BrickStatisticsCard
-          title="Messages"
-          description="Real-time chat."
-          baseUrl={apiBaseUrl}
-          route="chat"
-          accentColor={colors.accentEmerald}
-        />
-      </ResponsiveGrid>
+    <ScreenContainer overline="Phase 5 · Connection" title="Chat" subtitle="Private conversations with members you are connected to.">
+      <RequireSession>
+        <ChatDashboard />
+      </RequireSession>
     </ScreenContainer>
   );
 }

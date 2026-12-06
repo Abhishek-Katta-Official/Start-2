@@ -1,4 +1,6 @@
+using Matrimony.DataLayer.Conventions;
 using Matrimony.Chat.Domain.Entities;
+using Matrimony.Chat.Domain.Rules;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -9,12 +11,10 @@ public sealed class ChatMessageConfiguration : IEntityTypeConfiguration<ChatMess
     public void Configure(EntityTypeBuilder<ChatMessage> builder)
     {
         builder.ToTable("ChatMessages");
-
-        builder.Property(entity => entity.Status)
-            .HasConversion<string>()
-            .HasMaxLength(32)
-            .IsRequired();
-
-        builder.HasIndex(entity => entity.Status);
+        builder.Property(message => message.ClientMessageId).HasMaxLength(ChatMessageRules.MaximumClientMessageIdLength).IsRequired();
+        builder.Property(message => message.Text).HasMaxLength(ChatMessageRules.MaximumTextLength);
+        builder.Property(message => message.MessageType).StoreAsRequiredString(20);
+        builder.Property(message => message.Status).StoreAsRequiredString(20);
+        builder.MapMessageIndexes();
     }
 }

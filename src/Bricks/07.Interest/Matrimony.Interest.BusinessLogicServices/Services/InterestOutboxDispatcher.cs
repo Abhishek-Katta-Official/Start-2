@@ -30,7 +30,7 @@ public sealed class InterestOutboxDispatcher(IInterestOutboxRepository outbox, I
     {
         try
         {
-            await Task.WhenAll(subscribers.Select(subscriber => subscriber.HandleAsync(InterestEventEnvelopeReader.Read(message), cancellationToken)));
+            foreach (var subscriber in subscribers) await subscriber.HandleAsync(InterestEventEnvelopeReader.Read(message), cancellationToken);
             message.MarkPublished(timeProvider.GetUtcNow());
         }
         catch (Exception exception)

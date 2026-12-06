@@ -30,6 +30,7 @@ public static class PrivacySafetyBusinessLogicRegistration
             .AddScoped<IPrivacyOversightService, PrivacyOversightService>()
             .AddScoped<IMemberBlockReader, MemberBlockReader>()
             .AddScoped<IConsentReader, ConsentReader>()
+            .AddScoped<ISafetyReportSubmitter, SafetyReportSubmitter>()
             .AddScoped<IPrivacyPolicyDecider, PrivacyPolicyDecider>()
             .AddScoped<PrivacySafetyOutboxDispatcher>()
             .AddScoped<RestrictionExpiryRunner>();

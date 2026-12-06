@@ -45,6 +45,22 @@ public static class BusinessRuleStatusCodes
         ["tenant.conflict"] = StatusCodes.Status409Conflict,
         ["tenant.closed"] = StatusCodes.Status409Conflict,
         ["identity.tenant_suspended"] = StatusCodes.Status403Forbidden,
+        ["chat.not_found"] = StatusCodes.Status404NotFound,
+        ["chat.forbidden"] = StatusCodes.Status403Forbidden,
+        ["chat.not_sender"] = StatusCodes.Status403Forbidden,
+        ["chat.conflict"] = StatusCodes.Status409Conflict,
+        ["chat.invalid_transition"] = StatusCodes.Status409Conflict,
+        ["chat.conversation_not_active"] = StatusCodes.Status409Conflict,
+        ["privacy_safety.not_found"] = StatusCodes.Status404NotFound,
+        ["privacy_safety.forbidden"] = StatusCodes.Status403Forbidden,
+        ["privacy_safety.conflict"] = StatusCodes.Status409Conflict,
+        ["privacy_safety.invalid_transition"] = StatusCodes.Status409Conflict,
+        ["subscription.not_found"] = StatusCodes.Status404NotFound,
+        ["subscription.conflict"] = StatusCodes.Status409Conflict,
+        ["subscription.invalid_transition"] = StatusCodes.Status409Conflict,
+        ["payment.not_found"] = StatusCodes.Status404NotFound,
+        ["payment.conflict"] = StatusCodes.Status409Conflict,
+        ["payment.invalid_transition"] = StatusCodes.Status409Conflict,
     };
 
     public static int For(string code) => StatusByCode.GetValueOrDefault(code, StatusCodes.Status400BadRequest);

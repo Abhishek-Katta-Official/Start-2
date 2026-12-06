@@ -29,7 +29,7 @@ public sealed class PrivacySafetyOutboxDispatcher(IPrivacySafetyOutboxRepository
     {
         try
         {
-            await Task.WhenAll(subscribers.Select(subscriber => subscriber.HandleAsync(ToEnvelope(message), cancellationToken)));
+            foreach (var subscriber in subscribers) await subscriber.HandleAsync(ToEnvelope(message), cancellationToken);
             message.MarkPublished(timeProvider.GetUtcNow());
         }
         catch (Exception exception)
