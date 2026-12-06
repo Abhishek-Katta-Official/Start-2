@@ -23,12 +23,11 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Matrimony.Subscription.Domain.Entities.PlanSubscription", b =>
+            modelBuilder.HasSequence("SubscriptionNumbers", "commerce");
+
+            modelBuilder.Entity("Matrimony.Subscription.Domain.Entities.PlanEntitlement", b =>
                 {
                     b.Property<Guid>("Id")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("BranchId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("CreatedBy")
@@ -44,6 +43,301 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
 
                     b.Property<DateTimeOffset?>("DeletedOn")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("FeatureCode")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("Limit")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ResetPeriod")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<Guid>("SubscriptionPlanId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset?>("UpdatedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubscriptionPlanId", "FeatureCode")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("PlanEntitlements", "commerce");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000620"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "ADVANCED_SEARCH",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000502")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000630"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "ADVANCED_SEARCH",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000503")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000631"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "CHAT_ENABLED",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000503")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000632"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "CONTACT_UNLOCK",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000503")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000640"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "ADVANCED_SEARCH",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000504")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000641"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "CHAT_ENABLED",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000504")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000642"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "CONTACT_UNLOCK",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000504")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000643"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "PRIORITY_RECOMMENDATIONS",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000504")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000650"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "ADVANCED_SEARCH",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000505")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000651"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "CHAT_ENABLED",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000505")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000652"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "CONTACT_UNLOCK",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000505")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000653"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "PRIORITY_RECOMMENDATIONS",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000505")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000654"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "MATCHMAKER_ASSISTANCE",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000505")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000660"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "ADVANCED_SEARCH",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000506")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000661"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "CHAT_ENABLED",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000506")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000662"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "CONTACT_UNLOCK",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000506")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000663"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "PRIORITY_RECOMMENDATIONS",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000506")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000664"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "MATCHMAKER_ASSISTANCE",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000506")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000665"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "CONCIERGE_SERVICE",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000506")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000670"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "MATCHMAKER_ASSISTANCE",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000507")
+                        },
+                        new
+                        {
+                            Id = new Guid("0193a000-0000-7000-8000-000000000671"),
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            FeatureCode = "ADVANCED_SEARCH",
+                            IsDeleted = false,
+                            ResetPeriod = "None",
+                            SubscriptionPlanId = new Guid("0193a000-0000-7000-8000-000000000507")
+                        });
+                });
+
+            modelBuilder.Entity("Matrimony.Subscription.Domain.Entities.PlanSubscription", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("ActivatedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("BranchId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("CancelAtPeriodEnd")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("CancellationReason")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset?>("CancelledOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)");
+
+                    b.Property<string>("DeletedBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset?>("DeletedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int?>("DurationDays")
+                        .HasColumnType("int");
 
                     b.Property<DateTimeOffset?>("EndsOn")
                         .HasColumnType("datetimeoffset");
@@ -62,10 +356,22 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("OwnerUserId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("PaymentOrderId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("PlanCode")
                         .IsRequired()
                         .HasMaxLength(32)
                         .HasColumnType("nvarchar(32)");
+
+                    b.Property<int>("PlanVersion")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PlanVersionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<long>("PriceMinorUnits")
+                        .HasColumnType("bigint");
 
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
@@ -80,6 +386,19 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("nvarchar(32)");
 
+                    b.Property<string>("SubscriberType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("SubscriptionNumber")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<bool>("TaxInclusive")
+                        .HasColumnType("bit");
+
                     b.Property<string>("UpdatedBy")
                         .HasMaxLength(128)
                         .HasColumnType("nvarchar(128)");
@@ -89,9 +408,90 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("SubscriptionNumber")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
                     b.HasIndex("OwnerUserId", "Status");
 
+                    b.HasIndex("Status", "EndsOn");
+
                     b.ToTable("PlanSubscriptions", "commerce");
+                });
+
+            modelBuilder.Entity("Matrimony.Subscription.Domain.Entities.SubscriptionOutboxMessage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AttemptCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("DeletedBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset?>("DeletedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("EventType")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LastError")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTimeOffset>("OccurredOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("OwnerUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("PlanCode")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<DateTimeOffset?>("PublishedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<Guid>("SubscriptionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset?>("UpdatedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PublishedOn", "OccurredOn");
+
+                    b.ToTable("SubscriptionOutboxMessages", "commerce");
                 });
 
             modelBuilder.Entity("Matrimony.Subscription.Domain.Entities.SubscriptionPlan", b =>
@@ -111,6 +511,11 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset>("CreatedOn")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)");
+
                     b.Property<string>("DeletedBy")
                         .HasMaxLength(128)
                         .HasColumnType("nvarchar(128)");
@@ -120,10 +525,6 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
 
                     b.Property<int?>("DurationDays")
                         .HasColumnType("int");
-
-                    b.PrimitiveCollection<string>("FeatureCodes")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.PrimitiveCollection<string>("Features")
                         .IsRequired()
@@ -142,13 +543,19 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("nvarchar(64)");
 
-                    b.Property<int?>("PriceInRupees")
-                        .HasColumnType("int");
-
                     b.Property<string>("PriceLabel")
                         .IsRequired()
                         .HasMaxLength(32)
                         .HasColumnType("nvarchar(32)");
+
+                    b.Property<long?>("PriceMinorUnits")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTimeOffset?>("PublishedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("RetiredOn")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
@@ -158,10 +565,18 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                     b.Property<int>("SortOrder")
                         .HasColumnType("int");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<string>("Tagline")
                         .IsRequired()
                         .HasMaxLength(128)
                         .HasColumnType("nvarchar(128)");
+
+                    b.Property<bool>("TaxInclusive")
+                        .HasColumnType("bit");
 
                     b.Property<string>("UpdatedBy")
                         .HasMaxLength(128)
@@ -170,10 +585,19 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset?>("UpdatedOn")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<int>("Version")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Code")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("IX_SubscriptionPlans_Code_Published")
+                        .HasFilter("[IsDeleted] = 0 AND [Status] = 'Published'");
+
+                    b.HasIndex("Code", "Version")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
 
                     b.ToTable("SubscriptionPlans", "commerce");
 
@@ -184,15 +608,19 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                             Code = "FREE",
                             CreatedBy = "seed",
                             CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            FeatureCodes = "[]",
+                            Currency = "INR",
                             Features = "[\"Basic profile\",\"Basic search\"]",
                             IsDeleted = false,
                             Kind = "MembershipPlan",
                             Name = "Free",
-                            PriceInRupees = 0,
                             PriceLabel = "₹0",
+                            PriceMinorUnits = 0L,
+                            PublishedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             SortOrder = 1,
-                            Tagline = "Explore"
+                            Status = "Published",
+                            Tagline = "Explore",
+                            TaxInclusive = true,
+                            Version = 1
                         },
                         new
                         {
@@ -200,16 +628,20 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                             Code = "BASIC",
                             CreatedBy = "seed",
                             CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Currency = "INR",
                             DurationDays = 90,
-                            FeatureCodes = "[\"ADVANCED_SEARCH\"]",
                             Features = "[\"Advanced search\",\"10 interests a day\"]",
                             IsDeleted = false,
                             Kind = "MembershipPlan",
                             Name = "Basic",
-                            PriceInRupees = 1499,
                             PriceLabel = "₹1,499",
+                            PriceMinorUnits = 149900L,
+                            PublishedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             SortOrder = 2,
-                            Tagline = "Entry"
+                            Status = "Published",
+                            Tagline = "Entry",
+                            TaxInclusive = true,
+                            Version = 1
                         },
                         new
                         {
@@ -217,16 +649,20 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                             Code = "PREMIUM",
                             CreatedBy = "seed",
                             CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Currency = "INR",
                             DurationDays = 90,
-                            FeatureCodes = "[\"ADVANCED_SEARCH\",\"CHAT_ENABLED\",\"CONTACT_UNLOCK\"]",
                             Features = "[\"Chat\",\"Contact unlock\",\"More visibility\"]",
                             IsDeleted = false,
                             Kind = "MembershipPlan",
                             Name = "Premium",
-                            PriceInRupees = 3999,
                             PriceLabel = "₹3,999",
+                            PriceMinorUnits = 399900L,
+                            PublishedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             SortOrder = 3,
-                            Tagline = "Serious matchmaking"
+                            Status = "Published",
+                            Tagline = "Serious matchmaking",
+                            TaxInclusive = true,
+                            Version = 1
                         },
                         new
                         {
@@ -234,16 +670,20 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                             Code = "ELITE",
                             CreatedBy = "seed",
                             CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Currency = "INR",
                             DurationDays = 180,
-                            FeatureCodes = "[\"ADVANCED_SEARCH\",\"CHAT_ENABLED\",\"CONTACT_UNLOCK\",\"PRIORITY_RECOMMENDATIONS\"]",
                             Features = "[\"Priority recommendations\",\"Profile boost\"]",
                             IsDeleted = false,
                             Kind = "MembershipPlan",
                             Name = "Elite",
-                            PriceInRupees = 7999,
                             PriceLabel = "₹7,999",
+                            PriceMinorUnits = 799900L,
+                            PublishedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             SortOrder = 4,
-                            Tagline = "High-value matchmaking"
+                            Status = "Published",
+                            Tagline = "High-value matchmaking",
+                            TaxInclusive = true,
+                            Version = 1
                         },
                         new
                         {
@@ -251,16 +691,20 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                             Code = "LUXURY",
                             CreatedBy = "seed",
                             CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Currency = "INR",
                             DurationDays = 180,
-                            FeatureCodes = "[\"ADVANCED_SEARCH\",\"CHAT_ENABLED\",\"CONTACT_UNLOCK\",\"PRIORITY_RECOMMENDATIONS\",\"MATCHMAKER_ASSISTANCE\"]",
                             Features = "[\"Matchmaker assistance\",\"Family coordination\"]",
                             IsDeleted = false,
                             Kind = "MembershipPlan",
                             Name = "Luxury",
-                            PriceInRupees = 14999,
                             PriceLabel = "₹14,999",
+                            PriceMinorUnits = 1499900L,
+                            PublishedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             SortOrder = 5,
-                            Tagline = "Concierge"
+                            Status = "Published",
+                            Tagline = "Concierge",
+                            TaxInclusive = true,
+                            Version = 1
                         },
                         new
                         {
@@ -268,15 +712,19 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                             Code = "ULTRA_LUXURY",
                             CreatedBy = "seed",
                             CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Currency = "INR",
                             DurationDays = 365,
-                            FeatureCodes = "[\"ADVANCED_SEARCH\",\"CHAT_ENABLED\",\"CONTACT_UNLOCK\",\"PRIORITY_RECOMMENDATIONS\",\"MATCHMAKER_ASSISTANCE\",\"CONCIERGE_SERVICE\"]",
                             Features = "[\"Dedicated relationship manager\"]",
                             IsDeleted = false,
                             Kind = "MembershipPlan",
                             Name = "Ultra Luxury",
                             PriceLabel = "On request",
+                            PublishedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             SortOrder = 6,
-                            Tagline = "Private service"
+                            Status = "Published",
+                            Tagline = "Private service",
+                            TaxInclusive = true,
+                            Version = 1
                         },
                         new
                         {
@@ -284,17 +732,99 @@ namespace Matrimony.Subscription.Infrastructure.Persistence.Migrations
                             Code = "BUREAU_SERVICE",
                             CreatedBy = "seed",
                             CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Currency = "INR",
                             DurationDays = 180,
-                            FeatureCodes = "[\"MATCHMAKER_ASSISTANCE\",\"ADVANCED_SEARCH\"]",
                             Features = "[\"Personal matchmaker\",\"Profile verification\",\"Database search on your behalf\"]",
                             IsDeleted = false,
                             Kind = "BureauService",
                             Name = "Bureau Service",
-                            PriceInRupees = 9999,
                             PriceLabel = "₹9,999",
+                            PriceMinorUnits = 999900L,
+                            PublishedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             SortOrder = 7,
-                            Tagline = "Assisted matchmaking"
+                            Status = "Published",
+                            Tagline = "Assisted matchmaking",
+                            TaxInclusive = true,
+                            Version = 1
                         });
+                });
+
+            modelBuilder.Entity("Matrimony.Subscription.Domain.Entities.SubscriptionStatusHistory", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ActorUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("ChangedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("DeletedBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset?>("DeletedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("FromStatus")
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<Guid>("SubscriptionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ToStatus")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset?>("UpdatedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubscriptionId", "ChangedOn");
+
+                    b.ToTable("SubscriptionStatusHistory", "commerce");
+                });
+
+            modelBuilder.Entity("Matrimony.Subscription.Domain.Entities.PlanEntitlement", b =>
+                {
+                    b.HasOne("Matrimony.Subscription.Domain.Entities.SubscriptionPlan", null)
+                        .WithMany("Entitlements")
+                        .HasForeignKey("SubscriptionPlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Matrimony.Subscription.Domain.Entities.SubscriptionPlan", b =>
+                {
+                    b.Navigation("Entitlements");
                 });
 #pragma warning restore 612, 618
         }

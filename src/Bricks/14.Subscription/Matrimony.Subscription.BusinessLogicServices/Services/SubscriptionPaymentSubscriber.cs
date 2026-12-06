@@ -11,12 +11,16 @@ public sealed class SubscriptionPaymentSubscriber(IPlanSubscriptionRepository su
 {
     public async Task HandleAsync(PaymentEventEnvelope paymentEvent, CancellationToken cancellationToken)
     {
-        if (paymentEvent.Purpose != PaymentPurposes.Subscription) return;
-        var subscription = await subscriptions.FindAsync(paymentEvent.BusinessReferenceId, cancellationToken);
-        if (subscription is null || subscription.Status != PlanSubscriptionStatus.PendingPayment) return;
+        var subscription = await FindPendingAsync(paymentEvent, cancellationToken);
+        if (subscription is null) return;
         await ApplyAsync(subscription, paymentEvent, cancellationToken);
         await committer.CommitAsync(cancellationToken);
     }
+
+    private async Task<PlanSubscription?> FindPendingAsync(PaymentEventEnvelope paymentEvent, CancellationToken cancellationToken) =>
+        paymentEvent.Purpose == PaymentPurposes.Subscription && await subscriptions.FindAsync(paymentEvent.BusinessReferenceId, cancellationToken) is { Status: PlanSubscriptionStatus.PendingPayment } subscription
+            ? subscription
+            : null;
 
     private async Task ApplyAsync(PlanSubscription subscription, PaymentEventEnvelope paymentEvent, CancellationToken cancellationToken)
     {

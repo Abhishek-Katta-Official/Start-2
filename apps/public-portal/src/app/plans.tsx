@@ -9,13 +9,13 @@ export default function PlansScreen() {
   const session = useSession();
   const view = usePlans(!!session);
   return (
-    <ScreenContainer overline="Phase 2 · Path A" title="Plans" subtitle="From Free to Ultra Luxury. Payment is simulated until Razorpay is connected.">
+    <ScreenContainer overline="Phase 2 · Path A" title="Plans" subtitle="From Free to Ultra Luxury. A paid plan starts once the payment is confirmed; payment is simulated until Razorpay is connected.">
       {view.plans.isPending && <ActivityIndicator color={colors.primary} />}
       {view.mine.data && <Notice tone="info" title={`Your plan: ${view.mine.data.effectivePlanCode.replace('_', ' ')}`} message={`Unlocked: ${view.mine.data.featureCodes.join(', ') || 'basic features'}`} />}
       {view.subscriber.error && <Notice tone="danger" title={describeError(view.subscriber.error) ?? ''} />}
       <ResponsiveGrid>
         {view.membershipPlans.map((plan) => (
-          <PlanCard key={plan.code} plan={plan} isCurrent={view.mine.data?.effectivePlanCode === plan.code} canSubscribe={!!session} onSubscribe={() => view.subscriber.mutate(plan.code)} />
+          <PlanCard key={plan.code} plan={plan} isCurrent={view.mine.data?.effectivePlanCode === plan.code} isPaymentPending={!!view.mine.data?.pendingPayments.some((pending) => pending.planCode === plan.code)} canSubscribe={!!session} onSubscribe={() => view.subscriber.mutate(plan.code)} />
         ))}
       </ResponsiveGrid>
     </ScreenContainer>

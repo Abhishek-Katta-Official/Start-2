@@ -52,6 +52,8 @@ public static class RoleCatalogue
 
     private static readonly string[] Matchmaking = ["PROFILE.REVIEW.APPROVE", "PROFILE.PUBLISH", "PROFILE.UNPUBLISH", "PROFILE.MEDIA.MODERATE", "PROFILE.DOCUMENT.MODERATE", "MATCHING.RECOMMENDATION.VIEW", "MATCHING.OVERRIDE.MANAGE", "INTEREST.ONBEHALF.SEND", "CRM.FOLLOWUP.CREATE", "CRM.NOTE.CREATE", .. InterestAssistance];
 
+    private static readonly string[] CommerceSelf = ["SUBSCRIPTION.CATALOG.VIEW", "SUBSCRIPTION.CREATE", "SUBSCRIPTION.VIEW.OWN", "SUBSCRIPTION.CANCEL", "SUBSCRIPTION.USAGE.VIEW", "PAYMENT.ORDER.CREATE", "PAYMENT.ORDER.VIEW.OWN", "PAYMENT.INVOICE.VIEW.OWN", "PAYMENT.REFUND.REQUEST"];
+
     private static readonly string[] PrivacySelf = ["PRIVACY.BLOCK.CREATE", "PRIVACY.BLOCK.VIEW.OWN", "SAFETY.REPORT.CREATE", "SAFETY.REPORT.VIEW.OWN", "PRIVACY.DATA_REQUEST.CREATE", "PRIVACY.DATA_REQUEST.VIEW.OWN"];
 
     private static readonly string[] SafetyModeration = ["SAFETY.MODERATION.VIEW", "SAFETY.MODERATION.ASSIGN", "SAFETY.MODERATION.ACTION"];
@@ -63,11 +65,11 @@ public static class RoleCatalogue
     public static readonly IReadOnlyList<RoleDefinition> All =
     [
         new(PlatformSuperAdmin, "Platform super admin", "Full control of the platform.", RoleScope.Platform, PermissionCatalogue.All.Select(permission => permission.Code).ToList()),
-        new(PlatformSupport, "Platform support", "Helps members with sign-in and account problems.", RoleScope.Platform, [.. Self, UserView, UserUnlock, SessionViewAny, SessionRevokeAny, PermissionView, "MEMBER.PROFILE.VIEW", "MEMBER.VIEW", "MEMBER.HISTORY.VIEW", "MEMBER.USER.VIEW", "MEMBER.TENANT.VIEW", "MEMBER.CONSENT.VIEW", "PROFILE.VIEW", "PROFILE.PREVIEW", "PROFILE.HISTORY.VIEW", "PROFILE.CONFIG.VIEW", "ONBOARDING.CASE.VIEW", "PREFERENCE.VIEW", "PREFERENCE.CONFIG.VIEW", "SEARCH.CONFIG.VIEW", "INTEREST.CONFIG.VIEW", "INTEREST.MODERATION.VIEW", "TENANT.VIEW.PLATFORM", "TENANT.AUDIT.VIEW", "PRIVACY.CONSENT.VIEW", "SAFETY.MODERATION.VIEW"]),
+        new(PlatformSupport, "Platform support", "Helps members with sign-in and account problems.", RoleScope.Platform, [.. Self, UserView, UserUnlock, SessionViewAny, SessionRevokeAny, PermissionView, "MEMBER.PROFILE.VIEW", "MEMBER.VIEW", "MEMBER.HISTORY.VIEW", "MEMBER.USER.VIEW", "MEMBER.TENANT.VIEW", "MEMBER.CONSENT.VIEW", "PROFILE.VIEW", "PROFILE.PREVIEW", "PROFILE.HISTORY.VIEW", "PROFILE.CONFIG.VIEW", "ONBOARDING.CASE.VIEW", "PREFERENCE.VIEW", "PREFERENCE.CONFIG.VIEW", "SEARCH.CONFIG.VIEW", "INTEREST.CONFIG.VIEW", "INTEREST.MODERATION.VIEW", "TENANT.VIEW.PLATFORM", "TENANT.AUDIT.VIEW", "PRIVACY.CONSENT.VIEW", "SAFETY.MODERATION.VIEW", "SUBSCRIPTION.ADMIN.VIEW", "SUBSCRIPTION.AUDIT.VIEW", "PAYMENT.TRANSACTION.VIEW"]),
         new(TenantAdmin, "Tenant administrator", "Runs a bureau and its branches.", RoleScope.Tenant, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, UserSuspend, UserReactivate, SessionRevokeAny, TenantAccessManage, "MEMBER.HISTORY.REVERT", "ADMIN.BACKOFFICE.DECIDE", "TENANT.CONFIGURATION.UPDATE", "PROFILE.CONFIG.VIEW", "PROFILE.CONFIG.MANAGE", "PREFERENCE.CONFIG.VIEW", "PREFERENCE.CONFIG.MANAGE", "PREFERENCE.CONFIG.PUBLISH", "PREFERENCE.TEMPLATE.MANAGE", "SEARCH.CONFIG.MANAGE", "SEARCH.CONFIG.PUBLISH", "INTEREST.CONFIG.MANAGE", "INTEREST.CONFIG.PUBLISH", .. MemberSupervision, "MEMBER.TENANT.TRANSFER", "MEMBER.SOURCE.MANAGE", .. TenantSelfService, .. SafetyModeration, "SAFETY.MODERATION.APPEAL.REVIEW", "PRIVACY.CONSENT.WITHDRAW", "PRIVACY.BLOCK.REVOKE", "PRIVACY.DATA_REQUEST.PROCESS", "PRIVACY.AUDIT.VIEW"]),
         new(BranchAdmin, "Branch administrator", "Runs a branch and its staff.", RoleScope.Branch, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, .. MemberSupervision, "MEMBER.HISTORY.REVERT", "TENANT.VIEW.OWN", .. SafetyModeration]),
         new(Matchmaker, "Matchmaker", "Works with assisted members of a branch.", RoleScope.Branch, [.. Self, .. MemberWork, .. Matchmaking]),
         new(BranchStaff, "Branch staff", "Enters member data at a branch.", RoleScope.Branch, [.. Self, .. MemberWork]),
-        new(Member, "Member", "A person looking for a life partner.", RoleScope.User, [.. Self, .. InterestSelf, .. PrivacySelf]),
+        new(Member, "Member", "A person looking for a life partner.", RoleScope.User, [.. Self, .. InterestSelf, .. PrivacySelf, .. CommerceSelf]),
     ];
 }

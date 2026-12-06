@@ -17,9 +17,14 @@ public static class PlanRules
     public static void EnsureValid(PlanDraft draft)
     {
         if (string.IsNullOrWhiteSpace(draft.Code) || draft.Code.Trim().Length > 32 || string.IsNullOrWhiteSpace(draft.Name) || draft.Name.Length > 64) throw SubscriptionErrors.Invalid("invalid_plan", "A plan needs a code of at most 32 characters and a name of at most 64.");
+        EnsureTerms(draft);
+        EnsureEntitlements(draft.Entitlements);
+    }
+
+    public static void EnsureTerms(PlanDraft draft)
+    {
         if (draft.PriceMinorUnits is < 0 || draft.Currency.Trim().Length != 3) throw SubscriptionErrors.Invalid("invalid_price", "The price must be zero or more, in minor units, with a three-letter currency.");
         if (draft.DurationDays is < 1 or > MaximumDurationDays) throw SubscriptionErrors.Invalid("invalid_duration", $"A plan lasts 1 to {MaximumDurationDays} days or has no end.");
-        EnsureEntitlements(draft.Entitlements);
     }
 
     public static void EnsureEntitlements(IReadOnlyList<PlanEntitlementDraft> entitlements)

@@ -3,7 +3,7 @@ import { colors, spacing, typography } from '@matrimony/config';
 import { FormCard, PremiumButton, StatusBadge } from '@matrimony/ui';
 import type { PlanCardProps } from '../../types/PlanCardProps';
 
-export function PlanCard({ plan, isCurrent, canSubscribe, onSubscribe }: PlanCardProps) {
+export function PlanCard({ plan, isCurrent, isPaymentPending, canSubscribe, onSubscribe }: PlanCardProps) {
   return (
     <FormCard title={plan.name} subtitle={plan.tagline}>
       <Text style={styles.price}>{plan.priceLabel}</Text>
@@ -13,7 +13,9 @@ export function PlanCard({ plan, isCurrent, canSubscribe, onSubscribe }: PlanCar
         ))}
       </View>
       {isCurrent && <StatusBadge label="Current plan" tone="verified" />}
-      {!isCurrent && canSubscribe && <PremiumButton label={`Choose ${plan.name}`} variant={plan.code === 'PREMIUM' ? 'gold' : 'secondary'} onPress={onSubscribe} />}
+      {isPaymentPending && <StatusBadge label="Waiting for payment confirmation" tone="pending" />}
+      {!plan.isSelfService && <Text style={styles.note}>Priced on request. Contact your bureau to subscribe.</Text>}
+      {!isCurrent && !isPaymentPending && plan.isSelfService && canSubscribe && <PremiumButton label={`Choose ${plan.name}`} variant={plan.code === 'PREMIUM' ? 'gold' : 'secondary'} onPress={onSubscribe} />}
     </FormCard>
   );
 }
@@ -22,4 +24,5 @@ const styles = StyleSheet.create({
   price: { ...typography.displayMedium, color: colors.primary },
   features: { gap: spacing.xs },
   feature: { ...typography.body, color: colors.text },
+  note: { ...typography.body, color: colors.mutedText },
 });

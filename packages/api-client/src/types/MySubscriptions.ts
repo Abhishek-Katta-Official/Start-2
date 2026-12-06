@@ -5,4 +5,5 @@ export interface MySubscriptions {
   membershipPlan: PlanSubscription | null;
   bureauService: PlanSubscription | null;
   featureCodes: string[];
+  pendingPayments: PlanSubscription[];
 }

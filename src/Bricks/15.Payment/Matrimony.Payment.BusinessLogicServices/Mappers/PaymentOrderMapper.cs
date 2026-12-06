@@ -1,0 +1,34 @@
+using Matrimony.Payment.Domain.Entities;
+using Matrimony.Payment.Domain.Enums;
+using Matrimony.Payment.Domain.Values;
+using Matrimony.Payment.DTOs.Responses;
+using Matrimony.Payment.Models.ValueObjects;
+using Matrimony.SharedKernel.Payments;
+
+namespace Matrimony.Payment.BusinessLogicServices.Mappers;
+
+public static class PaymentOrderMapper
+{
+    public static PaymentOrderResponse MapToResponse(this PaymentOrder order) =>
+        new(order.Id, order.OrderNumber, order.Purpose, order.BusinessReferenceId, order.AmountMinorUnits, order.Currency, order.Status.ToString(), order.Gateway, order.CreatedOn, order.ExpiresOn, order.CapturedOn, order.FailureCode);
+
+    public static PaymentTransactionResponse MapToResponse(this PaymentTransaction transaction) =>
+        new(transaction.Id, transaction.TransactionType.ToString(), transaction.Status.ToString(), transaction.GatewayReference, transaction.AmountMinorUnits, transaction.Currency, transaction.FailureCode, transaction.OccurredOn);
+
+    public static PaymentCheckout MapToCheckout(this PaymentOrder order, Uri? checkoutUrl) =>
+        new(order.Id, order.OrderNumber, order.Status.ToString(), order.Gateway ?? string.Empty, checkoutUrl);
+
+    public static PaymentOrderOpening MapToOpening(this PaymentOrderCommand command, string orderNumber) =>
+        new(orderNumber, command.Purpose, command.BusinessReferenceId, command.PayerUserId, command.AmountMinorUnits, command.Currency, command.IdempotencyKey);
+
+    public static PaymentStatistics MapToStatistics(this IReadOnlyList<PaymentOrder> orders) =>
+        new(
+            orders.Count,
+            orders.Count(order => order.Status == PaymentOrderStatus.Captured),
+            orders.Count(order => order.Status is PaymentOrderStatus.Created or PaymentOrderStatus.Pending),
+            orders.Count(order => order.Status is PaymentOrderStatus.Failed or PaymentOrderStatus.Expired or PaymentOrderStatus.Cancelled),
+            orders.Where(order => order.Status == PaymentOrderStatus.Captured).Sum(order => order.AmountMinorUnits));
+
+    public static PaymentStatisticsResponse MapToResponse(this PaymentStatistics statistics) =>
+        new(statistics.TotalCount, statistics.CapturedCount, statistics.OpenCount, statistics.FailedCount, statistics.CapturedMinorUnits);
+}

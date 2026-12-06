@@ -10,5 +10,6 @@ public static class PaymentApiRegistration
     public static IServiceCollection AddPaymentApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddPaymentBusinessLogic()
+            .AddPaymentSchedule()
             .AddPaymentInfrastructure(configuration);
 }
