@@ -1,3 +1,6 @@
+using Matrimony.Identity.BusinessLogicServices.Mappers;
+using Matrimony.Identity.Domain.Entities;
+using Matrimony.Identity.Domain.Enums;
 using Matrimony.Identity.Domain.Rules;
 using Matrimony.SharedKernel;
 
@@ -59,5 +62,28 @@ public sealed class WalkInRegistrationRulesTests
         var error = Assert.Throws<BusinessRuleException>(() => WalkInRegistrationRules.EnsureMemberOnly("MATCHMAKER", Guid.NewGuid(), Guid.NewGuid()));
 
         Assert.Equal("identity.walk_in_role_not_allowed", error.Code);
+    }
+
+    [Theory]
+    [InlineData(UserRole.Matchmaker)]
+    [InlineData(UserRole.BranchAdmin)]
+    [InlineData(UserRole.PlatformAdmin)]
+    public void RefusesAnExistingStaffAccountWithANeutralCode(UserRole existingRole)
+    {
+        var error = Assert.Throws<BusinessRuleException>(() => WalkInRegistrationRules.EnsureExistingIsMember(existingRole));
+
+        Assert.Equal("identity.walk_in_unavailable", error.Code);
+    }
+
+    [Fact]
+    public void AcceptsAnExistingMemberAccount() => WalkInRegistrationRules.EnsureExistingIsMember(UserRole.Member);
+
+    [Fact]
+    public void TheWalkInResponseNeverCarriesTheLastSignIn()
+    {
+        var user = UserAccount.Register("+919876543210");
+        user.RecordSignIn(DateTimeOffset.UtcNow);
+
+        Assert.Null((user, true).MapToRegistered().User.LastSignInOn);
     }
 }

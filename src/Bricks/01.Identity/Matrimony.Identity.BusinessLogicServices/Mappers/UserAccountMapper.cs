@@ -11,7 +11,7 @@ public static class UserAccountMapper
         new(entity.Id, entity.PhoneNumber, entity.Role.ToString(), entity.Status.ToString(), entity.CreatedOn, entity.LastSignInOn);
 
     public static RegisteredUserResponse MapToRegistered(this (UserAccount User, bool IsExisting) registration) =>
-        new(registration.User.MapToResponse(), registration.IsExisting);
+        new(registration.User.MapToResponse() with { LastSignInOn = null }, registration.IsExisting);
 
     public static CurrentUserResponse MapToCurrentUser(this UserAccount entity, bool hasPassword = false) =>
         new(entity.Id, entity.PhoneNumber, entity.Role.ToString(), entity.Role != UserRole.Member, entity.DisplayName, entity.Email, entity.Status.ToString(), entity.IsEmailVerified, entity.IsPhoneVerified, hasPassword);
