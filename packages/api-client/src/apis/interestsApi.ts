@@ -5,6 +5,7 @@ import type { EngagementSettings } from '../types/EngagementSettings';
 import type { InterestAction } from '../types/InterestAction';
 import type { InterestActionRequest } from '../types/InterestActionRequest';
 import type { InterestConnection } from '../types/InterestConnection';
+import type { InterestDeclineRequest } from '../types/InterestDeclineRequest';
 import type { InterestDetail } from '../types/InterestDetail';
 import type { InterestHistoryEntry } from '../types/InterestHistoryEntry';
 import type { InterestInbox } from '../types/InterestInbox';
@@ -26,6 +27,8 @@ export const interestsApi = {
     requestJson<InterestDetail>(apiUrl(memberPath(memberUserId)), { method: 'POST', body: JSON.stringify(body) }),
   act: (interestId: string, action: InterestAction, body: InterestActionRequest = {}, memberUserId: string | null = null) =>
     requestJson<InterestDetail>(apiUrl(`${memberPath(memberUserId)}/${interestId}/${action}`), { method: 'POST', body: JSON.stringify(body) }),
+  decline: (interestId: string, body: InterestDeclineRequest = {}, memberUserId: string | null = null) =>
+    requestJson<InterestDetail>(apiUrl(`${memberPath(memberUserId)}/${interestId}/decline`), { method: 'POST', body: JSON.stringify(body) }),
   listConnections: (memberUserId: string | null = null) =>
     requestJson<InterestConnection[]>(apiUrl(`${memberPath(memberUserId)}/connections`)),
   closeConnection: (connectionId: string, reason: string | null, memberUserId: string | null = null) =>

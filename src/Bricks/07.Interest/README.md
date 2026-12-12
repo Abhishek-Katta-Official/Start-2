@@ -47,3 +47,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 |-------------------------|----------------|-----------------|
 | `IInterestConnectionReader` | `InterestConnectionReader` | Whether two members have an active connection. |
 | `IInterestHistoryReader` | `InterestHistoryReader` (INT-43) | The distinct user ids a member has contacted in either direction: every open request, plus Accepted and Declined (`InterestHistoryRules.ContactedStatuses`). Withdrawn, Expired, Cancelled and Blocked requests are left out. Ids only, never statuses, messages or dates. Used by Search to hide already-contacted profiles (SRCH-36). |
+
+## Cycle 1 rules
+
+- **Polite decline reasons (INT-40).** `POST /api/interests/{id}/decline` (and the `/members/{memberUserId}` mount) takes an optional `reasonCode` from `InterestDeclineReasons`: `NOT_MY_PREFERENCE`, `LOCATION`, `FAMILY_DECISION`, `ALREADY_IN_TALKS`, `OTHER` (case-insensitive). Any other code returns `interest.invalid_reason` (400) and the interest stays open. The reason is stored on the `InterestReply` and, with any decline text, on a `Decline` `InterestMessage`. The receiver, their delegates and staff acting for them see the reason (`declineReasonCode` and the message); the sender only ever sees the fixed kind message "They have decided not to take this forward. We wish you the very best." (`InterestMessageMapper`, `DescribeVisibleReply`). Events keep ids and status only.

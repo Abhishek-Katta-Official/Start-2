@@ -1,5 +1,6 @@
 using Matrimony.Interest.Domain.Entities;
 using Matrimony.Interest.Domain.Enums;
+using Matrimony.Interest.Domain.Rules;
 using Matrimony.Interest.DTOs.Responses;
 using Matrimony.SharedKernel.Matching;
 
@@ -39,7 +40,14 @@ public static class InterestMapper
         new(entity.Id, entity.InterestNumber, entity.SenderUserId, entity.ReceiverUserId, entity.Status.ToString(), entity.Source.ToString(), entity.SentOn, entity.ExpiresOn, entity.ClosureReason, entity.PolicyVersion);
 
     public static string? DescribeVisibleReply(this InterestRequest entity, Guid viewerUserId) =>
-        entity.Replies.FirstOrDefault(reply => reply.IsCurrent) is { } reply && (viewerUserId == entity.ReceiverUserId || reply.ReplyType == InterestReplyType.Accept)
-            ? reply.Message
-            : null;
+        entity.Replies.FirstOrDefault(reply => reply.IsCurrent) switch
+        {
+            null => null,
+            var reply when viewerUserId == entity.ReceiverUserId || reply.ReplyType == InterestReplyType.Accept => reply.Message,
+            { ReplyType: InterestReplyType.Decline } => InterestDeclineReasons.KindMessage,
+            _ => null,
+        };
+
+    public static string? DescribeDeclineReason(this InterestRequest entity, Guid viewerUserId) =>
+        viewerUserId == entity.ReceiverUserId ? entity.Replies.FirstOrDefault(reply => reply.IsCurrent && reply.ReplyType == InterestReplyType.Decline)?.ReasonCode : null;
 }

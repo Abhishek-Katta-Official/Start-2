@@ -19,6 +19,7 @@ public sealed class InterestResponseBuilder(InterestPeople people, InterestPolic
             interest.MapToMessages(viewerUserId),
             interest.MapToHistory(viewerUserId),
             interest.DescribeVisibleReply(viewerUserId),
+            interest.DescribeDeclineReason(viewerUserId),
             connection?.MapToResponse(viewerUserId, profiles, capabilities),
             capabilities.MapToNextActions());
     }

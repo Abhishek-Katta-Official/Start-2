@@ -1,4 +1,5 @@
 import type { Interest } from '@matrimony/api-client';
+import { interestKindDeclineMessage } from '../constants/interestKindDeclineMessage';
 
 const statusLabels: Record<Interest['status'], string> = {
   Pending: 'Awaiting reply',
@@ -30,11 +31,13 @@ export function describeInterestMeta(interest: Interest): string {
 export function describeInterestNote(interest: Interest): string | undefined {
   return interest.status === 'Accepted'
     ? 'You are connected. Open Chat to start a conversation.'
-    : interest.message
-      ? `“${interest.message}”`
-      : interest.status === 'Pending'
-        ? `Waiting for a reply until ${formatDate(interest.expiresOn)}`
-        : undefined;
+    : interest.status === 'Declined' && interest.direction === 'Sent'
+      ? interestKindDeclineMessage
+      : interest.message
+        ? `“${interest.message}”`
+        : interest.status === 'Pending'
+          ? `Waiting for a reply until ${formatDate(interest.expiresOn)}`
+          : undefined;
 }
 
 export function describeInterestBadges(interest: Interest): string[] {

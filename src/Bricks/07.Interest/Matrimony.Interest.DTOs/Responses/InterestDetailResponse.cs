@@ -5,5 +5,6 @@ public sealed record InterestDetailResponse(
     IReadOnlyList<InterestMessageResponse> Messages,
     IReadOnlyList<InterestHistoryResponse> History,
     string? ReplyMessage,
+    string? DeclineReasonCode,
     InterestConnectionResponse? Connection,
     InterestNextActionsResponse NextActions);
