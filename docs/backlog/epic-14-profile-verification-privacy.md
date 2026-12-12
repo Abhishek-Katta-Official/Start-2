@@ -133,7 +133,7 @@ As a platform admin, I want to set default privacy for new profiles, the list of
 
 ### [ ] PS-15 Member privacy centre, part 1: visibility, blocks and consents
 
-**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY1-2
+**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY1-2
 
 As a member, I want one privacy centre where I choose who can discover my profile and see my photos, contact details, online status and last seen, see and undo my blocks, and see and withdraw my consents, so that I control my exposure without asking support.
 
@@ -261,7 +261,7 @@ As a member, I want one privacy centre where I choose who can discover my profil
 
 ### [ ] PS-18 Activity visibility for search, and a preferences-changed event
 
-**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY1-3
+**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY1-3
 
 As a member, I want my last-seen setting to decide who can see that I was recently active, and as the Search brick I need that audience without reading PrivacySafety tables, so that an activity filter respects privacy.
 

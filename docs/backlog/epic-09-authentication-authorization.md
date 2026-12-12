@@ -382,7 +382,7 @@ As a developer, I want automated tests for Identity, so that security regression
 
 ### [ ] ID-23 Last-active timestamp and member activity reader
 
-**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY1-3
+**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY1-3
 
 As the platform, I want to know when each account was last active, counting session refreshes and not only fresh sign-ins, and to share it through a contract, so that search can show recently active members.
 
@@ -489,7 +489,7 @@ As the platform, I want to know when each account was last active, counting sess
 
 ### [ ] ID-24 Walk-in registration refuses staff roles and placement (defect)
 
-**Status:** To Do | **Priority:** P0 | **Points:** 2 | **Area:** backend | **Cycle:** CY1-7
+**Status:** In Progress | **Priority:** P0 | **Points:** 2 | **Area:** backend | **Cycle:** CY1-7
 
 As a bureau administrator, I want walk-in registration to create member logins only and to refuse a staff role or a tenant and branch it would silently ignore, so that nobody believes they created staff through it and no one can use it to escalate privileges.
 
@@ -596,7 +596,7 @@ As a bureau administrator, I want walk-in registration to create member logins o
 
 ### [ ] ID-25 Display names for other bricks
 
-**Status:** To Do | **Priority:** P1 | **Points:** 1 | **Area:** backend | **Cycle:** CY1-2
+**Status:** In Progress | **Priority:** P1 | **Points:** 1 | **Area:** backend | **Cycle:** CY1-2
 
 As the PrivacySafety brick, I need the display names of members a person has blocked, without reading Identity tables, so that the privacy centre can list blocks by name.
 

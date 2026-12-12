@@ -2,42 +2,1532 @@
   {
     "epic": "EPIC-12",
     "stories": [
-      {"id":"SRCH-01","title":"Create Search Domain Model","area":"backend","priority":"P0","points":8,"status":"Done","story":"As the platform, I want search requests, saved searches, history, field definitions, configuration and the candidate projection modelled, so that every search can be validated, explained and audited.","acceptance":[["a search runs","it completes","its mode, filters, preference version, configuration version, result count and duration are recorded"]],"tasks":[{"title":"Entities CandidateSearchDocument, SavedSearch, SearchExecution, SearchFieldSetting, SearchConfigurationRevision","status":"Done"},{"title":"Enums SearchMode, SearchOperator, SearchSort, SearchDataType, SavedSearchStatus, AlertFrequency, SearchActorKind, SearchSource","status":"Done"},{"title":"Values SearchFilter, SearchContext, SearchPlan, CandidateQuery, CandidateFacts, EffectiveSearchField","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 7"],"progress":["Done: Search.Domain Entities, Enums and Values."]},
-      {"id":"SRCH-02","title":"Implement Search Database","area":"database","priority":"P0","points":5,"status":"Done","story":"As the platform, I want the search schema stored in SQL Server with the right indexes, so that searches stay fast.","acceptance":[["the migration runs","the database is updated","the search schema has the projection, saved searches, executions, field settings and revisions with their indexes"]],"tasks":[{"title":"Configurations for the five entities (JSON lists, complex CandidateFacts)","status":"Done"},{"title":"Migration SearchSpecification","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 8"],"progress":["Done: migration SearchSpecification (schema search)."]},
-      {"id":"SRCH-03","title":"Implement Search Field Catalogue","area":"backend","priority":"P0","points":5,"status":"Done","story":"As an administrator, I want every searchable field defined once with its type, operators, options and sensitivity, so that search never accepts an unknown field.","acceptance":[["a filter names a field outside the catalogue","the search is validated","it is rejected with search.invalid_filter"]],"tasks":[{"title":"SearchFieldCatalogue: 35 fields in 9 sections, caste/income/horoscope off by default, profile and member status staff-only","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 6.1"],"progress":["Done: SearchFieldCatalogue and SearchOptionLists."]},
-      {"id":"SRCH-04","title":"Implement Search Configuration","area":"backend","priority":"P1","points":5,"status":"Done","story":"As an administrator, I want to rename, hide, disable and narrow search filters per platform, bureau and branch, so that each bureau searches the way it works.","acceptance":[["a branch tries to switch on a filter its bureau turned off","it saves","the configuration is rejected"]],"tasks":[{"title":"SearchFieldConfigurationRules and SearchFieldGuardrails (lower levels only narrow; only the platform enables sensitive filters)","status":"Done"},{"title":"Revisions per scope; configuration version recorded on each execution","status":"Done"},{"title":"GET/PUT /api/search/configuration/{scope}, /revisions, /fields","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 6.2"],"progress":["Done: overrides with guardrails and revisions."]},
-      {"id":"SRCH-05","title":"Implement Filter Validation","area":"backend","priority":"P0","points":5,"status":"Done","story":"As a member, I want clear errors when a filter is invalid, so that I can correct it.","acceptance":[["age from 40 to 30","the search is validated","search.invalid_range is returned for AGE"]],"tasks":[{"title":"SearchFilterValidation, SearchValueChecks and SearchContradictionRules","status":"Done"},{"title":"POST /validate returns every issue without running the search","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 6.4"],"progress":["Done: unit-tested in tests/Matrimony.Search.Tests."]},
-      {"id":"SRCH-06","title":"Implement Search Query Normalization","area":"backend","priority":"P0","points":3,"status":"Done","story":"As the platform, I want requests normalised into a validated internal query, so that only approved fields and parameterised values reach the database.","acceptance":[["a request with mixed-case codes and duplicate values","it is normalised","codes are upper-cased, values de-duplicated and options matched"]],"tasks":[{"title":"SearchFilterNormalizer and SearchPlanner","status":"Done"},{"title":"Expression-tree predicates from catalogue selectors (CandidatePredicates)","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 6.5"],"progress":["Done."]},
-      {"id":"SRCH-07","title":"Implement Search Index Projection","area":"backend","priority":"P0","points":8,"status":"Done","story":"As the platform, I want a candidate read model in the search schema, so that search never queries another brick's tables.","acceptance":[["a profile is published","the projection refreshes","the candidate document is discoverable"]],"tasks":[{"title":"CandidateSearchDocument with discoverability and projection version","status":"Done"},{"title":"ISearchCandidateSource (Profile) and IMemberStatusReader/IMemberPlacementReader (Member)","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 9"],"progress":["Done: SQL Server projection; OpenSearch stays a later option."]},
-      {"id":"SRCH-08","title":"Implement Profile Indexing","area":"backend","priority":"P0","points":5,"status":"Done","story":"As a member, I want my profile changes reflected in search, so that others find my current details.","acceptance":[["a published profile changes","the profile event is dispatched","the candidate document is refreshed in a background job"]],"tasks":[{"title":"SearchProfileEventSubscriber enqueues CandidateProjectionBuilder.RefreshAsync","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 9.2"],"progress":["Done."]},
-      {"id":"SRCH-09","title":"Implement Member Eligibility Indexing","area":"backend","priority":"P0","points":3,"status":"Done","story":"As the platform, I want suspended or closed members removed from search immediately, so that they are never shown.","acceptance":[["a member is suspended","the member event is dispatched","the candidate is no longer discoverable"]],"tasks":[{"title":"SearchMemberEventSubscriber","status":"Done"},{"title":"Result-time recheck of profile and member status (CandidateEligibilityChecker)","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 9.3"],"progress":["Done."]},
-      {"id":"SRCH-10","title":"Implement Basic Search","area":"backend","priority":"P0","points":5,"status":"Done","story":"As a member, I want to filter by gender, age, religion, location and photo, so that I find suitable profiles.","acceptance":[["a member applies basic filters","results load","only discoverable profiles matching every filter are shown"]],"tasks":[{"title":"POST /api/search/me/execute with mode Basic","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 5.1"],"progress":["Done."]},
-      {"id":"SRCH-11","title":"Implement Advanced Search","area":"backend","priority":"P0","points":5,"status":"Done","story":"As a paying member, I want advanced filters (education, career, lifestyle, family, horoscope), so that I can narrow further.","acceptance":[["a Free member uses an advanced filter","they search","search.upgrade_required is returned"]],"tasks":[{"title":"Advanced fields gated by IFeatureGate ADVANCED_SEARCH","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 5.2"],"progress":["Done."]},
-      {"id":"SRCH-12","title":"Implement Preference-Based Search","area":"backend","priority":"P0","points":5,"status":"Done","story":"As a member, I want to search with my active partner preferences, so that results fit what I asked for.","acceptance":[["a member searches by preferences","the search runs","must-haves and exclusions from the active version are applied and the version number is returned"]],"tasks":[{"title":"PreferenceSearchFilters builds filters from IMatchPreferenceSource","status":"Done"},{"title":"Unsupported or unknown preference values reported as ignored criteria","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 5.3"],"progress":["Done."]},
-      {"id":"SRCH-13","title":"Implement Combined Search","area":"backend","priority":"P1","points":3,"status":"Done","story":"As a member, I want to add my own filters on top of my preferences, so that I can explore within them.","acceptance":[["preference age 25-30 and manual age 35-40","the search runs","search.contradictory_filters is returned"]],"tasks":[{"title":"Combined mode with contradiction check","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 5.4"],"progress":["Done."]},
-      {"id":"SRCH-14","title":"Implement Privacy Eligibility","area":"backend","priority":"P0","points":5,"status":"Done","story":"As a member, I want people I blocked, and people who blocked me, never to appear, so that I feel safe.","acceptance":[["A blocked B","either searches","the other is excluded"]],"tasks":[{"title":"MemberBlock in PrivacySafety with /api/privacy-safety/blocks and IMemberBlockReader","status":"Done"},{"title":"Blocks excluded in both directions; own profile excluded","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 10"],"progress":["Done. Field-level visibility per bureau setting is a gap (docs/gaps/search-brick.md)."]},
-      {"id":"SRCH-15","title":"Implement Tenant Search Scope","area":"backend","priority":"P0","points":5,"status":"Done","story":"As a matchmaker, I want to search only inside my bureau and branches, so that client data stays separate.","acceptance":[["a Hyderabad matchmaker searches the bureau","results load","only members in their staff scope are returned"]],"tasks":[{"title":"Staff searches filtered by StaffScope; SEARCH.TENANT.EXECUTE and SEARCH.MATCHMAKER.EXECUTE","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 11"],"progress":["Done."]},
-      {"id":"SRCH-16","title":"Implement Search Sorting","area":"backend","priority":"P1","points":3,"status":"Done","story":"As a member, I want to sort by newest, recently updated, age, height or compatibility, so that I see the best results first.","acceptance":[["sort by compatibility","results load","candidates are ordered by match score with a stable tie-break"]],"tasks":[{"title":"CandidateSortExtensions with stable CandidateUserId tie-break","status":"Done"},{"title":"Compatibility sort over the first 500 matches (CompatibilityRanking)","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 6.6"],"progress":["Done. Last-active sort needs activity data (gap)."]},
-      {"id":"SRCH-17","title":"Implement Search Pagination","area":"backend","priority":"P1","points":3,"status":"In Progress","story":"As a member, I want results in pages, so that large searches stay quick.","acceptance":[["page 2 of size 20","results load","items 21-40 are returned with total pages"]],"tasks":[{"title":"Page and size paging (default 20, max 50, window 1000)","status":"Done"},{"title":"Cursor pagination","status":"To Do"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 6.7"],"progress":["Page paging done; cursor paging open."]},
-      {"id":"SRCH-18","title":"Implement Search Result DTO","area":"backend","priority":"P0","points":3,"status":"Done","story":"As a member, I want result cards with only what I may see, so that private details stay private.","acceptance":[["a member searches","results load","cards hold display name, initials, age, height, city, religion, education and occupation but no contact details"]],"tasks":[{"title":"SearchCandidateResponse; staff searches also see profile and member status","status":"Done"},{"title":"Photo thumbnails on cards","status":"To Do"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 12"],"progress":["Done; photo thumbnails are a gap."]},
-      {"id":"SRCH-19","title":"Implement Matching Integration","area":"backend","priority":"P1","points":3,"status":"Done","story":"As a member, I want a compatibility percentage on results, so that I can judge each profile quickly.","acceptance":[["Matching is unavailable","a search runs","results are still returned without scores"]],"tasks":[{"title":"IMatchScoreReader (Matching) with graceful fallback (MatchScoreEnricher)","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 13"],"progress":["Done; no scoring logic is duplicated in Search."]},
-      {"id":"SRCH-20","title":"Implement Saved Searches","area":"backend","priority":"P1","points":5,"status":"Done","story":"As a member, I want to save a search and run it again, so that I don't repeat it.","acceptance":[["a member already has 20 open saved searches","they save another","search.saved_limit is returned"]],"tasks":[{"title":"CRUD, pause, resume, archive and execute under /saved","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14"],"progress":["Done."]},
-      {"id":"SRCH-21","title":"Implement Search History","area":"backend","priority":"P2","points":3,"status":"Done","story":"As a member, I want to see and clear my recent searches, so that I can repeat or forget them.","acceptance":[["a member clears history","they open history","no entries are listed"]],"tasks":[{"title":"History list, delete and clear; 90-day purge job; sensitive filters redacted for staff without SEARCH.AUDIT.VIEW","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 15"],"progress":["Done."]},
-      {"id":"SRCH-22","title":"Implement Search Alerts Integration","area":"backend","priority":"P2","points":5,"status":"In Progress","story":"As a member, I want to hear about new profiles that match my saved search, so that I don't miss them.","acceptance":[["new candidates match a daily saved search","the alert job runs","an in-app notification with the count is sent"]],"tasks":[{"title":"SavedSearchAlertRunner (daily 03:15 UTC; first run sets the baseline)","status":"Done"},{"title":"Immediate alerts and a SavedSearchMatched integration event","status":"To Do"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 16"],"progress":["Daily and weekly in-app alerts done; immediate alerts open."]},
-      {"id":"SRCH-23","title":"Implement Search API","area":"backend","priority":"P0","points":5,"status":"Done","story":"As a portal, I want REST endpoints for search, saved searches, history and configuration, so that every client uses the same rules.","acceptance":[["a request breaks a rule","the API answers","a problem response with code and details is returned"]],"tasks":[{"title":"/api/search/me, /members/{memberUserId}, /staff, /configuration, /index","status":"Done"},{"title":"MCP tools search_list_fields, search_read_index_health, search_rebuild_index, search_calculate_statistics","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 13"],"progress":["Done."]},
-      {"id":"SRCH-24","title":"Implement Member Search UI","area":"frontend","priority":"P0","points":5,"status":"Done","story":"As a member, I want search screens driven by the configured filters, so that new filters appear without an app release.","acceptance":[["an administrator hides a filter","the member opens search","the filter is not shown"]],"tasks":[{"title":"CandidateSearchPanel in @matrimony/ui; Public Portal Search screen","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14.1"],"progress":["Done."]},
-      {"id":"SRCH-25","title":"Implement Search Results UI","area":"frontend","priority":"P0","points":3,"status":"Done","story":"As a member, I want result cards with interest and shortlist actions, sorting and paging, so that I can act on results.","acceptance":[["results have several pages","the member taps Next page","the next page loads"]],"tasks":[{"title":"SearchResultList and SearchCandidateCard","status":"Done"},{"title":"Facet counts","status":"To Do"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14.2"],"progress":["Done; facets are a gap."]},
-      {"id":"SRCH-26","title":"Implement Saved Search UI","area":"frontend","priority":"P1","points":3,"status":"Done","story":"As a member, I want to manage saved searches from the search screen, so that I can rerun or pause them.","acceptance":[["a member taps Run on a saved search","it runs","the Search tab shows its results"]],"tasks":[{"title":"SaveSearchForm and SavedSearchList","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14.3"],"progress":["Done."]},
-      {"id":"SRCH-27","title":"Implement Search History UI","area":"frontend","priority":"P2","points":2,"status":"Done","story":"As a member, I want a history tab, so that I can see and remove past searches.","acceptance":[["a member removes an entry","history reloads","the entry is gone"]],"tasks":[{"title":"SearchHistoryList","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14.4"],"progress":["Done."]},
-      {"id":"SRCH-28","title":"Implement Matchmaker Search UI","area":"frontend","priority":"P1","points":3,"status":"Done","story":"As a matchmaker, I want to search for an assisted member from their record, so that I can shortlist candidates.","acceptance":[["a matchmaker opens a member and the Search for member tab","they search","results exclude that member and their blocks"]],"tasks":[{"title":"Data Entry Portal member editor tab Search for member","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14.5"],"progress":["Done."]},
-      {"id":"SRCH-29","title":"Implement Search Administration UI","area":"frontend","priority":"P1","points":3,"status":"Done","story":"As an administrator, I want to configure filters and watch index health, so that search stays correct.","acceptance":[["an administrator rebuilds the index","it finishes","refreshed and withdrawn counts are shown"]],"tasks":[{"title":"Metadata Portal Search filters screen (scope overrides, revisions, index health and rebuild)","status":"Done"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14.6"],"progress":["Done."]},
-      {"id":"SRCH-30","title":"Implement Search Index Reliability","area":"backend","priority":"P1","points":5,"status":"In Progress","story":"As the platform, I want the projection to recover from missed events, so that search never drifts from profiles.","acceptance":[["an event was lost","the nightly reconciliation runs","the document is refreshed or withdrawn"]],"tasks":[{"title":"Rebuild on startup, nightly reconciliation 04:00 UTC, POST /api/search/index/rebuild, health endpoint","status":"Done"},{"title":"Retry with dead-letter for failed refresh jobs (needs Hangfire socket)","status":"To Do"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 9.4"],"progress":["Rebuild and reconciliation done; retries open."]},
-      {"id":"SRCH-31","title":"Implement Search Security Tests","area":"testing","priority":"P0","points":5,"status":"In Progress","story":"As the platform, I want privacy, tenant and permission rules tested, so that a regression cannot leak profiles.","acceptance":[["the test suite runs","it finishes","discoverability, validation, configuration guardrails and preference rules pass"]],"tasks":[{"title":"37 unit tests in tests/Matrimony.Search.Tests","status":"Done"},{"title":"Authorization and block integration tests against the API","status":"To Do"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 17"],"progress":["Rule tests done; API authorization tests open."]},
-      {"id":"SRCH-32","title":"Implement Search Performance Tests","area":"testing","priority":"P2","points":3,"status":"To Do","story":"As the platform, I want search measured on representative data, so that P95 stays under one second.","acceptance":[["100,000 candidate documents","a basic search runs","P95 is under 1 s"]],"tasks":[{"title":"Seed representative data and measure","status":"To Do"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 17"],"progress":["Not started."]},
-      {"id":"SRCH-33","title":"Implement Search Integration Tests","area":"testing","priority":"P1","points":5,"status":"To Do","story":"As the platform, I want cross-brick search flows tested end to end, so that indexing and search work together.","acceptance":[["a profile is published","a member searches","the profile is found"]],"tasks":[{"title":"API-level tests for indexing, search, saved searches and history","status":"To Do"}],"design":["Confluence: 05. Search — Detailed Functional & Technical Requirements, section 17"],"progress":["Not started."]},
-      {"id":"SRCH-34","cycle":"CY1-6","title":"Opposite-gender default in every member search mode (defect)","area":"backend","priority":"P0","points":3,"status":"To Do","story":"As a member, I want every search I run (Basic, Advanced, Preference, Combined and saved-search alerts) to show only profiles of the opposite gender, and as a matchmaker searching for a member I want the same default, so that results are relevant. Today only Preference mode applies it (PreferenceSearchFilters.Build uses context.MemberGender).","acceptance":[["a Male member runs a Basic, Advanced or Combined search without a gender filter","results load","only Female candidates are returned and the applied filters list GENDER = Female as a system filter"],["a Female member sends a manual GENDER filter = Female","the search is validated","search.gender_locked is returned and nothing runs"],["a member sends GENDER = Male while being Female (the same value as the default)","the search runs","it is accepted and deduplicated with the system filter"],["a matchmaker with SEARCH.MATCHMAKER.EXECUTE searches for a Female member through /api/search/members/{memberUserId}","no gender filter is given","only Male candidates are returned"],["a delegate searches for the member they manage","they run any mode","the managed member's gender decides the default, never the delegate's"],["a staff tenant search runs through /api/search/staff (no member context)","no gender filter is given","no gender default is applied and GENDER stays an ordinary staff filter"],["a saved search alert runs for a member","new matches are counted","the same opposite-gender rule applies"],["the member's published snapshot has no Male or Female gender","they search","search.gender_required is returned instead of searching everyone"]],"rules":[{"code":"search.gender_default_all_modes","text":"In every member context (Member, Delegate, Matchmaker, System) the planner adds GENDER = opposite of the member's published gender as a system filter, in every mode, before manual filters are combined (moved from PreferenceSearchFilters.Build to a new SearchGenderRules in Domain/Rules)."},{"code":"search.gender_no_member_override","text":"Members and delegates cannot override the default: a manual GENDER filter that differs is refused with search.gender_locked. This follows docs/specs/05-search.md section 2.2 (Gender is a single-select basic filter) adapted by project decision: the filter is locked to the system value for members. Owner decision R-17 may open an override later."},{"code":"search.gender_matchmaker_follows_member","text":"A matchmaker or system search for a member uses that member's gender, not the staff user's, and cannot override it either (same rule, same code)."},{"code":"search.gender_staff_free","text":"Staff tenant searches without a member context have no gender default and may filter GENDER freely."},{"code":"search.gender_required","text":"A member context whose published gender is not Male or Female is refused with search.gender_required (published profiles require gender, so this is a data-quality guard)."},{"code":"search.gender_filter_hidden_for_members","text":"GET .../filters marks GENDER as locked with its fixed value for member contexts so the UI shows it read-only."}],"permissions":["Unchanged: /api/search/me (SignedIn, published profile), /api/search/members/{memberUserId} (SEARCH.MATCHMAKER.EXECUTE in scope or member access Profile), /api/search/staff (SEARCH.TENANT.EXECUTE)."],"privacy":["The member's gender comes from their own published snapshot (ISearchCandidateSource); nothing new is read."],"events":["None."],"errors":["search.gender_locked (400): a member or matchmaker-for-member search tried to change the gender filter.","search.gender_required (400): the member has no usable gender."],"contracts":[{"name":"ISearchCandidateSource","file":"SharedKernel/Search/ISearchCandidateSource.cs","implementedBy":"03 Profile (existing)","usedBy":"05 Search (existing)","change":"none"}],"migrations":["None."],"tasks":[{"title":"SearchGenderRules in Search.Domain/Rules; remove ListGender from PreferenceSearchFilters","status":"To Do"},{"title":"SearchPlanner applies the system gender filter for every member context and mode","status":"To Do"},{"title":"SearchFilterValidation: search.gender_locked for member contexts; SearchErrors additions","status":"To Do"},{"title":"Filters endpoint marks GENDER locked; CandidateSearchPanel shows it read-only","status":"To Do"},{"title":"Unit tests in tests/Matrimony.Search.Tests","status":"To Do"}],"design":["docs/specs/05-search.md section 2.2 and \"Project additions: cycle 1\""],"layers":{"ux":["Flow: the member searches as before; the Gender filter shows the fixed value with a lock and \"Based on your profile\".","States: if search.gender_required comes back, show \"Add your gender to your profile to search\" with a link to Profile; other states unchanged.","Accessibility: the locked filter is announced as read-only. Same layout on mobile, tablet and laptop (CandidateSearchPanel)."],"ui":["CandidateSearchPanel renders a locked ChoiceChips (disabled) for GENDER when the filters endpoint says locked; tokens only.","No new Figma screen; update the Search screen filter state in screens.json is optional."],"frontend":["api-client search filter type gains isLocked and lockedValues; searchApi unchanged otherwise; query keys unchanged.","Mapper searchFilterMapper skips locked filters when building the request."],"backend":["SearchGenderRules (Domain/Rules); SearchPlanner adds the system filter for every member context and mode; SearchFilterValidation refuses a different manual value; PreferenceSearchFilters loses ListGender.","Routes unchanged: /api/search/me|members/{memberUserId}|staff/execute, /filters, saved-search alerts.","Errors: search.gender_locked 400, search.gender_required 400. Permissions unchanged."],"database":["No change. Saved searches that hold a contradicting GENDER filter: the alert run drops the manual GENDER filter and logs it (no data migration)."],"docker":["No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."],"deployment":["No flag: defect fix. No migration. Rollback: redeploy the previous API build."],"publish":["Release note: \"Search now shows profiles of the opposite gender in every search mode.\". Backend only; nothing to publish to the stores."],"traffic":["No new routes. Fewer results per search, so slightly smaller responses."],"resources":["The extra equality filter uses the existing (Gender, MaritalStatus) index, so query cost goes down. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."]},"tests":{"unit":["SearchGenderRules: Male -> Female, Female -> Male, unknown -> search.gender_required; manual same value accepted, different value refused.","SearchPlanner adds the system gender filter in Basic, Advanced, Preference and Combined for Member, Delegate, Matchmaker and System kinds, and not for Staff.","Regression: PreferenceSearchFilters no longer adds gender twice."],"api":["POST /api/search/me/execute (Basic) as a Male member returns no Male candidates.","POST with GENDER = Male as a Male member returns 400 search.gender_locked.","POST /api/search/staff/execute without gender returns both genders."],"e2e":["Male demo member searches in Basic and Advanced modes; every card is Female. Matchmaker searches for a Female member; every card is Male."]}},
-      {"id":"SRCH-35","cycle":"CY1-3","title":"Recently active filter and card signal","area":"fullstack","priority":"P1","points":5,"status":"To Do","story":"As a member, I want to see who was active recently and filter to members active in the last 7, 30 or 90 days, so that I don't waste interests on stale profiles.","acceptance":[["candidate C signed in or refreshed a session 3 days ago and shares last seen with Members","a member filters Active within 7 days","C is returned and the card shows \"Active this week\""],["candidate D was active yesterday but shares last seen with Nobody","a member filters Active within 7 days","D is not returned and no card ever shows an activity band for D"],["candidate E shares last seen with Connections and is connected to the searcher","the searcher runs a search without the activity filter","E's card shows the band; for a non-connected searcher it does not, and the filter treats E as unknown"],["a member changes last seen from Members to Nobody","the PrivacyPreferencesChanged event is processed","their projection audience is updated and they drop out of activity-filtered results"],["the hourly activity refresh has run","a member who became active in the last hour is searched","their LastActiveOn is current within one refresh interval"],["a staff tenant search uses the activity filter","it runs","it matches on LastActiveOn regardless of audience (operational clean-up), and the card band is shown to staff only"]],"rules":[{"code":"search.activity_filter","text":"New catalogue field ACTIVITY_LAST_ACTIVE (section Activity, single select 7, 30, 90 days, operator Equals on a day count, evaluated as LastActiveOn >= today minus that many days), enabled by default, available to Free members."},{"code":"search.activity_privacy","text":"For member contexts a candidate counts as known only when the projected ActivityAudience is Everyone or Members; Connections and Nobody are unknown for the filter, and unknown never matches (IncludeUnknown is not offered for this field)."},{"code":"search.activity_band_only","text":"Cards carry activityBand (ActiveThisWeek, ActiveThisMonth or null), never a timestamp. Connections audience shows the band only when IInterestConnectionReader says the pair is connected."},{"code":"search.activity_refresh","text":"CandidateSearchDocument.LastActiveOn and ActivityAudience are refreshed hourly by SearchActivityRefresher (IMemberActivityReader.ListActiveSinceAsync for the last two hours, an overlapping window so no state is kept, plus IActivityVisibilityReader for those users), on PrivacyPreferencesChanged, and in the nightly reconcile."},{"code":"search.activity_staff","text":"Staff searches (SEARCH.TENANT.EXECUTE) ignore the audience for the filter; matchmaker searches for a member follow the member rule."}],"permissions":["Unchanged route permissions; the field is not staff-only.","Tenant and branch scope: unchanged (staff searches stay inside StaffScope)."],"privacy":["Only a coarse band is ever returned; exact last-seen times stay in Identity.","Nobody audience is never revealed, not even by the filter (unknown = excluded, like a non-match).","SearchExecution history stores the filter value, not candidate activity."],"events":["Consumes PrivacyPreferencesChanged (new SearchPrivacySafetySubscriber implementing IPrivacySafetyEventSubscriber).","Hourly job SearchActivityRefresher through the existing IBackgroundJobScheduler socket."],"errors":["search.invalid_value (400): days not in 7, 30, 90.","search.field_disabled (400): a tenant or branch disabled the field."],"contracts":[{"name":"IMemberActivityReader","file":"src/BuildingBlocks/Matrimony.SharedKernel/Activity/IMemberActivityReader.cs","implementedBy":"01 Identity (ID-23)","usedBy":"05 Search","change":"new: Task<IReadOnlyDictionary<Guid, DateTimeOffset>> ListLastActiveAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken); Task<IReadOnlyList<Guid>> ListActiveSinceAsync(DateTimeOffset since, CancellationToken cancellationToken)"},{"name":"IActivityVisibilityReader","file":"src/BuildingBlocks/Matrimony.SharedKernel/Safety/IActivityVisibilityReader.cs","implementedBy":"17 PrivacySafety (PS-18)","usedBy":"05 Search","change":"new"},{"name":"IInterestConnectionReader","file":"SharedKernel/Interests/IInterestConnectionReader.cs","implementedBy":"07 Interest (existing)","usedBy":"05 Search (new consumer, page items only)","change":"none"},{"name":"IPrivacySafetyEventSubscriber","file":"SharedKernel/Safety/IPrivacySafetyEventSubscriber.cs","implementedBy":"05 Search (new SearchPrivacySafetySubscriber)","usedBy":"17 PrivacySafety dispatches","change":"none"}],"migrations":["Search: Cycle1SearchOptions (shared with SRCH-36): CandidateSearchDocuments.LastActiveOn (datetimeoffset null), ActivityAudience (nvarchar(20) null), index IX_CandidateSearchDocuments_LastActiveOn."],"tasks":[{"title":"Projection fields, configuration and migration Cycle1SearchOptions","status":"To Do"},{"title":"SearchFieldCatalogue ACTIVITY_LAST_ACTIVE; SearchFieldCodes; options 7/30/90","status":"To Do"},{"title":"CandidatePredicates activity predicate honouring audience and context","status":"To Do"},{"title":"SearchActivityRefresher (hourly, SearchSchedule) and SearchPrivacySafetySubscriber","status":"To Do"},{"title":"ActivityBandRules and activityBand on CandidateCardResponse; chip in CandidateSearchPanel","status":"To Do"}],"design":["docs/market/gaps.md section 6, CY1-3 (adapted: a projection column is needed so paging and totals stay correct)"],"layers":{"ux":["Flow: a new \"Recently active\" filter (Any, This week, This month, Last 3 months) in the Basic section; result cards show an \"Active this week\" or \"Active this month\" chip.","States: empty results suggest widening the activity filter; loading and errors unchanged. Explain under the filter: \"Shows members who share their activity.\"","Accessibility: the chip has text, not colour only. Mobile: chip under the name; tablet and laptop: chip beside the name."],"ui":["ActivityChip in @matrimony/ui (StatusBadge variant), CandidateSearchPanel filter group. Tokens colors.success and typography.caption.","No new Figma screen; the Search screen card gains the chip (screens.json update optional)."],"frontend":["Types: CandidateCardResponse.activityBand; search field option ACTIVITY_LAST_ACTIVE comes from /filters (metadata-driven, no hard-coded list).","Mapper activityBandMapper (band -> label). Query keys unchanged."],"backend":["SearchFieldCatalogue adds ACTIVITY_LAST_ACTIVE (section Activity); CandidatePredicates activity predicate (audience and context aware); ActivityBandRules for cards.","SearchActivityRefresher (hourly, scheduled by SearchSchedule through IBackgroundJobScheduler) reads IMemberActivityReader.ListActiveSinceAsync and IActivityVisibilityReader; SearchPrivacySafetySubscriber handles PrivacyPreferencesChanged; nightly reconcile refreshes all.","Connections audience band checked with IInterestConnectionReader for page items only.","Errors: search.invalid_value 400, search.field_disabled 400. Permissions unchanged."],"database":["CandidateSearchDocuments: LastActiveOn datetimeoffset null, ActivityAudience nvarchar(20) null (enum as string); index IX_CandidateSearchDocuments_LastActiveOn.","Migration Cycle1SearchOptions (shared with SRCH-36). Backfill: the startup rebuild and the first refresher run fill the columns; until then the filter treats candidates as unknown."],"docker":["No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."],"deployment":["Order: deploy ID-23 (Identity migration) and PS-18 first, then Search with its migration. Config: none (the refresh interval is a constant). Feature flag: the field can be disabled per platform/tenant/branch in Search configuration until data is filled.","Rollback: disable the field in Search configuration; columns are additive."],"publish":["Release note: \"Find members who were active recently, and see who is active this week.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."],"traffic":["No new routes. Responses gain one small field."],"resources":["New hourly job. While jobs run in process (InProcessBackgroundJobScheduler), it runs in the API pod: keep at most one runner (the job must be idempotent and tolerate two pods running it; it is, because it only sets values). When Hangfire or a worker deployment arrives, run it there; a Kubernetes CronJob is not needed because the scheduler owns the schedule.","Load: one Identity query for the last two hours plus one batched audience query and a batched update per run; expected well under a second at launch volumes. No change to requests and limits; no HPA trigger change."]},"tests":{"unit":["CandidatePredicates: activity filter with Everyone, Members, Connections, Nobody and null audiences, for member and staff contexts.","ActivityBandRules: 0-7 days ActiveThisWeek, 8-30 ActiveThisMonth, older or hidden null; Connections only when connected.","SearchActivityRefresher updates only documents whose LastActiveOn or audience changed."],"api":["POST /api/search/me/execute with ACTIVITY_LAST_ACTIVE 7 returns only shared, recently active candidates.","Result items never include a timestamp field for activity."],"e2e":["Demo member filters \"Active this week\"; cards show the chip; a candidate who sets last seen to Nobody in the privacy centre disappears from that filtered search."]}},
-      {"id":"SRCH-36","cycle":"CY1-5","title":"Hide profiles I already contacted or declined","area":"fullstack","priority":"P1","points":3,"status":"To Do","story":"As a member, I want search to hide profiles I already sent an interest to, received one from, accepted or declined, with a toggle to show them again, so that I stop seeing the same people.","acceptance":[["member A sent an interest to B (open), received one from C, accepted D and declined E","A searches with default options","B, C, D and E are not returned"],["A withdrew an interest to F, or an interest from G expired","A searches","F and G are returned again"],["A turns on \"Show profiles I've contacted\"","A searches","B, C, D and E are returned and marked with their interest status chip"],["a matchmaker searches for A through /api/search/members/{memberUserId}","no option is given","contacted profiles are shown (default off for staff), and the matchmaker can turn the option on"],["a staff tenant search runs","excludeContacted is sent","it is ignored (no member context)"],["A saves a search with the option off","the saved search alert runs","the stored option is used"]],"rules":[{"code":"search.exclude_contacted_default","text":"SearchRequest.ExcludeContacted defaults to true for Member and Delegate contexts and to false for Matchmaker and System-for-matchmaker contexts; it is ignored without a member context."},{"code":"search.exclude_contacted_statuses","text":"Contacted means a request in either direction that is open (awaiting response, information requested or responded), accepted (or connected) or declined; withdrawn, expired and cancelled requests do not count. The set comes from IInterestHistoryReader only."},{"code":"search.exclude_contacted_in_query","text":"The counterpart ids join the excluded list in CandidateFinder.ListExcludedAsync (before paging), so totals and pages stay correct."},{"code":"search.exclude_contacted_saved","text":"Saved searches store the option; alerts honour it."}],"permissions":["Unchanged route permissions."],"privacy":["The option never reveals who sent an interest to the member beyond what the Interest inbox already shows.","Withheld subjects from PrivacySafety stay excluded whatever the option."],"events":["None."],"errors":["None new; an unavailable Interest reader fails the search (no silent fallback) with the generic 500 path and is logged."],"contracts":[{"name":"IInterestHistoryReader","file":"src/BuildingBlocks/Matrimony.SharedKernel/Interests/IInterestHistoryReader.cs","implementedBy":"07 Interest (INT-43)","usedBy":"05 Search","change":"new: Task<IReadOnlyList<Guid>> ListContactedCounterpartsAsync(Guid memberUserId, CancellationToken cancellationToken)"}],"migrations":["Search: Cycle1SearchOptions (shared with SRCH-35): SavedSearches.ExcludeContacted (bit not null default 1)."],"tasks":[{"title":"ExcludeContacted on SearchRequest, SearchRun and SavedSearchDefinition; SavedSearch column","status":"To Do"},{"title":"ContactedExclusionRules; CandidateFinder uses IInterestHistoryReader","status":"To Do"},{"title":"CandidateSearchPanel toggle \"Show profiles I've contacted\" and status chip","status":"To Do"}],"design":["docs/market/gaps.md section 6, CY1-5"],"layers":{"ux":["Flow: a \"Show profiles I've contacted\" toggle (off by default for members) above results; when on, contacted profiles show a chip with their interest status (Sent, Received, Connected, Declined).","States: empty results with the toggle off suggest \"Show profiles you've contacted\"; other states unchanged.","Accessibility: a labelled switch. Mobile: toggle in the filter sheet; tablet and laptop: toggle in the results header."],"ui":["Toggle and status chip inside CandidateSearchPanel (StatusBadge). Tokens only. No new Figma screen."],"frontend":["SearchRequest and saved search types gain excludeContacted; the toggle state is part of the search form (useFormState) and the query key, so toggling refetches.","Mapper searchRequestMapper sends excludeContacted."],"backend":["ContactedExclusionRules (default per SearchActorKind); CandidateFinder.ListExcludedAsync adds IInterestHistoryReader.ListContactedCounterpartsAsync ids when on; SavedSearch stores the option and alerts use it.","No new route, permission or error code."],"database":["SavedSearches.ExcludeContacted bit not null default 1 (migration Cycle1SearchOptions). Existing saved searches get 1 from the default (no separate backfill)."],"docker":["No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."],"deployment":["Order: INT-43 deployed before or with Search. No flag. Rollback: redeploy the previous build; the column is additive."],"publish":["Release note: \"Search now hides profiles you have already contacted; switch them back on any time.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."],"traffic":["No new routes."],"resources":["One indexed Interest query per member search (sender and receiver indexes). The excluded-id list grows with a member's history (expected under a few hundred ids). No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."]},"tests":{"unit":["ContactedExclusionRules: default per SearchActorKind; ignored without member context.","CandidateFinder adds the counterpart ids to the excluded list only when the option is on."],"api":["POST /api/search/me/execute after sending an interest no longer returns the receiver; with excludeContacted=false it does."],"e2e":["Demo member sends an interest from search; the profile disappears from the next search; the toggle brings it back with a Sent chip."]}}
+      {
+        "id": "SRCH-01",
+        "title": "Create Search Domain Model",
+        "area": "backend",
+        "priority": "P0",
+        "points": 8,
+        "status": "Done",
+        "story": "As the platform, I want search requests, saved searches, history, field definitions, configuration and the candidate projection modelled, so that every search can be validated, explained and audited.",
+        "acceptance": [
+          [
+            "a search runs",
+            "it completes",
+            "its mode, filters, preference version, configuration version, result count and duration are recorded"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Entities CandidateSearchDocument, SavedSearch, SearchExecution, SearchFieldSetting, SearchConfigurationRevision",
+            "status": "Done"
+          },
+          {
+            "title": "Enums SearchMode, SearchOperator, SearchSort, SearchDataType, SavedSearchStatus, AlertFrequency, SearchActorKind, SearchSource",
+            "status": "Done"
+          },
+          {
+            "title": "Values SearchFilter, SearchContext, SearchPlan, CandidateQuery, CandidateFacts, EffectiveSearchField",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 7"
+        ],
+        "progress": [
+          "Done: Search.Domain Entities, Enums and Values."
+        ]
+      },
+      {
+        "id": "SRCH-02",
+        "title": "Implement Search Database",
+        "area": "database",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As the platform, I want the search schema stored in SQL Server with the right indexes, so that searches stay fast.",
+        "acceptance": [
+          [
+            "the migration runs",
+            "the database is updated",
+            "the search schema has the projection, saved searches, executions, field settings and revisions with their indexes"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Configurations for the five entities (JSON lists, complex CandidateFacts)",
+            "status": "Done"
+          },
+          {
+            "title": "Migration SearchSpecification",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 8"
+        ],
+        "progress": [
+          "Done: migration SearchSpecification (schema search)."
+        ]
+      },
+      {
+        "id": "SRCH-03",
+        "title": "Implement Search Field Catalogue",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As an administrator, I want every searchable field defined once with its type, operators, options and sensitivity, so that search never accepts an unknown field.",
+        "acceptance": [
+          [
+            "a filter names a field outside the catalogue",
+            "the search is validated",
+            "it is rejected with search.invalid_filter"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "SearchFieldCatalogue: 35 fields in 9 sections, caste/income/horoscope off by default, profile and member status staff-only",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 6.1"
+        ],
+        "progress": [
+          "Done: SearchFieldCatalogue and SearchOptionLists."
+        ]
+      },
+      {
+        "id": "SRCH-04",
+        "title": "Implement Search Configuration",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "Done",
+        "story": "As an administrator, I want to rename, hide, disable and narrow search filters per platform, bureau and branch, so that each bureau searches the way it works.",
+        "acceptance": [
+          [
+            "a branch tries to switch on a filter its bureau turned off",
+            "it saves",
+            "the configuration is rejected"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "SearchFieldConfigurationRules and SearchFieldGuardrails (lower levels only narrow; only the platform enables sensitive filters)",
+            "status": "Done"
+          },
+          {
+            "title": "Revisions per scope; configuration version recorded on each execution",
+            "status": "Done"
+          },
+          {
+            "title": "GET/PUT /api/search/configuration/{scope}, /revisions, /fields",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 6.2"
+        ],
+        "progress": [
+          "Done: overrides with guardrails and revisions."
+        ]
+      },
+      {
+        "id": "SRCH-05",
+        "title": "Implement Filter Validation",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want clear errors when a filter is invalid, so that I can correct it.",
+        "acceptance": [
+          [
+            "age from 40 to 30",
+            "the search is validated",
+            "search.invalid_range is returned for AGE"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "SearchFilterValidation, SearchValueChecks and SearchContradictionRules",
+            "status": "Done"
+          },
+          {
+            "title": "POST /validate returns every issue without running the search",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 6.4"
+        ],
+        "progress": [
+          "Done: unit-tested in tests/Matrimony.Search.Tests."
+        ]
+      },
+      {
+        "id": "SRCH-06",
+        "title": "Implement Search Query Normalization",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As the platform, I want requests normalised into a validated internal query, so that only approved fields and parameterised values reach the database.",
+        "acceptance": [
+          [
+            "a request with mixed-case codes and duplicate values",
+            "it is normalised",
+            "codes are upper-cased, values de-duplicated and options matched"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "SearchFilterNormalizer and SearchPlanner",
+            "status": "Done"
+          },
+          {
+            "title": "Expression-tree predicates from catalogue selectors (CandidatePredicates)",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 6.5"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-07",
+        "title": "Implement Search Index Projection",
+        "area": "backend",
+        "priority": "P0",
+        "points": 8,
+        "status": "Done",
+        "story": "As the platform, I want a candidate read model in the search schema, so that search never queries another brick's tables.",
+        "acceptance": [
+          [
+            "a profile is published",
+            "the projection refreshes",
+            "the candidate document is discoverable"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "CandidateSearchDocument with discoverability and projection version",
+            "status": "Done"
+          },
+          {
+            "title": "ISearchCandidateSource (Profile) and IMemberStatusReader/IMemberPlacementReader (Member)",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 9"
+        ],
+        "progress": [
+          "Done: SQL Server projection; OpenSearch stays a later option."
+        ]
+      },
+      {
+        "id": "SRCH-08",
+        "title": "Implement Profile Indexing",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want my profile changes reflected in search, so that others find my current details.",
+        "acceptance": [
+          [
+            "a published profile changes",
+            "the profile event is dispatched",
+            "the candidate document is refreshed in a background job"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "SearchProfileEventSubscriber enqueues CandidateProjectionBuilder.RefreshAsync",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 9.2"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-09",
+        "title": "Implement Member Eligibility Indexing",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As the platform, I want suspended or closed members removed from search immediately, so that they are never shown.",
+        "acceptance": [
+          [
+            "a member is suspended",
+            "the member event is dispatched",
+            "the candidate is no longer discoverable"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "SearchMemberEventSubscriber",
+            "status": "Done"
+          },
+          {
+            "title": "Result-time recheck of profile and member status (CandidateEligibilityChecker)",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 9.3"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-10",
+        "title": "Implement Basic Search",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want to filter by gender, age, religion, location and photo, so that I find suitable profiles.",
+        "acceptance": [
+          [
+            "a member applies basic filters",
+            "results load",
+            "only discoverable profiles matching every filter are shown"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "POST /api/search/me/execute with mode Basic",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 5.1"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-11",
+        "title": "Implement Advanced Search",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a paying member, I want advanced filters (education, career, lifestyle, family, horoscope), so that I can narrow further.",
+        "acceptance": [
+          [
+            "a Free member uses an advanced filter",
+            "they search",
+            "search.upgrade_required is returned"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Advanced fields gated by IFeatureGate ADVANCED_SEARCH",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 5.2"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-12",
+        "title": "Implement Preference-Based Search",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want to search with my active partner preferences, so that results fit what I asked for.",
+        "acceptance": [
+          [
+            "a member searches by preferences",
+            "the search runs",
+            "must-haves and exclusions from the active version are applied and the version number is returned"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "PreferenceSearchFilters builds filters from IMatchPreferenceSource",
+            "status": "Done"
+          },
+          {
+            "title": "Unsupported or unknown preference values reported as ignored criteria",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 5.3"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-13",
+        "title": "Implement Combined Search",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want to add my own filters on top of my preferences, so that I can explore within them.",
+        "acceptance": [
+          [
+            "preference age 25-30 and manual age 35-40",
+            "the search runs",
+            "search.contradictory_filters is returned"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Combined mode with contradiction check",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 5.4"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-14",
+        "title": "Implement Privacy Eligibility",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want people I blocked, and people who blocked me, never to appear, so that I feel safe.",
+        "acceptance": [
+          [
+            "A blocked B",
+            "either searches",
+            "the other is excluded"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "MemberBlock in PrivacySafety with /api/privacy-safety/blocks and IMemberBlockReader",
+            "status": "Done"
+          },
+          {
+            "title": "Blocks excluded in both directions; own profile excluded",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 10"
+        ],
+        "progress": [
+          "Done. Field-level visibility per bureau setting is a gap (docs/gaps/search-brick.md)."
+        ]
+      },
+      {
+        "id": "SRCH-15",
+        "title": "Implement Tenant Search Scope",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a matchmaker, I want to search only inside my bureau and branches, so that client data stays separate.",
+        "acceptance": [
+          [
+            "a Hyderabad matchmaker searches the bureau",
+            "results load",
+            "only members in their staff scope are returned"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Staff searches filtered by StaffScope; SEARCH.TENANT.EXECUTE and SEARCH.MATCHMAKER.EXECUTE",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 11"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-16",
+        "title": "Implement Search Sorting",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want to sort by newest, recently updated, age, height or compatibility, so that I see the best results first.",
+        "acceptance": [
+          [
+            "sort by compatibility",
+            "results load",
+            "candidates are ordered by match score with a stable tie-break"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "CandidateSortExtensions with stable CandidateUserId tie-break",
+            "status": "Done"
+          },
+          {
+            "title": "Compatibility sort over the first 500 matches (CompatibilityRanking)",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 6.6"
+        ],
+        "progress": [
+          "Done. Last-active sort needs activity data (gap)."
+        ]
+      },
+      {
+        "id": "SRCH-17",
+        "title": "Implement Search Pagination",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "In Progress",
+        "story": "As a member, I want results in pages, so that large searches stay quick.",
+        "acceptance": [
+          [
+            "page 2 of size 20",
+            "results load",
+            "items 21-40 are returned with total pages"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Page and size paging (default 20, max 50, window 1000)",
+            "status": "Done"
+          },
+          {
+            "title": "Cursor pagination",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 6.7"
+        ],
+        "progress": [
+          "Page paging done; cursor paging open."
+        ]
+      },
+      {
+        "id": "SRCH-18",
+        "title": "Implement Search Result DTO",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want result cards with only what I may see, so that private details stay private.",
+        "acceptance": [
+          [
+            "a member searches",
+            "results load",
+            "cards hold display name, initials, age, height, city, religion, education and occupation but no contact details"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "SearchCandidateResponse; staff searches also see profile and member status",
+            "status": "Done"
+          },
+          {
+            "title": "Photo thumbnails on cards",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 12"
+        ],
+        "progress": [
+          "Done; photo thumbnails are a gap."
+        ]
+      },
+      {
+        "id": "SRCH-19",
+        "title": "Implement Matching Integration",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want a compatibility percentage on results, so that I can judge each profile quickly.",
+        "acceptance": [
+          [
+            "Matching is unavailable",
+            "a search runs",
+            "results are still returned without scores"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "IMatchScoreReader (Matching) with graceful fallback (MatchScoreEnricher)",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 13"
+        ],
+        "progress": [
+          "Done; no scoring logic is duplicated in Search."
+        ]
+      },
+      {
+        "id": "SRCH-20",
+        "title": "Implement Saved Searches",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want to save a search and run it again, so that I don't repeat it.",
+        "acceptance": [
+          [
+            "a member already has 20 open saved searches",
+            "they save another",
+            "search.saved_limit is returned"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "CRUD, pause, resume, archive and execute under /saved",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-21",
+        "title": "Implement Search History",
+        "area": "backend",
+        "priority": "P2",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want to see and clear my recent searches, so that I can repeat or forget them.",
+        "acceptance": [
+          [
+            "a member clears history",
+            "they open history",
+            "no entries are listed"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "History list, delete and clear; 90-day purge job; sensitive filters redacted for staff without SEARCH.AUDIT.VIEW",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 15"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-22",
+        "title": "Implement Search Alerts Integration",
+        "area": "backend",
+        "priority": "P2",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a member, I want to hear about new profiles that match my saved search, so that I don't miss them.",
+        "acceptance": [
+          [
+            "new candidates match a daily saved search",
+            "the alert job runs",
+            "an in-app notification with the count is sent"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "SavedSearchAlertRunner (daily 03:15 UTC; first run sets the baseline)",
+            "status": "Done"
+          },
+          {
+            "title": "Immediate alerts and a SavedSearchMatched integration event",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 16"
+        ],
+        "progress": [
+          "Daily and weekly in-app alerts done; immediate alerts open."
+        ]
+      },
+      {
+        "id": "SRCH-23",
+        "title": "Implement Search API",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a portal, I want REST endpoints for search, saved searches, history and configuration, so that every client uses the same rules.",
+        "acceptance": [
+          [
+            "a request breaks a rule",
+            "the API answers",
+            "a problem response with code and details is returned"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "/api/search/me, /members/{memberUserId}, /staff, /configuration, /index",
+            "status": "Done"
+          },
+          {
+            "title": "MCP tools search_list_fields, search_read_index_health, search_rebuild_index, search_calculate_statistics",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 13"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-24",
+        "title": "Implement Member Search UI",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want search screens driven by the configured filters, so that new filters appear without an app release.",
+        "acceptance": [
+          [
+            "an administrator hides a filter",
+            "the member opens search",
+            "the filter is not shown"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "CandidateSearchPanel in @matrimony/ui; Public Portal Search screen",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14.1"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-25",
+        "title": "Implement Search Results UI",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want result cards with interest and shortlist actions, sorting and paging, so that I can act on results.",
+        "acceptance": [
+          [
+            "results have several pages",
+            "the member taps Next page",
+            "the next page loads"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "SearchResultList and SearchCandidateCard",
+            "status": "Done"
+          },
+          {
+            "title": "Facet counts",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14.2"
+        ],
+        "progress": [
+          "Done; facets are a gap."
+        ]
+      },
+      {
+        "id": "SRCH-26",
+        "title": "Implement Saved Search UI",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want to manage saved searches from the search screen, so that I can rerun or pause them.",
+        "acceptance": [
+          [
+            "a member taps Run on a saved search",
+            "it runs",
+            "the Search tab shows its results"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "SaveSearchForm and SavedSearchList",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14.3"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-27",
+        "title": "Implement Search History UI",
+        "area": "frontend",
+        "priority": "P2",
+        "points": 2,
+        "status": "Done",
+        "story": "As a member, I want a history tab, so that I can see and remove past searches.",
+        "acceptance": [
+          [
+            "a member removes an entry",
+            "history reloads",
+            "the entry is gone"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "SearchHistoryList",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14.4"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-28",
+        "title": "Implement Matchmaker Search UI",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a matchmaker, I want to search for an assisted member from their record, so that I can shortlist candidates.",
+        "acceptance": [
+          [
+            "a matchmaker opens a member and the Search for member tab",
+            "they search",
+            "results exclude that member and their blocks"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Data Entry Portal member editor tab Search for member",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14.5"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-29",
+        "title": "Implement Search Administration UI",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As an administrator, I want to configure filters and watch index health, so that search stays correct.",
+        "acceptance": [
+          [
+            "an administrator rebuilds the index",
+            "it finishes",
+            "refreshed and withdrawn counts are shown"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Metadata Portal Search filters screen (scope overrides, revisions, index health and rebuild)",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 14.6"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "SRCH-30",
+        "title": "Implement Search Index Reliability",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As the platform, I want the projection to recover from missed events, so that search never drifts from profiles.",
+        "acceptance": [
+          [
+            "an event was lost",
+            "the nightly reconciliation runs",
+            "the document is refreshed or withdrawn"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Rebuild on startup, nightly reconciliation 04:00 UTC, POST /api/search/index/rebuild, health endpoint",
+            "status": "Done"
+          },
+          {
+            "title": "Retry with dead-letter for failed refresh jobs (needs Hangfire socket)",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 9.4"
+        ],
+        "progress": [
+          "Rebuild and reconciliation done; retries open."
+        ]
+      },
+      {
+        "id": "SRCH-31",
+        "title": "Implement Search Security Tests",
+        "area": "testing",
+        "priority": "P0",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As the platform, I want privacy, tenant and permission rules tested, so that a regression cannot leak profiles.",
+        "acceptance": [
+          [
+            "the test suite runs",
+            "it finishes",
+            "discoverability, validation, configuration guardrails and preference rules pass"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "37 unit tests in tests/Matrimony.Search.Tests",
+            "status": "Done"
+          },
+          {
+            "title": "Authorization and block integration tests against the API",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 17"
+        ],
+        "progress": [
+          "Rule tests done; API authorization tests open."
+        ]
+      },
+      {
+        "id": "SRCH-32",
+        "title": "Implement Search Performance Tests",
+        "area": "testing",
+        "priority": "P2",
+        "points": 3,
+        "status": "To Do",
+        "story": "As the platform, I want search measured on representative data, so that P95 stays under one second.",
+        "acceptance": [
+          [
+            "100,000 candidate documents",
+            "a basic search runs",
+            "P95 is under 1 s"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Seed representative data and measure",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 17"
+        ],
+        "progress": [
+          "Not started."
+        ]
+      },
+      {
+        "id": "SRCH-33",
+        "title": "Implement Search Integration Tests",
+        "area": "testing",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As the platform, I want cross-brick search flows tested end to end, so that indexing and search work together.",
+        "acceptance": [
+          [
+            "a profile is published",
+            "a member searches",
+            "the profile is found"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "API-level tests for indexing, search, saved searches and history",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: 05. Search — Detailed Functional & Technical Requirements, section 17"
+        ],
+        "progress": [
+          "Not started."
+        ]
+      },
+      {
+        "id": "SRCH-34",
+        "cycle": "CY1-6",
+        "title": "Opposite-gender default in every member search mode (defect)",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "In Progress",
+        "story": "As a member, I want every search I run (Basic, Advanced, Preference, Combined and saved-search alerts) to show only profiles of the opposite gender, and as a matchmaker searching for a member I want the same default, so that results are relevant. Today only Preference mode applies it (PreferenceSearchFilters.Build uses context.MemberGender).",
+        "acceptance": [
+          [
+            "a Male member runs a Basic, Advanced or Combined search without a gender filter",
+            "results load",
+            "only Female candidates are returned and the applied filters list GENDER = Female as a system filter"
+          ],
+          [
+            "a Female member sends a manual GENDER filter = Female",
+            "the search is validated",
+            "search.gender_locked is returned and nothing runs"
+          ],
+          [
+            "a member sends GENDER = Male while being Female (the same value as the default)",
+            "the search runs",
+            "it is accepted and deduplicated with the system filter"
+          ],
+          [
+            "a matchmaker with SEARCH.MATCHMAKER.EXECUTE searches for a Female member through /api/search/members/{memberUserId}",
+            "no gender filter is given",
+            "only Male candidates are returned"
+          ],
+          [
+            "a delegate searches for the member they manage",
+            "they run any mode",
+            "the managed member's gender decides the default, never the delegate's"
+          ],
+          [
+            "a staff tenant search runs through /api/search/staff (no member context)",
+            "no gender filter is given",
+            "no gender default is applied and GENDER stays an ordinary staff filter"
+          ],
+          [
+            "a saved search alert runs for a member",
+            "new matches are counted",
+            "the same opposite-gender rule applies"
+          ],
+          [
+            "the member's published snapshot has no Male or Female gender",
+            "they search",
+            "search.gender_required is returned instead of searching everyone"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "search.gender_default_all_modes",
+            "text": "In every member context (Member, Delegate, Matchmaker, System) the planner adds GENDER = opposite of the member's published gender as a system filter, in every mode, before manual filters are combined (moved from PreferenceSearchFilters.Build to a new SearchGenderRules in Domain/Rules)."
+          },
+          {
+            "code": "search.gender_no_member_override",
+            "text": "Members and delegates cannot override the default: a manual GENDER filter that differs is refused with search.gender_locked. This follows docs/specs/05-search.md section 2.2 (Gender is a single-select basic filter) adapted by project decision: the filter is locked to the system value for members. Owner decision R-17 may open an override later."
+          },
+          {
+            "code": "search.gender_matchmaker_follows_member",
+            "text": "A matchmaker or system search for a member uses that member's gender, not the staff user's, and cannot override it either (same rule, same code)."
+          },
+          {
+            "code": "search.gender_staff_free",
+            "text": "Staff tenant searches without a member context have no gender default and may filter GENDER freely."
+          },
+          {
+            "code": "search.gender_required",
+            "text": "A member context whose published gender is not Male or Female is refused with search.gender_required (published profiles require gender, so this is a data-quality guard)."
+          },
+          {
+            "code": "search.gender_filter_hidden_for_members",
+            "text": "GET .../filters marks GENDER as locked with its fixed value for member contexts so the UI shows it read-only."
+          }
+        ],
+        "permissions": [
+          "Unchanged: /api/search/me (SignedIn, published profile), /api/search/members/{memberUserId} (SEARCH.MATCHMAKER.EXECUTE in scope or member access Profile), /api/search/staff (SEARCH.TENANT.EXECUTE)."
+        ],
+        "privacy": [
+          "The member's gender comes from their own published snapshot (ISearchCandidateSource); nothing new is read."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "search.gender_locked (400): a member or matchmaker-for-member search tried to change the gender filter.",
+          "search.gender_required (400): the member has no usable gender."
+        ],
+        "contracts": [
+          {
+            "name": "ISearchCandidateSource",
+            "file": "SharedKernel/Search/ISearchCandidateSource.cs",
+            "implementedBy": "03 Profile (existing)",
+            "usedBy": "05 Search (existing)",
+            "change": "none"
+          }
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "SearchGenderRules in Search.Domain/Rules; remove ListGender from PreferenceSearchFilters",
+            "status": "To Do"
+          },
+          {
+            "title": "SearchPlanner applies the system gender filter for every member context and mode",
+            "status": "To Do"
+          },
+          {
+            "title": "SearchFilterValidation: search.gender_locked for member contexts; SearchErrors additions",
+            "status": "To Do"
+          },
+          {
+            "title": "Filters endpoint marks GENDER locked; CandidateSearchPanel shows it read-only",
+            "status": "To Do"
+          },
+          {
+            "title": "Unit tests in tests/Matrimony.Search.Tests",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/05-search.md section 2.2 and \"Project additions: cycle 1\""
+        ],
+        "layers": {
+          "ux": [
+            "Flow: the member searches as before; the Gender filter shows the fixed value with a lock and \"Based on your profile\".",
+            "States: if search.gender_required comes back, show \"Add your gender to your profile to search\" with a link to Profile; other states unchanged.",
+            "Accessibility: the locked filter is announced as read-only. Same layout on mobile, tablet and laptop (CandidateSearchPanel)."
+          ],
+          "ui": [
+            "CandidateSearchPanel renders a locked ChoiceChips (disabled) for GENDER when the filters endpoint says locked; tokens only.",
+            "No new Figma screen; update the Search screen filter state in screens.json is optional."
+          ],
+          "frontend": [
+            "api-client search filter type gains isLocked and lockedValues; searchApi unchanged otherwise; query keys unchanged.",
+            "Mapper searchFilterMapper skips locked filters when building the request."
+          ],
+          "backend": [
+            "SearchGenderRules (Domain/Rules); SearchPlanner adds the system filter for every member context and mode; SearchFilterValidation refuses a different manual value; PreferenceSearchFilters loses ListGender.",
+            "Routes unchanged: /api/search/me|members/{memberUserId}|staff/execute, /filters, saved-search alerts.",
+            "Errors: search.gender_locked 400, search.gender_required 400. Permissions unchanged."
+          ],
+          "database": [
+            "No change. Saved searches that hold a contradicting GENDER filter: the alert run drops the manual GENDER filter and logs it (no data migration)."
+          ],
+          "docker": [
+            "No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."
+          ],
+          "deployment": [
+            "No flag: defect fix. No migration. Rollback: redeploy the previous API build."
+          ],
+          "publish": [
+            "Release note: \"Search now shows profiles of the opposite gender in every search mode.\". Backend only; nothing to publish to the stores."
+          ],
+          "traffic": [
+            "No new routes. Fewer results per search, so slightly smaller responses."
+          ],
+          "resources": [
+            "The extra equality filter uses the existing (Gender, MaritalStatus) index, so query cost goes down. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "SearchGenderRules: Male -> Female, Female -> Male, unknown -> search.gender_required; manual same value accepted, different value refused.",
+            "SearchPlanner adds the system gender filter in Basic, Advanced, Preference and Combined for Member, Delegate, Matchmaker and System kinds, and not for Staff.",
+            "Regression: PreferenceSearchFilters no longer adds gender twice."
+          ],
+          "api": [
+            "POST /api/search/me/execute (Basic) as a Male member returns no Male candidates.",
+            "POST with GENDER = Male as a Male member returns 400 search.gender_locked.",
+            "POST /api/search/staff/execute without gender returns both genders."
+          ],
+          "e2e": [
+            "Male demo member searches in Basic and Advanced modes; every card is Female. Matchmaker searches for a Female member; every card is Male."
+          ]
+        }
+      },
+      {
+        "id": "SRCH-35",
+        "cycle": "CY1-3",
+        "title": "Recently active filter and card signal",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a member, I want to see who was active recently and filter to members active in the last 7, 30 or 90 days, so that I don't waste interests on stale profiles.",
+        "acceptance": [
+          [
+            "candidate C signed in or refreshed a session 3 days ago and shares last seen with Members",
+            "a member filters Active within 7 days",
+            "C is returned and the card shows \"Active this week\""
+          ],
+          [
+            "candidate D was active yesterday but shares last seen with Nobody",
+            "a member filters Active within 7 days",
+            "D is not returned and no card ever shows an activity band for D"
+          ],
+          [
+            "candidate E shares last seen with Connections and is connected to the searcher",
+            "the searcher runs a search without the activity filter",
+            "E's card shows the band; for a non-connected searcher it does not, and the filter treats E as unknown"
+          ],
+          [
+            "a member changes last seen from Members to Nobody",
+            "the PrivacyPreferencesChanged event is processed",
+            "their projection audience is updated and they drop out of activity-filtered results"
+          ],
+          [
+            "the hourly activity refresh has run",
+            "a member who became active in the last hour is searched",
+            "their LastActiveOn is current within one refresh interval"
+          ],
+          [
+            "a staff tenant search uses the activity filter",
+            "it runs",
+            "it matches on LastActiveOn regardless of audience (operational clean-up), and the card band is shown to staff only"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "search.activity_filter",
+            "text": "New catalogue field ACTIVITY_LAST_ACTIVE (section Activity, single select 7, 30, 90 days, operator Equals on a day count, evaluated as LastActiveOn >= today minus that many days), enabled by default, available to Free members."
+          },
+          {
+            "code": "search.activity_privacy",
+            "text": "For member contexts a candidate counts as known only when the projected ActivityAudience is Everyone or Members; Connections and Nobody are unknown for the filter, and unknown never matches (IncludeUnknown is not offered for this field)."
+          },
+          {
+            "code": "search.activity_band_only",
+            "text": "Cards carry activityBand (ActiveThisWeek, ActiveThisMonth or null), never a timestamp. Connections audience shows the band only when IInterestConnectionReader says the pair is connected."
+          },
+          {
+            "code": "search.activity_refresh",
+            "text": "CandidateSearchDocument.LastActiveOn and ActivityAudience are refreshed hourly by SearchActivityRefresher (IMemberActivityReader.ListActiveSinceAsync for the last two hours, an overlapping window so no state is kept, plus IActivityVisibilityReader for those users), on PrivacyPreferencesChanged, and in the nightly reconcile."
+          },
+          {
+            "code": "search.activity_staff",
+            "text": "Staff searches (SEARCH.TENANT.EXECUTE) ignore the audience for the filter; matchmaker searches for a member follow the member rule."
+          }
+        ],
+        "permissions": [
+          "Unchanged route permissions; the field is not staff-only.",
+          "Tenant and branch scope: unchanged (staff searches stay inside StaffScope)."
+        ],
+        "privacy": [
+          "Only a coarse band is ever returned; exact last-seen times stay in Identity.",
+          "Nobody audience is never revealed, not even by the filter (unknown = excluded, like a non-match).",
+          "SearchExecution history stores the filter value, not candidate activity."
+        ],
+        "events": [
+          "Consumes PrivacyPreferencesChanged (new SearchPrivacySafetySubscriber implementing IPrivacySafetyEventSubscriber).",
+          "Hourly job SearchActivityRefresher through the existing IBackgroundJobScheduler socket."
+        ],
+        "errors": [
+          "search.invalid_value (400): days not in 7, 30, 90.",
+          "search.field_disabled (400): a tenant or branch disabled the field."
+        ],
+        "contracts": [
+          {
+            "name": "IMemberActivityReader",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Activity/IMemberActivityReader.cs",
+            "implementedBy": "01 Identity (ID-23)",
+            "usedBy": "05 Search",
+            "change": "new: Task<IReadOnlyDictionary<Guid, DateTimeOffset>> ListLastActiveAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken); Task<IReadOnlyList<Guid>> ListActiveSinceAsync(DateTimeOffset since, CancellationToken cancellationToken)"
+          },
+          {
+            "name": "IActivityVisibilityReader",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Safety/IActivityVisibilityReader.cs",
+            "implementedBy": "17 PrivacySafety (PS-18)",
+            "usedBy": "05 Search",
+            "change": "new"
+          },
+          {
+            "name": "IInterestConnectionReader",
+            "file": "SharedKernel/Interests/IInterestConnectionReader.cs",
+            "implementedBy": "07 Interest (existing)",
+            "usedBy": "05 Search (new consumer, page items only)",
+            "change": "none"
+          },
+          {
+            "name": "IPrivacySafetyEventSubscriber",
+            "file": "SharedKernel/Safety/IPrivacySafetyEventSubscriber.cs",
+            "implementedBy": "05 Search (new SearchPrivacySafetySubscriber)",
+            "usedBy": "17 PrivacySafety dispatches",
+            "change": "none"
+          }
+        ],
+        "migrations": [
+          "Search: Cycle1SearchOptions (shared with SRCH-36): CandidateSearchDocuments.LastActiveOn (datetimeoffset null), ActivityAudience (nvarchar(20) null), index IX_CandidateSearchDocuments_LastActiveOn."
+        ],
+        "tasks": [
+          {
+            "title": "Projection fields, configuration and migration Cycle1SearchOptions",
+            "status": "To Do"
+          },
+          {
+            "title": "SearchFieldCatalogue ACTIVITY_LAST_ACTIVE; SearchFieldCodes; options 7/30/90",
+            "status": "To Do"
+          },
+          {
+            "title": "CandidatePredicates activity predicate honouring audience and context",
+            "status": "To Do"
+          },
+          {
+            "title": "SearchActivityRefresher (hourly, SearchSchedule) and SearchPrivacySafetySubscriber",
+            "status": "To Do"
+          },
+          {
+            "title": "ActivityBandRules and activityBand on CandidateCardResponse; chip in CandidateSearchPanel",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/market/gaps.md section 6, CY1-3 (adapted: a projection column is needed so paging and totals stay correct)"
+        ],
+        "layers": {
+          "ux": [
+            "Flow: a new \"Recently active\" filter (Any, This week, This month, Last 3 months) in the Basic section; result cards show an \"Active this week\" or \"Active this month\" chip.",
+            "States: empty results suggest widening the activity filter; loading and errors unchanged. Explain under the filter: \"Shows members who share their activity.\"",
+            "Accessibility: the chip has text, not colour only. Mobile: chip under the name; tablet and laptop: chip beside the name."
+          ],
+          "ui": [
+            "ActivityChip in @matrimony/ui (StatusBadge variant), CandidateSearchPanel filter group. Tokens colors.success and typography.caption.",
+            "No new Figma screen; the Search screen card gains the chip (screens.json update optional)."
+          ],
+          "frontend": [
+            "Types: CandidateCardResponse.activityBand; search field option ACTIVITY_LAST_ACTIVE comes from /filters (metadata-driven, no hard-coded list).",
+            "Mapper activityBandMapper (band -> label). Query keys unchanged."
+          ],
+          "backend": [
+            "SearchFieldCatalogue adds ACTIVITY_LAST_ACTIVE (section Activity); CandidatePredicates activity predicate (audience and context aware); ActivityBandRules for cards.",
+            "SearchActivityRefresher (hourly, scheduled by SearchSchedule through IBackgroundJobScheduler) reads IMemberActivityReader.ListActiveSinceAsync and IActivityVisibilityReader; SearchPrivacySafetySubscriber handles PrivacyPreferencesChanged; nightly reconcile refreshes all.",
+            "Connections audience band checked with IInterestConnectionReader for page items only.",
+            "Errors: search.invalid_value 400, search.field_disabled 400. Permissions unchanged."
+          ],
+          "database": [
+            "CandidateSearchDocuments: LastActiveOn datetimeoffset null, ActivityAudience nvarchar(20) null (enum as string); index IX_CandidateSearchDocuments_LastActiveOn.",
+            "Migration Cycle1SearchOptions (shared with SRCH-36). Backfill: the startup rebuild and the first refresher run fill the columns; until then the filter treats candidates as unknown."
+          ],
+          "docker": [
+            "No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."
+          ],
+          "deployment": [
+            "Order: deploy ID-23 (Identity migration) and PS-18 first, then Search with its migration. Config: none (the refresh interval is a constant). Feature flag: the field can be disabled per platform/tenant/branch in Search configuration until data is filled.",
+            "Rollback: disable the field in Search configuration; columns are additive."
+          ],
+          "publish": [
+            "Release note: \"Find members who were active recently, and see who is active this week.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."
+          ],
+          "traffic": [
+            "No new routes. Responses gain one small field."
+          ],
+          "resources": [
+            "New hourly job. While jobs run in process (InProcessBackgroundJobScheduler), it runs in the API pod: keep at most one runner (the job must be idempotent and tolerate two pods running it; it is, because it only sets values). When Hangfire or a worker deployment arrives, run it there; a Kubernetes CronJob is not needed because the scheduler owns the schedule.",
+            "Load: one Identity query for the last two hours plus one batched audience query and a batched update per run; expected well under a second at launch volumes. No change to requests and limits; no HPA trigger change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "CandidatePredicates: activity filter with Everyone, Members, Connections, Nobody and null audiences, for member and staff contexts.",
+            "ActivityBandRules: 0-7 days ActiveThisWeek, 8-30 ActiveThisMonth, older or hidden null; Connections only when connected.",
+            "SearchActivityRefresher updates only documents whose LastActiveOn or audience changed."
+          ],
+          "api": [
+            "POST /api/search/me/execute with ACTIVITY_LAST_ACTIVE 7 returns only shared, recently active candidates.",
+            "Result items never include a timestamp field for activity."
+          ],
+          "e2e": [
+            "Demo member filters \"Active this week\"; cards show the chip; a candidate who sets last seen to Nobody in the privacy centre disappears from that filtered search."
+          ]
+        }
+      },
+      {
+        "id": "SRCH-36",
+        "cycle": "CY1-5",
+        "title": "Hide profiles I already contacted or declined",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "In Progress",
+        "story": "As a member, I want search to hide profiles I already sent an interest to, received one from, accepted or declined, with a toggle to show them again, so that I stop seeing the same people.",
+        "acceptance": [
+          [
+            "member A sent an interest to B (open), received one from C, accepted D and declined E",
+            "A searches with default options",
+            "B, C, D and E are not returned"
+          ],
+          [
+            "A withdrew an interest to F, or an interest from G expired",
+            "A searches",
+            "F and G are returned again"
+          ],
+          [
+            "A turns on \"Show profiles I've contacted\"",
+            "A searches",
+            "B, C, D and E are returned and marked with their interest status chip"
+          ],
+          [
+            "a matchmaker searches for A through /api/search/members/{memberUserId}",
+            "no option is given",
+            "contacted profiles are shown (default off for staff), and the matchmaker can turn the option on"
+          ],
+          [
+            "a staff tenant search runs",
+            "excludeContacted is sent",
+            "it is ignored (no member context)"
+          ],
+          [
+            "A saves a search with the option off",
+            "the saved search alert runs",
+            "the stored option is used"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "search.exclude_contacted_default",
+            "text": "SearchRequest.ExcludeContacted defaults to true for Member and Delegate contexts and to false for Matchmaker and System-for-matchmaker contexts; it is ignored without a member context."
+          },
+          {
+            "code": "search.exclude_contacted_statuses",
+            "text": "Contacted means a request in either direction that is open (awaiting response, information requested or responded), accepted (or connected) or declined; withdrawn, expired and cancelled requests do not count. The set comes from IInterestHistoryReader only."
+          },
+          {
+            "code": "search.exclude_contacted_in_query",
+            "text": "The counterpart ids join the excluded list in CandidateFinder.ListExcludedAsync (before paging), so totals and pages stay correct."
+          },
+          {
+            "code": "search.exclude_contacted_saved",
+            "text": "Saved searches store the option; alerts honour it."
+          }
+        ],
+        "permissions": [
+          "Unchanged route permissions."
+        ],
+        "privacy": [
+          "The option never reveals who sent an interest to the member beyond what the Interest inbox already shows.",
+          "Withheld subjects from PrivacySafety stay excluded whatever the option."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "None new; an unavailable Interest reader fails the search (no silent fallback) with the generic 500 path and is logged."
+        ],
+        "contracts": [
+          {
+            "name": "IInterestHistoryReader",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Interests/IInterestHistoryReader.cs",
+            "implementedBy": "07 Interest (INT-43)",
+            "usedBy": "05 Search",
+            "change": "new: Task<IReadOnlyList<Guid>> ListContactedCounterpartsAsync(Guid memberUserId, CancellationToken cancellationToken)"
+          }
+        ],
+        "migrations": [
+          "Search: Cycle1SearchOptions (shared with SRCH-35): SavedSearches.ExcludeContacted (bit not null default 1)."
+        ],
+        "tasks": [
+          {
+            "title": "ExcludeContacted on SearchRequest, SearchRun and SavedSearchDefinition; SavedSearch column",
+            "status": "To Do"
+          },
+          {
+            "title": "ContactedExclusionRules; CandidateFinder uses IInterestHistoryReader",
+            "status": "To Do"
+          },
+          {
+            "title": "CandidateSearchPanel toggle \"Show profiles I've contacted\" and status chip",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/market/gaps.md section 6, CY1-5"
+        ],
+        "layers": {
+          "ux": [
+            "Flow: a \"Show profiles I've contacted\" toggle (off by default for members) above results; when on, contacted profiles show a chip with their interest status (Sent, Received, Connected, Declined).",
+            "States: empty results with the toggle off suggest \"Show profiles you've contacted\"; other states unchanged.",
+            "Accessibility: a labelled switch. Mobile: toggle in the filter sheet; tablet and laptop: toggle in the results header."
+          ],
+          "ui": [
+            "Toggle and status chip inside CandidateSearchPanel (StatusBadge). Tokens only. No new Figma screen."
+          ],
+          "frontend": [
+            "SearchRequest and saved search types gain excludeContacted; the toggle state is part of the search form (useFormState) and the query key, so toggling refetches.",
+            "Mapper searchRequestMapper sends excludeContacted."
+          ],
+          "backend": [
+            "ContactedExclusionRules (default per SearchActorKind); CandidateFinder.ListExcludedAsync adds IInterestHistoryReader.ListContactedCounterpartsAsync ids when on; SavedSearch stores the option and alerts use it.",
+            "No new route, permission or error code."
+          ],
+          "database": [
+            "SavedSearches.ExcludeContacted bit not null default 1 (migration Cycle1SearchOptions). Existing saved searches get 1 from the default (no separate backfill)."
+          ],
+          "docker": [
+            "No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."
+          ],
+          "deployment": [
+            "Order: INT-43 deployed before or with Search. No flag. Rollback: redeploy the previous build; the column is additive."
+          ],
+          "publish": [
+            "Release note: \"Search now hides profiles you have already contacted; switch them back on any time.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."
+          ],
+          "traffic": [
+            "No new routes."
+          ],
+          "resources": [
+            "One indexed Interest query per member search (sender and receiver indexes). The excluded-id list grows with a member's history (expected under a few hundred ids). No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "ContactedExclusionRules: default per SearchActorKind; ignored without member context.",
+            "CandidateFinder adds the counterpart ids to the excluded list only when the option is on."
+          ],
+          "api": [
+            "POST /api/search/me/execute after sending an interest no longer returns the receiver; with excludeContacted=false it does."
+          ],
+          "e2e": [
+            "Demo member sends an interest from search; the profile disappears from the next search; the toggle brings it back with a Sent chip."
+          ]
+        }
+      }
     ]
   }
 ]

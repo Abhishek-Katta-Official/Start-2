@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-12T19:27:48.107Z",
+  "updatedOn": "2026-12-12T19:33:01.848Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -133,7 +133,7 @@
       "name": "profile-brick",
       "role": "Profile",
       "step": 5,
-      "status": "running",
+      "status": "done",
       "branch": "worktree-agent-a4a4e3dca7353e7eb",
       "stories": [
         "PRF-40",
@@ -141,8 +141,8 @@
         "PRF-42"
       ],
       "startedOn": "2026-12-12T19:19:03.770Z",
-      "finishedOn": null,
-      "notes": "Resumed after the usage limit",
+      "finishedOn": "2026-12-12T19:32:58.733Z",
+      "notes": "PRF-40..42 built; 567 tests pass; migration AddPhotoAccessRequests",
       "model": "opus",
       "effort": "inherited",
       "modelNote": "Started before the router; resumed on its original model"
@@ -226,7 +226,7 @@
       "brick": "Identity",
       "title": "Walk-in registration refuses staff roles and placement",
       "points": 2,
-      "status": "built",
+      "status": "merged",
       "isDefect": true
     },
     {
@@ -235,7 +235,7 @@
       "brick": "Identity",
       "title": "Last-active time and member activity reader",
       "points": 3,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -244,7 +244,7 @@
       "brick": "Identity",
       "title": "Display names for other bricks",
       "points": 1,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -253,7 +253,7 @@
       "brick": "Profile",
       "title": "Show Matches photos to connected members",
       "points": 3,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": true
     },
     {
@@ -262,7 +262,7 @@
       "brick": "Profile",
       "title": "Photo requests for On request photos",
       "points": 5,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     },
     {
@@ -271,7 +271,7 @@
       "brick": "Profile",
       "title": "Photo state on the profile view and a requests inbox",
       "points": 3,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     },
     {
@@ -307,7 +307,7 @@
       "brick": "Interest",
       "title": "Interest history reader for other bricks",
       "points": 2,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -316,7 +316,7 @@
       "brick": "Interest",
       "title": "Polite decline reasons",
       "points": 3,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -325,7 +325,7 @@
       "brick": "Interest",
       "title": "Reply-pending nudge before sending new interests",
       "points": 5,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -334,7 +334,7 @@
       "brick": "Interest",
       "title": "Interest cards show only the actions allowed now",
       "points": 2,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -343,7 +343,7 @@
       "brick": "Privacy and safety",
       "title": "Who can see my activity, and a preferences-changed event",
       "points": 3,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -352,7 +352,7 @@
       "brick": "Privacy and safety",
       "title": "Privacy centre: visibility, blocks and consents",
       "points": 5,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     }
   ],

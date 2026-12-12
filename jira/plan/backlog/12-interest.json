@@ -2,10 +2,511 @@
   {
     "epic": "EPIC-15",
     "stories": [
-      {"id":"INT-40","cycle":"CY1-4","title":"Polite decline reasons","area":"fullstack","priority":"P1","points":3,"status":"To Do","story":"As a member declining an interest, I want to pick a polite reason in one tap, and as the sender I want a kind message instead of silence, so that declining is easy and respectful.","acceptance":[["a member declines with reasonCode NOT_MY_PREFERENCE, LOCATION, FAMILY_DECISION, ALREADY_IN_TALKS or OTHER","the decline is saved","the reason is stored on the InterestReply and InterestMessage"],["a member declines with an unknown reason code","the request is validated","interest.invalid_reason is returned"],["a member declines without a reason","the decline is saved","it is accepted (the reason is optional)"],["the sender opens the declined interest","the detail loads","they see the fixed kind message \"They have decided not to take this forward. We wish you the very best.\" and never the reason code or the receiver's free text"],["the receiver or staff in scope open the interest","the detail loads","the chosen reason is shown to them"]],"rules":[{"code":"interest.decline_reasons","text":"InterestDeclineReasons (Domain/Rules) is a fixed list: NOT_MY_PREFERENCE, LOCATION, FAMILY_DECISION, ALREADY_IN_TALKS, OTHER; any other value is refused."},{"code":"interest.decline_reason_private","text":"The reason and any decline message are visible to the receiver, their delegates and staff in scope only; the sender always gets the generic kind message (InterestMessageMapper by viewer)."},{"code":"interest.decline_reason_reporting","text":"Reason codes may be counted in aggregate reports, never shown per person to the sender."}],"permissions":["Member, delegate with MemberAccessArea.Communication, staff with INTEREST.MATCHMAKER.MANAGE in scope (unchanged decline permissions)."],"privacy":["FAMILY_DECISION and ALREADY_IN_TALKS can be sensitive, so the sender never sees them.","Outbox payloads keep carrying ids and status only; the reason code is not in the event."],"events":["InterestDeclined (unchanged payload)."],"errors":["interest.invalid_reason (400)."],"contracts":[],"migrations":["None (ReasonCode columns exist, max length 40)."],"tasks":[{"title":"InterestDeclineReasons and validation in the decline path","status":"To Do"},{"title":"Viewer-aware mapping of decline messages","status":"To Do"},{"title":"Decline sheet with reason chips in the member InterestCard; api-client InterestDeclineReason type","status":"To Do"}],"design":["docs/market/gaps.md section 6, CY1-4; owner decision R-19 for the wording"],"layers":{"ux":["Flow: Decline opens a sheet with five reason chips (optional) and Confirm; the sender's card shows the kind message.","States: submitting spinner on Confirm; error toast with Retry; success \"Declined politely\".","Accessibility: chips are a labelled radio group; the sheet traps focus and closes on Escape. Mobile: bottom sheet; tablet and laptop: centred dialog."],"ui":["DeclineReasonSheet in @matrimony/ui (ChoiceChips, PremiumButton), used by InterestCard. Tokens only. No new Figma screen; add the sheet to the Interests screen frame (optional)."],"frontend":["api-client: interestsApi.decline(interestId, { reasonCode, message }) (existing call, typed InterestDeclineReason union); query keys unchanged, invalidate inbox on success.","Mapper declineReasonMapper (code -> label, R-19 wording)."],"backend":["InterestDeclineReasons (Domain/Rules) validated in the decline path; InterestMessageMapper shows the reason to the receiver side and the fixed kind message to the sender.","Route unchanged: POST /api/interests/{interestId}/decline and the member mount. Error: interest.invalid_reason 400."],"database":["No change (ReasonCode columns exist)."],"docker":["No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."],"deployment":["No flag, no migration. Rollback: redeploy."],"publish":["Release note: \"Decline interests politely with one tap; senders now get a kind message.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."],"traffic":["No new routes."],"resources":["No change. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."]},"tests":{"unit":["InterestDeclineReasons accepts the five codes case-insensitively and refuses others.","InterestMessageMapper hides the reason and text from the sender and shows them to the receiver."],"api":["POST /api/interests/{id}/decline with reasonCode LOCATION, then GET as the sender: no reasonCode, generic text."],"e2e":["Receiver declines with \"Family decision\"; sender sees the kind message."]}},
-      {"id":"INT-41","cycle":"CY1-4","title":"Member interest cards driven by availableActions","area":"frontend","priority":"P0","points":2,"status":"To Do","portal":"public","story":"As a member, I want the interest card to show exactly the actions the server allows (accept, decline, withdraw, remind, request information, respond), so that I never press a button that fails.","acceptance":[["the server returns availableActions [accept, decline] for a received interest","the card renders","only Accept and Decline are shown"],["an interest has expired","the card renders","no action buttons are shown and the status reads Expired"],["a delegate views a managed member's interests","the card renders","the same availableActions drive the buttons"]],"rules":[{"code":"interest.actions_from_server","text":"The member UI renders buttons only from availableActions; it never derives them from status."}],"permissions":["Unchanged."],"privacy":["None new."],"events":["None."],"errors":["Displays describeError for interest.invalid_transition if a race still happens, then refetches."],"contracts":[],"migrations":["None."],"tasks":[{"title":"InterestCard reads availableActions (closes part of interest gap P0 \"Member-facing UI\")","status":"To Do"}],"design":["docs/gaps/interest-brick.md, P0 member-facing UI"],"layers":{"ux":["Cards show only the allowed actions; final states (Declined, Withdrawn, Expired) show no buttons and a status line.","Loading: buttons disabled while a mutation runs; error toast and refetch on interest.invalid_transition.","Accessibility: buttons named with the action and the person. Mobile: actions in a row under the card; tablet and laptop: actions on the right."],"ui":["InterestCard in @matrimony/ui renders an action list from availableActions (PremiumButton variants). Tokens only."],"frontend":["Mapper interestActionMapper (action code -> label and mutation); hook useInterestActions; types InterestAvailableAction.","Route apps/public-portal/src/app/interests.tsx unchanged."],"backend":["No change (availableActions already returned)."],"database":["No change."],"docker":["No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."],"deployment":["Web build only. Rollback: redeploy the previous web build."],"publish":["Release note: \"Interest cards now show exactly what you can do next.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."],"traffic":["No change."],"resources":["No change. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."]},"tests":{"unit":["interestActionMapper maps each action code to a label and mutation."],"api":["None new."],"e2e":["Member opens Interests; received card shows Accept and Decline only; after accepting, the card shows the connection actions."]}},
-      {"id":"INT-42","cycle":"CY1-4","title":"Reply-pending nudge before sending new interests","area":"fullstack","priority":"P1","points":5,"status":"To Do","story":"As a member, I want to be reminded how many interests are waiting for my reply, and to answer overdue ones before I send more, so that everyone gets replies (Hinge-style reply limits raised responsiveness by 20 %).","acceptance":[["a member has 12 received interests awaiting their response for more than 3 days and the effective policy has ReplyNudgeThreshold 10 and ReplyNudgeAfterDays 3","they send a new interest","interest.reply_pending is returned with details overdueCount 12 and threshold 10, and nothing is sent"],["the same member answers 3 of them","they send again","the interest is sent"],["ReplyNudgeThreshold is 0","any member sends","the nudge never applies"],["a tenant policy sets ReplyNudgeThreshold 20 while the platform has 10","the tenant publishes","interest.policy_too_loose is returned (lower levels may only tighten: a lower non-zero threshold or fewer days)"],["a matchmaker sends for an assisted member with INTEREST.MATCHMAKER.SEND","the member has overdue interests","the send is allowed and the bypass is audited"],["a member opens Interests","GET /api/interests/summary returns awaitingReplyCount and overdueReplyCount","a banner reads \"N interests are waiting for your reply\" and, when sending is paused, explains why"]],"rules":[{"code":"interest.reply_nudge","text":"Sending is refused when the sender has at least ReplyNudgeThreshold received requests awaiting their response for longer than ReplyNudgeAfterDays (InterestReplyNudgeRules in Domain/Rules); 0 turns the rule off."},{"code":"interest.reply_nudge_narrowing","text":"Tenant and branch policies may only tighten: a non-zero threshold not above the parent's (or turning it on when the parent is off) and days not above the parent's (InterestPolicyRules.Narrow)."},{"code":"interest.reply_nudge_staff_bypass","text":"Matchmaker and admin sources bypass the nudge; family delegates do not. Every bypass writes an InterestAudit entry."},{"code":"interest.reply_nudge_defaults","text":"Platform defaults ReplyNudgeThreshold 10 and ReplyNudgeAfterDays 3 (owner decision R-20)."}],"permissions":["Send: unchanged (member, delegate with Communication access, staff with INTEREST.MATCHMAKER.SEND in scope).","Policy fields: edited by INTEREST.POLICY.MANAGE at Platform, Tenant or Branch scope (existing policy permissions)."],"privacy":["Counts only; the banner never lists who is waiting outside the member's own inbox."],"events":["InterestPolicyPublished (existing) carries the new fields through the policy version.","No new event for a refused send."],"errors":["interest.reply_pending (409, details overdueCount and threshold).","interest.policy_too_loose (400): a lower level loosens the nudge."],"contracts":[],"migrations":["Interest: AddReplyNudgePolicy (two columns on InterestPolicies from the InterestPolicySettings complex property: Settings_ReplyNudgeThreshold int not null default 10, Settings_ReplyNudgeAfterDays int not null default 3)."],"tasks":[{"title":"InterestPolicySettings ReplyNudgeThreshold and ReplyNudgeAfterDays; narrowing and validation","status":"To Do"},{"title":"Migration AddReplyNudgePolicy","status":"To Do"},{"title":"InterestReplyNudgeRules and the check in InterestSendingRules / InterestEligibilityGuard","status":"To Do"},{"title":"Summary response awaitingReplyCount, overdueReplyCount, isSendingPaused","status":"To Do"},{"title":"Banner in the Public Portal Interests screen; Metadata Portal Engagement shows the two policy fields","status":"To Do"}],"design":["docs/market/gaps.md section 6, CY1-4"],"layers":{"ux":["Flow: Interests shows a banner \"N interests are waiting for your reply\" with \"Reply now\"; when paused, Send interest anywhere shows \"Reply to your waiting interests first (N waiting more than 3 days)\" with a link to the inbox.","States: banner hidden when 0; loading uses the existing summary query; error falls back to no banner (never blocks the screen).","Accessibility: the banner is a status region. Mobile: banner at the top of the list; tablet and laptop: banner above the tabs."],"ui":["ReplyPendingBanner (Notice variant) in the Public Portal components/interests; Metadata Portal Engagement shows two numeric fields (TextField). Tokens only. No new Figma screen."],"frontend":["api-client: InterestSummaryResponse gains awaitingReplyCount, overdueReplyCount, isSendingPaused; interestsApi.summary (existing key). Policy types gain replyNudgeThreshold and replyNudgeAfterDays (interestPolicyApi).","describeError maps interest.reply_pending to the nudge text with details."],"backend":["InterestPolicySettings ReplyNudgeThreshold (10) and ReplyNudgeAfterDays (3); InterestPolicyRules.Narrow and EnsureValid; InterestReplyNudgeRules checked in the send path for Self and Family sources; staff sources bypass with InterestAudit.","GET /api/interests/summary adds the counts. Errors: interest.reply_pending 409 (details overdueCount, threshold), interest.policy_too_loose 400."],"database":["InterestPolicies: Settings_ReplyNudgeThreshold int not null default 10, Settings_ReplyNudgeAfterDays int not null default 3 (complex property columns). Migration AddReplyNudgePolicy; existing policy rows get the defaults.","The overdue count uses the existing receiver/status index; add IX (ReceiverUserId, Status, SentOn) if the plan shows a scan."],"docker":["No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."],"deployment":["Run the Interest migration first. Feature flag: setting ReplyNudgeThreshold 0 in the platform policy turns the nudge off without a deploy. Rollback: set 0, or redeploy; columns are additive."],"publish":["Release note: \"Reply to waiting interests before sending new ones, so everyone gets an answer.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."],"traffic":["No new routes. The send endpoint gains one count query."],"resources":["One indexed count per send. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."]},"tests":{"unit":["InterestReplyNudgeRules at the threshold boundary (9, 10, 11 overdue) and the day boundary.","InterestPolicyRules.Narrow for the two new fields.","Staff source bypass writes an audit entry."],"api":["Seed 10 overdue received interests, POST /api/interests: 409 interest.reply_pending; accept one, POST again: 200.","GET /api/interests/summary returns overdueReplyCount."],"e2e":["Demo member with overdue interests sees the banner, tries to send, gets the nudge, replies to two, sends successfully."]}},
-      {"id":"INT-43","cycle":"CY1-5","title":"Interest history reader for other bricks","area":"backend","priority":"P1","points":2,"status":"To Do","story":"As the Search brick, I need the ids of members someone has already contacted, accepted or declined, without reading Interest tables, so that search can hide them.","acceptance":[["member A has requests with B (Sent by A, awaiting), C (received, information requested), D (accepted), E (declined), F (withdrawn) and G (expired)","ListContactedCounterpartsAsync(A) is called","it returns B, C, D and E only"],["A has two requests with B over time","the reader is called","B appears once"]],"rules":[{"code":"interest.history_contacted_statuses","text":"Contacted statuses: every open status (InterestLifecycle open set), Accepted and Declined, in either direction; Withdrawn, Expired, Cancelled and Blocked are excluded (blocks are already excluded by PrivacySafety)."},{"code":"interest.history_ids_only","text":"The reader returns counterpart user ids only, never statuses, messages or dates."}],"permissions":["Internal contract; no endpoint."],"privacy":["Ids only, for the member's own history."],"events":["None."],"errors":["None (internal)."],"contracts":[{"name":"IInterestHistoryReader","file":"src/BuildingBlocks/Matrimony.SharedKernel/Interests/IInterestHistoryReader.cs","implementedBy":"07 Interest","usedBy":"05 Search (SRCH-36)","change":"new"}],"migrations":["None (uses the existing sender and receiver indexes)."],"tasks":[{"title":"InterestHistoryReader implementing IInterestHistoryReader with one query over both directions","status":"To Do"},{"title":"Register in InterestInfrastructureRegistration","status":"To Do"}],"design":["docs/process/cycles/cycle-1.md"],"layers":{"ux":["No direct UI."],"ui":["No change."],"frontend":["No change."],"backend":["InterestHistoryReader implements IInterestHistoryReader (one query over both directions, distinct counterpart ids, status set from InterestHistoryRules); registered in InterestInfrastructureRegistration. No route, permission or error code."],"database":["No change; uses the existing sender and receiver indexes."],"docker":["No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."],"deployment":["Deploy before or with SRCH-36. Rollback: consumers first."],"publish":["Release note: \"Internal: interest history available to search.\". Backend only; nothing to publish to the stores."],"traffic":["No routes."],"resources":["One query per member search. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."]},"tests":{"unit":["InterestHistoryRules: status set per direction; distinct ids."],"api":["None (internal)."],"e2e":["Covered by SRCH-36."]}}
+      {
+        "id": "INT-40",
+        "cycle": "CY1-4",
+        "title": "Polite decline reasons",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "In Progress",
+        "story": "As a member declining an interest, I want to pick a polite reason in one tap, and as the sender I want a kind message instead of silence, so that declining is easy and respectful.",
+        "acceptance": [
+          [
+            "a member declines with reasonCode NOT_MY_PREFERENCE, LOCATION, FAMILY_DECISION, ALREADY_IN_TALKS or OTHER",
+            "the decline is saved",
+            "the reason is stored on the InterestReply and InterestMessage"
+          ],
+          [
+            "a member declines with an unknown reason code",
+            "the request is validated",
+            "interest.invalid_reason is returned"
+          ],
+          [
+            "a member declines without a reason",
+            "the decline is saved",
+            "it is accepted (the reason is optional)"
+          ],
+          [
+            "the sender opens the declined interest",
+            "the detail loads",
+            "they see the fixed kind message \"They have decided not to take this forward. We wish you the very best.\" and never the reason code or the receiver's free text"
+          ],
+          [
+            "the receiver or staff in scope open the interest",
+            "the detail loads",
+            "the chosen reason is shown to them"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "interest.decline_reasons",
+            "text": "InterestDeclineReasons (Domain/Rules) is a fixed list: NOT_MY_PREFERENCE, LOCATION, FAMILY_DECISION, ALREADY_IN_TALKS, OTHER; any other value is refused."
+          },
+          {
+            "code": "interest.decline_reason_private",
+            "text": "The reason and any decline message are visible to the receiver, their delegates and staff in scope only; the sender always gets the generic kind message (InterestMessageMapper by viewer)."
+          },
+          {
+            "code": "interest.decline_reason_reporting",
+            "text": "Reason codes may be counted in aggregate reports, never shown per person to the sender."
+          }
+        ],
+        "permissions": [
+          "Member, delegate with MemberAccessArea.Communication, staff with INTEREST.MATCHMAKER.MANAGE in scope (unchanged decline permissions)."
+        ],
+        "privacy": [
+          "FAMILY_DECISION and ALREADY_IN_TALKS can be sensitive, so the sender never sees them.",
+          "Outbox payloads keep carrying ids and status only; the reason code is not in the event."
+        ],
+        "events": [
+          "InterestDeclined (unchanged payload)."
+        ],
+        "errors": [
+          "interest.invalid_reason (400)."
+        ],
+        "contracts": [],
+        "migrations": [
+          "None (ReasonCode columns exist, max length 40)."
+        ],
+        "tasks": [
+          {
+            "title": "InterestDeclineReasons and validation in the decline path",
+            "status": "To Do"
+          },
+          {
+            "title": "Viewer-aware mapping of decline messages",
+            "status": "To Do"
+          },
+          {
+            "title": "Decline sheet with reason chips in the member InterestCard; api-client InterestDeclineReason type",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/market/gaps.md section 6, CY1-4; owner decision R-19 for the wording"
+        ],
+        "layers": {
+          "ux": [
+            "Flow: Decline opens a sheet with five reason chips (optional) and Confirm; the sender's card shows the kind message.",
+            "States: submitting spinner on Confirm; error toast with Retry; success \"Declined politely\".",
+            "Accessibility: chips are a labelled radio group; the sheet traps focus and closes on Escape. Mobile: bottom sheet; tablet and laptop: centred dialog."
+          ],
+          "ui": [
+            "DeclineReasonSheet in @matrimony/ui (ChoiceChips, PremiumButton), used by InterestCard. Tokens only. No new Figma screen; add the sheet to the Interests screen frame (optional)."
+          ],
+          "frontend": [
+            "api-client: interestsApi.decline(interestId, { reasonCode, message }) (existing call, typed InterestDeclineReason union); query keys unchanged, invalidate inbox on success.",
+            "Mapper declineReasonMapper (code -> label, R-19 wording)."
+          ],
+          "backend": [
+            "InterestDeclineReasons (Domain/Rules) validated in the decline path; InterestMessageMapper shows the reason to the receiver side and the fixed kind message to the sender.",
+            "Route unchanged: POST /api/interests/{interestId}/decline and the member mount. Error: interest.invalid_reason 400."
+          ],
+          "database": [
+            "No change (ReasonCode columns exist)."
+          ],
+          "docker": [
+            "No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."
+          ],
+          "deployment": [
+            "No flag, no migration. Rollback: redeploy."
+          ],
+          "publish": [
+            "Release note: \"Decline interests politely with one tap; senders now get a kind message.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."
+          ],
+          "traffic": [
+            "No new routes."
+          ],
+          "resources": [
+            "No change. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "InterestDeclineReasons accepts the five codes case-insensitively and refuses others.",
+            "InterestMessageMapper hides the reason and text from the sender and shows them to the receiver."
+          ],
+          "api": [
+            "POST /api/interests/{id}/decline with reasonCode LOCATION, then GET as the sender: no reasonCode, generic text."
+          ],
+          "e2e": [
+            "Receiver declines with \"Family decision\"; sender sees the kind message."
+          ]
+        }
+      },
+      {
+        "id": "INT-41",
+        "cycle": "CY1-4",
+        "title": "Member interest cards driven by availableActions",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 2,
+        "status": "In Progress",
+        "portal": "public",
+        "story": "As a member, I want the interest card to show exactly the actions the server allows (accept, decline, withdraw, remind, request information, respond), so that I never press a button that fails.",
+        "acceptance": [
+          [
+            "the server returns availableActions [accept, decline] for a received interest",
+            "the card renders",
+            "only Accept and Decline are shown"
+          ],
+          [
+            "an interest has expired",
+            "the card renders",
+            "no action buttons are shown and the status reads Expired"
+          ],
+          [
+            "a delegate views a managed member's interests",
+            "the card renders",
+            "the same availableActions drive the buttons"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "interest.actions_from_server",
+            "text": "The member UI renders buttons only from availableActions; it never derives them from status."
+          }
+        ],
+        "permissions": [
+          "Unchanged."
+        ],
+        "privacy": [
+          "None new."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "Displays describeError for interest.invalid_transition if a race still happens, then refetches."
+        ],
+        "contracts": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "InterestCard reads availableActions (closes part of interest gap P0 \"Member-facing UI\")",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/gaps/interest-brick.md, P0 member-facing UI"
+        ],
+        "layers": {
+          "ux": [
+            "Cards show only the allowed actions; final states (Declined, Withdrawn, Expired) show no buttons and a status line.",
+            "Loading: buttons disabled while a mutation runs; error toast and refetch on interest.invalid_transition.",
+            "Accessibility: buttons named with the action and the person. Mobile: actions in a row under the card; tablet and laptop: actions on the right."
+          ],
+          "ui": [
+            "InterestCard in @matrimony/ui renders an action list from availableActions (PremiumButton variants). Tokens only."
+          ],
+          "frontend": [
+            "Mapper interestActionMapper (action code -> label and mutation); hook useInterestActions; types InterestAvailableAction.",
+            "Route apps/public-portal/src/app/interests.tsx unchanged."
+          ],
+          "backend": [
+            "No change (availableActions already returned)."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."
+          ],
+          "deployment": [
+            "Web build only. Rollback: redeploy the previous web build."
+          ],
+          "publish": [
+            "Release note: \"Interest cards now show exactly what you can do next.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "interestActionMapper maps each action code to a label and mutation."
+          ],
+          "api": [
+            "None new."
+          ],
+          "e2e": [
+            "Member opens Interests; received card shows Accept and Decline only; after accepting, the card shows the connection actions."
+          ]
+        }
+      },
+      {
+        "id": "INT-42",
+        "cycle": "CY1-4",
+        "title": "Reply-pending nudge before sending new interests",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a member, I want to be reminded how many interests are waiting for my reply, and to answer overdue ones before I send more, so that everyone gets replies (Hinge-style reply limits raised responsiveness by 20 %).",
+        "acceptance": [
+          [
+            "a member has 12 received interests awaiting their response for more than 3 days and the effective policy has ReplyNudgeThreshold 10 and ReplyNudgeAfterDays 3",
+            "they send a new interest",
+            "interest.reply_pending is returned with details overdueCount 12 and threshold 10, and nothing is sent"
+          ],
+          [
+            "the same member answers 3 of them",
+            "they send again",
+            "the interest is sent"
+          ],
+          [
+            "ReplyNudgeThreshold is 0",
+            "any member sends",
+            "the nudge never applies"
+          ],
+          [
+            "a tenant policy sets ReplyNudgeThreshold 20 while the platform has 10",
+            "the tenant publishes",
+            "interest.policy_too_loose is returned (lower levels may only tighten: a lower non-zero threshold or fewer days)"
+          ],
+          [
+            "a matchmaker sends for an assisted member with INTEREST.MATCHMAKER.SEND",
+            "the member has overdue interests",
+            "the send is allowed and the bypass is audited"
+          ],
+          [
+            "a member opens Interests",
+            "GET /api/interests/summary returns awaitingReplyCount and overdueReplyCount",
+            "a banner reads \"N interests are waiting for your reply\" and, when sending is paused, explains why"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "interest.reply_nudge",
+            "text": "Sending is refused when the sender has at least ReplyNudgeThreshold received requests awaiting their response for longer than ReplyNudgeAfterDays (InterestReplyNudgeRules in Domain/Rules); 0 turns the rule off."
+          },
+          {
+            "code": "interest.reply_nudge_narrowing",
+            "text": "Tenant and branch policies may only tighten: a non-zero threshold not above the parent's (or turning it on when the parent is off) and days not above the parent's (InterestPolicyRules.Narrow)."
+          },
+          {
+            "code": "interest.reply_nudge_staff_bypass",
+            "text": "Matchmaker and admin sources bypass the nudge; family delegates do not. Every bypass writes an InterestAudit entry."
+          },
+          {
+            "code": "interest.reply_nudge_defaults",
+            "text": "Platform defaults ReplyNudgeThreshold 10 and ReplyNudgeAfterDays 3 (owner decision R-20)."
+          }
+        ],
+        "permissions": [
+          "Send: unchanged (member, delegate with Communication access, staff with INTEREST.MATCHMAKER.SEND in scope).",
+          "Policy fields: edited by INTEREST.POLICY.MANAGE at Platform, Tenant or Branch scope (existing policy permissions)."
+        ],
+        "privacy": [
+          "Counts only; the banner never lists who is waiting outside the member's own inbox."
+        ],
+        "events": [
+          "InterestPolicyPublished (existing) carries the new fields through the policy version.",
+          "No new event for a refused send."
+        ],
+        "errors": [
+          "interest.reply_pending (409, details overdueCount and threshold).",
+          "interest.policy_too_loose (400): a lower level loosens the nudge."
+        ],
+        "contracts": [],
+        "migrations": [
+          "Interest: AddReplyNudgePolicy (two columns on InterestPolicies from the InterestPolicySettings complex property: Settings_ReplyNudgeThreshold int not null default 10, Settings_ReplyNudgeAfterDays int not null default 3)."
+        ],
+        "tasks": [
+          {
+            "title": "InterestPolicySettings ReplyNudgeThreshold and ReplyNudgeAfterDays; narrowing and validation",
+            "status": "To Do"
+          },
+          {
+            "title": "Migration AddReplyNudgePolicy",
+            "status": "To Do"
+          },
+          {
+            "title": "InterestReplyNudgeRules and the check in InterestSendingRules / InterestEligibilityGuard",
+            "status": "To Do"
+          },
+          {
+            "title": "Summary response awaitingReplyCount, overdueReplyCount, isSendingPaused",
+            "status": "To Do"
+          },
+          {
+            "title": "Banner in the Public Portal Interests screen; Metadata Portal Engagement shows the two policy fields",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/market/gaps.md section 6, CY1-4"
+        ],
+        "layers": {
+          "ux": [
+            "Flow: Interests shows a banner \"N interests are waiting for your reply\" with \"Reply now\"; when paused, Send interest anywhere shows \"Reply to your waiting interests first (N waiting more than 3 days)\" with a link to the inbox.",
+            "States: banner hidden when 0; loading uses the existing summary query; error falls back to no banner (never blocks the screen).",
+            "Accessibility: the banner is a status region. Mobile: banner at the top of the list; tablet and laptop: banner above the tabs."
+          ],
+          "ui": [
+            "ReplyPendingBanner (Notice variant) in the Public Portal components/interests; Metadata Portal Engagement shows two numeric fields (TextField). Tokens only. No new Figma screen."
+          ],
+          "frontend": [
+            "api-client: InterestSummaryResponse gains awaitingReplyCount, overdueReplyCount, isSendingPaused; interestsApi.summary (existing key). Policy types gain replyNudgeThreshold and replyNudgeAfterDays (interestPolicyApi).",
+            "describeError maps interest.reply_pending to the nudge text with details."
+          ],
+          "backend": [
+            "InterestPolicySettings ReplyNudgeThreshold (10) and ReplyNudgeAfterDays (3); InterestPolicyRules.Narrow and EnsureValid; InterestReplyNudgeRules checked in the send path for Self and Family sources; staff sources bypass with InterestAudit.",
+            "GET /api/interests/summary adds the counts. Errors: interest.reply_pending 409 (details overdueCount, threshold), interest.policy_too_loose 400."
+          ],
+          "database": [
+            "InterestPolicies: Settings_ReplyNudgeThreshold int not null default 10, Settings_ReplyNudgeAfterDays int not null default 3 (complex property columns). Migration AddReplyNudgePolicy; existing policy rows get the defaults.",
+            "The overdue count uses the existing receiver/status index; add IX (ReceiverUserId, Status, SentOn) if the plan shows a scan."
+          ],
+          "docker": [
+            "No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."
+          ],
+          "deployment": [
+            "Run the Interest migration first. Feature flag: setting ReplyNudgeThreshold 0 in the platform policy turns the nudge off without a deploy. Rollback: set 0, or redeploy; columns are additive."
+          ],
+          "publish": [
+            "Release note: \"Reply to waiting interests before sending new ones, so everyone gets an answer.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."
+          ],
+          "traffic": [
+            "No new routes. The send endpoint gains one count query."
+          ],
+          "resources": [
+            "One indexed count per send. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "InterestReplyNudgeRules at the threshold boundary (9, 10, 11 overdue) and the day boundary.",
+            "InterestPolicyRules.Narrow for the two new fields.",
+            "Staff source bypass writes an audit entry."
+          ],
+          "api": [
+            "Seed 10 overdue received interests, POST /api/interests: 409 interest.reply_pending; accept one, POST again: 200.",
+            "GET /api/interests/summary returns overdueReplyCount."
+          ],
+          "e2e": [
+            "Demo member with overdue interests sees the banner, tries to send, gets the nudge, replies to two, sends successfully."
+          ]
+        }
+      },
+      {
+        "id": "INT-43",
+        "cycle": "CY1-5",
+        "title": "Interest history reader for other bricks",
+        "area": "backend",
+        "priority": "P1",
+        "points": 2,
+        "status": "In Progress",
+        "story": "As the Search brick, I need the ids of members someone has already contacted, accepted or declined, without reading Interest tables, so that search can hide them.",
+        "acceptance": [
+          [
+            "member A has requests with B (Sent by A, awaiting), C (received, information requested), D (accepted), E (declined), F (withdrawn) and G (expired)",
+            "ListContactedCounterpartsAsync(A) is called",
+            "it returns B, C, D and E only"
+          ],
+          [
+            "A has two requests with B over time",
+            "the reader is called",
+            "B appears once"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "interest.history_contacted_statuses",
+            "text": "Contacted statuses: every open status (InterestLifecycle open set), Accepted and Declined, in either direction; Withdrawn, Expired, Cancelled and Blocked are excluded (blocks are already excluded by PrivacySafety)."
+          },
+          {
+            "code": "interest.history_ids_only",
+            "text": "The reader returns counterpart user ids only, never statuses, messages or dates."
+          }
+        ],
+        "permissions": [
+          "Internal contract; no endpoint."
+        ],
+        "privacy": [
+          "Ids only, for the member's own history."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "None (internal)."
+        ],
+        "contracts": [
+          {
+            "name": "IInterestHistoryReader",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Interests/IInterestHistoryReader.cs",
+            "implementedBy": "07 Interest",
+            "usedBy": "05 Search (SRCH-36)",
+            "change": "new"
+          }
+        ],
+        "migrations": [
+          "None (uses the existing sender and receiver indexes)."
+        ],
+        "tasks": [
+          {
+            "title": "InterestHistoryReader implementing IInterestHistoryReader with one query over both directions",
+            "status": "To Do"
+          },
+          {
+            "title": "Register in InterestInfrastructureRegistration",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/process/cycles/cycle-1.md"
+        ],
+        "layers": {
+          "ux": [
+            "No direct UI."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "InterestHistoryReader implements IInterestHistoryReader (one query over both directions, distinct counterpart ids, status set from InterestHistoryRules); registered in InterestInfrastructureRegistration. No route, permission or error code."
+          ],
+          "database": [
+            "No change; uses the existing sender and receiver indexes."
+          ],
+          "docker": [
+            "No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."
+          ],
+          "deployment": [
+            "Deploy before or with SRCH-36. Rollback: consumers first."
+          ],
+          "publish": [
+            "Release note: \"Internal: interest history available to search.\". Backend only; nothing to publish to the stores."
+          ],
+          "traffic": [
+            "No routes."
+          ],
+          "resources": [
+            "One query per member search. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "InterestHistoryRules: status set per direction; distinct ids."
+          ],
+          "api": [
+            "None (internal)."
+          ],
+          "e2e": [
+            "Covered by SRCH-36."
+          ]
+        }
+      }
     ]
   }
 ]

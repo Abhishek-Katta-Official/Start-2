@@ -1127,7 +1127,7 @@ As a member, I want the wizard to show my bureau's labels, hidden fields and req
 
 ### [ ] PRF-40 Reveal Matches photos to connected members
 
-**Status:** To Do | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY1-1
+**Status:** In Progress | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY1-1
 
 As a member who set a photo to Matches, I want only the members I am connected with to see it, so that my photos follow the relationship instead of being hidden from everyone (today a Matches photo is shown to nobody but me, my delegates and staff).
 
@@ -1248,7 +1248,7 @@ As a member who set a photo to Matches, I want only the members I am connected w
 
 ### [ ] PRF-41 Photo access requests for On request photos
 
-**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY1-1
+**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY1-1
 
 As a member, I want to ask to see photos set to On request, and as the owner (or the family member managing the profile) I want to approve, decline or later revoke that request, so that photos are revealed by consent and not by payment.
 
@@ -1404,7 +1404,7 @@ As a member, I want to ask to see photos set to On request, and as the owner (or
 
 ### [ ] PRF-42 Photo state on the profile view and a photo requests inbox
 
-**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** frontend | **Cycle:** CY1-1
+**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** frontend | **Cycle:** CY1-1
 
 As a member, I want the profile view to tell me when photos are visible after we connect or on request, and to give me a Request photo button, and as an owner I want one inbox for photo requests, so that the reveal flow is usable.
 

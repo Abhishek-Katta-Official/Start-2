@@ -2,67 +2,824 @@
   {
     "epic": "EPIC-09",
     "stories": [
-      { "id": "BL-09-06", "title": "Define roles and the permission matrix", "portal": "Metadata", "area": "fullstack", "priority": "P1", "points": 5, "status": "In Progress", "story": "As a platform admin, I want to see and change which role can do what in each portal, so that branch admins, matchmakers and data-entry staff get exactly the access they need.", "acceptance": [["I open Roles and permissions", "I untick Approve profile for Matchmaker", "matchmakers no longer see Approve and the API refuses the action"], ["a permission changes", "the change is saved", "it is recorded in the audit log"], ["Edit any member field is set to Own for matchmakers and Branch for data-entry staff", "a matchmaker edits a member who isn't assigned to them", "the API refuses the change and the field is read-only in the Data Entry Portal"]], "tasks": ["Permission catalogue (e.g. profile.approve, match.override, payment.offline)", "Role-permission table per tenant", "Permission-based policies replacing role checks", "Matrix screen in Metadata Portal", "Scopes per permission: none, own (assigned members), branch, all", "Matrix per portal: Public, Data Entry, Metadata, API and MCP"], "design": ["Figma 03 Screens: Metadata Portal / Permissions"], "progress": ["Done: real roles and permissions enforced by the API; Permissions matrix edits role permissions (ID-12, ID-14)", "Open: remaining role-based endpoints"] },
-      { "id": "BL-09-07", "title": "Manage every user from the Metadata Portal", "portal": "Metadata", "area": "fullstack", "priority": "P0", "points": 5, "status": "In Progress", "story": "As a platform admin, I want one place to find, create, invite, disable and re-enable any user (member or staff) and assign their role, tenant, branch and preference profile, so that user management is not spread across portals (extends BL-09-05).", "acceptance": [["I search a phone number", "results load", "I see the user with role, tenant, branch, preference profile, last sign-in and status"], ["I disable a user", "they make their next request", "their sessions end and sign-in is refused"], ["I change a staff member's role", "they sign in again", "their portal menus and API access follow the new role"]], "tasks": ["Users list across members and staff with filters", "Create, invite, disable, enable and reset sessions endpoints", "Assign role, tenant, branch and preference profile", "Users screen with detail panel", "Audit every user change"], "design": ["Figma 03 Screens: Metadata Portal / Users"], "progress": ["Done: Users screen with search, status actions, roles, overrides, tenant access, sessions, sign-in history (ID-16)", "Open: create or invite users"] }
+      {
+        "id": "BL-09-06",
+        "title": "Define roles and the permission matrix",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a platform admin, I want to see and change which role can do what in each portal, so that branch admins, matchmakers and data-entry staff get exactly the access they need.",
+        "acceptance": [
+          [
+            "I open Roles and permissions",
+            "I untick Approve profile for Matchmaker",
+            "matchmakers no longer see Approve and the API refuses the action"
+          ],
+          [
+            "a permission changes",
+            "the change is saved",
+            "it is recorded in the audit log"
+          ],
+          [
+            "Edit any member field is set to Own for matchmakers and Branch for data-entry staff",
+            "a matchmaker edits a member who isn't assigned to them",
+            "the API refuses the change and the field is read-only in the Data Entry Portal"
+          ]
+        ],
+        "tasks": [
+          "Permission catalogue (e.g. profile.approve, match.override, payment.offline)",
+          "Role-permission table per tenant",
+          "Permission-based policies replacing role checks",
+          "Matrix screen in Metadata Portal",
+          "Scopes per permission: none, own (assigned members), branch, all",
+          "Matrix per portal: Public, Data Entry, Metadata, API and MCP"
+        ],
+        "design": [
+          "Figma 03 Screens: Metadata Portal / Permissions"
+        ],
+        "progress": [
+          "Done: real roles and permissions enforced by the API; Permissions matrix edits role permissions (ID-12, ID-14)",
+          "Open: remaining role-based endpoints"
+        ]
+      },
+      {
+        "id": "BL-09-07",
+        "title": "Manage every user from the Metadata Portal",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a platform admin, I want one place to find, create, invite, disable and re-enable any user (member or staff) and assign their role, tenant, branch and preference profile, so that user management is not spread across portals (extends BL-09-05).",
+        "acceptance": [
+          [
+            "I search a phone number",
+            "results load",
+            "I see the user with role, tenant, branch, preference profile, last sign-in and status"
+          ],
+          [
+            "I disable a user",
+            "they make their next request",
+            "their sessions end and sign-in is refused"
+          ],
+          [
+            "I change a staff member's role",
+            "they sign in again",
+            "their portal menus and API access follow the new role"
+          ]
+        ],
+        "tasks": [
+          "Users list across members and staff with filters",
+          "Create, invite, disable, enable and reset sessions endpoints",
+          "Assign role, tenant, branch and preference profile",
+          "Users screen with detail panel",
+          "Audit every user change"
+        ],
+        "design": [
+          "Figma 03 Screens: Metadata Portal / Users"
+        ],
+        "progress": [
+          "Done: Users screen with search, status actions, roles, overrides, tenant access, sessions, sign-in history (ID-16)",
+          "Open: create or invite users"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-10",
     "stories": [
-      { "id": "BL-10-05", "title": "Approve, suspend and reactivate tenants", "portal": "Metadata", "area": "fullstack", "priority": "P1", "points": 3, "status": "To Do", "story": "As a platform admin, I want to approve new bureaus and suspend or reactivate them, so that only trusted bureaus operate on the platform.", "acceptance": [["a bureau is suspended", "its staff sign in", "they see a suspension notice and its members are hidden from other tenants"], ["a pending bureau is approved", "its admin signs in", "they can start onboarding members"]], "tasks": ["Tenant status (Pending, Active, Suspended)", "Approve / suspend / reactivate endpoints with reason", "Status actions on the Tenants screen"] }
+      {
+        "id": "BL-10-05",
+        "title": "Approve, suspend and reactivate tenants",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a platform admin, I want to approve new bureaus and suspend or reactivate them, so that only trusted bureaus operate on the platform.",
+        "acceptance": [
+          [
+            "a bureau is suspended",
+            "its staff sign in",
+            "they see a suspension notice and its members are hidden from other tenants"
+          ],
+          [
+            "a pending bureau is approved",
+            "its admin signs in",
+            "they can start onboarding members"
+          ]
+        ],
+        "tasks": [
+          "Tenant status (Pending, Active, Suspended)",
+          "Approve / suspend / reactivate endpoints with reason",
+          "Status actions on the Tenants screen"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-11",
     "stories": [
-      { "id": "BL-11-05", "title": "Register a walk-in member at the branch", "portal": "Data Entry", "area": "fullstack", "priority": "P0", "points": 5, "status": "In Progress", "story": "As a matchmaker, I want to register a client who visits the branch, with their phone, branch and assignment to me, so that offline clients join the platform without using the app themselves.", "acceptance": [["I enter a new phone number and the client's consent", "I register them", "a member account and draft profile are created, assigned to me and my branch, and the client gets an SMS invitation"], ["the phone number already belongs to a member", "I register it", "I am shown the existing member instead of creating a duplicate"]], "tasks": ["Staff endpoint creating UserAccount + MemberAccount on behalf of a client", "Consent capture (checkbox and timestamp)", "Register walk-in screen", "Invitation SMS template"], "design": ["Figma 03 Screens: Data Entry Portal / Register"], "progress": ["Done: POST /api/identity/users (returns the existing member for a known phone), account, branch and matchmaker assignment, basic profile, consent check, then opens the editor", "Open: store the consent timestamp, send the SMS invitation"] },
-      { "id": "BL-11-06", "title": "Set partner preferences for an assisted member", "portal": "Data Entry", "area": "fullstack", "priority": "P0", "points": 3, "status": "In Progress", "story": "As a matchmaker, I want to record what an assisted member and their family are looking for, including Must Haves, so that the match engine works for members who are not online.", "acceptance": [["I save preferences for an assigned member", "matching runs", "their recommendations use those preferences"], ["the member is not assigned to me", "I try to save preferences", "the request is refused"]], "tasks": ["Staff preferences endpoint", "Reuse PreferencesStep in the Data Entry Portal", "Audit who changed preferences"], "design": ["Figma 03 Screens: Data Entry Portal / Edit member (Preferences tab)"], "progress": ["Done: staff preferences endpoint /api/preferences/members/{userId} and Preferences tab with Must Haves; changes are audited", "Open: refuse members who are not assigned to the matchmaker"] },
-      { "id": "BL-11-07", "title": "Edit any member record from the Data Entry Portal", "portal": "Data Entry", "area": "fullstack", "priority": "P0", "points": 8, "status": "In Progress", "story": "As a broker or bureau data-entry staff member, I want to open a member and change any of their data (account, profile, family, career, horoscope, partner preferences, photos and documents, plan and engagement), so that information collected on paper or by phone is entered and corrected without the member (extends BL-11-03 and BL-11-06).", "acceptance": [["I open a member in my permission scope", "I change any field in any section and save", "the change is stored with me as the editor and the old value in the change history"], ["I change a field that was verified (phone, date of birth, ID)", "I save", "the verification for that field is reset and the member returns to the verification queue"], ["the member is outside my scope", "I open the record", "fields are read-only and the API refuses changes"]], "tasks": ["Staff edit endpoints per section (account, profile, family, career, horoscope, preferences, documents)", "Member record editor with section tabs in the Data Entry Portal", "Read-only rendering when outside scope", "Reset verification on verified-field change", "Permission checks through BL-09-06"], "design": ["Figma 03 Screens: Data Entry Portal / Edit member"], "progress": ["Done: account, profile, family, career, horoscope and lifestyle, contact and partner preferences editable by staff with history", "Open: permission scope (own, branch, all), resetting verification when a verified field changes, photos and documents, plan and engagement tabs"] },
-      { "id": "BL-11-08", "title": "Show field-level change history and revert a change", "portal": "Data Entry", "area": "fullstack", "priority": "P0", "points": 5, "status": "Done", "story": "As a branch admin, I want to see every manual change to a member's data with old and new values and revert a wrong one, so that data entry mistakes are found and fixed quickly.", "acceptance": [["a broker changed a member's height", "I open the member's change history", "I see field, old value, new value, who and when"], ["I revert a change", "the revert is saved", "the old value is restored and the revert is itself recorded"]], "tasks": ["Field-level change records for staff edits", "Change history panel in the member editor", "Branch-wide History screen with filters", "Revert endpoint with permission"], "design": ["Figma 03 Screens: Data Entry Portal / History and the Change history panel of Edit member"], "progress": ["Field-level changes captured for profile, account and partner preferences (FieldChangeInterceptor, Admin brick FieldChanges table)", "GET /api/admin/history and POST /api/admin/history/{id}/revert (branch and platform admins); the revert is itself recorded", "History screen with My changes, All changes, Reverted and a Selected change panel"] },
-      { "id": "BL-11-09", "title": "Enter data quickly with drafts, validation and duplicate checks", "portal": "Data Entry", "area": "frontend", "priority": "P1", "points": 3, "status": "To Do", "story": "As a broker entering many profiles a day, I want keyboard-first forms that save drafts, show missing mandatory fields and warn about duplicates, so that entry is fast and accurate.", "acceptance": [["I tab through a section", "I reach the end", "focus moves to Save and next"], ["I close the editor without saving", "I open the member again", "my draft is restored"], ["I type a phone number that already exists", "I leave the field", "I am shown the existing member instead of creating a duplicate"]], "tasks": ["Keyboard order and Enter to save", "Draft autosave per section", "Missing-field summary", "Duplicate check on phone and name plus date of birth"] },
-      { "id": "BL-11-10", "title": "Import members from a spreadsheet", "portal": "Data Entry", "area": "fullstack", "priority": "P2", "points": 5, "status": "To Do", "story": "As a bureau that moves from paper or Excel registers, I want to import members from a spreadsheet with a preview and error report, so that existing clients don't have to be typed again.", "acceptance": [["I upload a CSV in the template format", "the preview loads", "each row shows the member it will create or the errors to fix"], ["I confirm the import", "it finishes", "members are created as drafts assigned to the chosen matchmaker and the import is audited"]], "tasks": ["CSV template", "Validation and duplicate detection", "Preview and confirm screen", "Import job through IBackgroundJobScheduler"] }
+      {
+        "id": "BL-11-05",
+        "title": "Register a walk-in member at the branch",
+        "portal": "Data Entry",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a matchmaker, I want to register a client who visits the branch, with their phone, branch and assignment to me, so that offline clients join the platform without using the app themselves.",
+        "acceptance": [
+          [
+            "I enter a new phone number and the client's consent",
+            "I register them",
+            "a member account and draft profile are created, assigned to me and my branch, and the client gets an SMS invitation"
+          ],
+          [
+            "the phone number already belongs to a member",
+            "I register it",
+            "I am shown the existing member instead of creating a duplicate"
+          ]
+        ],
+        "tasks": [
+          "Staff endpoint creating UserAccount + MemberAccount on behalf of a client",
+          "Consent capture (checkbox and timestamp)",
+          "Register walk-in screen",
+          "Invitation SMS template"
+        ],
+        "design": [
+          "Figma 03 Screens: Data Entry Portal / Register"
+        ],
+        "progress": [
+          "Done: POST /api/identity/users (returns the existing member for a known phone), account, branch and matchmaker assignment, basic profile, consent check, then opens the editor",
+          "Open: store the consent timestamp, send the SMS invitation"
+        ]
+      },
+      {
+        "id": "BL-11-06",
+        "title": "Set partner preferences for an assisted member",
+        "portal": "Data Entry",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 3,
+        "status": "In Progress",
+        "story": "As a matchmaker, I want to record what an assisted member and their family are looking for, including Must Haves, so that the match engine works for members who are not online.",
+        "acceptance": [
+          [
+            "I save preferences for an assigned member",
+            "matching runs",
+            "their recommendations use those preferences"
+          ],
+          [
+            "the member is not assigned to me",
+            "I try to save preferences",
+            "the request is refused"
+          ]
+        ],
+        "tasks": [
+          "Staff preferences endpoint",
+          "Reuse PreferencesStep in the Data Entry Portal",
+          "Audit who changed preferences"
+        ],
+        "design": [
+          "Figma 03 Screens: Data Entry Portal / Edit member (Preferences tab)"
+        ],
+        "progress": [
+          "Done: staff preferences endpoint /api/preferences/members/{userId} and Preferences tab with Must Haves; changes are audited",
+          "Open: refuse members who are not assigned to the matchmaker"
+        ]
+      },
+      {
+        "id": "BL-11-07",
+        "title": "Edit any member record from the Data Entry Portal",
+        "portal": "Data Entry",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 8,
+        "status": "In Progress",
+        "story": "As a broker or bureau data-entry staff member, I want to open a member and change any of their data (account, profile, family, career, horoscope, partner preferences, photos and documents, plan and engagement), so that information collected on paper or by phone is entered and corrected without the member (extends BL-11-03 and BL-11-06).",
+        "acceptance": [
+          [
+            "I open a member in my permission scope",
+            "I change any field in any section and save",
+            "the change is stored with me as the editor and the old value in the change history"
+          ],
+          [
+            "I change a field that was verified (phone, date of birth, ID)",
+            "I save",
+            "the verification for that field is reset and the member returns to the verification queue"
+          ],
+          [
+            "the member is outside my scope",
+            "I open the record",
+            "fields are read-only and the API refuses changes"
+          ]
+        ],
+        "tasks": [
+          "Staff edit endpoints per section (account, profile, family, career, horoscope, preferences, documents)",
+          "Member record editor with section tabs in the Data Entry Portal",
+          "Read-only rendering when outside scope",
+          "Reset verification on verified-field change",
+          "Permission checks through BL-09-06"
+        ],
+        "design": [
+          "Figma 03 Screens: Data Entry Portal / Edit member"
+        ],
+        "progress": [
+          "Done: account, profile, family, career, horoscope and lifestyle, contact and partner preferences editable by staff with history",
+          "Open: permission scope (own, branch, all), resetting verification when a verified field changes, photos and documents, plan and engagement tabs"
+        ]
+      },
+      {
+        "id": "BL-11-08",
+        "title": "Show field-level change history and revert a change",
+        "portal": "Data Entry",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a branch admin, I want to see every manual change to a member's data with old and new values and revert a wrong one, so that data entry mistakes are found and fixed quickly.",
+        "acceptance": [
+          [
+            "a broker changed a member's height",
+            "I open the member's change history",
+            "I see field, old value, new value, who and when"
+          ],
+          [
+            "I revert a change",
+            "the revert is saved",
+            "the old value is restored and the revert is itself recorded"
+          ]
+        ],
+        "tasks": [
+          "Field-level change records for staff edits",
+          "Change history panel in the member editor",
+          "Branch-wide History screen with filters",
+          "Revert endpoint with permission"
+        ],
+        "design": [
+          "Figma 03 Screens: Data Entry Portal / History and the Change history panel of Edit member"
+        ],
+        "progress": [
+          "Field-level changes captured for profile, account and partner preferences (FieldChangeInterceptor, Admin brick FieldChanges table)",
+          "GET /api/admin/history and POST /api/admin/history/{id}/revert (branch and platform admins); the revert is itself recorded",
+          "History screen with My changes, All changes, Reverted and a Selected change panel"
+        ]
+      },
+      {
+        "id": "BL-11-09",
+        "title": "Enter data quickly with drafts, validation and duplicate checks",
+        "portal": "Data Entry",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a broker entering many profiles a day, I want keyboard-first forms that save drafts, show missing mandatory fields and warn about duplicates, so that entry is fast and accurate.",
+        "acceptance": [
+          [
+            "I tab through a section",
+            "I reach the end",
+            "focus moves to Save and next"
+          ],
+          [
+            "I close the editor without saving",
+            "I open the member again",
+            "my draft is restored"
+          ],
+          [
+            "I type a phone number that already exists",
+            "I leave the field",
+            "I am shown the existing member instead of creating a duplicate"
+          ]
+        ],
+        "tasks": [
+          "Keyboard order and Enter to save",
+          "Draft autosave per section",
+          "Missing-field summary",
+          "Duplicate check on phone and name plus date of birth"
+        ]
+      },
+      {
+        "id": "BL-11-10",
+        "title": "Import members from a spreadsheet",
+        "portal": "Data Entry",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a bureau that moves from paper or Excel registers, I want to import members from a spreadsheet with a preview and error report, so that existing clients don't have to be typed again.",
+        "acceptance": [
+          [
+            "I upload a CSV in the template format",
+            "the preview loads",
+            "each row shows the member it will create or the errors to fix"
+          ],
+          [
+            "I confirm the import",
+            "it finishes",
+            "members are created as drafts assigned to the chosen matchmaker and the import is audited"
+          ]
+        ],
+        "tasks": [
+          "CSV template",
+          "Validation and duplicate detection",
+          "Preview and confirm screen",
+          "Import job through IBackgroundJobScheduler"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-14",
     "stories": [
-      { "id": "BL-14-05", "title": "Configure required verifications per tenant", "portal": "Metadata", "area": "fullstack", "priority": "P1", "points": 3, "status": "To Do", "story": "As a platform admin, I want to choose which checks (phone, email, photo, government ID) a bureau requires before publishing, so that each bureau's trust level is enforced.", "acceptance": [["government ID is required for my tenant", "a matchmaker approves a profile without a verified ID", "approval is refused with the missing check listed"]], "tasks": ["Verification policy per tenant", "Check policy in ProfileReviewRules", "Settings screen"] },
-      { "id": "BL-14-06", "title": "Configure privacy defaults, abuse categories and consent texts", "portal": "Metadata", "area": "fullstack", "priority": "P1", "points": 3, "status": "To Do", "story": "As a platform admin, I want to set default privacy for new profiles, the list of abuse report reasons and the consent wording, so that policy changes need no release.", "acceptance": [["I change the default photo visibility to Members only", "a new member creates a profile", "their photo visibility starts as Members only"], ["I update the consent text", "a member signs up", "they accept the new version and the version is stored"]], "tasks": ["PrivacyDefault, AbuseCategory, ConsentText entities", "Versioned consent records", "Settings screen"] }
+      {
+        "id": "BL-14-05",
+        "title": "Configure required verifications per tenant",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a platform admin, I want to choose which checks (phone, email, photo, government ID) a bureau requires before publishing, so that each bureau's trust level is enforced.",
+        "acceptance": [
+          [
+            "government ID is required for my tenant",
+            "a matchmaker approves a profile without a verified ID",
+            "approval is refused with the missing check listed"
+          ]
+        ],
+        "tasks": [
+          "Verification policy per tenant",
+          "Check policy in ProfileReviewRules",
+          "Settings screen"
+        ]
+      },
+      {
+        "id": "BL-14-06",
+        "title": "Configure privacy defaults, abuse categories and consent texts",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a platform admin, I want to set default privacy for new profiles, the list of abuse report reasons and the consent wording, so that policy changes need no release.",
+        "acceptance": [
+          [
+            "I change the default photo visibility to Members only",
+            "a new member creates a profile",
+            "their photo visibility starts as Members only"
+          ],
+          [
+            "I update the consent text",
+            "a member signs up",
+            "they accept the new version and the version is stored"
+          ]
+        ],
+        "tasks": [
+          "PrivacyDefault, AbuseCategory, ConsentText entities",
+          "Versioned consent records",
+          "Settings screen"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-15",
     "stories": [
-      { "id": "BL-15-09", "title": "Shortlist profiles for an assisted member", "portal": "Data Entry", "area": "fullstack", "priority": "P1", "points": 3, "status": "Done", "story": "As a matchmaker, I want to keep a shortlist for each assisted member, so that I can discuss candidates with the family before sending interests.", "acceptance": [["I shortlist a profile for a member", "I open that member's shortlist", "the profile is listed with my note and the plan's shortlist limit is applied"]], "tasks": ["Staff shortlist endpoints on behalf of a member", "Shortlist panel in the Data Entry member view"] },
-      { "id": "BL-15-10", "title": "Notify staff about their work", "portal": "Data Entry", "area": "fullstack", "priority": "P1", "points": 3, "status": "To Do", "story": "As a matchmaker, I want notifications when a profile is submitted, a member is assigned to me, an interest arrives for my member or a follow-up is due, so that I act on time.", "acceptance": [["a member assigned to me receives an interest", "the event is processed", "I get an in-app notification linking to that member"]], "tasks": ["Staff notification templates", "Bell and inbox in the Data Entry Portal (reuse BL-15-08)"] },
-      { "id": "BL-15-11", "title": "Manage notification templates, channels and languages", "portal": "Metadata", "area": "fullstack", "priority": "P1", "points": 5, "status": "To Do", "story": "As a platform admin, I want to edit the text of every notification per channel and language, so that wording and translations change without a release.", "acceptance": [["I edit the Interest received template in Telugu for WhatsApp", "a Telugu-speaking member receives an interest", "the WhatsApp message uses my text"], ["a template uses a placeholder that doesn't exist", "I save it", "the save is refused"]], "tasks": ["NotificationTemplate entity (code, channel, language, body, version)", "Placeholder validation", "Preview with sample data", "Templates screen"] }
+      {
+        "id": "BL-15-09",
+        "title": "Shortlist profiles for an assisted member",
+        "portal": "Data Entry",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a matchmaker, I want to keep a shortlist for each assisted member, so that I can discuss candidates with the family before sending interests.",
+        "acceptance": [
+          [
+            "I shortlist a profile for a member",
+            "I open that member's shortlist",
+            "the profile is listed with my note and the plan's shortlist limit is applied"
+          ]
+        ],
+        "tasks": [
+          "Staff shortlist endpoints on behalf of a member",
+          "Shortlist panel in the Data Entry member view"
+        ]
+      },
+      {
+        "id": "BL-15-10",
+        "title": "Notify staff about their work",
+        "portal": "Data Entry",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a matchmaker, I want notifications when a profile is submitted, a member is assigned to me, an interest arrives for my member or a follow-up is due, so that I act on time.",
+        "acceptance": [
+          [
+            "a member assigned to me receives an interest",
+            "the event is processed",
+            "I get an in-app notification linking to that member"
+          ]
+        ],
+        "tasks": [
+          "Staff notification templates",
+          "Bell and inbox in the Data Entry Portal (reuse BL-15-08)"
+        ]
+      },
+      {
+        "id": "BL-15-11",
+        "title": "Manage notification templates, channels and languages",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a platform admin, I want to edit the text of every notification per channel and language, so that wording and translations change without a release.",
+        "acceptance": [
+          [
+            "I edit the Interest received template in Telugu for WhatsApp",
+            "a Telugu-speaking member receives an interest",
+            "the WhatsApp message uses my text"
+          ],
+          [
+            "a template uses a placeholder that doesn't exist",
+            "I save it",
+            "the save is refused"
+          ]
+        ],
+        "tasks": [
+          "NotificationTemplate entity (code, channel, language, body, version)",
+          "Placeholder validation",
+          "Preview with sample data",
+          "Templates screen"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-16",
     "stories": [
-      { "id": "BL-16-06", "title": "Build the matchmaker dashboard", "portal": "Data Entry", "area": "fullstack", "priority": "P0", "points": 5, "status": "In Progress", "story": "As a matchmaker, I want a home screen with my pending verifications, members without matches, interests awaiting a reply, follow-ups due and new leads, so that I know what to do today (the Dashboard is a placeholder now).", "acceptance": [["I sign in to the Data Entry Portal", "the dashboard opens", "I see today's counts and lists, each linking to the right screen"]], "tasks": ["Dashboard query endpoint per matchmaker", "Cards for queue, members, interests, follow-ups, leads", "Branch admin variant for the whole branch"], "design": ["Figma 03 Screens: Data Entry Portal / Workspace"], "progress": ["Done: Workspace with drafts, missing fields, verification queue, interests to answer, edits today and Continue where you left off", "Open: follow-ups and leads (CRM), branch admin variant"] },
-      { "id": "BL-16-07", "title": "Configure lead sources, pipeline stages and workload limits", "portal": "Metadata", "area": "fullstack", "priority": "P2", "points": 3, "status": "To Do", "story": "As a platform admin, I want to define lead sources, pipeline stages and the maximum members per matchmaker, so that CRM and assignment fit each bureau.", "acceptance": [["the workload limit is 40", "a member chooses a matchmaker who has 40 members", "that matchmaker is shown as full and can't be chosen"]], "tasks": ["LeadSource and LeadStage master data", "Workload limit per tenant", "Apply limit in matchmaker selection"] }
+      {
+        "id": "BL-16-06",
+        "title": "Build the matchmaker dashboard",
+        "portal": "Data Entry",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a matchmaker, I want a home screen with my pending verifications, members without matches, interests awaiting a reply, follow-ups due and new leads, so that I know what to do today (the Dashboard is a placeholder now).",
+        "acceptance": [
+          [
+            "I sign in to the Data Entry Portal",
+            "the dashboard opens",
+            "I see today's counts and lists, each linking to the right screen"
+          ]
+        ],
+        "tasks": [
+          "Dashboard query endpoint per matchmaker",
+          "Cards for queue, members, interests, follow-ups, leads",
+          "Branch admin variant for the whole branch"
+        ],
+        "design": [
+          "Figma 03 Screens: Data Entry Portal / Workspace"
+        ],
+        "progress": [
+          "Done: Workspace with drafts, missing fields, verification queue, interests to answer, edits today and Continue where you left off",
+          "Open: follow-ups and leads (CRM), branch admin variant"
+        ]
+      },
+      {
+        "id": "BL-16-07",
+        "title": "Configure lead sources, pipeline stages and workload limits",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a platform admin, I want to define lead sources, pipeline stages and the maximum members per matchmaker, so that CRM and assignment fit each bureau.",
+        "acceptance": [
+          [
+            "the workload limit is 40",
+            "a member chooses a matchmaker who has 40 members",
+            "that matchmaker is shown as full and can't be chosen"
+          ]
+        ],
+        "tasks": [
+          "LeadSource and LeadStage master data",
+          "Workload limit per tenant",
+          "Apply limit in matchmaker selection"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-17",
     "stories": [
-      { "id": "BL-17-07", "title": "Sell a bureau package at the branch", "portal": "Data Entry", "area": "fullstack", "priority": "P0", "points": 5, "status": "To Do", "story": "As a matchmaker, I want to subscribe a walk-in client to a bureau service package from the Data Entry Portal, so that clients who pay at the branch get assisted service immediately.", "acceptance": [["a registered walk-in member has paid", "I choose the package and confirm", "the subscription is active, the member is assigned to me and a receipt is issued"]], "tasks": ["Staff subscribe-on-behalf endpoint", "Package picker in the member view", "Link to offline payment (BL-17-08)"] },
-      { "id": "BL-17-08", "title": "Record offline payments", "portal": "Data Entry", "area": "fullstack", "priority": "P0", "points": 5, "status": "To Do", "story": "As branch staff, I want to record cash, UPI or card payments taken at the branch with a reference, so that offline revenue is tracked and reconciled.", "acceptance": [["I record a cash payment with a receipt number", "it is saved", "the payment appears in reports with my name and branch and the plan activates"], ["a branch admin reviews the day's offline payments", "totals don't match the cash count", "they can flag a payment for correction"]], "tasks": ["OfflinePayment with method, reference, collected by, branch", "Day-end summary per branch", "Payment permission (BL-09-06)"] }
+      {
+        "id": "BL-17-07",
+        "title": "Sell a bureau package at the branch",
+        "portal": "Data Entry",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a matchmaker, I want to subscribe a walk-in client to a bureau service package from the Data Entry Portal, so that clients who pay at the branch get assisted service immediately.",
+        "acceptance": [
+          [
+            "a registered walk-in member has paid",
+            "I choose the package and confirm",
+            "the subscription is active, the member is assigned to me and a receipt is issued"
+          ]
+        ],
+        "tasks": [
+          "Staff subscribe-on-behalf endpoint",
+          "Package picker in the member view",
+          "Link to offline payment (BL-17-08)"
+        ]
+      },
+      {
+        "id": "BL-17-08",
+        "title": "Record offline payments",
+        "portal": "Data Entry",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As branch staff, I want to record cash, UPI or card payments taken at the branch with a reference, so that offline revenue is tracked and reconciled.",
+        "acceptance": [
+          [
+            "I record a cash payment with a receipt number",
+            "it is saved",
+            "the payment appears in reports with my name and branch and the plan activates"
+          ],
+          [
+            "a branch admin reviews the day's offline payments",
+            "totals don't match the cash count",
+            "they can flag a payment for correction"
+          ]
+        ],
+        "tasks": [
+          "OfflinePayment with method, reference, collected by, branch",
+          "Day-end summary per branch",
+          "Payment permission (BL-09-06)"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-18",
     "stories": [
-      { "id": "BL-18-07", "title": "Give staff support tools", "portal": "Data Entry", "area": "fullstack", "priority": "P1", "points": 3, "status": "To Do", "story": "As support staff, I want to look up a member by phone, see their account status, resend an invitation and unlock a blocked sign-in, so that I can solve member calls quickly.", "acceptance": [["a member calls because sign-in is locked", "I find them by phone and unlock", "they can request a new OTP and the action is audited"]], "tasks": ["Member lookup by phone", "Unlock and resend invitation actions", "Support screen"] },
-      { "id": "BL-18-08", "title": "Configure profile wizard fields and completion rules", "portal": "Metadata", "area": "fullstack", "priority": "P1", "points": 8, "status": "To Do", "story": "As a platform admin, I want to choose which fields each wizard section shows, which are mandatory and how much each section adds to completion, so that profile rules match each bureau (extends PF-09-03).", "acceptance": [["I make Caste mandatory for my tenant", "a member submits a profile without caste", "submission is refused listing Caste"], ["I change the Family section weight", "a member views completion", "the percentage uses the new weight"]], "tasks": ["Wizard configuration per tenant (sections, fields, mandatory, weights)", "Use configuration in ProfileSubmissionRules and ProfileCompletion", "Configuration screen"] },
-      { "id": "BL-18-09", "title": "Configure search filters and engagement limits per plan", "portal": "Metadata", "area": "fullstack", "priority": "P1", "points": 5, "status": "To Do", "story": "As a platform admin, I want to set which search filters each plan and guests can use, the interest expiry period, daily interest limits, shortlist size and chat availability per plan, so that plans differ without code changes.", "acceptance": [["Free members can send 5 interests a day", "a Free member sends a sixth", "it is refused with an upgrade message"], ["I change interest expiry to 14 days", "a new interest is sent", "it expires after 14 days unanswered"]], "tasks": ["PlanLimit settings (interests per day, shortlist size, expiry days, chat)", "Filter availability per plan and guest", "Read limits through IFeatureGate", "Limits screen"] },
-      { "id": "BL-18-10", "title": "Configure member lifecycle reasons and member codes", "portal": "Metadata", "area": "fullstack", "priority": "P2", "points": 2, "status": "To Do", "story": "As a platform admin, I want to define reasons for pausing, suspending or closing a member and the format of member codes, so that statuses are explained consistently.", "acceptance": [["a matchmaker suspends a member", "they choose a reason", "only the configured reasons are offered and the reason is stored"]], "tasks": ["LifecycleReason master data", "Member code format per tenant (e.g. SLB-{branch}-{number})"] },
-      { "id": "BL-18-11", "title": "Control each portal's UI from the Metadata Portal", "portal": "Metadata", "area": "fullstack", "priority": "P0", "points": 8, "status": "In Progress", "story": "As a platform admin, I want to control the theme, navigation items and order, visible screens, banners and labels of the Public, Data Entry and Metadata portals, so that the whole application UI changes without a release (extends BL-18-03).", "acceptance": [["I hide the Chat tab in the Public Portal and publish", "a member opens the app", "the Chat tab is not shown and its route shows Not available"], ["I reorder the Data Entry navigation", "a broker signs in", "the menu follows the new order"], ["I change a label", "I preview it", "I see the change before publishing"]], "tasks": ["PortalUiConfiguration per portal (theme, navigation, screens, banners, labels) with versions", "Public read endpoint the portals load at start", "Portal UI screen with theme cards, navigation and screen toggles", "Portals read navigation and visibility from the configuration"], "design": ["Figma 03 Screens: Metadata Portal / Portal UI"], "progress": ["Done: Portal UI screen with theme cards, visible tabs, Discover banner, maintenance notice and default language per portal; published settings read by all three portals (GET /api/admin/portal-ui/{portal})", "Open: reorder navigation, edit labels, preview before publishing"] },
-      { "id": "BL-18-12", "title": "Create preference profiles and allocate them to users", "portal": "Metadata", "area": "fullstack", "priority": "P0", "points": 5, "status": "In Progress", "story": "As a platform admin, I want to define preference profiles (photo and contact privacy, notification channels, language, whether the member can change them, whether a matchmaker may act for them) and allocate them to users, roles, branches or tenants, so that each group starts with the right settings.", "acceptance": [["the Assisted member profile is allocated to bureau-assisted members", "a matchmaker registers a walk-in member", "the new member gets that profile's privacy, notification and language settings"], ["a profile says members can't change a setting", "the member opens settings", "that setting is shown read-only"], ["I change a profile and publish", "users allocated to it make their next request", "the new defaults apply where they haven't overridden them"]], "tasks": ["PreferenceProfile entity and allocation rules (user > branch > role > tenant)", "Resolve effective preferences through a SharedKernel contract", "Preferences screen and allocation dialog", "Use with BL-14-06 and BL-15-07"], "design": ["Figma 03 Screens: Metadata Portal / Preferences"], "progress": ["Done: preference profiles (privacy, contact, channels, language, matchmaker may act, member may change) and allocation to users, as published configuration", "Open: apply the effective profile to members through a SharedKernel contract"] },
-      { "id": "BL-18-13", "title": "Run back-office operations from the Metadata Portal", "portal": "Metadata", "area": "fullstack", "priority": "P1", "points": 8, "status": "In Progress", "story": "As a back-office administrator, I want one queue for refunds, account deletion and export requests, duplicate merges, offline payment corrections and flagged reports, so that operations are handled and audited in one place.", "acceptance": [["a refund is requested", "I approve it with a reason", "the refund goes through IPaymentGateway, the member is notified and the action is audited"], ["two accounts belong to the same person", "I merge them", "one account remains with both histories and the other is closed"]], "tasks": ["Back-office queue with item types and statuses", "Approve or reject with reason", "Merge duplicate accounts", "Links to payments (BL-17-02, BL-17-05) and data requests (BL-11-02)"], "design": ["Figma 03 Screens: Metadata Portal / Back office"], "progress": ["Done: back-office cases (refund, data export, deletion, merge, payment correction, report) with approve, reject and flag with reason", "Open: refunds through IPaymentGateway, merging accounts, member link on cases"] },
-      { "id": "BL-18-14", "title": "Draft, preview, publish and roll back configuration", "portal": "Metadata", "area": "fullstack", "priority": "P1", "points": 3, "status": "In Progress", "story": "As a platform admin, I want every Metadata Portal change (UI, permissions, preference profiles, limits) saved as a draft that I can preview, publish and roll back, so that mistakes never reach users unnoticed.", "acceptance": [["I have unpublished changes", "I open Overview", "I see them listed with Publish and Discard"], ["a published change causes a problem", "I roll back to the previous version", "users see the previous configuration on their next request"]], "tasks": ["Configuration versions with Draft, Scheduled, Published", "Publish and rollback endpoints", "Change list on Overview"], "design": ["Figma 03 Screens: Metadata Portal / Overview"], "progress": ["Done: every Metadata change saved as a draft, published with a version, discarded; Overview lists configuration changes and publishes all drafts", "Open: roll back to an earlier version, scheduled publishing"] }
+      {
+        "id": "BL-18-07",
+        "title": "Give staff support tools",
+        "portal": "Data Entry",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As support staff, I want to look up a member by phone, see their account status, resend an invitation and unlock a blocked sign-in, so that I can solve member calls quickly.",
+        "acceptance": [
+          [
+            "a member calls because sign-in is locked",
+            "I find them by phone and unlock",
+            "they can request a new OTP and the action is audited"
+          ]
+        ],
+        "tasks": [
+          "Member lookup by phone",
+          "Unlock and resend invitation actions",
+          "Support screen"
+        ]
+      },
+      {
+        "id": "BL-18-08",
+        "title": "Configure profile wizard fields and completion rules",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 8,
+        "status": "To Do",
+        "story": "As a platform admin, I want to choose which fields each wizard section shows, which are mandatory and how much each section adds to completion, so that profile rules match each bureau (extends PF-09-03).",
+        "acceptance": [
+          [
+            "I make Caste mandatory for my tenant",
+            "a member submits a profile without caste",
+            "submission is refused listing Caste"
+          ],
+          [
+            "I change the Family section weight",
+            "a member views completion",
+            "the percentage uses the new weight"
+          ]
+        ],
+        "tasks": [
+          "Wizard configuration per tenant (sections, fields, mandatory, weights)",
+          "Use configuration in ProfileSubmissionRules and ProfileCompletion",
+          "Configuration screen"
+        ]
+      },
+      {
+        "id": "BL-18-09",
+        "title": "Configure search filters and engagement limits per plan",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a platform admin, I want to set which search filters each plan and guests can use, the interest expiry period, daily interest limits, shortlist size and chat availability per plan, so that plans differ without code changes.",
+        "acceptance": [
+          [
+            "Free members can send 5 interests a day",
+            "a Free member sends a sixth",
+            "it is refused with an upgrade message"
+          ],
+          [
+            "I change interest expiry to 14 days",
+            "a new interest is sent",
+            "it expires after 14 days unanswered"
+          ]
+        ],
+        "tasks": [
+          "PlanLimit settings (interests per day, shortlist size, expiry days, chat)",
+          "Filter availability per plan and guest",
+          "Read limits through IFeatureGate",
+          "Limits screen"
+        ]
+      },
+      {
+        "id": "BL-18-10",
+        "title": "Configure member lifecycle reasons and member codes",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 2,
+        "status": "To Do",
+        "story": "As a platform admin, I want to define reasons for pausing, suspending or closing a member and the format of member codes, so that statuses are explained consistently.",
+        "acceptance": [
+          [
+            "a matchmaker suspends a member",
+            "they choose a reason",
+            "only the configured reasons are offered and the reason is stored"
+          ]
+        ],
+        "tasks": [
+          "LifecycleReason master data",
+          "Member code format per tenant (e.g. SLB-{branch}-{number})"
+        ]
+      },
+      {
+        "id": "BL-18-11",
+        "title": "Control each portal's UI from the Metadata Portal",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 8,
+        "status": "In Progress",
+        "story": "As a platform admin, I want to control the theme, navigation items and order, visible screens, banners and labels of the Public, Data Entry and Metadata portals, so that the whole application UI changes without a release (extends BL-18-03).",
+        "acceptance": [
+          [
+            "I hide the Chat tab in the Public Portal and publish",
+            "a member opens the app",
+            "the Chat tab is not shown and its route shows Not available"
+          ],
+          [
+            "I reorder the Data Entry navigation",
+            "a broker signs in",
+            "the menu follows the new order"
+          ],
+          [
+            "I change a label",
+            "I preview it",
+            "I see the change before publishing"
+          ]
+        ],
+        "tasks": [
+          "PortalUiConfiguration per portal (theme, navigation, screens, banners, labels) with versions",
+          "Public read endpoint the portals load at start",
+          "Portal UI screen with theme cards, navigation and screen toggles",
+          "Portals read navigation and visibility from the configuration"
+        ],
+        "design": [
+          "Figma 03 Screens: Metadata Portal / Portal UI"
+        ],
+        "progress": [
+          "Done: Portal UI screen with theme cards, visible tabs, Discover banner, maintenance notice and default language per portal; published settings read by all three portals (GET /api/admin/portal-ui/{portal})",
+          "Open: reorder navigation, edit labels, preview before publishing"
+        ]
+      },
+      {
+        "id": "BL-18-12",
+        "title": "Create preference profiles and allocate them to users",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a platform admin, I want to define preference profiles (photo and contact privacy, notification channels, language, whether the member can change them, whether a matchmaker may act for them) and allocate them to users, roles, branches or tenants, so that each group starts with the right settings.",
+        "acceptance": [
+          [
+            "the Assisted member profile is allocated to bureau-assisted members",
+            "a matchmaker registers a walk-in member",
+            "the new member gets that profile's privacy, notification and language settings"
+          ],
+          [
+            "a profile says members can't change a setting",
+            "the member opens settings",
+            "that setting is shown read-only"
+          ],
+          [
+            "I change a profile and publish",
+            "users allocated to it make their next request",
+            "the new defaults apply where they haven't overridden them"
+          ]
+        ],
+        "tasks": [
+          "PreferenceProfile entity and allocation rules (user > branch > role > tenant)",
+          "Resolve effective preferences through a SharedKernel contract",
+          "Preferences screen and allocation dialog",
+          "Use with BL-14-06 and BL-15-07"
+        ],
+        "design": [
+          "Figma 03 Screens: Metadata Portal / Preferences"
+        ],
+        "progress": [
+          "Done: preference profiles (privacy, contact, channels, language, matchmaker may act, member may change) and allocation to users, as published configuration",
+          "Open: apply the effective profile to members through a SharedKernel contract"
+        ]
+      },
+      {
+        "id": "BL-18-13",
+        "title": "Run back-office operations from the Metadata Portal",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 8,
+        "status": "In Progress",
+        "story": "As a back-office administrator, I want one queue for refunds, account deletion and export requests, duplicate merges, offline payment corrections and flagged reports, so that operations are handled and audited in one place.",
+        "acceptance": [
+          [
+            "a refund is requested",
+            "I approve it with a reason",
+            "the refund goes through IPaymentGateway, the member is notified and the action is audited"
+          ],
+          [
+            "two accounts belong to the same person",
+            "I merge them",
+            "one account remains with both histories and the other is closed"
+          ]
+        ],
+        "tasks": [
+          "Back-office queue with item types and statuses",
+          "Approve or reject with reason",
+          "Merge duplicate accounts",
+          "Links to payments (BL-17-02, BL-17-05) and data requests (BL-11-02)"
+        ],
+        "design": [
+          "Figma 03 Screens: Metadata Portal / Back office"
+        ],
+        "progress": [
+          "Done: back-office cases (refund, data export, deletion, merge, payment correction, report) with approve, reject and flag with reason",
+          "Open: refunds through IPaymentGateway, merging accounts, member link on cases"
+        ]
+      },
+      {
+        "id": "BL-18-14",
+        "title": "Draft, preview, publish and roll back configuration",
+        "portal": "Metadata",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "In Progress",
+        "story": "As a platform admin, I want every Metadata Portal change (UI, permissions, preference profiles, limits) saved as a draft that I can preview, publish and roll back, so that mistakes never reach users unnoticed.",
+        "acceptance": [
+          [
+            "I have unpublished changes",
+            "I open Overview",
+            "I see them listed with Publish and Discard"
+          ],
+          [
+            "a published change causes a problem",
+            "I roll back to the previous version",
+            "users see the previous configuration on their next request"
+          ]
+        ],
+        "tasks": [
+          "Configuration versions with Draft, Scheduled, Published",
+          "Publish and rollback endpoints",
+          "Change list on Overview"
+        ],
+        "design": [
+          "Figma 03 Screens: Metadata Portal / Overview"
+        ],
+        "progress": [
+          "Done: every Metadata change saved as a draft, published with a version, discarded; Overview lists configuration changes and publishes all drafts",
+          "Open: roll back to an earlier version, scheduled publishing"
+        ]
+      }
     ]
   }
 ]

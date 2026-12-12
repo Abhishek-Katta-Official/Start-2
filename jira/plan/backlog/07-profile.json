@@ -2,48 +2,1870 @@
   {
     "epic": "EPIC-11",
     "stories": [
-      {"id":"PRF-01","title":"Create Profile aggregate and lifecycle","area":"backend","priority":"P0","points":8,"status":"Done","story":"As the platform, I want one stable Profile per member with a number, owner, status, version and metrics, so that every brick reads the same matrimonial record.","acceptance":[["a member creates a profile","it is saved","it is Draft at version 1 with a PRF- number (PF-001)"],["a profile already exists","a second create is sent","it is refused with 409 profile.already_exists (PF-002)"]],"tasks":[{"title":"ProfileNumber from the profile.ProfileNumbers sequence, ProfileFor, ManagedBy, VersionNumber, CompletionPercent, QualityScore","status":"Done"},{"title":"Statuses Unpublished and Archived; row-version concurrency and If-Match version check","status":"Done"},{"title":"Migration ProfileBrickSpecification with backfill of numbers for existing profiles","status":"Done"},{"title":"POST /api/profiles/me and /members/{id} create endpoints","status":"Done"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 A, 4.1"],"progress":["Done: MemberProfile extended, PRF-000001.. backfilled."]},
-      {"id":"PRF-02","title":"Create Personal Details management","area":"fullstack","priority":"P0","points":5,"status":"Done","story":"As a member, I want to record my personal biodata with server validation, so that my profile is accurate.","acceptance":[["a member enters a future date of birth","they save","the server rejects it with field code basic.dateOfBirth (PF-006)"],["marital status is Never married","children are entered","the save is refused"]],"tasks":[{"title":"Middle name, display name, number of children, children living with, physical status, headline","status":"Done"},{"title":"Past-date and conditional children validation in PersonalDetailRules","status":"Done"},{"title":"Wizard Basic and Personal steps show children only for divorced, widowed or separated","status":"Done"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 B"],"progress":["Done."]},
-      {"id":"PRF-03","title":"Create Family Details management","area":"fullstack","priority":"P1","points":5,"status":"In Progress","story":"As a member, I want to describe my family background, so that families can judge compatibility.","acceptance":[["married brothers exceed brothers","the family section is saved","it is refused"],["brothers and sisters are entered","the section is saved","the sibling count is their sum"]],"tasks":[{"title":"Family status, brothers, sisters, married counts, family income, native place, description","status":"Done"},{"title":"FamilyDetailRules count validation","status":"Done"},{"title":"ProfileFamilyMember records with per-person visibility","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 C"],"progress":["Counts and background done; individual family-member records are PRF-26."]},
-      {"id":"PRF-04","title":"Create Education management","area":"fullstack","priority":"P1","points":5,"status":"Done","story":"As a member, I want to add several qualifications and mark one primary, so that my education is complete.","acceptance":[["a member adds two qualifications and marks the second primary","they save","only the second is primary"]],"tasks":[{"title":"ProfileEducation table owned by the profile; one primary rule","status":"Done"},{"title":"POST/PUT/DELETE /education endpoints with year validation","status":"Done"},{"title":"Education tab in the shared profile management panel","status":"Done"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 D"],"progress":["Done."]},
-      {"id":"PRF-05","title":"Create Career and Income management","area":"fullstack","priority":"P1","points":5,"status":"In Progress","story":"As a member, I want to record my work and income range without exposing exact figures, so that I stay private.","acceptance":[["income disclosure is Not disclosed","the career section is saved","the range and amounts are cleared"],["minimum income exceeds maximum","it is saved","it is refused"]],"tasks":[{"title":"Employment type, job title, industry, work city and country","status":"Done"},{"title":"Income disclosure, ISO currency, minimum and maximum with IncomeRules","status":"Done"},{"title":"Employer and exact income never in the public projection","status":"Done"},{"title":"Multiple career records","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 E"],"progress":["Single career record done; multiple records are PRF-27."]},
-      {"id":"PRF-06","title":"Create Religion and Community management","area":"fullstack","priority":"P1","points":3,"status":"Done","story":"As a member, I want to record religion and community details that stay private by default, so that sensitive data is protected.","acceptance":[["a member saves caste and gotra","another member views the profile","caste and gotra are not shown"]],"tasks":[{"title":"Sub-community, gotra, religious practice","status":"Done"},{"title":"Sensitive classification and private-by-default in the field catalogue","status":"Done"},{"title":"Dependent community lookups from master data","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 F"],"progress":["Done; lookup hierarchy is PRF-37."]},
-      {"id":"PRF-07","title":"Create Lifestyle management","area":"fullstack","priority":"P1","points":3,"status":"In Progress","story":"As a member, I want to describe my lifestyle and interests, so that matches understand me.","acceptance":[["a member saves hobbies and interests","they open the preview","both are shown"]],"tasks":[{"title":"Fitness level, hobbies, interests","status":"Done"},{"title":"Languages known as records, not comma text","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 G"],"progress":["Languages known is PRF-28."]},
-      {"id":"PRF-08","title":"Create Location management","area":"fullstack","priority":"P1","points":3,"status":"In Progress","story":"As a member, I want my current, native, birth and work locations recorded at city level, so that matches see where I am without my address.","acceptance":[["a member saves current city and native place","another member views the profile","only city and state are shown"]],"tasks":[{"title":"Current location, native place, work city, birth place","status":"Done"},{"title":"Typed ProfileLocation records with postal code and visibility","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 H"],"progress":["Typed location records are PRF-29."]},
-      {"id":"PRF-09","title":"Create Horoscope management","area":"fullstack","priority":"P2","points":3,"status":"Done","story":"As a member, I want to record optional horoscope details with their accuracy, so that matching can use them honestly.","acceptance":[["birth time accuracy is Unknown","the section is saved","birth time is cleared and the profile is marked uncertain"],["pada is 5","it is saved","it is refused"]],"tasks":[{"title":"HoroscopeDetails section: availability, birth time and accuracy, birth place, rashi, pada, manglik, notes","status":"Done"},{"title":"Wizard Horoscope step and Data Entry fields","status":"Done"},{"title":"Birth time and place private by default","status":"Done"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 I"],"progress":["Done."]},
-      {"id":"PRF-10","title":"Implement Profile Media and Document management","area":"fullstack","priority":"P0","points":13,"status":"In Progress","story":"As a member, I want to upload photos and private documents that are checked before anyone sees them, so that my profile is trusted and safe.","acceptance":[["a text file renamed .jpg is uploaded","the upload runs","it is rejected (PF-011)"],["a valid photo is uploaded","another member requests it","it is hidden until approved (PF-012, PF-013)"],["a member uploads a document","another member requests it","access is denied (PF-014)"]],"tasks":[{"title":"ProfileMedia and ProfileDocument entities through the IFileStorage socket","status":"Done"},{"title":"File signature check, size and count limits","status":"Done"},{"title":"Primary photo, visibility, reorder, delete; protected content endpoints","status":"Done"},{"title":"Moderation queues for photos and documents in the Data Entry Portal","status":"Done"},{"title":"EXIF and GPS removal, thumbnails, malware scan","status":"To Do"},{"title":"Signed short-lived URLs with Azure Blob Storage","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 J, 5.5, 7.3"],"progress":["Image processing is PRF-30; signed URLs PRF-31."]},
-      {"id":"PRF-11","title":"Implement Profile Versioning and History","area":"backend","priority":"P1","points":5,"status":"In Progress","story":"As a member, I want every accepted change kept as a version I can restore, so that nothing is lost.","acceptance":[["a member restores an older version","the restore runs","a new version is created from it (PF-023)"]],"tasks":[{"title":"ProfileVersion snapshots for every accepted update","status":"Done"},{"title":"List and restore endpoints; restore checks locked fields","status":"Done"},{"title":"Versions tab in the shared panel","status":"Done"},{"title":"Serve the published snapshot while a draft edit is pending","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 A.2"],"progress":["Published-snapshot separation is PRF-32."]},
-      {"id":"PRF-12","title":"Implement Profile Completion Engine","area":"backend","priority":"P1","points":5,"status":"In Progress","story":"As a member, I want completion weighted by section and driven by required fields, so that it reflects what matters.","acceptance":[["only Basic is complete","completion is calculated","it is 15 percent"],["optional fields are empty","a section is calculated","they do not lower it"]],"tasks":[{"title":"Section weights and required-field completion in ProfileCompletion","status":"Done"},{"title":"Completion stored on the profile and backfilled by a startup job","status":"Done"},{"title":"Tenant-configurable section weights","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.4"],"progress":["Configurable weights are PRF-33."]},
-      {"id":"PRF-13","title":"Implement Profile Quality and Validation Rules","area":"backend","priority":"P2","points":3,"status":"Done","story":"As a bureau, I want a quality score from data validity and trust signals, never from personal attributes, so that profiles improve fairly.","acceptance":[["an approved photo is added","quality is calculated","it rises by 20"]],"tasks":[{"title":"ProfileQuality and ProfileConsistency rules","status":"Done"},{"title":"Quality issues shown in the overview","status":"Done"},{"title":"Verification-brick trust signals","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.5"],"progress":["Done; verification signals tracked in PRF-36."]},
-      {"id":"PRF-14","title":"Implement Profile Publishing Lifecycle","area":"fullstack","priority":"P0","points":5,"status":"Done","story":"As a member, I want to submit, publish, unpublish and archive my profile, so that I control when I am discoverable.","acceptance":[["a member unpublishes","search runs","the profile is not returned (PF-010)"],["date of birth changes after publication","it is saved","the profile returns to review (PF-015)"],["a profile is archived","discovery runs","it is not eligible (PF-026)"]],"tasks":[{"title":"Submit, approve, reject, publish again, unpublish, archive, restore","status":"Done"},{"title":"High-impact change sends a published profile back to review","status":"Done"},{"title":"Approval required per tenant setting","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.3"],"progress":["Done; per-tenant approval policy is PRF-33."]},
-      {"id":"PRF-15","title":"Implement Profile Preview and Visibility Projection","area":"fullstack","priority":"P0","points":5,"status":"In Progress","story":"As a member, I want other members to see only what is allowed, so that private details stay private.","acceptance":[["another member views a profile","the view loads","date of birth, employer, caste and exact income are absent (PF-022)"]],"tasks":[{"title":"GET /api/profiles/{id}/view and /me/preview built from effective configuration","status":"Done"},{"title":"Staff with PROFILE.FIELD.SENSITIVE.VIEW see private fields","status":"Done"},{"title":"ProfileViewCard and the Public Portal profile view screen","status":"Done"},{"title":"Matches-only and on-request photo visibility","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.7, 7.5"],"progress":["Matches and on-request visibility are PRF-35."]},
-      {"id":"PRF-16","title":"Implement Profile Field Configuration","area":"backend","priority":"P1","points":8,"status":"Done","story":"As a platform admin, I want a catalogue of profile fields with guardrails, so that configuration never breaks security or storage.","acceptance":[["a tenant renames height","the effective configuration is read","the tenant label is used (PF-017)"],["configuration hides a field","the profile is saved","the stored value is kept (PF-019)"]],"tasks":[{"title":"ProfileFieldCatalogue with kinds, sensitivity, protection and platform limits","status":"Done"},{"title":"Server validation of editability, ranges, lengths and patterns with field codes","status":"Done"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 K, 6"],"progress":["Done."]},
-      {"id":"PRF-17","title":"Implement Tenant and Branch Configuration Overrides","area":"backend","priority":"P1","points":5,"status":"Done","story":"As a bureau admin, I want to override labels and rules for my bureau or branch within platform guardrails, so that the form fits our process.","acceptance":[["a branch makes date of birth public","it is saved","it is rejected (PF-018)"]],"tasks":[{"title":"ProfileFieldSetting overrides per platform, tenant and branch","status":"Done"},{"title":"Guardrails: protected, private, read-only and required can only tighten","status":"Done"},{"title":"Configuration versioning, effective dates and publish","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 6.4, 6.5"],"progress":["Versioning is PRF-34."]},
-      {"id":"PRF-18","title":"Implement Custom Profile Fields","area":"fullstack","priority":"P2","points":8,"status":"To Do","story":"As a bureau, I want tenant-defined custom fields validated against their definition, so that we can capture extra details without schema changes.","acceptance":[["a tenant defines a custom field","a member saves a value","it is validated and stored as JSON"]],"tasks":[{"title":"ProfileCustomFieldValue entity and definitions","status":"To Do"},{"title":"Custom fields in forms and projection","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 K.17"]},
-      {"id":"PRF-19","title":"Implement Profile Permissions and Audit","area":"backend","priority":"P0","points":5,"status":"Done","story":"As the platform, I want every profile action authorised by PROFILE permissions and scope, so that staff only reach members they serve.","acceptance":[["a member opens another member's workspace","the request runs","it is denied (PF-003)"],["branch staff open a member outside their bureau","the request runs","it is denied (PF-025)"]],"tasks":[{"title":"22 PROFILE.* permissions seeded and granted to roles","status":"Done"},{"title":"Permission-or-member-access policy now checks the staff scope","status":"Done"},{"title":"Field changes recorded by the history interceptor","status":"Done"},{"title":"Logging of sensitive-field reads","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 8"],"progress":["Sensitive-read logging is PRF-38."]},
-      {"id":"PRF-20","title":"Integrate Profile Events with Search and Matching","area":"backend","priority":"P1","points":5,"status":"In Progress","story":"As the platform, I want profile changes published reliably, so that search and matching stay current.","acceptance":[["a profile section changes","the save commits","a ProfileSectionUpdated outbox event is written and dispatched (PF-021)"]],"tasks":[{"title":"ProfileOutboxMessages with dispatcher and hourly sweep","status":"Done"},{"title":"IProfileEventSubscriber contract; notification subscriber","status":"Done"},{"title":"Search and Matching subscribers","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.8"],"progress":["Subscribers in other bricks are PRF-36."]},
-      {"id":"PRF-21","title":"Implement Member Profile Frontend","area":"frontend","priority":"P0","points":8,"status":"Done","story":"As a member, I want to manage every part of my profile in the Public Portal, so that I can keep it complete.","acceptance":[["a member opens My Profile","the page loads","they see completion by section, quality, versions, photos, documents and preview"]],"tasks":[{"title":"Nine-step wizard with the new fields and a Horoscope step","status":"Done"},{"title":"Shared ProfileManagementPanel in @matrimony/ui","status":"Done"},{"title":"Configuration-driven labels and required markers in the wizard","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.2-5.5"],"progress":["Configuration-driven wizard is PRF-39."]},
-      {"id":"PRF-22","title":"Implement Matchmaker Profile Management","area":"frontend","priority":"P1","points":5,"status":"Done","story":"As a matchmaker, I want to edit assigned members' profiles and manage their photos and versions, so that I can serve them.","acceptance":[["a matchmaker opens a member","they choose Photos, versions & status","they can upload, restore and submit for review"]],"tasks":[{"title":"All new fields in the Data Entry editor","status":"Done"},{"title":"Profile management tab with lifecycle, education, photos, documents, versions and preview","status":"Done"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.6"],"progress":["Done."]},
-      {"id":"PRF-23","title":"Implement Admin Profile Review","area":"frontend","priority":"P1","points":5,"status":"Done","story":"As verification staff, I want queues for profiles, photos and documents, so that I can approve or reject with reasons.","acceptance":[["a photo is pending","staff approve it","it becomes visible under its visibility"]],"tasks":[{"title":"Photos and Documents tabs on the Verification screen","status":"Done"},{"title":"Reject with a reason the member sees","status":"Done"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.6"],"progress":["Done."]},
-      {"id":"PRF-24","title":"Implement Profile Configuration UI","area":"frontend","priority":"P2","points":5,"status":"In Progress","story":"As a platform admin, I want to configure profile fields per level, so that bureaus get the form they need.","acceptance":[["an admin picks a branch and a field","they save an override","the effective table shows it with the inherited label"]],"tasks":[{"title":"Metadata Portal Profile fields screen with scope, section and override form","status":"Done"},{"title":"Reset to inherited","status":"Done"},{"title":"Member form preview and configuration publish","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 6.6"],"progress":["Preview and publish are PRF-34."]},
-      {"id":"PRF-25","title":"Implement Profile Integration and Security Tests","area":"qa","priority":"P0","points":5,"status":"In Progress","story":"As the team, I want automated tests for profile rules and APIs, so that regressions are caught.","acceptance":[["the test suite runs","it finishes","the Brick 03 acceptance scenarios pass"]],"tasks":[{"title":"46 domain unit tests in tests/Matrimony.Profile.Tests","status":"Done"},{"title":"42-step API smoke run covering PF-001 to PF-026","status":"Done"},{"title":"Automated API integration tests in CI","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 10, 13"],"progress":["CI integration tests are PRF-38."]},
-      {"id":"PRF-26","title":"Record individual family members","area":"fullstack","priority":"P2","points":5,"status":"To Do","story":"As a member, I want to list family members with their own visibility, so that families see who they will meet.","acceptance":[["a member adds a brother with visibility Matchmaker only","another member views the profile","the brother is not shown"]],"tasks":[{"title":"ProfileFamilyMember entity and endpoints","status":"To Do"},{"title":"Family members editor and projection","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 C.5"]},
-      {"id":"PRF-27","title":"Record multiple career records","area":"fullstack","priority":"P2","points":3,"status":"To Do","story":"As a member, I want several jobs listed with one primary, so that my career history is clear.","acceptance":[["two career records exist","one is marked primary","cards show the primary occupation"]],"tasks":[{"title":"ProfileCareer collection with primary rule","status":"To Do"},{"title":"Career records editor","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 E.7"]},
-      {"id":"PRF-28","title":"Record languages known and hobbies from master data","area":"fullstack","priority":"P2","points":3,"status":"To Do","story":"As a member, I want to pick languages and hobbies from lists, so that they can be searched.","acceptance":[["a member picks Telugu and English","they save","both are stored as separate records"]],"tasks":[{"title":"Language and hobby association tables","status":"To Do"},{"title":"Master data lists in the Metadata Portal","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 G"]},
-      {"id":"PRF-29","title":"Record typed locations with visibility","area":"fullstack","priority":"P2","points":3,"status":"To Do","story":"As a member, I want current, native, birth and work locations with their own visibility, so that I control what is shown.","acceptance":[["the native location is private","another member views the profile","it is hidden"]],"tasks":[{"title":"ProfileLocation records with type, postal code and visibility","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 H"]},
-      {"id":"PRF-30","title":"Process uploaded images safely","area":"backend","priority":"P1","points":5,"status":"To Do","story":"As the platform, I want GPS metadata removed, thumbnails generated and files scanned, so that photos are safe to show.","acceptance":[["a photo with GPS EXIF is uploaded","processing finishes","the stored image has no location metadata"]],"tasks":[{"title":"Image processing socket and adapter (EXIF strip, resize, thumbnail)","status":"To Do"},{"title":"Malware scanning socket","status":"To Do"},{"title":"Background job for processing","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.5"]},
-      {"id":"PRF-31","title":"Serve media through signed short-lived URLs","area":"backend","priority":"P1","points":3,"status":"To Do","story":"As the platform, I want private files served through expiring links, so that storage credentials and permanent URLs never leak.","acceptance":[["a viewer opens a photo","the link is issued","it expires after a few minutes"]],"tasks":[{"title":"Azure Blob adapter for IFileStorage with SAS read URLs","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 7.3, 9.1"]},
-      {"id":"PRF-32","title":"Keep the published snapshot while a draft is edited","area":"backend","priority":"P2","points":5,"status":"To Do","story":"As a member, I want my published profile to stay as approved while I edit a draft, so that discovery is never half-edited.","acceptance":[["a published profile is edited","another member views it","they see the published version until the change is approved"]],"tasks":[{"title":"Projection and search read from the published version snapshot","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 A.2"]},
-      {"id":"PRF-33","title":"Configure completion weights and approval policy per tenant","area":"fullstack","priority":"P2","points":3,"status":"To Do","story":"As a bureau admin, I want to set section weights and whether publication needs approval, so that the rules match our service.","acceptance":[["a tenant disables approval","a member submits","the profile is published when hard checks pass"]],"tasks":[{"title":"Section weight settings with platform guardrails","status":"To Do"},{"title":"Approval-required policy per tenant","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.3, 4.4"]},
-      {"id":"PRF-34","title":"Version and publish profile configuration","area":"fullstack","priority":"P2","points":5,"status":"To Do","story":"As a platform admin, I want configuration drafts, effective dates and a member form preview, so that changes are reviewed before they apply.","acceptance":[["an admin publishes a configuration version","members open the form","the new labels apply from the effective date"]],"tasks":[{"title":"ProfileConfigurationVersion with effective dates","status":"To Do"},{"title":"Member form preview in the Metadata Portal","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 6.5, 6.6"]},
-      {"id":"PRF-35","title":"Apply matches-only and on-request visibility","area":"fullstack","priority":"P1","points":5,"status":"To Do","story":"As a member, I want photos and fields shown only to matches or on request, so that I share step by step.","acceptance":[["a photo is Matches only","a member without an accepted interest views","the photo is hidden"]],"tasks":[{"title":"Visibility check through Interest and Privacy & Safety contracts","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 J.13, 4.7"]},
-      {"id":"PRF-36","title":"Consume profile events in Search, Matching and Verification","area":"backend","priority":"P1","points":5,"status":"To Do","story":"As the platform, I want other bricks to react to profile events and send trust signals back, so that indexes and scores stay correct.","acceptance":[["a profile is unpublished","the event is dispatched","Matching drops it from recommendations immediately"]],"tasks":[{"title":"Matching and Search IProfileEventSubscriber implementations","status":"To Do"},{"title":"Verification signals in the quality score","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.7, 4.8"]},
-      {"id":"PRF-37","title":"Use master-data lookups for profile choices","area":"fullstack","priority":"P2","points":5,"status":"To Do","story":"As a platform admin, I want profile choices to come from managed lookups, so that values are consistent.","acceptance":[["a religion is selected","communities load","only that religion's communities are offered"]],"tasks":[{"title":"Lookup tables and IDs for marital status, education level, religion hierarchy and locations","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2"]},
-      {"id":"PRF-38","title":"Automate API integration tests and sensitive-read logging","area":"qa","priority":"P1","points":5,"status":"To Do","story":"As the team, I want the profile smoke scenarios in CI and sensitive reads logged, so that security stays verified.","acceptance":[["CI runs","the integration suite finishes","PF-001 to PF-026 are checked against a test database"]],"tasks":[{"title":"WebApplicationFactory test project","status":"To Do"},{"title":"Access log for sensitive profile fields","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 9.1, 10"]},
-      {"id":"PRF-39","title":"Drive member forms from the effective configuration","area":"frontend","priority":"P2","points":3,"status":"To Do","story":"As a member, I want the wizard to show my bureau's labels, hidden fields and required markers, so that it matches the server rules.","acceptance":[["a tenant renames height","a member opens the wizard","the field shows the tenant label"]],"tasks":[{"title":"Wizard and Data Entry editor read /profiles/me/configuration","status":"To Do"}],"design":["Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.4, 6"]},
-      {"id":"PRF-40","cycle":"CY1-1","title":"Reveal Matches photos to connected members","area":"backend","priority":"P0","points":3,"status":"To Do","story":"As a member who set a photo to Matches, I want only the members I am connected with to see it, so that my photos follow the relationship instead of being hidden from everyone (today a Matches photo is shown to nobody but me, my delegates and staff).","acceptance":[["a published profile has an approved photo with visibility Matches and the viewer has an active Interest connection with the owner","the viewer opens /api/profiles/{id}/view or streams /api/profiles/photos/{mediaId}/content","the photo is listed and streamed"],["the same photo and a viewer with no connection","the viewer opens the profile or requests the content URL directly","the photo is not listed, the view reports it as hidden after connection, and the content URL returns 404 profile.media_not_found"],["a connection is closed or turned to Blocked","the former connection opens the profile again","the Matches photo is hidden again on the next request (the connection is read live, nothing is cached)"],["the owner blocked the viewer","the viewer requests a Matches photo","it returns 404 profile.media_not_found, because the privacy decision profile.view is denied first"]],"rules":[{"code":"profile.photo_matches_connected","text":"A Matches photo is visible to a member only while IInterestConnectionReader.AreConnectedAsync(owner, viewer) is true and the PrivacySafety profile.view decision allows the viewer."},{"code":"profile.photo_same_rule_everywhere","text":"The profile view projection, the photo list and the /content stream use one rule (ProfilePhotoVisibilityRules in Domain/Rules); no endpoint decides visibility on its own."},{"code":"profile.photo_private_never_shared","text":"Private photos are never shown to other members, whatever the relationship; owner, delegates with Profile access and staff with PROFILE.MEDIA.VIEW in scope keep full access."},{"code":"profile.photo_approved_only","text":"Only approved photos of a discoverable profile can be revealed; pending and rejected photos never are."}],"permissions":["Viewer: SignedIn member; no new permission.","Owner, delegates (MemberAccessArea.Profile) and staff with PROFILE.MEDIA.VIEW inside their tenant/branch scope keep full access (unchanged).","Tenant and branch scope: unchanged; members of different tenants can see each other only through an Interest connection."],"privacy":["The view never says why a photo is hidden beyond \"visible after you connect\"; it never reveals a block.","Hidden photos are counted (hiddenPhotoCount) but never described (no thumbnail, no blurred image URL).","Follow-up (not cycle 1): PrivacySafety PhotoVisibility also applies inside Profile."],"events":["None new. Consumes the live connection state through IInterestConnectionReader (no subscriber needed)."],"errors":["profile.media_not_found (404): the viewer may not see that photo (same response as a missing photo)."],"contracts":[{"name":"IInterestConnectionReader","file":"src/BuildingBlocks/Matrimony.SharedKernel/Interests/IInterestConnectionReader.cs","implementedBy":"07 Interest (existing)","usedBy":"03 Profile (new consumer)","change":"none"}],"migrations":["None."],"tasks":[{"title":"ProfilePhotoVisibilityRules (Domain/Rules) with a PhotoViewerRelation value (Stranger, Connected, ApprovedRequest)","status":"To Do"},{"title":"PhotoViewerRelationReader helper: IInterestConnectionReader plus PhotoAccessRequest lookup","status":"To Do"},{"title":"Use the rule in ProfilePhotoFilter.ForViewer and ProfileAccessResolver.IsVisibleToViewerAsync","status":"To Do"},{"title":"Unit tests in tests/Matrimony.Profile.Tests","status":"To Do"}],"design":["docs/market/gaps.md section 6, CY1-1","docs/process/cycles/cycle-1.md"],"layers":{"ux":["Flow: a member opens a profile; Matches photos appear only once the two are connected.","States: loading skeleton for the photo strip; empty \"No photos shared yet\"; hidden \"Photos visible after you connect\" with the count; error \"Photos could not load\" with Retry.","Copy never mentions blocks. Accessibility: the hidden-photos notice is a text element read by screen readers, not an image.","Mobile: the photo strip scrolls horizontally; tablet and laptop: a grid of up to 4 a row (ResponsiveGrid)."],"ui":["ProfileViewCard photo section in @matrimony/ui uses Notice for the hidden state; tokens colors.textMuted, radius.md, spacing from @matrimony/config.","No new Figma screen (state added to the existing Profile view screen in design/tokens/screens.json by PRF-42)."],"frontend":["No new route: apps/public-portal/src/app/profile-view/* reads hiddenPhotoCount and photoAccess from profilesApi.view (existing query key).","Type ProfileViewResponse gains photoAccess and hiddenPhotoCount (packages/api-client types)."],"backend":["ProfilePhotoVisibilityRules (Domain/Rules) with PhotoViewerRelation; PhotoViewerRelationReader (Helpers) reads IInterestConnectionReader.","ProfilePhotoFilter.ForViewer and ProfileAccessResolver.IsVisibleToViewerAsync call the rule; GET /api/profiles/{id}/view and GET /api/profiles/photos/{mediaId}/content share it.","ProfileViewMapper adds photoAccess and hiddenPhotoCount. Errors: profile.media_not_found (404)."],"database":["No change. Reads ProfileMedia.Visibility (existing)."],"docker":["No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."],"deployment":["Config: none. Secrets: none. Feature flag: none (it is a defect fix). Migration order: none. Rollback: redeploy the previous API build; no data to undo."],"publish":["Release note: \"Photos you share with Matches are now shown to the members you are connected with.\". Backend only; nothing to publish to the stores."],"traffic":["New or changed routes: none new (behaviour of /api/profiles/{id}/view and /photos/{mediaId}/content changes). They sit under the existing /api prefix, so no new ingress or gateway rule is needed. CORS: unchanged (Cors:PortalOrigins). Caching: responses are per-user and must send Cache-Control: no-store (the default for authenticated API responses). Photo content may keep its current private caching; it must never be cached by a shared proxy."],"resources":["One extra AreConnectedAsync query per profile view with Matches photos (indexed lookup). No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."]},"tests":{"unit":["ProfilePhotoVisibilityRules: Public, Registered, Matches, OnRequest, Private x stranger, connected, approved-request, owner, delegate, staff (table test).","Pending or rejected Matches photo stays hidden for a connected viewer."],"api":["GET /api/profiles/{id}/view as a connected and a non-connected member: photo list differs.","GET /api/profiles/photos/{mediaId}/content as a non-connected member returns 404 profile.media_not_found."],"e2e":["Two demo members connect through an accepted interest; the Matches photo appears on the profile view; after one closes the connection it disappears."]}},
-      {"id":"PRF-41","cycle":"CY1-1","title":"Photo access requests for On request photos","area":"fullstack","priority":"P0","points":5,"status":"To Do","story":"As a member, I want to ask to see photos set to On request, and as the owner (or the family member managing the profile) I want to approve, decline or later revoke that request, so that photos are revealed by consent and not by payment.","acceptance":[["a published profile has at least one approved On request photo and the viewer may view the profile","the viewer posts /api/profiles/{profileId}/photo-requests","a Pending PhotoAccessRequest is created, the owner gets an in-app notice and the view shows Request pending"],["the viewer already has a Pending or Approved request for that profile","they request again","the existing request is returned (idempotent), not a duplicate"],["the owner approves the request","the requester opens the profile or the content URL","the On request photos are listed and streamed for that requester only"],["the owner revokes an approved request","the requester opens the profile again","the On request photos are hidden again and a new request is allowed only after the cooldown"],["the owner declines","the requester asks again within 30 days","profile.photo_request_cooldown is returned"],["the requester has made the daily maximum of requests (10)","they make another","profile.photo_request_limit is returned"],["the profile has no approved On request photo, or the viewer is blocked, or the profile is not discoverable","the viewer requests","the neutral profile.photo_request_unavailable is returned"],["either member blocks the other","the requester opens the profile","nothing is revealed (the profile.view decision is denied first) and the open request is revoked by the block subscriber"]],"rules":[{"code":"profile.photo_request_one_open","text":"At most one Pending or Approved request per (requester, owner); enforced by a filtered unique index and returned idempotently."},{"code":"profile.photo_request_states","text":"Pending -> Approved | Declined | Withdrawn; Approved -> Revoked. Declined, Withdrawn and Revoked are final. Rules in Domain/Rules/PhotoAccessRequestLifecycle."},{"code":"profile.photo_request_decider","text":"Only the owner, a delegate with MemberAccessArea.Profile, or staff with PROFILE.MEDIA.MODERATE in scope may approve, decline or revoke; the requester may only withdraw a Pending request."},{"code":"profile.photo_request_reveals_on_request_only","text":"An approved request reveals OnRequest photos to that requester only; it never reveals Private or Matches photos."},{"code":"profile.photo_request_cooldown","text":"After Declined or Revoked the same requester may ask again only after PhotoAccessRequestPolicy.CooldownDays (30, owner decision R-21)."},{"code":"profile.photo_request_daily_limit","text":"A requester may create at most PhotoAccessRequestPolicy.DailyLimit (10, owner decision R-21) requests per UTC day."},{"code":"profile.photo_request_privacy_first","text":"Creating and using a request needs the PrivacySafety profile.view decision (DecideOrDenyAsync, fails closed); a block revokes open requests through IPrivacySafetyEventSubscriber (MemberBlocked)."}],"permissions":["Request and withdraw: SignedIn member, or a delegate acting with MemberAccessArea.Profile through /api/profiles/members/{memberUserId}/photo-requests.","Decide (approve, decline, revoke): the owner at /api/profiles/me/photo-requests/{requestId}/approve|decline|revoke, a delegate at /api/profiles/members/{memberUserId}/photo-requests/..., or staff with PROFILE.MEDIA.MODERATE in their tenant/branch scope (StaffMemberScope).","List: /api/profiles/me/photo-requests?direction=Incoming|Outgoing&status=..."],"privacy":["The requester never learns whether a decline was a decision or a block; responses use the neutral profile.photo_request_unavailable.","Notifications and outbox payloads carry ids and status only, never photo URLs or names.","The owner sees the requester through the normal profile.view projection only.","Requests are deleted with the member on MemberDeletionRequested (existing Profile deletion flow)."],"events":["Publishes (ProfileOutboxMessages -> IProfileEventSubscriber): PhotoAccessRequested, PhotoAccessApproved, PhotoAccessDeclined, PhotoAccessRevoked, PhotoAccessWithdrawn (new ProfileEventTypes constants).","In-app notices through the existing INotificationDispatcher socket: profile.photo_request (to the owner) and profile.photo_request_approved (to the requester); no notice on decline.","Consumes: MemberBlocked (IPrivacySafetyEventSubscriber) to revoke open requests in both directions."],"errors":["profile.photo_request_unavailable (404): no On request photo, not discoverable, blocked or not allowed.","profile.photo_request_not_found (404): the request does not exist or is not the caller's.","profile.photo_request_cooldown (409): asked again too soon after a decline or revoke.","profile.photo_request_limit (429 through BusinessRuleStatusCodes): daily maximum reached.","profile.photo_request_invalid_transition (409): for example approving a declined request.","profile.forbidden (403): the caller may not decide for this owner.","profile.concurrent_change (409): the request changed since it was read (row version)."],"contracts":[{"name":"IInterestConnectionReader","file":"SharedKernel/Interests/IInterestConnectionReader.cs","implementedBy":"07 Interest (existing)","usedBy":"03 Profile","change":"none"},{"name":"IPrivacyPolicyDecider","file":"SharedKernel/Safety/IPrivacyPolicyDecider.cs","implementedBy":"17 PrivacySafety (existing)","usedBy":"03 Profile (existing consumer)","change":"none"},{"name":"IPrivacySafetyEventSubscriber","file":"SharedKernel/Safety/IPrivacySafetyEventSubscriber.cs","implementedBy":"03 Profile (new ProfilePrivacySafetySubscriber)","usedBy":"17 PrivacySafety dispatches","change":"none"},{"name":"ProfileEventTypes","file":"SharedKernel/Profiles/ProfileEventTypes.cs","implementedBy":"03 Profile","usedBy":"any subscriber","change":"add PhotoAccessRequested, PhotoAccessApproved, PhotoAccessDeclined, PhotoAccessRevoked, PhotoAccessWithdrawn"}],"migrations":["Profile: AddPhotoAccessRequests (table profile.PhotoAccessRequests: Id, OwnerUserId, ProfileId, RequesterUserId, RequestedByUserId, Status, RequestedOn, DecidedOn, DecidedByUserId, RowVersion, audit columns; filtered unique index on (OwnerUserId, RequesterUserId) where Status in (Pending, Approved); index (RequesterUserId, RequestedOn)).","No settings table: the limits are constants in Domain/Rules/PhotoAccessRequestPolicy until a Metadata Portal setting is asked for."],"tasks":[{"title":"Entity PhotoAccessRequest, enum PhotoAccessRequestStatus, PhotoAccessRequestLifecycle rules","status":"To Do"},{"title":"Configuration, repository and migration AddPhotoAccessRequests","status":"To Do"},{"title":"IPhotoAccessRequestService (request, withdraw, approve, decline, revoke, list) with PhotoAccessRequestMapper","status":"To Do"},{"title":"Controllers: PhotoAccessRequestController (/api/profiles/{profileId}/photo-requests), PhotoRequestWorkspaceControllerBase with Mine and Member mounts","status":"To Do"},{"title":"Outbox events, in-app notices, ProfilePrivacySafetySubscriber for MemberBlocked","status":"To Do"},{"title":"BusinessRuleStatusCodes entries for the new codes (shared host file, see cycle-1.md)","status":"To Do"},{"title":"api-client: profilePhotoRequestsApi, PhotoAccessRequest type, profileKeys.photoRequests","status":"To Do"},{"title":"MCP tools profile_list_photo_requests (ReadOnly) and profile_decide_photo_request","status":"To Do"}],"design":["docs/market/gaps.md section 6, CY1-1","docs/specs/03-profile.md, \"Project additions: cycle 1\""],"layers":{"ux":["Flow (requester): profile view -> Request photo -> \"Request sent\" toast -> button shows Request pending; after approval the photos appear on next open.","Flow (owner): in-app notice -> Photo requests inbox -> Approve or Decline; Approved tab offers Revoke with a confirmation (\"They will no longer see these photos\").","States: inbox loading skeleton; empty \"No photo requests\"; error with Retry; success toasts. Limits explained in plain words (\"You can ask again after 12 Jan\").","Accessibility: buttons have labels naming the person; confirmation dialogs trap focus. Mobile: one column list with full-width actions; tablet and laptop: two-column list with inline actions."],"ui":["PhotoRequestInbox and PhotoRequestRow in @matrimony/ui (props in types/), PremiumButton, StatusBadge for Pending/Approved, Notice for limits. Tokens only.","Figma: add a \"Photo requests\" screen (Public theme) to design/tokens/screens.json (main session after merge, see cycle-1.md)."],"frontend":["Routes: apps/public-portal/src/app/photo-requests.tsx; MemberWorkspace tab for delegates and the Data Entry Portal.","api-client: profilePhotoRequestsApi.request(profileId), .listMine(direction, status), .withdraw, .approve, .decline, .revoke, and member-scoped variants; query keys profileKeys.photoRequests(direction).","Hooks usePhotoRequests, usePhotoRequestActions; mapper photoRequestMapper."],"backend":["Controllers: PhotoAccessRequestController (POST /api/profiles/{profileId}/photo-requests, POST .../{requestId}/withdraw) and PhotoRequestWorkspaceControllerBase with Mine (/api/profiles/me/photo-requests) and Member (/api/profiles/members/{memberUserId}/photo-requests) mounts: GET list, POST {requestId}/approve|decline|revoke.","Service IPhotoAccessRequestService; rules PhotoAccessRequestLifecycle, PhotoAccessRequestPolicy (cooldown 30 days, 10 a day).","Events PhotoAccess* to ProfileOutboxMessages; in-app notices via INotificationDispatcher; ProfilePrivacySafetySubscriber revokes on MemberBlocked.","Permissions: SignedIn; [RequirePermissionOrMemberAccess(PROFILE.MEDIA.MODERATE, Profile)] on the member mount. MCP tools profile_list_photo_requests, profile_decide_photo_request.","Errors: profile.photo_request_unavailable 404, _not_found 404, _cooldown 409, _limit 429, _invalid_transition 409, profile.forbidden 403, profile.concurrent_change 409."],"database":["Entity PhotoAccessRequest (schema profile): Id, OwnerUserId, ProfileId, RequesterUserId, RequestedByUserId, Status (string), RequestedOn, DecidedOn, DecidedByUserId, RowVersion, audit and soft-delete columns.","Indexes: filtered unique UX_PhotoAccessRequests_OpenPair (OwnerUserId, RequesterUserId) WHERE Status IN (Pending, Approved); IX (RequesterUserId, RequestedOn) for the daily limit; IX (OwnerUserId, Status) for the inbox.","Migration AddPhotoAccessRequests. No backfill."],"docker":["No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."],"deployment":["Run the Profile migration before the new API starts (the Development host migrates on startup; production runs database.ps1 script output in the release pipeline).","Feature flag: portal-ui setting hides the Request photo button until the release is verified (Admin configuration area portal-ui).","Rollback: the table is additive; roll back the API build and leave the table (or drop it with a down migration only if no requests exist)."],"publish":["Release note: \"You can now ask to see photos that are shared on request, and approve or revoke requests for your own photos.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."],"traffic":["New or changed routes: POST /api/profiles/{profileId}/photo-requests, /api/profiles/me|members/{memberUserId}/photo-requests/*. They sit under the existing /api prefix, so no new ingress or gateway rule is needed. CORS: unchanged (Cors:PortalOrigins). Caching: responses are per-user and must send Cache-Control: no-store (the default for authenticated API responses). Rate limit: the daily limit is a business rule; add a gateway limit of about 30 POST a minute per user when the gateway exists (EPIC-20)."],"resources":["Small write load (one row per request, outbox message per change). The existing outbox dispatcher handles it. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."]},"tests":{"unit":["PhotoAccessRequestLifecycle: every allowed and refused transition.","Cooldown and daily-limit rules at the boundaries (day 29, day 30; 10th and 11th request).","An approved request reveals OnRequest but not Private or Matches photos.","Block subscriber revokes Pending and Approved requests in both directions."],"api":["POST /api/profiles/{profileId}/photo-requests twice returns the same id.","Approve as owner, then GET content as requester: 200; as a third member: 404.","Approve as a member who is neither owner nor delegate: 403 profile.forbidden.","Decline then request again: 409 profile.photo_request_cooldown."],"e2e":["Member A sets a photo to On request; member B opens A's profile, taps Request photo, sees Request pending; A approves from the photo requests inbox; B reloads and sees the photo; A revokes; B no longer sees it."]}},
-      {"id":"PRF-42","cycle":"CY1-1","title":"Photo state on the profile view and a photo requests inbox","area":"frontend","priority":"P1","points":3,"status":"To Do","portal":"public","story":"As a member, I want the profile view to tell me when photos are visible after we connect or on request, and to give me a Request photo button, and as an owner I want one inbox for photo requests, so that the reveal flow is usable.","acceptance":[["a profile view reports photoAccess AfterConnection","the card renders","\"Photos visible after you connect\" is shown with the hidden photo count and no image placeholder that leaks content"],["a profile view reports photoAccess RequestAvailable","the viewer taps Request photo","the request is created and the button changes to Request pending"],["the owner has pending requests","they open /photo-requests","each request shows the requester's profile summary with Approve and Decline; approved ones show Revoke"],["a delegate manages a member","they open the member's photo requests from MemberWorkspace","the same inbox works through the /members/{memberUserId} routes"]],"rules":[{"code":"profile.photo_state_from_server","text":"The UI shows only the photoAccess state the server returns (Visible, AfterConnection, RequestAvailable, RequestPending, RequestDeclined, None); it never computes visibility itself."}],"permissions":["Public Portal, SignedIn (RequireSession). Data Entry Portal reuses the panel through MemberWorkspace for staff with PROFILE.MEDIA.MODERATE."],"privacy":["RequestDeclined is shown to the requester as \"Not available right now\", the same text as a block."],"events":["None (UI)."],"errors":["Shows describeError text for profile.photo_request_cooldown, profile.photo_request_limit and profile.photo_request_unavailable."],"contracts":[],"migrations":["None."],"tasks":[{"title":"ProfileViewCard: photo state block and Request photo action (packages/ui)","status":"To Do"},{"title":"PhotoRequestInbox component in @matrimony/ui, used by Public Portal /photo-requests and MemberWorkspace","status":"To Do"},{"title":"Link from ProfileManagementPanel photos section (not from profile.tsx, which PS-15 edits)","status":"To Do"}],"design":["design/tokens/screens.json: add a Photo requests screen (Public theme)"],"layers":{"ux":["States on the profile view: Visible (photos), AfterConnection (\"Photos visible after you connect\"), RequestAvailable (Request photo button), RequestPending (disabled \"Request pending\"), RequestDeclined (\"Not available right now\"), None (no photos).","Loading shows a skeleton strip; errors show Retry. Copy is kind and neutral; a decline and a block read the same.","Accessibility: state text has a live region so the change after tapping is announced. Mobile: sticky action under the photo strip; tablet and laptop: action beside the strip."],"ui":["ProfileViewCard photo state block (Notice, PremiumButton) and PhotoRequestInbox reused in MemberWorkspace; tokens only, no raw colors.","Figma: update the Profile view screen with the five states and add Photo requests (screens.json, main session)."],"frontend":["Mapper photoAccessMapper (state -> label and action) under packages/ui mappers; hook useRequestPhoto wraps profilePhotoRequestsApi.request and invalidates the profile view query.","Link to /photo-requests from ProfileManagementPanel photos section."],"backend":["None beyond PRF-40 and PRF-41."],"database":["No change."],"docker":["No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."],"deployment":["Ships with PRF-41 behind the same portal-ui flag. Rollback: hide with the flag or redeploy the previous web build."],"publish":["Release note: \"Profiles now tell you when photos are visible after you connect, and let you request photos.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."],"traffic":["No new routes. One extra query invalidation per request. CORS and caching unchanged."],"resources":["No server resources. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."]},"tests":{"unit":["photoAccessMapper maps every state to a label and an action."],"api":["Covered by PRF-41."],"e2e":["Same journey as PRF-41, driven through the UI with captions."]}}
+      {
+        "id": "PRF-01",
+        "title": "Create Profile aggregate and lifecycle",
+        "area": "backend",
+        "priority": "P0",
+        "points": 8,
+        "status": "Done",
+        "story": "As the platform, I want one stable Profile per member with a number, owner, status, version and metrics, so that every brick reads the same matrimonial record.",
+        "acceptance": [
+          [
+            "a member creates a profile",
+            "it is saved",
+            "it is Draft at version 1 with a PRF- number (PF-001)"
+          ],
+          [
+            "a profile already exists",
+            "a second create is sent",
+            "it is refused with 409 profile.already_exists (PF-002)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileNumber from the profile.ProfileNumbers sequence, ProfileFor, ManagedBy, VersionNumber, CompletionPercent, QualityScore",
+            "status": "Done"
+          },
+          {
+            "title": "Statuses Unpublished and Archived; row-version concurrency and If-Match version check",
+            "status": "Done"
+          },
+          {
+            "title": "Migration ProfileBrickSpecification with backfill of numbers for existing profiles",
+            "status": "Done"
+          },
+          {
+            "title": "POST /api/profiles/me and /members/{id} create endpoints",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 A, 4.1"
+        ],
+        "progress": [
+          "Done: MemberProfile extended, PRF-000001.. backfilled."
+        ]
+      },
+      {
+        "id": "PRF-02",
+        "title": "Create Personal Details management",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want to record my personal biodata with server validation, so that my profile is accurate.",
+        "acceptance": [
+          [
+            "a member enters a future date of birth",
+            "they save",
+            "the server rejects it with field code basic.dateOfBirth (PF-006)"
+          ],
+          [
+            "marital status is Never married",
+            "children are entered",
+            "the save is refused"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Middle name, display name, number of children, children living with, physical status, headline",
+            "status": "Done"
+          },
+          {
+            "title": "Past-date and conditional children validation in PersonalDetailRules",
+            "status": "Done"
+          },
+          {
+            "title": "Wizard Basic and Personal steps show children only for divorced, widowed or separated",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 B"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "PRF-03",
+        "title": "Create Family Details management",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a member, I want to describe my family background, so that families can judge compatibility.",
+        "acceptance": [
+          [
+            "married brothers exceed brothers",
+            "the family section is saved",
+            "it is refused"
+          ],
+          [
+            "brothers and sisters are entered",
+            "the section is saved",
+            "the sibling count is their sum"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Family status, brothers, sisters, married counts, family income, native place, description",
+            "status": "Done"
+          },
+          {
+            "title": "FamilyDetailRules count validation",
+            "status": "Done"
+          },
+          {
+            "title": "ProfileFamilyMember records with per-person visibility",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 C"
+        ],
+        "progress": [
+          "Counts and background done; individual family-member records are PRF-26."
+        ]
+      },
+      {
+        "id": "PRF-04",
+        "title": "Create Education management",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want to add several qualifications and mark one primary, so that my education is complete.",
+        "acceptance": [
+          [
+            "a member adds two qualifications and marks the second primary",
+            "they save",
+            "only the second is primary"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileEducation table owned by the profile; one primary rule",
+            "status": "Done"
+          },
+          {
+            "title": "POST/PUT/DELETE /education endpoints with year validation",
+            "status": "Done"
+          },
+          {
+            "title": "Education tab in the shared profile management panel",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 D"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "PRF-05",
+        "title": "Create Career and Income management",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a member, I want to record my work and income range without exposing exact figures, so that I stay private.",
+        "acceptance": [
+          [
+            "income disclosure is Not disclosed",
+            "the career section is saved",
+            "the range and amounts are cleared"
+          ],
+          [
+            "minimum income exceeds maximum",
+            "it is saved",
+            "it is refused"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Employment type, job title, industry, work city and country",
+            "status": "Done"
+          },
+          {
+            "title": "Income disclosure, ISO currency, minimum and maximum with IncomeRules",
+            "status": "Done"
+          },
+          {
+            "title": "Employer and exact income never in the public projection",
+            "status": "Done"
+          },
+          {
+            "title": "Multiple career records",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 E"
+        ],
+        "progress": [
+          "Single career record done; multiple records are PRF-27."
+        ]
+      },
+      {
+        "id": "PRF-06",
+        "title": "Create Religion and Community management",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want to record religion and community details that stay private by default, so that sensitive data is protected.",
+        "acceptance": [
+          [
+            "a member saves caste and gotra",
+            "another member views the profile",
+            "caste and gotra are not shown"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Sub-community, gotra, religious practice",
+            "status": "Done"
+          },
+          {
+            "title": "Sensitive classification and private-by-default in the field catalogue",
+            "status": "Done"
+          },
+          {
+            "title": "Dependent community lookups from master data",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 F"
+        ],
+        "progress": [
+          "Done; lookup hierarchy is PRF-37."
+        ]
+      },
+      {
+        "id": "PRF-07",
+        "title": "Create Lifestyle management",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "In Progress",
+        "story": "As a member, I want to describe my lifestyle and interests, so that matches understand me.",
+        "acceptance": [
+          [
+            "a member saves hobbies and interests",
+            "they open the preview",
+            "both are shown"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Fitness level, hobbies, interests",
+            "status": "Done"
+          },
+          {
+            "title": "Languages known as records, not comma text",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 G"
+        ],
+        "progress": [
+          "Languages known is PRF-28."
+        ]
+      },
+      {
+        "id": "PRF-08",
+        "title": "Create Location management",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "In Progress",
+        "story": "As a member, I want my current, native, birth and work locations recorded at city level, so that matches see where I am without my address.",
+        "acceptance": [
+          [
+            "a member saves current city and native place",
+            "another member views the profile",
+            "only city and state are shown"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Current location, native place, work city, birth place",
+            "status": "Done"
+          },
+          {
+            "title": "Typed ProfileLocation records with postal code and visibility",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 H"
+        ],
+        "progress": [
+          "Typed location records are PRF-29."
+        ]
+      },
+      {
+        "id": "PRF-09",
+        "title": "Create Horoscope management",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want to record optional horoscope details with their accuracy, so that matching can use them honestly.",
+        "acceptance": [
+          [
+            "birth time accuracy is Unknown",
+            "the section is saved",
+            "birth time is cleared and the profile is marked uncertain"
+          ],
+          [
+            "pada is 5",
+            "it is saved",
+            "it is refused"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "HoroscopeDetails section: availability, birth time and accuracy, birth place, rashi, pada, manglik, notes",
+            "status": "Done"
+          },
+          {
+            "title": "Wizard Horoscope step and Data Entry fields",
+            "status": "Done"
+          },
+          {
+            "title": "Birth time and place private by default",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 I"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "PRF-10",
+        "title": "Implement Profile Media and Document management",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 13,
+        "status": "In Progress",
+        "story": "As a member, I want to upload photos and private documents that are checked before anyone sees them, so that my profile is trusted and safe.",
+        "acceptance": [
+          [
+            "a text file renamed .jpg is uploaded",
+            "the upload runs",
+            "it is rejected (PF-011)"
+          ],
+          [
+            "a valid photo is uploaded",
+            "another member requests it",
+            "it is hidden until approved (PF-012, PF-013)"
+          ],
+          [
+            "a member uploads a document",
+            "another member requests it",
+            "access is denied (PF-014)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileMedia and ProfileDocument entities through the IFileStorage socket",
+            "status": "Done"
+          },
+          {
+            "title": "File signature check, size and count limits",
+            "status": "Done"
+          },
+          {
+            "title": "Primary photo, visibility, reorder, delete; protected content endpoints",
+            "status": "Done"
+          },
+          {
+            "title": "Moderation queues for photos and documents in the Data Entry Portal",
+            "status": "Done"
+          },
+          {
+            "title": "EXIF and GPS removal, thumbnails, malware scan",
+            "status": "To Do"
+          },
+          {
+            "title": "Signed short-lived URLs with Azure Blob Storage",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 J, 5.5, 7.3"
+        ],
+        "progress": [
+          "Image processing is PRF-30; signed URLs PRF-31."
+        ]
+      },
+      {
+        "id": "PRF-11",
+        "title": "Implement Profile Versioning and History",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a member, I want every accepted change kept as a version I can restore, so that nothing is lost.",
+        "acceptance": [
+          [
+            "a member restores an older version",
+            "the restore runs",
+            "a new version is created from it (PF-023)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileVersion snapshots for every accepted update",
+            "status": "Done"
+          },
+          {
+            "title": "List and restore endpoints; restore checks locked fields",
+            "status": "Done"
+          },
+          {
+            "title": "Versions tab in the shared panel",
+            "status": "Done"
+          },
+          {
+            "title": "Serve the published snapshot while a draft edit is pending",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 A.2"
+        ],
+        "progress": [
+          "Published-snapshot separation is PRF-32."
+        ]
+      },
+      {
+        "id": "PRF-12",
+        "title": "Implement Profile Completion Engine",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a member, I want completion weighted by section and driven by required fields, so that it reflects what matters.",
+        "acceptance": [
+          [
+            "only Basic is complete",
+            "completion is calculated",
+            "it is 15 percent"
+          ],
+          [
+            "optional fields are empty",
+            "a section is calculated",
+            "they do not lower it"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Section weights and required-field completion in ProfileCompletion",
+            "status": "Done"
+          },
+          {
+            "title": "Completion stored on the profile and backfilled by a startup job",
+            "status": "Done"
+          },
+          {
+            "title": "Tenant-configurable section weights",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.4"
+        ],
+        "progress": [
+          "Configurable weights are PRF-33."
+        ]
+      },
+      {
+        "id": "PRF-13",
+        "title": "Implement Profile Quality and Validation Rules",
+        "area": "backend",
+        "priority": "P2",
+        "points": 3,
+        "status": "Done",
+        "story": "As a bureau, I want a quality score from data validity and trust signals, never from personal attributes, so that profiles improve fairly.",
+        "acceptance": [
+          [
+            "an approved photo is added",
+            "quality is calculated",
+            "it rises by 20"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileQuality and ProfileConsistency rules",
+            "status": "Done"
+          },
+          {
+            "title": "Quality issues shown in the overview",
+            "status": "Done"
+          },
+          {
+            "title": "Verification-brick trust signals",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.5"
+        ],
+        "progress": [
+          "Done; verification signals tracked in PRF-36."
+        ]
+      },
+      {
+        "id": "PRF-14",
+        "title": "Implement Profile Publishing Lifecycle",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want to submit, publish, unpublish and archive my profile, so that I control when I am discoverable.",
+        "acceptance": [
+          [
+            "a member unpublishes",
+            "search runs",
+            "the profile is not returned (PF-010)"
+          ],
+          [
+            "date of birth changes after publication",
+            "it is saved",
+            "the profile returns to review (PF-015)"
+          ],
+          [
+            "a profile is archived",
+            "discovery runs",
+            "it is not eligible (PF-026)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Submit, approve, reject, publish again, unpublish, archive, restore",
+            "status": "Done"
+          },
+          {
+            "title": "High-impact change sends a published profile back to review",
+            "status": "Done"
+          },
+          {
+            "title": "Approval required per tenant setting",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.3"
+        ],
+        "progress": [
+          "Done; per-tenant approval policy is PRF-33."
+        ]
+      },
+      {
+        "id": "PRF-15",
+        "title": "Implement Profile Preview and Visibility Projection",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a member, I want other members to see only what is allowed, so that private details stay private.",
+        "acceptance": [
+          [
+            "another member views a profile",
+            "the view loads",
+            "date of birth, employer, caste and exact income are absent (PF-022)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "GET /api/profiles/{id}/view and /me/preview built from effective configuration",
+            "status": "Done"
+          },
+          {
+            "title": "Staff with PROFILE.FIELD.SENSITIVE.VIEW see private fields",
+            "status": "Done"
+          },
+          {
+            "title": "ProfileViewCard and the Public Portal profile view screen",
+            "status": "Done"
+          },
+          {
+            "title": "Matches-only and on-request photo visibility",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.7, 7.5"
+        ],
+        "progress": [
+          "Matches and on-request visibility are PRF-35."
+        ]
+      },
+      {
+        "id": "PRF-16",
+        "title": "Implement Profile Field Configuration",
+        "area": "backend",
+        "priority": "P1",
+        "points": 8,
+        "status": "Done",
+        "story": "As a platform admin, I want a catalogue of profile fields with guardrails, so that configuration never breaks security or storage.",
+        "acceptance": [
+          [
+            "a tenant renames height",
+            "the effective configuration is read",
+            "the tenant label is used (PF-017)"
+          ],
+          [
+            "configuration hides a field",
+            "the profile is saved",
+            "the stored value is kept (PF-019)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileFieldCatalogue with kinds, sensitivity, protection and platform limits",
+            "status": "Done"
+          },
+          {
+            "title": "Server validation of editability, ranges, lengths and patterns with field codes",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 K, 6"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "PRF-17",
+        "title": "Implement Tenant and Branch Configuration Overrides",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "Done",
+        "story": "As a bureau admin, I want to override labels and rules for my bureau or branch within platform guardrails, so that the form fits our process.",
+        "acceptance": [
+          [
+            "a branch makes date of birth public",
+            "it is saved",
+            "it is rejected (PF-018)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileFieldSetting overrides per platform, tenant and branch",
+            "status": "Done"
+          },
+          {
+            "title": "Guardrails: protected, private, read-only and required can only tighten",
+            "status": "Done"
+          },
+          {
+            "title": "Configuration versioning, effective dates and publish",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 6.4, 6.5"
+        ],
+        "progress": [
+          "Versioning is PRF-34."
+        ]
+      },
+      {
+        "id": "PRF-18",
+        "title": "Implement Custom Profile Fields",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 8,
+        "status": "To Do",
+        "story": "As a bureau, I want tenant-defined custom fields validated against their definition, so that we can capture extra details without schema changes.",
+        "acceptance": [
+          [
+            "a tenant defines a custom field",
+            "a member saves a value",
+            "it is validated and stored as JSON"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileCustomFieldValue entity and definitions",
+            "status": "To Do"
+          },
+          {
+            "title": "Custom fields in forms and projection",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 K.17"
+        ]
+      },
+      {
+        "id": "PRF-19",
+        "title": "Implement Profile Permissions and Audit",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As the platform, I want every profile action authorised by PROFILE permissions and scope, so that staff only reach members they serve.",
+        "acceptance": [
+          [
+            "a member opens another member's workspace",
+            "the request runs",
+            "it is denied (PF-003)"
+          ],
+          [
+            "branch staff open a member outside their bureau",
+            "the request runs",
+            "it is denied (PF-025)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "22 PROFILE.* permissions seeded and granted to roles",
+            "status": "Done"
+          },
+          {
+            "title": "Permission-or-member-access policy now checks the staff scope",
+            "status": "Done"
+          },
+          {
+            "title": "Field changes recorded by the history interceptor",
+            "status": "Done"
+          },
+          {
+            "title": "Logging of sensitive-field reads",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 8"
+        ],
+        "progress": [
+          "Sensitive-read logging is PRF-38."
+        ]
+      },
+      {
+        "id": "PRF-20",
+        "title": "Integrate Profile Events with Search and Matching",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As the platform, I want profile changes published reliably, so that search and matching stay current.",
+        "acceptance": [
+          [
+            "a profile section changes",
+            "the save commits",
+            "a ProfileSectionUpdated outbox event is written and dispatched (PF-021)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileOutboxMessages with dispatcher and hourly sweep",
+            "status": "Done"
+          },
+          {
+            "title": "IProfileEventSubscriber contract; notification subscriber",
+            "status": "Done"
+          },
+          {
+            "title": "Search and Matching subscribers",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.8"
+        ],
+        "progress": [
+          "Subscribers in other bricks are PRF-36."
+        ]
+      },
+      {
+        "id": "PRF-21",
+        "title": "Implement Member Profile Frontend",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 8,
+        "status": "Done",
+        "story": "As a member, I want to manage every part of my profile in the Public Portal, so that I can keep it complete.",
+        "acceptance": [
+          [
+            "a member opens My Profile",
+            "the page loads",
+            "they see completion by section, quality, versions, photos, documents and preview"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Nine-step wizard with the new fields and a Horoscope step",
+            "status": "Done"
+          },
+          {
+            "title": "Shared ProfileManagementPanel in @matrimony/ui",
+            "status": "Done"
+          },
+          {
+            "title": "Configuration-driven labels and required markers in the wizard",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.2-5.5"
+        ],
+        "progress": [
+          "Configuration-driven wizard is PRF-39."
+        ]
+      },
+      {
+        "id": "PRF-22",
+        "title": "Implement Matchmaker Profile Management",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 5,
+        "status": "Done",
+        "story": "As a matchmaker, I want to edit assigned members' profiles and manage their photos and versions, so that I can serve them.",
+        "acceptance": [
+          [
+            "a matchmaker opens a member",
+            "they choose Photos, versions & status",
+            "they can upload, restore and submit for review"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "All new fields in the Data Entry editor",
+            "status": "Done"
+          },
+          {
+            "title": "Profile management tab with lifecycle, education, photos, documents, versions and preview",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.6"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "PRF-23",
+        "title": "Implement Admin Profile Review",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 5,
+        "status": "Done",
+        "story": "As verification staff, I want queues for profiles, photos and documents, so that I can approve or reject with reasons.",
+        "acceptance": [
+          [
+            "a photo is pending",
+            "staff approve it",
+            "it becomes visible under its visibility"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Photos and Documents tabs on the Verification screen",
+            "status": "Done"
+          },
+          {
+            "title": "Reject with a reason the member sees",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.6"
+        ],
+        "progress": [
+          "Done."
+        ]
+      },
+      {
+        "id": "PRF-24",
+        "title": "Implement Profile Configuration UI",
+        "area": "frontend",
+        "priority": "P2",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a platform admin, I want to configure profile fields per level, so that bureaus get the form they need.",
+        "acceptance": [
+          [
+            "an admin picks a branch and a field",
+            "they save an override",
+            "the effective table shows it with the inherited label"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Metadata Portal Profile fields screen with scope, section and override form",
+            "status": "Done"
+          },
+          {
+            "title": "Reset to inherited",
+            "status": "Done"
+          },
+          {
+            "title": "Member form preview and configuration publish",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 6.6"
+        ],
+        "progress": [
+          "Preview and publish are PRF-34."
+        ]
+      },
+      {
+        "id": "PRF-25",
+        "title": "Implement Profile Integration and Security Tests",
+        "area": "qa",
+        "priority": "P0",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As the team, I want automated tests for profile rules and APIs, so that regressions are caught.",
+        "acceptance": [
+          [
+            "the test suite runs",
+            "it finishes",
+            "the Brick 03 acceptance scenarios pass"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "46 domain unit tests in tests/Matrimony.Profile.Tests",
+            "status": "Done"
+          },
+          {
+            "title": "42-step API smoke run covering PF-001 to PF-026",
+            "status": "Done"
+          },
+          {
+            "title": "Automated API integration tests in CI",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 10, 13"
+        ],
+        "progress": [
+          "CI integration tests are PRF-38."
+        ]
+      },
+      {
+        "id": "PRF-26",
+        "title": "Record individual family members",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member, I want to list family members with their own visibility, so that families see who they will meet.",
+        "acceptance": [
+          [
+            "a member adds a brother with visibility Matchmaker only",
+            "another member views the profile",
+            "the brother is not shown"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileFamilyMember entity and endpoints",
+            "status": "To Do"
+          },
+          {
+            "title": "Family members editor and projection",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 C.5"
+        ]
+      },
+      {
+        "id": "PRF-27",
+        "title": "Record multiple career records",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a member, I want several jobs listed with one primary, so that my career history is clear.",
+        "acceptance": [
+          [
+            "two career records exist",
+            "one is marked primary",
+            "cards show the primary occupation"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileCareer collection with primary rule",
+            "status": "To Do"
+          },
+          {
+            "title": "Career records editor",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 E.7"
+        ]
+      },
+      {
+        "id": "PRF-28",
+        "title": "Record languages known and hobbies from master data",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a member, I want to pick languages and hobbies from lists, so that they can be searched.",
+        "acceptance": [
+          [
+            "a member picks Telugu and English",
+            "they save",
+            "both are stored as separate records"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Language and hobby association tables",
+            "status": "To Do"
+          },
+          {
+            "title": "Master data lists in the Metadata Portal",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 G"
+        ]
+      },
+      {
+        "id": "PRF-29",
+        "title": "Record typed locations with visibility",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a member, I want current, native, birth and work locations with their own visibility, so that I control what is shown.",
+        "acceptance": [
+          [
+            "the native location is private",
+            "another member views the profile",
+            "it is hidden"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileLocation records with type, postal code and visibility",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 H"
+        ]
+      },
+      {
+        "id": "PRF-30",
+        "title": "Process uploaded images safely",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As the platform, I want GPS metadata removed, thumbnails generated and files scanned, so that photos are safe to show.",
+        "acceptance": [
+          [
+            "a photo with GPS EXIF is uploaded",
+            "processing finishes",
+            "the stored image has no location metadata"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Image processing socket and adapter (EXIF strip, resize, thumbnail)",
+            "status": "To Do"
+          },
+          {
+            "title": "Malware scanning socket",
+            "status": "To Do"
+          },
+          {
+            "title": "Background job for processing",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.5"
+        ]
+      },
+      {
+        "id": "PRF-31",
+        "title": "Serve media through signed short-lived URLs",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As the platform, I want private files served through expiring links, so that storage credentials and permanent URLs never leak.",
+        "acceptance": [
+          [
+            "a viewer opens a photo",
+            "the link is issued",
+            "it expires after a few minutes"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Azure Blob adapter for IFileStorage with SAS read URLs",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 7.3, 9.1"
+        ]
+      },
+      {
+        "id": "PRF-32",
+        "title": "Keep the published snapshot while a draft is edited",
+        "area": "backend",
+        "priority": "P2",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member, I want my published profile to stay as approved while I edit a draft, so that discovery is never half-edited.",
+        "acceptance": [
+          [
+            "a published profile is edited",
+            "another member views it",
+            "they see the published version until the change is approved"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Projection and search read from the published version snapshot",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 A.2"
+        ]
+      },
+      {
+        "id": "PRF-33",
+        "title": "Configure completion weights and approval policy per tenant",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a bureau admin, I want to set section weights and whether publication needs approval, so that the rules match our service.",
+        "acceptance": [
+          [
+            "a tenant disables approval",
+            "a member submits",
+            "the profile is published when hard checks pass"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Section weight settings with platform guardrails",
+            "status": "To Do"
+          },
+          {
+            "title": "Approval-required policy per tenant",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.3, 4.4"
+        ]
+      },
+      {
+        "id": "PRF-34",
+        "title": "Version and publish profile configuration",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a platform admin, I want configuration drafts, effective dates and a member form preview, so that changes are reviewed before they apply.",
+        "acceptance": [
+          [
+            "an admin publishes a configuration version",
+            "members open the form",
+            "the new labels apply from the effective date"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "ProfileConfigurationVersion with effective dates",
+            "status": "To Do"
+          },
+          {
+            "title": "Member form preview in the Metadata Portal",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 6.5, 6.6"
+        ]
+      },
+      {
+        "id": "PRF-35",
+        "title": "Apply matches-only and on-request visibility",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member, I want photos and fields shown only to matches or on request, so that I share step by step.",
+        "acceptance": [
+          [
+            "a photo is Matches only",
+            "a member without an accepted interest views",
+            "the photo is hidden"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Visibility check through Interest and Privacy & Safety contracts",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2 J.13, 4.7"
+        ]
+      },
+      {
+        "id": "PRF-36",
+        "title": "Consume profile events in Search, Matching and Verification",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As the platform, I want other bricks to react to profile events and send trust signals back, so that indexes and scores stay correct.",
+        "acceptance": [
+          [
+            "a profile is unpublished",
+            "the event is dispatched",
+            "Matching drops it from recommendations immediately"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Matching and Search IProfileEventSubscriber implementations",
+            "status": "To Do"
+          },
+          {
+            "title": "Verification signals in the quality score",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 4.7, 4.8"
+        ]
+      },
+      {
+        "id": "PRF-37",
+        "title": "Use master-data lookups for profile choices",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a platform admin, I want profile choices to come from managed lookups, so that values are consistent.",
+        "acceptance": [
+          [
+            "a religion is selected",
+            "communities load",
+            "only that religion's communities are offered"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Lookup tables and IDs for marital status, education level, religion hierarchy and locations",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 3.2"
+        ]
+      },
+      {
+        "id": "PRF-38",
+        "title": "Automate API integration tests and sensitive-read logging",
+        "area": "qa",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As the team, I want the profile smoke scenarios in CI and sensitive reads logged, so that security stays verified.",
+        "acceptance": [
+          [
+            "CI runs",
+            "the integration suite finishes",
+            "PF-001 to PF-026 are checked against a test database"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "WebApplicationFactory test project",
+            "status": "To Do"
+          },
+          {
+            "title": "Access log for sensitive profile fields",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 9.1, 10"
+        ]
+      },
+      {
+        "id": "PRF-39",
+        "title": "Drive member forms from the effective configuration",
+        "area": "frontend",
+        "priority": "P2",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a member, I want the wizard to show my bureau's labels, hidden fields and required markers, so that it matches the server rules.",
+        "acceptance": [
+          [
+            "a tenant renames height",
+            "a member opens the wizard",
+            "the field shows the tenant label"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Wizard and Data Entry editor read /profiles/me/configuration",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.4, 6"
+        ]
+      },
+      {
+        "id": "PRF-40",
+        "cycle": "CY1-1",
+        "title": "Reveal Matches photos to connected members",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "In Progress",
+        "story": "As a member who set a photo to Matches, I want only the members I am connected with to see it, so that my photos follow the relationship instead of being hidden from everyone (today a Matches photo is shown to nobody but me, my delegates and staff).",
+        "acceptance": [
+          [
+            "a published profile has an approved photo with visibility Matches and the viewer has an active Interest connection with the owner",
+            "the viewer opens /api/profiles/{id}/view or streams /api/profiles/photos/{mediaId}/content",
+            "the photo is listed and streamed"
+          ],
+          [
+            "the same photo and a viewer with no connection",
+            "the viewer opens the profile or requests the content URL directly",
+            "the photo is not listed, the view reports it as hidden after connection, and the content URL returns 404 profile.media_not_found"
+          ],
+          [
+            "a connection is closed or turned to Blocked",
+            "the former connection opens the profile again",
+            "the Matches photo is hidden again on the next request (the connection is read live, nothing is cached)"
+          ],
+          [
+            "the owner blocked the viewer",
+            "the viewer requests a Matches photo",
+            "it returns 404 profile.media_not_found, because the privacy decision profile.view is denied first"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "profile.photo_matches_connected",
+            "text": "A Matches photo is visible to a member only while IInterestConnectionReader.AreConnectedAsync(owner, viewer) is true and the PrivacySafety profile.view decision allows the viewer."
+          },
+          {
+            "code": "profile.photo_same_rule_everywhere",
+            "text": "The profile view projection, the photo list and the /content stream use one rule (ProfilePhotoVisibilityRules in Domain/Rules); no endpoint decides visibility on its own."
+          },
+          {
+            "code": "profile.photo_private_never_shared",
+            "text": "Private photos are never shown to other members, whatever the relationship; owner, delegates with Profile access and staff with PROFILE.MEDIA.VIEW in scope keep full access."
+          },
+          {
+            "code": "profile.photo_approved_only",
+            "text": "Only approved photos of a discoverable profile can be revealed; pending and rejected photos never are."
+          }
+        ],
+        "permissions": [
+          "Viewer: SignedIn member; no new permission.",
+          "Owner, delegates (MemberAccessArea.Profile) and staff with PROFILE.MEDIA.VIEW inside their tenant/branch scope keep full access (unchanged).",
+          "Tenant and branch scope: unchanged; members of different tenants can see each other only through an Interest connection."
+        ],
+        "privacy": [
+          "The view never says why a photo is hidden beyond \"visible after you connect\"; it never reveals a block.",
+          "Hidden photos are counted (hiddenPhotoCount) but never described (no thumbnail, no blurred image URL).",
+          "Follow-up (not cycle 1): PrivacySafety PhotoVisibility also applies inside Profile."
+        ],
+        "events": [
+          "None new. Consumes the live connection state through IInterestConnectionReader (no subscriber needed)."
+        ],
+        "errors": [
+          "profile.media_not_found (404): the viewer may not see that photo (same response as a missing photo)."
+        ],
+        "contracts": [
+          {
+            "name": "IInterestConnectionReader",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Interests/IInterestConnectionReader.cs",
+            "implementedBy": "07 Interest (existing)",
+            "usedBy": "03 Profile (new consumer)",
+            "change": "none"
+          }
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "ProfilePhotoVisibilityRules (Domain/Rules) with a PhotoViewerRelation value (Stranger, Connected, ApprovedRequest)",
+            "status": "To Do"
+          },
+          {
+            "title": "PhotoViewerRelationReader helper: IInterestConnectionReader plus PhotoAccessRequest lookup",
+            "status": "To Do"
+          },
+          {
+            "title": "Use the rule in ProfilePhotoFilter.ForViewer and ProfileAccessResolver.IsVisibleToViewerAsync",
+            "status": "To Do"
+          },
+          {
+            "title": "Unit tests in tests/Matrimony.Profile.Tests",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/market/gaps.md section 6, CY1-1",
+          "docs/process/cycles/cycle-1.md"
+        ],
+        "layers": {
+          "ux": [
+            "Flow: a member opens a profile; Matches photos appear only once the two are connected.",
+            "States: loading skeleton for the photo strip; empty \"No photos shared yet\"; hidden \"Photos visible after you connect\" with the count; error \"Photos could not load\" with Retry.",
+            "Copy never mentions blocks. Accessibility: the hidden-photos notice is a text element read by screen readers, not an image.",
+            "Mobile: the photo strip scrolls horizontally; tablet and laptop: a grid of up to 4 a row (ResponsiveGrid)."
+          ],
+          "ui": [
+            "ProfileViewCard photo section in @matrimony/ui uses Notice for the hidden state; tokens colors.textMuted, radius.md, spacing from @matrimony/config.",
+            "No new Figma screen (state added to the existing Profile view screen in design/tokens/screens.json by PRF-42)."
+          ],
+          "frontend": [
+            "No new route: apps/public-portal/src/app/profile-view/* reads hiddenPhotoCount and photoAccess from profilesApi.view (existing query key).",
+            "Type ProfileViewResponse gains photoAccess and hiddenPhotoCount (packages/api-client types)."
+          ],
+          "backend": [
+            "ProfilePhotoVisibilityRules (Domain/Rules) with PhotoViewerRelation; PhotoViewerRelationReader (Helpers) reads IInterestConnectionReader.",
+            "ProfilePhotoFilter.ForViewer and ProfileAccessResolver.IsVisibleToViewerAsync call the rule; GET /api/profiles/{id}/view and GET /api/profiles/photos/{mediaId}/content share it.",
+            "ProfileViewMapper adds photoAccess and hiddenPhotoCount. Errors: profile.media_not_found (404)."
+          ],
+          "database": [
+            "No change. Reads ProfileMedia.Visibility (existing)."
+          ],
+          "docker": [
+            "No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."
+          ],
+          "deployment": [
+            "Config: none. Secrets: none. Feature flag: none (it is a defect fix). Migration order: none. Rollback: redeploy the previous API build; no data to undo."
+          ],
+          "publish": [
+            "Release note: \"Photos you share with Matches are now shown to the members you are connected with.\". Backend only; nothing to publish to the stores."
+          ],
+          "traffic": [
+            "New or changed routes: none new (behaviour of /api/profiles/{id}/view and /photos/{mediaId}/content changes). They sit under the existing /api prefix, so no new ingress or gateway rule is needed. CORS: unchanged (Cors:PortalOrigins). Caching: responses are per-user and must send Cache-Control: no-store (the default for authenticated API responses). Photo content may keep its current private caching; it must never be cached by a shared proxy."
+          ],
+          "resources": [
+            "One extra AreConnectedAsync query per profile view with Matches photos (indexed lookup). No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "ProfilePhotoVisibilityRules: Public, Registered, Matches, OnRequest, Private x stranger, connected, approved-request, owner, delegate, staff (table test).",
+            "Pending or rejected Matches photo stays hidden for a connected viewer."
+          ],
+          "api": [
+            "GET /api/profiles/{id}/view as a connected and a non-connected member: photo list differs.",
+            "GET /api/profiles/photos/{mediaId}/content as a non-connected member returns 404 profile.media_not_found."
+          ],
+          "e2e": [
+            "Two demo members connect through an accepted interest; the Matches photo appears on the profile view; after one closes the connection it disappears."
+          ]
+        }
+      },
+      {
+        "id": "PRF-41",
+        "cycle": "CY1-1",
+        "title": "Photo access requests for On request photos",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "In Progress",
+        "story": "As a member, I want to ask to see photos set to On request, and as the owner (or the family member managing the profile) I want to approve, decline or later revoke that request, so that photos are revealed by consent and not by payment.",
+        "acceptance": [
+          [
+            "a published profile has at least one approved On request photo and the viewer may view the profile",
+            "the viewer posts /api/profiles/{profileId}/photo-requests",
+            "a Pending PhotoAccessRequest is created, the owner gets an in-app notice and the view shows Request pending"
+          ],
+          [
+            "the viewer already has a Pending or Approved request for that profile",
+            "they request again",
+            "the existing request is returned (idempotent), not a duplicate"
+          ],
+          [
+            "the owner approves the request",
+            "the requester opens the profile or the content URL",
+            "the On request photos are listed and streamed for that requester only"
+          ],
+          [
+            "the owner revokes an approved request",
+            "the requester opens the profile again",
+            "the On request photos are hidden again and a new request is allowed only after the cooldown"
+          ],
+          [
+            "the owner declines",
+            "the requester asks again within 30 days",
+            "profile.photo_request_cooldown is returned"
+          ],
+          [
+            "the requester has made the daily maximum of requests (10)",
+            "they make another",
+            "profile.photo_request_limit is returned"
+          ],
+          [
+            "the profile has no approved On request photo, or the viewer is blocked, or the profile is not discoverable",
+            "the viewer requests",
+            "the neutral profile.photo_request_unavailable is returned"
+          ],
+          [
+            "either member blocks the other",
+            "the requester opens the profile",
+            "nothing is revealed (the profile.view decision is denied first) and the open request is revoked by the block subscriber"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "profile.photo_request_one_open",
+            "text": "At most one Pending or Approved request per (requester, owner); enforced by a filtered unique index and returned idempotently."
+          },
+          {
+            "code": "profile.photo_request_states",
+            "text": "Pending -> Approved | Declined | Withdrawn; Approved -> Revoked. Declined, Withdrawn and Revoked are final. Rules in Domain/Rules/PhotoAccessRequestLifecycle."
+          },
+          {
+            "code": "profile.photo_request_decider",
+            "text": "Only the owner, a delegate with MemberAccessArea.Profile, or staff with PROFILE.MEDIA.MODERATE in scope may approve, decline or revoke; the requester may only withdraw a Pending request."
+          },
+          {
+            "code": "profile.photo_request_reveals_on_request_only",
+            "text": "An approved request reveals OnRequest photos to that requester only; it never reveals Private or Matches photos."
+          },
+          {
+            "code": "profile.photo_request_cooldown",
+            "text": "After Declined or Revoked the same requester may ask again only after PhotoAccessRequestPolicy.CooldownDays (30, owner decision R-21)."
+          },
+          {
+            "code": "profile.photo_request_daily_limit",
+            "text": "A requester may create at most PhotoAccessRequestPolicy.DailyLimit (10, owner decision R-21) requests per UTC day."
+          },
+          {
+            "code": "profile.photo_request_privacy_first",
+            "text": "Creating and using a request needs the PrivacySafety profile.view decision (DecideOrDenyAsync, fails closed); a block revokes open requests through IPrivacySafetyEventSubscriber (MemberBlocked)."
+          }
+        ],
+        "permissions": [
+          "Request and withdraw: SignedIn member, or a delegate acting with MemberAccessArea.Profile through /api/profiles/members/{memberUserId}/photo-requests.",
+          "Decide (approve, decline, revoke): the owner at /api/profiles/me/photo-requests/{requestId}/approve|decline|revoke, a delegate at /api/profiles/members/{memberUserId}/photo-requests/..., or staff with PROFILE.MEDIA.MODERATE in their tenant/branch scope (StaffMemberScope).",
+          "List: /api/profiles/me/photo-requests?direction=Incoming|Outgoing&status=..."
+        ],
+        "privacy": [
+          "The requester never learns whether a decline was a decision or a block; responses use the neutral profile.photo_request_unavailable.",
+          "Notifications and outbox payloads carry ids and status only, never photo URLs or names.",
+          "The owner sees the requester through the normal profile.view projection only.",
+          "Requests are deleted with the member on MemberDeletionRequested (existing Profile deletion flow)."
+        ],
+        "events": [
+          "Publishes (ProfileOutboxMessages -> IProfileEventSubscriber): PhotoAccessRequested, PhotoAccessApproved, PhotoAccessDeclined, PhotoAccessRevoked, PhotoAccessWithdrawn (new ProfileEventTypes constants).",
+          "In-app notices through the existing INotificationDispatcher socket: profile.photo_request (to the owner) and profile.photo_request_approved (to the requester); no notice on decline.",
+          "Consumes: MemberBlocked (IPrivacySafetyEventSubscriber) to revoke open requests in both directions."
+        ],
+        "errors": [
+          "profile.photo_request_unavailable (404): no On request photo, not discoverable, blocked or not allowed.",
+          "profile.photo_request_not_found (404): the request does not exist or is not the caller's.",
+          "profile.photo_request_cooldown (409): asked again too soon after a decline or revoke.",
+          "profile.photo_request_limit (429 through BusinessRuleStatusCodes): daily maximum reached.",
+          "profile.photo_request_invalid_transition (409): for example approving a declined request.",
+          "profile.forbidden (403): the caller may not decide for this owner.",
+          "profile.concurrent_change (409): the request changed since it was read (row version)."
+        ],
+        "contracts": [
+          {
+            "name": "IInterestConnectionReader",
+            "file": "SharedKernel/Interests/IInterestConnectionReader.cs",
+            "implementedBy": "07 Interest (existing)",
+            "usedBy": "03 Profile",
+            "change": "none"
+          },
+          {
+            "name": "IPrivacyPolicyDecider",
+            "file": "SharedKernel/Safety/IPrivacyPolicyDecider.cs",
+            "implementedBy": "17 PrivacySafety (existing)",
+            "usedBy": "03 Profile (existing consumer)",
+            "change": "none"
+          },
+          {
+            "name": "IPrivacySafetyEventSubscriber",
+            "file": "SharedKernel/Safety/IPrivacySafetyEventSubscriber.cs",
+            "implementedBy": "03 Profile (new ProfilePrivacySafetySubscriber)",
+            "usedBy": "17 PrivacySafety dispatches",
+            "change": "none"
+          },
+          {
+            "name": "ProfileEventTypes",
+            "file": "SharedKernel/Profiles/ProfileEventTypes.cs",
+            "implementedBy": "03 Profile",
+            "usedBy": "any subscriber",
+            "change": "add PhotoAccessRequested, PhotoAccessApproved, PhotoAccessDeclined, PhotoAccessRevoked, PhotoAccessWithdrawn"
+          }
+        ],
+        "migrations": [
+          "Profile: AddPhotoAccessRequests (table profile.PhotoAccessRequests: Id, OwnerUserId, ProfileId, RequesterUserId, RequestedByUserId, Status, RequestedOn, DecidedOn, DecidedByUserId, RowVersion, audit columns; filtered unique index on (OwnerUserId, RequesterUserId) where Status in (Pending, Approved); index (RequesterUserId, RequestedOn)).",
+          "No settings table: the limits are constants in Domain/Rules/PhotoAccessRequestPolicy until a Metadata Portal setting is asked for."
+        ],
+        "tasks": [
+          {
+            "title": "Entity PhotoAccessRequest, enum PhotoAccessRequestStatus, PhotoAccessRequestLifecycle rules",
+            "status": "To Do"
+          },
+          {
+            "title": "Configuration, repository and migration AddPhotoAccessRequests",
+            "status": "To Do"
+          },
+          {
+            "title": "IPhotoAccessRequestService (request, withdraw, approve, decline, revoke, list) with PhotoAccessRequestMapper",
+            "status": "To Do"
+          },
+          {
+            "title": "Controllers: PhotoAccessRequestController (/api/profiles/{profileId}/photo-requests), PhotoRequestWorkspaceControllerBase with Mine and Member mounts",
+            "status": "To Do"
+          },
+          {
+            "title": "Outbox events, in-app notices, ProfilePrivacySafetySubscriber for MemberBlocked",
+            "status": "To Do"
+          },
+          {
+            "title": "BusinessRuleStatusCodes entries for the new codes (shared host file, see cycle-1.md)",
+            "status": "To Do"
+          },
+          {
+            "title": "api-client: profilePhotoRequestsApi, PhotoAccessRequest type, profileKeys.photoRequests",
+            "status": "To Do"
+          },
+          {
+            "title": "MCP tools profile_list_photo_requests (ReadOnly) and profile_decide_photo_request",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/market/gaps.md section 6, CY1-1",
+          "docs/specs/03-profile.md, \"Project additions: cycle 1\""
+        ],
+        "layers": {
+          "ux": [
+            "Flow (requester): profile view -> Request photo -> \"Request sent\" toast -> button shows Request pending; after approval the photos appear on next open.",
+            "Flow (owner): in-app notice -> Photo requests inbox -> Approve or Decline; Approved tab offers Revoke with a confirmation (\"They will no longer see these photos\").",
+            "States: inbox loading skeleton; empty \"No photo requests\"; error with Retry; success toasts. Limits explained in plain words (\"You can ask again after 12 Jan\").",
+            "Accessibility: buttons have labels naming the person; confirmation dialogs trap focus. Mobile: one column list with full-width actions; tablet and laptop: two-column list with inline actions."
+          ],
+          "ui": [
+            "PhotoRequestInbox and PhotoRequestRow in @matrimony/ui (props in types/), PremiumButton, StatusBadge for Pending/Approved, Notice for limits. Tokens only.",
+            "Figma: add a \"Photo requests\" screen (Public theme) to design/tokens/screens.json (main session after merge, see cycle-1.md)."
+          ],
+          "frontend": [
+            "Routes: apps/public-portal/src/app/photo-requests.tsx; MemberWorkspace tab for delegates and the Data Entry Portal.",
+            "api-client: profilePhotoRequestsApi.request(profileId), .listMine(direction, status), .withdraw, .approve, .decline, .revoke, and member-scoped variants; query keys profileKeys.photoRequests(direction).",
+            "Hooks usePhotoRequests, usePhotoRequestActions; mapper photoRequestMapper."
+          ],
+          "backend": [
+            "Controllers: PhotoAccessRequestController (POST /api/profiles/{profileId}/photo-requests, POST .../{requestId}/withdraw) and PhotoRequestWorkspaceControllerBase with Mine (/api/profiles/me/photo-requests) and Member (/api/profiles/members/{memberUserId}/photo-requests) mounts: GET list, POST {requestId}/approve|decline|revoke.",
+            "Service IPhotoAccessRequestService; rules PhotoAccessRequestLifecycle, PhotoAccessRequestPolicy (cooldown 30 days, 10 a day).",
+            "Events PhotoAccess* to ProfileOutboxMessages; in-app notices via INotificationDispatcher; ProfilePrivacySafetySubscriber revokes on MemberBlocked.",
+            "Permissions: SignedIn; [RequirePermissionOrMemberAccess(PROFILE.MEDIA.MODERATE, Profile)] on the member mount. MCP tools profile_list_photo_requests, profile_decide_photo_request.",
+            "Errors: profile.photo_request_unavailable 404, _not_found 404, _cooldown 409, _limit 429, _invalid_transition 409, profile.forbidden 403, profile.concurrent_change 409."
+          ],
+          "database": [
+            "Entity PhotoAccessRequest (schema profile): Id, OwnerUserId, ProfileId, RequesterUserId, RequestedByUserId, Status (string), RequestedOn, DecidedOn, DecidedByUserId, RowVersion, audit and soft-delete columns.",
+            "Indexes: filtered unique UX_PhotoAccessRequests_OpenPair (OwnerUserId, RequesterUserId) WHERE Status IN (Pending, Approved); IX (RequesterUserId, RequestedOn) for the daily limit; IX (OwnerUserId, Status) for the inbox.",
+            "Migration AddPhotoAccessRequests. No backfill."
+          ],
+          "docker": [
+            "No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."
+          ],
+          "deployment": [
+            "Run the Profile migration before the new API starts (the Development host migrates on startup; production runs database.ps1 script output in the release pipeline).",
+            "Feature flag: portal-ui setting hides the Request photo button until the release is verified (Admin configuration area portal-ui).",
+            "Rollback: the table is additive; roll back the API build and leave the table (or drop it with a down migration only if no requests exist)."
+          ],
+          "publish": [
+            "Release note: \"You can now ask to see photos that are shared on request, and approve or revoke requests for your own photos.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."
+          ],
+          "traffic": [
+            "New or changed routes: POST /api/profiles/{profileId}/photo-requests, /api/profiles/me|members/{memberUserId}/photo-requests/*. They sit under the existing /api prefix, so no new ingress or gateway rule is needed. CORS: unchanged (Cors:PortalOrigins). Caching: responses are per-user and must send Cache-Control: no-store (the default for authenticated API responses). Rate limit: the daily limit is a business rule; add a gateway limit of about 30 POST a minute per user when the gateway exists (EPIC-20)."
+          ],
+          "resources": [
+            "Small write load (one row per request, outbox message per change). The existing outbox dispatcher handles it. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "PhotoAccessRequestLifecycle: every allowed and refused transition.",
+            "Cooldown and daily-limit rules at the boundaries (day 29, day 30; 10th and 11th request).",
+            "An approved request reveals OnRequest but not Private or Matches photos.",
+            "Block subscriber revokes Pending and Approved requests in both directions."
+          ],
+          "api": [
+            "POST /api/profiles/{profileId}/photo-requests twice returns the same id.",
+            "Approve as owner, then GET content as requester: 200; as a third member: 404.",
+            "Approve as a member who is neither owner nor delegate: 403 profile.forbidden.",
+            "Decline then request again: 409 profile.photo_request_cooldown."
+          ],
+          "e2e": [
+            "Member A sets a photo to On request; member B opens A's profile, taps Request photo, sees Request pending; A approves from the photo requests inbox; B reloads and sees the photo; A revokes; B no longer sees it."
+          ]
+        }
+      },
+      {
+        "id": "PRF-42",
+        "cycle": "CY1-1",
+        "title": "Photo state on the profile view and a photo requests inbox",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 3,
+        "status": "In Progress",
+        "portal": "public",
+        "story": "As a member, I want the profile view to tell me when photos are visible after we connect or on request, and to give me a Request photo button, and as an owner I want one inbox for photo requests, so that the reveal flow is usable.",
+        "acceptance": [
+          [
+            "a profile view reports photoAccess AfterConnection",
+            "the card renders",
+            "\"Photos visible after you connect\" is shown with the hidden photo count and no image placeholder that leaks content"
+          ],
+          [
+            "a profile view reports photoAccess RequestAvailable",
+            "the viewer taps Request photo",
+            "the request is created and the button changes to Request pending"
+          ],
+          [
+            "the owner has pending requests",
+            "they open /photo-requests",
+            "each request shows the requester's profile summary with Approve and Decline; approved ones show Revoke"
+          ],
+          [
+            "a delegate manages a member",
+            "they open the member's photo requests from MemberWorkspace",
+            "the same inbox works through the /members/{memberUserId} routes"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "profile.photo_state_from_server",
+            "text": "The UI shows only the photoAccess state the server returns (Visible, AfterConnection, RequestAvailable, RequestPending, RequestDeclined, None); it never computes visibility itself."
+          }
+        ],
+        "permissions": [
+          "Public Portal, SignedIn (RequireSession). Data Entry Portal reuses the panel through MemberWorkspace for staff with PROFILE.MEDIA.MODERATE."
+        ],
+        "privacy": [
+          "RequestDeclined is shown to the requester as \"Not available right now\", the same text as a block."
+        ],
+        "events": [
+          "None (UI)."
+        ],
+        "errors": [
+          "Shows describeError text for profile.photo_request_cooldown, profile.photo_request_limit and profile.photo_request_unavailable."
+        ],
+        "contracts": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "ProfileViewCard: photo state block and Request photo action (packages/ui)",
+            "status": "To Do"
+          },
+          {
+            "title": "PhotoRequestInbox component in @matrimony/ui, used by Public Portal /photo-requests and MemberWorkspace",
+            "status": "To Do"
+          },
+          {
+            "title": "Link from ProfileManagementPanel photos section (not from profile.tsx, which PS-15 edits)",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "design/tokens/screens.json: add a Photo requests screen (Public theme)"
+        ],
+        "layers": {
+          "ux": [
+            "States on the profile view: Visible (photos), AfterConnection (\"Photos visible after you connect\"), RequestAvailable (Request photo button), RequestPending (disabled \"Request pending\"), RequestDeclined (\"Not available right now\"), None (no photos).",
+            "Loading shows a skeleton strip; errors show Retry. Copy is kind and neutral; a decline and a block read the same.",
+            "Accessibility: state text has a live region so the change after tapping is announced. Mobile: sticky action under the photo strip; tablet and laptop: action beside the strip."
+          ],
+          "ui": [
+            "ProfileViewCard photo state block (Notice, PremiumButton) and PhotoRequestInbox reused in MemberWorkspace; tokens only, no raw colors.",
+            "Figma: update the Profile view screen with the five states and add Photo requests (screens.json, main session)."
+          ],
+          "frontend": [
+            "Mapper photoAccessMapper (state -> label and action) under packages/ui mappers; hook useRequestPhoto wraps profilePhotoRequestsApi.request and invalidates the profile view query.",
+            "Link to /photo-requests from ProfileManagementPanel photos section."
+          ],
+          "backend": [
+            "None beyond PRF-40 and PRF-41."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change to the API, MCP or portal images (the repository has no Dockerfiles yet; images arrive with EPIC-23). When they exist: nothing new to bake in; no new env var or port."
+          ],
+          "deployment": [
+            "Ships with PRF-41 behind the same portal-ui flag. Rollback: hide with the flag or redeploy the previous web build."
+          ],
+          "publish": [
+            "Release note: \"Profiles now tell you when photos are visible after you connect, and let you request photos.\". Web: published with the next Public Portal web deploy. Android/iOS: an over-the-air (EAS Update) JS change, no store review needed unless the native layer changes (it does not)."
+          ],
+          "traffic": [
+            "No new routes. One extra query invalidation per request. CORS and caching unchanged."
+          ],
+          "resources": [
+            "No server resources. No new background job, so no CronJob. Requests and limits are unchanged; the load change is negligible."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "photoAccessMapper maps every state to a label and an action."
+          ],
+          "api": [
+            "Covered by PRF-41."
+          ],
+          "e2e": [
+            "Same journey as PRF-41, driven through the UI with captions."
+          ]
+        }
+      }
     ]
   }
 ]

@@ -2,67 +2,671 @@
   {
     "epic": "EPIC-20",
     "stories": [
-      { "id": "BL-20-01", "title": "Plug Redis into the cache socket", "area": "backend", "priority": "P1", "points": 3, "status": "To Do", "story": "As the platform, I want a Redis adapter for ICacheStore, so that caches are shared across API instances.", "acceptance": [["Integrations:Cache is Redis", "the API starts", "ICacheStore uses Redis and the memory adapter is not used"]], "tasks": ["Matrimony.Integrations.Redis project", "Register provider name Redis", "Connection string from Key Vault"] },
-      { "id": "BL-20-02", "title": "Plug Hangfire into the job socket", "area": "backend", "priority": "P0", "points": 3, "status": "To Do", "story": "As an operator, I want background jobs persisted with retries and a dashboard, so that nightly matching and reminders never silently fail.", "acceptance": [["Integrations:BackgroundJobs is Hangfire", "the nightly matching job fails", "it is retried and visible in the protected dashboard"]], "tasks": ["Matrimony.Integrations.Hangfire project", "SQL Server storage", "Staff-only dashboard"] },
-      { "id": "BL-20-03", "title": "Plug Azure Blob Storage into the file socket", "area": "backend", "priority": "P0", "points": 3, "status": "To Do", "story": "As the platform, I want photos and documents in Azure Blob Storage, so that files survive deployments and scale.", "acceptance": [["Integrations:FileStorage is AzureBlob", "a photo is uploaded", "it is stored in the tenant's container and served by URL"]], "tasks": ["Matrimony.Integrations.AzureBlob project", "Public photos container with CDN, private documents container"] },
-      { "id": "BL-20-04", "title": "Plug Razorpay into the payment socket", "area": "backend", "priority": "P0", "points": 5, "status": "To Do", "story": "As a member, I want to pay with UPI, cards or net banking through Razorpay, so that subscribing is real (technical part of JP2-12).", "acceptance": [["Integrations:Payment is Razorpay", "I complete checkout", "the order is created, verified and the plan activates"]], "tasks": ["Matrimony.Integrations.Razorpay project", "Checkout in the Plans screen", "Webhook endpoint (BL-17-02)"] },
-      { "id": "BL-20-05", "title": "Deliver integration events between bricks", "area": "backend", "priority": "P1", "points": 5, "status": "To Do", "story": "As a developer, I want the outbox dispatcher running, so that bricks react to each other's events (implements BL-04-05).", "acceptance": [["ProfilePublished is raised", "the dispatcher runs", "Matching and Notification handlers receive it once"]], "tasks": ["Outbox interceptor in DataLayer", "Dispatcher job", "Handler registration per brick"] },
-      { "id": "BL-20-06", "title": "Add the API gateway with tenant resolution and rate limits", "area": "backend", "priority": "P0", "points": 5, "status": "To Do", "story": "As the platform, I want the gateway from BL-04-03 in front of the bricks, so that every portal call is authenticated, tenant-scoped and rate limited.", "acceptance": [["a client exceeds 100 requests per minute", "it sends another", "it receives 429"]], "tasks": ["Rate limiter policies", "Tenant middleware (BL-10-01)", "CORS per tenant domain"] },
-      { "id": "BL-20-07", "title": "Test the full journey end to end", "area": "qa", "priority": "P0", "points": 8, "status": "To Do", "story": "As QA, I want automated tests from Discover to Marriage, so that the whole journey keeps working across bricks.", "acceptance": [["the e2e suite runs on the test environment", "it completes", "both Path A and Path B reach Chat and the outcome screens"]], "tasks": ["Playwright for web portals", "Seeded test tenant", "Run in CI nightly"] }
+      {
+        "id": "BL-20-01",
+        "title": "Plug Redis into the cache socket",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As the platform, I want a Redis adapter for ICacheStore, so that caches are shared across API instances.",
+        "acceptance": [
+          [
+            "Integrations:Cache is Redis",
+            "the API starts",
+            "ICacheStore uses Redis and the memory adapter is not used"
+          ]
+        ],
+        "tasks": [
+          "Matrimony.Integrations.Redis project",
+          "Register provider name Redis",
+          "Connection string from Key Vault"
+        ]
+      },
+      {
+        "id": "BL-20-02",
+        "title": "Plug Hangfire into the job socket",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "To Do",
+        "story": "As an operator, I want background jobs persisted with retries and a dashboard, so that nightly matching and reminders never silently fail.",
+        "acceptance": [
+          [
+            "Integrations:BackgroundJobs is Hangfire",
+            "the nightly matching job fails",
+            "it is retried and visible in the protected dashboard"
+          ]
+        ],
+        "tasks": [
+          "Matrimony.Integrations.Hangfire project",
+          "SQL Server storage",
+          "Staff-only dashboard"
+        ]
+      },
+      {
+        "id": "BL-20-03",
+        "title": "Plug Azure Blob Storage into the file socket",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "To Do",
+        "story": "As the platform, I want photos and documents in Azure Blob Storage, so that files survive deployments and scale.",
+        "acceptance": [
+          [
+            "Integrations:FileStorage is AzureBlob",
+            "a photo is uploaded",
+            "it is stored in the tenant's container and served by URL"
+          ]
+        ],
+        "tasks": [
+          "Matrimony.Integrations.AzureBlob project",
+          "Public photos container with CDN, private documents container"
+        ]
+      },
+      {
+        "id": "BL-20-04",
+        "title": "Plug Razorpay into the payment socket",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member, I want to pay with UPI, cards or net banking through Razorpay, so that subscribing is real (technical part of JP2-12).",
+        "acceptance": [
+          [
+            "Integrations:Payment is Razorpay",
+            "I complete checkout",
+            "the order is created, verified and the plan activates"
+          ]
+        ],
+        "tasks": [
+          "Matrimony.Integrations.Razorpay project",
+          "Checkout in the Plans screen",
+          "Webhook endpoint (BL-17-02)"
+        ]
+      },
+      {
+        "id": "BL-20-05",
+        "title": "Deliver integration events between bricks",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a developer, I want the outbox dispatcher running, so that bricks react to each other's events (implements BL-04-05).",
+        "acceptance": [
+          [
+            "ProfilePublished is raised",
+            "the dispatcher runs",
+            "Matching and Notification handlers receive it once"
+          ]
+        ],
+        "tasks": [
+          "Outbox interceptor in DataLayer",
+          "Dispatcher job",
+          "Handler registration per brick"
+        ]
+      },
+      {
+        "id": "BL-20-06",
+        "title": "Add the API gateway with tenant resolution and rate limits",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As the platform, I want the gateway from BL-04-03 in front of the bricks, so that every portal call is authenticated, tenant-scoped and rate limited.",
+        "acceptance": [
+          [
+            "a client exceeds 100 requests per minute",
+            "it sends another",
+            "it receives 429"
+          ]
+        ],
+        "tasks": [
+          "Rate limiter policies",
+          "Tenant middleware (BL-10-01)",
+          "CORS per tenant domain"
+        ]
+      },
+      {
+        "id": "BL-20-07",
+        "title": "Test the full journey end to end",
+        "area": "qa",
+        "priority": "P0",
+        "points": 8,
+        "status": "To Do",
+        "story": "As QA, I want automated tests from Discover to Marriage, so that the whole journey keeps working across bricks.",
+        "acceptance": [
+          [
+            "the e2e suite runs on the test environment",
+            "it completes",
+            "both Path A and Path B reach Chat and the outcome screens"
+          ]
+        ],
+        "tasks": [
+          "Playwright for web portals",
+          "Seeded test tenant",
+          "Run in CI nightly"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-21",
     "stories": [
-      { "id": "BL-21-01", "title": "Write the test strategy and regression suite", "area": "qa", "priority": "P0", "points": 5, "status": "To Do", "story": "As QA, I want a test strategy covering unit, API, UI and manual tests, so that every release is tested the same way.", "acceptance": [["a release candidate is cut", "regression runs", "results are recorded per journey phase"]], "tasks": ["Test pyramid and ownership", "Regression checklist per phase", "Bug severity definitions"] },
-      { "id": "BL-21-02", "title": "Run security testing", "area": "qa", "priority": "P0", "points": 5, "status": "To Do", "story": "As the security lead, I want OWASP Top 10 testing and a penetration test before launch, so that member data is protected.", "acceptance": [["the pen test finishes", "findings are reviewed", "no critical or high finding is open at go-live"]], "tasks": ["OWASP ZAP in CI", "Authorization tests for every endpoint", "Third-party pen test"] },
-      { "id": "BL-21-03", "title": "Load test search, matching and chat", "area": "qa", "priority": "P1", "points": 5, "status": "To Do", "story": "As the architect, I want load tests at the expected peak, so that the platform holds up on launch day.", "acceptance": [["5,000 concurrent users are simulated", "they search and chat", "response times stay within the NFR targets (BL-02-03)"]], "tasks": ["k6 or Azure Load Testing scripts", "Nightly matching for 100,000 members under 30 minutes"] },
-      { "id": "BL-21-04", "title": "Check privacy compliance", "area": "qa", "priority": "P0", "points": 3, "status": "To Do", "story": "As the data protection officer, I want the platform checked against the DPDP Act, so that consent, access and erasure obligations are met.", "acceptance": [["the checklist is completed", "a gap is found", "a story is raised and linked before go-live"]], "tasks": ["Consent records", "Data access and erasure (BL-11-02)", "Privacy notice"] }
+      {
+        "id": "BL-21-01",
+        "title": "Write the test strategy and regression suite",
+        "area": "qa",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As QA, I want a test strategy covering unit, API, UI and manual tests, so that every release is tested the same way.",
+        "acceptance": [
+          [
+            "a release candidate is cut",
+            "regression runs",
+            "results are recorded per journey phase"
+          ]
+        ],
+        "tasks": [
+          "Test pyramid and ownership",
+          "Regression checklist per phase",
+          "Bug severity definitions"
+        ]
+      },
+      {
+        "id": "BL-21-02",
+        "title": "Run security testing",
+        "area": "qa",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As the security lead, I want OWASP Top 10 testing and a penetration test before launch, so that member data is protected.",
+        "acceptance": [
+          [
+            "the pen test finishes",
+            "findings are reviewed",
+            "no critical or high finding is open at go-live"
+          ]
+        ],
+        "tasks": [
+          "OWASP ZAP in CI",
+          "Authorization tests for every endpoint",
+          "Third-party pen test"
+        ]
+      },
+      {
+        "id": "BL-21-03",
+        "title": "Load test search, matching and chat",
+        "area": "qa",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As the architect, I want load tests at the expected peak, so that the platform holds up on launch day.",
+        "acceptance": [
+          [
+            "5,000 concurrent users are simulated",
+            "they search and chat",
+            "response times stay within the NFR targets (BL-02-03)"
+          ]
+        ],
+        "tasks": [
+          "k6 or Azure Load Testing scripts",
+          "Nightly matching for 100,000 members under 30 minutes"
+        ]
+      },
+      {
+        "id": "BL-21-04",
+        "title": "Check privacy compliance",
+        "area": "qa",
+        "priority": "P0",
+        "points": 3,
+        "status": "To Do",
+        "story": "As the data protection officer, I want the platform checked against the DPDP Act, so that consent, access and erasure obligations are met.",
+        "acceptance": [
+          [
+            "the checklist is completed",
+            "a gap is found",
+            "a story is raised and linked before go-live"
+          ]
+        ],
+        "tasks": [
+          "Consent records",
+          "Data access and erasure (BL-11-02)",
+          "Privacy notice"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-22",
     "stories": [
-      { "id": "BL-22-01", "title": "Write UAT scripts per journey phase", "area": "qa", "priority": "P0", "points": 3, "status": "To Do", "story": "As a business tester, I want step-by-step UAT scripts, so that I can validate each phase without the developers.", "acceptance": [["a UAT script exists for each phase", "a tester follows it", "every Given / When / Then in docs/requirements is covered"]], "tasks": ["Scripts generated from journeyPhases.json acceptance criteria"] },
-      { "id": "BL-22-02", "title": "Pilot with Sri Lakshmi Marriage Bureau branches", "area": "product", "priority": "P0", "points": 5, "status": "To Do", "story": "As the bureau owner, I want a pilot in Hyderabad, Karimnagar and Bengaluru, so that real matchmakers validate the assisted path.", "acceptance": [["the pilot runs for two weeks", "matchmakers use the Data Entry Portal daily", "feedback is logged as Jira issues"]], "tasks": ["Pilot accounts", "Training session", "Feedback form"] },
-      { "id": "BL-22-03", "title": "Triage UAT defects and sign off", "area": "qa", "priority": "P0", "points": 2, "status": "To Do", "story": "As the sponsor, I want UAT defects triaged and a formal sign-off, so that only approved builds go live.", "acceptance": [["UAT ends", "no blocking defect is open", "the sponsor signs off in Confluence"]], "tasks": ["Daily triage", "Sign-off page"] }
+      {
+        "id": "BL-22-01",
+        "title": "Write UAT scripts per journey phase",
+        "area": "qa",
+        "priority": "P0",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a business tester, I want step-by-step UAT scripts, so that I can validate each phase without the developers.",
+        "acceptance": [
+          [
+            "a UAT script exists for each phase",
+            "a tester follows it",
+            "every Given / When / Then in docs/requirements is covered"
+          ]
+        ],
+        "tasks": [
+          "Scripts generated from journeyPhases.json acceptance criteria"
+        ]
+      },
+      {
+        "id": "BL-22-02",
+        "title": "Pilot with Sri Lakshmi Marriage Bureau branches",
+        "area": "product",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As the bureau owner, I want a pilot in Hyderabad, Karimnagar and Bengaluru, so that real matchmakers validate the assisted path.",
+        "acceptance": [
+          [
+            "the pilot runs for two weeks",
+            "matchmakers use the Data Entry Portal daily",
+            "feedback is logged as Jira issues"
+          ]
+        ],
+        "tasks": [
+          "Pilot accounts",
+          "Training session",
+          "Feedback form"
+        ]
+      },
+      {
+        "id": "BL-22-03",
+        "title": "Triage UAT defects and sign off",
+        "area": "qa",
+        "priority": "P0",
+        "points": 2,
+        "status": "To Do",
+        "story": "As the sponsor, I want UAT defects triaged and a formal sign-off, so that only approved builds go live.",
+        "acceptance": [
+          [
+            "UAT ends",
+            "no blocking defect is open",
+            "the sponsor signs off in Confluence"
+          ]
+        ],
+        "tasks": [
+          "Daily triage",
+          "Sign-off page"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-23",
     "stories": [
-      { "id": "BL-23-01", "title": "Build a CI pipeline", "area": "devops", "priority": "P0", "points": 3, "status": "To Do", "story": "As a developer, I want every pull request built and tested automatically, so that broken code never reaches main.", "acceptance": [["a pull request is opened", "CI runs", "dotnet build (0 warnings), dotnet test, npm run typecheck and npm run check:rules must pass"]], "tasks": ["GitHub Actions workflow", "Cache NuGet and npm", "Branch protection on main"] },
-      { "id": "BL-23-02", "title": "Provision Azure infrastructure as code", "area": "devops", "priority": "P0", "points": 5, "status": "To Do", "story": "As an operator, I want all Azure resources defined in code, so that environments are reproducible.", "acceptance": [["the Bicep templates are deployed to a new subscription", "deployment finishes", "App Service, Azure SQL, Redis, Blob, SignalR and Key Vault exist"]], "tasks": ["Bicep modules", "Environment parameters for dev, test, uat, prod"] },
-      { "id": "BL-23-03", "title": "Deploy continuously with migrations", "area": "devops", "priority": "P0", "points": 5, "status": "To Do", "story": "As the delivery manager, I want merges to main deployed to test and promoted to UAT and production with approval, so that releases are routine.", "acceptance": [["a change is merged", "the pipeline runs", "it is deployed to test with EF migrations applied as a script, and production needs approval"]], "tasks": ["database.ps1 script output as migration bundle", "Slot swap deployment", "Web portals to Azure Static Web Apps"] },
-      { "id": "BL-23-04", "title": "Keep secrets in Key Vault", "area": "devops", "priority": "P0", "points": 2, "status": "To Do", "story": "As the security lead, I want every key and connection string in Key Vault with managed identity, so that no secret is in configuration files.", "acceptance": [["the production API starts", "it reads secrets", "they come from Key Vault through managed identity"]], "tasks": ["Managed identity", "Key Vault references"] },
-      { "id": "BL-23-05", "title": "Monitor and alert", "area": "devops", "priority": "P0", "points": 3, "status": "To Do", "story": "As an operator, I want dashboards and alerts for errors, latency and failed jobs, so that issues are fixed before members notice.", "acceptance": [["the error rate exceeds 2% for 5 minutes", "the alert fires", "the on-call person is notified"]], "tasks": ["Application Insights dashboards", "Alert rules", "Hangfire failed job alerts"] }
+      {
+        "id": "BL-23-01",
+        "title": "Build a CI pipeline",
+        "area": "devops",
+        "priority": "P0",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a developer, I want every pull request built and tested automatically, so that broken code never reaches main.",
+        "acceptance": [
+          [
+            "a pull request is opened",
+            "CI runs",
+            "dotnet build (0 warnings), dotnet test, npm run typecheck and npm run check:rules must pass"
+          ]
+        ],
+        "tasks": [
+          "GitHub Actions workflow",
+          "Cache NuGet and npm",
+          "Branch protection on main"
+        ]
+      },
+      {
+        "id": "BL-23-02",
+        "title": "Provision Azure infrastructure as code",
+        "area": "devops",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As an operator, I want all Azure resources defined in code, so that environments are reproducible.",
+        "acceptance": [
+          [
+            "the Bicep templates are deployed to a new subscription",
+            "deployment finishes",
+            "App Service, Azure SQL, Redis, Blob, SignalR and Key Vault exist"
+          ]
+        ],
+        "tasks": [
+          "Bicep modules",
+          "Environment parameters for dev, test, uat, prod"
+        ]
+      },
+      {
+        "id": "BL-23-03",
+        "title": "Deploy continuously with migrations",
+        "area": "devops",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As the delivery manager, I want merges to main deployed to test and promoted to UAT and production with approval, so that releases are routine.",
+        "acceptance": [
+          [
+            "a change is merged",
+            "the pipeline runs",
+            "it is deployed to test with EF migrations applied as a script, and production needs approval"
+          ]
+        ],
+        "tasks": [
+          "database.ps1 script output as migration bundle",
+          "Slot swap deployment",
+          "Web portals to Azure Static Web Apps"
+        ]
+      },
+      {
+        "id": "BL-23-04",
+        "title": "Keep secrets in Key Vault",
+        "area": "devops",
+        "priority": "P0",
+        "points": 2,
+        "status": "To Do",
+        "story": "As the security lead, I want every key and connection string in Key Vault with managed identity, so that no secret is in configuration files.",
+        "acceptance": [
+          [
+            "the production API starts",
+            "it reads secrets",
+            "they come from Key Vault through managed identity"
+          ]
+        ],
+        "tasks": [
+          "Managed identity",
+          "Key Vault references"
+        ]
+      },
+      {
+        "id": "BL-23-05",
+        "title": "Monitor and alert",
+        "area": "devops",
+        "priority": "P0",
+        "points": 3,
+        "status": "To Do",
+        "story": "As an operator, I want dashboards and alerts for errors, latency and failed jobs, so that issues are fixed before members notice.",
+        "acceptance": [
+          [
+            "the error rate exceeds 2% for 5 minutes",
+            "the alert fires",
+            "the on-call person is notified"
+          ]
+        ],
+        "tasks": [
+          "Application Insights dashboards",
+          "Alert rules",
+          "Hangfire failed job alerts"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-24",
     "stories": [
-      { "id": "BL-24-01", "title": "Complete the production readiness checklist", "area": "devops", "priority": "P0", "points": 3, "status": "To Do", "story": "As the delivery manager, I want a readiness checklist signed before launch, so that nothing is forgotten.", "acceptance": [["the checklist is reviewed", "any item is not done", "go-live is postponed"]], "tasks": ["Security, backups, monitoring, support rota, legal pages"] },
-      { "id": "BL-24-02", "title": "Migrate existing bureau members", "area": "database", "priority": "P0", "points": 8, "status": "To Do", "story": "As the bureau owner, I want existing paper and spreadsheet members imported, so that matchmakers start with their full database.", "acceptance": [["the import file is validated", "the import runs", "members, profiles and assignments are created and errors are reported per row"]], "tasks": ["Import template", "Import tool with dry run", "Duplicate detection (PF-13)"] },
-      { "id": "BL-24-03", "title": "Plan launch and rollback", "area": "devops", "priority": "P0", "points": 2, "status": "To Do", "story": "As the delivery manager, I want a launch runbook with a tested rollback, so that a failed release can be undone in minutes.", "acceptance": [["the rollback is rehearsed", "a release is rolled back", "the previous version is live within 15 minutes"]], "tasks": ["Runbook", "Rehearsal in UAT"] },
-      { "id": "BL-24-04", "title": "Publish the apps to the stores", "area": "frontend", "priority": "P1", "points": 3, "status": "To Do", "story": "As a member, I want the app in the Play Store and App Store, so that I can install it easily.", "acceptance": [["the store listings are submitted", "review completes", "the apps are publicly available"]], "tasks": ["Store listings, screenshots, privacy labels", "Depends on BL-19-02"] }
+      {
+        "id": "BL-24-01",
+        "title": "Complete the production readiness checklist",
+        "area": "devops",
+        "priority": "P0",
+        "points": 3,
+        "status": "To Do",
+        "story": "As the delivery manager, I want a readiness checklist signed before launch, so that nothing is forgotten.",
+        "acceptance": [
+          [
+            "the checklist is reviewed",
+            "any item is not done",
+            "go-live is postponed"
+          ]
+        ],
+        "tasks": [
+          "Security, backups, monitoring, support rota, legal pages"
+        ]
+      },
+      {
+        "id": "BL-24-02",
+        "title": "Migrate existing bureau members",
+        "area": "database",
+        "priority": "P0",
+        "points": 8,
+        "status": "To Do",
+        "story": "As the bureau owner, I want existing paper and spreadsheet members imported, so that matchmakers start with their full database.",
+        "acceptance": [
+          [
+            "the import file is validated",
+            "the import runs",
+            "members, profiles and assignments are created and errors are reported per row"
+          ]
+        ],
+        "tasks": [
+          "Import template",
+          "Import tool with dry run",
+          "Duplicate detection (PF-13)"
+        ]
+      },
+      {
+        "id": "BL-24-03",
+        "title": "Plan launch and rollback",
+        "area": "devops",
+        "priority": "P0",
+        "points": 2,
+        "status": "To Do",
+        "story": "As the delivery manager, I want a launch runbook with a tested rollback, so that a failed release can be undone in minutes.",
+        "acceptance": [
+          [
+            "the rollback is rehearsed",
+            "a release is rolled back",
+            "the previous version is live within 15 minutes"
+          ]
+        ],
+        "tasks": [
+          "Runbook",
+          "Rehearsal in UAT"
+        ]
+      },
+      {
+        "id": "BL-24-04",
+        "title": "Publish the apps to the stores",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a member, I want the app in the Play Store and App Store, so that I can install it easily.",
+        "acceptance": [
+          [
+            "the store listings are submitted",
+            "review completes",
+            "the apps are publicly available"
+          ]
+        ],
+        "tasks": [
+          "Store listings, screenshots, privacy labels",
+          "Depends on BL-19-02"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-25",
     "stories": [
-      { "id": "BL-25-01", "title": "Run hypercare support", "area": "delivery", "priority": "P0", "points": 3, "status": "To Do", "story": "As a member, I want issues after launch fixed quickly, so that I trust the new platform.", "acceptance": [["a P1 issue is reported in the first 4 weeks", "it is triaged", "it is acknowledged within 1 hour and fixed or worked around within 1 day"]], "tasks": ["Support rota", "SLAs", "Daily hypercare stand-up"] },
-      { "id": "BL-25-02", "title": "Set up hotfix process", "area": "devops", "priority": "P0", "points": 2, "status": "To Do", "story": "As the delivery manager, I want a hotfix branch and fast-track pipeline, so that urgent fixes ship safely.", "acceptance": [["a hotfix is approved", "it is merged", "it reaches production with tests in under 2 hours"]], "tasks": ["Hotfix branching", "Fast-track approval"] },
-      { "id": "BL-25-03", "title": "Review post-launch KPIs", "area": "product", "priority": "P1", "points": 2, "status": "To Do", "story": "As the sponsor, I want KPIs reviewed 30 and 90 days after launch, so that the next releases focus on what matters.", "acceptance": [["30 days have passed", "the review happens", "registrations, conversions, interests, connections and marriages are compared with targets"]], "tasks": ["KPI dashboard (BL-18-04)", "Review meeting"] }
+      {
+        "id": "BL-25-01",
+        "title": "Run hypercare support",
+        "area": "delivery",
+        "priority": "P0",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a member, I want issues after launch fixed quickly, so that I trust the new platform.",
+        "acceptance": [
+          [
+            "a P1 issue is reported in the first 4 weeks",
+            "it is triaged",
+            "it is acknowledged within 1 hour and fixed or worked around within 1 day"
+          ]
+        ],
+        "tasks": [
+          "Support rota",
+          "SLAs",
+          "Daily hypercare stand-up"
+        ]
+      },
+      {
+        "id": "BL-25-02",
+        "title": "Set up hotfix process",
+        "area": "devops",
+        "priority": "P0",
+        "points": 2,
+        "status": "To Do",
+        "story": "As the delivery manager, I want a hotfix branch and fast-track pipeline, so that urgent fixes ship safely.",
+        "acceptance": [
+          [
+            "a hotfix is approved",
+            "it is merged",
+            "it reaches production with tests in under 2 hours"
+          ]
+        ],
+        "tasks": [
+          "Hotfix branching",
+          "Fast-track approval"
+        ]
+      },
+      {
+        "id": "BL-25-03",
+        "title": "Review post-launch KPIs",
+        "area": "product",
+        "priority": "P1",
+        "points": 2,
+        "status": "To Do",
+        "story": "As the sponsor, I want KPIs reviewed 30 and 90 days after launch, so that the next releases focus on what matters.",
+        "acceptance": [
+          [
+            "30 days have passed",
+            "the review happens",
+            "registrations, conversions, interests, connections and marriages are compared with targets"
+          ]
+        ],
+        "tasks": [
+          "KPI dashboard (BL-18-04)",
+          "Review meeting"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-26",
     "stories": [
-      { "id": "BL-26-01", "title": "Document the repository for developers", "area": "documentation", "priority": "P0", "points": 2, "status": "Done", "story": "As a new developer, I want the rules, structure and commands documented, so that I can contribute on day one.", "acceptance": [["I clone the repository", "I read CLAUDE.md and the brick READMEs", "I can build, run and test every part"]], "tasks": ["CLAUDE.md", "Brick README.md files", "jira/README.md"] },
-      { "id": "BL-26-02", "title": "Publish API and MCP documentation", "area": "documentation", "priority": "P1", "points": 2, "status": "To Do", "story": "As an integrator, I want the REST API and MCP tools documented online, so that partners and AI tools can use them.", "acceptance": [["the docs site is deployed", "I open it", "every endpoint and MCP tool is listed with examples"]], "tasks": ["OpenAPI export in CI", "MCP tool catalogue page"] },
-      { "id": "BL-26-03", "title": "Write user guides", "area": "documentation", "priority": "P1", "points": 5, "status": "To Do", "story": "As a member, matchmaker or admin, I want a short guide for my portal, so that I can use it without training.", "acceptance": [["a guide exists per portal", "a new matchmaker follows it", "they can verify a profile and curate matches"]], "tasks": ["Member guide", "Matchmaker guide", "Admin guide"] },
-      { "id": "BL-26-04", "title": "Write the operations runbook", "area": "documentation", "priority": "P0", "points": 3, "status": "To Do", "story": "As an operator, I want runbooks for common incidents, so that I can restore service fast.", "acceptance": [["the nightly job failed", "I open the runbook", "it explains how to rerun it and verify the result"]], "tasks": ["Restart, scale, restore, rerun jobs, rotate keys"] },
-      { "id": "BL-26-05", "title": "Hand over knowledge to the support team", "area": "documentation", "priority": "P1", "points": 2, "status": "To Do", "story": "As the support lead, I want knowledge-transfer sessions recorded, so that support doesn't depend on the build team.", "acceptance": [["KT sessions are complete", "support handles a ticket", "they resolve it using the recorded material"]], "tasks": ["KT plan", "Recorded sessions", "FAQ"] }
+      {
+        "id": "BL-26-01",
+        "title": "Document the repository for developers",
+        "area": "documentation",
+        "priority": "P0",
+        "points": 2,
+        "status": "Done",
+        "story": "As a new developer, I want the rules, structure and commands documented, so that I can contribute on day one.",
+        "acceptance": [
+          [
+            "I clone the repository",
+            "I read CLAUDE.md and the brick READMEs",
+            "I can build, run and test every part"
+          ]
+        ],
+        "tasks": [
+          "CLAUDE.md",
+          "Brick README.md files",
+          "jira/README.md"
+        ]
+      },
+      {
+        "id": "BL-26-02",
+        "title": "Publish API and MCP documentation",
+        "area": "documentation",
+        "priority": "P1",
+        "points": 2,
+        "status": "To Do",
+        "story": "As an integrator, I want the REST API and MCP tools documented online, so that partners and AI tools can use them.",
+        "acceptance": [
+          [
+            "the docs site is deployed",
+            "I open it",
+            "every endpoint and MCP tool is listed with examples"
+          ]
+        ],
+        "tasks": [
+          "OpenAPI export in CI",
+          "MCP tool catalogue page"
+        ]
+      },
+      {
+        "id": "BL-26-03",
+        "title": "Write user guides",
+        "area": "documentation",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member, matchmaker or admin, I want a short guide for my portal, so that I can use it without training.",
+        "acceptance": [
+          [
+            "a guide exists per portal",
+            "a new matchmaker follows it",
+            "they can verify a profile and curate matches"
+          ]
+        ],
+        "tasks": [
+          "Member guide",
+          "Matchmaker guide",
+          "Admin guide"
+        ]
+      },
+      {
+        "id": "BL-26-04",
+        "title": "Write the operations runbook",
+        "area": "documentation",
+        "priority": "P0",
+        "points": 3,
+        "status": "To Do",
+        "story": "As an operator, I want runbooks for common incidents, so that I can restore service fast.",
+        "acceptance": [
+          [
+            "the nightly job failed",
+            "I open the runbook",
+            "it explains how to rerun it and verify the result"
+          ]
+        ],
+        "tasks": [
+          "Restart, scale, restore, rerun jobs, rotate keys"
+        ]
+      },
+      {
+        "id": "BL-26-05",
+        "title": "Hand over knowledge to the support team",
+        "area": "documentation",
+        "priority": "P1",
+        "points": 2,
+        "status": "To Do",
+        "story": "As the support lead, I want knowledge-transfer sessions recorded, so that support doesn't depend on the build team.",
+        "acceptance": [
+          [
+            "KT sessions are complete",
+            "support handles a ticket",
+            "they resolve it using the recorded material"
+          ]
+        ],
+        "tasks": [
+          "KT plan",
+          "Recorded sessions",
+          "FAQ"
+        ]
+      }
     ]
   }
 ]

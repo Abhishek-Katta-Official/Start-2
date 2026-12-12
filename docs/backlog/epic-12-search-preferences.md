@@ -560,7 +560,7 @@ As the platform, I want cross-brick search flows tested end to end, so that inde
 
 ### [ ] SRCH-34 Opposite-gender default in every member search mode (defect)
 
-**Status:** To Do | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY1-6
+**Status:** In Progress | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY1-6
 
 As a member, I want every search I run (Basic, Advanced, Preference, Combined and saved-search alerts) to show only profiles of the opposite gender, and as a matchmaker searching for a member I want the same default, so that results are relevant. Today only Preference mode applies it (PreferenceSearchFilters.Build uses context.MemberGender).
 
@@ -685,7 +685,7 @@ As a member, I want every search I run (Basic, Advanced, Preference, Combined an
 
 ### [ ] SRCH-35 Recently active filter and card signal
 
-**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY1-3
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY1-3
 
 As a member, I want to see who was active recently and filter to members active in the last 7, 30 or 90 days, so that I don't waste interests on stale profiles.
 
@@ -817,7 +817,7 @@ As a member, I want to see who was active recently and filter to members active 
 
 ### [ ] SRCH-36 Hide profiles I already contacted or declined
 
-**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** fullstack | **Cycle:** CY1-5
+**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** fullstack | **Cycle:** CY1-5
 
 As a member, I want search to hide profiles I already sent an interest to, received one from, accepted or declined, with a toggle to show them again, so that I stop seeing the same people.
 

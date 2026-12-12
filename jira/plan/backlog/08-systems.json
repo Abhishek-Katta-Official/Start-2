@@ -2,43 +2,977 @@
   {
     "epic": "EPIC-27",
     "stories": [
-      {"id":"SYS1-01","title":"Introduce the System layer for cross-brick workflows","area":"backend","priority":"P0","points":5,"status":"Done","story":"As the architecture, I want Systems above the bricks that orchestrate business processes through brick contracts, so that bricks keep their capabilities and rules.","acceptance":[["a System needs brick data","it runs","it calls brick service interfaces and never another brick DbContext"]],"tasks":[{"title":"src/Systems/01.MemberOnboarding with Domain, DTOs, BusinessLogicServices, Infrastructure and Api projects","status":"Done"},{"title":"Own schema onboarding and migrations through scripts/database.ps1","status":"Done"},{"title":"Host composition registers the system and its endpoints","status":"Done"}],"design":["System requirements section 6.1 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-02","title":"Model onboarding cases, steps, transitions and issues","area":"backend","priority":"P0","points":5,"status":"Done","story":"As a bureau, I want one onboarding case per member with step status, history and open issues, so that progress is visible and audited.","acceptance":[["a case changes status","it is saved","a transition with actor and reason is recorded (MOS-015)"]],"tasks":[{"title":"OnboardingCase, OnboardingStep, OnboardingTransition, OnboardingIssue","status":"Done"},{"title":"Workflow definition v1 with twelve steps","status":"Done"},{"title":"OnboardingWorkflow, OnboardingWorkflowVersion and OnboardingExecution as stored entities","status":"To Do"}],"design":["System requirements MOS-015, 3.5 (System Layer proposal, December 2026)"],"progress":["Workflow and execution entities follow with SYS1-13 and SYS1-15."]},
-      {"id":"SYS1-03","title":"Evaluate onboarding steps from the bricks","area":"backend","priority":"P0","points":8,"status":"Done","story":"As a member, I want my onboarding progress worked out from my membership, profile, preferences, photos, consent and plan, so that I see exactly what is left.","acceptance":[["the profile misses mandatory fields","progress is read","the Personal profile step lists them as an open issue (MOS-008)"],["optional plan step is missing","progress is calculated","it does not lower the percentage (MOS-007)"]],"tasks":[{"title":"OnboardingFactsReader over IMemberAccountService, IProfileEditingService, IPartnerPreferenceService, IMemberConsentReader, IMembershipTierReader, IMemberPlacementReader","status":"Done"},{"title":"OnboardingStepChecks and OnboardingStatusRule","status":"Done"},{"title":"Progress from required steps","status":"Done"}],"design":["System requirements MOS-005 to MOS-008 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-04","title":"Start onboarding through self, family and bureau channels","area":"fullstack","priority":"P0","points":3,"status":"In Progress","story":"As a member, parent or matchmaker, I want to start onboarding once per member, so that the journey is tracked from the first step.","acceptance":[["start is sent twice","the second call runs","the same case is returned (MOS-002)"],["the member belongs to a branch","the case is evaluated","tenant and branch come from the Member brick (MOS-004)"]],"tasks":[{"title":"POST /api/onboarding/me/start and /members/{id}/start with channel Self, Family or Bureau","status":"Done"},{"title":"Idempotent: one case per member","status":"Done"},{"title":"Several profiles per account when configuration allows (MOS-003)","status":"To Do"}],"design":["System requirements MOS-001 to MOS-004 (System Layer proposal, December 2026)"],"progress":["MOS-003 is SYS1-17."]},
-      {"id":"SYS1-05","title":"Gate submission, verification and approval","area":"backend","priority":"P0","points":5,"status":"Done","story":"As a matchmaker, I want approval refused until every required step is done or overridden, so that only complete, verified profiles are published.","acceptance":[["no photo is approved","approve is sent","it is refused with onboarding.not_ready listing Verification"],["every step is done","approve is sent","the Profile brick approves and the case becomes Published (MOS-014)"]],"tasks":[{"title":"Submit, approve and reject through IProfileLifecycleService","status":"Done"},{"title":"Blocking steps listed by OnboardingEvaluator","status":"Done"},{"title":"Rejection moves the case to ResubmissionRequired (MOS-012)","status":"Done"}],"design":["System requirements MOS-008, MOS-009, MOS-011, MOS-012, MOS-014 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-06","title":"Require consent before publication","area":"backend","priority":"P0","points":2,"status":"Done","story":"As the platform, I want terms and privacy consent checked before publication, so that consent evidence always exists.","acceptance":[["consent is missing","approval is attempted","Consent and privacy blocks it (MOS-010)"]],"tasks":[{"title":"IMemberConsentReader contract implemented by the Member brick","status":"Done"},{"title":"Visibility settings from the Privacy & Safety brick","status":"To Do"}],"design":["System requirements MOS-010 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-07","title":"Check subscription eligibility for paid publication","area":"backend","priority":"P1","points":2,"status":"In Progress","story":"As a bureau, I want paid publication enforced when configured, so that premium rules apply.","acceptance":[["paid publication is enabled","a free member is approved","approval is refused (MOS-013)"]],"tasks":[{"title":"Optional Membership plan step from IMembershipTierReader","status":"Done"},{"title":"Configuration switch that makes the plan step mandatory","status":"To Do"}],"design":["System requirements MOS-013 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-08","title":"Notify members on onboarding transitions","area":"backend","priority":"P1","points":2,"status":"Done","story":"As a member, I want to hear when my onboarding moves forward or needs changes, so that I can act.","acceptance":[["the case becomes Published","it is saved","an onboarding.status_changed notification is dispatched (MOS-016)"]],"tasks":[{"title":"OnboardingNotifier through INotificationDispatcher","status":"Done"}],"design":["System requirements MOS-016 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-09","title":"Reflect suspension, archive and closure","area":"backend","priority":"P1","points":2,"status":"In Progress","story":"As staff, I want onboarding to follow member and profile suspension or closure, so that the journey shows the real state.","acceptance":[["the member is suspended","the case is evaluated","it becomes Suspended (MOS-017)"]],"tasks":[{"title":"Suspended from member Suspended or Closed and profile Suspended or Archived","status":"Done"},{"title":"Reactivation and closure actions started from the case","status":"To Do"}],"design":["System requirements MOS-017 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-10","title":"Allow audited administrative overrides","area":"fullstack","priority":"P1","points":3,"status":"Done","story":"As a supervisor, I want to mark a step done with a reason, so that exceptional cases can proceed with an audit trail.","acceptance":[["an override has no reason","it is sent","it is refused"],["a matchmaker overrides","the request runs","it is denied without ONBOARDING.CASE.OVERRIDE (MOS-018)"]],"tasks":[{"title":"Override, assign and cancel with reason; Approval and Publication cannot be overridden","status":"Done"},{"title":"ONBOARDING.CASE.VIEW, MANAGE and OVERRIDE permissions","status":"Done"}],"design":["System requirements MOS-018 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-11","title":"Refresh cases from brick events","area":"backend","priority":"P0","points":3,"status":"Done","story":"As the platform, I want onboarding cases updated when profile or member events arrive, so that lists stay current without polling.","acceptance":[["a photo is approved","the profile event is dispatched","the case moves to UnderReview"]],"tasks":[{"title":"IProfileEventSubscriber and IMemberEventSubscriber implementations","status":"Done"},{"title":"Writes only on real changes; retry on concurrent change","status":"Done"}],"design":["System requirements section 6.1 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-12","title":"Onboarding dashboard and staff case workspace","area":"frontend","priority":"P0","points":5,"status":"Done","story":"As a member and as staff, I want to see onboarding progress and act on it, so that nobody has to visit every brick screen.","acceptance":[["a member opens Onboarding","the page loads","they see progress, steps, open issues and history with links to each step"]],"tasks":[{"title":"Public Portal Onboarding screen","status":"Done"},{"title":"Data Entry Onboarding list with status filter and case screen with assign, submit, approve, reject, override and cancel","status":"Done"},{"title":"Shared OnboardingProgressPanel","status":"Done"}],"design":["System requirements section 5 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-13","title":"Configure onboarding workflows per tenant and branch","area":"fullstack","priority":"P1","points":8,"status":"To Do","story":"As a platform admin, I want to configure onboarding steps, order, mandatory and conditional steps, approval policy and versions, so that bureaus run their own process.","acceptance":[["a tenant makes verification optional","a member of that tenant is approved","the step does not block approval"]],"tasks":[{"title":"Workflow configuration with platform, tenant and branch levels, effective dates and versions","status":"To Do"},{"title":"Metadata Portal workflow editor","status":"To Do"}],"design":["System requirements section 7 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-14","title":"Assignment rules, SLAs and escalation","area":"backend","priority":"P2","points":5,"status":"To Do","story":"As a branch admin, I want new cases assigned to branch matchmakers and overdue steps escalated, so that onboarding keeps moving.","acceptance":[["verification exceeds its SLA","the sweep runs","the case is escalated to the branch admin"]],"tasks":[{"title":"Assignment rules by branch","status":"To Do"},{"title":"SLA timers and escalation job","status":"To Do"}],"design":["System requirements section 7 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-15","title":"Track executions, retries and failures","area":"backend","priority":"P2","points":3,"status":"To Do","story":"As operations, I want failed orchestration steps recorded and retried, so that partial failures are visible.","acceptance":[["a brick call fails","the workflow runs","the case records a Failed execution and retries it"]],"tasks":[{"title":"OnboardingExecution entity and retry policy","status":"To Do"}],"design":["System requirements section 6.1 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-16","title":"Integrate document and ID verification outcomes","area":"backend","priority":"P1","points":5,"status":"To Do","story":"As verification staff, I want automated and manual verification results to complete the Verification step, so that trust checks drive approval.","acceptance":[["an ID check passes","the Verification brick publishes the outcome","the step is completed (MOS-011)"]],"tasks":[{"title":"Verification brick contract and events","status":"To Do"}],"design":["System requirements MOS-009, MOS-011 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-17","title":"Support several profiles per account when allowed","area":"fullstack","priority":"P2","points":3,"status":"To Do","story":"As a parent, I want onboarding for each child on one login when the bureau allows it, so that families are served.","acceptance":[["configuration allows two profiles","a parent starts the second onboarding","a separate case is created"]],"tasks":[{"title":"Case keyed by member, not login, with configuration check","status":"To Do"}],"design":["System requirements MOS-003 (System Layer proposal, December 2026)"]},
-      {"id":"SYS1-18","title":"Test the onboarding system end to end","area":"qa","priority":"P0","points":3,"status":"In Progress","story":"As the team, I want unit and end-to-end tests of onboarding, so that the workflow stays correct.","acceptance":[["the tests run","they finish","the case moves from AccountCreated to Published and Cancelled as expected"]],"tasks":[{"title":"17 unit tests in tests/Matrimony.MemberOnboarding.Tests","status":"Done"},{"title":"16-step API smoke run","status":"Done"},{"title":"Automated integration tests in CI","status":"To Do"}],"design":["System requirements section 8 (System Layer proposal, December 2026)"]}
+      {
+        "id": "SYS1-01",
+        "title": "Introduce the System layer for cross-brick workflows",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As the architecture, I want Systems above the bricks that orchestrate business processes through brick contracts, so that bricks keep their capabilities and rules.",
+        "acceptance": [
+          [
+            "a System needs brick data",
+            "it runs",
+            "it calls brick service interfaces and never another brick DbContext"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "src/Systems/01.MemberOnboarding with Domain, DTOs, BusinessLogicServices, Infrastructure and Api projects",
+            "status": "Done"
+          },
+          {
+            "title": "Own schema onboarding and migrations through scripts/database.ps1",
+            "status": "Done"
+          },
+          {
+            "title": "Host composition registers the system and its endpoints",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "System requirements section 6.1 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-02",
+        "title": "Model onboarding cases, steps, transitions and issues",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a bureau, I want one onboarding case per member with step status, history and open issues, so that progress is visible and audited.",
+        "acceptance": [
+          [
+            "a case changes status",
+            "it is saved",
+            "a transition with actor and reason is recorded (MOS-015)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "OnboardingCase, OnboardingStep, OnboardingTransition, OnboardingIssue",
+            "status": "Done"
+          },
+          {
+            "title": "Workflow definition v1 with twelve steps",
+            "status": "Done"
+          },
+          {
+            "title": "OnboardingWorkflow, OnboardingWorkflowVersion and OnboardingExecution as stored entities",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MOS-015, 3.5 (System Layer proposal, December 2026)"
+        ],
+        "progress": [
+          "Workflow and execution entities follow with SYS1-13 and SYS1-15."
+        ]
+      },
+      {
+        "id": "SYS1-03",
+        "title": "Evaluate onboarding steps from the bricks",
+        "area": "backend",
+        "priority": "P0",
+        "points": 8,
+        "status": "Done",
+        "story": "As a member, I want my onboarding progress worked out from my membership, profile, preferences, photos, consent and plan, so that I see exactly what is left.",
+        "acceptance": [
+          [
+            "the profile misses mandatory fields",
+            "progress is read",
+            "the Personal profile step lists them as an open issue (MOS-008)"
+          ],
+          [
+            "optional plan step is missing",
+            "progress is calculated",
+            "it does not lower the percentage (MOS-007)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "OnboardingFactsReader over IMemberAccountService, IProfileEditingService, IPartnerPreferenceService, IMemberConsentReader, IMembershipTierReader, IMemberPlacementReader",
+            "status": "Done"
+          },
+          {
+            "title": "OnboardingStepChecks and OnboardingStatusRule",
+            "status": "Done"
+          },
+          {
+            "title": "Progress from required steps",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "System requirements MOS-005 to MOS-008 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-04",
+        "title": "Start onboarding through self, family and bureau channels",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 3,
+        "status": "In Progress",
+        "story": "As a member, parent or matchmaker, I want to start onboarding once per member, so that the journey is tracked from the first step.",
+        "acceptance": [
+          [
+            "start is sent twice",
+            "the second call runs",
+            "the same case is returned (MOS-002)"
+          ],
+          [
+            "the member belongs to a branch",
+            "the case is evaluated",
+            "tenant and branch come from the Member brick (MOS-004)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "POST /api/onboarding/me/start and /members/{id}/start with channel Self, Family or Bureau",
+            "status": "Done"
+          },
+          {
+            "title": "Idempotent: one case per member",
+            "status": "Done"
+          },
+          {
+            "title": "Several profiles per account when configuration allows (MOS-003)",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MOS-001 to MOS-004 (System Layer proposal, December 2026)"
+        ],
+        "progress": [
+          "MOS-003 is SYS1-17."
+        ]
+      },
+      {
+        "id": "SYS1-05",
+        "title": "Gate submission, verification and approval",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a matchmaker, I want approval refused until every required step is done or overridden, so that only complete, verified profiles are published.",
+        "acceptance": [
+          [
+            "no photo is approved",
+            "approve is sent",
+            "it is refused with onboarding.not_ready listing Verification"
+          ],
+          [
+            "every step is done",
+            "approve is sent",
+            "the Profile brick approves and the case becomes Published (MOS-014)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Submit, approve and reject through IProfileLifecycleService",
+            "status": "Done"
+          },
+          {
+            "title": "Blocking steps listed by OnboardingEvaluator",
+            "status": "Done"
+          },
+          {
+            "title": "Rejection moves the case to ResubmissionRequired (MOS-012)",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "System requirements MOS-008, MOS-009, MOS-011, MOS-012, MOS-014 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-06",
+        "title": "Require consent before publication",
+        "area": "backend",
+        "priority": "P0",
+        "points": 2,
+        "status": "Done",
+        "story": "As the platform, I want terms and privacy consent checked before publication, so that consent evidence always exists.",
+        "acceptance": [
+          [
+            "consent is missing",
+            "approval is attempted",
+            "Consent and privacy blocks it (MOS-010)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "IMemberConsentReader contract implemented by the Member brick",
+            "status": "Done"
+          },
+          {
+            "title": "Visibility settings from the Privacy & Safety brick",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MOS-010 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-07",
+        "title": "Check subscription eligibility for paid publication",
+        "area": "backend",
+        "priority": "P1",
+        "points": 2,
+        "status": "In Progress",
+        "story": "As a bureau, I want paid publication enforced when configured, so that premium rules apply.",
+        "acceptance": [
+          [
+            "paid publication is enabled",
+            "a free member is approved",
+            "approval is refused (MOS-013)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Optional Membership plan step from IMembershipTierReader",
+            "status": "Done"
+          },
+          {
+            "title": "Configuration switch that makes the plan step mandatory",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MOS-013 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-08",
+        "title": "Notify members on onboarding transitions",
+        "area": "backend",
+        "priority": "P1",
+        "points": 2,
+        "status": "Done",
+        "story": "As a member, I want to hear when my onboarding moves forward or needs changes, so that I can act.",
+        "acceptance": [
+          [
+            "the case becomes Published",
+            "it is saved",
+            "an onboarding.status_changed notification is dispatched (MOS-016)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "OnboardingNotifier through INotificationDispatcher",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "System requirements MOS-016 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-09",
+        "title": "Reflect suspension, archive and closure",
+        "area": "backend",
+        "priority": "P1",
+        "points": 2,
+        "status": "In Progress",
+        "story": "As staff, I want onboarding to follow member and profile suspension or closure, so that the journey shows the real state.",
+        "acceptance": [
+          [
+            "the member is suspended",
+            "the case is evaluated",
+            "it becomes Suspended (MOS-017)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Suspended from member Suspended or Closed and profile Suspended or Archived",
+            "status": "Done"
+          },
+          {
+            "title": "Reactivation and closure actions started from the case",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MOS-017 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-10",
+        "title": "Allow audited administrative overrides",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a supervisor, I want to mark a step done with a reason, so that exceptional cases can proceed with an audit trail.",
+        "acceptance": [
+          [
+            "an override has no reason",
+            "it is sent",
+            "it is refused"
+          ],
+          [
+            "a matchmaker overrides",
+            "the request runs",
+            "it is denied without ONBOARDING.CASE.OVERRIDE (MOS-018)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Override, assign and cancel with reason; Approval and Publication cannot be overridden",
+            "status": "Done"
+          },
+          {
+            "title": "ONBOARDING.CASE.VIEW, MANAGE and OVERRIDE permissions",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "System requirements MOS-018 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-11",
+        "title": "Refresh cases from brick events",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As the platform, I want onboarding cases updated when profile or member events arrive, so that lists stay current without polling.",
+        "acceptance": [
+          [
+            "a photo is approved",
+            "the profile event is dispatched",
+            "the case moves to UnderReview"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "IProfileEventSubscriber and IMemberEventSubscriber implementations",
+            "status": "Done"
+          },
+          {
+            "title": "Writes only on real changes; retry on concurrent change",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "System requirements section 6.1 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-12",
+        "title": "Onboarding dashboard and staff case workspace",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member and as staff, I want to see onboarding progress and act on it, so that nobody has to visit every brick screen.",
+        "acceptance": [
+          [
+            "a member opens Onboarding",
+            "the page loads",
+            "they see progress, steps, open issues and history with links to each step"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Public Portal Onboarding screen",
+            "status": "Done"
+          },
+          {
+            "title": "Data Entry Onboarding list with status filter and case screen with assign, submit, approve, reject, override and cancel",
+            "status": "Done"
+          },
+          {
+            "title": "Shared OnboardingProgressPanel",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "System requirements section 5 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-13",
+        "title": "Configure onboarding workflows per tenant and branch",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 8,
+        "status": "To Do",
+        "story": "As a platform admin, I want to configure onboarding steps, order, mandatory and conditional steps, approval policy and versions, so that bureaus run their own process.",
+        "acceptance": [
+          [
+            "a tenant makes verification optional",
+            "a member of that tenant is approved",
+            "the step does not block approval"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Workflow configuration with platform, tenant and branch levels, effective dates and versions",
+            "status": "To Do"
+          },
+          {
+            "title": "Metadata Portal workflow editor",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements section 7 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-14",
+        "title": "Assignment rules, SLAs and escalation",
+        "area": "backend",
+        "priority": "P2",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a branch admin, I want new cases assigned to branch matchmakers and overdue steps escalated, so that onboarding keeps moving.",
+        "acceptance": [
+          [
+            "verification exceeds its SLA",
+            "the sweep runs",
+            "the case is escalated to the branch admin"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Assignment rules by branch",
+            "status": "To Do"
+          },
+          {
+            "title": "SLA timers and escalation job",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements section 7 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-15",
+        "title": "Track executions, retries and failures",
+        "area": "backend",
+        "priority": "P2",
+        "points": 3,
+        "status": "To Do",
+        "story": "As operations, I want failed orchestration steps recorded and retried, so that partial failures are visible.",
+        "acceptance": [
+          [
+            "a brick call fails",
+            "the workflow runs",
+            "the case records a Failed execution and retries it"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "OnboardingExecution entity and retry policy",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements section 6.1 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-16",
+        "title": "Integrate document and ID verification outcomes",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As verification staff, I want automated and manual verification results to complete the Verification step, so that trust checks drive approval.",
+        "acceptance": [
+          [
+            "an ID check passes",
+            "the Verification brick publishes the outcome",
+            "the step is completed (MOS-011)"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Verification brick contract and events",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MOS-009, MOS-011 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-17",
+        "title": "Support several profiles per account when allowed",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a parent, I want onboarding for each child on one login when the bureau allows it, so that families are served.",
+        "acceptance": [
+          [
+            "configuration allows two profiles",
+            "a parent starts the second onboarding",
+            "a separate case is created"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Case keyed by member, not login, with configuration check",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MOS-003 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS1-18",
+        "title": "Test the onboarding system end to end",
+        "area": "qa",
+        "priority": "P0",
+        "points": 3,
+        "status": "In Progress",
+        "story": "As the team, I want unit and end-to-end tests of onboarding, so that the workflow stays correct.",
+        "acceptance": [
+          [
+            "the tests run",
+            "they finish",
+            "the case moves from AccountCreated to Published and Cancelled as expected"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "17 unit tests in tests/Matrimony.MemberOnboarding.Tests",
+            "status": "Done"
+          },
+          {
+            "title": "16-step API smoke run",
+            "status": "Done"
+          },
+          {
+            "title": "Automated integration tests in CI",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements section 8 (System Layer proposal, December 2026)"
+        ]
+      }
     ]
   },
   {
     "epic": "EPIC-28",
     "stories": [
-      {"id":"SYS2-01","title":"Create the Matchmaking System and case model","area":"backend","priority":"P0","points":8,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to create the Matchmaking System and case model, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the MES-017, 4.5 requirements are met"]],"tasks":[{"title":"MatchmakingCase, participants, journey, activities, assignments, outcomes, feedback and transitions in an own schema","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements MES-017, 4.5 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-02","title":"Check candidate eligibility","area":"backend","priority":"P0","points":3,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to check candidate eligibility, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the MES-001, MES-002 requirements are met"]],"tasks":[{"title":"Eligibility from member status, profile publication and plan","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements MES-001, MES-002 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-03","title":"Discover candidates with privacy and scope","area":"backend","priority":"P0","points":5,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to discover candidates with privacy and scope, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the MES-002 to MES-004 requirements are met"]],"tasks":[{"title":"Search brick orchestration with tenant, branch, plan and property-level visibility","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements MES-002 to MES-004 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-04","title":"Recommend candidates with explanations","area":"backend","priority":"P0","points":5,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to recommend candidates with explanations, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the MES-005 to MES-008 requirements are met"]],"tasks":[{"title":"Matching brick recommendations, hard constraints, weights, safe explanations and a duplicate window","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements MES-005 to MES-008 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-05","title":"Orchestrate shortlist and interest in the journey","area":"backend","priority":"P0","points":5,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to orchestrate shortlist and interest in the journey, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the MES-009 to MES-011 requirements are met"]],"tasks":[{"title":"Shortlist and Interest brick calls recorded as journey activities, duplicate active interest prevention","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements MES-009 to MES-011 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-06","title":"Gate contact reveal and chat","area":"backend","priority":"P1","points":5,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to gate contact reveal and chat, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the MES-012, MES-013 requirements are met"]],"tasks":[{"title":"Privacy rules before contact details; chat enabled only after acceptance","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements MES-012, MES-013 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-07","title":"Manage meetings and feedback","area":"fullstack","priority":"P1","points":8,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to manage meetings and feedback, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the MES-014, MES-015 requirements are met"]],"tasks":[{"title":"Meeting request, schedule, reschedule, cancel and feedback","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements MES-014, MES-015 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-08","title":"Coordinate CRM follow-ups and several matchmakers","area":"fullstack","priority":"P1","points":5,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to coordinate CRM follow-ups and several matchmakers, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the MES-016, MES-018 requirements are met"]],"tasks":[{"title":"CRM follow-ups per relationship and multi-matchmaker assignment","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements MES-016, MES-018 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-09","title":"Record journey outcomes","area":"backend","priority":"P1","points":3,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to record journey outcomes, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the MES-017, MES-022 requirements are met"]],"tasks":[{"title":"Engaged, married, unsuccessful and closed outcomes without deleting history","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements MES-017, MES-022 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-10","title":"Notify participants of journey events","area":"backend","priority":"P1","points":2,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to notify participants of journey events, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the MES-019 requirements are met"]],"tasks":[{"title":"Event-driven notifications","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements MES-019 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-11","title":"Apply block, report and safety restrictions","area":"backend","priority":"P0","points":5,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to apply block, report and safety restrictions, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the MES-021 requirements are met"]],"tasks":[{"title":"Safety restrictions across discovery, interest, chat and meetings","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements MES-021 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-12","title":"Report conversion from discovery to marriage","area":"fullstack","priority":"P2","points":5,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to report conversion from discovery to marriage, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the MES-020 requirements are met"]],"tasks":[{"title":"Funnel reports by tenant, branch and matchmaker","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements MES-020 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-13","title":"Build the matchmaking workspace","area":"frontend","priority":"P0","points":8,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to build the matchmaking workspace, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the section 5 requirements are met"]],"tasks":[{"title":"Dashboard, recommendations, compatibility details, shortlist, inbox, chat, meetings, journey timeline","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements section 5 (System Layer proposal, December 2026)"]},
-      {"id":"SYS2-14","title":"Test the matchmaking system end to end","area":"qa","priority":"P1","points":3,"status":"To Do","story":"As a member or matchmaker, I want the matchmaking journey to test the matchmaking system end to end, so that discovery leads to meetings and marriage under the platform rules.","acceptance":[["the capability is built","the journey runs","the section 8 requirements are met"]],"tasks":[{"title":"Unit, integration and end-to-end journey tests","status":"To Do"},{"title":"Data Entry and Public Portal screens for this step","status":"To Do"}],"design":["System requirements section 8 (System Layer proposal, December 2026)"]}
+      {
+        "id": "SYS2-01",
+        "title": "Create the Matchmaking System and case model",
+        "area": "backend",
+        "priority": "P0",
+        "points": 8,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to create the Matchmaking System and case model, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the MES-017, 4.5 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "MatchmakingCase, participants, journey, activities, assignments, outcomes, feedback and transitions in an own schema",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MES-017, 4.5 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-02",
+        "title": "Check candidate eligibility",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to check candidate eligibility, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the MES-001, MES-002 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Eligibility from member status, profile publication and plan",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MES-001, MES-002 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-03",
+        "title": "Discover candidates with privacy and scope",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to discover candidates with privacy and scope, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the MES-002 to MES-004 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Search brick orchestration with tenant, branch, plan and property-level visibility",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MES-002 to MES-004 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-04",
+        "title": "Recommend candidates with explanations",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to recommend candidates with explanations, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the MES-005 to MES-008 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Matching brick recommendations, hard constraints, weights, safe explanations and a duplicate window",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MES-005 to MES-008 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-05",
+        "title": "Orchestrate shortlist and interest in the journey",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to orchestrate shortlist and interest in the journey, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the MES-009 to MES-011 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Shortlist and Interest brick calls recorded as journey activities, duplicate active interest prevention",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MES-009 to MES-011 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-06",
+        "title": "Gate contact reveal and chat",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to gate contact reveal and chat, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the MES-012, MES-013 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Privacy rules before contact details; chat enabled only after acceptance",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MES-012, MES-013 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-07",
+        "title": "Manage meetings and feedback",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 8,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to manage meetings and feedback, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the MES-014, MES-015 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Meeting request, schedule, reschedule, cancel and feedback",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MES-014, MES-015 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-08",
+        "title": "Coordinate CRM follow-ups and several matchmakers",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to coordinate CRM follow-ups and several matchmakers, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the MES-016, MES-018 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "CRM follow-ups per relationship and multi-matchmaker assignment",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MES-016, MES-018 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-09",
+        "title": "Record journey outcomes",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to record journey outcomes, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the MES-017, MES-022 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Engaged, married, unsuccessful and closed outcomes without deleting history",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MES-017, MES-022 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-10",
+        "title": "Notify participants of journey events",
+        "area": "backend",
+        "priority": "P1",
+        "points": 2,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to notify participants of journey events, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the MES-019 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Event-driven notifications",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MES-019 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-11",
+        "title": "Apply block, report and safety restrictions",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to apply block, report and safety restrictions, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the MES-021 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Safety restrictions across discovery, interest, chat and meetings",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MES-021 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-12",
+        "title": "Report conversion from discovery to marriage",
+        "area": "fullstack",
+        "priority": "P2",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to report conversion from discovery to marriage, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the MES-020 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Funnel reports by tenant, branch and matchmaker",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements MES-020 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-13",
+        "title": "Build the matchmaking workspace",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 8,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to build the matchmaking workspace, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the section 5 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Dashboard, recommendations, compatibility details, shortlist, inbox, chat, meetings, journey timeline",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements section 5 (System Layer proposal, December 2026)"
+        ]
+      },
+      {
+        "id": "SYS2-14",
+        "title": "Test the matchmaking system end to end",
+        "area": "qa",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a member or matchmaker, I want the matchmaking journey to test the matchmaking system end to end, so that discovery leads to meetings and marriage under the platform rules.",
+        "acceptance": [
+          [
+            "the capability is built",
+            "the journey runs",
+            "the section 8 requirements are met"
+          ]
+        ],
+        "tasks": [
+          {
+            "title": "Unit, integration and end-to-end journey tests",
+            "status": "To Do"
+          },
+          {
+            "title": "Data Entry and Public Portal screens for this step",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "System requirements section 8 (System Layer proposal, December 2026)"
+        ]
+      }
     ]
   }
 ]

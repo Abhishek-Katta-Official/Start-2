@@ -15,6 +15,18 @@ Every piece of work on this platform, whether a feature, a brick, a system or a 
 
 ## Rules for every step
 
+- **Existing bugs and gaps in every cycle.** Each cycle's scope is drawn from four sources, and at least half of its points go to the first three:
+  1. defects found in step 6 of the previous cycle (`docs/qa/findings-*.md`);
+  2. open items in `docs/gaps/*.md`;
+  3. the P0 and P1 items in the latest `docs/reports/missing-parts-*.md`;
+  4. new market gaps.
+  Step 6 tests the whole application, not only the new stories, and records every existing bug it finds.
+- **Jira and Confluence stay in sync.** The owner approved this on 2026-12-13. After step 3 and after every merge, set the story statuses in `jira/plan/backlog/*.json`, then run:
+  1. `npm run jira:backlog`;
+  2. `npm run jira:backlog-sync -- --apply`;
+  3. `npm run jira:confluence-publish -- --apply`.
+  Status mapping: `todo` is To Do; `in_progress`, `built` and `merged` are In Progress; `verified` is Done.
+
 - **Start from what exists.** Read `CLAUDE.md`, the gap files, the latest report in `docs/reports/` and the last findings file before starting.
 - **Each step is a job.** Run each step with its agent, in its own worktree when agents run at once. The main session only orchestrates, checks the outputs and commits.
 - **Definition of done** (from CLAUDE.md): `dotnet build` with 0 warnings, `dotnet test`, `npm run typecheck`, `npm run check:rules` with 0 violations, `npm audit` with 0 vulnerabilities, `expo-doctor` passing, and the Playwright demo passing with 0 skipped steps. Today's warnings are tomorrow's errors.

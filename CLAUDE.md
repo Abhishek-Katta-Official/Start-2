@@ -228,6 +228,8 @@ Every feature, brick, system or portal task follows the eight-step lifecycle in 
   - agents with no commits are restarted from their stories.
 - `npm run tracker` serves the progress portal at `http://localhost:4300`. It reads that file plus the live git branches.
 
+Every cycle also fixes existing bugs and business gaps: at least half of its points come from QA findings, `docs/gaps/` and the missing-parts report. Jira and Confluence are synced, with `--apply`, after step 3 and after every merge; the owner approved this on 2026-12-13. See the lifecycle document for the commands.
+
 Anything only the owner can provide (accounts, keys, decisions, legal text, assets) goes into [docs/requests/OWNER-REQUESTS.md](docs/requests/OWNER-REQUESTS.md); continue with a mock meanwhile. Commit and push each verified part with a detailed message.
 
 ## Rules for Claude

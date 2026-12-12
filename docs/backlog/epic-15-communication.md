@@ -189,7 +189,7 @@ As a platform admin, I want to edit the text of every notification per channel a
 
 ### [ ] INT-40 Polite decline reasons
 
-**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** fullstack | **Cycle:** CY1-4
+**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** fullstack | **Cycle:** CY1-4
 
 As a member declining an interest, I want to pick a polite reason in one tap, and as the sender I want a kind message instead of silence, so that declining is easy and respectful.
 
@@ -297,7 +297,7 @@ As a member declining an interest, I want to pick a polite reason in one tap, an
 
 ### [ ] INT-41 Member interest cards driven by availableActions
 
-**Status:** To Do | **Priority:** P0 | **Points:** 2 | **Area:** frontend | **Cycle:** CY1-4
+**Status:** In Progress | **Priority:** P0 | **Points:** 2 | **Area:** frontend | **Cycle:** CY1-4
 
 As a member, I want the interest card to show exactly the actions the server allows (accept, decline, withdraw, remind, request information, respond), so that I never press a button that fails.
 
@@ -396,7 +396,7 @@ As a member, I want the interest card to show exactly the actions the server all
 
 ### [ ] INT-42 Reply-pending nudge before sending new interests
 
-**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY1-4
+**Status:** In Progress | **Priority:** P1 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY1-4
 
 As a member, I want to be reminded how many interests are waiting for my reply, and to answer overdue ones before I send more, so that everyone gets replies (Hinge-style reply limits raised responsiveness by 20 %).
 
@@ -513,7 +513,7 @@ As a member, I want to be reminded how many interests are waiting for my reply, 
 
 ### [ ] INT-43 Interest history reader for other bricks
 
-**Status:** To Do | **Priority:** P1 | **Points:** 2 | **Area:** backend | **Cycle:** CY1-5
+**Status:** In Progress | **Priority:** P1 | **Points:** 2 | **Area:** backend | **Cycle:** CY1-5
 
 As the Search brick, I need the ids of members someone has already contacted, accepted or declined, without reading Interest tables, so that search can hide them.
 
