@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `identity`
 **MVP:** Registration, phone OTP, login, JWT + refresh, password reset, roles. MFA, social login and device management in V1.
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-12
 
 ## 1. Purpose
 
@@ -36,6 +36,8 @@ Answer "who is this person and how are they allowed to access the platform?". Id
 | US-01-03 | As a member, I want to reset my password through OTP so that I can recover my account. | P1 |
 | US-01-04 | As a member, I want to see and sign out of my active devices so that my account stays secure. | P2 |
 | US-01-05 | As a super admin, I want to assign roles and permissions so that staff only reach the features their role allows. | P1 |
+| US-01-06 | As a bureau administrator, I want walk-in registration to create member logins only and to refuse staff roles and placement it would ignore (ID-24). | P0 |
+| US-01-07 | As the platform, I want each account's last activity shared with other bricks through IMemberActivityReader so that search can show recently active members (ID-23). | P1 |
 
 ## 5. Acceptance criteria
 
@@ -48,6 +50,10 @@ Answer "who is this person and how are they allowed to access the platform?". Id
 **US-01-02 Sign in**
 
 - **Given** a user enters wrong credentials 5 times **when** they try again **then** the account is locked for 15 minutes and the attempt is logged.
+
+**ID-24 Walk-in registration**
+
+- **Given** a matchmaker posts /api/identity/users with roleCode PLATFORM_ADMIN **when** it is validated **then** identity.walk_in_role_not_allowed is returned and no account is created.
 
 ## 6. Functional requirements
 
@@ -71,6 +77,8 @@ Answer "who is this person and how are they allowed to access the platform?". Id
 | BR-01-03 | Staff roles always carry a tenant and, where relevant, a branch. |
 | BR-01-04 | Authorization never relies on role-name checks in code; use permissions and policies. |
 | BR-01-05 | Passwords are hashed (ASP.NET Core Identity defaults); OTPs are rate-limited. |
+| BR-01-06 | POST /api/identity/users creates Member logins only; a non-member roleCode returns identity.walk_in_role_not_allowed and tenantId/branchId return identity.walk_in_placement_not_allowed (ID-24). |
+| BR-01-07 | LastActiveOn changes on sign-in and on refresh, at most once per 15 minutes; only member accounts are exposed through IMemberActivityReader (ID-23). |
 
 ## 8. Domain model
 

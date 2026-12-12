@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `verification`
 **MVP:** Phone, email, photo and profile verification with checklist, remarks, history and badge. ID and professional verification in V1.
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-12
 
 ## 1. Purpose
 

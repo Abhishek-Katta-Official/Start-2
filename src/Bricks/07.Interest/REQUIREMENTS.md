@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `engagement`
 **MVP:** Send, accept, reject, withdraw, expire with daily limits.
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-12
 
 ## 1. Purpose
 
@@ -32,6 +32,8 @@ Represent "I am interested in this member". An accepted interest connects two me
 | US-07-01 | As a member, I want to send an interest with a short message so that the other person knows I'm interested. | P0 |
 | US-07-02 | As a member, I want to accept or reject interests so that I control who can contact me. | P0 |
 | US-07-03 | As a member, I want unanswered interests to expire so that my inbox stays clean. | P2 |
+| US-07-04 | As a member, I want to decline with a polite reason and as a sender get a kind message (INT-40). | P1 |
+| US-07-05 | As a member, I want to be nudged to answer overdue interests before sending more (INT-42). | P1 |
 
 ## 5. Acceptance criteria
 
@@ -40,6 +42,10 @@ Represent "I am interested in this member". An accepted interest connects two me
 - **Given** a member already has an active interest to the same person **when** they send another **then** it is refused as a duplicate.
 - **Given** the receiver has blocked the sender **when** the sender sends an interest **then** it is refused without revealing the block.
 - **Given** a Basic member reached the daily limit **when** they send another **then** they are asked to upgrade.
+
+**INT-42 Reply nudge**
+
+- **Given** a member has more overdue received interests than the threshold **when** they send a new interest **then** interest.reply_pending is returned.
 
 ## 6. Functional requirements
 
@@ -59,6 +65,8 @@ Represent "I am interested in this member". An accepted interest connects two me
 | BR-07-02 | No duplicate active interest: UNIQUE(SenderMemberId, ReceiverMemberId, Active). |
 | BR-07-03 | No interest to or from a blocked member. |
 | BR-07-04 | Respect privacy rules that prohibit contact. |
+| BR-07-05 | Decline reasons are a fixed list (NOT_MY_PREFERENCE, LOCATION, FAMILY_DECISION, ALREADY_IN_TALKS, OTHER); the sender only sees a generic kind message (INT-40). |
+| BR-07-06 | Sending is refused with interest.reply_pending when overdue received interests reach the policy threshold; staff sources bypass and are audited (INT-42). |
 
 ## 8. Domain model
 

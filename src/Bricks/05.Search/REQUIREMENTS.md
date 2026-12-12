@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `search`
 **MVP:** Basic, advanced, preference and combined search over a SQL Server candidate projection, with configurable filters, block and discoverability rules, tenant scope, compatibility scores, saved searches, history and daily alerts.
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-12
 
 ## 1. Purpose
 
@@ -38,6 +38,9 @@ Let a member, family delegate or matchmaker explicitly ask "find profiles that s
 | US-05-04 | As a member, I want to save a search and get alerts for new results so that I don't repeat it. | P1 |
 | US-05-05 | As a matchmaker, I want to search for an assisted member and across my bureau so that I can shortlist candidates for families. | P1 |
 | US-05-06 | As an administrator, I want to rename, hide, disable and narrow filters per bureau and branch so that each bureau searches its own way. | P1 |
+| US-05-07 | As a member, I want every search mode to show only the opposite gender by default, without an override (SRCH-34). | P0 |
+| US-05-08 | As a member, I want a recently active filter and an "Active this week" signal that respects last-seen privacy (SRCH-35). | P1 |
+| US-05-09 | As a member, I want profiles I already contacted, accepted or declined hidden from search, with a toggle (SRCH-36). | P1 |
 
 ## 5. Acceptance criteria
 
@@ -60,6 +63,11 @@ Let a member, family delegate or matchmaker explicitly ask "find profiles that s
 
 - **Given** a branch switches on a filter its bureau turned off **when** it saves **then** search.configuration_rejected is returned.
 
+**SRCH-34 Gender default**
+
+- **Given** a Male member runs a Basic search without a gender filter **when** results load **then** only Female candidates are returned.
+- **Given** a member sends a gender filter that differs from the default **when** the search is validated **then** search.gender_locked is returned.
+
 ## 6. Functional requirements
 
 | ID | Requirement |
@@ -81,6 +89,9 @@ Let a member, family delegate or matchmaker explicitly ask "find profiles that s
 | BR-05-02 | Members search only discoverable candidates; staff search inside their staff scope and may use staff-only filters. |
 | BR-05-03 | Sensitive filters (religion, community, caste, income) never offer suggestion lists; caste, income and horoscope are off until the platform enables them. |
 | BR-05-04 | Cards never carry contact details. |
+| BR-05-05 | Every member-context search adds GENDER = opposite of the member's published gender; members and matchmakers-for-member cannot change it (search.gender_locked); staff tenant searches have no default (SRCH-34). |
+| BR-05-06 | The activity filter only matches candidates whose last-seen audience is Everyone or Members; cards carry a band, never a timestamp (SRCH-35). |
+| BR-05-07 | Member searches exclude counterparts of open, accepted and declined interests by default (SRCH-36). |
 
 ## 8. Domain model
 

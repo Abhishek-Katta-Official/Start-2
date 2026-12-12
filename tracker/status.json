@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-12T19:13:57.402Z",
+  "updatedOn": "2026-12-12T19:21:11.212Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -97,7 +97,7 @@
       "name": "interest-brick",
       "role": "Interest",
       "step": 5,
-      "status": "running",
+      "status": "done",
       "branch": "worktree-agent-af48a03896610298a",
       "stories": [
         "INT-43",
@@ -106,8 +106,8 @@
         "INT-41"
       ],
       "startedOn": "2026-12-12T19:12:07.581Z",
-      "finishedOn": null,
-      "notes": "Resumed after the usage limit",
+      "finishedOn": "2026-12-12T19:21:07.650Z",
+      "notes": "INT-40..43 built; 562 tests pass; INT-41 two accessibility items deferred",
       "model": "opus",
       "effort": "inherited",
       "modelNote": "Started before the router; resumed on its original model"
@@ -116,15 +116,15 @@
       "name": "privacy-safety-brick",
       "role": "Privacy and safety",
       "step": 5,
-      "status": "running",
+      "status": "done",
       "branch": "worktree-agent-a7e6f7b9e92990c5a",
       "stories": [
         "PS-18",
         "PS-15"
       ],
       "startedOn": "2026-12-12T19:12:07.716Z",
-      "finishedOn": null,
-      "notes": "Resumed after the usage limit",
+      "finishedOn": "2026-12-12T19:19:03.201Z",
+      "notes": "PS-18 and PS-15 part 1 built; 529 tests pass; merge with or after Identity",
       "model": "opus",
       "effort": "inherited",
       "modelNote": "Started before the router; resumed on its original model"
@@ -133,16 +133,16 @@
       "name": "profile-brick",
       "role": "Profile",
       "step": 5,
-      "status": "paused",
+      "status": "running",
       "branch": "worktree-agent-a4a4e3dca7353e7eb",
       "stories": [
         "PRF-40",
         "PRF-41",
         "PRF-42"
       ],
-      "startedOn": "2026-12-12T20:09:17+05:30",
+      "startedOn": "2026-12-12T19:19:03.770Z",
       "finishedOn": null,
-      "notes": "Stopped by the 5-hour usage limit; work saved in its branch; resume after 12:30 am",
+      "notes": "Resumed after the usage limit",
       "model": "opus",
       "effort": "inherited",
       "modelNote": "Started before the router; resumed on its original model"
@@ -169,12 +169,12 @@
       "name": "platform-engineer",
       "role": "Docker and Kubernetes",
       "step": 5,
-      "status": "paused",
+      "status": "running",
       "branch": "worktree-agent-a4888029fe5ecc32c",
       "stories": [],
-      "startedOn": "2026-12-12T20:09:17+05:30",
+      "startedOn": "2026-12-12T19:21:11.212Z",
       "finishedOn": null,
-      "notes": "Dockerfiles, compose, Kubernetes, CI pipeline. Stopped by the 5-hour usage limit; work saved in its branch; resume after 12:30 am",
+      "notes": "Resumed after the usage limit",
       "model": "opus",
       "effort": "inherited",
       "modelNote": "Started before the router; resumed on its original model"
@@ -307,7 +307,7 @@
       "brick": "Interest",
       "title": "Interest history reader for other bricks",
       "points": 2,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     },
     {
@@ -316,7 +316,7 @@
       "brick": "Interest",
       "title": "Polite decline reasons",
       "points": 3,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     },
     {
@@ -325,7 +325,7 @@
       "brick": "Interest",
       "title": "Reply-pending nudge before sending new interests",
       "points": 5,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     },
     {
@@ -334,7 +334,7 @@
       "brick": "Interest",
       "title": "Interest cards show only the actions allowed now",
       "points": 2,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     },
     {
@@ -343,7 +343,7 @@
       "brick": "Privacy and safety",
       "title": "Who can see my activity, and a preferences-changed event",
       "points": 3,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     },
     {
@@ -352,7 +352,7 @@
       "brick": "Privacy and safety",
       "title": "Privacy centre: visibility, blocks and consents",
       "points": 5,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     }
   ],

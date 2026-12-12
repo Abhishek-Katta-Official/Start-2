@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `engagement`
 **MVP:** Named private shortlists, add/remove, priority and review status, private notes, tags, comparison of 2-4 candidates, reminders, settings and activity history (spec "08. Shortlist", SH-01 to SH-40, phases 1-3).
-**Last updated:** 2026-12-05
+**Last updated:** 2026-12-12
 
 ## 1. Purpose
 

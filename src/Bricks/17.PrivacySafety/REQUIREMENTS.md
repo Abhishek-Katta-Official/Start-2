@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `privacy`
 **MVP:** Visibility settings, contact unlock, block, report, moderation queue, consent.
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-12
 
 ## 1. Purpose
 
@@ -32,6 +32,7 @@ Protect sensitive personal and family information. Visibility is decided by view
 | US-17-01 | As a member, I want to choose who sees my photos, contact details, income and horoscope. | P0 |
 | US-17-02 | As a member, I want to block someone so that they can never contact me. | P0 |
 | US-17-03 | As a moderator, I want to review reports and warn, suspend or ban members. | P1 |
+| US-17-04 | As a member, I want a privacy centre for discoverability, photo, contact, online and last-seen audiences, my blocks and my consents (PS-15). | P0 |
 
 ## 5. Acceptance criteria
 
@@ -39,6 +40,10 @@ Protect sensitive personal and family information. Visibility is decided by view
 
 - **Given** a member set photos to Accepted Connections **when** a non-connected member views the profile **then** photos are blurred.
 - **Given** a member blocks another **when** either searches, matches or chats **then** they no longer see each other anywhere.
+
+**PS-15 Privacy centre**
+
+- **Given** a member sets discoverability to Hidden in the privacy centre **when** another member searches **then** the hidden member is not returned.
 
 ## 6. Functional requirements
 
@@ -58,6 +63,7 @@ Protect sensitive personal and family information. Visibility is decided by view
 | BR-17-01 | Blocking is mutual and immediate across Search, Matching, Interest and Chat. |
 | BR-17-02 | Privacy is enforced on the server, never only in the UI. |
 | BR-17-03 | Soft delete is not legal erasure. |
+| BR-17-04 | The activity band other members see follows LastSeenVisibility, shared through IActivityVisibilityReader; preference changes publish PrivacyPreferencesChanged (PS-18). |
 
 ## 8. Domain model
 

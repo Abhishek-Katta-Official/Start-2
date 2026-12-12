@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `tenant`
 **MVP:** Bureau tenants with lifecycle (Provisioning, Active, Suspended, ClosurePending, Closed), platform-only idempotent provisioning, hashed owner invitations, and tenant resolution from the signed-in identity that feeds the EF Core global query filters.
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-12
 
 ## 1. Purpose
 

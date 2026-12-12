@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `profile`
 **MVP:** 10-step wizard, drafts, completion %, photos, submit, verification, admin approval, duplicate detection, audit (Jira PF-01 to PF-14).
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-12
 
 ## 1. Purpose
 
@@ -38,6 +38,7 @@ Collect a complete, structured matrimonial profile through a 10-step wizard, cre
 | US-03-03 | As a member, I want to see my completion percentage and missing sections so that I know what to finish. | P1 |
 | US-03-04 | As a bureau admin, I want to review, approve, reject or suspend profiles so that only genuine profiles are published. | P0 |
 | US-03-05 | As a matchmaker, I want possible duplicate profiles flagged before I create one so that the database stays clean. | P1 |
+| US-03-06 | As a member, I want photos set to Matches shown to the members I am connected with, and On request photos shown to members whose request I approved (PRF-40, PRF-41). | P0 |
 
 ## 5. Acceptance criteria
 
@@ -50,6 +51,11 @@ Collect a complete, structured matrimonial profile through a 10-step wizard, cre
 
 - **Given** a profile has no approved photo **when** an admin tries to publish it **then** publishing is refused (BR-03-02).
 - **Given** an admin rejects a profile with a reason **when** the member opens it **then** they see the reason and can edit and resubmit.
+
+**PRF-41 Photo requests**
+
+- **Given** an owner approves a photo request **when** the requester opens the profile **then** the On request photos are shown to that requester only.
+- **Given** the owner revokes the request **when** the requester opens the profile again **then** the On request photos are hidden again.
 
 ## 6. Functional requirements
 
@@ -88,6 +94,7 @@ Collect a complete, structured matrimonial profile through a 10-step wizard, cre
 | BR-03-09 | BR-009: Draft profiles never appear in public search. |
 | BR-03-10 | BR-010: A suspended profile disappears from matching immediately. |
 | BR-03-11 | The full address is never shown to other members; only city and state. |
+| BR-03-12 | A Matches photo is visible only to connected members; an OnRequest photo only to members with an approved PhotoAccessRequest; Private photos never (PRF-40, PRF-41). |
 
 ## 8. Domain model
 

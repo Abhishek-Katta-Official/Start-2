@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `member`
 **MVP:** Member business record with immutable member number, lifecycle state machine and status history, self, family-managed and bureau-assisted registration, linked users and delegated access, one primary bureau with branch history, consents, tags, relationships, closure/deletion requests, merge, outbox events and field configuration.
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-12
 
 ## 1. Purpose
 
