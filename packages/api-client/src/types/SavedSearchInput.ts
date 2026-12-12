@@ -8,4 +8,5 @@ export interface SavedSearchInput {
   sort?: string;
   alertFrequency?: string;
   includeUnknown?: boolean;
+  excludeContacted?: boolean;
 }

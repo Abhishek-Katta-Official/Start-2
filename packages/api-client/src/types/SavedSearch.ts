@@ -14,4 +14,5 @@ export interface SavedSearch {
   lastPreferenceVersion: number | null;
   lastAlertedOn: string | null;
   createdOn: string;
+  excludeContacted: boolean;
 }

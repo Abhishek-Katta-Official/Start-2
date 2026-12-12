@@ -3,11 +3,10 @@ using Matrimony.Search.Domain.Repositories;
 using Matrimony.Search.Domain.Rules;
 using Matrimony.Search.Domain.Values;
 using Matrimony.SharedKernel.Matching;
-using Matrimony.SharedKernel.Safety;
 
 namespace Matrimony.Search.BusinessLogicServices.Helpers;
 
-public sealed class CandidateFinder(ICandidateSearchDocumentRepository documents, IPrivacyPolicyDecider privacy, MatchScoreEnricher scores, SearchClock clock)
+public sealed class CandidateFinder(ICandidateSearchDocumentRepository documents, CandidateExclusionReader exclusionReader, MatchScoreEnricher scores, SearchClock clock)
 {
     public static readonly TimeSpan Timeout = TimeSpan.FromSeconds(5);
 
@@ -17,7 +16,7 @@ public sealed class CandidateFinder(ICandidateSearchDocumentRepository documents
         timeout.CancelAfter(Timeout);
         try
         {
-            return await FindWithinAsync(run, await BuildQueryAsync(run.Context, plan, run.Sort, timeout.Token), timeout.Token);
+            return await FindExcludingAsync(run, plan, timeout.Token);
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
@@ -25,17 +24,24 @@ public sealed class CandidateFinder(ICandidateSearchDocumentRepository documents
         }
     }
 
-    public async Task<CandidateQuery> BuildQueryAsync(SearchContext context, SearchPlan plan, SearchSort sort, CancellationToken cancellationToken) =>
+    public async Task<CandidateQuery> BuildQueryAsync(SearchContext context, SearchPlan plan, SearchSort sort, bool excludesContacted, CancellationToken cancellationToken) =>
+        BuildQuery(context, plan, sort, await exclusionReader.ReadAsync(context, excludesContacted, cancellationToken));
+
+    private async Task<CandidateResults> FindExcludingAsync(SearchRun run, SearchPlan plan, CancellationToken cancellationToken)
+    {
+        var exclusions = await exclusionReader.ReadAsync(run.Context, run.ExcludesContacted, cancellationToken);
+        var found = await FindWithinAsync(run, BuildQuery(run.Context, plan, run.Sort, exclusions), cancellationToken);
+        return found with { Exclusions = exclusions };
+    }
+
+    private CandidateQuery BuildQuery(SearchContext context, SearchPlan plan, SearchSort sort, CandidateExclusions exclusions) =>
         new(
             SearchPlanRules.Pair(plan.Filters),
-            await ListExcludedAsync(context, cancellationToken),
+            exclusions.ExcludedUserIds,
             context.IsMemberContext,
             context.IsMemberContext ? null : context.Scope,
             clock.Today,
             sort == SearchSort.Compatibility ? SearchSort.RecentlyUpdated : sort);
-
-    private async Task<IReadOnlyList<Guid>> ListExcludedAsync(SearchContext context, CancellationToken cancellationToken) =>
-        context.MemberUserId is { } memberUserId ? [memberUserId, .. (await privacy.ListWithheldSubjectsAsync(memberUserId, PrivacyActions.Discover, cancellationToken)).RequireActorAllowed()] : [];
 
     private async Task<CandidateResults> FindWithinAsync(SearchRun run, CandidateQuery query, CancellationToken cancellationToken) =>
         run.Sort == SearchSort.Compatibility && run.Context.MemberUserId is { } memberUserId

@@ -39,6 +39,7 @@ public static class SearchBusinessLogicRegistration
             .AddScoped<SearchFeatureGuard>()
             .AddScoped<SearchPlanner>()
             .AddScoped<MatchScoreEnricher>()
+            .AddScoped<CandidateExclusionReader>()
             .AddScoped<CandidateFinder>()
             .AddScoped<CandidateProjectionBuilder>()
             .AddScoped<CandidateEligibilityChecker>()

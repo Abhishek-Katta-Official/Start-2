@@ -10,6 +10,7 @@ export function SearchResultList({ search, renderActions }: CandidateSearchSecti
   return result ? (
     <>
       <Notice tone="info" title={countLabel(result.totalCount, 'profile found', 'profiles found')} message={mapFilterSummaries(result.appliedFilters)} />
+      {result.isContactedExcluded && <Notice tone="info" title="Profiles you've already contacted are hidden" message={result.totalCount === 0 ? 'Choose Show under the filters to see profiles you have contacted.' : 'Choose Show under the filters to see them again.'} />}
       {result.ignoredCriteria.length > 0 && <Notice tone="warning" title="Some preferences could not be searched" items={result.ignoredCriteria} />}
       {!result.isCompatibilityAvailable && result.sort === 'Compatibility' && <Notice tone="warning" title="Compatibility scores are unavailable right now" />}
       {result.results.map((candidate) => (

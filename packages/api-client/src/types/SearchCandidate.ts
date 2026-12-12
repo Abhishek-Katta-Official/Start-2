@@ -22,4 +22,5 @@ export interface SearchCandidate {
   joinedOn: string;
   profileStatus: string | null;
   memberStatus: string | null;
+  isContacted: boolean;
 }

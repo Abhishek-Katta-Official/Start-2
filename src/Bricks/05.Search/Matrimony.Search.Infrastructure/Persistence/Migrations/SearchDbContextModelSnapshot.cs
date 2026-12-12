@@ -319,6 +319,11 @@ namespace Matrimony.Search.Infrastructure.Persistence.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<bool>("ExcludeContacted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
                     b.Property<string>("Filters")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

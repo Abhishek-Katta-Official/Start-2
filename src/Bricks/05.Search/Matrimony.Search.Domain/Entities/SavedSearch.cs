@@ -39,6 +39,8 @@ public sealed class SavedSearch : AuditableEntity
 
     public List<Guid> KnownCandidateIds { get; private set; } = [];
 
+    public bool ExcludeContacted { get; private set; } = true;
+
     public bool IsOpen => Status != SavedSearchStatus.Archived;
 
     public static SavedSearch Create(Guid ownerUserId, Guid createdByUserId, SavedSearchDefinition definition)
@@ -51,8 +53,8 @@ public sealed class SavedSearch : AuditableEntity
     public void Change(SavedSearchDefinition definition)
     {
         SavedSearchRules.EnsureValid(definition);
-        (Name, Description, Mode, Filters, Sort, AlertFrequency) =
-            (definition.Name.Trim(), definition.Description?.Trim(), definition.Mode, [.. definition.Filters], definition.Sort, definition.AlertFrequency);
+        (Name, Description, Mode, Filters, Sort, AlertFrequency, ExcludeContacted) =
+            (definition.Name.Trim(), definition.Description?.Trim(), definition.Mode, [.. definition.Filters], definition.Sort, definition.AlertFrequency, definition.ExcludesContacted);
     }
 
     public void Pause() => Status = SavedSearchRules.RequireTransition(Status, SavedSearchStatus.Paused);

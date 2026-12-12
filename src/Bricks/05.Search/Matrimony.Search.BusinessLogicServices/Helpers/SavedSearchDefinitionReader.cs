@@ -14,6 +14,6 @@ public sealed class SavedSearchDefinitionReader(SearchFieldResolver fieldResolve
         IReadOnlyList<SearchFilter> filters = mode == SearchMode.Preference ? [] : SearchGenderRules.Lock(SearchFilterNormalizer.NormalizeAll(request.Filters.MapToFilters(request.IncludeUnknown)), SearchGenderRules.RequireSystemFilter(context), false);
         SearchFilterValidation.EnsureValid(filters, await fieldResolver.ReadForContextAsync(context, cancellationToken));
         await features.EnsureAllowedAsync(context, filters, cancellationToken);
-        return request.MapToDefinition(filters);
+        return request.MapToDefinition(filters, ContactedExclusionRules.Resolve(context, request.ExcludeContacted));
     }
 }

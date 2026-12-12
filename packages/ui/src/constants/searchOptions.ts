@@ -4,4 +4,5 @@ export const searchOptions = {
   sorts: ['Recently updated', 'Recently joined', 'Age ascending', 'Age descending', 'Height ascending', 'Height descending', 'Compatibility'],
   alertFrequencies: ['None', 'Daily', 'Weekly'],
   yesNo: ['Yes', 'No'],
+  contacted: ['Hide', 'Show'],
 } as const;
