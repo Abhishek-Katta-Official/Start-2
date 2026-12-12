@@ -31,6 +31,13 @@ public sealed class InMemoryUserAccountRepository(params UserAccount[] accounts)
     public Task<IReadOnlyList<Guid>> ListMembersActiveSinceAsync(DateTimeOffset since, CancellationToken cancellationToken) =>
         Task.FromResult<IReadOnlyList<Guid>>(accounts.Where(UserActivityRules.IsMemberActiveSince(since).Compile()).Select(user => user.Id).ToList());
 
+    public Task<IReadOnlyDictionary<Guid, string>> ListDisplayNamesAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken)
+    {
+        LastRequestedIds = userIds;
+        var named = accounts.Where(UserDisplayNameRules.HasDisplayName().Compile()).Where(user => userIds.Contains(user.Id));
+        return Task.FromResult<IReadOnlyDictionary<Guid, string>>(named.ToDictionary(user => user.Id, user => user.DisplayName!));
+    }
+
     public Task<int> CountCreatedByAsync(Guid creatorUserId, CancellationToken cancellationToken) => throw new NotSupportedException();
 
     public Task SaveChangesAsync(CancellationToken cancellationToken) => Task.CompletedTask;

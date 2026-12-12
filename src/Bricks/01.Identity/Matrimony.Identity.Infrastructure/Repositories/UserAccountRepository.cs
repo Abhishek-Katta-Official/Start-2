@@ -43,6 +43,13 @@ public sealed class UserAccountRepository(IdentityDbContext context) : IUserAcco
             .Select(user => user.Id)
             .ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyDictionary<Guid, string>> ListDisplayNamesAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken) =>
+        await context.UserAccounts.AsNoTracking()
+            .Where(UserDisplayNameRules.HasDisplayName())
+            .Where(user => userIds.Contains(user.Id))
+            .Select(user => new { user.Id, DisplayName = user.DisplayName! })
+            .ToDictionaryAsync(user => user.Id, user => user.DisplayName, cancellationToken);
+
     public Task<int> CountCreatedByAsync(Guid creatorUserId, CancellationToken cancellationToken) =>
         context.UserAccounts.CountAsync(user => user.CreatedBy == creatorUserId.ToString(), cancellationToken);
 

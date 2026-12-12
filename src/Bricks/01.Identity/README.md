@@ -58,6 +58,8 @@ Staff accounts are created by registering the login, then `POST /api/identity/us
 | `IStaffScopeReader`, `IUserDirectory`, `ITenantAccessGranter`, `IPermissionReader` | `Services/` | see the interfaces | existing |
 | `Activity/IMemberActivityReader` (ID-23, used by Search) | `Services/MemberActivityReader` | `ListLastActiveAsync(ids)`: last-active time per id; `ListActiveSinceAsync(since)`: ids active since then | Member accounts only (`UserAccount.Role == Member`, the highest assigned role), never-active accounts are left out, timestamps only: no IP, device or session data |
 
+| `Directory/IUserDisplayNameReader` (ID-25, used by PrivacySafety's block list) | `Services/UserDisplayNameReader` | `ListDisplayNamesAsync(ids)`: display name per id | `DisplayName` only (no phone, email, role or status); ids without a display name are left out; callers show names only to someone entitled to see them |
+
 ### Last active (ID-23)
 
 `UserAccount.LastActiveOn` is set on every sign-in (OTP, password, registration verification: `RecordSignIn`) and on `POST /api/identity/refresh` (`RecordActivity`), throttled by `Domain/Rules/UserActivityRules` to one write per 15 minutes per account. Column `UserAccounts.LastActiveOn` with index `IX_UserAccounts_LastActiveOn`, migration `AddUserLastActiveOn` (backfilled from `LastSignInOn`). Consumers must apply the member's activity audience (PrivacySafety `IActivityVisibilityReader`) before showing anything derived from it.

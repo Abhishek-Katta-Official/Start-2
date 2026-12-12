@@ -38,6 +38,7 @@ public static class IdentityBusinessLogicRegistration
             .AddScoped<IStaffScopeReader, StaffScopeReader>()
             .AddScoped<IUserDirectory, UserDirectory>()
             .AddScoped<IMemberActivityReader, MemberActivityReader>()
+            .AddScoped<IUserDisplayNameReader, UserDisplayNameReader>()
             .AddScoped<ITenantAccessGranter, TenantAccessGranter>()
             .AddScoped<IPermissionReader>(provider => provider.GetRequiredService<EffectiveAccessResolver>())
             .AddSingleton<IAccessTokenIssuer, AccessTokenIssuer>();
