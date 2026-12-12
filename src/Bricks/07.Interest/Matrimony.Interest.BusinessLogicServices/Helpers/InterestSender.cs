@@ -12,6 +12,7 @@ public sealed class InterestSender(
     InterestEligibilityGuard eligibility,
     InterestPolicyReader policies,
     InterestSendHistoryReader histories,
+    InterestReplyNudgeGuard nudges,
     InterestOpener opener,
     InterestClock clock)
 {
@@ -26,6 +27,7 @@ public sealed class InterestSender(
         await eligibility.EnsureCanSendAsync(actor.MemberUserId, request.ReceiverUserId, cancellationToken);
         var policy = await policies.ReadForMemberAsync(actor.MemberUserId, cancellationToken);
         InterestSendingRules.EnsureAllowed(await histories.ReadAsync(actor.MemberUserId, request.ReceiverUserId, change.Now, cancellationToken), policy.Settings, change.Now);
+        await nudges.EnsureCanSendAsync(policy.Settings, change, cancellationToken);
         return await opener.OpenAsync(actor, request, policy, change, cancellationToken);
     }
 }

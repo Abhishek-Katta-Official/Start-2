@@ -18,7 +18,7 @@ function EngagementSettings() {
 
 export default function EngagementSettingsScreen() {
   return (
-    <ScreenContainer overline="Phase 4 · Engagement" title="Engagement" subtitle="Interest expiry, cooling-off and daily limits, and shortlist sizes for free and paid members.">
+    <ScreenContainer overline="Phase 4 · Engagement" title="Engagement" subtitle="Interest expiry, cooling-off, daily limits and the reply nudge, and shortlist sizes for free and paid members.">
       <RequirePlatformAdmin>
         <EngagementSettings />
       </RequirePlatformAdmin>

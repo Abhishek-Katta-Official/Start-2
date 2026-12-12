@@ -21,7 +21,9 @@ public sealed record InterestPolicySettings(
     bool AllowReinterestAfterDecline = false,
     bool RequireSubscription = false,
     bool RequireMatchmakerApproval = false,
-    bool AllowBulkInterest = false)
+    bool AllowBulkInterest = false,
+    int ReplyNudgeThreshold = Rules.InterestReplyNudgeRules.DefaultThreshold,
+    int ReplyNudgeAfterDays = Rules.InterestReplyNudgeRules.DefaultAfterDays)
 {
     public static InterestPolicySettings Default => new();
 

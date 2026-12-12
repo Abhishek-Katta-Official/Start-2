@@ -445,6 +445,12 @@ namespace Matrimony.Interest.Infrastructure.Persistence.Migrations
                             b1.Property<int>("ReminderDaysBeforeExpiry")
                                 .HasColumnType("int");
 
+                            b1.Property<int>("ReplyNudgeAfterDays")
+                                .HasColumnType("int");
+
+                            b1.Property<int>("ReplyNudgeThreshold")
+                                .HasColumnType("int");
+
                             b1.Property<bool>("RequireMatchmakerApproval")
                                 .HasColumnType("bit");
 

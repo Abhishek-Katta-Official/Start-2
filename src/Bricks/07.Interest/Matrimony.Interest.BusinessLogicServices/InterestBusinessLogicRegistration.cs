@@ -40,6 +40,6 @@ public static class InterestBusinessLogicRegistration
             .AddScoped<InterestCommitter>().AddScoped<InterestConnector>().AddScoped<InterestLoader>().AddScoped<InterestPeople>()
             .AddScoped<InterestSummaryReader>().AddScoped<InterestConnectionViews>().AddScoped<InterestResponseBuilder>().AddScoped<InterestInboxReader>()
             .AddScoped<InterestSafetyEnforcer>().AddScoped<InterestSafetyGate>().AddScoped<InterestActionRunner>().AddScoped<InterestReciprocator>()
-            .AddScoped<InterestOpener>().AddScoped<InterestSender>().AddScoped<InterestModerationRecorder>().AddScoped<InterestPolicyAuthority>()
+            .AddScoped<InterestOpener>().AddScoped<InterestReplyNudgeGuard>().AddScoped<InterestSender>().AddScoped<InterestModerationRecorder>().AddScoped<InterestPolicyAuthority>()
             .AddScoped<InterestPolicyPublisher>();
 }

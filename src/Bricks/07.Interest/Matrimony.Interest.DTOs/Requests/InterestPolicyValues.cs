@@ -21,4 +21,6 @@ public sealed record InterestPolicyValues(
     bool AllowReinterestAfterDecline,
     bool RequireSubscription,
     bool RequireMatchmakerApproval,
-    bool AllowBulkInterest);
+    bool AllowBulkInterest,
+    int ReplyNudgeThreshold = 10,
+    int ReplyNudgeAfterDays = 3);

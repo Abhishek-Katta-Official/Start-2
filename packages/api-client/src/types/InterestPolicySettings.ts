@@ -20,4 +20,6 @@ export interface InterestPolicySettings {
   requireSubscription: boolean;
   requireMatchmakerApproval: boolean;
   allowBulkInterest: boolean;
+  replyNudgeThreshold: number;
+  replyNudgeAfterDays: number;
 }

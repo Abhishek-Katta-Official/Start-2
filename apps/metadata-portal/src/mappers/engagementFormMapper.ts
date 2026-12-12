@@ -7,6 +7,8 @@ export const mapEngagementForm = (interest: EngagementSettings, shortlist: Short
   coolingOffDays: `${interest.coolingOffDays}`,
   freeDailyInterestLimit: `${interest.freeDailyInterestLimit}`,
   paidDailyInterestLimit: `${interest.paidDailyInterestLimit}`,
+  replyNudgeThreshold: `${interest.replyNudgeThreshold ?? 10}`,
+  replyNudgeAfterDays: `${interest.replyNudgeAfterDays ?? 3}`,
   freeShortlistLimit: `${shortlist.freeLimit}`,
   paidShortlistLimit: `${shortlist.paidLimit}`,
   maxShortlists: `${shortlist.maxShortlists ?? 10}`,
@@ -27,6 +29,8 @@ export const mapInterestSettingsRequest = (values: EngagementFormValues): Engage
   coolingOffDays: toWholeNumber(values.coolingOffDays),
   freeDailyInterestLimit: toWholeNumber(values.freeDailyInterestLimit),
   paidDailyInterestLimit: toWholeNumber(values.paidDailyInterestLimit),
+  replyNudgeThreshold: toWholeNumber(values.replyNudgeThreshold),
+  replyNudgeAfterDays: toWholeNumber(values.replyNudgeAfterDays),
 });
 
 export const mapShortlistSettingsRequest = (values: EngagementFormValues): ShortlistSettings => ({

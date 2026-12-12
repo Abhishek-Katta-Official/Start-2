@@ -13,7 +13,8 @@ public static class InterestPolicyMapper
             settings.MaximumPendingOutgoing, settings.MaximumPendingIncoming, settings.FreeDailyRequests, settings.PaidDailyRequests,
             settings.ExpirationDays, settings.ReminderDaysBeforeExpiry, settings.AllowReminders, settings.MaximumRemindersPerRequest,
             settings.AllowInformationRequest, settings.MaximumInformationRequests, settings.AllowReinterestAfterWithdrawal, settings.AllowReinterestAfterExpiry,
-            settings.ReinterestCooldownDays, settings.AllowReinterestAfterDecline, settings.RequireSubscription, settings.RequireMatchmakerApproval, settings.AllowBulkInterest);
+            settings.ReinterestCooldownDays, settings.AllowReinterestAfterDecline, settings.RequireSubscription, settings.RequireMatchmakerApproval, settings.AllowBulkInterest,
+            settings.ReplyNudgeThreshold, settings.ReplyNudgeAfterDays);
 
     public static InterestPolicySettings MapToSettings(this InterestPolicyValues values) =>
         new(
@@ -21,7 +22,8 @@ public static class InterestPolicyMapper
             values.MaximumPendingOutgoing, values.MaximumPendingIncoming, values.FreeDailyRequests, values.PaidDailyRequests,
             values.ExpirationDays, values.ReminderDaysBeforeExpiry, values.AllowReminders, values.MaximumRemindersPerRequest,
             values.AllowInformationRequest, values.MaximumInformationRequests, values.AllowReinterestAfterWithdrawal, values.AllowReinterestAfterExpiry,
-            values.ReinterestCooldownDays, values.AllowReinterestAfterDecline, values.RequireSubscription, values.RequireMatchmakerApproval, values.AllowBulkInterest);
+            values.ReinterestCooldownDays, values.AllowReinterestAfterDecline, values.RequireSubscription, values.RequireMatchmakerApproval, values.AllowBulkInterest,
+            values.ReplyNudgeThreshold, values.ReplyNudgeAfterDays);
 
     public static InterestPolicyResponse MapToResponse(this InterestPolicy policy) =>
         new(policy.Id, policy.Scope.ToString(), policy.ScopeId, policy.Status.ToString(), policy.Version, policy.Settings.MapToValues(), policy.Notes, policy.EffectiveFrom, policy.EffectiveTo);

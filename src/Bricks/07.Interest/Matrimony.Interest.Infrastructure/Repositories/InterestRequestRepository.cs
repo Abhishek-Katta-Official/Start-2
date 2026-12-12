@@ -70,6 +70,12 @@ public sealed class InterestRequestRepository(InterestDbContext context) : IInte
             .Distinct()
             .ToListAsync(cancellationToken);
 
+    public async Task<InterestReplyBacklog> CountReplyBacklogAsync(Guid receiverUserId, DateTimeOffset overdueBefore, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var awaiting = context.InterestRequests.WhereAwaitingReceiver(receiverUserId, now);
+        return new(await awaiting.CountAsync(cancellationToken), await awaiting.CountAsync(interest => interest.SentOn < overdueBefore, cancellationToken));
+    }
+
     public async Task<InterestCounts> CountForMemberAsync(Guid memberUserId, CancellationToken cancellationToken) =>
         new(
             await context.InterestRequests.WhereAwaiting().CountAsync(interest => interest.ReceiverUserId == memberUserId, cancellationToken),
