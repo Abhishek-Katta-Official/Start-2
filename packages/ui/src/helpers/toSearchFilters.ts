@@ -12,7 +12,7 @@ const toChoices = (field: SearchField, values: string[]): SearchFilterInput[] =>
   values.length === 0 ? [] : [{ fieldCode: field.code, operator: field.operators.includes('In') ? 'In' : field.defaultOperator, values }];
 
 export const toSearchFilters = (field: SearchField, value: SearchFieldValue | undefined): SearchFilterInput[] =>
-  !value ? []
+  !value || field.isLocked ? []
   : field.dataType === 'Number' ? toRange(field, value)
   : field.dataType === 'Boolean' ? value.values.slice(0, 1).map((answer) => ({ fieldCode: field.code, operator: 'Equals', values: [answer === 'Yes' ? 'true' : 'false'] }))
   : toChoices(field, field.options ? value.values : splitText(value.text));

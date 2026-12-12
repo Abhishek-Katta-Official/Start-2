@@ -7,4 +7,5 @@ export interface SearchFilterSummary {
   to: number | null;
   includeUnknown: boolean;
   summary: string;
+  isSystem: boolean;
 }

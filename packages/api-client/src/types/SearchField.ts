@@ -17,4 +17,6 @@ export interface SearchField {
   isStaffOnly: boolean;
   requiresUpgrade: boolean;
   hasSuggestions: boolean;
+  isLocked: boolean;
+  lockedValues: string[] | null;
 }

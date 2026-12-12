@@ -26,7 +26,7 @@ export const mapCandidateMeta = (candidate: SearchCandidate) =>
 export const mapCandidateBadges = (candidate: SearchCandidate) =>
   [candidate.profileNumber, candidate.hasPhoto ? 'Photo' : null, candidate.profileStatus, candidate.memberStatus].filter((badge): badge is string => Boolean(badge));
 
-export const mapFilterSummaries = (filters: SearchFilterSummary[]) => (filters.length === 0 ? 'No filters' : filters.map((filter) => filter.summary).join(' · '));
+export const mapFilterSummaries = (filters: SearchFilterSummary[]) => (filters.length === 0 ? 'No filters' : filters.map((filter) => (filter.isSystem ? `${filter.summary} (from your profile)` : filter.summary)).join(' · '));
 
 export const mapSavedSearchSubtitle = (savedSearch: SavedSearch) =>
   `${savedSearch.mode} · ${savedSearch.status} · alerts ${savedSearch.alertFrequency.toLowerCase()} · ${mapFilterSummaries(savedSearch.filters)}`;

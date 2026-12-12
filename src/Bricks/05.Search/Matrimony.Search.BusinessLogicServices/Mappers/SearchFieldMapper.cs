@@ -6,10 +6,10 @@ namespace Matrimony.Search.BusinessLogicServices.Mappers;
 
 public static class SearchFieldMapper
 {
-    public static IReadOnlyList<SearchFieldResponse> MapToResponses(this IEnumerable<EffectiveSearchField> fields, bool canUseAdvanced) =>
-        fields.Select(field => field.MapToResponse(canUseAdvanced)).ToList();
+    public static IReadOnlyList<SearchFieldResponse> MapToResponses(this IEnumerable<EffectiveSearchField> fields, bool canUseAdvanced, SearchFilter? lockedFilter = null) =>
+        fields.Select(field => field.MapToResponse(canUseAdvanced, lockedFilter is not null && string.Equals(lockedFilter.FieldCode, field.Code, StringComparison.OrdinalIgnoreCase) ? lockedFilter : null)).ToList();
 
-    public static SearchFieldResponse MapToResponse(this EffectiveSearchField field, bool canUseAdvanced) =>
+    public static SearchFieldResponse MapToResponse(this EffectiveSearchField field, bool canUseAdvanced, SearchFilter? lockedFilter = null) =>
         new(
             field.Code,
             field.Definition.Section.ToString(),
@@ -28,5 +28,7 @@ public static class SearchFieldMapper
             field.Definition.IsSensitive,
             field.Definition.IsStaffOnly,
             field.Definition.IsAdvanced && !canUseAdvanced,
-            field.Definition.DataType == SearchDataType.Lookup && !field.Definition.HasFixedOptions && !field.Definition.IsSensitive);
+            field.Definition.DataType == SearchDataType.Lookup && !field.Definition.HasFixedOptions && !field.Definition.IsSensitive,
+            lockedFilter is not null,
+            lockedFilter?.Values);
 }

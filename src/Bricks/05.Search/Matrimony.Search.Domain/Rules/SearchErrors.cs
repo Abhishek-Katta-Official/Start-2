@@ -11,6 +11,8 @@ public static class SearchErrors
     public const string InvalidRange = "search.invalid_range";
     public const string FieldDisabled = "search.field_disabled";
     public const string ContradictoryFilters = "search.contradictory_filters";
+    public const string GenderLocked = "search.gender_locked";
+    public const string GenderRequired = "search.gender_required";
 
     public static BusinessRuleException Rejected(IReadOnlyList<SearchIssue> issues) =>
         new(issues[0].Code, "Some search filters can't be used. Correct them and search again.", issues.Select(issue => issue.Describe()).ToList());
@@ -28,6 +30,12 @@ public static class SearchErrors
 
     public static BusinessRuleException ResultWindowExceeded(int maximum) =>
         new(InvalidRange, $"Only the first {maximum} results can be browsed. Add filters to narrow the search.");
+
+    public static BusinessRuleException GenderLockedFor(string fixedGender) =>
+        new(GenderLocked, $"Search shows {fixedGender} profiles, based on your profile. Remove the gender filter and search again.", [SearchFieldCodes.Gender]);
+
+    public static BusinessRuleException GenderMissing() =>
+        new(GenderRequired, "Add your gender to your profile to search.");
 
     public static BusinessRuleException Timeout() => new("search.timeout", "The search took too long. Add filters to narrow it and try again.");
 
