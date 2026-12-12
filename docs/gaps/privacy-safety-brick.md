@@ -16,6 +16,8 @@ Last reviewed: 2026-12-06. Overall coverage: about 62 % (backend of PS-01, PS-02
 | 6 | Consent location | PrivacySafety now owns consent purposes, wording versions and records (`IConsentReader`). Member's `MemberConsent` and `IMemberConsentReader` (used by Onboarding) still exist; migrating them is open (P0). |
 | 7 | Member permissions | Member-facing routes use `SignedIn` (like the rest of the platform); the member self permissions are still seeded on the `MEMBER` role. Staff routes use `PRIVACY.*` / `SAFETY.*` permissions. |
 | 8 | Tenant scope | Moderation queue, cases, restrictions and data-subject requests are scoped through `ModerationScope`: platform staff see everything, tenant staff only subjects whose primary tenant (`IMemberPlacementReader`) is theirs. |
+| 9 | Activity reader location (PS-18) | The story asks to register `ActivityVisibilityReader` in `PrivacySafetyInfrastructureRegistration`. Like the other SharedKernel readers (`MemberBlockReader`, `ConsentReader`) it lives in `BusinessLogicServices/Services` and is registered in `PrivacySafetyBusinessLogicRegistration`; it reads through `IPrivacyPreferenceRepository.ListLastSeenVisibilitiesAsync`, which batches ids in chunks of 500 to stay under SQL Server's parameter limit. |
+| 10 | Preferences-changed payload (PS-18) | `PrivacyPreferencesChanged` uses the existing outbox columns: `SubjectUserId` is the member and `Code` is the new version number. No preference values are published. Every save raises it, even when the values did not change, because every save bumps the version. |
 
 ## What exists today
 
@@ -116,5 +118,5 @@ Stories from lifecycle step 3, cycle 1 ([cycle-1.md](../process/cycles/cycle-1.m
 |-----|--------|-------|
 | Member privacy centre, part 1: `privacySafetyApi`/`privacySafetyKeys`, Public Portal `/privacy` (visibility audiences, blocked list with unblock, consents with withdraw), Profile link. Block list needs display names (`IUserDisplayNameReader`, Identity). | Missing | PS-15 (part 1) |
 | Member privacy centre, part 2: report and block on cards, my restrictions and appeal, data requests. | Missing | PS-15 (part 2, not cycle 1) |
-| No contract exposing the last-seen audience to Search and no event when privacy preferences change. Needs `IActivityVisibilityReader`, `ActivityAudience`, `PrivacyPreferencesChanged`. | Missing | PS-18 |
+| Last-seen audience for Search and a preferences-changed event: `ActivityVisibilityReader` implements `IActivityVisibilityReader` (`ActivityAudienceMapper`, default Connections), and every preferences save writes `PrivacyPreferencesChanged` to the outbox in the same save (`PrivacyPreferenceChanger`). Unit tests in `ActivityVisibilityTests` and `PrivacyPreferenceChangeTests`. | Done | PS-18 |
 | Snooze (hide for a set number of days) needs a `HiddenUntil` field and an expiry job. | Missing (follow-up) | — |

@@ -32,6 +32,7 @@ public static class PrivacySafetyBusinessLogicRegistration
             .AddScoped<IConsentReader, ConsentReader>()
             .AddScoped<ISafetyReportSubmitter, SafetyReportSubmitter>()
             .AddScoped<IPrivacyPolicyDecider, PrivacyPolicyDecider>()
+            .AddScoped<IActivityVisibilityReader, ActivityVisibilityReader>()
             .AddScoped<PrivacySafetyOutboxDispatcher>()
             .AddScoped<RestrictionExpiryRunner>();
 
@@ -41,5 +42,5 @@ public static class PrivacySafetyBusinessLogicRegistration
             .AddScoped<ConsentTextPublisher>().AddScoped<PrivacyDecisionFactsReader>().AddScoped<WithheldSubjectsReader>().AddScoped<SafetyReportIntake>()
             .AddScoped<ModerationCaseRouter>().AddScoped<ModerationScope>().AddScoped<CaseReportFollower>().AddScoped<RestrictionEvents>()
             .AddScoped<RestrictionIssuer>().AddScoped<ModerationActionTaker>().AddScoped<RestrictionLoader>().AddScoped<AppealHandler>()
-            .AddScoped<DataSubjectRequestHandler>();
+            .AddScoped<DataSubjectRequestHandler>().AddScoped<PrivacyPreferenceChanger>();
 }

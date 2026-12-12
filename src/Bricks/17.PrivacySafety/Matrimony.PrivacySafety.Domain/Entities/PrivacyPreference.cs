@@ -6,6 +6,8 @@ namespace Matrimony.PrivacySafety.Domain.Entities;
 
 public sealed class PrivacyPreference : AuditableEntity
 {
+    public const AudienceVisibility DefaultLastSeenVisibility = AudienceVisibility.Connections;
+
     private PrivacyPreference()
     {
     }
@@ -34,7 +36,7 @@ public sealed class PrivacyPreference : AuditableEntity
             PhotoVisibility = AudienceVisibility.Members,
             ContactVisibility = AudienceVisibility.Connections,
             OnlineStatusVisibility = AudienceVisibility.Members,
-            LastSeenVisibility = AudienceVisibility.Connections,
+            LastSeenVisibility = DefaultLastSeenVisibility,
             UpdatedAt = now,
         };
 
