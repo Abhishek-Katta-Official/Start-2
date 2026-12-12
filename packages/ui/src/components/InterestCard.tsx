@@ -2,9 +2,11 @@ import { ActivityIndicator } from 'react-native';
 import { colors } from '@matrimony/config';
 import { describeInterestBadges, describeInterestMeta, describeInterestNote } from '../formatting/describeInterest';
 import { listInterestActions } from '../formatting/listInterestActions';
+import { describeMessageSheet } from '../helpers/describeMessageSheet';
 import { useInterestCardActions } from '../hooks/useInterestCardActions';
 import type { InterestCardProps } from '../types/InterestCardProps';
 import { DeclineReasonSheet } from './DeclineReasonSheet';
+import { InterestMessageSheet } from './InterestMessageSheet';
 import { PremiumButton } from './PremiumButton';
 import { ProfileSummaryCard } from './ProfileSummaryCard';
 
@@ -26,6 +28,12 @@ export function InterestCard({ interest, onAct, isBusy = false }: InterestCardPr
         ))
       )}
       <DeclineReasonSheet isVisible={actions.openAction === 'decline'} personName={interest.otherDisplayName} onConfirm={actions.confirm} onClose={actions.close} />
+      <InterestMessageSheet
+        isVisible={actions.openAction === 'request-information' || actions.openAction === 'respond-information'}
+        title={describeMessageSheet(actions.openAction, interest.otherDisplayName)}
+        onConfirm={actions.confirm}
+        onClose={actions.close}
+      />
     </ProfileSummaryCard>
   );
 }

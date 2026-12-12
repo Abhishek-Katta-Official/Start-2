@@ -149,6 +149,6 @@ Stories from lifecycle step 3, cycle 1 ([cycle-1.md](../process/cycles/cycle-1.m
 | Gap | Status | Story |
 |-----|--------|-------|
 | Decline reasons: fixed list `InterestDeclineReasons` (`interest.invalid_reason`), stored on the reply and a `Decline` message, shown to the receiver side only; the sender sees the kind message. Member `DeclineReasonSheet` in `InterestCard`. | Done | INT-40 |
-| Member `InterestCard` ignores `availableActions` (part of P0 "Member-facing UI"). | Missing | INT-41 |
+| `InterestCard` renders only `availableActions` (decline and information sheets). Still open: per-person accessible button names and a disabled button state need optional props on the shared `PremiumButton` (outside this brick); a spinner replaces the buttons while an action runs. No TypeScript unit-test runner exists for `interestActionMapper`. | Done | INT-41 |
 | Reply nudge: `ReplyNudgeThreshold`/`ReplyNudgeAfterDays` (migration `AddReplyNudgePolicy`), `interest.reply_pending` on send, staff bypass audited, tighten-only narrowing (`interest.policy_too_loose`), summary counts, Public Portal banner and Metadata Engagement fields. Send buttons outside the Interests screen (Matches, Search, profile view) show the server message through `describeError` rather than a dedicated paused state. | Done | INT-42 |
 | No contract for other bricks to learn whom a member already contacted. `InterestHistoryReader` now implements `IInterestHistoryReader` (open, Accepted and Declined requests in either direction, distinct ids only). | Done | INT-43 |
