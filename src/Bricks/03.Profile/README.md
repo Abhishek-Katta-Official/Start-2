@@ -80,3 +80,8 @@ These tools are read-only: `profile_list`, `profile_find`, `profile_review_queue
 ## Tests
 
 - `tests/Matrimony.Profile.Tests` holds the lifecycle, section rule, configuration guardrail, completion, quality and upload tests.
+
+## Portal screens
+
+- `ProfileViewCard` shows the server's `photoAccess` state through `ProfilePhotoAccessNotice` ("Photos visible after you connect", "Request photo", "Request pending", "Not available right now"); it never computes visibility itself.
+- `PhotoRequestInbox` (Received and Sent tabs; Approve, Decline, Revoke with confirmation, Withdraw) appears in the Photos tab of `ProfileManagementPanel`, in the "Photo requests" tab of `MemberWorkspace`, and on the Public Portal screen `/photo-requests`.

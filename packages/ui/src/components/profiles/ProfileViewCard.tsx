@@ -4,12 +4,14 @@ import { humanize } from '../../formatting/humanize';
 import type { ProfileViewCardProps } from '../../types/ProfileViewCardProps';
 import { FormCard } from '../FormCard';
 import { Notice } from '../Notice';
+import { ProfilePhotoAccessNotice } from './ProfilePhotoAccessNotice';
 import { ProtectedPhoto } from './ProtectedPhoto';
 
 export function ProfileViewCard({ view }: ProfileViewCardProps) {
   return (
     <FormCard title={`${view.displayName}${view.age ? `, ${view.age}` : ''}`} subtitle={view.headline ?? `Profile ${view.profileNumber}`}>
       <View style={styles.photos}>{view.photos.map((photo) => <ProtectedPhoto key={photo.id} photo={photo} />)}</View>
+      <ProfilePhotoAccessNotice view={view} />
       {view.sections.map((section) => (
         <View key={section.section} style={styles.section}>
           <Text style={styles.heading}>{humanize(section.section)}</Text>
