@@ -18,4 +18,5 @@ export interface SearchResult {
   configurationVersion: string;
   executedOn: string;
   durationMs: number;
+  isContactedExcluded: boolean;
 }

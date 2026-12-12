@@ -3,6 +3,7 @@ using Matrimony.Search.BusinessLogicServices.Interfaces;
 using Matrimony.Search.BusinessLogicServices.Services;
 using Matrimony.SharedKernel.Members;
 using Matrimony.SharedKernel.Profiles;
+using Matrimony.SharedKernel.Safety;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -21,10 +22,12 @@ public static class SearchBusinessLogicRegistration
             .AddScoped<ISearchConfigurationService, SearchConfigurationService>()
             .AddScoped<ISearchIndexService, SearchIndexService>()
             .AddScoped<SearchIndexRebuilder>()
+            .AddScoped<SearchActivityRefresher>()
             .AddScoped<SearchHistoryPurger>()
             .AddScoped<SavedSearchAlertRunner>()
             .AddScoped<IProfileEventSubscriber, SearchProfileEventSubscriber>()
-            .AddScoped<IMemberEventSubscriber, SearchMemberEventSubscriber>();
+            .AddScoped<IMemberEventSubscriber, SearchMemberEventSubscriber>()
+            .AddScoped<IPrivacySafetyEventSubscriber, SearchPrivacySafetySubscriber>();
     }
 
     public static IServiceCollection AddSearchSchedule(this IServiceCollection services) =>
@@ -39,7 +42,9 @@ public static class SearchBusinessLogicRegistration
             .AddScoped<SearchFeatureGuard>()
             .AddScoped<SearchPlanner>()
             .AddScoped<MatchScoreEnricher>()
+            .AddScoped<CandidateExclusionReader>()
             .AddScoped<CandidateFinder>()
+            .AddScoped<ActivityBandResolver>()
             .AddScoped<CandidateProjectionBuilder>()
             .AddScoped<CandidateEligibilityChecker>()
             .AddScoped<SearchExecutionRecorder>()

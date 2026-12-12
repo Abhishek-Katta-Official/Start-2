@@ -32,5 +32,6 @@ public static class SearchFilterMapper
             filter.From,
             filter.To,
             filter.IncludeUnknown,
-            SearchFilterFormatter.Describe(filter, SearchFieldCatalogue.Find(filter.FieldCode)));
+            SearchFilterFormatter.Describe(filter, SearchFieldCatalogue.Find(filter.FieldCode)),
+            filter.IsSystem);
 }

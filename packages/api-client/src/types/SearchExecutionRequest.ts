@@ -7,4 +7,5 @@ export interface SearchExecutionRequest {
   page?: number;
   pageSize?: number;
   includeUnknown?: boolean;
+  excludeContacted?: boolean;
 }

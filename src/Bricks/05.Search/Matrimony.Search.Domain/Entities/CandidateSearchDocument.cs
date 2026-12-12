@@ -1,6 +1,7 @@
 using Matrimony.Search.Domain.Rules;
 using Matrimony.Search.Domain.Values;
 using Matrimony.SharedKernel;
+using Matrimony.SharedKernel.Safety;
 
 namespace Matrimony.Search.Domain.Entities;
 
@@ -46,6 +47,10 @@ public sealed class CandidateSearchDocument : AuditableEntity
 
     public int ProjectionVersion { get; private set; }
 
+    public DateTimeOffset? LastActiveOn { get; private set; }
+
+    public ActivityAudience? ActivityAudience { get; private set; }
+
     public static CandidateSearchDocument Create(Guid candidateUserId) => new() { CandidateUserId = candidateUserId };
 
     public void Apply(CandidateIndexEntry entry, DateTimeOffset now)
@@ -55,6 +60,13 @@ public sealed class CandidateSearchDocument : AuditableEntity
         (Facts, SourceVersion, JoinedOn, ProfileUpdatedOn, IndexedOn, ProjectionVersion) =
             (entry.Facts, entry.SourceVersion, entry.JoinedOn, entry.ProfileUpdatedOn, now, CurrentProjectionVersion);
         IsDiscoverable = CandidateDiscoverability.IsDiscoverable(ProfileStatus, MemberStatus);
+    }
+
+    public bool ApplyActivity(DateTimeOffset? lastActiveOn, ActivityAudience? audience)
+    {
+        var isChanged = LastActiveOn != lastActiveOn || ActivityAudience != audience;
+        (LastActiveOn, ActivityAudience) = (lastActiveOn, audience);
+        return isChanged;
     }
 
     public void Withdraw(DateTimeOffset now) =>

@@ -10,8 +10,8 @@ namespace Matrimony.Search.BusinessLogicServices.Mappers;
 
 public static class SavedSearchMapper
 {
-    public static SavedSearchDefinition MapToDefinition(this SavedSearchRequest request, IReadOnlyList<SearchFilter> filters) =>
-        new(request.Name ?? string.Empty, request.Description, SearchEnumParser.ParseMode(request.Mode), filters, SearchEnumParser.ParseSort(request.Sort), SearchEnumParser.ParseFrequency(request.AlertFrequency));
+    public static SavedSearchDefinition MapToDefinition(this SavedSearchRequest request, IReadOnlyList<SearchFilter> filters, bool excludesContacted) =>
+        new(request.Name ?? string.Empty, request.Description, SearchEnumParser.ParseMode(request.Mode), filters, SearchEnumParser.ParseSort(request.Sort), SearchEnumParser.ParseFrequency(request.AlertFrequency), excludesContacted);
 
     public static SavedSearchResponse MapToResponse(this SavedSearch savedSearch, bool canSeeSensitive) =>
         new(
@@ -27,7 +27,8 @@ public static class SavedSearchMapper
             savedSearch.LastResultCount,
             savedSearch.LastPreferenceVersion,
             savedSearch.LastAlertedOn,
-            savedSearch.CreatedOn);
+            savedSearch.CreatedOn,
+            savedSearch.ExcludeContacted);
 
     public static SavedSearchStatistics MapToStatistics(this IReadOnlyList<SavedSearch> savedSearches) =>
         new(

@@ -29,6 +29,10 @@ namespace Matrimony.Search.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("ActivityAudience")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<Guid?>("BranchId")
                         .HasColumnType("uniqueidentifier");
 
@@ -69,6 +73,9 @@ namespace Matrimony.Search.Infrastructure.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<DateTimeOffset>("JoinedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("LastActiveOn")
                         .HasColumnType("datetimeoffset");
 
                     b.Property<string>("MemberStatus")
@@ -281,6 +288,8 @@ namespace Matrimony.Search.Infrastructure.Persistence.Migrations
                     b.HasIndex("CandidateUserId")
                         .IsUnique();
 
+                    b.HasIndex("LastActiveOn");
+
                     b.HasIndex("IsDiscoverable", "ProfileUpdatedOn");
 
                     b.HasIndex("TenantId", "BranchId");
@@ -318,6 +327,11 @@ namespace Matrimony.Search.Infrastructure.Persistence.Migrations
                     b.Property<string>("Description")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("ExcludeContacted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
 
                     b.Property<string>("Filters")
                         .IsRequired()

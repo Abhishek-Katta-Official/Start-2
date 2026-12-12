@@ -37,4 +37,5 @@ public static class SearchFieldCodes
     public const string ManglikStatus = "MANGLIK_STATUS";
     public const string ProfileStatus = "PROFILE_STATUS";
     public const string MemberStatus = "MEMBER_STATUS";
+    public const string ActivityLastActive = "ACTIVITY_LAST_ACTIVE";
 }

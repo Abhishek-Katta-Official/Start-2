@@ -16,21 +16,11 @@ public static class PreferenceSearchFilters
         ["FAMILY_STATUS"] = FamilyStatus, ["RASHI"] = Rashi, ["NAKSHATRA"] = Nakshatra, ["MANGLIK_STATUS"] = ManglikStatus,
     };
 
-    public static IReadOnlyList<SearchFilter> Build(MatchPreferenceSnapshot preference, string? memberGender) =>
-        [.. ListGender(memberGender), .. ListMustHaves(preference), .. ListExclusions(preference)];
+    public static IReadOnlyList<SearchFilter> Build(MatchPreferenceSnapshot preference) =>
+        [.. ListMustHaves(preference), .. ListExclusions(preference)];
 
     public static IReadOnlyList<string> ListUnsupported(MatchPreferenceSnapshot preference) =>
         preference.ListExclusions().Where(exclusion => !SearchFieldOfPreferenceField.ContainsKey(exclusion.FieldCode)).Select(exclusion => $"{exclusion.FieldCode} exclusion is not searchable").ToList();
-
-    public static string? OppositeGender(string? gender) => gender switch
-    {
-        "Male" => "Female",
-        "Female" => "Male",
-        _ => null,
-    };
-
-    private static IEnumerable<SearchFilter> ListGender(string? memberGender) =>
-        OppositeGender(memberGender) is { } wanted ? [new SearchFilter(Gender, SearchOperator.Equals, [wanted])] : [];
 
     private static IEnumerable<SearchFilter> ListMustHaves(MatchPreferenceSnapshot preference) =>
         new[]

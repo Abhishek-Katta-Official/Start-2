@@ -24,5 +24,12 @@ public sealed class CandidateSearchDocumentConfiguration : IEntityTypeConfigurat
         builder.ComplexProperty(document => document.Facts, facts => facts.UsePlainColumnNames());
         builder.HasIndex(document => new { document.IsDiscoverable, document.ProfileUpdatedOn });
         builder.HasIndex(document => new { document.TenantId, document.BranchId });
+        ConfigureActivity(builder);
+    }
+
+    private static void ConfigureActivity(EntityTypeBuilder<CandidateSearchDocument> builder)
+    {
+        builder.Property(document => document.ActivityAudience).StoreAsString(20);
+        builder.HasIndex(document => document.LastActiveOn);
     }
 }

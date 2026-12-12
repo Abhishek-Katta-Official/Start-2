@@ -18,23 +18,20 @@ public sealed class PreferenceSearchFilterTests
     };
 
     [Fact]
-    public void SearchesTheOppositeGender()
-    {
-        var gender = PreferenceSearchFilters.Build(Preference, "Male").Single(filter => filter.FieldCode == SearchFieldCodes.Gender);
-        Assert.Equal("Female", gender.Values.Single());
-    }
+    public void LeavesGenderToTheSystemFilter() =>
+        Assert.DoesNotContain(PreferenceSearchFilters.Build(Preference), filter => filter.FieldCode == SearchFieldCodes.Gender);
 
     [Fact]
     public void TurnsMustHavesIntoFiltersAndSkipsTheRest()
     {
-        var codes = PreferenceSearchFilters.Build(Preference, null).Select(filter => filter.FieldCode).ToList();
+        var codes = PreferenceSearchFilters.Build(Preference).Select(filter => filter.FieldCode).ToList();
         Assert.Equal([SearchFieldCodes.Age, SearchFieldCodes.Religion, SearchFieldCodes.Smoking], codes);
     }
 
     [Fact]
     public void ExcludesValuesButKeepsUnknownCandidates()
     {
-        var exclusion = PreferenceSearchFilters.Build(Preference, null).Single(filter => filter.FieldCode == SearchFieldCodes.Smoking);
+        var exclusion = PreferenceSearchFilters.Build(Preference).Single(filter => filter.FieldCode == SearchFieldCodes.Smoking);
         Assert.Equal((SearchOperator.NotIn, true), (exclusion.Operator, exclusion.IncludeUnknown));
     }
 

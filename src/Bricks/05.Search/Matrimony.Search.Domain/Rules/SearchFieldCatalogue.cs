@@ -19,6 +19,7 @@ public static class SearchFieldCatalogue
         Lookup(MotherTongue, Basic, "Mother tongue", Of(document => document.Facts.MotherTongue), 6, "personal.motherTongue") with { IsAdvanced = true },
         Lookup(ProfileNumber, Basic, "Profile number", Of(document => document.ProfileNumber), 7, "profile.profileNumber") with { Operators = SearchOperatorSets.Exact, HelpText = "Find one profile by its PRF- number." },
         Flag(HasPhoto, Basic, "With photo", Of(document => document.Facts.HasPhoto), 8, "profile.approvedPhotoCount"),
+        new(ActivityLastActive, Activity, "Recently active", SearchDataType.Lookup, Of(document => document.LastActiveOn), 9, SearchOperatorSets.Exact, "identity.lastActiveOn", Options: SearchOptionLists.ActivityDays, HelpText: "Shows members who share their activity. Active within the last 7, 30 or 90 days."),
         Choice(SearchFieldCodes.Religion, SearchSectionCode.Religion, "Religion", Of(document => document.Facts.Religion), 10, "lifestyle.religion", SearchOptionLists.Religions) with { IsSensitive = true },
         Lookup(Community, SearchSectionCode.Religion, "Community", Of(document => document.Facts.Community), 11, "lifestyle.community") with { IsAdvanced = true, IsSensitive = true },
         Lookup(Caste, SearchSectionCode.Religion, "Caste", Of(document => document.Facts.Caste), 12, "lifestyle.caste") with { IsAdvanced = true, IsSensitive = true, IsEnabledByDefault = false },

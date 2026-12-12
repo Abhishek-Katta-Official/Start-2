@@ -6,7 +6,8 @@ namespace Matrimony.Search.Domain.Rules;
 public static class SearchFilterFormatter
 {
     public static string Describe(SearchFilter filter, SearchFieldDefinition? field) =>
-        DescribeCondition(filter, field?.Label ?? filter.FieldCode, field?.DataType == SearchDataType.Boolean) + (filter.IncludeUnknown ? " (or not stated)" : string.Empty);
+        field?.Code == SearchFieldCodes.ActivityLastActive ? $"Active in the last {filter.Values.FirstOrDefault()} days"
+        : DescribeCondition(filter, field?.Label ?? filter.FieldCode, field?.DataType == SearchDataType.Boolean) + (filter.IncludeUnknown ? " (or not stated)" : string.Empty);
 
     private static string DescribeCondition(SearchFilter filter, string label, bool isFlag) => filter.Operator switch
     {

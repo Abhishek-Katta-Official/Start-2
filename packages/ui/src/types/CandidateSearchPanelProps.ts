@@ -5,4 +5,5 @@ export interface CandidateSearchPanelProps {
   api: SearchWorkspaceApi;
   cacheKey: string;
   renderActions?: (candidate: SearchCandidate) => ReactNode;
+  onOpenProfile?: () => void;
 }

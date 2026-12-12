@@ -1,13 +1,15 @@
 import type { SavedSearch, SavedSearchInput, SearchCandidate, SearchExecutionRequest, SearchField, SearchFilterSummary } from '@matrimony/api-client';
+import { toExcludeContacted } from '../helpers/toExcludeContacted';
 import { toSearchFilters } from '../helpers/toSearchFilters';
 import type { SearchFormValues } from '../types/SearchFormValues';
 
-export const mapSearchForm = (): SearchFormValues => ({ mode: ['Basic'], sort: ['Recently updated'], includeUnknown: false, fields: {} });
+export const mapSearchForm = (): SearchFormValues => ({ mode: ['Basic'], sort: ['Recently updated'], includeUnknown: false, contacted: [], fields: {} });
 
 export const mapSearchRequest = (values: SearchFormValues, fields: SearchField[], page = 1): SearchExecutionRequest => ({
   mode: values.mode[0],
   sort: values.sort[0],
   includeUnknown: values.includeUnknown,
+  excludeContacted: toExcludeContacted(values.contacted),
   page,
   filters: values.mode[0] === 'Preference' ? [] : fields.flatMap((field) => toSearchFilters(field, values.fields[field.code])),
 });
@@ -24,9 +26,9 @@ export const mapCandidateMeta = (candidate: SearchCandidate) =>
     .join(' · ');
 
 export const mapCandidateBadges = (candidate: SearchCandidate) =>
-  [candidate.profileNumber, candidate.hasPhoto ? 'Photo' : null, candidate.profileStatus, candidate.memberStatus].filter((badge): badge is string => Boolean(badge));
+  [candidate.profileNumber, candidate.hasPhoto ? 'Photo' : null, candidate.isContacted ? 'Contacted' : null, candidate.profileStatus, candidate.memberStatus].filter((badge): badge is string => Boolean(badge));
 
-export const mapFilterSummaries = (filters: SearchFilterSummary[]) => (filters.length === 0 ? 'No filters' : filters.map((filter) => filter.summary).join(' · '));
+export const mapFilterSummaries = (filters: SearchFilterSummary[]) => (filters.length === 0 ? 'No filters' : filters.map((filter) => (filter.isSystem ? `${filter.summary} (from your profile)` : filter.summary)).join(' · '));
 
 export const mapSavedSearchSubtitle = (savedSearch: SavedSearch) =>
   `${savedSearch.mode} · ${savedSearch.status} · alerts ${savedSearch.alertFrequency.toLowerCase()} · ${mapFilterSummaries(savedSearch.filters)}`;

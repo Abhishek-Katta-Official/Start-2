@@ -15,7 +15,7 @@ public sealed class CandidateSearchService(SearchContextResolver contexts, Searc
     {
         var context = await contexts.ResolveAsync(target, cancellationToken);
         var fields = await fieldResolver.ReadForContextAsync(context, cancellationToken);
-        return fields.Where(field => field.IsVisible).MapToResponses(await features.CanUseAdvancedAsync(context, cancellationToken));
+        return fields.Where(field => field.IsVisible).MapToResponses(await features.CanUseAdvancedAsync(context, cancellationToken), SearchGenderRules.FindSystemFilter(context));
     }
 
     public async Task<SearchFieldOptionsResponse> ListOptionsAsync(SearchTarget target, string fieldCode, CancellationToken cancellationToken)
@@ -31,7 +31,7 @@ public sealed class CandidateSearchService(SearchContextResolver contexts, Searc
         var context = await contexts.ResolveAsync(target, cancellationToken);
         var filters = SearchFilterNormalizer.NormalizeAll(request.Filters.MapToFilters(request.IncludeUnknown));
         var fields = await fieldResolver.ReadForContextAsync(context, cancellationToken);
-        IReadOnlyList<SearchIssue> issues = [.. SearchFilterValidation.ListIssues(filters, fields), .. SearchContradictionRules.ListIssues(filters)];
+        IReadOnlyList<SearchIssue> issues = [.. SearchGenderRules.ListIssues(filters, SearchGenderRules.RequireSystemFilter(context)), .. SearchFilterValidation.ListIssues(filters, fields), .. SearchContradictionRules.ListIssues(filters)];
         return issues.MapToValidation(filters);
     }
 

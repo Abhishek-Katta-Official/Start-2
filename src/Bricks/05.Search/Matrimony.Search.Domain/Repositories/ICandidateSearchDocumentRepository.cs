@@ -15,6 +15,8 @@ public interface ICandidateSearchDocumentRepository
 
     Task<IReadOnlyList<CandidateSearchDocument>> ListByUserIdsAsync(IReadOnlyCollection<Guid> candidateUserIds, CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<CandidateSearchDocument>> ListForUpdateAsync(IReadOnlyCollection<Guid> candidateUserIds, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<Guid>> ListIndexedUserIdsAsync(CancellationToken cancellationToken);
 
     Task<IReadOnlyList<string>> ListDistinctValuesAsync(SearchFieldDefinition field, int limit, CancellationToken cancellationToken);

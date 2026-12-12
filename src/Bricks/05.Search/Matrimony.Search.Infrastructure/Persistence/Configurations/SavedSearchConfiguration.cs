@@ -25,5 +25,6 @@ public sealed class SavedSearchConfiguration : IEntityTypeConfiguration<SavedSea
         builder.Property(savedSearch => savedSearch.AlertFrequency).StoreAsRequiredString(20);
         builder.Property(savedSearch => savedSearch.Filters).StoreAsJsonList();
         builder.Property(savedSearch => savedSearch.KnownCandidateIds).StoreAsJsonList();
+        builder.Property(savedSearch => savedSearch.ExcludeContacted).HasDefaultValue(true).HasSentinel(true);
     }
 }
