@@ -17,7 +17,7 @@ public static class ConsentRules
     public static void EnsureCanWithdraw(ConsentPurpose purpose, ConsentRecord record, DateTimeOffset now)
     {
         if (purpose.IsRequired) throw PrivacySafetyErrors.Invalid("consent_required", $"{purpose.Name} can't be withdrawn while the account is open.");
-        if (!record.IsActiveOn(now)) throw PrivacySafetyErrors.Invalid("consent_not_active", "This consent is not active.");
+        if (!record.IsActiveOn(now)) throw PrivacySafetyErrors.InvalidTransition(record.ReadStatusOn(now).ToString(), nameof(ConsentStatus.Withdrawn));
     }
 
     public static void EnsureWording(string? wording)

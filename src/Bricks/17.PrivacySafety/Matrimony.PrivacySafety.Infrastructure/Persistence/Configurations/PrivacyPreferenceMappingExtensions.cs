@@ -17,6 +17,12 @@ public static class PrivacyPreferenceMappingExtensions
         return builder;
     }
 
+    public static EntityTypeBuilder<PrivacyPreference> MapPrivacyPreferenceConcurrency(this EntityTypeBuilder<PrivacyPreference> builder)
+    {
+        builder.Property(preference => preference.Version).IsConcurrencyToken();
+        return builder;
+    }
+
     public static EntityTypeBuilder<PrivacyPreference> MapPrivacyPreferenceIndexes(this EntityTypeBuilder<PrivacyPreference> builder)
     {
         builder.HasIndex(preference => preference.SubjectUserId).IsUnique().HasFilter("[IsDeleted] = 0");

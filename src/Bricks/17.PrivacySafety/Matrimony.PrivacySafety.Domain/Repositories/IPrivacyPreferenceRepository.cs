@@ -9,5 +9,7 @@ public interface IPrivacyPreferenceRepository
 
     Task<PrivacyPreference?> FindAsync(Guid subjectUserId, CancellationToken cancellationToken);
 
+    Task<IReadOnlyDictionary<Guid, AudienceVisibility>> ListLastSeenVisibilitiesAsync(IReadOnlyCollection<Guid> subjectUserIds, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<Guid>> ListUserIdsByDiscoverabilityAsync(IReadOnlyCollection<ProfileDiscoverability> discoverabilities, CancellationToken cancellationToken);
 }

@@ -2,7 +2,7 @@
 
 This file compares "17. PrivacySafety" ([docs/specs/17-privacy-safety.md](../specs/17-privacy-safety.md), with the common rules in [00-platform-baseline.md](../specs/00-platform-baseline.md)) and the brick's [REQUIREMENTS.md](../../src/Bricks/17.PrivacySafety/REQUIREMENTS.md) with the code in `src/Bricks/17.PrivacySafety`. The spec's stories are PS-01 to PS-17 and its acceptance criteria PS-001 to PS-024.
 
-Last reviewed: 2026-12-06. Overall coverage: about 62 % (backend of PS-01, PS-02, PS-03, PS-05, PS-06, PS-07, PS-08, PS-09, PS-10, PS-13 built; Matching, Profile, Search and Interest use the decision service; consent migration, retention, incidents, field policies and all UI open).
+Last reviewed: 2026-12-12. Overall coverage: about 62 % (backend of PS-01, PS-02, PS-03, PS-05, PS-06, PS-07, PS-08, PS-09, PS-10, PS-13 built; Matching, Profile, Search and Interest use the decision service; consent migration, retention, incidents, field policies and all UI open).
 
 ## Decisions taken
 
@@ -16,6 +16,12 @@ Last reviewed: 2026-12-06. Overall coverage: about 62 % (backend of PS-01, PS-02
 | 6 | Consent location | PrivacySafety now owns consent purposes, wording versions and records (`IConsentReader`). Member's `MemberConsent` and `IMemberConsentReader` (used by Onboarding) still exist; migrating them is open (P0). |
 | 7 | Member permissions | Member-facing routes use `SignedIn` (like the rest of the platform); the member self permissions are still seeded on the `MEMBER` role. Staff routes use `PRIVACY.*` / `SAFETY.*` permissions. |
 | 8 | Tenant scope | Moderation queue, cases, restrictions and data-subject requests are scoped through `ModerationScope`: platform staff see everything, tenant staff only subjects whose primary tenant (`IMemberPlacementReader`) is theirs. |
+| 9 | Activity reader location (PS-18) | The story asks to register `ActivityVisibilityReader` in `PrivacySafetyInfrastructureRegistration`. Like the other SharedKernel readers (`MemberBlockReader`, `ConsentReader`) it lives in `BusinessLogicServices/Services` and is registered in `PrivacySafetyBusinessLogicRegistration`; it reads through `IPrivacyPreferenceRepository.ListLastSeenVisibilitiesAsync`, which batches ids in chunks of 500 to stay under SQL Server's parameter limit. |
+| 10 | Preferences-changed payload (PS-18) | `PrivacyPreferencesChanged` uses the existing outbox columns: `SubjectUserId` is the member and `Code` is the new version number. No preference values are published. Every save raises it, even when the values did not change, because every save bumps the version. |
+| 11 | Concurrent privacy saves (PS-15) | `PUT /preferences` takes an optional `expectedVersion`. A stale value is refused as 409 `privacy_safety.conflict` (`PrivacyPreferenceRules.EnsureExpectedVersion`), and `PrivacyPreference.Version` is now an EF concurrency token, so two saves that read the same version can't both win (the unit of work turns the concurrency failure into the same conflict). Migration `MakePrivacyPreferenceVersionConcurrent` changes only the model snapshot (no schema change). Callers that omit the version keep the old last-write-wins behaviour. |
+| 12 | Consent withdrawal errors (PS-15) | Withdrawing a consent that is not active (already withdrawn, expired or denied) now returns 409 `privacy_safety.invalid_transition` instead of 400 `privacy_safety.consent_not_active`, as PS-15 asks. Required purposes still return `privacy_safety.consent_required`, and the privacy centre hides Withdraw for them. |
+| 13 | Blocked display names (PS-15) | `MemberBlockResponse.BlockedDisplayName` comes from `IUserDisplayNameReader` (Identity, ID-25) in one batched call (`BlockedMemberNamer`); a missing or blank name falls back to "Member". Only the blocker's own list carries names; no profile data, photo or contact is read. Until ID-25 is merged the API host cannot resolve `IUserDisplayNameReader`, so this branch must merge with or after Identity's. |
+| 14 | Privacy centre UI (PS-15) | `ChoiceChips` title-cases its options, so the labels from rule `privacy_safety.labels` show as "Everyone Eligible", "Hidden From Search And Matches" and so on. The screen shows an "unsaved changes" notice instead of blocking navigation; a leave guard needs a navigation hook the shell does not offer yet. Loading states use the shared spinner, not skeletons. |
 
 ## What exists today
 
@@ -25,7 +31,8 @@ Last reviewed: 2026-12-06. Overall coverage: about 62 % (backend of PS-01, PS-02
 | Consent catalogue | Seeded purposes `TERMS`, `PRIVACY_NOTICE` (required), `PROFILE_VISIBILITY`, `MARKETING_EMAIL/SMS/WHATSAPP`, `VERIFICATION_CHECKS` (365 days), `PRODUCT_ANALYTICS`, each with version-1 wording (`Infrastructure/Persistence/Seeds`). |
 | Blocks (PS-06) | `BlockRecorder`: idempotent block, reinstate, revoke by the blocker or by staff (`POST /admin/blocks/revoke`, reason required); `MemberBlocked` / `MemberUnblocked` outbox events and audit. |
 | Consents (PS-01, PS-02) | `GET /consents/purposes`, `GET/POST /consents`, `POST /consents/{id}/withdraw`; staff `GET/POST /members/{memberUserId}/consents`; `POST /admin/consents/purposes/{code}/texts` publishes a new wording version. Channel, required-purpose and expiry rules; `ConsentGranted` / `ConsentWithdrawn` events. |
-| Privacy preferences (PS-03) | `GET/PUT /preferences` (discoverability, photo, contact, online status, last seen; versioned). |
+| Privacy preferences (PS-03) | `GET/PUT /preferences` (discoverability, photo, contact, online status, last seen; versioned, optional `expectedVersion`, concurrency token). Every save writes `PrivacyPreferencesChanged`. `IActivityVisibilityReader` exposes the last-seen audience to Search (PS-18). |
+| Member privacy centre (PS-15 part 1) | Public Portal `/privacy` (navigation item and a Privacy link on Profile): Visibility tab (five audience groups, save with version, saved / conflict / error notices), Blocked tab (display names, Unblock with confirmation), Consents tab (purpose names, status, Withdraw with confirmation for non-required purposes). api-client `privacySafetyApi`, `privacySafetyKeys` and types. |
 | Policy decisions (PS-05) | `PrivacyPolicyDecider`: self → allow; block either way → deny with neutral `privacy_safety.unavailable`; actor restrictions per action; withdrawn subject → deny; account review → `RequiresReview` with `manual_review` obligation; hidden / matches-only discoverability. `ListWithheldSubjectsAsync` returns blocked, withheld and hidden users for an action. Staff check: `GET /admin/decisions`. |
 | Reports and moderation (PS-08, PS-09) | `POST/GET /reports`, `GET /reports/{id}` (own only, reported member is never notified); reports are triaged by type and grouped into one open case per subject and type. `/admin/moderation/queue`, `/{id}` (every evidence view audited), `/assign`, `/notes`, `/actions`. |
 | Restrictions and appeals (PS-10) | Actions map to restrictions; suspensions and permanent restrictions wait for a second moderator (`/admin/restrictions/{id}/review`). `/lift`, member `GET /restrictions` and `POST /restrictions/{id}/appeal`, independent `appeal-decision`. Hourly expiry job; `SafetyRestrictionApplied` / `Removed` events. |
@@ -34,7 +41,7 @@ Last reviewed: 2026-12-06. Overall coverage: about 62 % (backend of PS-01, PS-02
 | Outbox | `PrivacySafetyOutboxDispatcher` → `IPrivacySafetyEventSubscriber`s, enqueued after each commit plus an hourly sweep (`PrivacySafetySchedule`). |
 | Permissions | 21 `PRIVACY.*` / `SAFETY.*` codes seeded in Identity (`AddPrivacySafetyPermissions`); moderation to tenant and branch admins, appeal review and data-request processing to tenant admins, consent view/grant to branch staff, self permissions to members. |
 | MCP | `privacy_safety_list_consent_purposes`, `_list_moderation_queue`, `_list_restrictions`, `_decide`, `_calculate_statistics` (read-only). |
-| Tests | `tests/Matrimony.PrivacySafety.Tests` (37): blocks, consent, decision rules, restrictions and appeals, moderation, data-subject requests. |
+| Tests | `tests/Matrimony.PrivacySafety.Tests` (59): blocks, consent, decision rules, restrictions and appeals, moderation, data-subject requests, activity audiences, the preferences-changed event, stale versions, blocked display names. |
 
 ## Acceptance criteria
 
@@ -79,8 +86,8 @@ Last reviewed: 2026-12-06. Overall coverage: about 62 % (backend of PS-01, PS-02
 
 | Area | Status | Gap | Story / acceptance |
 |------|--------|-----|--------------------|
-| api-client | Missing | `privacySafetyApi`, `privacySafetyKeys` and types for the routes above. | PS-15 |
-| Member privacy centre | Missing | Public Portal: privacy settings, consents, block list, report and block actions on profile, match and interest cards, my restrictions and appeal, data requests. | PS-15 |
+| api-client | Partial | `privacySafetyApi` covers preferences, blocks, consents and purposes; reports, restrictions, appeals and data requests are not in it yet. | PS-15 |
+| Member privacy centre | Partial | Part 1 done (visibility, blocks, consents). Part 2 open: report and block actions on profile, match and interest cards, my restrictions and appeal, data requests, delegated privacy for family managers, snooze. | PS-15 |
 | Moderator console | Missing | Data Entry Portal: queue, case view, notes, actions, pending approvals, appeals, data requests. Metadata Portal: consent wording, audit. | PS-16 |
 | Field access policies | Missing | `FieldAccessPolicy` with classification and audience, Platform → Tenant narrowing, field masking in decisions; reconcile with Profile `MediaVisibility`. | PS-04, PS-017, PS-020 |
 | Report evidence upload | Missing | Evidence references are free text; upload through `IFileStorage` with scanning and signed download. | PS-08 |
@@ -114,7 +121,7 @@ Stories from lifecycle step 3, cycle 1 ([cycle-1.md](../process/cycles/cycle-1.m
 
 | Gap | Status | Story |
 |-----|--------|-------|
-| Member privacy centre, part 1: `privacySafetyApi`/`privacySafetyKeys`, Public Portal `/privacy` (visibility audiences, blocked list with unblock, consents with withdraw), Profile link. Block list needs display names (`IUserDisplayNameReader`, Identity). | Missing | PS-15 (part 1) |
+| Member privacy centre, part 1: `privacySafetyApi`/`privacySafetyKeys`, Public Portal `/privacy` (visibility audiences, blocked list with display names and unblock, consents with withdraw), navigation item and Profile link; `expectedVersion` conflict check; `invalid_transition` on a second withdrawal. Unit tests in `PrivacyCentreTests`. Open: a TypeScript unit test for `privacyCentreMapper` (the workspace has no TS test runner), API and Playwright scenarios (step 6), the Figma screen (main session). | Done (part 1) | PS-15 (part 1) |
 | Member privacy centre, part 2: report and block on cards, my restrictions and appeal, data requests. | Missing | PS-15 (part 2, not cycle 1) |
-| No contract exposing the last-seen audience to Search and no event when privacy preferences change. Needs `IActivityVisibilityReader`, `ActivityAudience`, `PrivacyPreferencesChanged`. | Missing | PS-18 |
+| Last-seen audience for Search and a preferences-changed event: `ActivityVisibilityReader` implements `IActivityVisibilityReader` (`ActivityAudienceMapper`, default Connections), and every preferences save writes `PrivacyPreferencesChanged` to the outbox in the same save (`PrivacyPreferenceChanger`). Unit tests in `ActivityVisibilityTests` and `PrivacyPreferenceChangeTests`. | Done | PS-18 |
 | Snooze (hide for a set number of days) needs a `HiddenUntil` field and an expiry job. | Missing (follow-up) | — |

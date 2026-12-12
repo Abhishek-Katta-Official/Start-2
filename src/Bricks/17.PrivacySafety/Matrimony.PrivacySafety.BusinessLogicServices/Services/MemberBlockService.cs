@@ -1,6 +1,5 @@
 using Matrimony.PrivacySafety.BusinessLogicServices.Helpers;
 using Matrimony.PrivacySafety.BusinessLogicServices.Interfaces;
-using Matrimony.PrivacySafety.BusinessLogicServices.Mappers;
 using Matrimony.PrivacySafety.Domain.Entities;
 using Matrimony.PrivacySafety.Domain.Repositories;
 using Matrimony.PrivacySafety.DTOs.Requests;
@@ -8,13 +7,13 @@ using Matrimony.PrivacySafety.DTOs.Responses;
 
 namespace Matrimony.PrivacySafety.BusinessLogicServices.Services;
 
-public sealed class MemberBlockService(IMemberBlockRepository blocks, BlockRecorder blockRecorder, PrivacySafetyRecorder recorder, PrivacySafetyCommitter committer) : IMemberBlockService
+public sealed class MemberBlockService(IMemberBlockRepository blocks, BlockRecorder blockRecorder, BlockedMemberNamer namer, PrivacySafetyRecorder recorder, PrivacySafetyCommitter committer) : IMemberBlockService
 {
     public async Task<MemberBlockResponse> BlockAsync(Guid userId, BlockMemberRequest request, CancellationToken cancellationToken)
     {
         var block = await blockRecorder.BlockAsync(userId, request, cancellationToken);
         await committer.CommitAsync(cancellationToken);
-        return block.MapToResponse();
+        return (await namer.MapAsync([block], cancellationToken))[0];
     }
 
     public async Task<bool> UnblockAsync(Guid userId, Guid blockedUserId, CancellationToken cancellationToken)
@@ -25,7 +24,7 @@ public sealed class MemberBlockService(IMemberBlockRepository blocks, BlockRecor
     }
 
     public async Task<IReadOnlyList<MemberBlockResponse>> ListAsync(Guid userId, CancellationToken cancellationToken) =>
-        (await blocks.ListActiveByBlockerAsync(userId, cancellationToken)).Select(block => block.MapToResponse()).ToList();
+        await namer.MapAsync(await blocks.ListActiveByBlockerAsync(userId, cancellationToken), cancellationToken);
 
     public async Task<bool> RevokeAsStaffAsync(Guid actorUserId, RevokeBlockRequest request, CancellationToken cancellationToken)
     {
