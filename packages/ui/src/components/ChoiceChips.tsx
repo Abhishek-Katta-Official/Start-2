@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, radius, spacing, typography } from '@matrimony/config';
-import { humanize } from '../formatting/humanize';
+import { toChipLabel } from '../formatting/toChipLabel';
 import { FieldLabel } from './FieldLabel';
 import type { ChoiceChipsProps } from '../types/ChoiceChipsProps';
 
@@ -28,7 +28,7 @@ export function ChoiceChips({ label, options, selected, onChange, allowsMultiple
               onPress={() => toggle(option)}
               style={[styles.chip, isSelected && styles.chipSelected]}
             >
-              <Text style={[styles.chipLabel, isSelected && styles.chipLabelSelected]}>{humanize(option)}</Text>
+              <Text style={[styles.chipLabel, isSelected && styles.chipLabelSelected]}>{toChipLabel(option)}</Text>
             </Pressable>
           );
         })}
