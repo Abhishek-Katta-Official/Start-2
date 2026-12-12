@@ -33,4 +33,18 @@ public static class ProfileErrors
     public static BusinessRuleException MediaNotFound() => new("profile.media_not_found", "Photo or document not found.");
 
     public static BusinessRuleException ConfigurationRejected(string message) => new("profile.configuration_rejected", message);
+
+    public static BusinessRuleException PhotoRequestUnavailable() =>
+        new("profile.photo_request_unavailable", "Photos cannot be requested from this profile right now.");
+
+    public static BusinessRuleException PhotoRequestNotFound() => new("profile.photo_request_not_found", "Photo request not found.");
+
+    public static BusinessRuleException PhotoRequestCooldown(DateTimeOffset nextAllowedOn) =>
+        new("profile.photo_request_cooldown", $"You can ask again after {nextAllowedOn:d MMM yyyy}.", [$"nextAllowedOn: {nextAllowedOn:O}"]);
+
+    public static BusinessRuleException PhotoRequestLimit() =>
+        new("profile.photo_request_limit", $"You can send at most {PhotoAccessRequestPolicy.DailyLimit} photo requests a day. Try again tomorrow.");
+
+    public static BusinessRuleException PhotoRequestInvalidTransition(PhotoAccessRequestStatus from, PhotoAccessRequestStatus to) =>
+        new("profile.photo_request_invalid_transition", $"A {from} photo request cannot become {to}.");
 }

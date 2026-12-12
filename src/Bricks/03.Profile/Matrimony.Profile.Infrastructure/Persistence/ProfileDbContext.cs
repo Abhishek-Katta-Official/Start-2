@@ -28,6 +28,8 @@ public sealed class ProfileDbContext(DbContextOptions<ProfileDbContext> options,
 
     public DbSet<ProfileOutboxMessage> ProfileOutboxMessages => Set<ProfileOutboxMessage>();
 
+    public DbSet<PhotoAccessRequest> PhotoAccessRequests => Set<PhotoAccessRequest>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

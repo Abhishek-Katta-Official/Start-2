@@ -1,4 +1,5 @@
 import type { EducationRecord } from './EducationRecord';
+import type { PhotoAccessState } from './PhotoAccessState';
 import type { ProfileMedia } from './ProfileMedia';
 import type { ProfileViewSection } from './ProfileViewSection';
 
@@ -15,4 +16,7 @@ export interface ProfileView {
   sections: ProfileViewSection[];
   educations: EducationRecord[];
   photos: ProfileMedia[];
+  photoAccess: PhotoAccessState;
+  hiddenPhotoCount: number;
+  photoRequestId: string | null;
 }

@@ -21,6 +21,7 @@ Specification: Confluence "Brick 03 — Profile: Detailed Functional & Technical
 | `ProfileMedia` | `profile.ProfileMedia` | Photos. Moderation status `Pending`, `Approved` or `Rejected`; visibility `Public`, `Registered`, `Matches`, `OnRequest` or `Private`; one primary photo |
 | `ProfileDocument` | `profile.ProfileDocuments` | Private evidence documents with review status |
 | `ProfileFieldSetting` | `profile.ProfileFieldSettings` | Field overrides at platform, tenant and branch level |
+| `PhotoAccessRequest` | `profile.PhotoAccessRequests` | A member asking to see another member's `OnRequest` photos: owner, requester, who asked (`RequestedByUserId`, a delegate or staff), status `Pending`/`Approved`/`Declined`/`Withdrawn`/`Revoked`, decision time and actor. A filtered unique index (`UX_PhotoAccessRequests_OpenPair`) allows one open (Pending or Approved) request per pair |
 | `ProfileOutboxMessage` | `profile.ProfileOutboxMessages` | Events published to `IProfileEventSubscriber` after commit |
 
 ## Rules (`Domain/Rules`)
@@ -37,6 +38,8 @@ Specification: Confluence "Brick 03 — Profile: Detailed Functional & Technical
 - **Completion and quality:**
   - `ProfileCompletion` weights each section by its required fields; optional fields never lower it.
   - `ProfileQuality` scores required fields, consistency (`ProfileConsistency`), an approved photo, an About me of 50+ characters, and education plus career.
+- **Photo visibility (`ProfilePhotoVisibilityRules`, `ProfilePhotoExposureRules`):** one rule decides what another member sees, for the profile view and for `/photos/{id}/content` alike. Only approved photos of a published profile are shared. `Public` and `Registered` photos are shown to every member the PrivacySafety `profile.view` decision allows; `Matches` photos only while `IInterestConnectionReader.AreConnectedAsync(owner, viewer)` is true (read live on every request); `OnRequest` photos only to a requester with an approved photo request; `Private` photos never. Owners, delegates with Profile access and staff with `PROFILE.MEDIA.VIEW` in scope keep full access. The view reports `photoAccess` (`Visible`, `AfterConnection`, `RequestAvailable`, `RequestPending`, `RequestDeclined`, `None`) and `hiddenPhotoCount`, never why a photo is hidden; private photos are not counted.
+- **Photo requests (`PhotoAccessRequestLifecycle`, `PhotoAccessRequestPolicy`):** Pending → Approved, Declined or Withdrawn; Approved → Revoked; the rest are final. Asking again returns the open request. After a decline or revoke the requester waits 30 days (`profile.photo_request_cooldown`, 409); at most 10 requests a UTC day (`profile.photo_request_limit`, 429). A profile without an approved `OnRequest` photo, not published, the requester's own, or refused by `profile.view` gives the neutral `profile.photo_request_unavailable` (404). Only the owner, a delegate with Profile access or staff with `PROFILE.MEDIA.MODERATE` in scope decide; only the requester side withdraws. An approval reveals `OnRequest` photos to that requester only. `MemberBlocked` (`ProfilePrivacySafetySubscriber`) revokes open requests in both directions. Events `PhotoAccess*` go to the outbox (ids and status only); in-app notices `profile.photo_request` (owner) and `profile.photo_request_approved` (requester), none on decline.
 - **Uploads:** `FileSignatures` and `ProfileMediaRules` accept JPG, PNG or WebP photos up to 5 MB (at most 10), and PDF, JPG or PNG documents up to 10 MB.
 
 ## REST endpoints
@@ -65,13 +68,20 @@ The remaining endpoints sit directly under `/api/profiles`:
 | GET / POST | `/photos/review-queue`, `/photos/{id}/approve`, `/photos/{id}/reject` | Photo moderation. Needs `PROFILE.MEDIA.MODERATE` |
 | GET / POST | `/documents/review-queue`, `/documents/{id}/approve`, `/documents/{id}/reject` | Document review. Needs `PROFILE.DOCUMENT.MODERATE` |
 | GET | `/photos/{id}/content`, `/documents/{id}/content` | Protected file content. Access is checked per viewer |
+| POST | `/{profileId}/photo-requests`, `/{profileId}/photo-requests/{requestId}/withdraw` | Ask to see a profile's On request photos; withdraw a pending request (signed in) |
+| GET / POST | `/me/photo-requests?direction=Incoming\|Outgoing&status=`, `/me/photo-requests` (body `profileId`), `/me/photo-requests/{requestId}/approve\|decline\|revoke\|withdraw` | Photo requests inbox; the same under `/members/{memberUserId}/photo-requests` with `PermissionOrMemberAccess(PROFILE.MEDIA.MODERATE, Profile)` |
 | GET | `/configuration/fields?tenantId&branchId` | Effective field configuration |
 | GET / PUT | `/configuration/{Platform\|Tenant\|Branch}?scopeId=` | Overrides at one level. Needs `PROFILE.CONFIG.VIEW` or `PROFILE.CONFIG.MANAGE` |
 
 ## MCP tools
 
-These tools are read-only: `profile_list`, `profile_find`, `profile_review_queue`, `profile_search`, `profile_calculate_statistics`, `profile_list_versions`, `profile_list_effective_fields`.
+These tools are read-only: `profile_list`, `profile_find`, `profile_review_queue`, `profile_search`, `profile_calculate_statistics`, `profile_list_versions`, `profile_list_effective_fields`, `profile_list_photo_requests`. `profile_decide_photo_request` approves, declines or revokes a request as the owner.
 
 ## Tests
 
 - `tests/Matrimony.Profile.Tests` holds the lifecycle, section rule, configuration guardrail, completion, quality and upload tests.
+
+## Portal screens
+
+- `ProfileViewCard` shows the server's `photoAccess` state through `ProfilePhotoAccessNotice` ("Photos visible after you connect", "Request photo", "Request pending", "Not available right now"); it never computes visibility itself.
+- `PhotoRequestInbox` (Received and Sent tabs; Approve, Decline, Revoke with confirmation, Withdraw) appears in the Photos tab of `ProfileManagementPanel`, in the "Photo requests" tab of `MemberWorkspace`, and on the Public Portal screen `/photo-requests`.

@@ -9,7 +9,7 @@ namespace Matrimony.Profile.BusinessLogicServices.Mappers;
 
 public static class ProfileViewMapper
 {
-    public static ProfileViewResponse MapToView(this MemberProfile profile, IReadOnlyList<EffectiveProfileField> fields, IEnumerable<ProfileMedia> photos, DateOnly today, bool includesPrivateFields) =>
+    public static ProfileViewResponse MapToView(this MemberProfile profile, IReadOnlyList<EffectiveProfileField> fields, ProfilePhotoExposure photos, DateOnly today, bool includesPrivateFields) =>
         new(
             profile.Id,
             profile.OwnerUserId,
@@ -22,7 +22,10 @@ public static class ProfileViewMapper
             profile.Horoscope.IsBirthTimeUncertain,
             ListSections(profile, fields, includesPrivateFields),
             IsShown(fields, "education.records", includesPrivateFields) ? profile.Educations.MapToResponses() : [],
-            photos.MapToResponses());
+            photos.Photos.MapToResponses(),
+            photos.Access.ToString(),
+            photos.HiddenPhotoCount,
+            photos.PhotoRequestId);
 
     private static IReadOnlyList<ProfileViewSectionResponse> ListSections(MemberProfile profile, IReadOnlyList<EffectiveProfileField> fields, bool includesPrivateFields) =>
         fields
