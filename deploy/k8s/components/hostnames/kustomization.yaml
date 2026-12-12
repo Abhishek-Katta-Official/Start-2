@@ -1,0 +1,143 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+replacements:
+  - source:
+      kind: ConfigMap
+      name: matrimony-hostnames
+      fieldPath: data.api
+    targets:
+      - select:
+          kind: Gateway
+          name: matrimony
+        fieldPaths:
+          - spec.listeners.[name=https-api].hostname
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api
+        fieldPaths:
+          - spec.hostnames.0
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api-sign-in
+        fieldPaths:
+          - spec.hostnames.0
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api-photo-requests
+        fieldPaths:
+          - spec.hostnames.0
+  - source:
+      kind: ConfigMap
+      name: matrimony-hostnames
+      fieldPath: data.public
+    targets:
+      - select:
+          kind: Gateway
+          name: matrimony
+        fieldPaths:
+          - spec.listeners.[name=https-public].hostname
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api
+        fieldPaths:
+          - spec.hostnames.1
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api-sign-in
+        fieldPaths:
+          - spec.hostnames.1
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api-photo-requests
+        fieldPaths:
+          - spec.hostnames.1
+      - select:
+          kind: HTTPRoute
+          name: matrimony-public-portal
+        fieldPaths:
+          - spec.hostnames.0
+      - select:
+          kind: SecurityPolicy
+          name: matrimony-api-cors
+        fieldPaths:
+          - spec.cors.allowOrigins.0
+        options:
+          delimiter: '//'
+          index: 1
+  - source:
+      kind: ConfigMap
+      name: matrimony-hostnames
+      fieldPath: data.dataEntry
+    targets:
+      - select:
+          kind: Gateway
+          name: matrimony
+        fieldPaths:
+          - spec.listeners.[name=https-data-entry].hostname
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api
+        fieldPaths:
+          - spec.hostnames.2
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api-sign-in
+        fieldPaths:
+          - spec.hostnames.2
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api-photo-requests
+        fieldPaths:
+          - spec.hostnames.2
+      - select:
+          kind: HTTPRoute
+          name: matrimony-data-entry-portal
+        fieldPaths:
+          - spec.hostnames.0
+      - select:
+          kind: SecurityPolicy
+          name: matrimony-api-cors
+        fieldPaths:
+          - spec.cors.allowOrigins.1
+        options:
+          delimiter: '//'
+          index: 1
+  - source:
+      kind: ConfigMap
+      name: matrimony-hostnames
+      fieldPath: data.metadata
+    targets:
+      - select:
+          kind: Gateway
+          name: matrimony
+        fieldPaths:
+          - spec.listeners.[name=https-metadata].hostname
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api
+        fieldPaths:
+          - spec.hostnames.3
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api-sign-in
+        fieldPaths:
+          - spec.hostnames.3
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api-photo-requests
+        fieldPaths:
+          - spec.hostnames.3
+      - select:
+          kind: HTTPRoute
+          name: matrimony-metadata-portal
+        fieldPaths:
+          - spec.hostnames.0
+      - select:
+          kind: SecurityPolicy
+          name: matrimony-api-cors
+        fieldPaths:
+          - spec.cors.allowOrigins.2
+        options:
+          delimiter: '//'
+          index: 1

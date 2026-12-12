@@ -1,0 +1,130 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: matrimony-prod
+
+labels:
+  - pairs:
+      matrimony.io/environment: prod
+    includeSelectors: false
+    includeTemplates: true
+
+resources:
+  - ../../base
+  - namespace.yaml
+  - hostnames.yaml
+
+components:
+  - ../../components/hostnames
+
+configMapGenerator:
+  - name: matrimony-app-config
+    behavior: merge
+    literals:
+      - Logging__LogLevel__Default=Warning
+
+images:
+  - name: matrimony-api
+    newName: ghcr.io/abhishek-katta-official/matrimony-api
+    newTag: prod
+  - name: matrimony-mcp
+    newName: ghcr.io/abhishek-katta-official/matrimony-mcp
+    newTag: prod
+  - name: matrimony-migrator
+    newName: ghcr.io/abhishek-katta-official/matrimony-migrator
+    newTag: prod
+  - name: matrimony-public-portal
+    newName: ghcr.io/abhishek-katta-official/matrimony-public-portal
+    newTag: prod
+  - name: matrimony-data-entry-portal
+    newName: ghcr.io/abhishek-katta-official/matrimony-data-entry-portal
+    newTag: prod
+  - name: matrimony-metadata-portal
+    newName: ghcr.io/abhishek-katta-official/matrimony-metadata-portal
+    newTag: prod
+
+patches:
+  - target:
+      kind: ExternalSecret
+      name: matrimony-app-secrets
+    patch: |-
+      - op: replace
+        path: /spec/secretStoreRef/name
+        value: matrimony-prod-secret-store
+  - target:
+      kind: ExternalSecret
+      name: matrimony-migrator-secrets
+    patch: |-
+      - op: replace
+        path: /spec/secretStoreRef/name
+        value: matrimony-prod-secret-store
+  - target:
+      kind: Gateway
+      name: matrimony
+    patch: |-
+      - op: replace
+        path: /metadata/annotations/cert-manager.io~1cluster-issuer
+        value: matrimony-letsencrypt
+  - target:
+      kind: HorizontalPodAutoscaler
+      name: matrimony-api
+    patch: |-
+      - op: replace
+        path: /spec/minReplicas
+        value: 3
+      - op: replace
+        path: /spec/maxReplicas
+        value: 10
+  - target:
+      kind: HorizontalPodAutoscaler
+      name: matrimony-mcp
+    patch: |-
+      - op: replace
+        path: /spec/minReplicas
+        value: 1
+      - op: replace
+        path: /spec/maxReplicas
+        value: 2
+  - target:
+      kind: HorizontalPodAutoscaler
+      name: matrimony-public-portal
+    patch: |-
+      - op: replace
+        path: /spec/minReplicas
+        value: 2
+      - op: replace
+        path: /spec/maxReplicas
+        value: 6
+  - target:
+      kind: HorizontalPodAutoscaler
+      name: matrimony-data-entry-portal
+    patch: |-
+      - op: replace
+        path: /spec/minReplicas
+        value: 2
+      - op: replace
+        path: /spec/maxReplicas
+        value: 4
+  - target:
+      kind: HorizontalPodAutoscaler
+      name: matrimony-metadata-portal
+    patch: |-
+      - op: replace
+        path: /spec/minReplicas
+        value: 2
+      - op: replace
+        path: /spec/maxReplicas
+        value: 4
+  - target:
+      kind: Deployment
+      name: matrimony-api
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value:
+          requests:
+            cpu: 500m
+            memory: 768Mi
+          limits:
+            cpu: "2"
+            memory: 1536Mi

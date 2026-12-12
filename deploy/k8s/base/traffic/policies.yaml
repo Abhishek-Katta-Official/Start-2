@@ -1,0 +1,117 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: matrimony-api-cors
+  labels:
+    matrimony.io/deploy-stage: workloads
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: matrimony-api
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: matrimony-api-sign-in
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: matrimony-api-photo-requests
+  cors:
+    allowOrigins:
+      - https://www.matrimony.example
+      - https://bureau.matrimony.example
+      - https://control.matrimony.example
+    allowMethods:
+      - GET
+      - POST
+      - PUT
+      - PATCH
+      - DELETE
+      - OPTIONS
+    allowHeaders:
+      - Authorization
+      - Content-Type
+      - If-Match
+      - Idempotency-Key
+      - X-Client-Platform
+      - X-Tenant-Id
+    exposeHeaders:
+      - ETag
+      - Location
+    allowCredentials: true
+    maxAge: 600s
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: matrimony-api-rate-limit
+  labels:
+    matrimony.io/deploy-stage: workloads
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: matrimony-api
+  rateLimit:
+    type: Global
+    global:
+      rules:
+        - clientSelectors:
+            - sourceCIDR:
+                type: Distinct
+                value: 0.0.0.0/0
+          limit:
+            requests: 600
+            unit: Minute
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: matrimony-api-sign-in-rate-limit
+  labels:
+    matrimony.io/deploy-stage: workloads
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: matrimony-api-sign-in
+  rateLimit:
+    type: Global
+    global:
+      rules:
+        - clientSelectors:
+            - sourceCIDR:
+                type: Distinct
+                value: 0.0.0.0/0
+          limit:
+            requests: 20
+            unit: Minute
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: matrimony-api-photo-requests-rate-limit
+  labels:
+    matrimony.io/deploy-stage: workloads
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: matrimony-api-photo-requests
+  rateLimit:
+    type: Global
+    global:
+      rules:
+        - clientSelectors:
+            - headers:
+                - name: Authorization
+                  type: Distinct
+          limit:
+            requests: 30
+            unit: Minute
+        - clientSelectors:
+            - sourceCIDR:
+                type: Distinct
+                value: 0.0.0.0/0
+          limit:
+            requests: 60
+            unit: Minute

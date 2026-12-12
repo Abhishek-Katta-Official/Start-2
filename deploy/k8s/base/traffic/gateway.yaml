@@ -1,0 +1,83 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: matrimony
+  labels:
+    app.kubernetes.io/name: matrimony-gateway
+    matrimony.io/deploy-stage: workloads
+  annotations:
+    cert-manager.io/cluster-issuer: matrimony-letsencrypt
+spec:
+  gatewayClassName: envoy
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same
+    - name: https-api
+      protocol: HTTPS
+      port: 443
+      hostname: api.matrimony.example
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: matrimony-api-tls
+      allowedRoutes:
+        namespaces:
+          from: Same
+    - name: https-public
+      protocol: HTTPS
+      port: 443
+      hostname: www.matrimony.example
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: matrimony-public-tls
+      allowedRoutes:
+        namespaces:
+          from: Same
+    - name: https-data-entry
+      protocol: HTTPS
+      port: 443
+      hostname: bureau.matrimony.example
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: matrimony-data-entry-tls
+      allowedRoutes:
+        namespaces:
+          from: Same
+    - name: https-metadata
+      protocol: HTTPS
+      port: 443
+      hostname: control.matrimony.example
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: matrimony-metadata-tls
+      allowedRoutes:
+        namespaces:
+          from: Same
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: matrimony-clients
+  labels:
+    matrimony.io/deploy-stage: workloads
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: matrimony
+  tls:
+    minVersion: "1.2"
+  timeout:
+    http:
+      requestReceivedTimeout: 60s
