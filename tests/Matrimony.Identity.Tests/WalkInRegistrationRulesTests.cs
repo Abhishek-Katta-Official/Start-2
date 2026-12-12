@@ -70,13 +70,16 @@ public sealed class WalkInRegistrationRulesTests
     [InlineData(UserRole.PlatformAdmin)]
     public void RefusesAnExistingStaffAccountWithANeutralCode(UserRole existingRole)
     {
-        var error = Assert.Throws<BusinessRuleException>(() => WalkInRegistrationRules.EnsureExistingIsMember(existingRole));
+        var error = Assert.Throws<BusinessRuleException>(() => WalkInRegistrationRules.EnsureExistingIsMember(existingRole, isNewUser: false));
 
         Assert.Equal("identity.walk_in_unavailable", error.Code);
     }
 
     [Fact]
-    public void AcceptsAnExistingMemberAccount() => WalkInRegistrationRules.EnsureExistingIsMember(UserRole.Member);
+    public void AcceptsAnExistingMemberAccount() => WalkInRegistrationRules.EnsureExistingIsMember(UserRole.Member, isNewUser: false);
+
+    [Fact]
+    public void AcceptsANewAccountWhateverItsDefaultRole() => WalkInRegistrationRules.EnsureExistingIsMember(UserRole.Matchmaker, isNewUser: true);
 
     [Fact]
     public void TheWalkInResponseNeverCarriesTheLastSignIn()

@@ -12,9 +12,9 @@ public static class WalkInRegistrationRules
         EnsureNoPlacement(tenantId, branchId);
     }
 
-    public static void EnsureExistingIsMember(UserRole existingRole)
+    public static void EnsureExistingIsMember(UserRole role, bool isNewUser)
     {
-        if (existingRole != UserRole.Member)
+        if (!isNewUser && role != UserRole.Member)
         {
             throw new BusinessRuleException("identity.walk_in_unavailable", "This phone number can't be registered as a walk-in member. Ask a platform admin to check the account.");
         }
