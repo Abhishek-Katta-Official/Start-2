@@ -484,6 +484,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Payment.Tests", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Chat.Tests", "tests\Matrimony.Chat.Tests\Matrimony.Chat.Tests.csproj", "{99D822B6-F1BB-4186-8B85-1238533D050E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Matrimony.Integrations.PaymentPlugin", "src\BuildingBlocks\Matrimony.Integrations.PaymentPlugin\Matrimony.Integrations.PaymentPlugin.csproj", "{EE6A1062-3430-4936-9150-37C762864694}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -2498,6 +2500,18 @@ Global
 		{99D822B6-F1BB-4186-8B85-1238533D050E}.Release|x64.Build.0 = Release|Any CPU
 		{99D822B6-F1BB-4186-8B85-1238533D050E}.Release|x86.ActiveCfg = Release|Any CPU
 		{99D822B6-F1BB-4186-8B85-1238533D050E}.Release|x86.Build.0 = Release|Any CPU
+		{EE6A1062-3430-4936-9150-37C762864694}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE6A1062-3430-4936-9150-37C762864694}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE6A1062-3430-4936-9150-37C762864694}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{EE6A1062-3430-4936-9150-37C762864694}.Debug|x64.Build.0 = Debug|Any CPU
+		{EE6A1062-3430-4936-9150-37C762864694}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{EE6A1062-3430-4936-9150-37C762864694}.Debug|x86.Build.0 = Debug|Any CPU
+		{EE6A1062-3430-4936-9150-37C762864694}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE6A1062-3430-4936-9150-37C762864694}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EE6A1062-3430-4936-9150-37C762864694}.Release|x64.ActiveCfg = Release|Any CPU
+		{EE6A1062-3430-4936-9150-37C762864694}.Release|x64.Build.0 = Release|Any CPU
+		{EE6A1062-3430-4936-9150-37C762864694}.Release|x86.ActiveCfg = Release|Any CPU
+		{EE6A1062-3430-4936-9150-37C762864694}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2695,5 +2709,6 @@ Global
 		{6B14FC3C-1C9E-4A16-B158-1AE30BE604AD} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{C68A3E56-F366-4285-B2C3-BF15CA776224} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{99D822B6-F1BB-4186-8B85-1238533D050E} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{EE6A1062-3430-4936-9150-37C762864694} = {90298CBA-BD6F-3A0A-69D5-97CAD7B05E7E}
 	EndGlobalSection
 EndGlobal

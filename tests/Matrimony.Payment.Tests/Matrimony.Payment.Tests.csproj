@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Bricks\15.Payment\Matrimony.Payment.Domain\Matrimony.Payment.Domain.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Matrimony.Integrations.PaymentPlugin\Matrimony.Integrations.PaymentPlugin.csproj" />
   </ItemGroup>
 
 </Project>

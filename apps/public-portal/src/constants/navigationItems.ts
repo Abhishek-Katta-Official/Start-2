@@ -8,6 +8,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Chat', path: '/chat' },
   { label: 'Shortlists', path: '/shortlists' },
   { label: 'Plans', path: '/plans' },
+  { label: 'Payments', path: '/payments' },
   { label: 'Onboarding', path: '/onboarding' },
   { label: 'Preferences', path: '/preferences' },
   { label: 'Profile', path: '/profile' },

@@ -17,10 +17,12 @@ public sealed class PaymentWebhookService(
     PaymentCommitter committer,
     TimeProvider timeProvider) : IPaymentWebhookService
 {
-    public async Task<bool> ReceiveAsync(string provider, string payload, string signature, CancellationToken cancellationToken)
+    public const string SignatureHeader = "X-Payment-Signature";
+
+    public async Task<bool> ReceiveAsync(string provider, string payload, IReadOnlyDictionary<string, string> headers, CancellationToken cancellationToken)
     {
         EnsureKnownGateway(provider);
-        var result = gateway.ReadWebhook(new PaymentWebhook(payload, signature));
+        var result = gateway.ReadWebhook(new PaymentWebhook(payload, headers.GetValueOrDefault(SignatureHeader) ?? string.Empty, headers));
         var receipt = AddReceipt(result);
         await ApplyAsync(receipt, result, cancellationToken);
         await committer.CommitAsync(cancellationToken);

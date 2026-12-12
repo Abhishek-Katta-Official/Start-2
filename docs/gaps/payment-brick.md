@@ -32,11 +32,11 @@ Last reviewed: 2026-12-06. Overall coverage: about 40 % (orders, gateway checkou
 
 | Area | Status | Gap | Story / acceptance |
 |------|--------|-----|--------------------|
-| Real gateway | Missing | Razorpay adapter (order API, checkout URL, webhook signature with secret from secret storage, server-to-server status fetch). | PAY-02, PAY-03 |
+| Real gateway | Partial | `Matrimony.Integrations.PaymentPlugin` (`Integrations:Payment` = `PaymentPlugin`) calls the separate Payment plug-in service (`repos/payment-gateway`: Razorpay primary, Cashfree failover, FAKE test provider): client-credentials token, order plus hosted checkout session, `Pay-Signature` webhook check (HMAC over id.timestamp.body, 5-minute replay window), refunds. Still open: server-to-server status fetch when a webhook is missed, and a live run against the plug-in in CI. | PAY-02, PAY-03 |
 | Refunds and void | Missing | `PaymentRefund` with approval, balance reservation, partial refunds, `RefundSucceeded` event. | PAY-08; PAY-010..PAY-012 |
 | Invoices and tax | Missing | `PaymentInvoice` with immutable snapshot, legal numbering, tax basis. | PAY-09, PAY-10; PAY-013 |
 | Reconciliation | Missing | Settlement import and mismatch workflow. | PAY-11; PAY-016 |
 | Gateway outage handling | Partial | A gateway exception leaves the order `Created`; expiry then fails it. No retry button yet. | PAY-017 |
 | Audit | Partial | Transactions and webhook receipts are recorded; no admin action audit yet (no admin actions exist). | PAY-018 |
 | Tenant scope | Missing | Orders are platform-wide; the staff list is platform-only. | PAY-019 |
-| Screens | Missing | Member payment history, admin console, refunds UI. | PAY-12, PAY-13 |
+| Screens | Partial | Public Portal: Checkout, Payment status (return page, polls until final) and Payment history. Still missing: Metadata Portal payment console and gateway settings, Data Entry offline payments and refunds UI (designed in `design/tokens/screens.json`). | PAY-12, PAY-13 |

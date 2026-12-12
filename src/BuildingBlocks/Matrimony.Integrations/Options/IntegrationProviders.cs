@@ -4,6 +4,8 @@ public static class IntegrationProviders
 {
     public const string Simulated = "Simulated";
 
+    public const string PaymentPlugin = "PaymentPlugin";
+
     public const string Log = "Log";
 
     public const string LocalDisk = "LocalDisk";

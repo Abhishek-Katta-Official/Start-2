@@ -8,6 +8,7 @@ using Matrimony.Integrations.Caching;
 using Matrimony.Integrations.Jobs;
 using Matrimony.Integrations.Notifications;
 using Matrimony.Integrations.Options;
+using Matrimony.Integrations.PaymentPlugin.Registration;
 using Matrimony.Integrations.Payments;
 using Matrimony.Integrations.Storage;
 using Matrimony.Integrations.Verification;
@@ -25,14 +26,15 @@ public static class IntegrationRegistration
         var options = configuration.GetSection(IntegrationOptions.SectionName).Get<IntegrationOptions>() ?? new IntegrationOptions();
         services.Configure<IntegrationOptions>(configuration.GetSection(IntegrationOptions.SectionName));
         return services
-            .AddPaymentSocket(options)
+            .AddPaymentSocket(options, configuration)
             .AddNotificationSockets(options)
             .AddInfrastructureSockets(options);
     }
 
-    private static IServiceCollection AddPaymentSocket(this IServiceCollection services, IntegrationOptions options)
+    private static IServiceCollection AddPaymentSocket(this IServiceCollection services, IntegrationOptions options, IConfiguration configuration)
     {
-        ProviderSelection.Require("Payment", options.Payment, IntegrationProviders.Simulated);
+        ProviderSelection.Require("Payment", options.Payment, IntegrationProviders.Simulated, IntegrationProviders.PaymentPlugin);
+        if (ProviderSelection.IsSelected(options.Payment, IntegrationProviders.PaymentPlugin)) services.AddPaymentPluginGateway(configuration);
         services.TryAddSingleton<IPaymentGateway, SimulatedPaymentGateway>();
         return services;
     }

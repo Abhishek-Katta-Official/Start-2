@@ -29,7 +29,9 @@ Each portal has its own theme in `tokens.json` under `themes` (overrides of the 
 | `dataEntry` · Bureau Workbench | Data Entry | Brokers enter and correct any member data | Teal `#0F6B6E` and saffron `#D9822B` on `#F3F6F6`; Inter only; compact spacing, 8 px corners, flat bordered cards; light sidebar |
 | `metadata` · Control Center | Metadata | Admins control UI, user preferences, users, permissions and back office | Graphite navy `#111827`, indigo `#4338CA`, cyan `#0EA5A4` on `#F6F7FB`; Inter only; dark sidebar; settings panels and matrices |
 
-Screen blocks in `screens.json`: `hero`, `cards`, `tabs`, `themes`, `form`, `profiles`, `checklist`, `matrix`, `settings`, `table`, `timeline`, `plans`, plus `actions` (header buttons) and `aside` (right column on laptop).
+Screen blocks in `screens.json`: `hero`, `cards`, `tabs`, `themes`, `form`, `profiles`, `checklist`, `matrix`, `settings`, `table`, `timeline`, `plans`, `conversation` (chat thread with sent and received bubbles and a composer), plus `actions` (header buttons) and `aside` (right column on laptop).
+
+Every screen names its `brick` (`01 Identity` … `20 Reporting`, `System 01 · Member Onboarding`, or `00 Home`); the Screens page groups each portal's screens under one heading per brick. A `navigation` entry that starts with `# ` is a group heading in the laptop sidebar and is skipped in the tablet links and the phone tab bar. `navActive` names the navigation item a screen belongs to.
 
 ## The Public Portal look
 
@@ -59,7 +61,7 @@ The plugin builds three pages (the free plan allows three per file):
 |------|----------|
 | 01 Foundations | Color, gradient, type, spacing, radius and shadow specimens for each theme. Styles are grouped by theme (`Public/`, `Data Entry/`, `Metadata/`) with one variable collection per theme. |
 | 02 Components | Per theme: Button (Primary, Gold, Secondary, Ghost), Badge, Nav Item, Stat Card, Profile Card, Text Field. |
-| 03 Screens | One section per portal in its own theme; every screen at Mobile 390, Tablet 834 and Laptop 1440 widths (51 frames: Public 3, Data Entry 6, Metadata 8 screens). |
+| 03 Screens | One section per portal in its own theme, grouped by brick; every screen at Mobile 390, Tablet 834 and Laptop 1440 widths (291 frames: Public 35, Data Entry 30, Metadata 32 screens covering all 20 bricks and the Member Onboarding system). Generation takes a few minutes. |
 
 Running the plugin again replaces everything it created earlier and leaves your own layers alone.
 

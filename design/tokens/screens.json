@@ -5,9 +5,14 @@
     "navigation": [
       "Discover",
       "Matches",
+      "Search",
       "Interests",
+      "Shortlists",
       "Chat",
-      "Profile"
+      "Profile",
+      "Plans",
+      "Notifications",
+      "Account"
     ],
     "screens": [
       {
@@ -41,63 +46,455 @@
             "description": "Members verified by phone, photo and ID.",
             "accent": "success"
           }
+        ],
+        "brick": "00 Home"
+      },
+      {
+        "brick": "01 Identity",
+        "name": "Sign in",
+        "navActive": "Account",
+        "overline": "WELCOME BACK",
+        "title": "Sign in",
+        "subtitle": "Use a one-time code sent to your phone, or your email and password.",
+        "tabs": [
+          "Phone code",
+          "Email and password"
+        ],
+        "form": {
+          "title": "Sign in with your phone",
+          "sections": [
+            {
+              "title": "Phone",
+              "fields": [
+                {
+                  "label": "Mobile number",
+                  "value": "+91 98480 12345",
+                  "required": true,
+                  "wide": true
+                },
+                {
+                  "label": "One-time code",
+                  "value": "• • • • • •",
+                  "required": true
+                },
+                {
+                  "label": "Code expires in",
+                  "value": "04:32",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Verify and sign in",
+            "Resend code"
+          ]
+        },
+        "cards": [
+          {
+            "title": "New here?",
+            "value": "Register",
+            "description": "Create an account in two minutes with your phone number.",
+            "accent": "gold"
+          },
+          {
+            "title": "Forgot password?",
+            "value": "Reset",
+            "description": "We send a reset code to your verified phone or email.",
+            "accent": "accentSapphire"
+          }
         ]
       },
       {
-        "name": "Matches",
-        "overline": "RECOMMENDED FOR YOU",
-        "title": "Matches",
-        "subtitle": "Personalized recommendations from the match engine.",
+        "brick": "01 Identity",
+        "name": "Register",
+        "navActive": "Account",
+        "overline": "CREATE YOUR ACCOUNT",
+        "title": "Register",
+        "subtitle": "Verify your phone or email, then build your profile at your own pace.",
+        "form": {
+          "title": "Your account",
+          "sections": [
+            {
+              "title": "Who is this profile for?",
+              "fields": [
+                {
+                  "label": "Profile for",
+                  "value": "Myself",
+                  "required": true
+                },
+                {
+                  "label": "Full name",
+                  "value": "Ananya Reddy",
+                  "required": true
+                },
+                {
+                  "label": "Mobile number",
+                  "value": "+91 90000 12345",
+                  "required": true
+                },
+                {
+                  "label": "Email",
+                  "value": "ananya@example.com"
+                }
+              ]
+            },
+            {
+              "title": "Security",
+              "fields": [
+                {
+                  "label": "Password",
+                  "value": "••••••••••",
+                  "required": true
+                },
+                {
+                  "label": "Confirm password",
+                  "value": "••••••••••",
+                  "required": true
+                },
+                {
+                  "label": "I agree to the terms and privacy notice",
+                  "value": "Yes",
+                  "required": true,
+                  "wide": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Send verification code",
+            "Sign in instead"
+          ]
+        }
+      },
+      {
+        "brick": "01 Identity",
+        "name": "Forgot password",
+        "navActive": "Account",
+        "overline": "ACCOUNT RECOVERY",
+        "title": "Reset your password",
+        "subtitle": "We will send a code to the phone or email on your account.",
+        "form": {
+          "title": "Reset password",
+          "sections": [
+            {
+              "title": "Step 2 of 2",
+              "fields": [
+                {
+                  "label": "Reset code",
+                  "value": "482 915",
+                  "required": true
+                },
+                {
+                  "label": "New password",
+                  "value": "••••••••••",
+                  "required": true
+                },
+                {
+                  "label": "Confirm new password",
+                  "value": "••••••••••",
+                  "required": true,
+                  "wide": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Set new password",
+            "Back to sign in"
+          ]
+        }
+      },
+      {
+        "brick": "01 Identity",
+        "name": "Account",
+        "overline": "ACCOUNT AND SECURITY",
+        "title": "Account",
+        "subtitle": "Your contacts, password and the devices signed in to your account.",
+        "settings": {
+          "title": "Account settings",
+          "items": [
+            {
+              "label": "Phone",
+              "description": "Used for sign-in codes.",
+              "value": "+91 98480 ••345 · Verified"
+            },
+            {
+              "label": "Email",
+              "description": "Receipts and recovery.",
+              "value": "ananya@example.com · Verified"
+            },
+            {
+              "label": "Password",
+              "description": "Changed 12 days ago.",
+              "value": "Change"
+            },
+            {
+              "label": "Two-step sign-in",
+              "value": "On"
+            }
+          ],
+          "footer": [
+            "Save"
+          ]
+        },
+        "table": {
+          "title": "Signed-in devices",
+          "columns": [
+            "Device",
+            "Location",
+            "Last active",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Chrome on Windows",
+              "Hyderabad",
+              "Now",
+              "Active"
+            ],
+            [
+              "Matrimony app on Android",
+              "Hyderabad",
+              "Yesterday",
+              "Active"
+            ],
+            [
+              "Safari on iPhone",
+              "Bengaluru",
+              "3 Dec",
+              "Revoked"
+            ]
+          ]
+        },
+        "actions": [
+          "Sign out everywhere"
+        ]
+      },
+      {
+        "brick": "02 Member",
+        "name": "Choose path",
+        "navActive": "Discover",
+        "overline": "HOW DO YOU WANT TO FIND A PARTNER?",
+        "title": "Choose your path",
+        "subtitle": "You can switch later. Your profile and preferences stay the same.",
         "cards": [
           {
-            "title": "Recommendations",
-            "value": "24",
-            "description": "Hard filters, compatibility score and horoscope match.",
-            "accent": "accentPlum"
-          },
-          {
-            "title": "Shortlist",
-            "value": "8",
-            "description": "Profiles you saved for later.",
-            "accent": "accentSapphire"
-          },
-          {
-            "title": "Saved Searches",
-            "value": "3",
-            "description": "Searches you can run again.",
+            "title": "Digital Matrimony",
+            "value": "Self-service",
+            "description": "Search, shortlist, send interests and chat on your own. Plans from ₹1,499.",
             "accent": "accentEmerald"
+          },
+          {
+            "title": "Local Marriage Bureau",
+            "value": "Assisted",
+            "description": "A matchmaker from Sri Lakshmi Marriage Bureau verifies and searches for you.",
+            "accent": "gold"
+          },
+          {
+            "title": "Both",
+            "value": "Hybrid",
+            "description": "Use the app yourself and get curated introductions from your matchmaker.",
+            "accent": "accentPlum"
           }
         ],
-        "profiles": [
-          {
-            "initials": "AR",
-            "name": "Ananya R.",
-            "meta": "28 · Hyderabad · Software Engineer",
-            "match": "92% match",
-            "badges": [
-              "Verified",
-              "Premium"
+        "actions": [
+          "Continue with Digital Matrimony",
+          "Visit a bureau"
+        ]
+      },
+      {
+        "brick": "02 Member",
+        "name": "Family members",
+        "navActive": "Account",
+        "overline": "MEMBERSHIPS YOU MANAGE",
+        "title": "Family members",
+        "subtitle": "Profiles you manage for your son, daughter, sibling or relative.",
+        "actions": [
+          "Register a family member",
+          "Accept invitation"
+        ],
+        "table": {
+          "title": "2 memberships",
+          "columns": [
+            "Member",
+            "Relationship",
+            "Your access",
+            "Status"
+          ],
+          "rows": [
+            [
+              "MBR-HYD-000187 · Rahul K.",
+              "Son",
+              "Profile, preferences, interests",
+              "Active"
+            ],
+            [
+              "MBR-HYD-000203 · Priya K.",
+              "Daughter",
+              "Profile only · until 31 Mar",
+              "Pending"
             ]
-          },
-          {
-            "initials": "MK",
-            "name": "Meera K.",
-            "meta": "27 · Bengaluru · Doctor",
-            "match": "88% match",
-            "badges": [
-              "Verified"
-            ]
-          },
-          {
-            "initials": "DS",
-            "name": "Divya S.",
-            "meta": "29 · Karimnagar · Chartered Accountant",
-            "match": "85% match",
-            "badges": [
-              "Premium"
+          ]
+        }
+      },
+      {
+        "brick": "02 Member",
+        "name": "Register a family member",
+        "navActive": "Account",
+        "overline": "FAMILY-MANAGED PROFILE",
+        "title": "Register a family member",
+        "subtitle": "You manage the profile; they can take it over later with their own login.",
+        "form": {
+          "title": "Member details",
+          "sections": [
+            {
+              "title": "About them",
+              "fields": [
+                {
+                  "label": "Full name",
+                  "value": "Rahul Kumar",
+                  "required": true
+                },
+                {
+                  "label": "Relationship to you",
+                  "value": "Son",
+                  "required": true
+                },
+                {
+                  "label": "Gender",
+                  "value": "Male",
+                  "required": true
+                },
+                {
+                  "label": "Date of birth",
+                  "value": "02 Feb 1996",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "title": "Your access",
+              "fields": [
+                {
+                  "label": "Edit profile",
+                  "value": "Yes"
+                },
+                {
+                  "label": "Edit preferences",
+                  "value": "Yes"
+                },
+                {
+                  "label": "Send interests",
+                  "value": "Yes"
+                },
+                {
+                  "label": "Chat on their behalf",
+                  "value": "No"
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Register",
+            "Cancel"
+          ]
+        }
+      },
+      {
+        "brick": "02 Member",
+        "name": "Manage membership",
+        "navActive": "Account",
+        "overline": "MBR-HYD-000187",
+        "title": "Rahul K.",
+        "subtitle": "Who can manage this membership, what they can do, and what changed.",
+        "settings": {
+          "title": "Access",
+          "subtitle": "3 people manage this membership",
+          "items": [
+            {
+              "label": "Meena K. (you)",
+              "description": "Parent · owner",
+              "value": "All areas"
+            },
+            {
+              "label": "Suresh K.",
+              "description": "Parent · invited 2 Dec",
+              "value": "Profile, interests"
+            },
+            {
+              "label": "Lakshmi P.",
+              "description": "Matchmaker · access grant until 31 Jan",
+              "value": "Profile, search, shortlist"
+            }
+          ],
+          "footer": [
+            "Invite someone",
+            "Pause membership"
+          ]
+        },
+        "aside": {
+          "timeline": {
+            "title": "Membership history",
+            "items": [
+              {
+                "what": "Access granted to Lakshmi P.",
+                "detail": "Profile, search, shortlist · 60 days",
+                "who": "Meena K.",
+                "when": "Today 09:10"
+              },
+              {
+                "what": "Status changed",
+                "detail": "Draft → Active",
+                "who": "System",
+                "when": "28 Nov"
+              },
+              {
+                "what": "Membership created",
+                "detail": "Family-managed",
+                "who": "Meena K.",
+                "when": "20 Nov"
+              }
             ]
           }
-        ]
+        }
+      },
+      {
+        "brick": "02 Member",
+        "name": "Accept invitation",
+        "navActive": "Account",
+        "overline": "YOU HAVE BEEN INVITED",
+        "title": "Accept invitation",
+        "subtitle": "Meena K. invited you to help manage Rahul K.'s membership.",
+        "form": {
+          "title": "Invitation",
+          "sections": [
+            {
+              "title": "Invitation code",
+              "fields": [
+                {
+                  "label": "Code",
+                  "value": "INV-7Q4K-2M9D",
+                  "required": true
+                },
+                {
+                  "label": "Access offered",
+                  "value": "Profile, interests",
+                  "readOnly": true
+                },
+                {
+                  "label": "Expires",
+                  "value": "19 Dec 2026",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Accept",
+            "Decline"
+          ]
+        }
       },
       {
         "name": "Profile",
@@ -168,7 +565,1452 @@
               "status": "Pending"
             }
           ]
+        },
+        "brick": "03 Profile"
+      },
+      {
+        "brick": "03 Profile",
+        "name": "Profile wizard",
+        "navActive": "Profile",
+        "overline": "STEP 3 OF 9",
+        "title": "Family details",
+        "subtitle": "Families read this section closely. Share what you are comfortable with.",
+        "form": {
+          "title": "Family details",
+          "sections": [
+            {
+              "title": "Parents",
+              "fields": [
+                {
+                  "label": "Father's name",
+                  "value": "Srinivas Reddy"
+                },
+                {
+                  "label": "Father's occupation",
+                  "value": "Retired bank manager"
+                },
+                {
+                  "label": "Mother's name",
+                  "value": "Lalitha Reddy"
+                },
+                {
+                  "label": "Mother's occupation",
+                  "value": "Teacher"
+                }
+              ]
+            },
+            {
+              "title": "Family",
+              "fields": [
+                {
+                  "label": "Family type",
+                  "value": "Nuclear"
+                },
+                {
+                  "label": "Family values",
+                  "value": "Moderate"
+                },
+                {
+                  "label": "Brothers",
+                  "value": "1 (married)"
+                },
+                {
+                  "label": "Sisters",
+                  "value": "0"
+                },
+                {
+                  "label": "Native place",
+                  "value": "Warangal",
+                  "wide": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Save and continue",
+            "Back"
+          ]
+        },
+        "aside": {
+          "checklist": {
+            "title": "Profile wizard",
+            "items": [
+              {
+                "label": "01 Basic information",
+                "status": "Done"
+              },
+              {
+                "label": "02 Personal details",
+                "status": "Done"
+              },
+              {
+                "label": "03 Family details",
+                "status": "Pending"
+              },
+              {
+                "label": "04 Education and career",
+                "status": "Pending"
+              },
+              {
+                "label": "05 Lifestyle",
+                "status": "Pending"
+              },
+              {
+                "label": "06 Religion and horoscope",
+                "status": "Pending"
+              },
+              {
+                "label": "07 Partner preferences",
+                "status": "Pending"
+              },
+              {
+                "label": "08 Contact and privacy",
+                "status": "Pending"
+              },
+              {
+                "label": "09 Photos and review",
+                "status": "Pending"
+              }
+            ]
+          }
         }
+      },
+      {
+        "brick": "03 Profile",
+        "name": "Profile view",
+        "navActive": "Matches",
+        "overline": "PRF-000412 · VERIFIED",
+        "title": "Ananya R.",
+        "subtitle": "28 · 5' 4\" · Hyderabad · Software Engineer at a product company",
+        "actions": [
+          "Send interest",
+          "Shortlist",
+          "Report"
+        ],
+        "profiles": [
+          {
+            "initials": "AR",
+            "name": "Ananya R.",
+            "meta": "28 · Hyderabad · Software Engineer",
+            "match": "92% match",
+            "badges": [
+              "Verified",
+              "Premium"
+            ]
+          }
+        ],
+        "form": {
+          "title": "About Ananya",
+          "sections": [
+            {
+              "title": "Basics",
+              "fields": [
+                {
+                  "label": "Religion",
+                  "value": "Hindu",
+                  "readOnly": true
+                },
+                {
+                  "label": "Mother tongue",
+                  "value": "Telugu",
+                  "readOnly": true
+                },
+                {
+                  "label": "Marital status",
+                  "value": "Never married",
+                  "readOnly": true
+                },
+                {
+                  "label": "Diet",
+                  "value": "Vegetarian",
+                  "readOnly": true
+                }
+              ]
+            },
+            {
+              "title": "Education and career",
+              "fields": [
+                {
+                  "label": "Education",
+                  "value": "M.Tech, IIIT Hyderabad",
+                  "readOnly": true
+                },
+                {
+                  "label": "Annual income",
+                  "value": "Visible after you connect",
+                  "readOnly": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "brick": "04 Preferences",
+        "name": "Partner preferences",
+        "navActive": "Profile",
+        "overline": "PREF-000233 · ACTIVE · VERSION 4",
+        "title": "Partner preferences",
+        "subtitle": "Must-haves filter matches; preferred items raise the score. Saving keeps a draft until you activate it.",
+        "tabs": [
+          "Must-have",
+          "Preferred",
+          "Excluded",
+          "Versions"
+        ],
+        "form": {
+          "title": "Draft changes",
+          "sections": [
+            {
+              "title": "Must-have",
+              "fields": [
+                {
+                  "label": "Age",
+                  "value": "26 – 31"
+                },
+                {
+                  "label": "Religion",
+                  "value": "Hindu"
+                },
+                {
+                  "label": "Mother tongue",
+                  "value": "Telugu, Kannada",
+                  "changed": true
+                },
+                {
+                  "label": "Marital status",
+                  "value": "Never married"
+                }
+              ]
+            },
+            {
+              "title": "Preferred",
+              "fields": [
+                {
+                  "label": "Height",
+                  "value": "5' 6\" – 6' 1\" · weight 3"
+                },
+                {
+                  "label": "Education",
+                  "value": "Postgraduate · weight 2"
+                },
+                {
+                  "label": "Location",
+                  "value": "Hyderabad, Bengaluru · weight 2",
+                  "changed": true
+                },
+                {
+                  "label": "Diet",
+                  "value": "Vegetarian · negotiable"
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Activate version 5",
+            "Save draft"
+          ]
+        },
+        "aside": {
+          "timeline": {
+            "title": "Versions",
+            "items": [
+              {
+                "what": "Version 4 activated",
+                "detail": "Age 26–31, Telugu",
+                "who": "You",
+                "when": "28 Nov"
+              },
+              {
+                "what": "Version 3 activated",
+                "detail": "Added exclusion: smoking",
+                "who": "Lakshmi P.",
+                "when": "10 Nov"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "brick": "05 Search",
+        "name": "Search",
+        "overline": "FIND PROFILES",
+        "title": "Search",
+        "subtitle": "Basic, advanced or preference-based search. Blocked members never appear.",
+        "tabs": [
+          "Search",
+          "Saved",
+          "History"
+        ],
+        "form": {
+          "title": "Filters",
+          "sections": [
+            {
+              "title": "Advanced",
+              "fields": [
+                {
+                  "label": "Age",
+                  "value": "26 – 31"
+                },
+                {
+                  "label": "Height",
+                  "value": "5' 6\" and above"
+                },
+                {
+                  "label": "Religion",
+                  "value": "Hindu"
+                },
+                {
+                  "label": "Mother tongue",
+                  "value": "Telugu"
+                },
+                {
+                  "label": "City",
+                  "value": "Hyderabad, Bengaluru"
+                },
+                {
+                  "label": "Include unknown values",
+                  "value": "On"
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Search 248 profiles",
+            "Save search"
+          ]
+        },
+        "profiles": [
+          {
+            "initials": "SR",
+            "name": "Sai R.",
+            "meta": "29 · Hyderabad · Product Manager",
+            "match": "90% match",
+            "badges": [
+              "Verified"
+            ]
+          },
+          {
+            "initials": "VK",
+            "name": "Vikram K.",
+            "meta": "30 · Bengaluru · Architect",
+            "match": "86% match",
+            "badges": [
+              "Premium"
+            ]
+          },
+          {
+            "initials": "NT",
+            "name": "Nikhil T.",
+            "meta": "28 · Hyderabad · Doctor",
+            "match": "84% match",
+            "badges": [
+              "Verified"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Matches",
+        "overline": "RECOMMENDED FOR YOU",
+        "title": "Matches",
+        "subtitle": "Personalized recommendations from the match engine.",
+        "cards": [
+          {
+            "title": "Recommendations",
+            "value": "24",
+            "description": "Hard filters, compatibility score and horoscope match.",
+            "accent": "accentPlum"
+          },
+          {
+            "title": "Shortlist",
+            "value": "8",
+            "description": "Profiles you saved for later.",
+            "accent": "accentSapphire"
+          },
+          {
+            "title": "Saved Searches",
+            "value": "3",
+            "description": "Searches you can run again.",
+            "accent": "accentEmerald"
+          }
+        ],
+        "profiles": [
+          {
+            "initials": "AR",
+            "name": "Ananya R.",
+            "meta": "28 · Hyderabad · Software Engineer",
+            "match": "92% match",
+            "badges": [
+              "Verified",
+              "Premium"
+            ]
+          },
+          {
+            "initials": "MK",
+            "name": "Meera K.",
+            "meta": "27 · Bengaluru · Doctor",
+            "match": "88% match",
+            "badges": [
+              "Verified"
+            ]
+          },
+          {
+            "initials": "DS",
+            "name": "Divya S.",
+            "meta": "29 · Karimnagar · Chartered Accountant",
+            "match": "85% match",
+            "badges": [
+              "Premium"
+            ]
+          }
+        ],
+        "brick": "06 Matching"
+      },
+      {
+        "brick": "06 Matching",
+        "name": "Why this match",
+        "navActive": "Matches",
+        "overline": "COMPATIBILITY · ALGORITHM 1.0.0",
+        "title": "Why Sai R. matches",
+        "subtitle": "Both directions are checked: what you want, and what Sai wants. Mutual score 90%.",
+        "matrix": {
+          "title": "Criteria",
+          "legend": "✓ met · ~ partly · — unknown",
+          "columns": [
+            "Your preference",
+            "Sai's preference"
+          ],
+          "rows": [
+            {
+              "label": "Age",
+              "values": [
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Mother tongue",
+              "values": [
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Education",
+              "values": [
+                "✓",
+                "~"
+              ]
+            },
+            {
+              "label": "Location",
+              "values": [
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Diet",
+              "values": [
+                "~",
+                "✓"
+              ]
+            },
+            {
+              "label": "Horoscope",
+              "values": [
+                "—",
+                "—"
+              ]
+            }
+          ]
+        },
+        "cards": [
+          {
+            "title": "Your side",
+            "value": "92%",
+            "description": "All must-haves met; diet partly matches.",
+            "accent": "accentEmerald"
+          },
+          {
+            "title": "Sai's side",
+            "value": "88%",
+            "description": "Education is preferred, not required.",
+            "accent": "gold"
+          },
+          {
+            "title": "Coverage",
+            "value": "83%",
+            "description": "Horoscope is not shared yet.",
+            "accent": "accentSapphire"
+          }
+        ],
+        "actions": [
+          "Send interest",
+          "Not interested"
+        ]
+      },
+      {
+        "brick": "07 Interest",
+        "name": "Interests",
+        "overline": "ENGAGEMENT",
+        "title": "Interests",
+        "subtitle": "Interests expire after 30 days without a reply. Premium plans send up to 25 a day.",
+        "tabs": [
+          "Received",
+          "Sent",
+          "Connections"
+        ],
+        "table": {
+          "title": "6 received",
+          "columns": [
+            "Member",
+            "Message",
+            "Received",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Sai R. · 29 · Hyderabad",
+              "Our families are from Warangal too.",
+              "Today",
+              "Pending"
+            ],
+            [
+              "Vikram K. · 30 · Bengaluru",
+              "Would love to connect.",
+              "Yesterday",
+              "Accepted"
+            ],
+            [
+              "Arun M. · 31 · Chennai",
+              "—",
+              "2 Dec",
+              "Declined"
+            ],
+            [
+              "Kiran P. · 28 · Hyderabad",
+              "Hello!",
+              "14 Nov",
+              "Expired"
+            ]
+          ]
+        },
+        "cards": [
+          {
+            "title": "Sent today",
+            "value": "4 of 25",
+            "description": "Your Premium plan resets at midnight.",
+            "accent": "gold"
+          }
+        ]
+      },
+      {
+        "brick": "08 Shortlist",
+        "name": "Shortlists",
+        "overline": "PRIVATE LISTS",
+        "title": "Shortlists",
+        "subtitle": "Only you (and people you manage this membership with) can see your lists.",
+        "actions": [
+          "New list",
+          "Compare"
+        ],
+        "cards": [
+          {
+            "title": "My shortlist",
+            "value": "12",
+            "description": "Default list · 3 to review this week.",
+            "accent": "gold"
+          },
+          {
+            "title": "Family favourites",
+            "value": "5",
+            "description": "Shared with Meena K.",
+            "accent": "accentPlum"
+          },
+          {
+            "title": "Bengaluru",
+            "value": "7",
+            "description": "Reminder on Saturday.",
+            "accent": "accentSapphire"
+          }
+        ]
+      },
+      {
+        "brick": "08 Shortlist",
+        "name": "Shortlist detail",
+        "navActive": "Shortlists",
+        "overline": "MY SHORTLIST · 12 PROFILES",
+        "title": "My shortlist",
+        "subtitle": "Order by priority, add private notes and tags, set reminders.",
+        "tabs": [
+          "All",
+          "To review",
+          "Contacted",
+          "Discussed with family"
+        ],
+        "table": {
+          "title": "12 profiles",
+          "columns": [
+            "Profile",
+            "Priority",
+            "Tags",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Sai R. · 29 · Hyderabad",
+              "High",
+              "Family liked",
+              "Contacted"
+            ],
+            [
+              "Vikram K. · 30 · Bengaluru",
+              "Medium",
+              "Same community",
+              "To review"
+            ],
+            [
+              "Nikhil T. · 28 · Hyderabad",
+              "Medium",
+              "Doctor",
+              "To review"
+            ]
+          ]
+        },
+        "aside": {
+          "timeline": {
+            "title": "Notes",
+            "items": [
+              {
+                "what": "Sai R.",
+                "detail": "Call his mother on Sunday about the horoscope.",
+                "who": "You",
+                "when": "Today"
+              },
+              {
+                "what": "Reminder set",
+                "detail": "Review Vikram K. on Saturday 10:00",
+                "who": "You",
+                "when": "Yesterday"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "brick": "08 Shortlist",
+        "name": "Compare",
+        "navActive": "Shortlists",
+        "overline": "COMPARE 3 PROFILES",
+        "title": "Compare",
+        "subtitle": "Income and horoscope show only for members you are connected with.",
+        "matrix": {
+          "title": "Side by side",
+          "columns": [
+            "Sai R.",
+            "Vikram K.",
+            "Nikhil T."
+          ],
+          "rows": [
+            {
+              "label": "Age",
+              "values": [
+                "29",
+                "30",
+                "28"
+              ]
+            },
+            {
+              "label": "City",
+              "values": [
+                "Hyderabad",
+                "Bengaluru",
+                "Hyderabad"
+              ]
+            },
+            {
+              "label": "Education",
+              "values": [
+                "MBA",
+                "B.Arch",
+                "MBBS, MD"
+              ]
+            },
+            {
+              "label": "Income",
+              "values": [
+                "₹28 L",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Horoscope match",
+              "values": [
+                "✓",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Match score",
+              "values": [
+                "90%",
+                "86%",
+                "84%"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "brick": "09 Chat",
+        "name": "Chat",
+        "overline": "CONVERSATIONS",
+        "title": "Chat",
+        "subtitle": "You can chat with members who accepted your interest.",
+        "tabs": [
+          "All",
+          "Unread",
+          "Archived"
+        ],
+        "table": {
+          "title": "3 conversations",
+          "columns": [
+            "Member",
+            "Last message",
+            "When",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Vikram K.",
+              "Shall our parents speak this weekend?",
+              "10:42",
+              "Active"
+            ],
+            [
+              "Sai R.",
+              "Thank you for accepting!",
+              "Yesterday",
+              "Active"
+            ],
+            [
+              "Arjun D.",
+              "This conversation is under review.",
+              "3 Dec",
+              "Suspended"
+            ]
+          ]
+        }
+      },
+      {
+        "brick": "09 Chat",
+        "name": "Chat thread",
+        "navActive": "Chat",
+        "overline": "CHT-000318 · CONNECTED 2 DEC",
+        "title": "Vikram K.",
+        "subtitle": "Messages can be edited for 15 minutes. Report anything that makes you uncomfortable.",
+        "actions": [
+          "Report",
+          "Block"
+        ],
+        "conversation": {
+          "title": "Vikram K.",
+          "status": "Online",
+          "composer": "Write a message…",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Hi Ananya, thank you for accepting my interest.",
+              "time": "10:30"
+            },
+            {
+              "from": "me",
+              "text": "Hi Vikram! Nice to meet you. I saw you are an architect?",
+              "time": "10:34"
+            },
+            {
+              "from": "them",
+              "text": "Yes, in Bengaluru. Shall our parents speak this weekend?",
+              "time": "10:42"
+            },
+            {
+              "from": "me",
+              "text": "That works. I will share my father's number here.",
+              "time": "10:45 · Read"
+            }
+          ]
+        }
+      },
+      {
+        "brick": "11 Branch",
+        "name": "Bureau",
+        "navActive": "Discover",
+        "overline": "SRI LAKSHMI MARRIAGE BUREAU",
+        "title": "Visit a bureau",
+        "subtitle": "Choose a branch and a matchmaker will call you within one working day.",
+        "cards": [
+          {
+            "title": "Hyderabad",
+            "value": "Ameerpet",
+            "description": "Mon–Sat 10:00–19:00 · 3 matchmakers",
+            "accent": "gold"
+          },
+          {
+            "title": "Karimnagar",
+            "value": "Mukarampura",
+            "description": "Mon–Sat 10:00–18:00 · 1 matchmaker",
+            "accent": "accentEmerald"
+          },
+          {
+            "title": "Bengaluru",
+            "value": "Jayanagar",
+            "description": "Tue–Sun 11:00–19:00 · 2 matchmakers",
+            "accent": "accentSapphire"
+          }
+        ],
+        "profiles": [
+          {
+            "initials": "LP",
+            "name": "Lakshmi P.",
+            "meta": "Senior matchmaker · Telugu, Hindi · 12 years",
+            "match": "146 marriages",
+            "badges": [
+              "Verified"
+            ]
+          },
+          {
+            "initials": "KV",
+            "name": "Kiran V.",
+            "meta": "Matchmaker · Telugu, English",
+            "match": "58 marriages",
+            "badges": [
+              "Verified"
+            ]
+          }
+        ],
+        "actions": [
+          "Book a visit",
+          "Subscribe to bureau service"
+        ]
+      },
+      {
+        "brick": "14 Subscription",
+        "name": "Plans",
+        "overline": "MEMBERSHIP PLANS",
+        "title": "Choose a plan",
+        "subtitle": "Prices include GST. Upgrade any time; the remaining days carry over.",
+        "plans": [
+          {
+            "name": "Free",
+            "price": "₹0",
+            "tagline": "Explore",
+            "features": [
+              "Basic profile",
+              "Basic search",
+              "3 interests a day"
+            ]
+          },
+          {
+            "name": "Basic",
+            "price": "₹1,499",
+            "tagline": "3 months",
+            "features": [
+              "Advanced search",
+              "10 interests a day"
+            ]
+          },
+          {
+            "name": "Premium",
+            "price": "₹3,999",
+            "tagline": "6 months · most chosen",
+            "features": [
+              "Chat",
+              "Contact unlock",
+              "25 interests a day"
+            ]
+          },
+          {
+            "name": "Elite",
+            "price": "₹7,999",
+            "tagline": "12 months",
+            "features": [
+              "Priority recommendations",
+              "Profile boost"
+            ]
+          },
+          {
+            "name": "Luxury",
+            "price": "₹14,999",
+            "tagline": "Concierge",
+            "features": [
+              "Matchmaker assistance",
+              "Family coordination"
+            ]
+          },
+          {
+            "name": "Ultra Luxury",
+            "price": "On request",
+            "tagline": "Private service",
+            "features": [
+              "Dedicated relationship manager"
+            ]
+          }
+        ]
+      },
+      {
+        "brick": "14 Subscription",
+        "name": "My subscription",
+        "navActive": "Plans",
+        "overline": "SUB-000981 · PREMIUM",
+        "title": "My subscription",
+        "subtitle": "Active until 12 Jun 2027. Renewal is never automatic.",
+        "cards": [
+          {
+            "title": "Plan",
+            "value": "Premium",
+            "description": "6 months · ₹3,999 paid on 12 Dec 2026",
+            "accent": "gold"
+          },
+          {
+            "title": "Days left",
+            "value": "182",
+            "description": "Ends 12 Jun 2027",
+            "accent": "accentEmerald"
+          },
+          {
+            "title": "Interests today",
+            "value": "4 / 25",
+            "description": "Resets at midnight",
+            "accent": "accentSapphire"
+          }
+        ],
+        "table": {
+          "title": "Included features",
+          "columns": [
+            "Feature",
+            "Limit",
+            "Used",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Chat",
+              "Unlimited",
+              "3 conversations",
+              "Active"
+            ],
+            [
+              "Contact unlock",
+              "40",
+              "6",
+              "Active"
+            ],
+            [
+              "Profile boost",
+              "—",
+              "—",
+              "Off"
+            ]
+          ]
+        },
+        "actions": [
+          "Upgrade",
+          "Payment history"
+        ]
+      },
+      {
+        "brick": "15 Payment",
+        "name": "Checkout",
+        "navActive": "Plans",
+        "overline": "SECURE PAYMENT · PAY-000412",
+        "title": "Pay for Premium",
+        "subtitle": "You will finish payment on our payment partner's secure page. We never see your card or UPI PIN.",
+        "cards": [
+          {
+            "title": "Premium · 6 months",
+            "value": "₹3,999",
+            "description": "Includes ₹610 GST. Order expires in 30 minutes.",
+            "accent": "gold"
+          }
+        ],
+        "settings": {
+          "title": "Pay with",
+          "subtitle": "Payment page by Razorpay · test mode",
+          "items": [
+            {
+              "label": "UPI",
+              "description": "Google Pay, PhonePe, Paytm, BHIM or any UPI ID.",
+              "value": "Recommended"
+            },
+            {
+              "label": "Card",
+              "description": "Visa, Mastercard, RuPay.",
+              "value": "Available"
+            },
+            {
+              "label": "Net banking",
+              "description": "All major Indian banks.",
+              "value": "Available"
+            }
+          ],
+          "footer": [
+            "Pay ₹3,999 securely",
+            "Cancel"
+          ]
+        }
+      },
+      {
+        "brick": "15 Payment",
+        "name": "Payment status",
+        "navActive": "Plans",
+        "overline": "PAY-000412",
+        "title": "Payment received",
+        "subtitle": "We confirmed the payment with the bank. Your Premium plan is now active.",
+        "cards": [
+          {
+            "title": "Amount",
+            "value": "₹3,999",
+            "description": "UPI · 12 Dec 2026, 10:42",
+            "accent": "success"
+          },
+          {
+            "title": "Plan",
+            "value": "Premium",
+            "description": "Active until 12 Jun 2027",
+            "accent": "gold"
+          },
+          {
+            "title": "Invoice",
+            "value": "INV-2026-00981",
+            "description": "Sent to ananya@example.com",
+            "accent": "accentSapphire"
+          }
+        ],
+        "aside": {
+          "timeline": {
+            "title": "What happened",
+            "items": [
+              {
+                "what": "Order created",
+                "detail": "₹3,999 · Premium",
+                "who": "You",
+                "when": "10:38"
+              },
+              {
+                "what": "Payment page opened",
+                "detail": "UPI intent · PhonePe",
+                "who": "You",
+                "when": "10:39"
+              },
+              {
+                "what": "Payment captured",
+                "detail": "Confirmed by the payment partner's signed webhook",
+                "who": "System",
+                "when": "10:42"
+              },
+              {
+                "what": "Subscription activated",
+                "who": "System",
+                "when": "10:42"
+              }
+            ]
+          }
+        },
+        "actions": [
+          "Start matching",
+          "Download invoice"
+        ]
+      },
+      {
+        "brick": "15 Payment",
+        "name": "Payment history",
+        "navActive": "Plans",
+        "overline": "PAYMENTS AND INVOICES",
+        "title": "Payment history",
+        "subtitle": "Every payment, refund and invoice on your account.",
+        "table": {
+          "title": "4 payments",
+          "columns": [
+            "Order",
+            "For",
+            "Amount",
+            "Status"
+          ],
+          "rows": [
+            [
+              "PAY-000412 · 12 Dec",
+              "Premium · 6 months",
+              "₹3,999",
+              "Paid"
+            ],
+            [
+              "PAY-000377 · 12 Dec",
+              "Premium · 6 months",
+              "₹3,999",
+              "Expired"
+            ],
+            [
+              "PAY-000201 · 12 Sep",
+              "Basic · 3 months",
+              "₹1,499",
+              "Paid"
+            ],
+            [
+              "RFD-000014 · 14 Sep",
+              "Refund of duplicate payment",
+              "₹1,499",
+              "Processed"
+            ]
+          ]
+        }
+      },
+      {
+        "brick": "16 Verification",
+        "name": "Verification",
+        "navActive": "Profile",
+        "overline": "TRUST BADGES",
+        "title": "Get verified",
+        "subtitle": "Verified profiles get 3× more replies. Documents are seen only by reviewers.",
+        "checklist": {
+          "title": "Your verifications",
+          "items": [
+            {
+              "label": "Phone number",
+              "status": "Done"
+            },
+            {
+              "label": "Email address",
+              "status": "Done"
+            },
+            {
+              "label": "Photo matches you (selfie check)",
+              "status": "Done"
+            },
+            {
+              "label": "Government ID (Aadhaar, PAN or passport)",
+              "status": "Pending"
+            },
+            {
+              "label": "Education certificate",
+              "status": "Pending"
+            },
+            {
+              "label": "Employment (offer letter or payslip)",
+              "status": "Pending"
+            }
+          ]
+        },
+        "table": {
+          "title": "Submissions",
+          "columns": [
+            "Case",
+            "Type",
+            "Submitted",
+            "Status"
+          ],
+          "rows": [
+            [
+              "VER-000211",
+              "Government ID",
+              "Today",
+              "In review"
+            ],
+            [
+              "VER-000198",
+              "Photo",
+              "2 Dec",
+              "Approved"
+            ]
+          ]
+        },
+        "actions": [
+          "Upload a document"
+        ]
+      },
+      {
+        "brick": "17 Privacy & Safety",
+        "name": "Privacy and safety",
+        "navActive": "Account",
+        "overline": "YOU ARE IN CONTROL",
+        "title": "Privacy and safety",
+        "subtitle": "Choose who can find you and what they see. Blocked members can never contact you.",
+        "settings": {
+          "title": "Privacy",
+          "items": [
+            {
+              "label": "Who can find me",
+              "description": "In search and recommendations.",
+              "value": "All members"
+            },
+            {
+              "label": "Photos",
+              "description": "Who sees your photos.",
+              "value": "Connected members"
+            },
+            {
+              "label": "Phone and email",
+              "value": "Connected members"
+            },
+            {
+              "label": "Show when I was last online",
+              "value": "Off"
+            },
+            {
+              "label": "Consent: matchmaker can share my profile",
+              "description": "Version 2 of the consent text, given 20 Nov.",
+              "value": "On"
+            }
+          ],
+          "footer": [
+            "Save"
+          ]
+        },
+        "table": {
+          "title": "Blocked members",
+          "columns": [
+            "Member",
+            "Blocked on",
+            "Reason",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Arjun D.",
+              "3 Dec",
+              "Inappropriate messages",
+              "Blocked"
+            ]
+          ]
+        },
+        "actions": [
+          "Download my data",
+          "Delete my account"
+        ]
+      },
+      {
+        "brick": "17 Privacy & Safety",
+        "name": "Report a profile",
+        "navActive": "Chat",
+        "overline": "SAFETY REPORT",
+        "title": "Report Arjun D.",
+        "subtitle": "Reports are confidential. Our safety team reviews them within 24 hours.",
+        "form": {
+          "title": "What happened?",
+          "sections": [
+            {
+              "title": "Report",
+              "fields": [
+                {
+                  "label": "Reason",
+                  "value": "Harassment or abusive messages",
+                  "required": true,
+                  "wide": true
+                },
+                {
+                  "label": "Details",
+                  "value": "Sent repeated messages after I said no.",
+                  "wide": true
+                },
+                {
+                  "label": "Attach chat messages",
+                  "value": "3 messages selected"
+                },
+                {
+                  "label": "Also block this member",
+                  "value": "Yes"
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Send report",
+            "Cancel"
+          ]
+        }
+      },
+      {
+        "brick": "18 Notification",
+        "name": "Notifications",
+        "overline": "INBOX",
+        "title": "Notifications",
+        "subtitle": "Interests, messages, matches and account updates.",
+        "tabs": [
+          "All",
+          "Interests",
+          "Matches",
+          "Account"
+        ],
+        "timeline": {
+          "title": "Today",
+          "items": [
+            {
+              "what": "Sai R. sent you an interest",
+              "detail": "\"Our families are from Warangal too.\"",
+              "who": "Interests",
+              "when": "10:50"
+            },
+            {
+              "what": "Payment received",
+              "detail": "Premium is active until 12 Jun 2027",
+              "who": "Payments",
+              "when": "10:42"
+            },
+            {
+              "what": "5 new matches for \"Hyderabad, 26–31\"",
+              "who": "Saved search",
+              "when": "07:00"
+            },
+            {
+              "what": "Reminder: review Vikram K.",
+              "who": "Shortlist",
+              "when": "06:30"
+            }
+          ]
+        },
+        "actions": [
+          "Mark all read",
+          "Settings"
+        ]
+      },
+      {
+        "brick": "18 Notification",
+        "name": "Notification settings",
+        "navActive": "Notifications",
+        "overline": "HOW WE REACH YOU",
+        "title": "Notification settings",
+        "subtitle": "Security and payment messages are always sent.",
+        "matrix": {
+          "title": "Channels",
+          "legend": "✓ on · — off",
+          "columns": [
+            "In app",
+            "Email",
+            "SMS",
+            "WhatsApp"
+          ],
+          "rows": [
+            {
+              "label": "New interest",
+              "values": [
+                "✓",
+                "✓",
+                "—",
+                "✓"
+              ]
+            },
+            {
+              "label": "New message",
+              "values": [
+                "✓",
+                "—",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Daily matches",
+              "values": [
+                "✓",
+                "✓",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Payments and receipts",
+              "values": [
+                "✓",
+                "✓",
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Security alerts",
+              "values": [
+                "✓",
+                "✓",
+                "✓",
+                "—"
+              ]
+            }
+          ]
+        },
+        "settings": {
+          "title": "Quiet hours",
+          "items": [
+            {
+              "label": "Do not disturb",
+              "description": "No SMS or WhatsApp at night.",
+              "value": "22:00 – 07:00"
+            }
+          ],
+          "footer": [
+            "Save"
+          ]
+        }
+      },
+      {
+        "brick": "System 01 · Member Onboarding",
+        "name": "Onboarding",
+        "navActive": "Profile",
+        "overline": "GET STARTED",
+        "title": "Your onboarding",
+        "subtitle": "Finish these steps to publish your profile and start receiving matches.",
+        "checklist": {
+          "title": "Steps to publish",
+          "items": [
+            {
+              "label": "Verify your phone",
+              "status": "Done"
+            },
+            {
+              "label": "Choose a matchmaking path",
+              "status": "Done"
+            },
+            {
+              "label": "Complete your profile (78%)",
+              "status": "Pending"
+            },
+            {
+              "label": "Set partner preferences",
+              "status": "Done"
+            },
+            {
+              "label": "Give consent for matchmaking",
+              "status": "Done"
+            },
+            {
+              "label": "Upload a photo for review",
+              "status": "Pending"
+            },
+            {
+              "label": "Profile review by the bureau",
+              "status": "Pending"
+            }
+          ]
+        },
+        "cards": [
+          {
+            "title": "Profile completion",
+            "value": "78%",
+            "description": "Add family details and a photo to reach 100%.",
+            "accent": "gold"
+          },
+          {
+            "title": "Estimated review",
+            "value": "1 day",
+            "description": "A reviewer checks every new profile before it goes live.",
+            "accent": "accentSapphire"
+          }
+        ],
+        "actions": [
+          "Continue profile"
+        ]
       }
     ],
     "theme": "public"
@@ -179,11 +2021,26 @@
     "purpose": "Brokers and bureau staff enter member information manually and can correct any data.",
     "users": "Brokers, matchmakers and bureau data-entry staff",
     "navigation": [
+      "# Work",
       "Workspace",
       "Members",
       "Register",
+      "Onboarding",
+      "Memberships",
+      "# Quality",
+      "Profiles",
       "Verification",
-      "History"
+      "Moderation",
+      "History",
+      "# Matchmaking",
+      "Assignments",
+      "Curate",
+      "Engagement",
+      "# Business",
+      "Leads",
+      "Payments",
+      "Branch",
+      "Reports"
     ],
     "screens": [
       {
@@ -261,7 +2118,103 @@
               "Overdue"
             ]
           ]
+        },
+        "brick": "00 Home"
+      },
+      {
+        "brick": "01 Identity",
+        "name": "Sign in",
+        "navActive": "Workspace",
+        "overline": "BUREAU STAFF",
+        "title": "Sign in to the Workbench",
+        "subtitle": "Staff of a suspended bureau cannot sign in. Every action you take is recorded.",
+        "form": {
+          "title": "Staff sign-in",
+          "sections": [
+            {
+              "title": "Phone code",
+              "fields": [
+                {
+                  "label": "Work phone",
+                  "value": "+91 90000 00001",
+                  "required": true
+                },
+                {
+                  "label": "One-time code",
+                  "value": "• • • • • •",
+                  "required": true
+                },
+                {
+                  "label": "Branch",
+                  "value": "Hyderabad · Ameerpet",
+                  "readOnly": true,
+                  "wide": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Sign in",
+            "Use password"
+          ]
         }
+      },
+      {
+        "brick": "01 Identity",
+        "name": "Account",
+        "navActive": "Workspace",
+        "overline": "LAKSHMI P. · MATCHMAKER",
+        "title": "My account",
+        "subtitle": "Your roles, scope and signed-in devices.",
+        "settings": {
+          "title": "Access",
+          "items": [
+            {
+              "label": "Role",
+              "value": "Matchmaker"
+            },
+            {
+              "label": "Tenant",
+              "value": "Sri Lakshmi Marriage Bureau"
+            },
+            {
+              "label": "Branch scope",
+              "value": "Hyderabad"
+            },
+            {
+              "label": "Extra permissions",
+              "description": "Granted by a branch admin.",
+              "value": "PAYMENT.OFFLINE.RECORD"
+            }
+          ]
+        },
+        "table": {
+          "title": "Sessions",
+          "columns": [
+            "Device",
+            "Signed in",
+            "Last active",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Chrome on Windows · Ameerpet office",
+              "08:55",
+              "Now",
+              "Active"
+            ],
+            [
+              "Workbench app on Android",
+              "Yesterday",
+              "19:10",
+              "Active"
+            ]
+          ]
+        },
+        "actions": [
+          "Change password",
+          "Sign out"
+        ]
       },
       {
         "name": "Members",
@@ -326,6 +2279,222 @@
               "Active"
             ]
           ]
+        },
+        "brick": "02 Member"
+      },
+      {
+        "name": "Register",
+        "overline": "WALK-IN CLIENT",
+        "title": "Register walk-in member",
+        "subtitle": "Create the account for a client at the branch; you can finish the profile now or later.",
+        "form": {
+          "title": "New member",
+          "sections": [
+            {
+              "title": "Account",
+              "fields": [
+                {
+                  "label": "Phone",
+                  "value": "+91",
+                  "required": true
+                },
+                {
+                  "label": "Full name",
+                  "value": "",
+                  "required": true
+                },
+                {
+                  "label": "Gender",
+                  "value": "Select",
+                  "required": true
+                },
+                {
+                  "label": "Date of birth",
+                  "value": "DD / MM / YYYY",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "title": "Bureau",
+              "fields": [
+                {
+                  "label": "Branch",
+                  "value": "Hyderabad",
+                  "readOnly": true
+                },
+                {
+                  "label": "Assign matchmaker",
+                  "value": "Lakshmi P."
+                },
+                {
+                  "label": "Source",
+                  "value": "Walk-in"
+                },
+                {
+                  "label": "Package",
+                  "value": "Bureau service"
+                }
+              ]
+            },
+            {
+              "title": "Consent",
+              "fields": [
+                {
+                  "label": "Consent",
+                  "value": "Client signed the consent form (No. 4471)",
+                  "wide": true,
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Register and continue",
+            "Save as draft",
+            "Cancel"
+          ]
+        },
+        "aside": {
+          "checklist": {
+            "title": "After registration",
+            "items": [
+              {
+                "label": "Account and consent",
+                "status": "Done"
+              },
+              {
+                "label": "Profile entry (8 sections)",
+                "status": "Pending"
+              },
+              {
+                "label": "Partner preferences",
+                "status": "Pending"
+              },
+              {
+                "label": "Photos and documents",
+                "status": "Pending"
+              },
+              {
+                "label": "Verification",
+                "status": "Pending"
+              },
+              {
+                "label": "Package and payment",
+                "status": "Pending"
+              }
+            ]
+          }
+        },
+        "brick": "02 Member"
+      },
+      {
+        "brick": "02 Member",
+        "name": "Memberships",
+        "overline": "ALL MEMBERSHIPS",
+        "title": "Memberships",
+        "subtitle": "Member numbers, types, who manages each membership and its status.",
+        "tabs": [
+          "All",
+          "Bureau-assisted",
+          "Family-managed",
+          "Self",
+          "Paused"
+        ],
+        "table": {
+          "title": "1,248 memberships",
+          "columns": [
+            "Member number",
+            "Name",
+            "Type",
+            "Managed by",
+            "Status"
+          ],
+          "rows": [
+            [
+              "MBR-HYD-000187",
+              "Rahul K.",
+              "Family-managed",
+              "Meena K. (mother)",
+              "Active"
+            ],
+            [
+              "MBR-HYD-000123",
+              "Ravi T.",
+              "Bureau-assisted",
+              "Lakshmi P.",
+              "Draft"
+            ],
+            [
+              "MBR-KNR-000017",
+              "Pooja R.",
+              "Self",
+              "—",
+              "Paused"
+            ],
+            [
+              "MBR-BLR-000088",
+              "Karthik S.",
+              "Bureau-assisted",
+              "Kiran V.",
+              "Active"
+            ]
+          ]
+        },
+        "actions": [
+          "Register walk-in",
+          "Export"
+        ]
+      },
+      {
+        "brick": "02 Member",
+        "name": "Membership details",
+        "navActive": "Memberships",
+        "overline": "MBR-HYD-000187",
+        "title": "Rahul K.",
+        "subtitle": "Family-managed · Hyderabad branch · member since 20 Nov 2026",
+        "settings": {
+          "title": "Logins that manage this member",
+          "items": [
+            {
+              "label": "Meena K.",
+              "description": "Mother · owner",
+              "value": "All areas"
+            },
+            {
+              "label": "Suresh K.",
+              "description": "Father · invitation accepted",
+              "value": "Profile, interests"
+            },
+            {
+              "label": "Lakshmi P.",
+              "description": "Access grant · expires 31 Jan",
+              "value": "Profile, search, shortlist"
+            }
+          ],
+          "footer": [
+            "Grant staff access",
+            "Change status"
+          ]
+        },
+        "aside": {
+          "timeline": {
+            "title": "Status history",
+            "items": [
+              {
+                "what": "Draft → Active",
+                "detail": "Profile approved",
+                "who": "Anitha R.",
+                "when": "28 Nov"
+              },
+              {
+                "what": "Membership created",
+                "detail": "Family-managed by Meena K.",
+                "who": "Meena K.",
+                "when": "20 Nov"
+              }
+            ]
+          }
         }
       },
       {
@@ -473,111 +2642,787 @@
           }
         },
         "navActive": "Members",
-        "activeTab": "Profile"
+        "activeTab": "Profile",
+        "brick": "03 Profile"
       },
       {
-        "name": "Register",
-        "overline": "WALK-IN CLIENT",
-        "title": "Register walk-in member",
-        "subtitle": "Create the account for a client at the branch; you can finish the profile now or later.",
+        "brick": "03 Profile",
+        "name": "Profiles",
+        "overline": "PROFILE REVIEW",
+        "title": "Profiles to review",
+        "subtitle": "Approve, reject with a reason, or send back for changes. Published profiles appear in search.",
+        "tabs": [
+          "Submitted",
+          "Rejected",
+          "Suspended",
+          "Published"
+        ],
+        "table": {
+          "title": "9 submitted",
+          "columns": [
+            "Profile",
+            "Member",
+            "Completion",
+            "Quality",
+            "Status"
+          ],
+          "rows": [
+            [
+              "PRF-000431",
+              "Ravi T.",
+              "96%",
+              "82",
+              "Submitted"
+            ],
+            [
+              "PRF-000429",
+              "Sneha M.",
+              "100%",
+              "91",
+              "Submitted"
+            ],
+            [
+              "PRF-000417",
+              "Arjun D.",
+              "74%",
+              "58",
+              "Needs information"
+            ]
+          ]
+        },
+        "profiles": [
+          {
+            "initials": "RT",
+            "name": "Ravi T.",
+            "meta": "30 · Hyderabad · Civil Engineer",
+            "match": "Quality 82",
+            "badges": [
+              "Verified"
+            ]
+          }
+        ],
+        "actions": [
+          "Approve",
+          "Reject"
+        ]
+      },
+      {
+        "brick": "04 Preferences",
+        "name": "Member preferences",
+        "navActive": "Members",
+        "overline": "MBR-HYD-000123 · PREF-000231",
+        "title": "Ravi T. · Preferences",
+        "subtitle": "Staff cannot change non-negotiable criteria. Activating publishes a new version.",
         "form": {
-          "title": "New member",
+          "title": "Draft",
           "sections": [
             {
-              "title": "Account",
+              "title": "Must-have",
               "fields": [
                 {
-                  "label": "Phone",
-                  "value": "+91",
-                  "required": true
+                  "label": "Age",
+                  "value": "24 – 29"
                 },
                 {
-                  "label": "Full name",
-                  "value": "",
-                  "required": true
+                  "label": "Religion",
+                  "value": "Hindu"
                 },
                 {
-                  "label": "Gender",
-                  "value": "Select",
-                  "required": true
-                },
-                {
-                  "label": "Date of birth",
-                  "value": "DD / MM / YYYY",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "title": "Bureau",
-              "fields": [
-                {
-                  "label": "Branch",
-                  "value": "Hyderabad",
+                  "label": "Mother tongue",
+                  "value": "Telugu · non-negotiable",
                   "readOnly": true
                 },
                 {
-                  "label": "Assign matchmaker",
-                  "value": "Lakshmi P."
-                },
-                {
-                  "label": "Source",
-                  "value": "Walk-in"
-                },
-                {
-                  "label": "Package",
-                  "value": "Bureau service"
+                  "label": "Location",
+                  "value": "Hyderabad, Warangal",
+                  "changed": true
                 }
               ]
             },
             {
-              "title": "Consent",
+              "title": "Excluded",
               "fields": [
                 {
-                  "label": "Consent",
-                  "value": "Client signed the consent form (No. 4471)",
-                  "wide": true,
-                  "required": true
+                  "label": "Smoking",
+                  "value": "Regularly"
+                },
+                {
+                  "label": "Marital status",
+                  "value": "Divorced",
+                  "changed": true
                 }
               ]
             }
           ],
           "footer": [
-            "Register and continue",
-            "Save as draft",
-            "Cancel"
+            "Activate version 3",
+            "Save draft"
+          ]
+        },
+        "aside": {
+          "timeline": {
+            "title": "Versions",
+            "items": [
+              {
+                "what": "Version 2 activated",
+                "detail": "Age 24–29",
+                "who": "Kiran V.",
+                "when": "Yesterday 16:05"
+              },
+              {
+                "what": "Version 1 activated",
+                "who": "Ravi T. (member)",
+                "when": "2 Nov"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "brick": "05 Search",
+        "name": "Search for member",
+        "navActive": "Curate",
+        "overline": "SEARCH ON BEHALF OF RAVI T.",
+        "title": "Search for a member",
+        "subtitle": "Uses Ravi's active preferences. Results respect blocks and privacy.",
+        "tabs": [
+          "Preference",
+          "Advanced",
+          "Saved"
+        ],
+        "profiles": [
+          {
+            "initials": "SM",
+            "name": "Sneha M.",
+            "meta": "27 · Hyderabad · Teacher",
+            "match": "91% match",
+            "badges": [
+              "Verified"
+            ]
+          },
+          {
+            "initials": "DS",
+            "name": "Divya S.",
+            "meta": "26 · Warangal · Chartered Accountant",
+            "match": "87% match",
+            "badges": [
+              "Premium"
+            ]
+          },
+          {
+            "initials": "KP",
+            "name": "Keerthi P.",
+            "meta": "25 · Hyderabad · Pharmacist",
+            "match": "83% match",
+            "badges": []
+          }
+        ],
+        "actions": [
+          "Add to shortlist",
+          "Recommend"
+        ]
+      },
+      {
+        "brick": "07 Interest",
+        "name": "Engagement",
+        "overline": "INTERESTS FOR MY MEMBERS",
+        "title": "Engagement",
+        "subtitle": "Send and answer interests for assisted members. The actor is recorded.",
+        "tabs": [
+          "Sent",
+          "Received",
+          "Connections",
+          "Expiring"
+        ],
+        "table": {
+          "title": "14 open interests",
+          "columns": [
+            "Member",
+            "With",
+            "Sent by",
+            "When",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Ravi T.",
+              "Sneha M.",
+              "Lakshmi P.",
+              "Today",
+              "Pending"
+            ],
+            [
+              "Karthik S.",
+              "Divya S.",
+              "Kiran V.",
+              "2 Dec",
+              "Accepted"
+            ],
+            [
+              "Arjun D.",
+              "Pooja R.",
+              "Arjun D.",
+              "20 Nov",
+              "Expired"
+            ]
+          ]
+        },
+        "actions": [
+          "Send interest for a member"
+        ]
+      },
+      {
+        "brick": "08 Shortlist",
+        "name": "Member shortlist",
+        "navActive": "Curate",
+        "overline": "RAVI T. · MY SHORTLIST",
+        "title": "Ravi's shortlist",
+        "subtitle": "Items you add are marked with your name.",
+        "table": {
+          "title": "6 profiles",
+          "columns": [
+            "Profile",
+            "Added by",
+            "Priority",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Sneha M.",
+              "Lakshmi P.",
+              "High",
+              "To review"
+            ],
+            [
+              "Divya S.",
+              "Ravi T.",
+              "Medium",
+              "Contacted"
+            ]
+          ]
+        }
+      },
+      {
+        "brick": "11 Branch",
+        "name": "Branch",
+        "overline": "HYDERABAD · AMEERPET",
+        "title": "Branch",
+        "subtitle": "Staff, opening hours and member assignments for this branch.",
+        "cards": [
+          {
+            "title": "Members",
+            "value": "812",
+            "description": "41 joined this month",
+            "accent": "gold"
+          },
+          {
+            "title": "Staff",
+            "value": "6",
+            "description": "3 matchmakers, 2 data entry, 1 admin",
+            "accent": "accentEmerald"
+          },
+          {
+            "title": "Transfers pending",
+            "value": "2",
+            "description": "To Bengaluru",
+            "accent": "warning"
+          }
+        ],
+        "table": {
+          "title": "Staff",
+          "columns": [
+            "Name",
+            "Role",
+            "Members",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Lakshmi P.",
+              "Matchmaker",
+              "38",
+              "Active"
+            ],
+            [
+              "Kiran V.",
+              "Matchmaker",
+              "29",
+              "Active"
+            ],
+            [
+              "Ramesh G.",
+              "Data entry",
+              "—",
+              "Active"
+            ]
+          ]
+        },
+        "settings": {
+          "title": "Opening hours",
+          "items": [
+            {
+              "label": "Monday – Friday",
+              "value": "10:00 – 19:00"
+            },
+            {
+              "label": "Saturday",
+              "value": "10:00 – 17:00"
+            },
+            {
+              "label": "Sunday",
+              "value": "Closed"
+            }
+          ]
+        }
+      },
+      {
+        "brick": "11 Branch",
+        "name": "Transfers",
+        "navActive": "Branch",
+        "overline": "MEMBER TRANSFERS",
+        "title": "Transfers",
+        "subtitle": "Move a member to another branch. The receiving branch accepts the transfer.",
+        "table": {
+          "title": "3 transfers",
+          "columns": [
+            "Member",
+            "From",
+            "To",
+            "Requested",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Karthik S.",
+              "Hyderabad",
+              "Bengaluru",
+              "Today",
+              "Pending"
+            ],
+            [
+              "Pooja R.",
+              "Karimnagar",
+              "Hyderabad",
+              "2 Dec",
+              "Accepted"
+            ],
+            [
+              "Rahul K.",
+              "Hyderabad",
+              "Bengaluru",
+              "20 Nov",
+              "Rejected"
+            ]
+          ]
+        },
+        "actions": [
+          "Request transfer"
+        ]
+      },
+      {
+        "brick": "12 Matchmaker",
+        "name": "Assignments",
+        "overline": "MY CASELOAD",
+        "title": "Assignments",
+        "subtitle": "Members assigned to you, their service tier and the next follow-up.",
+        "cards": [
+          {
+            "title": "Active members",
+            "value": "38 / 45",
+            "description": "Capacity limit 45",
+            "accent": "gold"
+          },
+          {
+            "title": "Follow-ups due",
+            "value": "6",
+            "description": "2 overdue",
+            "accent": "danger"
+          },
+          {
+            "title": "Introductions this month",
+            "value": "21",
+            "description": "5 progressed to family meetings",
+            "accent": "accentEmerald"
+          }
+        ],
+        "table": {
+          "title": "Caseload",
+          "columns": [
+            "Member",
+            "Type",
+            "Tier",
+            "Next follow-up",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Ravi T.",
+              "Primary",
+              "Luxury",
+              "Today 16:00",
+              "Active"
+            ],
+            [
+              "Karthik S.",
+              "Secondary",
+              "Bureau service",
+              "Tomorrow",
+              "Active"
+            ],
+            [
+              "Pooja R.",
+              "Temporary",
+              "Elite",
+              "—",
+              "Paused"
+            ]
+          ]
+        }
+      },
+      {
+        "brick": "12 Matchmaker",
+        "name": "Curate",
+        "overline": "CURATED RECOMMENDATIONS",
+        "title": "Curate for Ravi T.",
+        "subtitle": "Recommend profiles with a note. Ravi sees your note; overrides update his matches.",
+        "profiles": [
+          {
+            "initials": "SM",
+            "name": "Sneha M.",
+            "meta": "27 · Hyderabad · Teacher",
+            "match": "91% match",
+            "badges": [
+              "Verified"
+            ]
+          },
+          {
+            "initials": "DS",
+            "name": "Divya S.",
+            "meta": "26 · Warangal · CA",
+            "match": "87% match",
+            "badges": [
+              "Premium"
+            ]
+          }
+        ],
+        "form": {
+          "title": "Recommendation",
+          "sections": [
+            {
+              "title": "For Ravi T.",
+              "fields": [
+                {
+                  "label": "Profile",
+                  "value": "Sneha M. · PRF-000429"
+                },
+                {
+                  "label": "Introduce as",
+                  "value": "Family meeting"
+                },
+                {
+                  "label": "Note to member",
+                  "value": "Same native place; families already know each other.",
+                  "wide": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Recommend",
+            "Skip"
+          ]
+        }
+      },
+      {
+        "brick": "12 Matchmaker",
+        "name": "Introductions",
+        "navActive": "Assignments",
+        "overline": "INTRODUCTIONS AND TASKS",
+        "title": "Introductions",
+        "subtitle": "Track each introduction from proposal to family meeting.",
+        "table": {
+          "title": "7 in progress",
+          "columns": [
+            "Introduction",
+            "Stage",
+            "Next step",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Ravi T. ↔ Sneha M.",
+              "Families agreed to meet",
+              "Meeting Sat 11:00",
+              "Scheduled"
+            ],
+            [
+              "Karthik S. ↔ Divya S.",
+              "Proposal sent",
+              "Call Divya's father",
+              "Pending"
+            ],
+            [
+              "Arjun D. ↔ Pooja R.",
+              "Declined by member",
+              "—",
+              "Closed"
+            ]
           ]
         },
         "aside": {
           "checklist": {
-            "title": "After registration",
+            "title": "Today's tasks",
             "items": [
               {
-                "label": "Account and consent",
+                "label": "Call Ravi's mother about horoscope",
                 "status": "Done"
               },
               {
-                "label": "Profile entry (8 sections)",
+                "label": "Collect Sneha's updated photo",
                 "status": "Pending"
               },
               {
-                "label": "Partner preferences",
-                "status": "Pending"
-              },
-              {
-                "label": "Photos and documents",
-                "status": "Pending"
-              },
-              {
-                "label": "Verification",
-                "status": "Pending"
-              },
-              {
-                "label": "Package and payment",
+                "label": "Confirm Saturday meeting venue",
                 "status": "Pending"
               }
             ]
           }
+        }
+      },
+      {
+        "brick": "13 CRM",
+        "name": "Leads",
+        "overline": "WALK-INS, CALLS AND ENQUIRIES",
+        "title": "Leads",
+        "subtitle": "Every enquiry becomes a lead with an owner and a next action. Convert it to a member when they join.",
+        "tabs": [
+          "New",
+          "Contacted",
+          "Visit booked",
+          "Won",
+          "Lost"
+        ],
+        "table": {
+          "title": "23 open leads",
+          "columns": [
+            "Lead",
+            "Source",
+            "Owner",
+            "Next action",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Mrs Sharma for her son",
+              "Walk-in",
+              "Lakshmi P.",
+              "Call today 17:00",
+              "Contacted"
+            ],
+            [
+              "Venkat R.",
+              "Website form",
+              "Kiran V.",
+              "Book a visit",
+              "New"
+            ],
+            [
+              "Padma S. for daughter",
+              "Referral",
+              "Anitha R.",
+              "Visit Sat 12:00",
+              "Visit booked"
+            ],
+            [
+              "Rohit M.",
+              "Facebook campaign",
+              "Kiran V.",
+              "—",
+              "Lost"
+            ]
+          ]
+        },
+        "actions": [
+          "New lead",
+          "Import"
+        ]
+      },
+      {
+        "brick": "13 CRM",
+        "name": "Lead detail",
+        "navActive": "Leads",
+        "overline": "LEAD-000342 · WALK-IN",
+        "title": "Mrs Sharma for her son",
+        "subtitle": "Owner Lakshmi P. · Hyderabad · created 10 Dec",
+        "form": {
+          "title": "Lead",
+          "sections": [
+            {
+              "title": "Enquiry",
+              "fields": [
+                {
+                  "label": "Contact",
+                  "value": "+91 98490 ••721"
+                },
+                {
+                  "label": "For",
+                  "value": "Son, 31, software engineer"
+                },
+                {
+                  "label": "Interested in",
+                  "value": "Bureau service"
+                },
+                {
+                  "label": "Budget",
+                  "value": "₹15,000 – ₹25,000"
+                },
+                {
+                  "label": "Consent to contact",
+                  "value": "Given 10 Dec",
+                  "readOnly": true,
+                  "wide": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Convert to member",
+            "Mark lost"
+          ]
+        },
+        "aside": {
+          "timeline": {
+            "title": "Activity",
+            "items": [
+              {
+                "what": "Call: interested, wants a visit",
+                "who": "Lakshmi P.",
+                "when": "Today 11:20"
+              },
+              {
+                "what": "Lead created from walk-in",
+                "who": "Reception",
+                "when": "10 Dec"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "brick": "15 Payment",
+        "name": "Payments",
+        "overline": "BRANCH PAYMENTS",
+        "title": "Payments",
+        "subtitle": "Online payments come from the payment partner; cash, cheque and bank transfers are recorded here.",
+        "tabs": [
+          "All",
+          "Online",
+          "Offline",
+          "Refunds"
+        ],
+        "table": {
+          "title": "This month",
+          "columns": [
+            "Order",
+            "Member",
+            "For",
+            "Amount",
+            "Status"
+          ],
+          "rows": [
+            [
+              "PAY-000412",
+              "Ananya R.",
+              "Premium",
+              "₹3,999",
+              "Paid"
+            ],
+            [
+              "PAY-000409",
+              "Ravi T.",
+              "Bureau service",
+              "₹25,000",
+              "Paid"
+            ],
+            [
+              "PAY-000405",
+              "Karthik S.",
+              "Elite",
+              "₹7,999",
+              "Pending"
+            ],
+            [
+              "RFD-000016",
+              "Pooja R.",
+              "Refund",
+              "₹1,499",
+              "Pending"
+            ]
+          ]
+        },
+        "actions": [
+          "Record offline payment",
+          "Request refund"
+        ]
+      },
+      {
+        "brick": "15 Payment",
+        "name": "Record offline payment",
+        "navActive": "Payments",
+        "overline": "CASH, CHEQUE OR BANK TRANSFER",
+        "title": "Record offline payment",
+        "subtitle": "A branch admin confirms offline payments before the plan starts.",
+        "form": {
+          "title": "Payment",
+          "sections": [
+            {
+              "title": "Member and plan",
+              "fields": [
+                {
+                  "label": "Member",
+                  "value": "MBR-HYD-000123 · Ravi T.",
+                  "required": true
+                },
+                {
+                  "label": "Plan",
+                  "value": "Bureau service · 12 months",
+                  "required": true
+                },
+                {
+                  "label": "Amount",
+                  "value": "₹25,000",
+                  "required": true
+                },
+                {
+                  "label": "Method",
+                  "value": "Bank transfer (NEFT)",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "title": "Proof",
+              "fields": [
+                {
+                  "label": "Reference number",
+                  "value": "UTR 4521 8890 1123"
+                },
+                {
+                  "label": "Received on",
+                  "value": "12 Dec 2026"
+                },
+                {
+                  "label": "Receipt photo",
+                  "value": "receipt-ravi.jpg",
+                  "wide": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Submit for confirmation",
+            "Cancel"
+          ]
         }
       },
       {
@@ -638,6 +3483,178 @@
               "Approved"
             ]
           ]
+        },
+        "brick": "16 Verification"
+      },
+      {
+        "brick": "16 Verification",
+        "name": "Verification case",
+        "navActive": "Verification",
+        "overline": "VER-000211 · GOVERNMENT ID",
+        "title": "Ananya R. · ID check",
+        "subtitle": "Compare the document with the profile. Results expire after 2 years.",
+        "form": {
+          "title": "Review",
+          "sections": [
+            {
+              "title": "Evidence",
+              "fields": [
+                {
+                  "label": "Document type",
+                  "value": "Aadhaar (masked)",
+                  "readOnly": true
+                },
+                {
+                  "label": "Name on document",
+                  "value": "Ananya Reddy",
+                  "readOnly": true
+                },
+                {
+                  "label": "Date of birth matches",
+                  "value": "Yes"
+                },
+                {
+                  "label": "Photo matches",
+                  "value": "Yes"
+                },
+                {
+                  "label": "Reviewer note",
+                  "value": "Clear scan; last 4 digits 4417.",
+                  "wide": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Approve",
+            "Ask for more information",
+            "Reject"
+          ]
+        },
+        "aside": {
+          "timeline": {
+            "title": "Case",
+            "items": [
+              {
+                "what": "Submitted",
+                "detail": "aadhaar-front.jpg, aadhaar-back.jpg",
+                "who": "Ananya R.",
+                "when": "Today 09:12"
+              },
+              {
+                "what": "Assigned to you",
+                "who": "System",
+                "when": "Today 09:13"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "brick": "17 Privacy & Safety",
+        "name": "Moderation",
+        "overline": "SAFETY CASES",
+        "title": "Moderation",
+        "subtitle": "Reports grouped into cases. Viewing evidence is audited; suspensions need a second moderator.",
+        "tabs": [
+          "Open",
+          "Waiting for second moderator",
+          "Appeals",
+          "Closed"
+        ],
+        "table": {
+          "title": "5 open cases",
+          "columns": [
+            "Case",
+            "Type",
+            "Subject",
+            "Reports",
+            "Status"
+          ],
+          "rows": [
+            [
+              "MOD-000044",
+              "Harassment",
+              "Arjun D.",
+              "3",
+              "High"
+            ],
+            [
+              "MOD-000041",
+              "Fake profile",
+              "PRF-000398",
+              "1",
+              "Pending"
+            ],
+            [
+              "MOD-000039",
+              "Offensive photo",
+              "PRF-000377",
+              "2",
+              "Pending"
+            ]
+          ]
+        }
+      },
+      {
+        "brick": "17 Privacy & Safety",
+        "name": "Moderation case",
+        "navActive": "Moderation",
+        "overline": "MOD-000044 · HARASSMENT",
+        "title": "Case: Arjun D.",
+        "subtitle": "3 reports from 2 members in 5 days.",
+        "form": {
+          "title": "Decision",
+          "sections": [
+            {
+              "title": "Restriction",
+              "fields": [
+                {
+                  "label": "Action",
+                  "value": "Suspend for 30 days",
+                  "required": true
+                },
+                {
+                  "label": "Reason code",
+                  "value": "harassment.repeated",
+                  "required": true
+                },
+                {
+                  "label": "Note to second moderator",
+                  "value": "Messages continued after the member said no.",
+                  "wide": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Send for second approval",
+            "Dismiss"
+          ]
+        },
+        "aside": {
+          "timeline": {
+            "title": "Case history",
+            "items": [
+              {
+                "what": "Evidence viewed",
+                "detail": "3 chat messages",
+                "who": "Anitha R.",
+                "when": "Today 10:05"
+              },
+              {
+                "what": "Report added",
+                "detail": "From Ananya R.",
+                "who": "System",
+                "when": "3 Dec"
+              },
+              {
+                "what": "Case opened",
+                "who": "System",
+                "when": "29 Nov"
+              }
+            ]
+          }
         }
       },
       {
@@ -692,7 +3709,180 @@
               "Reverted"
             ]
           ]
+        },
+        "brick": "19 Admin"
+      },
+      {
+        "brick": "20 Reporting",
+        "name": "Reports",
+        "overline": "BRANCH REPORTS",
+        "title": "Reports",
+        "subtitle": "Read-only figures for your branch, refreshed every hour.",
+        "cards": [
+          {
+            "title": "New members",
+            "value": "41",
+            "description": "This month · +12% on November",
+            "accent": "gold"
+          },
+          {
+            "title": "Revenue",
+            "value": "₹6.8 L",
+            "description": "Online ₹4.1 L · offline ₹2.7 L",
+            "accent": "accentEmerald"
+          },
+          {
+            "title": "Engagements",
+            "value": "9",
+            "description": "Marriages fixed this quarter",
+            "accent": "accentRuby"
+          }
+        ],
+        "table": {
+          "title": "Matchmaker performance",
+          "columns": [
+            "Matchmaker",
+            "Introductions",
+            "Meetings",
+            "Engagements",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Lakshmi P.",
+              "21",
+              "8",
+              "3",
+              "Active"
+            ],
+            [
+              "Kiran V.",
+              "15",
+              "5",
+              "2",
+              "Active"
+            ],
+            [
+              "Anitha R.",
+              "11",
+              "4",
+              "1",
+              "Active"
+            ]
+          ]
+        },
+        "actions": [
+          "Export CSV"
+        ]
+      },
+      {
+        "brick": "System 01 · Member Onboarding",
+        "name": "Onboarding",
+        "overline": "ONBOARDING CASES",
+        "title": "Onboarding",
+        "subtitle": "Every member from registration to publication. Approve when every step is done or overridden.",
+        "tabs": [
+          "In progress",
+          "Ready to approve",
+          "Blocked",
+          "Published"
+        ],
+        "table": {
+          "title": "31 in progress",
+          "columns": [
+            "Member",
+            "Path",
+            "Steps done",
+            "Blocked on",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Ravi T.",
+              "Bureau",
+              "6 / 7",
+              "Photo review",
+              "Pending"
+            ],
+            [
+              "Sneha M.",
+              "Digital",
+              "7 / 7",
+              "—",
+              "Ready"
+            ],
+            [
+              "Arjun D.",
+              "Digital",
+              "3 / 7",
+              "Consent",
+              "Blocked"
+            ]
+          ]
         }
+      },
+      {
+        "brick": "System 01 · Member Onboarding",
+        "name": "Onboarding case",
+        "navActive": "Onboarding",
+        "overline": "ONB-000118 · RAVI T.",
+        "title": "Onboarding case",
+        "subtitle": "Evaluated from Member, Profile, Preferences, consent and plan. Refreshed when they change.",
+        "checklist": {
+          "title": "Steps",
+          "items": [
+            {
+              "label": "Account verified",
+              "status": "Done"
+            },
+            {
+              "label": "Membership active",
+              "status": "Done"
+            },
+            {
+              "label": "Profile complete (96%)",
+              "status": "Done"
+            },
+            {
+              "label": "Preferences active",
+              "status": "Done"
+            },
+            {
+              "label": "Consent given",
+              "status": "Done"
+            },
+            {
+              "label": "Plan chosen (Bureau service)",
+              "status": "Done"
+            },
+            {
+              "label": "Photo approved",
+              "status": "Pending"
+            }
+          ]
+        },
+        "aside": {
+          "timeline": {
+            "title": "Overrides and events",
+            "items": [
+              {
+                "what": "Preferences activated",
+                "detail": "Version 2",
+                "who": "Kiran V.",
+                "when": "Yesterday"
+              },
+              {
+                "what": "Case opened",
+                "who": "System",
+                "when": "2 Nov"
+              }
+            ]
+          }
+        },
+        "actions": [
+          "Approve and publish",
+          "Override step"
+        ]
       }
     ]
   },
@@ -703,13 +3893,35 @@
     "users": "Platform and back-office administrators",
     "navigation": [
       "Overview",
+      "# Organisation",
+      "Tenants",
+      "Branches",
       "Users",
+      "Roles",
       "Permissions",
+      "# Experience",
       "Portal UI",
+      "Member settings",
+      "Profile fields",
       "Preferences",
+      "Preference fields",
+      "Search filters",
+      "Matching",
+      "Engagement",
+      "# Commerce",
+      "Plans",
+      "Payments",
+      "Gateway",
+      "# Trust",
+      "Verification",
+      "Privacy & safety",
+      "Notifications",
+      "# Operations",
       "Back office",
       "Master Data",
-      "Plans"
+      "Campaigns",
+      "Reporting",
+      "Audit"
     ],
     "screens": [
       {
@@ -786,7 +3998,8 @@
               "Scheduled"
             ]
           ]
-        }
+        },
+        "brick": "00 Home"
       },
       {
         "name": "Users",
@@ -883,7 +4096,8 @@
               "Reset sessions"
             ]
           }
-        }
+        },
+        "brick": "01 Identity"
       },
       {
         "name": "Permissions",
@@ -984,67 +4198,208 @@
               ]
             }
           ]
+        },
+        "brick": "01 Identity"
+      },
+      {
+        "brick": "01 Identity",
+        "name": "Sign in",
+        "navActive": "Overview",
+        "overline": "PLATFORM ADMINISTRATION",
+        "title": "Control Center",
+        "subtitle": "Platform admins only. Sign-ins are recorded with device and location.",
+        "form": {
+          "title": "Sign in",
+          "sections": [
+            {
+              "title": "Admin",
+              "fields": [
+                {
+                  "label": "Phone or email",
+                  "value": "+91 90000 00000",
+                  "required": true
+                },
+                {
+                  "label": "Password",
+                  "value": "••••••••••",
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Sign in",
+            "Use a phone code"
+          ]
         }
       },
       {
-        "name": "Portal UI",
-        "overline": "APPLICATION UI CONTROL",
-        "title": "Portal UI",
-        "subtitle": "Control themes, navigation, screens, banners and labels for every portal without a release.",
+        "brick": "01 Identity",
+        "name": "Roles",
+        "overline": "ROLES AND SCOPES",
+        "title": "Roles",
+        "subtitle": "Roles bundle permissions. Assignments are scoped to platform, tenant or branch.",
+        "table": {
+          "title": "9 roles",
+          "columns": [
+            "Role",
+            "Scope",
+            "Permissions",
+            "Users",
+            "Status"
+          ],
+          "rows": [
+            [
+              "PLATFORM_ADMIN",
+              "Platform",
+              "214",
+              "2",
+              "Active"
+            ],
+            [
+              "TENANT_ADMIN",
+              "Tenant",
+              "168",
+              "3",
+              "Active"
+            ],
+            [
+              "BRANCH_ADMIN",
+              "Branch",
+              "121",
+              "4",
+              "Active"
+            ],
+            [
+              "MATCHMAKER",
+              "Branch",
+              "64",
+              "11",
+              "Active"
+            ],
+            [
+              "DATA_ENTRY",
+              "Branch",
+              "38",
+              "6",
+              "Active"
+            ],
+            [
+              "MEMBER",
+              "Self",
+              "41",
+              "12,480",
+              "Active"
+            ]
+          ]
+        },
         "actions": [
-          "Preview",
-          "Publish"
-        ],
-        "tabs": [
-          "Public",
-          "Data Entry",
-          "Metadata"
-        ],
-        "themes": [
-          "public",
-          "dataEntry",
-          "metadata"
-        ],
+          "New role"
+        ]
+      },
+      {
+        "brick": "02 Member",
+        "name": "Member settings",
+        "overline": "MEMBER MANAGEMENT",
+        "title": "Member settings",
+        "subtitle": "Member numbers, registration kinds and access rules.",
         "settings": {
-          "title": "Public Portal",
-          "subtitle": "Draft · 2 unpublished changes",
+          "title": "Memberships",
+          "subtitle": "Draft · 1 unpublished change",
           "items": [
             {
-              "label": "Theme",
-              "description": "Colors, fonts and density from the design tokens.",
-              "value": "Matrimony Premium"
+              "label": "Member number format",
+              "description": "Branch, then tenant, then platform prefix.",
+              "value": "MBR-<BRANCH>-000000"
             },
             {
-              "label": "Navigation",
-              "description": "Tabs shown and their order.",
-              "value": "Discover, Matches, Interests, Chat, Profile"
-            },
-            {
-              "label": "Discover banner",
-              "description": "Headline on the home screen.",
-              "value": "Find a partner who shares your values"
-            },
-            {
-              "label": "Show plans to guests",
+              "label": "Family-managed registration",
               "value": "On"
             },
             {
-              "label": "Chat screen",
-              "description": "Hide until Phase 5 is released.",
-              "value": "Off"
+              "label": "Invitation expiry",
+              "value": "7 days"
             },
             {
-              "label": "Maintenance notice",
-              "value": "Off"
+              "label": "Staff access grant, maximum",
+              "value": "90 days"
             },
             {
-              "label": "Default language",
-              "value": "English"
+              "label": "Pause limit",
+              "description": "How long a member can pause.",
+              "value": "6 months"
             }
           ],
           "footer": [
             "Save draft",
             "Publish"
+          ]
+        }
+      },
+      {
+        "brick": "03 Profile",
+        "name": "Profile fields",
+        "overline": "PLATFORM → TENANT → BRANCH",
+        "title": "Profile fields",
+        "subtitle": "Lower levels can only tighten a field. Private fields are never public.",
+        "matrix": {
+          "title": "Field rules",
+          "legend": "Req = required · Opt = optional · Lock = staff only · Hide = hidden",
+          "focus": 1,
+          "columns": [
+            "Platform",
+            "Sri Lakshmi",
+            "Hyderabad"
+          ],
+          "rows": [
+            {
+              "label": "basic.fullName",
+              "values": [
+                "Req",
+                "Req",
+                "Req"
+              ]
+            },
+            {
+              "label": "basic.height",
+              "values": [
+                "Opt",
+                "Req",
+                "Req"
+              ]
+            },
+            {
+              "label": "family.fatherOccupation",
+              "values": [
+                "Opt",
+                "Opt",
+                "Req"
+              ]
+            },
+            {
+              "label": "career.annualIncome",
+              "values": [
+                "Opt",
+                "Opt",
+                "Lock"
+              ]
+            },
+            {
+              "label": "contact.phone",
+              "values": [
+                "Req",
+                "Req",
+                "Req"
+              ]
+            },
+            {
+              "label": "horoscope.rashi",
+              "values": [
+                "Opt",
+                "Req",
+                "Req"
+              ]
+            }
           ]
         }
       },
@@ -1126,7 +4481,1200 @@
               "Draft"
             ]
           ]
+        },
+        "brick": "04 Preferences"
+      },
+      {
+        "brick": "04 Preferences",
+        "name": "Preference fields",
+        "overline": "52 PREFERENCE FIELDS",
+        "title": "Preference fields",
+        "subtitle": "Which criteria members can set, their default mode and weight.",
+        "table": {
+          "title": "Fields",
+          "columns": [
+            "Field",
+            "Default mode",
+            "Weight",
+            "Sensitive",
+            "Status"
+          ],
+          "rows": [
+            [
+              "age",
+              "Must-have",
+              "3",
+              "No",
+              "Active"
+            ],
+            [
+              "motherTongue",
+              "Must-have",
+              "3",
+              "No",
+              "Active"
+            ],
+            [
+              "caste",
+              "Preferred",
+              "2",
+              "Yes",
+              "Active"
+            ],
+            [
+              "annualIncome",
+              "Preferred",
+              "1",
+              "Yes",
+              "Active"
+            ],
+            [
+              "horoscope.manglik",
+              "Informational",
+              "0",
+              "No",
+              "Disabled"
+            ]
+          ]
         }
+      },
+      {
+        "brick": "05 Search",
+        "name": "Search filters",
+        "overline": "35 SEARCH FIELDS",
+        "title": "Search filters",
+        "subtitle": "Which filters appear in Basic and Advanced search, per tenant and branch.",
+        "matrix": {
+          "title": "Filter availability",
+          "legend": "✓ shown · Paid = paid plans only · — hidden",
+          "columns": [
+            "Basic",
+            "Advanced",
+            "Matchmaker"
+          ],
+          "rows": [
+            {
+              "label": "Age",
+              "values": [
+                "✓",
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Religion",
+              "values": [
+                "✓",
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Caste",
+              "values": [
+                "—",
+                "Paid",
+                "✓"
+              ]
+            },
+            {
+              "label": "Income",
+              "values": [
+                "—",
+                "Paid",
+                "✓"
+              ]
+            },
+            {
+              "label": "Verified only",
+              "values": [
+                "✓",
+                "✓",
+                "✓"
+              ]
+            }
+          ]
+        },
+        "settings": {
+          "title": "Saved searches",
+          "items": [
+            {
+              "label": "Maximum per member",
+              "value": "20"
+            },
+            {
+              "label": "History kept",
+              "value": "90 days"
+            },
+            {
+              "label": "Alerts",
+              "value": "Daily, weekly"
+            }
+          ]
+        }
+      },
+      {
+        "brick": "06 Matching",
+        "name": "Matching",
+        "overline": "ALGORITHM 1.0.0",
+        "title": "Matching",
+        "subtitle": "Weights for the compatibility score. Recommendations recalculate nightly at 02:00 UTC.",
+        "settings": {
+          "title": "Weights",
+          "subtitle": "Draft · changes apply after tonight's run",
+          "items": [
+            {
+              "label": "Age",
+              "value": "3"
+            },
+            {
+              "label": "Location",
+              "value": "2"
+            },
+            {
+              "label": "Education",
+              "value": "2"
+            },
+            {
+              "label": "Lifestyle",
+              "value": "1"
+            },
+            {
+              "label": "Horoscope compatibility",
+              "description": "Only when both share a horoscope.",
+              "value": "2"
+            },
+            {
+              "label": "Daily recommendations per member",
+              "value": "10"
+            }
+          ],
+          "footer": [
+            "Save draft",
+            "Publish"
+          ]
+        },
+        "table": {
+          "title": "Last runs",
+          "columns": [
+            "Run",
+            "Members",
+            "Pairs scored",
+            "Duration",
+            "Status"
+          ],
+          "rows": [
+            [
+              "12 Dec 02:00",
+              "12,480",
+              "1.9 M",
+              "6 min",
+              "Completed"
+            ],
+            [
+              "11 Dec 02:00",
+              "12,412",
+              "1.9 M",
+              "6 min",
+              "Completed"
+            ]
+          ]
+        }
+      },
+      {
+        "brick": "07 Interest · 08 Shortlist",
+        "name": "Engagement",
+        "overline": "INTERESTS AND SHORTLISTS",
+        "title": "Engagement",
+        "subtitle": "Daily limits depend on the member's plan.",
+        "matrix": {
+          "title": "Limits by plan",
+          "columns": [
+            "Free",
+            "Basic",
+            "Premium",
+            "Elite+"
+          ],
+          "rows": [
+            {
+              "label": "Interests per day",
+              "values": [
+                "3",
+                "10",
+                "25",
+                "50"
+              ]
+            },
+            {
+              "label": "Shortlists",
+              "values": [
+                "1",
+                "3",
+                "10",
+                "20"
+              ]
+            },
+            {
+              "label": "Profiles per shortlist",
+              "values": [
+                "20",
+                "50",
+                "200",
+                "500"
+              ]
+            },
+            {
+              "label": "Compare",
+              "values": [
+                "—",
+                "✓",
+                "✓",
+                "✓"
+              ]
+            }
+          ]
+        },
+        "settings": {
+          "title": "Interest rules",
+          "items": [
+            {
+              "label": "Expire unanswered after",
+              "value": "30 days"
+            },
+            {
+              "label": "Re-send after decline",
+              "value": "After 90 days"
+            }
+          ],
+          "footer": [
+            "Save draft",
+            "Publish"
+          ]
+        }
+      },
+      {
+        "brick": "10 Tenant",
+        "name": "Tenants",
+        "overline": "BUREAUS ON THE PLATFORM",
+        "title": "Tenants",
+        "subtitle": "Provision, activate, suspend and close bureau tenants.",
+        "tabs": [
+          "Active",
+          "Provisioning",
+          "Suspended",
+          "Closed"
+        ],
+        "table": {
+          "title": "4 tenants",
+          "columns": [
+            "Code",
+            "Name",
+            "Branches",
+            "Members",
+            "Status"
+          ],
+          "rows": [
+            [
+              "SLMB",
+              "Sri Lakshmi Marriage Bureau",
+              "3",
+              "1,248",
+              "Active"
+            ],
+            [
+              "KMV",
+              "Kalyana Mandapam Vivah",
+              "1",
+              "—",
+              "Provisioning"
+            ],
+            [
+              "RSB",
+              "Royal Sambandh Bureau",
+              "2",
+              "420",
+              "Suspended"
+            ]
+          ]
+        },
+        "actions": [
+          "Provision tenant"
+        ]
+      },
+      {
+        "brick": "10 Tenant",
+        "name": "Tenant detail",
+        "navActive": "Tenants",
+        "overline": "KMV · PROVISIONING",
+        "title": "Kalyana Mandapam Vivah",
+        "subtitle": "Provisioning is idempotent; resume continues after a failed step.",
+        "checklist": {
+          "title": "Provisioning steps",
+          "items": [
+            {
+              "label": "Tenant record created",
+              "status": "Done"
+            },
+            {
+              "label": "Owner invitation sent (hashed code)",
+              "status": "Done"
+            },
+            {
+              "label": "Default branch created",
+              "status": "Done"
+            },
+            {
+              "label": "Owner accepted invitation",
+              "status": "Pending"
+            },
+            {
+              "label": "Readiness check",
+              "status": "Pending"
+            }
+          ]
+        },
+        "settings": {
+          "title": "Branding",
+          "items": [
+            {
+              "label": "Display name",
+              "value": "Kalyana Mandapam Vivah"
+            },
+            {
+              "label": "Brand colour",
+              "value": "#7A1F3D"
+            },
+            {
+              "label": "Custom domain",
+              "value": "kmvivah.example.com"
+            }
+          ]
+        },
+        "actions": [
+          "Activate",
+          "Resume provisioning"
+        ]
+      },
+      {
+        "brick": "11 Branch",
+        "name": "Branches",
+        "overline": "SRI LAKSHMI MARRIAGE BUREAU",
+        "title": "Branches",
+        "subtitle": "Branches, their staff and operating hours.",
+        "table": {
+          "title": "3 branches",
+          "columns": [
+            "Code",
+            "Name",
+            "Staff",
+            "Members",
+            "Status"
+          ],
+          "rows": [
+            [
+              "HYD",
+              "Hyderabad · Ameerpet",
+              "6",
+              "812",
+              "Active"
+            ],
+            [
+              "KNR",
+              "Karimnagar · Mukarampura",
+              "2",
+              "204",
+              "Active"
+            ],
+            [
+              "BLR",
+              "Bengaluru · Jayanagar",
+              "4",
+              "232",
+              "Active"
+            ]
+          ]
+        },
+        "actions": [
+          "New branch"
+        ]
+      },
+      {
+        "brick": "13 CRM",
+        "name": "Campaigns",
+        "overline": "CRM",
+        "title": "Campaigns",
+        "subtitle": "Lead sources and campaigns, with consent checked before every contact.",
+        "table": {
+          "title": "4 campaigns",
+          "columns": [
+            "Campaign",
+            "Channel",
+            "Leads",
+            "Won",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Sankranti 2027",
+              "Facebook",
+              "214",
+              "31",
+              "Active"
+            ],
+            [
+              "Walk-in referral",
+              "Branch",
+              "88",
+              "22",
+              "Active"
+            ],
+            [
+              "Diwali 2026",
+              "WhatsApp",
+              "402",
+              "57",
+              "Completed"
+            ]
+          ]
+        },
+        "actions": [
+          "New campaign"
+        ]
+      },
+      {
+        "name": "Plans",
+        "overline": "BACK OFFICE · COMMERCE",
+        "title": "Plans and Feature Gates",
+        "subtitle": "Plans from Free to Ultra Luxury and the features each plan unlocks.",
+        "plans": [
+          {
+            "name": "Free",
+            "price": "₹0",
+            "tagline": "Explore",
+            "features": [
+              "Basic profile",
+              "Basic search"
+            ]
+          },
+          {
+            "name": "Basic",
+            "price": "₹1,499",
+            "tagline": "Entry",
+            "features": [
+              "Advanced search",
+              "10 interests a day"
+            ]
+          },
+          {
+            "name": "Premium",
+            "price": "₹3,999",
+            "tagline": "Serious matchmaking",
+            "features": [
+              "Chat",
+              "Contact unlock",
+              "More visibility"
+            ]
+          },
+          {
+            "name": "Elite",
+            "price": "₹7,999",
+            "tagline": "High-value matchmaking",
+            "features": [
+              "Priority recommendations",
+              "Profile boost"
+            ]
+          },
+          {
+            "name": "Luxury",
+            "price": "₹14,999",
+            "tagline": "Concierge",
+            "features": [
+              "Matchmaker assistance",
+              "Family coordination"
+            ]
+          },
+          {
+            "name": "Ultra Luxury",
+            "price": "On request",
+            "tagline": "Private service",
+            "features": [
+              "Dedicated relationship manager"
+            ]
+          }
+        ],
+        "brick": "14 Subscription"
+      },
+      {
+        "brick": "14 Subscription",
+        "name": "Plan editor",
+        "navActive": "Plans",
+        "overline": "PREMIUM · VERSION 3 · DRAFT",
+        "title": "Edit Premium",
+        "subtitle": "Published versions are immutable. Publishing retires version 2 for new purchases.",
+        "form": {
+          "title": "Plan",
+          "sections": [
+            {
+              "title": "Price",
+              "fields": [
+                {
+                  "label": "Price (minor units)",
+                  "value": "399900",
+                  "changed": true
+                },
+                {
+                  "label": "Currency",
+                  "value": "INR"
+                },
+                {
+                  "label": "Duration",
+                  "value": "180 days"
+                },
+                {
+                  "label": "Self-service",
+                  "value": "Yes"
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Publish version 3",
+            "Discard draft"
+          ]
+        },
+        "matrix": {
+          "title": "Entitlements",
+          "columns": [
+            "Version 2",
+            "Version 3"
+          ],
+          "rows": [
+            {
+              "label": "CHAT_ENABLED",
+              "values": [
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "CONTACT_UNLOCKS",
+              "values": [
+                "30",
+                "40"
+              ]
+            },
+            {
+              "label": "INTERESTS_PER_DAY",
+              "values": [
+                "25",
+                "25"
+              ]
+            },
+            {
+              "label": "PROFILE_BOOST",
+              "values": [
+                "—",
+                "—"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "brick": "14 Subscription",
+        "name": "Subscriptions",
+        "navActive": "Plans",
+        "overline": "ALL SUBSCRIPTIONS",
+        "title": "Subscriptions",
+        "subtitle": "A subscription becomes active only after a verified payment with a matching amount.",
+        "tabs": [
+          "Active",
+          "Pending payment",
+          "Expired",
+          "Cancelled"
+        ],
+        "table": {
+          "title": "3,912 active",
+          "columns": [
+            "Subscription",
+            "Member",
+            "Plan",
+            "Ends",
+            "Status"
+          ],
+          "rows": [
+            [
+              "SUB-000981",
+              "Ananya R.",
+              "Premium v2",
+              "12 Jun 2027",
+              "Active"
+            ],
+            [
+              "SUB-000978",
+              "Karthik S.",
+              "Elite v1",
+              "—",
+              "Pending"
+            ],
+            [
+              "SUB-000702",
+              "Pooja R.",
+              "Basic v1",
+              "12 Dec 2026",
+              "Expired"
+            ]
+          ]
+        }
+      },
+      {
+        "brick": "15 Payment",
+        "name": "Payments",
+        "overline": "PAYMENT ORDERS",
+        "title": "Payments",
+        "subtitle": "Orders, attempts and transactions. The browser is never trusted; only signed webhooks change an order.",
+        "cards": [
+          {
+            "title": "Captured today",
+            "value": "₹1.42 L",
+            "description": "36 orders",
+            "accent": "success"
+          },
+          {
+            "title": "Success rate",
+            "value": "94.1%",
+            "description": "UPI 96% · cards 89%",
+            "accent": "accentEmerald"
+          },
+          {
+            "title": "Webhooks rejected",
+            "value": "0",
+            "description": "Signature or amount mismatch",
+            "accent": "accentSapphire"
+          }
+        ],
+        "tabs": [
+          "All",
+          "Paid",
+          "Pending",
+          "Failed",
+          "Expired"
+        ],
+        "table": {
+          "title": "Orders",
+          "columns": [
+            "Order",
+            "Payer",
+            "Purpose",
+            "Amount",
+            "Status"
+          ],
+          "rows": [
+            [
+              "PAY-000412",
+              "Ananya R.",
+              "SUB-000981",
+              "₹3,999",
+              "Paid"
+            ],
+            [
+              "PAY-000411",
+              "Karthik S.",
+              "SUB-000978",
+              "₹7,999",
+              "Pending"
+            ],
+            [
+              "PAY-000377",
+              "Ananya R.",
+              "SUB-000960",
+              "₹3,999",
+              "Expired"
+            ],
+            [
+              "PAY-000370",
+              "Venkat R.",
+              "SUB-000955",
+              "₹1,499",
+              "Failed"
+            ]
+          ]
+        }
+      },
+      {
+        "brick": "15 Payment",
+        "name": "Payment order",
+        "navActive": "Payments",
+        "overline": "PAY-000412 · PAYMENT PLUG-IN · ORD_01JF8…",
+        "title": "₹3,999 · Paid",
+        "subtitle": "Ananya R. · Premium subscription SUB-000981 · idempotency key sub-000981",
+        "table": {
+          "title": "Transactions",
+          "columns": [
+            "Transaction",
+            "Type",
+            "Amount",
+            "When",
+            "Status"
+          ],
+          "rows": [
+            [
+              "TXN-000731",
+              "Sale",
+              "₹3,999",
+              "10:42:11",
+              "Succeeded"
+            ]
+          ]
+        },
+        "aside": {
+          "timeline": {
+            "title": "Gateway events",
+            "items": [
+              {
+                "what": "Order created at the plug-in",
+                "detail": "Checkout session cs_01JF8… · expires 11:08",
+                "who": "Payment brick",
+                "when": "10:38"
+              },
+              {
+                "what": "Webhook payment.failed",
+                "detail": "Ignored: customer can retry",
+                "who": "Plug-in · signature valid",
+                "when": "10:40"
+              },
+              {
+                "what": "Webhook order.paid",
+                "detail": "Amount and currency match · captured",
+                "who": "Plug-in · signature valid",
+                "when": "10:42"
+              },
+              {
+                "what": "PaymentSucceeded published",
+                "detail": "Subscription activated",
+                "who": "Outbox",
+                "when": "10:42"
+              }
+            ]
+          }
+        },
+        "actions": [
+          "Refund",
+          "Open in plug-in console"
+        ]
+      },
+      {
+        "brick": "15 Payment",
+        "name": "Gateway",
+        "overline": "INTEGRATIONS:PAYMENT",
+        "title": "Payment gateway",
+        "subtitle": "The Payment brick talks to the Payment plug-in service, which routes to Razorpay with Cashfree as failover.",
+        "settings": {
+          "title": "Connection",
+          "subtitle": "Keys live in secret storage, never in settings files",
+          "items": [
+            {
+              "label": "Provider",
+              "description": "Simulated for development, PaymentPlugin for real payments.",
+              "value": "PaymentPlugin"
+            },
+            {
+              "label": "Plug-in API",
+              "value": "https://pay.example.com"
+            },
+            {
+              "label": "Client credentials",
+              "description": "Token cached until 30 s before expiry.",
+              "value": "Configured"
+            },
+            {
+              "label": "Webhook URL",
+              "value": "/api/payments/webhooks/PaymentPlugin"
+            },
+            {
+              "label": "Webhook signing secret",
+              "description": "Pay-Signature, 5-minute replay window.",
+              "value": "Configured"
+            },
+            {
+              "label": "Return URL",
+              "value": "https://app.example.com/plans"
+            },
+            {
+              "label": "Mode",
+              "value": "Test"
+            }
+          ]
+        },
+        "table": {
+          "title": "Webhook receipts",
+          "columns": [
+            "Received",
+            "Event",
+            "Order",
+            "Result",
+            "Status"
+          ],
+          "rows": [
+            [
+              "10:42:11",
+              "order.paid",
+              "PAY-000412",
+              "Captured",
+              "Processed"
+            ],
+            [
+              "10:42:13",
+              "order.paid",
+              "PAY-000412",
+              "Already processed",
+              "Duplicate"
+            ],
+            [
+              "10:40:02",
+              "payment.failed",
+              "PAY-000412",
+              "Not final",
+              "Processed"
+            ],
+            [
+              "09:15:47",
+              "order.paid",
+              "—",
+              "Bad signature",
+              "Rejected"
+            ]
+          ]
+        }
+      },
+      {
+        "brick": "15 Payment",
+        "name": "Refunds",
+        "navActive": "Payments",
+        "overline": "REFUNDS AND RECONCILIATION",
+        "title": "Refunds",
+        "subtitle": "Refunds above ₹5,000 need a second approver. Settlements are matched daily.",
+        "tabs": [
+          "Refunds",
+          "Reconciliation",
+          "Invoices"
+        ],
+        "table": {
+          "title": "3 refunds",
+          "columns": [
+            "Refund",
+            "Order",
+            "Amount",
+            "Requested by",
+            "Status"
+          ],
+          "rows": [
+            [
+              "RFD-000016",
+              "PAY-000201",
+              "₹1,499",
+              "Kiran V.",
+              "Pending"
+            ],
+            [
+              "RFD-000015",
+              "PAY-000188",
+              "₹25,000",
+              "Anitha R.",
+              "Pending"
+            ],
+            [
+              "RFD-000014",
+              "PAY-000176",
+              "₹1,499",
+              "System",
+              "Processed"
+            ]
+          ]
+        }
+      },
+      {
+        "brick": "16 Verification",
+        "name": "Verification",
+        "overline": "VERIFICATION POLICIES",
+        "title": "Verification",
+        "subtitle": "Which checks exist, who reviews them and when results expire.",
+        "table": {
+          "title": "Checks",
+          "columns": [
+            "Check",
+            "Method",
+            "Reviewer",
+            "Valid for",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Phone",
+              "OTP",
+              "Automatic",
+              "Always",
+              "Active"
+            ],
+            [
+              "Photo",
+              "Selfie match",
+              "Moderator",
+              "1 year",
+              "Active"
+            ],
+            [
+              "Government ID",
+              "Manual review",
+              "Verifier",
+              "2 years",
+              "Active"
+            ],
+            [
+              "Education",
+              "Manual review",
+              "Verifier",
+              "Always",
+              "Active"
+            ],
+            [
+              "DigiLocker",
+              "KYC provider",
+              "Automatic",
+              "2 years",
+              "Off"
+            ]
+          ]
+        },
+        "cards": [
+          {
+            "title": "Review queue",
+            "value": "27",
+            "description": "Median wait 7 h",
+            "accent": "gold"
+          }
+        ]
+      },
+      {
+        "brick": "17 Privacy & Safety",
+        "name": "Privacy & safety",
+        "overline": "CONSENT AND SAFETY",
+        "title": "Privacy and safety",
+        "subtitle": "Consent purposes with versioned wording, safety restrictions and data requests.",
+        "tabs": [
+          "Consent purposes",
+          "Restrictions",
+          "Data requests"
+        ],
+        "table": {
+          "title": "Consent purposes",
+          "columns": [
+            "Purpose",
+            "Text version",
+            "Granted",
+            "Withdrawn",
+            "Status"
+          ],
+          "rows": [
+            [
+              "matchmaking.profile_sharing",
+              "v2 · 20 Nov",
+              "11,902",
+              "48",
+              "Active"
+            ],
+            [
+              "marketing.whatsapp",
+              "v1 · 1 Oct",
+              "6,210",
+              "512",
+              "Active"
+            ],
+            [
+              "research.anonymised",
+              "v1 · draft",
+              "—",
+              "—",
+              "Draft"
+            ]
+          ]
+        },
+        "actions": [
+          "New consent text"
+        ]
+      },
+      {
+        "brick": "18 Notification",
+        "name": "Notifications",
+        "overline": "TEMPLATES AND DELIVERY",
+        "title": "Notifications",
+        "subtitle": "Templates per channel and language, delivery receipts and suppressions.",
+        "tabs": [
+          "Templates",
+          "Deliveries",
+          "Suppressions",
+          "Providers"
+        ],
+        "table": {
+          "title": "42 templates",
+          "columns": [
+            "Code",
+            "Channel",
+            "Languages",
+            "Version",
+            "Status"
+          ],
+          "rows": [
+            [
+              "interest.received",
+              "In app, WhatsApp",
+              "en, te, hi",
+              "3",
+              "Published"
+            ],
+            [
+              "payment.succeeded",
+              "Email, SMS",
+              "en, te",
+              "2",
+              "Published"
+            ],
+            [
+              "otp.sign_in",
+              "SMS",
+              "en",
+              "1",
+              "Published"
+            ],
+            [
+              "search.new_matches",
+              "Email",
+              "en",
+              "4",
+              "Draft"
+            ]
+          ]
+        },
+        "actions": [
+          "New template"
+        ]
+      },
+      {
+        "brick": "18 Notification",
+        "name": "Template editor",
+        "navActive": "Notifications",
+        "overline": "PAYMENT.SUCCEEDED · EMAIL · EN",
+        "title": "Payment received email",
+        "subtitle": "Variables come from the event. Preview with sample data before publishing.",
+        "form": {
+          "title": "Template",
+          "sections": [
+            {
+              "title": "Content",
+              "fields": [
+                {
+                  "label": "Subject",
+                  "value": "Payment of {{amount}} received",
+                  "wide": true
+                },
+                {
+                  "label": "Body",
+                  "value": "Hi {{firstName}}, your {{planName}} plan is active until {{endsOn}}.",
+                  "wide": true,
+                  "changed": true
+                },
+                {
+                  "label": "Category",
+                  "value": "Payments (always sent)"
+                },
+                {
+                  "label": "Language",
+                  "value": "English"
+                }
+              ]
+            }
+          ],
+          "footer": [
+            "Publish version 3",
+            "Send test"
+          ]
+        },
+        "aside": {
+          "timeline": {
+            "title": "Preview",
+            "items": [
+              {
+                "what": "Payment of ₹3,999 received",
+                "detail": "Hi Ananya, your Premium plan is active until 12 Jun 2027.",
+                "who": "Sample data",
+                "when": "Now"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Portal UI",
+        "overline": "APPLICATION UI CONTROL",
+        "title": "Portal UI",
+        "subtitle": "Control themes, navigation, screens, banners and labels for every portal without a release.",
+        "actions": [
+          "Preview",
+          "Publish"
+        ],
+        "tabs": [
+          "Public",
+          "Data Entry",
+          "Metadata"
+        ],
+        "themes": [
+          "public",
+          "dataEntry",
+          "metadata"
+        ],
+        "settings": {
+          "title": "Public Portal",
+          "subtitle": "Draft · 2 unpublished changes",
+          "items": [
+            {
+              "label": "Theme",
+              "description": "Colors, fonts and density from the design tokens.",
+              "value": "Matrimony Premium"
+            },
+            {
+              "label": "Navigation",
+              "description": "Tabs shown and their order.",
+              "value": "Discover, Matches, Interests, Chat, Profile"
+            },
+            {
+              "label": "Discover banner",
+              "description": "Headline on the home screen.",
+              "value": "Find a partner who shares your values"
+            },
+            {
+              "label": "Show plans to guests",
+              "value": "On"
+            },
+            {
+              "label": "Chat screen",
+              "description": "Hide until Phase 5 is released.",
+              "value": "Off"
+            },
+            {
+              "label": "Maintenance notice",
+              "value": "Off"
+            },
+            {
+              "label": "Default language",
+              "value": "English"
+            }
+          ],
+          "footer": [
+            "Save draft",
+            "Publish"
+          ]
+        },
+        "brick": "19 Admin"
       },
       {
         "name": "Back office",
@@ -1204,7 +5752,8 @@
               "Approved"
             ]
           ]
-        }
+        },
+        "brick": "19 Admin"
       },
       {
         "name": "Master Data",
@@ -1248,69 +5797,132 @@
             "description": "Nakshatras and rashis.",
             "accent": "gold"
           }
-        ]
+        ],
+        "brick": "19 Admin"
       },
       {
-        "name": "Plans",
-        "overline": "BACK OFFICE · COMMERCE",
-        "title": "Plans and Feature Gates",
-        "subtitle": "Plans from Free to Ultra Luxury and the features each plan unlocks.",
-        "plans": [
-          {
-            "name": "Free",
-            "price": "₹0",
-            "tagline": "Explore",
-            "features": [
-              "Basic profile",
-              "Basic search"
+        "brick": "19 Admin",
+        "name": "Audit",
+        "overline": "WHO CHANGED WHAT",
+        "title": "Audit",
+        "subtitle": "Every configuration, permission and data change, with revert where the owning brick allows it.",
+        "table": {
+          "title": "Today",
+          "columns": [
+            "When",
+            "Who",
+            "Area",
+            "Change",
+            "Status"
+          ],
+          "rows": [
+            [
+              "10:42",
+              "System",
+              "Payment",
+              "PAY-000412 captured",
+              "Completed"
+            ],
+            [
+              "10:05",
+              "Anitha R.",
+              "Safety",
+              "Viewed evidence MOD-000044",
+              "Completed"
+            ],
+            [
+              "09:30",
+              "Admin",
+              "Plans",
+              "Premium v3 draft saved",
+              "Draft"
+            ],
+            [
+              "09:12",
+              "Lakshmi P.",
+              "Profile",
+              "Ravi T. height 5' 9\" → 5' 10\"",
+              "Completed"
             ]
+          ]
+        },
+        "settings": {
+          "title": "Feature flags",
+          "items": [
+            {
+              "label": "Chat",
+              "value": "On"
+            },
+            {
+              "label": "Payment plug-in (real gateway)",
+              "value": "On"
+            },
+            {
+              "label": "DigiLocker verification",
+              "value": "Off"
+            }
+          ]
+        }
+      },
+      {
+        "brick": "20 Reporting",
+        "name": "Reporting",
+        "overline": "DASHBOARDS AND EXPORTS",
+        "title": "Reporting",
+        "subtitle": "Read-only projections refreshed hourly. Exports never include contact details.",
+        "cards": [
+          {
+            "title": "Members",
+            "value": "12,480",
+            "description": "+418 this month",
+            "accent": "gold"
           },
           {
-            "name": "Basic",
-            "price": "₹1,499",
-            "tagline": "Entry",
-            "features": [
-              "Advanced search",
-              "10 interests a day"
-            ]
+            "title": "Paid members",
+            "value": "3,912",
+            "description": "31% of members",
+            "accent": "accentEmerald"
           },
           {
-            "name": "Premium",
-            "price": "₹3,999",
-            "tagline": "Serious matchmaking",
-            "features": [
-              "Chat",
-              "Contact unlock",
-              "More visibility"
-            ]
-          },
-          {
-            "name": "Elite",
-            "price": "₹7,999",
-            "tagline": "High-value matchmaking",
-            "features": [
-              "Priority recommendations",
-              "Profile boost"
-            ]
-          },
-          {
-            "name": "Luxury",
-            "price": "₹14,999",
-            "tagline": "Concierge",
-            "features": [
-              "Matchmaker assistance",
-              "Family coordination"
-            ]
-          },
-          {
-            "name": "Ultra Luxury",
-            "price": "On request",
-            "tagline": "Private service",
-            "features": [
-              "Dedicated relationship manager"
-            ]
+            "title": "Revenue (MTD)",
+            "value": "₹18.6 L",
+            "description": "+9% on November",
+            "accent": "accentSapphire"
           }
-        ]
+        ],
+        "table": {
+          "title": "Scheduled exports",
+          "columns": [
+            "Report",
+            "Schedule",
+            "Recipients",
+            "Last run",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Monthly revenue by branch",
+              "1st, 06:00",
+              "Finance",
+              "1 Dec",
+              "Delivered"
+            ],
+            [
+              "Matchmaker performance",
+              "Mondays",
+              "Tenant admins",
+              "8 Dec",
+              "Delivered"
+            ],
+            [
+              "Verification backlog",
+              "Daily",
+              "Trust team",
+              "Today",
+              "Failed"
+            ]
+          ]
+        }
       }
     ]
   }

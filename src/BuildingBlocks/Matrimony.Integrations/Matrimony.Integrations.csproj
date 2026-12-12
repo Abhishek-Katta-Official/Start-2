@@ -6,6 +6,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Matrimony.Integrations.Abstractions\Matrimony.Integrations.Abstractions.csproj" />
+    <ProjectReference Include="..\Matrimony.Integrations.PaymentPlugin\Matrimony.Integrations.PaymentPlugin.csproj" />
   </ItemGroup>
 
 </Project>

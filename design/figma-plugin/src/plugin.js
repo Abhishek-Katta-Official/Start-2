@@ -711,6 +711,27 @@ async function paintShell(node, edge) {
   node.strokeRightWeight = edge === 'RIGHT' ? 1 : 0;
 }
 
+function isNavGroup(label) {
+  return label.indexOf('# ') === 0;
+}
+
+function navItems(portal) {
+  return portal.navigation.filter((label) => !isNavGroup(label));
+}
+
+function shortNav(portal, screen, limit) {
+  const items = navItems(portal);
+  if (items.length <= limit) {
+    return items;
+  }
+  const current = screen.navActive || screen.name;
+  const visible = items.slice(0, limit - 1);
+  if (items.indexOf(current) >= limit - 1) {
+    visible[visible.length - 1] = current;
+  }
+  return visible.concat(['More']);
+}
+
 async function buildSidebar(portal, screen) {
   const sidebar = autoLayout('Sidebar', 'VERTICAL', { gap: T.spacing.xs, paddingX: T.spacing.md, paddingY: T.spacing.xl });
   await paintShell(sidebar, 'RIGHT');
@@ -723,6 +744,12 @@ async function buildSidebar(portal, screen) {
   sidebar.appendChild(spacer);
 
   for (const label of portal.navigation) {
+    if (isNavGroup(label)) {
+      const group = await text(label.slice(2).toUpperCase(), 'overline', isLightNavigation() ? 'mutedText' : 'goldLight');
+      group.opacity = 0.8;
+      sidebar.appendChild(group);
+      continue;
+    }
     const item = variant(components.nav, 'State', label === (screen.navActive || screen.name) ? 'Active' : 'Default').createInstance();
     await setInstanceText(item, 'Label', label);
     sidebar.appendChild(item);
@@ -741,7 +768,7 @@ async function buildTopBar(portal, screen, showLinks) {
 
   if (showLinks) {
     const links = autoLayout('Links', 'HORIZONTAL', { gap: T.spacing.lg });
-    for (const label of portal.navigation) {
+    for (const label of shortNav(portal, screen, 6)) {
       const isCurrent = label === (screen.navActive || screen.name);
       const link = await text(label, 'bodyStrong', isCurrent ? (isLightNavigation() ? 'primary' : 'goldLight') : (isLightNavigation() ? 'mutedText' : 'onPrimary'));
       link.opacity = isCurrent || isLightNavigation() ? 1 : 0.78;
@@ -762,7 +789,8 @@ async function buildBottomBar(portal, screen) {
   await fill(bar, 'surface');
   await shadow(bar, 'raised');
 
-  const tabs = portal.navigation.length > 5 ? portal.navigation.slice(0, 4).concat(['More']) : portal.navigation;
+  const items = navItems(portal);
+  const tabs = items.length > 5 ? items.slice(0, 4).concat(['More']) : items;
   const isActiveHidden = tabs.indexOf(screen.navActive || screen.name) === -1;
   for (const label of tabs) {
     const isActive = label === (screen.navActive || screen.name) || (label === 'More' && isActiveHidden);
@@ -888,10 +916,10 @@ function statusColor(status) {
   if (['active', 'approved', 'done', 'scheduled'].indexOf(value) >= 0) {
     return 'success';
   }
-  if (['published', 'paid', 'verified', 'on', 'yes'].indexOf(value) >= 0) {
+  if (['published', 'paid', 'verified', 'on', 'yes', 'captured', 'succeeded', 'processed', 'delivered', 'accepted', 'connected', 'completed', 'won', 'granted', 'read'].indexOf(value) >= 0) {
     return 'success';
   }
-  if (['overdue', 'rejected', 'needs information', 'disabled', 'flagged', 'failed', 'off'].indexOf(value) >= 0) {
+  if (['overdue', 'rejected', 'needs information', 'disabled', 'flagged', 'failed', 'off', 'declined', 'suspended', 'expired', 'blocked', 'bounced', 'revoked', 'closed', 'lost', 'withdrawn', 'mismatch', 'high', 'denied'].indexOf(value) >= 0) {
     return 'danger';
   }
   return 'warning';
@@ -1109,6 +1137,41 @@ async function buildTimeline(timeline) {
   return panel;
 }
 
+async function buildConversation(conversation) {
+  const panel = autoLayout(conversation.title, 'VERTICAL', { gap: T.spacing.sm, padding: T.spacing.lg, radius: T.radius.md });
+  await fill(panel, 'surface');
+  await shadow(panel, 'card');
+  const heading = autoLayout('Heading', 'HORIZONTAL', { gap: T.spacing.sm, align: 'CENTER' });
+  heading.appendChild(await text(conversation.title, 'title', 'primaryDark'));
+  if (conversation.status) {
+    heading.appendChild(await text(conversation.status, 'caption', 'success'));
+  }
+  append(panel, heading, 'FILL');
+  for (const message of conversation.messages) {
+    const isMine = message.from === 'me';
+    const row = autoLayout('Message', 'HORIZONTAL', {});
+    row.primaryAxisAlignItems = isMine ? 'MAX' : 'MIN';
+    const bubble = autoLayout(isMine ? 'Sent' : 'Received', 'VERTICAL', { gap: T.spacing.xxs, paddingX: T.spacing.md, paddingY: T.spacing.sm, radius: T.radius.md });
+    await fill(bubble, isMine ? 'primary' : 'surfaceMuted');
+    bubble.appendChild(await text(message.text, 'body', isMine ? 'onPrimary' : 'text'));
+    bubble.appendChild(await text(message.time, 'caption', isMine ? 'goldLight' : 'mutedText'));
+    row.appendChild(bubble);
+    append(panel, row, 'FILL');
+  }
+  if (conversation.composer) {
+    const composer = autoLayout('Composer', 'HORIZONTAL', { gap: T.spacing.sm, align: 'CENTER' });
+    const box = autoLayout('Field', 'HORIZONTAL', { paddingX: T.spacing.md, paddingY: T.spacing.sm + 2, radius: T.radius.pill });
+    await fill(box, 'surface');
+    await box.setStrokeStyleIdAsync(paintStyles.border.id);
+    box.strokeWeight = 1;
+    box.appendChild(await text(conversation.composer, 'body', 'mutedText'));
+    append(composer, box, 'FILL');
+    composer.appendChild(await buildActions(['Send']));
+    append(panel, composer, 'FILL');
+  }
+  return panel;
+}
+
 function matrixColor(value) {
   if (value === '✓' || value === 'All') {
     return 'success';
@@ -1261,6 +1324,7 @@ async function renderBlocks(blocks, container, deviceKey, width) {
     ['table', (value) => buildTable(value, deviceKey)],
     ['secondTable', (value) => buildTable(value, deviceKey)],
     ['timeline', (value) => buildTimeline(value)],
+    ['conversation', (value) => buildConversation(value)],
     ['plans', (value) => buildPlans(value, deviceKey, width)],
   ];
   for (const [key, build] of builders) {
@@ -1334,6 +1398,15 @@ async function buildScreen(portal, screen, deviceKey) {
   return frame;
 }
 
+async function buildBrickHeading(brick, portal) {
+  const heading = autoLayout(`Brick · ${brick}`, 'VERTICAL', { gap: T.spacing.xs, paddingY: T.spacing.lg });
+  heading.appendChild(await text(portal.portal.toUpperCase(), 'overline', 'gold'));
+  heading.appendChild(await text(brick, 'displayLarge', 'primaryDark'));
+  const screens = portal.screens.filter((screen) => screen.brick === brick).map((screen) => screen.name);
+  heading.appendChild(await text(`${screens.length} screen${screens.length === 1 ? '' : 's'}: ${screens.join(' · ')}`, 'body', 'mutedText'));
+  return heading;
+}
+
 async function buildScreens(page) {
   let y = 0;
   let screenCount = 0;
@@ -1342,7 +1415,12 @@ async function buildScreens(page) {
     activateTheme(portal.theme || 'public');
     const board = markGenerated(autoLayout(portal.portal, 'VERTICAL', { gap: T.spacing.xxl }));
 
+    let brick = null;
     for (const screen of portal.screens) {
+      if (screen.brick && screen.brick !== brick) {
+        brick = screen.brick;
+        board.appendChild(await buildBrickHeading(brick, portal));
+      }
       const row = autoLayout(screen.name, 'HORIZONTAL', { gap: 120, align: 'MIN' });
       for (const deviceKey of DEVICES) {
         const frame = await buildScreen(portal, screen, deviceKey);

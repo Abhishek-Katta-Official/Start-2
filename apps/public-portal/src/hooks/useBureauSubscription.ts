@@ -1,12 +1,14 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { membersApi, subscriptionsApi, type Branch, type Matchmaker, type MemberAccount } from '@matrimony/api-client';
+import type { Branch, Matchmaker } from '@matrimony/api-client';
+import { openPaymentPage } from '../helpers/openPaymentPage';
+import { subscribeToBureau } from '../helpers/subscribeToBureau';
+import type { BureauSubscriptionResult } from '../types/BureauSubscriptionResult';
 
 export function useBureauSubscription(branch: Branch | undefined, matchmaker: Matchmaker | undefined) {
   const queryClient = useQueryClient();
-  const subscribe = async () => {
-    await subscriptionsApi.subscribe('BUREAU_SERVICE', branch!.id, matchmaker!.id);
-    return membersApi.assignBureau(branch!.id, matchmaker!.id);
+  const onSuccess = (result: BureauSubscriptionResult) => {
+    queryClient.setQueryData(['member', 'me'], result.member);
+    return openPaymentPage(result.checkout);
   };
-  const onSuccess = (saved: MemberAccount) => queryClient.setQueryData(['member', 'me'], saved);
-  return useMutation({ mutationFn: subscribe, onSuccess });
+  return useMutation({ mutationFn: () => subscribeToBureau(branch!, matchmaker!), onSuccess });
 }

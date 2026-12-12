@@ -11,8 +11,6 @@ namespace Matrimony.Payment.Api.Endpoints;
 
 public static class PaymentEndpoints
 {
-    public const string SignatureHeader = "X-Payment-Signature";
-
     public static IEndpointRouteBuilder MapPaymentEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/payments").WithTags("Payment");
@@ -21,7 +19,7 @@ public static class PaymentEndpoints
         group.MapGet("/orders/{orderId:guid}", (Guid orderId, ClaimsPrincipal user, IPaymentQueryService service, CancellationToken cancellationToken) =>
             service.FindMineAsync(user.ReadUserId(), orderId, cancellationToken).ToOkAsync()).RequireAuthorization(AuthorizationPolicies.SignedIn);
         group.MapPost("/webhooks/{provider}", async (string provider, HttpRequest request, IPaymentWebhookService service, CancellationToken cancellationToken) =>
-            await service.ReceiveAsync(provider, await request.ReadBodyAsync(cancellationToken), request.Headers[SignatureHeader].ToString(), cancellationToken) ? Results.Ok() : Results.BadRequest()).AllowAnonymous();
+            await service.ReceiveAsync(provider, await request.ReadBodyAsync(cancellationToken), request.ReadWebhookHeaders(), cancellationToken) ? Results.Ok() : Results.BadRequest()).AllowAnonymous();
         return group.MapPaymentAdministrationEndpoints(endpoints);
     }
 

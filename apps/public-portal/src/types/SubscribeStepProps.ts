@@ -1,6 +1,6 @@
 import type { UseMutationResult } from '@tanstack/react-query';
-import type { MemberAccount } from '@matrimony/api-client';
+import type { BureauSubscriptionResult } from './BureauSubscriptionResult';
 
 export interface SubscribeStepProps {
-  subscription: UseMutationResult<MemberAccount, Error, void>;
+  subscription: UseMutationResult<BureauSubscriptionResult, Error, void>;
 }
