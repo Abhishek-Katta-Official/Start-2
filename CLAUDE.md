@@ -210,16 +210,15 @@ Every feature, brick, system or portal task follows the eight-step lifecycle in 
 7. Fix the findings by repeating steps 1 to 7 until step 6 is clean.
 8. A detailed demo for each flow: `demo-producer` → `demo/`.
 
-**Model routing.**
+**Model routing: consistent results first, then saving tokens, then speed.**
+- Every agent follows [docs/process/AGENT-OPERATING-RULES.md](docs/process/AGENT-OPERATING-RULES.md): the same prompt shape and report format, patterns copied from the nearest brick, one story per commit, quiet narrow builds while working with a full build once at the end, and scripts for bookkeeping (`npm run tracker:set`).
 - Before starting any agent, run `npm run -s route -- --agent <agent> [--attempt <n>] "<task text>"` and pass the `model` and `effort` it prints to the Agent call. This instruction authorises those overrides.
 - The rules are in `.claude/model-routing.json`:
-  - Mechanical work (regenerate, rename, tracker updates, running checks) goes to haiku/low.
-  - Normal feature work goes to sonnet.
-  - Security, payments, privacy, migrations, concurrency, cross-brick contracts and root-cause work need at least opus/high.
-  - Touching many bricks, or a long task, adds effort.
-  - Each failed attempt escalates. fable is used only on the third failed attempt at high-risk work, and effort never goes above xhigh automatically.
-- Each agent file carries its default as `model:`/`effort:` frontmatter. After changing `agentDefaults`, run `npm run route:sync`.
-- Check the router with `npm run test:route`.
+  - Code is written by sonnet; high-risk work (security, payments, privacy, migrations, concurrency, cross-brick contracts, root cause) and reviews by opus/high.
+  - haiku only reads and searches, and never edits.
+  - Defaults are medium effort. A second failed attempt raises effort, a third raises the model one tier, and fable is never chosen automatically.
+- Run at most three implementation agents at once. Resume stopped agents with SendMessage.
+- Each agent file carries its default as `model:`/`effort:` frontmatter. Run `npm run route:sync` after changing `agentDefaults`, and check the router with `npm run test:route`.
 
 **Tracking and resuming.**
 - `tracker/status.json` is the single record of the current cycle: steps, agents with their worktree branches, stories with their status (`todo` → `in_progress` → `built` → `merged` → `verified`) and the remaining work.

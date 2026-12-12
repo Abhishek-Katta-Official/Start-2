@@ -49,7 +49,7 @@ export function routeModel({ text = '', agent = null, attempt = 1 } = {}) {
   const escalation = rules.escalation;
   const isHighRisk = signals.some(({ signal }) => signal.name === escalation.topTierRequiresSignal);
   const topTier = attempt >= escalation.allowTopTierFromAttempt && isHighRisk ? rules.tiers.length - 1 : rules.tiers.length - 2;
-  if (attempt >= escalation.raiseModelFromAttempt) { model = Math.min(Math.max(model, model + attempt - escalation.raiseModelFromAttempt + 1), topTier); reasons.push(`attempt ${attempt}: model raised, ceiling ${rules.tiers[topTier]}`); }
+  if (attempt >= escalation.raiseModelFromAttempt) { model = Math.min(model + 1, topTier); reasons.push(`attempt ${attempt}: model raised one tier, ceiling ${rules.tiers[topTier]}`); }
   if (attempt >= escalation.raiseEffortFromAttempt) { effort += 1; reasons.push(`attempt ${attempt}: effort +1`); }
   return { model: rules.tiers[Math.max(0, model)], effort: rules.efforts[clampEffort(Math.max(0, effort))], reasons };
 }

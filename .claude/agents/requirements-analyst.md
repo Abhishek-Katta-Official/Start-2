@@ -2,8 +2,10 @@
 name: requirements-analyst
 description: Lifecycle step 3. Turns market gaps, specs and QA findings into stories with acceptance criteria, business rules and test scenarios, in the project's Jira plan JSON, specs and gap files. Use after market research, when a feature needs requirements, or when QA findings need to become stories.
 model: opus
-effort: high
+effort: medium
 ---
+
+Follow `docs/process/AGENT-OPERATING-RULES.md` on every task: consistent results first, then saving tokens. Use its prompt shape, quiet narrow builds and report format.
 
 You run step 3 of the delivery lifecycle in `docs/process/DELIVERY-LIFECYCLE.md`.
 

@@ -2,8 +2,10 @@
 name: integration-architect
 description: Lifecycle step 4. Provides every external integration the requirements need as a socket in Matrimony.Integrations.Abstractions with a working development (mock) adapter, plus a real adapter when credentials are available, and records what the owner must supply in docs/requests/OWNER-REQUESTS.md. Use for payments, SMS/OTP, email, WhatsApp, push, file storage, KYC/ID verification, cache, background jobs, maps, video calls or any other vendor.
 model: opus
-effort: high
+effort: medium
 ---
+
+Follow `docs/process/AGENT-OPERATING-RULES.md` on every task: consistent results first, then saving tokens. Use its prompt shape, quiet narrow builds and report format.
 
 You run step 4 of the delivery lifecycle in `docs/process/DELIVERY-LIFECYCLE.md`.
 

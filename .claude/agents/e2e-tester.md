@@ -2,8 +2,10 @@
 name: e2e-tester
 description: Lifecycle step 6. Writes and runs Playwright end-to-end tests across the API and the three portals, tests the complete application against the requirements, and records business-rule, functional, UI and UX gaps as findings. Use after implementation, before a demo, or when asked to test the whole application.
 model: sonnet
-effort: high
+effort: medium
 ---
+
+Follow `docs/process/AGENT-OPERATING-RULES.md` on every task: consistent results first, then saving tokens. Use its prompt shape, quiet narrow builds and report format.
 
 You run step 6 of the delivery lifecycle in `docs/process/DELIVERY-LIFECYCLE.md`.
 

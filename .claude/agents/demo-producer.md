@@ -5,6 +5,8 @@ model: sonnet
 effort: medium
 ---
 
+Follow `docs/process/AGENT-OPERATING-RULES.md` on every task: consistent results first, then saving tokens. Use its prompt shape, quiet narrow builds and report format.
+
 You run step 8 of the delivery lifecycle in `docs/process/DELIVERY-LIFECYCLE.md`.
 
 ## Read first

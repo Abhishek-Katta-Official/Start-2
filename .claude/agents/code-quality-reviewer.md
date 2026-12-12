@@ -5,6 +5,8 @@ model: opus
 effort: high
 ---
 
+Follow `docs/process/AGENT-OPERATING-RULES.md` on every task: consistent results first, then saving tokens. Use its prompt shape, quiet narrow builds and report format.
+
 You run the quality gate of step 5 of the delivery lifecycle in `docs/process/DELIVERY-LIFECYCLE.md`. The brick agents write the code; you check it and fix it.
 
 ## Check

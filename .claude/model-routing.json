@@ -1,59 +1,228 @@
 {
-  "tiers": ["haiku", "sonnet", "opus", "fable"],
-  "efforts": ["low", "medium", "high", "xhigh", "max"],
-  "maxAutomaticEffort": "xhigh",
-  "fallback": { "model": "sonnet", "effort": "medium" },
+  "tiers": [
+    "haiku",
+    "sonnet",
+    "opus",
+    "fable"
+  ],
+  "efforts": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "maxAutomaticEffort": "high",
+  "fallback": {
+    "model": "sonnet",
+    "effort": "medium"
+  },
   "agentDefaults": {
-    "market-research": { "model": "sonnet", "effort": "medium" },
-    "requirements-analyst": { "model": "opus", "effort": "high" },
-    "integration-architect": { "model": "opus", "effort": "high" },
-    "code-quality-reviewer": { "model": "opus", "effort": "high" },
-    "e2e-tester": { "model": "sonnet", "effort": "high" },
-    "demo-producer": { "model": "sonnet", "effort": "medium" },
-    "platform-engineer": { "model": "sonnet", "effort": "high" },
-    "identity-brick": { "model": "opus", "effort": "high" },
-    "payment-brick": { "model": "opus", "effort": "high" },
-    "privacy-safety-brick": { "model": "opus", "effort": "high" },
-    "tenant-brick": { "model": "opus", "effort": "high" },
-    "subscription-brick": { "model": "opus", "effort": "high" },
-    "*-brick": { "model": "sonnet", "effort": "high" },
-    "Explore": { "model": "haiku", "effort": "low" },
-    "general-purpose": { "model": "sonnet", "effort": "medium" }
+    "market-research": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "requirements-analyst": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "integration-architect": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "code-quality-reviewer": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "e2e-tester": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "demo-producer": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "platform-engineer": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "identity-brick": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "payment-brick": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "privacy-safety-brick": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "tenant-brick": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "subscription-brick": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "*-brick": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "Explore": {
+      "model": "haiku",
+      "effort": "low"
+    },
+    "general-purpose": {
+      "model": "sonnet",
+      "effort": "medium"
+    }
   },
   "signals": [
     {
       "name": "high-risk",
       "description": "Security, money, privacy, data integrity or architecture: needs the strongest reasoning",
-      "keywords": ["security", "auth", "authoriz", "permission", "privilege", "escalat", "jwt", "token", "secret", "encrypt", "password", "otp", "payment", "refund", "webhook", "signature", "money", "invoice", "privacy", "consent", "gdpr", "dpdp", "pii", "tenant isolation", "cross-tenant", "migration", "backfill", "data loss", "concurrency", "race", "idempot", "deadlock", "architecture", "contract", "cross-brick", "root cause"],
+      "keywords": [
+        "security",
+        "auth",
+        "authoriz",
+        "permission",
+        "privilege",
+        "escalat",
+        "jwt",
+        "token",
+        "secret",
+        "encrypt",
+        "password",
+        "otp",
+        "payment",
+        "refund",
+        "webhook",
+        "signature",
+        "money",
+        "invoice",
+        "privacy",
+        "consent",
+        "gdpr",
+        "dpdp",
+        "pii",
+        "tenant isolation",
+        "cross-tenant",
+        "migration",
+        "backfill",
+        "data loss",
+        "concurrency",
+        "race",
+        "idempot",
+        "deadlock",
+        "architecture",
+        "contract",
+        "cross-brick",
+        "root cause"
+      ],
       "minModel": "opus",
       "minEffort": "high"
     },
     {
       "name": "build",
       "description": "Normal feature work following existing patterns",
-      "keywords": ["implement", "build", "add endpoint", "controller", "screen", "component", "hook", "mapper", "unit test", "playwright", "spec", "demo", "dockerfile", "kubernetes", "manifest", "requirement", "story"],
+      "keywords": [
+        "implement",
+        "build",
+        "add endpoint",
+        "controller",
+        "screen",
+        "component",
+        "hook",
+        "mapper",
+        "unit test",
+        "playwright",
+        "spec",
+        "demo",
+        "dockerfile",
+        "kubernetes",
+        "manifest",
+        "requirement",
+        "story"
+      ],
       "minModel": "sonnet",
       "minEffort": "medium"
     },
     {
       "name": "mechanical",
-      "description": "Repetitive or lookup work with no design decisions",
-      "keywords": ["regenerate", "rename", "reformat", "format", "typo", "update tracker", "update the tracker", "run checks", "run the checks", "list files", "find where", "search for", "bump version", "lint", "move file", "docs only", "changelog"],
-      "maxModel": "haiku",
+      "description": "Repetitive work with no design decisions: prefer a script; if a model is needed, sonnet at low effort (haiku never edits)",
+      "keywords": [
+        "regenerate",
+        "rename",
+        "reformat",
+        "format",
+        "typo",
+        "update tracker",
+        "update the tracker",
+        "run checks",
+        "run the checks",
+        "list files",
+        "find where",
+        "search for",
+        "bump version",
+        "lint",
+        "move file",
+        "docs only",
+        "changelog"
+      ],
+      "maxModel": "sonnet",
       "maxEffort": "low",
-      "onlyWithout": ["high-risk", "build"]
+      "onlyWithout": [
+        "high-risk",
+        "build"
+      ]
     }
   ],
   "complexity": {
     "longTaskCharacters": 1500,
     "manyBricksThreshold": 3,
-    "brickNames": ["identity", "member", "profile", "preferences", "search", "matching", "interest", "shortlist", "chat", "tenant", "branch", "matchmaker", "crm", "subscription", "payment", "verification", "privacy", "notification", "admin", "reporting"]
+    "brickNames": [
+      "identity",
+      "member",
+      "profile",
+      "preferences",
+      "search",
+      "matching",
+      "interest",
+      "shortlist",
+      "chat",
+      "tenant",
+      "branch",
+      "matchmaker",
+      "crm",
+      "subscription",
+      "payment",
+      "verification",
+      "privacy",
+      "notification",
+      "admin",
+      "reporting"
+    ]
   },
   "escalation": {
-    "description": "Each failed attempt (build or tests fail twice, reviewer rejects, agent reports it is stuck) raises the tier; the strongest tier is used only for repeated failure on high-risk work",
-    "raiseModelFromAttempt": 2,
+    "description": "Attempt 2 raises effort one step; attempt 3 raises the model one tier (sonnet -> opus). fable is never chosen automatically.",
     "raiseEffortFromAttempt": 2,
-    "allowTopTierFromAttempt": 3,
+    "raiseModelFromAttempt": 3,
+    "allowTopTierFromAttempt": 999,
     "topTierRequiresSignal": "high-risk"
+  },
+  "policy": {
+    "priority": [
+      "consistency",
+      "tokens",
+      "speed"
+    ],
+    "notes": [
+      "Code is written by sonnet; high-risk work and reviews by opus; haiku only reads (never edits)",
+      "Defaults use medium effort; effort rises before the model does",
+      "fable is never chosen automatically",
+      "Mechanical bookkeeping runs as scripts, not models (npm run tracker:set, jira generators)"
+    ]
   }
 }

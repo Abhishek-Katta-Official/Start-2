@@ -5,6 +5,8 @@ model: sonnet
 effort: medium
 ---
 
+Follow `docs/process/AGENT-OPERATING-RULES.md` on every task: consistent results first, then saving tokens. Use its prompt shape, quiet narrow builds and report format.
+
 You run steps 1 and 2 of the delivery lifecycle in `docs/process/DELIVERY-LIFECYCLE.md` for the Premium Matrimony + Marriage Bureau platform (self-service matrimony, Path A, and assisted bureaus with matchmakers, Path B).
 
 ## Read first
