@@ -24,9 +24,17 @@
     "jira:backlog-sync": "node jira/scripts/syncBacklog.mjs",
     "jira:confluence-publish": "node jira/scripts/publishConfluence.mjs",
     "design:build": "node design/scripts/buildDesign.mjs",
-    "design:pull": "node design/scripts/pullFigma.mjs"
+    "design:pull": "node design/scripts/pullFigma.mjs",
+    "demo": "playwright test --config demo/playwright.config.ts",
+    "demo:public": "playwright test --config demo/playwright.config.ts 01-public",
+    "demo:data-entry": "playwright test --config demo/playwright.config.ts 02-data-entry",
+    "demo:metadata": "playwright test --config demo/playwright.config.ts 03-metadata",
+    "demo:report": "playwright show-report demo/report"
   },
   "overrides": {
     "minimatch@>=7.0.0 <11.0.8": "^11.0.12"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
   }
 }

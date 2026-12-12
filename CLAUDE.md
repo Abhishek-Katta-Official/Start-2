@@ -138,6 +138,7 @@ To plug in a real provider: add an adapter class in its own project (e.g. `Matri
 - Typecheck all portals: `npm run typecheck` (repo root)
 - Check the method-size rule: `npm run check:rules` (repo root; must report 0)
 - Check Expo health: `npx expo-doctor` inside `apps/<portal>`
+- Feature demo: `npm run demo` (or `demo:public`, `demo:data-entry`, `demo:metadata`; `demo:report` opens the videos) starts the API and the three portals and walks through every feature in Edge with captions (Playwright, `demo/`, see `demo/README.md`)
 - Add a frontend dependency: `npx expo install <package>` inside `apps/<portal>` (never plain `npm install`, so versions match the Expo SDK)
 
 ## Coding Rules
@@ -163,7 +164,7 @@ To plug in a real provider: add an adapter class in its own project (e.g. `Matri
 - **Object mapping lives in separate mapper classes only.** Entity ↔ DTO mapping goes in `Mappers/<Entity>Mapper` or `<Entity>MappingExtensions` (`MapToResponse`, `MapToStatistics`); services, endpoints and tools never build DTOs inline.
 - **REST APIs are controllers.** Every brick and system exposes `[ApiController]` classes in `<Brick>.Api/Controllers/` (one per resource, `[Route("api/<route>/...")]`, `[Tags(...)]`, `[EndpointSummary(...)]`), registered with `AddBrickControllers(typeof(<Brick>ApiRegistration).Assembly)` and mapped by the host's `MapBrickControllers()`. Authorize with `[Authorize(Policy = AuthorizationPolicies.SignedIn)]`, `[RequirePermission(...)]`, `[RequirePermissionOrMemberAccess(...)]` or `[AllowAnonymous]`; actions return the DTO type (`Task<TResponse>`) so Swagger documents it. Actions shared by routes mounted twice (`/me` and `/members/{memberUserId}`) live in an abstract `<Name>ControllerBase`, with one sealed controller per mount that sets the route, policy and target.
 - Controller actions, endpoints and MCP tools are one expression each: read the caller, call the service, map the result (`payments.ListMineAsync(User.ReadUserId(), cancellationToken)`).
-- Exempt from the size rule: `Persistence/Migrations/`, generated `packages/config/src`, the Figma plugin and the tooling scripts in `jira/`, `design/` and `scripts/`.
+- Exempt from the size rule: `Persistence/Migrations/`, generated `packages/config/src`, the Figma plugin and the tooling scripts in `jira/`, `design/`, `scripts/` and `demo/`.
 
 ### Data layer rules
 

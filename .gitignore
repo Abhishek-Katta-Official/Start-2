@@ -16,3 +16,6 @@ web-build/
 !.env.example
 artifacts/
 App_Data/
+
+demo/report/
+demo/results/
