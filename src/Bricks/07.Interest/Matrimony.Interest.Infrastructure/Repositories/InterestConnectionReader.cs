@@ -8,4 +8,7 @@ public sealed class InterestConnectionReader(IInterestConnectionRepository conne
 {
     public async Task<bool> AreConnectedAsync(Guid memberUserId, Guid otherMemberUserId, CancellationToken cancellationToken) =>
         (await connections.FindOpenBetweenAsync(memberUserId, otherMemberUserId, cancellationToken))?.Status == InterestConnectionStatus.Active;
+
+    public async Task<IReadOnlyList<Guid>> ListConnectedAmongAsync(Guid memberUserId, IReadOnlyCollection<Guid> otherMemberUserIds, CancellationToken cancellationToken) =>
+        otherMemberUserIds.Count == 0 ? [] : await connections.ListActiveCounterpartsAsync(memberUserId, otherMemberUserIds.Distinct().ToList(), cancellationToken);
 }

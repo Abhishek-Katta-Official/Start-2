@@ -15,7 +15,7 @@ public static class PhotoAccessRequestMapper
             request.OwnerUserId,
             request.RequesterUserId,
             direction.ToString(),
-            request.Status.ToString(),
+            PhotoAccessRequestLifecycle.ReportFor(request.Status, direction).ToString(),
             request.RequestedOn,
             request.DecidedOn,
             PhotoAccessRequestLifecycle.StartsCooldown(request.Status) && request.DecidedOn is { } decidedOn ? PhotoAccessRequestPolicy.NextAllowedOn(decidedOn) : null,

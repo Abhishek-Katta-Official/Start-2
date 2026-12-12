@@ -31,4 +31,12 @@ public static class ActivityBandRules
         !isMemberContext || IsKnownToMembers(audience) ? ActivityBandVisibility.Shown
         : audience == ActivityAudience.Connections ? ActivityBandVisibility.NeedsConnection
         : ActivityBandVisibility.Hidden;
+
+    public static bool IsShown(bool isMemberContext, ActivityAudience? audience, bool isConnected) =>
+        Visibility(isMemberContext, audience) switch
+        {
+            ActivityBandVisibility.Shown => true,
+            ActivityBandVisibility.NeedsConnection => isConnected,
+            _ => false,
+        };
 }

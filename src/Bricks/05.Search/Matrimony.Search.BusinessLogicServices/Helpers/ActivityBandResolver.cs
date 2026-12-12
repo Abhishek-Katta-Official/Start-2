@@ -10,19 +10,16 @@ public sealed class ActivityBandResolver(IInterestConnectionReader connections)
 {
     public async Task<IReadOnlyDictionary<Guid, ActivityBand>> ResolveAsync(SearchContext context, IReadOnlyList<CandidateSearchDocument> documents, DateOnly today, CancellationToken cancellationToken)
     {
-        var bands = new Dictionary<Guid, ActivityBand>();
-        foreach (var document in documents)
-        {
-            if (ActivityBandRules.Band(document.LastActiveOn, today) is { } band && await IsVisibleAsync(context, document, cancellationToken)) bands[document.CandidateUserId] = band;
-        }
-        return bands;
+        var banded = documents.Where(document => ActivityBandRules.Band(document.LastActiveOn, today) is not null).ToList();
+        var connected = await ListConnectedAsync(context, banded, cancellationToken);
+        return banded
+            .Where(document => ActivityBandRules.IsShown(context.IsMemberContext, document.ActivityAudience, connected.Contains(document.CandidateUserId)))
+            .ToDictionary(document => document.CandidateUserId, document => ActivityBandRules.Band(document.LastActiveOn, today)!.Value);
     }
 
-    private async Task<bool> IsVisibleAsync(SearchContext context, CandidateSearchDocument document, CancellationToken cancellationToken) =>
-        ActivityBandRules.Visibility(context.IsMemberContext, document.ActivityAudience) switch
-        {
-            ActivityBandVisibility.Shown => true,
-            ActivityBandVisibility.NeedsConnection => await connections.AreConnectedAsync(context.RequireMember(), document.CandidateUserId, cancellationToken),
-            _ => false,
-        };
+    private async Task<IReadOnlyList<Guid>> ListConnectedAsync(SearchContext context, IReadOnlyList<CandidateSearchDocument> documents, CancellationToken cancellationToken)
+    {
+        var needing = documents.Where(document => ActivityBandRules.Visibility(context.IsMemberContext, document.ActivityAudience) == ActivityBandVisibility.NeedsConnection).Select(document => document.CandidateUserId).ToList();
+        return needing.Count == 0 ? [] : await connections.ListConnectedAmongAsync(context.RequireMember(), needing, cancellationToken);
+    }
 }

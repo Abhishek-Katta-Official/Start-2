@@ -1,4 +1,5 @@
 using Matrimony.Identity.Domain.Catalogue;
+using Matrimony.Identity.Domain.Enums;
 using Matrimony.SharedKernel;
 
 namespace Matrimony.Identity.Domain.Rules;
@@ -9,6 +10,14 @@ public static class WalkInRegistrationRules
     {
         EnsureMemberRole(roleCode);
         EnsureNoPlacement(tenantId, branchId);
+    }
+
+    public static void EnsureExistingIsMember(UserRole role, bool isNewUser)
+    {
+        if (!isNewUser && role != UserRole.Member)
+        {
+            throw new BusinessRuleException("identity.walk_in_unavailable", "This phone number can't be registered as a walk-in member. Ask a platform admin to check the account.");
+        }
     }
 
     public static bool IsMemberRole(string? roleCode) =>

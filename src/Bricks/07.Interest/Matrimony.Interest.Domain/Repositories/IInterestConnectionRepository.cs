@@ -10,6 +10,8 @@ public interface IInterestConnectionRepository
 
     Task<InterestConnection?> FindOpenBetweenAsync(Guid memberUserId, Guid otherMemberUserId, CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<Guid>> ListActiveCounterpartsAsync(Guid memberUserId, IReadOnlyCollection<Guid> otherMemberUserIds, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<InterestConnection>> ListForMemberAsync(Guid memberUserId, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<InterestConnection>> ListOpenAsync(int skip, int take, CancellationToken cancellationToken);

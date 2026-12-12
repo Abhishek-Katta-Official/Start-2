@@ -47,6 +47,23 @@ public sealed class SearchActivityRefreshTests
     }
 
     [Fact]
+    public async Task ChecksConnectionsForAWholePageInOneCall()
+    {
+        var page = Enumerable.Range(0, 20).Select(_ => ActivityBandTests.Active(2, ActivityAudience.Connections)).ToList();
+        var connections = new FakeInterestConnectionReader(page[0].CandidateUserId);
+        var bands = await new ActivityBandResolver(connections).ResolveAsync(SearchGenderRuleTests.Context(SearchActorKind.Member, "Male"), page, SearchTestData.Today, CancellationToken.None);
+        Assert.Equal((1, 1), (connections.Calls, bands.Count));
+    }
+
+    [Fact]
+    public async Task SkipsTheConnectionCheckWhenNoBandNeedsIt()
+    {
+        var connections = new FakeInterestConnectionReader();
+        await new ActivityBandResolver(connections).ResolveAsync(SearchGenderRuleTests.Context(SearchActorKind.Member, "Male"), [ActivityBandTests.Active(2, ActivityAudience.Members), ActivityBandTests.Active(40, ActivityAudience.Connections)], SearchTestData.Today, CancellationToken.None);
+        Assert.Equal(0, connections.Calls);
+    }
+
+    [Fact]
     public async Task ShowsEveryBandToStaff()
     {
         var hidden = ActivityBandTests.Active(2, ActivityAudience.Nobody);

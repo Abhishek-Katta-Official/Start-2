@@ -7,12 +7,6 @@ namespace Matrimony.DataLayer.History;
 
 public static class FieldChangeCollector
 {
-    private static readonly HashSet<string> IgnoredProperties =
-    [
-        nameof(Entity.Id), nameof(IAuditable.CreatedOn), nameof(IAuditable.CreatedBy), nameof(IAuditable.UpdatedOn), nameof(IAuditable.UpdatedBy),
-        nameof(ISoftDeletable.IsDeleted), nameof(ISoftDeletable.DeletedOn), nameof(ISoftDeletable.DeletedBy), nameof(ITenantScoped.TenantId)
-    ];
-
     public static IReadOnlyList<FieldChange> CollectFieldChanges(this DbContext context, string changedBy, DateTimeOffset changedOn) =>
         context.ChangeTracker.Entries()
             .Where(entry => entry is { State: EntityState.Modified, Entity: IChangeTracked and Entity })
@@ -38,7 +32,7 @@ public static class FieldChangeCollector
 
     private static bool IsRecordable(PropertyEntry property) =>
         property.IsModified
-        && !IgnoredProperties.Contains(property.Metadata.Name)
+        && !FieldChangeExclusions.IsExcluded(property.Metadata.Name)
         && !property.Metadata.GetValueComparer().Equals(property.OriginalValue, property.CurrentValue);
 
     private static ChangedValue ToChangedValue(this PropertyEntry property, string field) =>

@@ -23,6 +23,7 @@ public sealed class UserAccountService(IUserAccountRepository repository, UserAc
     {
         WalkInRegistrationRules.EnsureMemberOnly(request.RoleCode, request.TenantId, request.BranchId);
         var (user, isNewUser) = await registrar.FindOrRegisterByPhoneAsync(PhoneNumberNormalizer.Normalize(request.PhoneNumber), cancellationToken);
+        WalkInRegistrationRules.EnsureExistingIsMember(user.Role, isNewUser);
         user.ChangeDisplayName(isNewUser ? request.DisplayName : user.DisplayName);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return (user, !isNewUser).MapToRegistered();
