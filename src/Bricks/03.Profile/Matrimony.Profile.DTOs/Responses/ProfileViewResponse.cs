@@ -12,4 +12,7 @@ public sealed record ProfileViewResponse(
     bool IsBirthTimeUncertain,
     IReadOnlyList<ProfileViewSectionResponse> Sections,
     IReadOnlyList<EducationResponse> Educations,
-    IReadOnlyList<ProfileMediaResponse> Photos);
+    IReadOnlyList<ProfileMediaResponse> Photos,
+    string PhotoAccess,
+    int HiddenPhotoCount,
+    Guid? PhotoRequestId);

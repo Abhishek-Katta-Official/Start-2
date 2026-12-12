@@ -223,6 +223,7 @@ export type { ProfileFieldOverride } from './types/ProfileFieldOverride';
 export type { ProfileScopeConfiguration } from './types/ProfileScopeConfiguration';
 export type { ProfileViewSection } from './types/ProfileViewSection';
 export type { ProfileView } from './types/ProfileView';
+export type { PhotoAccessState } from './types/PhotoAccessState';
 export type { ProfileStatus } from './types/ProfileStatus';
 export type { UploadFile } from './types/UploadFile';
 export type { ProfileWorkspaceApi } from './types/ProfileWorkspaceApi';

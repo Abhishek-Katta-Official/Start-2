@@ -43,7 +43,7 @@ public static class ProfileBusinessLogicRegistration
             .AddScoped<ProfileVersionRecorder>().AddScoped<ProfileMetricsRefresher>().AddScoped<ProfileChangeCommitter>().AddScoped<ProfileCreator>()
             .AddScoped<ProfileLoader>().AddScoped<ProfileEditRecorder>().AddScoped<ProfileResponseBuilder>().AddScoped<ProfileSectionEditor>()
             .AddScoped<ProfileLifecycleRunner>().AddScoped<ProfileRegistrar>().AddScoped<ProfileFileStore>().AddScoped<StaffScopeGuard>()
-            .AddScoped<ProfileAccessResolver>().AddScoped<ProfilePhotoCounter>().AddScoped<ProfilePhotoWriter>().AddScoped<ProfilePhotoModerator>()
+            .AddScoped<ProfileAccessResolver>().AddScoped<PhotoViewerRelationReader>().AddScoped<ProfilePhotoExposer>().AddScoped<ProfilePhotoCounter>().AddScoped<ProfilePhotoWriter>().AddScoped<ProfilePhotoModerator>()
             .AddScoped<ProfileDocumentWriter>().AddScoped<ProfileVersionRestorer>().AddScoped<ProfileConfigurationAuthority>()
             .AddScoped<ProfileConfigurationLayerReader>().AddScoped<ProfileFieldSettingWriter>();
 }

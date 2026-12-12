@@ -37,6 +37,7 @@ Specification: Confluence "Brick 03 — Profile: Detailed Functional & Technical
 - **Completion and quality:**
   - `ProfileCompletion` weights each section by its required fields; optional fields never lower it.
   - `ProfileQuality` scores required fields, consistency (`ProfileConsistency`), an approved photo, an About me of 50+ characters, and education plus career.
+- **Photo visibility (`ProfilePhotoVisibilityRules`, `ProfilePhotoExposureRules`):** one rule decides what another member sees, for the profile view and for `/photos/{id}/content` alike. Only approved photos of a published profile are shared. `Public` and `Registered` photos are shown to every member the PrivacySafety `profile.view` decision allows; `Matches` photos only while `IInterestConnectionReader.AreConnectedAsync(owner, viewer)` is true (read live on every request); `OnRequest` photos only to a requester with an approved photo request; `Private` photos never. Owners, delegates with Profile access and staff with `PROFILE.MEDIA.VIEW` in scope keep full access. The view reports `photoAccess` (`Visible`, `AfterConnection`, `RequestAvailable`, `RequestPending`, `RequestDeclined`, `None`) and `hiddenPhotoCount`, never why a photo is hidden; private photos are not counted.
 - **Uploads:** `FileSignatures` and `ProfileMediaRules` accept JPG, PNG or WebP photos up to 5 MB (at most 10), and PDF, JPG or PNG documents up to 10 MB.
 
 ## REST endpoints

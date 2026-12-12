@@ -117,7 +117,7 @@ Paths below are relative to `src/Bricks/03.Profile/` unless they start with `app
 | P1-8 | Configuration versions, publish, effective dates, reset, compare with platform, member form preview, audit; `ProfileFieldSetting` is not `IChangeTracked` and its index is not unique; no `ICacheStore` cache | 6.5, 6.6, 7.4, 9.2 | PRF-34 |
 | P1-9 | Configuration-driven member and staff forms (labels, hidden fields, required markers, order) | 5.4, PF-017 | PRF-39 |
 | P1-10 | Tenant-configurable completion weights and "approval required" policy | 4.4, decision 3 | PRF-33 |
-| P1-11 | Photo visibility Matches and OnRequest are treated as hidden; no per-field member privacy choices | 3.2 J, 9.1 | PRF-35 |
+| P1-11 | Photo visibility Matches and OnRequest are now applied (PRF-40, PRF-41); still no per-field member privacy choices | 3.2 J, 9.1 | PRF-35 |
 | P1-12 | `GET /api/profiles/{id}` card returns religion and community to any signed-in member without the field `PubliclyVisible` check used by `/view` | 9.1.2, 7.5 | PRF-15 follow-up |
 | P1-13 | Duplicate-profile detection across members (name, DOB, phone, email) with an authorised override | 4.6, FR-03-12, US-03-05 | PRF-13 follow-up |
 | P1-14 | Missing endpoints: `/overview`, GET per section, `/locations`, `/career` collection, `PUT /media/{id}`, pagination on `GET /api/profiles` and review queues | 7.1-7.5 | PRF-21 follow-up |
@@ -144,7 +144,7 @@ Stories from lifecycle step 3, cycle 1 ([cycle-1.md](../process/cycles/cycle-1.m
 
 | Gap | Status | Story |
 |-----|--------|-------|
-| Photos set to `Matches` are never shown to anyone except the owner, delegates and staff: `ProfilePhotoFilter.IsVisibleToMembers` passes only `Public` and `Registered`. Connected members must see them. | Missing (defect) | PRF-40 |
+| Photos set to `Matches` were never shown to anyone except the owner, delegates and staff. Now `Domain/Rules/ProfilePhotoVisibilityRules` and `ProfilePhotoExposureRules`, read through `BusinessLogicServices/Helpers/PhotoViewerRelationReader` (`IInterestConnectionReader`, live) and `ProfilePhotoExposer`, decide the view and the `/content` stream; the view reports `photoAccess` and `hiddenPhotoCount`. Tests: `ProfilePhotoVisibilityRulesTests`. | Done | PRF-40 |
 | No photo request flow: `OnRequest` photos can never be revealed. Needs `PhotoAccessRequest`, migration `AddPhotoAccessRequests`, routes under `/api/profiles/{profileId}/photo-requests` and `/api/profiles/me|members/{memberUserId}/photo-requests`, events and a `MemberBlocked` subscriber. | Missing | PRF-41 |
 | `ProfileViewCard` has no photo state ("visible after you connect", Request photo) and there is no photo requests inbox. | Missing | PRF-42 |
 | PrivacySafety `PhotoVisibility` is not applied inside Profile; only per-photo `MediaVisibility` applies. | Missing (follow-up, not cycle 1) | — |

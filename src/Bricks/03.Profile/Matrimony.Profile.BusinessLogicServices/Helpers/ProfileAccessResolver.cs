@@ -7,7 +7,7 @@ using Matrimony.SharedKernel.Members;
 
 namespace Matrimony.Profile.BusinessLogicServices.Helpers;
 
-public sealed class ProfileAccessResolver(IMemberAccessReader memberAccess, StaffScopeGuard staff, IPrivacyPolicyDecider privacy)
+public sealed class ProfileAccessResolver(IMemberAccessReader memberAccess, StaffScopeGuard staff, IPrivacyPolicyDecider privacy, PhotoViewerRelationReader relations)
 {
     public async Task<bool> CanManageAsync(Guid viewerUserId, Guid ownerUserId, string staffPermission, CancellationToken cancellationToken) =>
         viewerUserId == ownerUserId
@@ -28,7 +28,9 @@ public sealed class ProfileAccessResolver(IMemberAccessReader memberAccess, Staf
     }
 
     private async Task<bool> IsVisibleToViewerAsync(ProfileMedia photo, MemberProfile profile, Guid viewerUserId, CancellationToken cancellationToken) =>
-        ProfilePhotoFilter.IsVisibleToMembers(photo, profile) && await privacy.IsAllowedAsync(viewerUserId, profile.OwnerUserId, PrivacyActions.ViewProfile, cancellationToken);
+        ProfilePhotoVisibilityRules.IsShareable(photo, profile)
+        && await privacy.IsAllowedAsync(viewerUserId, profile.OwnerUserId, PrivacyActions.ViewProfile, cancellationToken)
+        && ProfilePhotoVisibilityRules.IsVisible(photo, profile, await relations.ReadAsync(profile, [photo], viewerUserId, cancellationToken));
 
     public async Task EnsureCanViewDocumentAsync(ProfileDocument document, Guid viewerUserId, CancellationToken cancellationToken)
     {
