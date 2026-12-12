@@ -197,6 +197,21 @@ To plug in a real provider: add an adapter class in its own project (e.g. `Matri
 4. Add all 7 projects to `Matrimony.sln` under `src/Bricks/NN.<Brick>`, and add `README.md` and `REQUIREMENTS.md` as solution items of that folder.
 5. Add the route to `BrickRoute` in `packages/api-client`.
 
+## Delivery workflow (every task)
+
+Every feature, brick, system or portal task follows the eight-step lifecycle in [docs/process/DELIVERY-LIFECYCLE.md](docs/process/DELIVERY-LIFECYCLE.md). Each step runs as a job with its own agent:
+
+1. Competitors' features and facilities: `market-research` → `docs/market/competitors.md`.
+2. Market gaps: `market-research` → `docs/market/gaps.md`.
+3. Requirements: `requirements-analyst` → `jira/plan/`, `docs/specs/`, `docs/gaps/`.
+4. Integrations (socket, mock adapter, real adapter when keys exist): `integration-architect`.
+5. Code: secure, fast, consistent, latest stable technology, readable, one responsibility per action, with unit tests. Written by the matching `<brick>-brick` agent, then checked by `code-quality-reviewer`.
+6. Playwright and whole-application tests that find business-rule, functional, UI and UX gaps: `e2e-tester` → `docs/qa/findings-<date>.md`.
+7. Fix the findings by repeating steps 1 to 7 until step 6 is clean.
+8. A detailed demo for each flow: `demo-producer` → `demo/`.
+
+Anything only the owner can provide (accounts, keys, decisions, legal text, assets) goes into [docs/requests/OWNER-REQUESTS.md](docs/requests/OWNER-REQUESTS.md); continue with a mock meanwhile. Commit and push each verified part with a detailed message.
+
 ## Rules for Claude
 
 - Before saying a change is done, run `dotnet build Matrimony.sln` (0 warnings), `dotnet test Matrimony.sln`, `npm run typecheck` and `npm run check:rules` (0 violations).
