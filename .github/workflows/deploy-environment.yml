@@ -1,0 +1,68 @@
+name: deploy environment
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+      overlay:
+        type: string
+        required: true
+      namespace:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  deploy:
+    name: deploy ${{ inputs.environment }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment:
+      name: ${{ inputs.environment }}
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e
+        with:
+          version: v1.33.4
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - name: Sign in to the registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ${{ vars.IMAGE_REGISTRY_HOST || 'ghcr.io' }}
+          username: ${{ vars.IMAGE_REGISTRY_USERNAME || github.actor }}
+          password: ${{ secrets.IMAGE_REGISTRY_PASSWORD || secrets.GITHUB_TOKEN }}
+      - name: Pin images by digest
+        env:
+          IMAGE_REGISTRY: ${{ vars.IMAGE_REGISTRY }}
+          OVERLAY: deploy/k8s/overlays/${{ inputs.overlay }}/kustomization.yaml
+        run: |
+          registry="${IMAGE_REGISTRY:-ghcr.io/${GITHUB_REPOSITORY_OWNER}}"
+          registry="${registry,,}"
+          for image in matrimony-api matrimony-mcp matrimony-migrator matrimony-public-portal matrimony-data-entry-portal matrimony-metadata-portal; do
+            digest="$(docker buildx imagetools inspect "$registry/$image:sha-$GITHUB_SHA" --format '{{json .Manifest.Digest}}' | tr -d '"')"
+            test -n "$digest"
+            NAME="$image" NEW_NAME="$registry/$image" DIGEST="$digest" \
+              yq -i '(.images[] | select(.name == strenv(NAME))) |= (.newName = strenv(NEW_NAME) | .digest = strenv(DIGEST) | del(.newTag))' "$OVERLAY"
+            echo "$image -> $registry/$image@$digest"
+          done
+      - name: Connect to the cluster
+        env:
+          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG }}
+        run: |
+          test -n "$KUBE_CONFIG" || { echo "the ${{ inputs.environment }} environment has no KUBE_CONFIG secret" >&2; exit 1; }
+          install -m 600 /dev/null "$RUNNER_TEMP/kubeconfig"
+          printf '%s' "$KUBE_CONFIG" | base64 --decode > "$RUNNER_TEMP/kubeconfig"
+          echo "KUBECONFIG=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+      - name: Migrate, then roll out
+        run: bash deploy/scripts/deploy.sh "deploy/k8s/overlays/${{ inputs.overlay }}" "${{ inputs.namespace }}"
+      - name: Forget the cluster credentials
+        if: always()
+        run: rm -f "$RUNNER_TEMP/kubeconfig"

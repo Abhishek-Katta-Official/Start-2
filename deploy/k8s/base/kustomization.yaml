@@ -1,0 +1,59 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: matrimony
+      app.kubernetes.io/managed-by: kustomize
+    includeSelectors: false
+    includeTemplates: true
+
+resources:
+  - platform/service-accounts.yaml
+  - platform/external-secrets.yaml
+  - network/network-policies.yaml
+  - migrations/job.yaml
+  - api/deployment.yaml
+  - api/service-hpa-pdb.yaml
+  - mcp/deployment.yaml
+  - mcp/service-hpa-pdb.yaml
+  - portals/public-portal.yaml
+  - portals/data-entry-portal.yaml
+  - portals/metadata-portal.yaml
+  - traffic/gateway.yaml
+  - traffic/routes.yaml
+  - traffic/policies.yaml
+
+generatorOptions:
+  labels:
+    matrimony.io/deploy-stage: prerequisites
+
+configMapGenerator:
+  - name: matrimony-app-config
+    literals:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
+      - Database__ApplyMigrationsOnStartup=false
+      - Identity__Otp__ExposeCodeInResponse=false
+      - Logging__LogLevel__Default=Information
+      - Integrations__Payment=Simulated
+      - Integrations__Notifications=Log
+      - Integrations__FileStorage=LocalDisk
+      - Integrations__LocalFileRoot=/app/App_Data/files
+      - Integrations__IdentityVerification=ManualReview
+      - Integrations__Cache=Memory
+      - Integrations__BackgroundJobs=InProcess
+
+images:
+  - name: matrimony-api
+    newTag: unset
+  - name: matrimony-mcp
+    newTag: unset
+  - name: matrimony-migrator
+    newTag: unset
+  - name: matrimony-public-portal
+    newTag: unset
+  - name: matrimony-data-entry-portal
+    newTag: unset
+  - name: matrimony-metadata-portal
+    newTag: unset

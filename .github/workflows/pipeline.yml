@@ -1,0 +1,214 @@
+name: pipeline
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  PUBLISH_IMAGES: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+
+jobs:
+  backend:
+    name: backend build and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore Matrimony.sln
+      - name: Build with warnings as errors
+        run: dotnet build Matrimony.sln --configuration Release --no-restore -warnaserror
+      - name: Test
+        run: dotnet test Matrimony.sln --configuration Release --no-build --logger "trx;LogFileName=results.trx"
+      - name: Keep test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: test-results
+          path: tests/**/TestResults/*.trx
+          if-no-files-found: ignore
+          retention-days: 14
+
+  frontend:
+    name: frontend typecheck and rules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - name: Install
+        run: npm ci --ignore-scripts
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Code rules
+        run: npm run check:rules
+
+  manifests:
+    name: deployment manifests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e
+        with:
+          version: v1.33.4
+      - name: Render overlays, validate schemas and compose file
+        run: bash deploy/scripts/validate.sh
+      - name: Scan Dockerfiles and manifests for misconfiguration
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        with:
+          scan-type: config
+          scan-ref: deploy
+          severity: CRITICAL,HIGH
+          exit-code: "1"
+
+  images:
+    name: image ${{ matrix.image }}
+    needs:
+      - backend
+      - frontend
+      - manifests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: matrimony-api
+            dockerfile: deploy/docker/api.Dockerfile
+            portal: ""
+          - image: matrimony-mcp
+            dockerfile: deploy/docker/mcp.Dockerfile
+            portal: ""
+          - image: matrimony-migrator
+            dockerfile: deploy/docker/migrator.Dockerfile
+            portal: ""
+          - image: matrimony-public-portal
+            dockerfile: deploy/docker/portal.Dockerfile
+            portal: public-portal
+          - image: matrimony-data-entry-portal
+            dockerfile: deploy/docker/portal.Dockerfile
+            portal: data-entry-portal
+          - image: matrimony-metadata-portal
+            dockerfile: deploy/docker/portal.Dockerfile
+            portal: metadata-portal
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Resolve registry
+        env:
+          IMAGE_REGISTRY: ${{ vars.IMAGE_REGISTRY }}
+        run: |
+          registry="${IMAGE_REGISTRY:-ghcr.io/${GITHUB_REPOSITORY_OWNER}}"
+          echo "REGISTRY=${registry,,}" >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - name: Build for scanning
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          build-args: |
+            PORTAL=${{ matrix.portal }}
+            EXPO_PUBLIC_API_URL=
+          load: true
+          push: false
+          tags: ${{ matrix.image }}:scan
+          cache-from: type=gha,scope=${{ matrix.image }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+      - name: Scan image for vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        with:
+          scan-type: image
+          image-ref: ${{ matrix.image }}:scan
+          scanners: vuln
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: Sign in to the registry
+        if: env.PUBLISH_IMAGES == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ${{ vars.IMAGE_REGISTRY_HOST || 'ghcr.io' }}
+          username: ${{ vars.IMAGE_REGISTRY_USERNAME || github.actor }}
+          password: ${{ secrets.IMAGE_REGISTRY_PASSWORD || secrets.GITHUB_TOKEN }}
+      - name: Push
+        if: env.PUBLISH_IMAGES == 'true'
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          build-args: |
+            PORTAL=${{ matrix.portal }}
+            EXPO_PUBLIC_API_URL=
+          push: true
+          provenance: mode=max
+          sbom: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ matrix.image }}:sha-${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ matrix.image }}:main
+          labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.image }}
+
+  deploy-dev:
+    name: deploy dev
+    needs: images
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: read
+    uses: ./.github/workflows/deploy-environment.yml
+    with:
+      environment: dev
+      overlay: dev
+      namespace: matrimony-dev
+    secrets: inherit
+
+  deploy-staging:
+    name: deploy staging
+    needs: deploy-dev
+    permissions:
+      contents: read
+      packages: read
+    uses: ./.github/workflows/deploy-environment.yml
+    with:
+      environment: staging
+      overlay: staging
+      namespace: matrimony-staging
+    secrets: inherit
+
+  deploy-prod:
+    name: deploy production
+    needs: deploy-staging
+    permissions:
+      contents: read
+      packages: read
+    uses: ./.github/workflows/deploy-environment.yml
+    with:
+      environment: production
+      overlay: prod
+      namespace: matrimony-prod
+    secrets: inherit
