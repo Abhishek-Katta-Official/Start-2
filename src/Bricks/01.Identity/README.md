@@ -31,6 +31,16 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | GET | `/api/identity/{id}` | `FindAsync` |
 | POST | `/api/identity` | `CreateAsync` |
 | GET | `/api/identity/statistics` | `CalculateStatisticsAsync` |
+| POST | `/api/identity/users` (`MEMBER.RECORD.REGISTER`) | `UserAccountService.RegisterAsync` (walk-in member login) |
+
+### Walk-in registration (ID-24)
+
+`POST /api/identity/users` creates **member logins only** (`WalkInRegistrationRules`, checked before any lookup, so the error never reveals whether the phone number already has an account):
+
+- a `roleCode` other than empty or `MEMBER` (any case) returns 400 `identity.walk_in_role_not_allowed`;
+- a `tenantId` or `branchId` returns 400 `identity.walk_in_placement_not_allowed`. Placement comes from the staff scope in the Member brick (`POST /api/members`, `BureauAssisted`).
+
+Staff accounts are created by registering the login, then `POST /api/identity/users/{userId}/roles` (`ROLE.ASSIGN`, `AssignmentGuard`). `RoleCode`, `TenantId` and `BranchId` stay on `RegisterUserRequest` for one release so old clients get a clear error.
 
 ## MCP tools
 

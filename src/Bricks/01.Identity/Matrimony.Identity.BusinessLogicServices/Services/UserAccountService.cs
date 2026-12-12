@@ -2,6 +2,7 @@ using Matrimony.Identity.BusinessLogicServices.Helpers;
 using Matrimony.Identity.BusinessLogicServices.Interfaces;
 using Matrimony.Identity.BusinessLogicServices.Mappers;
 using Matrimony.Identity.Domain.Repositories;
+using Matrimony.Identity.Domain.Rules;
 using Matrimony.Identity.DTOs.Requests;
 using Matrimony.Identity.DTOs.Responses;
 
@@ -20,6 +21,7 @@ public sealed class UserAccountService(IUserAccountRepository repository, UserAc
 
     public async Task<RegisteredUserResponse> RegisterAsync(RegisterUserRequest request, CancellationToken cancellationToken)
     {
+        WalkInRegistrationRules.EnsureMemberOnly(request.RoleCode, request.TenantId, request.BranchId);
         var (user, isNewUser) = await registrar.FindOrRegisterByPhoneAsync(PhoneNumberNormalizer.Normalize(request.PhoneNumber), cancellationToken);
         user.ChangeDisplayName(isNewUser ? request.DisplayName : user.DisplayName);
         await unitOfWork.SaveChangesAsync(cancellationToken);
