@@ -14,6 +14,14 @@ public sealed class InterestConnectionRepository(InterestDbContext context) : II
     public Task<InterestConnection?> FindAsync(Guid id, CancellationToken cancellationToken) =>
         context.InterestConnections.FirstOrDefaultAsync(connection => connection.Id == id, cancellationToken);
 
+    public async Task<IReadOnlyList<Guid>> ListActiveCounterpartsAsync(Guid memberUserId, IReadOnlyCollection<Guid> otherMemberUserIds, CancellationToken cancellationToken) =>
+        await context.InterestConnections.AsNoTracking()
+            .Where(connection => connection.Status == InterestConnectionStatus.Active)
+            .Where(connection => (connection.MemberAUserId == memberUserId && otherMemberUserIds.Contains(connection.MemberBUserId)) || (connection.MemberBUserId == memberUserId && otherMemberUserIds.Contains(connection.MemberAUserId)))
+            .Select(connection => connection.MemberAUserId == memberUserId ? connection.MemberBUserId : connection.MemberAUserId)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+
     public Task<InterestConnection?> FindOpenBetweenAsync(Guid memberUserId, Guid otherMemberUserId, CancellationToken cancellationToken)
     {
         var (first, second) = InterestConnectionRules.Order(memberUserId, otherMemberUserId);

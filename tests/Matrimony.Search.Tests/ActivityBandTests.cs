@@ -73,4 +73,13 @@ public sealed class ActivityBandTests
         var document = Active(3, ActivityAudience.Members);
         Assert.Equal((false, true), (document.ApplyActivity(document.LastActiveOn, ActivityAudience.Members), document.ApplyActivity(document.LastActiveOn, ActivityAudience.Nobody)));
     }
+
+    [Theory]
+    [InlineData(true, ActivityAudience.Members, false, true)]
+    [InlineData(true, ActivityAudience.Connections, true, true)]
+    [InlineData(true, ActivityAudience.Connections, false, false)]
+    [InlineData(true, ActivityAudience.Nobody, true, false)]
+    [InlineData(false, ActivityAudience.Nobody, false, true)]
+    public void ShowsTheBandOnlyToTheAllowedAudience(bool isMemberContext, ActivityAudience audience, bool isConnected, bool expected) =>
+        Assert.Equal(expected, ActivityBandRules.IsShown(isMemberContext, audience, isConnected));
 }
