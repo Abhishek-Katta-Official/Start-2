@@ -297,3 +297,14 @@ Overall coverage: about 65% of the spec. Phases 1 and 2 (core search, preference
 | Guest preview. | SRCH-10 |
 | Performance and load tests; index the filter columns after measuring. | SRCH-32, SRCH-02 |
 | OpenSearch, only when volume requires it. | SRCH-07 |
+
+## Cycle 1 (2026-12-12)
+
+Stories from lifecycle step 3, cycle 1 ([cycle-1.md](../process/cycles/cycle-1.md)); details in `jira/plan/backlog/11-search.json`.
+
+| Gap | Status | Story |
+|-----|--------|-------|
+| Defect: the opposite-gender default is applied only in Preference mode (`PreferenceSearchFilters.Build` uses `context.MemberGender`), so Basic, Advanced and Combined member searches return same-gender profiles. It must apply in every member context and mode, without a member override (`search.gender_locked`). | Missing (defect) | SRCH-34 |
+| No activity signal: `CandidateSearchDocument` has no `LastActiveOn`, no `ACTIVITY_LAST_ACTIVE` field, no card band; must respect the last-seen audience. Needs `IMemberActivityReader` (Identity) and `IActivityVisibilityReader` (PrivacySafety), migration `Cycle1SearchOptions`. | Missing | SRCH-35 |
+| Search results include members already contacted, accepted or declined. Needs `IInterestHistoryReader` (Interest), an `excludeContacted` option and `SavedSearches.ExcludeContacted`. | Missing | SRCH-36 |
+| Inactive profiles ranked lower; Matching "Not interested" also hidden from search. | Missing (follow-up, not cycle 1) | — |

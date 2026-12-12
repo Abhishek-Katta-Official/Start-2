@@ -2047,3 +2047,17 @@ Your `01.Identity` brick now has:
 **Important:** This is the detailed requirements baseline, not yet a claim that the module is implemented or that every business decision is finalized.
 
 Once these decisions are confirmed, we can freeze `01.Identity` and move to `02.Member`, using the same level of detail and keeping the dependency between the two bricks explicit.
+
+## Project additions: cycle 1 (2026-12-12)
+
+Added by lifecycle step 3 for cycle 1 ([cycle-1.md](../process/cycles/cycle-1.md)). Stories are in `jira/plan/backlog/05-identity.json`.
+
+| Rule code | Rule | Story |
+|-----------|------|-------|
+| `identity.walk_in_member_only` | `POST /api/identity/users` creates Member logins only. A `roleCode` other than `MEMBER` (or empty) is refused with `identity.walk_in_role_not_allowed`. Staff accounts are created, then given a role through `POST /api/identity/users/{userId}/roles` (`ROLE.ASSIGN`, `AssignmentGuard`). | ID-24 |
+| `identity.walk_in_no_placement` | A `tenantId` or `branchId` on a walk-in is refused with `identity.walk_in_placement_not_allowed`; placement comes from the staff scope in the Member brick (`POST /api/members`, `BureauAssisted`). | ID-24 |
+| `identity.last_active_on_sign_in_and_refresh` | `UserAccount.LastActiveOn` changes on sign-in and on token refresh, at most once every 15 minutes. | ID-23 |
+| `identity.activity_members_only` | `IMemberActivityReader` exposes member accounts only, and timestamps only. | ID-23 |
+| `identity.display_names_only` | `IUserDisplayNameReader` returns display names only. | ID-25 |
+
+Why reject instead of honouring the role on walk-in registration: the endpoint is guarded by `MEMBER.RECORD.REGISTER`, which matchmakers and branch staff hold. Honouring `roleCode` would give them a second way to create staff, next to `ROLE.ASSIGN`, and that path would need its own copy of the scope and self-grant checks. Rejecting closes the escalation path and keeps one place where roles are granted.

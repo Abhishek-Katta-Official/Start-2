@@ -1,6 +1,6 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { architectureComponents, countStatuses, isBacklogSummary, readBacklog, readPhases, readPortals, slugify, taskLine } from './readBacklog.mjs';
+import { architectureComponents, countStatuses, isBacklogSummary, listSpecificationSections, readBacklog, readPhases, readPortals, slugify, taskLine } from './readBacklog.mjs';
 
 const outputFolder = join(import.meta.dirname, '..', '..', 'docs', 'backlog');
 const epics = readBacklog();
@@ -21,7 +21,7 @@ function renderStory(story) {
   return [
     `### ${checkbox(story.status)} ${story.id} ${story.title}`,
     '',
-    `**Status:** ${story.status} | **Priority:** ${story.priority} | **Points:** ${story.points} | **Area:** ${story.area}`,
+    `**Status:** ${story.status} | **Priority:** ${story.priority} | **Points:** ${story.points} | **Area:** ${story.area}${story.cycle ? ` | **Cycle:** ${story.cycle}` : ''}`,
     '',
     story.story,
     '',
@@ -33,6 +33,7 @@ function renderStory(story) {
     '',
     ...story.tasks.map((task) => `- ${taskLine(task)}`),
     '',
+    ...listSpecificationSections(story).flatMap((section) => [`**${section.heading}**`, '', ...section.bullets.map((item) => `- ${item}`), '']),
     ...(story.design ? ['**Design**', '', ...story.design.map((item) => `- ${item}`), ''] : []),
     ...(story.progress ? ['**Progress**', '', ...story.progress.map((item) => `- ${item}`), ''] : []),
   ].join('\n');

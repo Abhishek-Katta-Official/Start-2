@@ -213,3 +213,17 @@ restriction/appeal; PS-11 data request orchestration; PS-12 retention;
 PS-13 audit; PS-14 incidents; PS-15 member privacy centre; PS-16
 moderator console; PS-17 security tests.
 ```
+
+## Project additions: cycle 1 (2026-12-12)
+
+Added by lifecycle step 3 for cycle 1 ([cycle-1.md](../process/cycles/cycle-1.md)). Stories are in `jira/plan/backlog/13-privacy-safety.json`. PS-15 (member privacy centre) is split: part 1 (visibility, blocks, consents) is in cycle 1.
+
+| Rule code | Rule | Story |
+|-----------|------|-------|
+| `privacy_safety.member_owns_preferences` | Only the member changes their privacy preferences from the Public Portal. | PS-15 |
+| `privacy_safety.block_names_for_blocker` | The block list shows the blocked member's display name to the blocker only (`IUserDisplayNameReader`). | PS-15 |
+| `privacy_safety.labels` | Discoverability: PublicToEligible "Everyone eligible", MembersOnly "Signed-in members", MatchesOnly "Only my matches", Hidden "Hidden from search and matches". | PS-15 |
+| `privacy_safety.server_enforced` | The privacy centre is a view; every rule is enforced on the server. | PS-15 |
+| `privacy_safety.activity_follows_last_seen` | The "recently active" band follows `LastSeenVisibility`, shared through `IActivityVisibilityReader`. | PS-18 |
+| `privacy_safety.activity_default` | Without a stored preference the audience is Connections (owner decision R-18). | PS-18 |
+| `privacy_safety.event_ids_only` | `PrivacyPreferencesChanged` carries the subject id and version only. | PS-18 |

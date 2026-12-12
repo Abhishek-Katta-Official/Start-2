@@ -10,7 +10,9 @@
       { "text": "As a member, I want to sign in with a password or OTP so that I can use the platform on any device.", "priority": "P0" },
       { "text": "As a member, I want to reset my password through OTP so that I can recover my account.", "priority": "P1" },
       { "text": "As a member, I want to see and sign out of my active devices so that my account stays secure.", "priority": "P2" },
-      { "text": "As a super admin, I want to assign roles and permissions so that staff only reach the features their role allows.", "priority": "P1" }
+      { "text": "As a super admin, I want to assign roles and permissions so that staff only reach the features their role allows.", "priority": "P1" },
+      { "text": "As a bureau administrator, I want walk-in registration to create member logins only and to refuse staff roles and placement it would ignore (ID-24).", "priority": "P0" },
+      { "text": "As the platform, I want each account's last activity shared with other bricks through IMemberActivityReader so that search can show recently active members (ID-23).", "priority": "P1" }
     ],
     "acceptance": [
       { "story": "US-01-01 Register with mobile number", "scenarios": [
@@ -20,6 +22,9 @@
       ] },
       { "story": "US-01-02 Sign in", "scenarios": [
         ["a user enters wrong credentials 5 times", "they try again", "the account is locked for 15 minutes and the attempt is logged"]
+      ] },
+      { "story": "ID-24 Walk-in registration", "scenarios": [
+        ["a matchmaker posts /api/identity/users with roleCode PLATFORM_ADMIN", "it is validated", "identity.walk_in_role_not_allowed is returned and no account is created"]
       ] }
     ],
     "functional": [
@@ -37,7 +42,9 @@
       "User is separate from Member, Matchmaker and Admin records; a user can hold several of these roles.",
       "Staff roles always carry a tenant and, where relevant, a branch.",
       "Authorization never relies on role-name checks in code; use permissions and policies.",
-      "Passwords are hashed (ASP.NET Core Identity defaults); OTPs are rate-limited."
+      "Passwords are hashed (ASP.NET Core Identity defaults); OTPs are rate-limited.",
+      "POST /api/identity/users creates Member logins only; a non-member roleCode returns identity.walk_in_role_not_allowed and tenantId/branchId return identity.walk_in_placement_not_allowed (ID-24).",
+      "LastActiveOn changes on sign-in and on refresh, at most once per 15 minutes; only member accounts are exposed through IMemberActivityReader (ID-23)."
     ],
     "aggregate": "User",
     "entities": [["User", "identity.users"], ["UserCredential", "identity.user_credentials"], ["UserContact", "identity.user_contacts"], ["UserSession", "identity.user_sessions"], ["RefreshToken", "identity.refresh_tokens"], ["Role, Permission", "identity.roles, identity.permissions"], ["UserRole, RolePermission, UserPermission", "identity.user_roles, identity.role_permissions, identity.user_permissions"], ["LoginAttempt", "identity.login_attempts"], ["MfaConfiguration", "identity.mfa_configurations"], ["VerificationCode", "identity.verification_codes"]],
@@ -117,7 +124,8 @@
       { "text": "As a member, I want to upload photos and set each photo's visibility so that I control who sees them.", "priority": "P0" },
       { "text": "As a member, I want to see my completion percentage and missing sections so that I know what to finish.", "priority": "P1" },
       { "text": "As a bureau admin, I want to review, approve, reject or suspend profiles so that only genuine profiles are published.", "priority": "P0" },
-      { "text": "As a matchmaker, I want possible duplicate profiles flagged before I create one so that the database stays clean.", "priority": "P1" }
+      { "text": "As a matchmaker, I want possible duplicate profiles flagged before I create one so that the database stays clean.", "priority": "P1" },
+      { "text": "As a member, I want photos set to Matches shown to the members I am connected with, and On request photos shown to members whose request I approved (PRF-40, PRF-41).", "priority": "P0" }
     ],
     "acceptance": [
       { "story": "US-03-01 Wizard and drafts", "scenarios": [
@@ -127,6 +135,10 @@
       { "story": "US-03-04 Approval", "scenarios": [
         ["a profile has no approved photo", "an admin tries to publish it", "publishing is refused (BR-03-02)"],
         ["an admin rejects a profile with a reason", "the member opens it", "they see the reason and can edit and resubmit"]
+      ] },
+      { "story": "PRF-41 Photo requests", "scenarios": [
+        ["an owner approves a photo request", "the requester opens the profile", "the On request photos are shown to that requester only"],
+        ["the owner revokes the request", "the requester opens the profile again", "the On request photos are hidden again"]
       ] }
     ],
     "functional": [
@@ -159,7 +171,8 @@
       "BR-008: Only approved profiles appear in search and matching.",
       "BR-009: Draft profiles never appear in public search.",
       "BR-010: A suspended profile disappears from matching immediately.",
-      "The full address is never shown to other members; only city and state."
+      "The full address is never shown to other members; only city and state.",
+      "A Matches photo is visible only to connected members; an OnRequest photo only to members with an approved PhotoAccessRequest; Private photos never (PRF-40, PRF-41)."
     ],
     "aggregate": "Profile",
     "entities": [["MemberProfile", "profile.member_profiles"], ["PersonalDetails, PhysicalDetails", "profile.member_personal_details, profile.member_physical_details"], ["Family, FamilyMember", "profile.member_families, profile.member_family_members"], ["Education, Certification", "profile.member_educations, profile.member_certifications"], ["Employment, ProfessionalDetails", "profile.member_employments, profile.member_professional_details"], ["Lifestyle, ProfileInterest", "profile.member_lifestyle_details, profile.member_interests"], ["Horoscope", "profile.member_horoscopes"], ["Photo, ProfileDocument", "profile.member_photos, profile.member_documents"], ["ProfileAuditEntry", "profile.profile_audit_history"]],
@@ -203,7 +216,10 @@
       { "text": "As a member, I want blocked people, hidden and suspended members never to appear so that I feel safe.", "priority": "P0" },
       { "text": "As a member, I want to save a search and get alerts for new results so that I don't repeat it.", "priority": "P1" },
       { "text": "As a matchmaker, I want to search for an assisted member and across my bureau so that I can shortlist candidates for families.", "priority": "P1" },
-      { "text": "As an administrator, I want to rename, hide, disable and narrow filters per bureau and branch so that each bureau searches its own way.", "priority": "P1" }
+      { "text": "As an administrator, I want to rename, hide, disable and narrow filters per bureau and branch so that each bureau searches its own way.", "priority": "P1" },
+      { "text": "As a member, I want every search mode to show only the opposite gender by default, without an override (SRCH-34).", "priority": "P0" },
+      { "text": "As a member, I want a recently active filter and an \"Active this week\" signal that respects last-seen privacy (SRCH-35).", "priority": "P1" },
+      { "text": "As a member, I want profiles I already contacted, accepted or declined hidden from search, with a toggle (SRCH-36).", "priority": "P1" }
     ],
     "acceptance": [
       { "story": "SR-001 Filtered search", "scenarios": [
@@ -220,6 +236,10 @@
       ] },
       { "story": "SR-030 Configuration", "scenarios": [
         ["a branch switches on a filter its bureau turned off", "it saves", "search.configuration_rejected is returned"]
+      ] },
+      { "story": "SRCH-34 Gender default", "scenarios": [
+        ["a Male member runs a Basic search without a gender filter", "results load", "only Female candidates are returned"],
+        ["a member sends a gender filter that differs from the default", "the search is validated", "search.gender_locked is returned"]
       ] }
     ],
     "functional": [
@@ -236,7 +256,10 @@
       "Results exclude the searching member, blocks in both directions, unpublished profiles and inactive, suspended, closing, closed or merged members; status is re-checked when results are returned.",
       "Members search only discoverable candidates; staff search inside their staff scope and may use staff-only filters.",
       "Sensitive filters (religion, community, caste, income) never offer suggestion lists; caste, income and horoscope are off until the platform enables them.",
-      "Cards never carry contact details."
+      "Cards never carry contact details.",
+      "Every member-context search adds GENDER = opposite of the member's published gender; members and matchmakers-for-member cannot change it (search.gender_locked); staff tenant searches have no default (SRCH-34).",
+      "The activity filter only matches candidates whose last-seen audience is Everyone or Members; cards carry a band, never a timestamp (SRCH-35).",
+      "Member searches exclude counterparts of open, accepted and declined interests by default (SRCH-36)."
     ],
     "aggregate": "SavedSearch",
     "entities": [["CandidateSearchDocument", "search.CandidateSearchDocuments"], ["SavedSearch", "search.SavedSearches"], ["SearchExecution", "search.SearchExecutions"], ["SearchFieldSetting", "search.SearchFieldSettings"], ["SearchConfigurationRevision", "search.SearchConfigurationRevisions"]],
@@ -291,17 +314,22 @@
     "stories": [
       { "text": "As a member, I want to send an interest with a short message so that the other person knows I'm interested.", "priority": "P0" },
       { "text": "As a member, I want to accept or reject interests so that I control who can contact me.", "priority": "P0" },
-      { "text": "As a member, I want unanswered interests to expire so that my inbox stays clean.", "priority": "P2" }
+      { "text": "As a member, I want unanswered interests to expire so that my inbox stays clean.", "priority": "P2" },
+      { "text": "As a member, I want to decline with a polite reason and as a sender get a kind message (INT-40).", "priority": "P1" },
+      { "text": "As a member, I want to be nudged to answer overdue interests before sending more (INT-42).", "priority": "P1" }
     ],
     "acceptance": [
       { "story": "US-07-01 Send interest", "scenarios": [
         ["a member already has an active interest to the same person", "they send another", "it is refused as a duplicate"],
         ["the receiver has blocked the sender", "the sender sends an interest", "it is refused without revealing the block"],
         ["a Basic member reached the daily limit", "they send another", "they are asked to upgrade"]
+      ] },
+      { "story": "INT-42 Reply nudge", "scenarios": [
+        ["a member has more overdue received interests than the threshold", "they send a new interest", "interest.reply_pending is returned"]
       ] }
     ],
     "functional": ["Send with optional message.", "Accept, reject, withdraw.", "Expire pending interests after a configurable number of days.", "Daily limit per plan.", "Accepted interest creates a connection and enables chat."],
-    "rules": ["No interest to self.", "No duplicate active interest: UNIQUE(SenderMemberId, ReceiverMemberId, Active).", "No interest to or from a blocked member.", "Respect privacy rules that prohibit contact."],
+    "rules": ["No interest to self.", "No duplicate active interest: UNIQUE(SenderMemberId, ReceiverMemberId, Active).", "No interest to or from a blocked member.", "Respect privacy rules that prohibit contact.", "Decline reasons are a fixed list (NOT_MY_PREFERENCE, LOCATION, FAMILY_DECISION, ALREADY_IN_TALKS, OTHER); the sender only sees a generic kind message (INT-40).", "Sending is refused with interest.reply_pending when overdue received interests reach the policy threshold; staff sources bypass and are audited (INT-42)."],
     "aggregate": "Interest",
     "entities": [["Interest", "engagement.interests"]],
     "states": "Sent -> Accepted -> Connected\nSent -> Rejected | Withdrawn | Expired",
@@ -560,13 +588,17 @@
     "stories": [
       { "text": "As a member, I want to choose who sees my photos, contact details, income and horoscope.", "priority": "P0" },
       { "text": "As a member, I want to block someone so that they can never contact me.", "priority": "P0" },
-      { "text": "As a moderator, I want to review reports and warn, suspend or ban members.", "priority": "P1" }
+      { "text": "As a moderator, I want to review reports and warn, suspend or ban members.", "priority": "P1" },
+      { "text": "As a member, I want a privacy centre for discoverability, photo, contact, online and last-seen audiences, my blocks and my consents (PS-15).", "priority": "P0" }
     ],
     "acceptance": [
-      { "story": "Visibility", "scenarios": [["a member set photos to Accepted Connections", "a non-connected member views the profile", "photos are blurred"], ["a member blocks another", "either searches, matches or chats", "they no longer see each other anywhere"]] }
+      { "story": "Visibility", "scenarios": [["a member set photos to Accepted Connections", "a non-connected member views the profile", "photos are blurred"], ["a member blocks another", "either searches, matches or chats", "they no longer see each other anywhere"]] },
+      { "story": "PS-15 Privacy centre", "scenarios": [
+        ["a member sets discoverability to Hidden in the privacy centre", "another member searches", "the hidden member is not returned"]
+      ] }
     ],
     "functional": ["Field and photo visibility levels: Public, Registered Members, Verified Members, Shortlisted Members, Accepted Connections, Matchmaker Only, Private.", "Contact unlock (plan feature + accepted interest).", "Block and unblock.", "Report profile or message with category; moderation cases with actions.", "Consent capture and withdrawal (DPDP).", "Data erasure / anonymization requests."],
-    "rules": ["Blocking is mutual and immediate across Search, Matching, Interest and Chat.", "Privacy is enforced on the server, never only in the UI.", "Soft delete is not legal erasure."],
+    "rules": ["Blocking is mutual and immediate across Search, Matching, Interest and Chat.", "Privacy is enforced on the server, never only in the UI.", "Soft delete is not legal erasure.", "The activity band other members see follows LastSeenVisibility, shared through IActivityVisibilityReader; preference changes publish PrivacyPreferencesChanged (PS-18)."],
     "aggregate": "PrivacySettings",
     "entities": [["PrivacySetting", "privacy.member_privacy_settings"], ["Consent", "privacy.consents"], ["Block", "privacy.blocks"], ["Report", "privacy.reports"], ["ModerationCase", "privacy.moderation_cases"], ["ContactUnlock", "privacy.contact_unlocks"], ["VisibilityRule", "privacy.visibility_rules"]],
     "events": { "publishes": ["MemberBlocked", "MemberReported", "MemberSuspended"], "consumes": ["InterestAccepted", "SubscriptionActivated"] },

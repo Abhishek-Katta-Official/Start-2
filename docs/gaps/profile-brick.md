@@ -137,3 +137,14 @@ Paths below are relative to `src/Bricks/03.Profile/` unless they start with `app
 | P2-7 | Frontend: drag-and-drop photo order, a document rejection reason in `ProfileDocumentsPanel`, an unsaved-change warning in Public sections | 5.4, 5.5 | PRF-21 |
 | P2-8 | MCP write tools (section save, submit, review) | CLAUDE.md brick layout | — |
 | P2-9 | Load tests against the P95 targets | 9.2 | PRF-38 |
+
+## Cycle 1 (2026-12-12)
+
+Stories from lifecycle step 3, cycle 1 ([cycle-1.md](../process/cycles/cycle-1.md)); details in `jira/plan/backlog/07-profile.json`.
+
+| Gap | Status | Story |
+|-----|--------|-------|
+| Photos set to `Matches` are never shown to anyone except the owner, delegates and staff: `ProfilePhotoFilter.IsVisibleToMembers` passes only `Public` and `Registered`. Connected members must see them. | Missing (defect) | PRF-40 |
+| No photo request flow: `OnRequest` photos can never be revealed. Needs `PhotoAccessRequest`, migration `AddPhotoAccessRequests`, routes under `/api/profiles/{profileId}/photo-requests` and `/api/profiles/me|members/{memberUserId}/photo-requests`, events and a `MemberBlocked` subscriber. | Missing | PRF-41 |
+| `ProfileViewCard` has no photo state ("visible after you connect", Request photo) and there is no photo requests inbox. | Missing | PRF-42 |
+| PrivacySafety `PhotoVisibility` is not applied inside Profile; only per-photo `MediaVisibility` applies. | Missing (follow-up, not cycle 1) | — |

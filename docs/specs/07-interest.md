@@ -1340,3 +1340,20 @@ One important refinement: **Shortlist must remain independent of Interest.** A m
 **My recommendation:** Build Interest as a state-machine-driven workflow with a separate mutual-connection entity. This will prevent complicated lifecycle bugs when you introduce parents, guardians, matchmakers, multiple branches and assisted matchmaking.
 
 Next, we can define **08. Shortlist** with the same level of implementation detail.
+
+## Project additions: cycle 1 (2026-12-12)
+
+Added by lifecycle step 3 for cycle 1 ([cycle-1.md](../process/cycles/cycle-1.md)). Stories are in `jira/plan/backlog/12-interest.json`.
+
+| Rule code | Rule | Story |
+|-----------|------|-------|
+| `interest.decline_reasons` | Decline reason codes: `NOT_MY_PREFERENCE`, `LOCATION`, `FAMILY_DECISION`, `ALREADY_IN_TALKS`, `OTHER`; anything else returns `interest.invalid_reason`. | INT-40 |
+| `interest.decline_reason_private` | The sender sees only a fixed kind message, never the reason or the decline text. | INT-40 |
+| `interest.decline_reason_reporting` | Reasons may be counted in aggregate only. | INT-40 |
+| `interest.actions_from_server` | Member cards render buttons only from `availableActions`. | INT-41 |
+| `interest.reply_nudge` | Sending returns `interest.reply_pending` when the sender has at least `ReplyNudgeThreshold` received requests awaiting their response for more than `ReplyNudgeAfterDays`; 0 turns it off. | INT-42 |
+| `interest.reply_nudge_narrowing` | Tenant and branch policies may only tighten the two fields (`interest.policy_too_loose`). | INT-42 |
+| `interest.reply_nudge_staff_bypass` | Matchmaker and admin sources bypass the nudge and are audited; family delegates do not. | INT-42 |
+| `interest.reply_nudge_defaults` | Platform defaults: threshold 10, after 3 days (owner decision R-20). | INT-42 |
+| `interest.history_contacted_statuses` | `IInterestHistoryReader` returns counterparts of open, accepted and declined requests in either direction. | INT-43 |
+| `interest.history_ids_only` | The reader returns ids only. | INT-43 |

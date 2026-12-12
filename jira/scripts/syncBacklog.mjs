@@ -1,7 +1,7 @@
 import { countRequests } from './atlassianClient.mjs';
 import { createDocument } from './createDocument.mjs';
 import { announceMode, createIssue, isApplyMode, projectKey, recordUpdate, searchIssues, transitionIssue, updateIssue } from './jiraOperations.mjs';
-import { backlogSummary, listSubtasks, readBacklog, taskLine } from './readBacklog.mjs';
+import { backlogSummary, listSpecificationSections, listSubtasks, readBacklog, taskLine } from './readBacklog.mjs';
 
 function describeStory(epic, story) {
   return createDocument([
@@ -12,6 +12,7 @@ function describeStory(epic, story) {
     { bullets: story.tasks.map(taskLine) },
     ...(story.design ? [{ heading: 'Design' }, { bullets: story.design }] : []),
     ...(story.progress ? [{ heading: 'Progress' }, { bullets: story.progress }] : []),
+    ...listSpecificationSections(story).flatMap((section) => [{ heading: section.heading }, { bullets: section.bullets }]),
     { heading: 'Details' },
     {
       bullets: [

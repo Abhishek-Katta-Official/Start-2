@@ -1546,3 +1546,29 @@ Before implementation, these are the main decisions worth locking down. I recomm
 **One important architectural recommendation:** Search should be a query-oriented brick, not another owner of member biodata. Its central responsibility is to turn authorized, validated search criteria into an efficient candidate list. Keep that boundary strict and the module will remain maintainable as the platform expands.
 
 Next, I can prepare the **05.Search Jira stories individually with detailed descriptions, technical tasks, API contracts and acceptance criteria**, following the same structure you can use directly in your `SCRUM` project.
+
+## Project additions: cycle 1 (2026-12-12)
+
+Added by lifecycle step 3 for cycle 1 ([cycle-1.md](../process/cycles/cycle-1.md)). Stories are in `jira/plan/backlog/11-search.json`.
+
+Gender (section 2.2 lists Gender as a basic single-select filter). Project decision: in every search with a member context, the system sets the gender filter, and members cannot change it.
+
+| Rule code | Rule | Story |
+|-----------|------|-------|
+| `search.gender_default_all_modes` | Member, Delegate, Matchmaker and System contexts get `GENDER = opposite of the member's published gender` in every mode, including saved-search alerts. | SRCH-34 |
+| `search.gender_no_member_override` | A manual GENDER filter that differs is refused with `search.gender_locked`; the same value is accepted. Owner decision R-17 may allow an override later. | SRCH-34 |
+| `search.gender_matchmaker_follows_member` | A matchmaker or system search for a member uses that member's gender. | SRCH-34 |
+| `search.gender_staff_free` | Staff tenant searches (no member context) have no gender default. | SRCH-34 |
+| `search.gender_required` | A member context without a Male or Female published gender is refused with `search.gender_required`. | SRCH-34 |
+| `search.gender_filter_hidden_for_members` | The filters endpoint marks GENDER as locked for member contexts. | SRCH-34 |
+| `search.activity_filter` | `ACTIVITY_LAST_ACTIVE`: active within 7, 30 or 90 days. | SRCH-35 |
+| `search.activity_privacy` | For member contexts only Everyone or Members last-seen audiences count; other audiences are unknown and never match. | SRCH-35 |
+| `search.activity_band_only` | Cards carry `activityBand` (ActiveThisWeek, ActiveThisMonth), never a timestamp; the Connections audience shows the band only to connected viewers. | SRCH-35 |
+| `search.activity_refresh` | `LastActiveOn` and `ActivityAudience` in the projection are refreshed hourly, on `PrivacyPreferencesChanged` and nightly. | SRCH-35 |
+| `search.activity_staff` | Staff tenant searches ignore the audience for the filter. | SRCH-35 |
+| `search.exclude_contacted_default` | `excludeContacted` defaults to on for Member and Delegate contexts and off for Matchmaker contexts. | SRCH-36 |
+| `search.exclude_contacted_statuses` | Contacted means open, accepted or declined interests in either direction, from `IInterestHistoryReader`. | SRCH-36 |
+| `search.exclude_contacted_in_query` | Excluded ids are applied before paging. | SRCH-36 |
+| `search.exclude_contacted_saved` | Saved searches store the option. | SRCH-36 |
+
+New error codes: `search.gender_locked` (400), `search.gender_required` (400).

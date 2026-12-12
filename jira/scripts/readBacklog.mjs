@@ -74,3 +74,35 @@ export function countStatuses(epic) {
     done: existingDone + backlogDone,
   };
 }
+
+const describeContract = (contract) => `${contract.name} (${contract.file}): implemented by ${contract.implementedBy}; used by ${contract.usedBy}; change: ${contract.change}`;
+
+export const layerHeadings = [
+  ['ux', '1. UX'],
+  ['ui', '2. UI'],
+  ['frontend', '3. Frontend'],
+  ['backend', '4. Backend'],
+  ['database', '5. Database'],
+  ['docker', '6. Docker image'],
+  ['deployment', '7. Deployment'],
+  ['publish', '8. Publish'],
+  ['traffic', '9. Traffic controller'],
+  ['resources', '10. Resource controller'],
+];
+
+export function listSpecificationSections(story) {
+  const sections = [
+    ...layerHeadings.map(([key, heading]) => [heading, story.layers?.[key] ?? []]),
+    ['Business rules', (story.rules ?? []).map((rule) => `\`${rule.code}\`: ${rule.text}`)],
+    ['Permissions and scope', story.permissions ?? []],
+    ['Privacy and safety', story.privacy ?? []],
+    ['Events', story.events ?? []],
+    ['API error codes', story.errors ?? []],
+    ['SharedKernel contracts', (story.contracts ?? []).map(describeContract)],
+    ['Migrations', story.migrations ?? []],
+    ['Unit tests', story.tests?.unit ?? []],
+    ['API tests', story.tests?.api ?? []],
+    ['Playwright end-to-end tests', story.tests?.e2e ?? []],
+  ];
+  return sections.filter(([, bullets]) => bullets.length > 0).map(([heading, bullets]) => ({ heading, bullets }));
+}

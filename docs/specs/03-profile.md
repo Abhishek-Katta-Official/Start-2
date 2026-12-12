@@ -1503,3 +1503,33 @@ Submit architecture decisions
 **My strongest recommendation:** finalize the entity ownership, privacy model and property-configuration rules before building the Profile forms. Those decisions affect nearly every later brick—especially Preferences, Search, Matching, Verification and Privacy & Safety.
 
 The next brick after Profile is `04.Preferences`, which should own the member's desired partner criteria rather than mixing those criteria into their own Profile.
+
+## Project additions: cycle 1 (2026-12-12)
+
+Added by lifecycle step 3 for cycle 1 ([cycle-1.md](../process/cycles/cycle-1.md)). Stories are in `jira/plan/backlog/07-profile.json`.
+
+Photo visibility by relationship (`MediaVisibility`):
+
+| Visibility | Stranger (allowed to view the profile) | Connected (active Interest connection) | Approved photo request | Owner, delegate, staff in scope |
+|------------|------|------|------|------|
+| Public, Registered | yes | yes | yes | yes |
+| Matches | no | yes | no | yes |
+| OnRequest | no | no | yes | yes |
+| Private | no | no | no | yes |
+
+| Rule code | Rule | Story |
+|-----------|------|-------|
+| `profile.photo_matches_connected` | Matches photos are shown only while `IInterestConnectionReader.AreConnectedAsync` is true and `profile.view` is allowed. | PRF-40 |
+| `profile.photo_same_rule_everywhere` | The view, the photo list and `/content` use one rule (`ProfilePhotoVisibilityRules`). | PRF-40 |
+| `profile.photo_private_never_shared` | Private photos are never shown to other members. | PRF-40 |
+| `profile.photo_approved_only` | Only approved photos of a discoverable profile are revealed. | PRF-40 |
+| `profile.photo_request_one_open` | One Pending or Approved `PhotoAccessRequest` per requester and owner; a repeat returns it. | PRF-41 |
+| `profile.photo_request_states` | Pending → Approved, Declined or Withdrawn; Approved → Revoked. | PRF-41 |
+| `profile.photo_request_decider` | Owner, delegate (Profile access) or staff with `PROFILE.MEDIA.MODERATE` in scope decide; the requester may only withdraw. | PRF-41 |
+| `profile.photo_request_reveals_on_request_only` | An approved request reveals OnRequest photos only, to that requester only. | PRF-41 |
+| `profile.photo_request_cooldown` | 30 days after Declined or Revoked before the same requester asks again. | PRF-41 |
+| `profile.photo_request_daily_limit` | 10 requests per requester per UTC day. | PRF-41 |
+| `profile.photo_request_privacy_first` | `profile.view` must be allowed; `MemberBlocked` revokes open requests in both directions. | PRF-41 |
+| `profile.photo_state_from_server` | The UI shows the server's `photoAccess` state only. | PRF-42 |
+
+Error codes: `profile.photo_request_unavailable` (404), `profile.photo_request_not_found` (404), `profile.photo_request_cooldown` (409), `profile.photo_request_limit` (429), `profile.photo_request_invalid_transition` (409).

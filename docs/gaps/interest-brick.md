@@ -141,3 +141,14 @@ Overall estimate: about 75% of the backend and about 30% of the frontend. Weight
 | Done | INT-001, 002, 003, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 019, 020, 021, 022, 023, 026, 031, 032, 034, 037 |
 | Partial | INT-004, 018, 024, 025, 027, 028, 029, 030, 033, 035, 039, 040 |
 | Missing | INT-036, 038 |
+
+## Cycle 1 (2026-12-12)
+
+Stories from lifecycle step 3, cycle 1 ([cycle-1.md](../process/cycles/cycle-1.md)); details in `jira/plan/backlog/12-interest.json`.
+
+| Gap | Status | Story |
+|-----|--------|-------|
+| Decline sends no reason; no fixed reason list; the sender can see the receiver's decline wording if any. | Partial | INT-40 |
+| Member `InterestCard` ignores `availableActions` (part of P0 "Member-facing UI"). | Missing | INT-41 |
+| No reply nudge: unanswered received interests do not limit sending; no "waiting for your reply" banner. Needs `ReplyNudgeThreshold`/`ReplyNudgeAfterDays` in `InterestPolicySettings` and migration `AddReplyNudgePolicy`. | Missing | INT-42 |
+| No contract for other bricks to learn whom a member already contacted. Needs `IInterestHistoryReader`. | Missing | INT-43 |

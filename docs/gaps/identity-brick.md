@@ -275,3 +275,14 @@ Only unit tests are committed (12 in `tests/Matrimony.Identity.Tests`). "Unit" m
 - Refresh rotation was "not atomic"; rowversion already prevents a double rotation, but the loser gets a 500 (P0-8).
 - The unit test count is 12, not 13, and the "40 scenario checks" are not in the repository.
 - `GET /api/identity/statistics` is anonymous (not listed before).
+
+## Cycle 1 (2026-12-12)
+
+Stories from lifecycle step 3, cycle 1 ([cycle-1.md](../process/cycles/cycle-1.md)); details in `jira/plan/backlog/05-identity.json`.
+
+| Gap | Status | Story |
+|-----|--------|-------|
+| Defect: `POST /api/identity/users` (`UserAdministrationController.RegisterAsync` → `UserAccountService.RegisterAsync`) accepts `RoleCode`, `TenantId` and `BranchId` and ignores them, so a walk-in is always a Member while the caller may think otherwise. Decision: reject non-member roles (`identity.walk_in_role_not_allowed`) and placement (`identity.walk_in_placement_not_allowed`). | Missing (defect) | ID-24 |
+| `LastSignInOn` changes only on a fresh sign-in, not on refresh; no `LastActiveOn` and no `IMemberActivityReader`. Migration `AddUserLastActiveOn`. | Missing | ID-23 |
+| No contract for display names (`IUserDisplayNameReader`), needed by the privacy centre block list. | Missing | ID-25 |
+| `AssignmentGuard` checks self-grant and platform scope, but not that a tenant or branch admin assigns roles only inside their own tenant or branch (related to P0-1/P0-2). Found while analysing CY1-7. | Missing (follow-up, not cycle 1) | — |

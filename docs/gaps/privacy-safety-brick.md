@@ -107,3 +107,14 @@ Last reviewed: 2026-12-06. Overall coverage: about 62 % (backend of PS-01, PS-02
 | Chat | Decider for `chat.send` and attachment download. |
 | Notification | Subscribe to consent withdrawal; never notify the blocked or reported party. |
 | Reporting | Small-cohort safeguards on safety reports. |
+
+## Cycle 1 (2026-12-12)
+
+Stories from lifecycle step 3, cycle 1 ([cycle-1.md](../process/cycles/cycle-1.md)); details in `jira/plan/backlog/13-privacy-safety.json`.
+
+| Gap | Status | Story |
+|-----|--------|-------|
+| Member privacy centre, part 1: `privacySafetyApi`/`privacySafetyKeys`, Public Portal `/privacy` (visibility audiences, blocked list with unblock, consents with withdraw), Profile link. Block list needs display names (`IUserDisplayNameReader`, Identity). | Missing | PS-15 (part 1) |
+| Member privacy centre, part 2: report and block on cards, my restrictions and appeal, data requests. | Missing | PS-15 (part 2, not cycle 1) |
+| No contract exposing the last-seen audience to Search and no event when privacy preferences change. Needs `IActivityVisibilityReader`, `ActivityAudience`, `PrivacyPreferencesChanged`. | Missing | PS-18 |
+| Snooze (hide for a set number of days) needs a `HiddenUntil` field and an expiry job. | Missing (follow-up) | — |
