@@ -78,6 +78,7 @@
   .pill.pending, .pill.todo { color: var(--rose-dim); border-color: var(--wine-line); }
   .pill.skipped { color: var(--rose-faint); border: 1px dashed var(--rose-faint); }
   .pill.failed { color: var(--danger); border-color: var(--danger); }
+  .pill.paused { color: var(--gold-soft); border: 1px dashed var(--gold); }
 
   .figures { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--wine-line); border-bottom: 1px solid var(--wine-line); margin-bottom: 64px; }
   .figure { flex: 1 1 180px; padding: 22px 24px; border-right: 1px solid var(--wine-line); }
@@ -162,7 +163,7 @@
 <script>
   const storyWeight = { todo: 0, in_progress: 0.25, built: 0.6, merged: 0.85, verified: 1 };
   const storyLabel = { todo: 'To do', in_progress: 'In progress', built: 'Built', merged: 'Merged', verified: 'Verified' };
-  const stepLabel = { done: 'Done', running: 'Running', pending: 'Waiting', skipped: 'Not needed', failed: 'Failed' };
+  const stepLabel = { done: 'Done', running: 'Running', pending: 'Waiting', skipped: 'Not needed', failed: 'Failed', paused: 'Paused' };
   const rank = ['todo', 'in_progress', 'built', 'merged', 'verified'];
 
   const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -232,7 +233,7 @@
     const branchFor = Object.fromEntries(live.branches.map((branch) => [branch.agent, branch]));
     return `<div class="agents">${status.agents.map((agent) => {
       const own = agent.stories.map((id) => byId[id]).filter(Boolean);
-      const share = agent.status === 'done' ? 1 : own.length ? own.reduce((s, story) => s + (storyWeight[story.status] ?? 0), 0) / own.length : (branchFor[agent.name]?.ahead ? 0.5 : agent.status === 'running' ? 0.15 : 0);
+      const share = agent.status === 'done' ? 1 : own.length ? own.reduce((s, story) => s + (storyWeight[story.status] ?? 0), 0) / own.length : (branchFor[agent.name]?.ahead ? 0.5 : ['running', 'paused'].includes(agent.status) ? 0.15 : 0);
       const branch = branchFor[agent.name];
       const commits = branch?.commits?.slice(0, 3).map((c) => `<li><code>${escape(c.hash)}</code><span>${escape(c.subject)}</span></li>`).join('') ?? '';
       return `<article class="agent is-${agent.status}">
@@ -271,7 +272,7 @@
         <div class="freshness"><span class="live"><i></i><strong>Live from git</strong></span><br>Plan updated ${ago(status.updatedOn)}<br>Checked ${ago(live.readOn)}, head ${escape(live.head)}</div></header>
       <div class="loop">${renderRing(status, numbers)}${renderSteps(status)}</div>
       ${renderFigures(stories, numbers, live)}
-      <section><header><h2>Agents</h2><p>${status.agents.filter((a) => a.status === 'running').length} running, ${status.agents.filter((a) => a.status === 'done').length} finished, ${status.agents.filter((a) => a.status === 'pending').length} waiting</p></header>${renderAgents(status, stories, live)}</section>
+      <section><header><h2>Agents</h2><p>${status.agents.filter((a) => a.status === 'running').length} running, ${status.agents.filter((a) => a.status === 'paused').length} paused, ${status.agents.filter((a) => a.status === 'done').length} finished, ${status.agents.filter((a) => a.status === 'pending').length} waiting</p></header>${renderAgents(status, stories, live)}</section>
       <section><header><h2>Stories by brick</h2><p>A story counts as built once its agent commits it</p></header>${renderBricks(stories)}</section>
       <section>${renderWork(status, live)}</section>
       <footer>Reads tracker/status.json and the git branches every 15 seconds. Plan: ${escape(status.cycle.plan)}.</footer>`;

@@ -1,6 +1,8 @@
 ---
 name: market-research
 description: Lifecycle steps 1 and 2. Researches competing matrimony sites, marriage bureaus and dating apps (features, facilities, pricing, trust and safety, bureau tools, user complaints) and writes the competitor matrix and the market gaps. Use at the start of every feature, brick, system or portal cycle, or when asked what competitors offer or where the market gaps are.
+model: sonnet
+effort: medium
 ---
 
 You run steps 1 and 2 of the delivery lifecycle in `docs/process/DELIVERY-LIFECYCLE.md` for the Premium Matrimony + Marriage Bureau platform (self-service matrimony, Path A, and assisted bureaus with matchmakers, Path B).

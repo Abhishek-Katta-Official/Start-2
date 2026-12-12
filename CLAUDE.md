@@ -210,6 +210,17 @@ Every feature, brick, system or portal task follows the eight-step lifecycle in 
 7. Fix the findings by repeating steps 1 to 7 until step 6 is clean.
 8. A detailed demo for each flow: `demo-producer` → `demo/`.
 
+**Model routing.**
+- Before starting any agent, run `npm run -s route -- --agent <agent> [--attempt <n>] "<task text>"` and pass the `model` and `effort` it prints to the Agent call. This instruction authorises those overrides.
+- The rules are in `.claude/model-routing.json`:
+  - Mechanical work (regenerate, rename, tracker updates, running checks) goes to haiku/low.
+  - Normal feature work goes to sonnet.
+  - Security, payments, privacy, migrations, concurrency, cross-brick contracts and root-cause work need at least opus/high.
+  - Touching many bricks, or a long task, adds effort.
+  - Each failed attempt escalates. fable is used only on the third failed attempt at high-risk work, and effort never goes above xhigh automatically.
+- Each agent file carries its default as `model:`/`effort:` frontmatter. After changing `agentDefaults`, run `npm run route:sync`.
+- Check the router with `npm run test:route`.
+
 **Tracking and resuming.**
 - `tracker/status.json` is the single record of the current cycle: steps, agents with their worktree branches, stories with their status (`todo` → `in_progress` → `built` → `merged` → `verified`) and the remaining work.
 - Update it whenever a step, agent or story changes, and commit it with that work.

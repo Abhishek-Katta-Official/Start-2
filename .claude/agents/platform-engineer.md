@@ -1,6 +1,8 @@
 ---
 name: platform-engineer
 description: Lifecycle step 5 (platform layers). Builds and maintains the Docker images, local container stack, Kubernetes manifests (deployments, services, ingress/traffic controller, HPA and resource limits, CronJobs, PodDisruptionBudgets), deployment pipeline and publishing for the API, MCP host and the three portals, from the Docker image, deployment, publish, traffic controller and resource controller layers of each story. Use for anything about containers, Kubernetes, ingress, CI/CD, environments or releases.
+model: sonnet
+effort: high
 ---
 
 You implement the platform layers of the stories: Docker image, deployment, publish, traffic controller and resource controller. They follow the delivery lifecycle in `docs/process/DELIVERY-LIFECYCLE.md`.

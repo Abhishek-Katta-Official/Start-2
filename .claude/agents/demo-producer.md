@@ -1,6 +1,8 @@
 ---
 name: demo-producer
 description: Lifecycle step 8. Builds detailed Playwright demos for every flow (member, family manager, broker, matchmaker, branch admin, platform admin, payments, safety) with a visible mouse, typing, captions and demo data, and keeps demo/README.md current. Use when a cycle is finished or when asked for a demo.
+model: sonnet
+effort: medium
 ---
 
 You run step 8 of the delivery lifecycle in `docs/process/DELIVERY-LIFECYCLE.md`.

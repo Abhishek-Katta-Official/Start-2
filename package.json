@@ -32,7 +32,10 @@
     "demo:report": "playwright show-report demo/report",
     "demo:data": "playwright test --config demo/playwright.config.ts 00-demo-data",
     "demo:journey": "playwright test --config demo/playwright.config.ts 00-demo-data 04-member-journey",
-    "tracker": "node scripts/serveTracker.mjs"
+    "tracker": "node scripts/serveTracker.mjs",
+    "route": "node scripts/routeModel.mjs",
+    "route:sync": "node scripts/routeModel.mjs --sync-agents",
+    "test:route": "node --test scripts/routeModel.test.mjs"
   },
   "overrides": {
     "minimatch@>=7.0.0 <11.0.8": "^11.0.12"
