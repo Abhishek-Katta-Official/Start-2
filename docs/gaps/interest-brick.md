@@ -151,4 +151,4 @@ Stories from lifecycle step 3, cycle 1 ([cycle-1.md](../process/cycles/cycle-1.m
 | Decline sends no reason; no fixed reason list; the sender can see the receiver's decline wording if any. | Partial | INT-40 |
 | Member `InterestCard` ignores `availableActions` (part of P0 "Member-facing UI"). | Missing | INT-41 |
 | No reply nudge: unanswered received interests do not limit sending; no "waiting for your reply" banner. Needs `ReplyNudgeThreshold`/`ReplyNudgeAfterDays` in `InterestPolicySettings` and migration `AddReplyNudgePolicy`. | Missing | INT-42 |
-| No contract for other bricks to learn whom a member already contacted. Needs `IInterestHistoryReader`. | Missing | INT-43 |
+| No contract for other bricks to learn whom a member already contacted. `InterestHistoryReader` now implements `IInterestHistoryReader` (open, Accepted and Declined requests in either direction, distinct ids only). | Done | INT-43 |

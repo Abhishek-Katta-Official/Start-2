@@ -20,6 +20,9 @@ public static class InterestQueryExtensions
     public static IQueryable<InterestRequest> Between(this IQueryable<InterestRequest> source, Guid senderUserId, Guid receiverUserId) =>
         source.Where(interest => interest.SenderUserId == senderUserId && interest.ReceiverUserId == receiverUserId);
 
+    public static IQueryable<InterestRequest> Involving(this IQueryable<InterestRequest> source, Guid memberUserId) =>
+        source.Where(interest => interest.SenderUserId == memberUserId || interest.ReceiverUserId == memberUserId);
+
     public static IQueryable<InterestRequest> For(this IQueryable<InterestRequest> source, InterestListQuery query) =>
         source
             .Where(interest => (query.Direction != InterestDirection.Received && interest.SenderUserId == query.MemberUserId) || (query.Direction != InterestDirection.Sent && interest.ReceiverUserId == query.MemberUserId))

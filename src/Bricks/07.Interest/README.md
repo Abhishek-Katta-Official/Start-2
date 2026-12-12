@@ -40,3 +40,10 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | `interest_find` | Yes | `FindAsync` |
 | `interest_create` | No | `CreateAsync` |
 | `interest_calculate_statistics` | Yes | `CalculateStatisticsAsync` |
+
+## Contracts implemented for other bricks
+
+| Contract (SharedKernel) | Implementation | What it returns |
+|-------------------------|----------------|-----------------|
+| `IInterestConnectionReader` | `InterestConnectionReader` | Whether two members have an active connection. |
+| `IInterestHistoryReader` | `InterestHistoryReader` (INT-43) | The distinct user ids a member has contacted in either direction: every open request, plus Accepted and Declined (`InterestHistoryRules.ContactedStatuses`). Withdrawn, Expired, Cancelled and Blocked requests are left out. Ids only, never statuses, messages or dates. Used by Search to hide already-contacted profiles (SRCH-36). |
