@@ -164,7 +164,7 @@ To plug in a real provider: add an adapter class in its own project (e.g. `Matri
 - **Object mapping lives in separate mapper classes only.** Entity ↔ DTO mapping goes in `Mappers/<Entity>Mapper` or `<Entity>MappingExtensions` (`MapToResponse`, `MapToStatistics`); services, endpoints and tools never build DTOs inline.
 - **REST APIs are controllers.** Every brick and system exposes `[ApiController]` classes in `<Brick>.Api/Controllers/` (one per resource, `[Route("api/<route>/...")]`, `[Tags(...)]`, `[EndpointSummary(...)]`), registered with `AddBrickControllers(typeof(<Brick>ApiRegistration).Assembly)` and mapped by the host's `MapBrickControllers()`. Authorize with `[Authorize(Policy = AuthorizationPolicies.SignedIn)]`, `[RequirePermission(...)]`, `[RequirePermissionOrMemberAccess(...)]` or `[AllowAnonymous]`; actions return the DTO type (`Task<TResponse>`) so Swagger documents it. Actions shared by routes mounted twice (`/me` and `/members/{memberUserId}`) live in an abstract `<Name>ControllerBase`, with one sealed controller per mount that sets the route, policy and target.
 - Controller actions, endpoints and MCP tools are one expression each: read the caller, call the service, map the result (`payments.ListMineAsync(User.ReadUserId(), cancellationToken)`).
-- Exempt from the size rule: `Persistence/Migrations/`, generated `packages/config/src`, the Figma plugin and the tooling scripts in `jira/`, `design/`, `scripts/` and `demo/`.
+- Exempt from the size rule: `Persistence/Migrations/`, generated `packages/config/src`, the Figma plugin and the tooling scripts in `jira/`, `design/`, `scripts/`, `demo/` and `tracker/`.
 
 ### Data layer rules
 
@@ -209,6 +209,14 @@ Every feature, brick, system or portal task follows the eight-step lifecycle in 
 6. Playwright and whole-application tests that find business-rule, functional, UI and UX gaps: `e2e-tester` → `docs/qa/findings-<date>.md`.
 7. Fix the findings by repeating steps 1 to 7 until step 6 is clean.
 8. A detailed demo for each flow: `demo-producer` → `demo/`.
+
+**Tracking and resuming.**
+- `tracker/status.json` is the single record of the current cycle: steps, agents with their worktree branches, stories with their status (`todo` → `in_progress` → `built` → `merged` → `verified`) and the remaining work.
+- Update it whenever a step, agent or story changes, and commit it with that work.
+- At the start of every session, read it first. If anything is not done, resume from the first unfinished item without waiting to be asked:
+  - finished agent branches (`git log <baseCommit>..<branch>`) are merged in the planned order;
+  - agents with no commits are restarted from their stories.
+- `npm run tracker` serves the progress portal at `http://localhost:4300`. It reads that file plus the live git branches.
 
 Anything only the owner can provide (accounts, keys, decisions, legal text, assets) goes into [docs/requests/OWNER-REQUESTS.md](docs/requests/OWNER-REQUESTS.md); continue with a mock meanwhile. Commit and push each verified part with a detailed message.
 

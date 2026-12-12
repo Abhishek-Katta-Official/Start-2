@@ -31,7 +31,8 @@
     "demo:metadata": "playwright test --config demo/playwright.config.ts 03-metadata",
     "demo:report": "playwright show-report demo/report",
     "demo:data": "playwright test --config demo/playwright.config.ts 00-demo-data",
-    "demo:journey": "playwright test --config demo/playwright.config.ts 00-demo-data 04-member-journey"
+    "demo:journey": "playwright test --config demo/playwright.config.ts 00-demo-data 04-member-journey",
+    "tracker": "node scripts/serveTracker.mjs"
   },
   "overrides": {
     "minimatch@>=7.0.0 <11.0.8": "^11.0.12"

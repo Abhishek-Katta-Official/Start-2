@@ -1,0 +1,61 @@
+{
+  "updatedOn": "2026-12-12T20:25:28+05:30",
+  "cycle": {
+    "number": 1,
+    "title": "Trust and courtesy",
+    "goal": "Close the five strongest market gaps the existing bricks can deliver, and fix the search gender and walk-in role defects.",
+    "baseBranch": "System_update",
+    "baseCommit": "c63972e",
+    "plan": "docs/process/cycles/cycle-1.md"
+  },
+  "steps": [
+    { "number": 1, "name": "Competitors", "agent": "market-research", "status": "done", "commit": "3df02b4", "summary": "10 competitors across 15 areas, 38 dated sources" },
+    { "number": 2, "name": "Market gaps", "agent": "market-research", "status": "done", "commit": "3df02b4", "summary": "24 ranked gaps, 5 chosen for this cycle" },
+    { "number": 3, "name": "Requirements", "agent": "requirements-analyst", "status": "done", "commit": "362e183", "summary": "15 stories, 48 points, written in ten layers" },
+    { "number": 4, "name": "Integrations", "agent": "integration-architect", "status": "skipped", "commit": null, "summary": "No new outside service needed this cycle" },
+    { "number": 5, "name": "Build", "agent": "brick agents, platform-engineer, code-quality-reviewer", "status": "running", "commit": "c63972e", "summary": "Shared contracts done; six agents building in parallel" },
+    { "number": 6, "name": "Test", "agent": "e2e-tester", "status": "pending", "commit": null, "summary": "Playwright and whole-application tests" },
+    { "number": 7, "name": "Fix and repeat", "agent": "main session", "status": "pending", "commit": null, "summary": "Fix findings, loop steps 1 to 7" },
+    { "number": 8, "name": "Demo", "agent": "demo-producer", "status": "pending", "commit": null, "summary": "Demo every new flow" }
+  ],
+  "agents": [
+    { "name": "identity-brick", "role": "Identity", "step": 5, "status": "running", "branch": "worktree-agent-aa5c7e16ecbc2951a", "stories": ["ID-24", "ID-23", "ID-25"], "startedOn": "2026-12-12T20:09:17+05:30", "finishedOn": null, "notes": "" },
+    { "name": "interest-brick", "role": "Interest", "step": 5, "status": "running", "branch": "worktree-agent-af48a03896610298a", "stories": ["INT-43", "INT-40", "INT-42", "INT-41"], "startedOn": "2026-12-12T20:09:17+05:30", "finishedOn": null, "notes": "" },
+    { "name": "privacy-safety-brick", "role": "Privacy and safety", "step": 5, "status": "running", "branch": "worktree-agent-a7e6f7b9e92990c5a", "stories": ["PS-18", "PS-15"], "startedOn": "2026-12-12T20:09:17+05:30", "finishedOn": null, "notes": "" },
+    { "name": "profile-brick", "role": "Profile", "step": 5, "status": "running", "branch": "worktree-agent-a4a4e3dca7353e7eb", "stories": ["PRF-40", "PRF-41", "PRF-42"], "startedOn": "2026-12-12T20:09:17+05:30", "finishedOn": null, "notes": "" },
+    { "name": "search-brick", "role": "Search", "step": 5, "status": "running", "branch": "worktree-agent-ac65df67181615187", "stories": ["SRCH-34", "SRCH-36", "SRCH-35"], "startedOn": "2026-12-12T20:09:17+05:30", "finishedOn": null, "notes": "Merged last: it uses the other bricks' readers" },
+    { "name": "platform-engineer", "role": "Docker and Kubernetes", "step": 5, "status": "running", "branch": "worktree-agent-a4888029fe5ecc32c", "stories": [], "startedOn": "2026-12-12T20:09:17+05:30", "finishedOn": null, "notes": "Dockerfiles, compose, Kubernetes, CI pipeline" },
+    { "name": "code-quality-reviewer", "role": "Quality gate", "step": 5, "status": "pending", "branch": null, "stories": [], "startedOn": null, "finishedOn": null, "notes": "Runs after each merge" },
+    { "name": "e2e-tester", "role": "Playwright tests", "step": 6, "status": "pending", "branch": null, "stories": [], "startedOn": null, "finishedOn": null, "notes": "" },
+    { "name": "demo-producer", "role": "Demos", "step": 8, "status": "pending", "branch": null, "stories": [], "startedOn": null, "finishedOn": null, "notes": "" }
+  ],
+  "stories": [
+    { "id": "ID-24", "item": "CY1-7", "brick": "Identity", "title": "Walk-in registration refuses staff roles and placement", "points": 2, "status": "in_progress", "isDefect": true },
+    { "id": "ID-23", "item": "CY1-3", "brick": "Identity", "title": "Last-active time and member activity reader", "points": 3, "status": "in_progress", "isDefect": false },
+    { "id": "ID-25", "item": "CY1-2", "brick": "Identity", "title": "Display names for other bricks", "points": 1, "status": "in_progress", "isDefect": false },
+    { "id": "PRF-40", "item": "CY1-1", "brick": "Profile", "title": "Show Matches photos to connected members", "points": 3, "status": "in_progress", "isDefect": true },
+    { "id": "PRF-41", "item": "CY1-1", "brick": "Profile", "title": "Photo requests for On request photos", "points": 5, "status": "in_progress", "isDefect": false },
+    { "id": "PRF-42", "item": "CY1-1", "brick": "Profile", "title": "Photo state on the profile view and a requests inbox", "points": 3, "status": "in_progress", "isDefect": false },
+    { "id": "SRCH-34", "item": "CY1-6", "brick": "Search", "title": "Opposite-gender default in every member search", "points": 3, "status": "in_progress", "isDefect": true },
+    { "id": "SRCH-36", "item": "CY1-5", "brick": "Search", "title": "Hide profiles I already contacted or declined", "points": 3, "status": "in_progress", "isDefect": false },
+    { "id": "SRCH-35", "item": "CY1-3", "brick": "Search", "title": "Recently active filter and card signal", "points": 5, "status": "in_progress", "isDefect": false },
+    { "id": "INT-43", "item": "CY1-5", "brick": "Interest", "title": "Interest history reader for other bricks", "points": 2, "status": "in_progress", "isDefect": false },
+    { "id": "INT-40", "item": "CY1-4", "brick": "Interest", "title": "Polite decline reasons", "points": 3, "status": "in_progress", "isDefect": false },
+    { "id": "INT-42", "item": "CY1-4", "brick": "Interest", "title": "Reply-pending nudge before sending new interests", "points": 5, "status": "in_progress", "isDefect": false },
+    { "id": "INT-41", "item": "CY1-4", "brick": "Interest", "title": "Interest cards show only the actions allowed now", "points": 2, "status": "in_progress", "isDefect": false },
+    { "id": "PS-18", "item": "CY1-3", "brick": "Privacy and safety", "title": "Who can see my activity, and a preferences-changed event", "points": 3, "status": "in_progress", "isDefect": false },
+    { "id": "PS-15", "item": "CY1-2", "brick": "Privacy and safety", "title": "Privacy centre: visibility, blocks and consents", "points": 5, "status": "in_progress", "isDefect": false }
+  ],
+  "remaining": [
+    "Merge Identity, Interest, Privacy and safety, Profile, then Search last",
+    "Apply the four migrations to LocalDB and run every check after each merge",
+    "Code-quality review of each merged brick",
+    "Merge the Docker and Kubernetes work and add an API health endpoint if missing",
+    "Add the Privacy centre and Photo requests screens to the design tokens",
+    "Step 6: Playwright tests for all 15 stories",
+    "Step 7: fix what step 6 finds",
+    "Step 8: demos for photo requests, privacy centre, polite replies and search",
+    "Mark stories Done in jira/plan and regenerate the backlog"
+  ],
+  "ownerRequestsFile": "docs/requests/OWNER-REQUESTS.md"
+}

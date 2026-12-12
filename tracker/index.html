@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wine: #24071A;
+    --wine-raised: #331024;
+    --wine-line: #4A1D36;
+    --gold: #C9A15A;
+    --gold-soft: #E7CD98;
+    --rose: #F4DCE4;
+    --rose-dim: #B48C9C;
+    --rose-faint: #6E4459;
+    --teal: #3FA79A;
+    --saffron: #E89A3C;
+    --danger: #E2677A;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--wine); }
+  body {
+    margin: 0;
+    color: var(--rose);
+    font: 400 16px/1.55 var(--sans);
+    background:
+      radial-gradient(1200px 700px at 78% -10%, #3D1430 0%, transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, #2E0C22 0%, transparent 55%),
+      var(--wine);
+    min-height: 100vh;
+  }
+  a { color: var(--gold-soft); }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+  .page { max-width: 1240px; margin: 0 auto; padding: 40px 32px 80px; }
+
+  .masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--wine-line); }
+  .masthead .cycle { font: 500 15px/1 var(--sans); color: var(--gold); margin: 0 0 10px; }
+  .masthead h1 { font: 300 clamp(40px, 6vw, 76px)/0.95 var(--serif); letter-spacing: -0.02em; margin: 0; font-variation-settings: "opsz" 144; }
+  .masthead .goal { max-width: 62ch; color: var(--rose-dim); margin: 14px 0 0; }
+  .freshness { text-align: right; color: var(--rose-dim); font-size: 14px; }
+  .freshness strong { display: block; color: var(--rose); font-weight: 600; font-size: 15px; }
+  .live { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .live strong { display: inline; }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(63,167,154,.6); animation: beat 2.4s infinite; }
+  .live.stale i { background: var(--danger); animation: none; }
+
+  .loop { display: grid; grid-template-columns: minmax(320px, 460px) 1fr; gap: 56px; align-items: center; padding: 48px 0 40px; }
+  .ring { position: relative; width: 100%; aspect-ratio: 1; }
+  .ring svg { width: 100%; height: 100%; overflow: visible; }
+  .ring .centre { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+  .ring .percent { font: 300 clamp(72px, 10vw, 118px)/0.9 var(--serif); font-variation-settings: "opsz" 144; color: var(--gold-soft); letter-spacing: -0.04em; }
+  .ring .percent sup { font-size: 0.35em; vertical-align: 1.4em; margin-left: 2px; color: var(--gold); }
+  .ring .caption { color: var(--rose-dim); font-size: 14px; margin-top: 10px; }
+  .arc { fill: none; stroke-linecap: round; transition: stroke .6s ease; }
+  .arc-track { stroke: var(--wine-line); }
+  .arc-label { fill: var(--rose-dim); font: 600 13px var(--sans); }
+  .arc-label.is-running { fill: var(--saffron); }
+  .arc-label.is-done { fill: var(--teal); }
+  .running-glow { animation: glow 2.8s ease-in-out infinite; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .step { display: grid; grid-template-columns: 40px 1fr auto; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(74,29,54,.6); }
+  .step .n { font: 500 22px/1 var(--serif); color: var(--rose-faint); }
+  .step h3 { font: 600 16px/1.3 var(--sans); margin: 0; }
+  .step p { margin: 2px 0 0; color: var(--rose-dim); font-size: 14px; }
+  .step.is-done .n { color: var(--teal); }
+  .step.is-running .n { color: var(--saffron); }
+  .step.is-running h3 { color: var(--gold-soft); }
+  .pill { font: 600 12px/1 var(--sans); padding: 6px 10px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
+  .pill.done, .pill.merged, .pill.verified { color: var(--teal); border-color: rgba(63,167,154,.45); }
+  .pill.running, .pill.in_progress, .pill.built { color: var(--saffron); border-color: rgba(232,154,60,.45); }
+  .pill.pending, .pill.todo { color: var(--rose-dim); border-color: var(--wine-line); }
+  .pill.skipped { color: var(--rose-faint); border: 1px dashed var(--rose-faint); }
+  .pill.failed { color: var(--danger); border-color: var(--danger); }
+
+  .figures { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--wine-line); border-bottom: 1px solid var(--wine-line); margin-bottom: 64px; }
+  .figure { flex: 1 1 180px; padding: 22px 24px; border-right: 1px solid var(--wine-line); }
+  .figure:last-child { border-right: 0; }
+  .figure b { display: block; font: 500 40px/1 var(--serif); color: var(--rose); }
+  .figure span { color: var(--rose-dim); font-size: 14px; }
+  .figure .plus { color: var(--teal); }
+  .figure .minus { color: var(--danger); }
+
+  section { margin-bottom: 64px; }
+  section > header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  section h2 { font: 400 34px/1.1 var(--serif); margin: 0; letter-spacing: -0.01em; }
+  section header p { margin: 0; color: var(--rose-dim); font-size: 14px; }
+
+  .agents { display: grid; gap: 0; }
+  .agent { display: grid; grid-template-columns: 230px 1fr 260px; gap: 28px; padding: 22px 0; border-top: 1px solid var(--wine-line); align-items: start; }
+  .agent:last-child { border-bottom: 1px solid var(--wine-line); }
+  .agent h3 { font: 600 17px/1.3 var(--sans); margin: 0 0 4px; }
+  .agent .role { color: var(--rose-dim); font-size: 14px; margin: 0 0 10px; }
+  .agent .meter { height: 6px; background: var(--wine-line); border-radius: 6px; overflow: hidden; margin: 6px 0 12px; }
+  .agent .meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-soft)); border-radius: 6px; transition: width .8s ease; }
+  .agent.is-done .meter i { background: var(--teal); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font: 600 12px/1 var(--sans); padding: 6px 9px; border-radius: 6px; background: var(--wine-raised); color: var(--rose-dim); }
+  .chip.built, .chip.merged, .chip.verified { background: rgba(63,167,154,.16); color: #8FD8CD; }
+  .chip.in_progress { background: rgba(232,154,60,.12); color: #F2BE7E; }
+  .commits { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; color: var(--rose-dim); }
+  .commits li { padding: 3px 0; display: flex; gap: 10px; }
+  .commits code { color: var(--gold); font: 500 13px var(--sans); }
+  .agent .stats { font-size: 14px; color: var(--rose-dim); text-align: right; }
+  .agent .stats b { color: var(--rose); font-weight: 600; }
+  .agent .note { margin-top: 8px; font-size: 13px; color: var(--rose-faint); }
+
+  .bricks { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 32px 40px; }
+  .brick h3 { font: 500 22px/1.2 var(--serif); margin: 0 0 4px; }
+  .brick > p { margin: 0 0 14px; color: var(--rose-dim); font-size: 14px; }
+  .story { display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(74,29,54,.7); }
+  .story .id { font: 600 13px/1.4 var(--sans); color: var(--gold); }
+  .story .title { font-size: 15px; }
+  .story .meta { font-size: 13px; color: var(--rose-dim); margin-top: 2px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .story .defect { color: var(--danger); }
+  .story.is-verified .title, .story.is-merged .title { color: #BFE7E0; }
+
+  .split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 1px solid var(--wine-line); }
+  .timeline li { position: relative; padding: 0 0 16px 14px; }
+  .timeline li::before { content: ""; position: absolute; left: -23px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--wine); border: 2px solid var(--gold); }
+  .timeline .when { font-size: 13px; color: var(--rose-dim); }
+  .timeline .what { font-size: 15px; }
+  .timeline code { color: var(--gold); font: 500 13px var(--sans); margin-right: 8px; }
+  .todo { list-style: none; margin: 0; padding: 0; counter-reset: todo; }
+  .todo li { counter-increment: todo; display: grid; grid-template-columns: 30px 1fr; padding: 10px 0; border-top: 1px solid rgba(74,29,54,.7); font-size: 15px; }
+  .todo li::before { content: counter(todo); font: 500 18px/1.3 var(--serif); color: var(--rose-faint); }
+  .requests { margin-top: 36px; }
+  .requests h3 { font: 500 22px/1.2 var(--serif); margin: 0 0 10px; }
+  .requests .count { font: 300 56px/1 var(--serif); color: var(--gold-soft); }
+  .requests details { margin-top: 10px; }
+  .requests summary { cursor: pointer; color: var(--gold-soft); font-weight: 600; }
+  .requests ul { margin: 10px 0 0; padding-left: 18px; color: var(--rose-dim); font-size: 14px; }
+  .requests li { padding: 3px 0; }
+
+  .error { margin: 24px 0; padding: 16px 18px; border: 1px solid var(--danger); border-radius: 10px; color: var(--rose); }
+  footer { color: var(--rose-faint); font-size: 13px; border-top: 1px solid var(--wine-line); padding-top: 20px; }
+
+  @keyframes beat { 0% { box-shadow: 0 0 0 0 rgba(63,167,154,.55); } 70% { box-shadow: 0 0 0 10px rgba(63,167,154,0); } 100% { box-shadow: 0 0 0 0 rgba(63,167,154,0); } }
+  @keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .live i, .running-glow { animation: none; } .arc, .agent .meter i { transition: none; } }
+  @media (max-width: 960px) {
+    .loop { grid-template-columns: 1fr; gap: 32px; }
+    .ring { max-width: 420px; margin: 0 auto; }
+    .agent { grid-template-columns: 1fr; gap: 10px; }
+    .agent .stats { text-align: left; }
+    .split { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) { .page { padding: 28px 18px 60px; } .figure { flex-basis: 50%; border-right: 0; border-bottom: 1px solid var(--wine-line); } }
+</style>
+</head>
+<body>
+<main class="page" id="app" aria-live="polite">
+  <p style="color: var(--rose-dim)">Loading the tracker…</p>
+</main>
+<script>
+  const storyWeight = { todo: 0, in_progress: 0.25, built: 0.6, merged: 0.85, verified: 1 };
+  const storyLabel = { todo: 'To do', in_progress: 'In progress', built: 'Built', merged: 'Merged', verified: 'Verified' };
+  const stepLabel = { done: 'Done', running: 'Running', pending: 'Waiting', skipped: 'Not needed', failed: 'Failed' };
+  const rank = ['todo', 'in_progress', 'built', 'merged', 'verified'];
+
+  const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ago = (iso) => {
+    if (!iso) return '';
+    const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    if (minutes < 1) return 'just now';
+    if (minutes < 60) return `${minutes} min ago`;
+    const hours = Math.round(minutes / 60);
+    return hours < 24 ? `${hours} h ago` : `${Math.round(hours / 24)} d ago`;
+  };
+
+  function promoteFromCommits(stories, live) {
+    const mentioned = new Set();
+    for (const branch of live.branches) for (const commit of branch.commits) for (const story of stories) if (commit.subject.includes(story.id)) mentioned.add(story.id);
+    return stories.map((story) => mentioned.has(story.id) && rank.indexOf(story.status) < rank.indexOf('built') ? { ...story, status: 'built' } : story);
+  }
+
+  function measure(status, stories) {
+    const points = stories.reduce((sum, story) => sum + story.points, 0);
+    const earned = stories.reduce((sum, story) => sum + story.points * (storyWeight[story.status] ?? 0), 0);
+    const buildShare = points ? earned / points : 0;
+    const stepShare = status.steps.map((step) => step.status === 'done' || step.status === 'skipped' ? 1 : step.status === 'running' ? (step.number === 5 ? buildShare : 0.5) : 0);
+    return { points, earned, buildShare, stepShare, overall: stepShare.reduce((a, b) => a + b, 0) / stepShare.length };
+  }
+
+  function arcPath(cx, cy, r, start, end) {
+    const point = (angle) => [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+    const [x1, y1] = point(start); const [x2, y2] = point(end);
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${end - start > Math.PI ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  }
+
+  function renderRing(status, numbers) {
+    const cx = 200, cy = 200, r = 160, slice = (Math.PI * 2) / 8, gap = 0.07;
+    const colour = { done: 'var(--teal)', skipped: 'var(--rose-faint)', running: 'var(--saffron)', failed: 'var(--danger)' };
+    const arcs = status.steps.map((step, index) => {
+      const start = -Math.PI / 2 + index * slice + gap / 2, end = start + slice - gap;
+      const fill = numbers.stepShare[index];
+      const mid = start + (slice - gap) / 2, lx = cx + (r + 30) * Math.cos(mid), ly = cy + (r + 30) * Math.sin(mid);
+      const track = `<path class="arc arc-track" stroke-width="18" d="${arcPath(cx, cy, r, start, end)}"/>`;
+      const done = fill > 0.001 ? `<path class="arc ${step.status === 'running' ? 'running-glow' : ''}" stroke="${colour[step.status] ?? 'var(--gold)'}" stroke-width="18" ${step.status === 'skipped' ? 'stroke-dasharray="2 9"' : ''} d="${arcPath(cx, cy, r, start, start + (end - start) * Math.max(fill, 0.04))}"/>` : '';
+      return `${track}${done}<text class="arc-label is-${step.status}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle">${step.number}</text>`;
+    }).join('');
+    const loopBack = `<path d="${arcPath(cx, cy, r - 34, Math.PI * 0.62, Math.PI * 1.38)}" fill="none" stroke="var(--rose-faint)" stroke-width="1.2" stroke-dasharray="3 6" marker-end="url(#head)"/>`;
+    return `<div class="ring" role="img" aria-label="Cycle ${status.cycle.number} is ${Math.round(numbers.overall * 100)} percent complete">
+      <svg viewBox="0 0 400 400"><defs><marker id="head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--rose-faint)"/></marker></defs>${arcs}${loopBack}</svg>
+      <div class="centre"><div class="percent">${Math.round(numbers.overall * 100)}<sup>%</sup></div><div class="caption">of cycle ${status.cycle.number} complete</div></div></div>`;
+  }
+
+  function renderSteps(status) {
+    return `<ol class="steps">${status.steps.map((step) => `<li class="step is-${step.status}"><span class="n">${step.number}</span><div><h3>${escape(step.name)}</h3><p>${escape(step.summary)}</p></div><span class="pill ${step.status}">${stepLabel[step.status] ?? step.status}</span></li>`).join('')}</ol>`;
+  }
+
+  function renderFigures(stories, numbers, live) {
+    const finished = stories.filter((story) => rank.indexOf(story.status) >= rank.indexOf('built')).length;
+    const lines = live.branches.reduce((sum, branch) => ({ plus: sum.plus + branch.insertions, minus: sum.minus + branch.deletions, files: sum.files + branch.files, commits: sum.commits + branch.ahead }), { plus: 0, minus: 0, files: 0, commits: 0 });
+    return `<div class="figures">
+      <div class="figure"><b>${finished} of ${stories.length}</b><span>stories built or better</span></div>
+      <div class="figure"><b>${numbers.earned.toFixed(0)} of ${numbers.points}</b><span>story points earned</span></div>
+      <div class="figure"><b>${lines.commits}</b><span>commits on agent branches</span></div>
+      <div class="figure"><b class="plus">+${lines.plus.toLocaleString()}</b><span>lines added, <span class="minus">−${lines.minus.toLocaleString()}</span> removed, ${lines.files} files</span></div>
+      <div class="figure"><b>${live.ownerRequests.open}</b><span>things waiting on you</span></div></div>`;
+  }
+
+  function renderAgents(status, stories, live) {
+    const byId = Object.fromEntries(stories.map((story) => [story.id, story]));
+    const branchFor = Object.fromEntries(live.branches.map((branch) => [branch.agent, branch]));
+    return `<div class="agents">${status.agents.map((agent) => {
+      const own = agent.stories.map((id) => byId[id]).filter(Boolean);
+      const share = agent.status === 'done' ? 1 : own.length ? own.reduce((s, story) => s + (storyWeight[story.status] ?? 0), 0) / own.length : (branchFor[agent.name]?.ahead ? 0.5 : agent.status === 'running' ? 0.15 : 0);
+      const branch = branchFor[agent.name];
+      const commits = branch?.commits?.slice(0, 3).map((c) => `<li><code>${escape(c.hash)}</code><span>${escape(c.subject)}</span></li>`).join('') ?? '';
+      return `<article class="agent is-${agent.status}">
+        <div><h3>${escape(agent.name)}</h3><p class="role">${escape(agent.role)}, step ${agent.step}</p><span class="pill ${agent.status}">${stepLabel[agent.status] ?? agent.status}</span></div>
+        <div><div class="meter" aria-label="${Math.round(share * 100)} percent"><i style="width:${Math.round(share * 100)}%"></i></div>
+          <div class="chips">${own.map((story) => `<span class="chip ${story.status}" title="${escape(story.title)}: ${storyLabel[story.status]}">${escape(story.id)}</span>`).join('')}</div>
+          ${commits ? `<ul class="commits">${commits}</ul>` : ''}${agent.notes ? `<p class="note">${escape(agent.notes)}</p>` : ''}</div>
+        <div class="stats">${branch?.exists ? `<b>${branch.ahead}</b> commits<br><span class="plus">+${branch.insertions}</span> <span class="minus">−${branch.deletions}</span> in <b>${branch.files}</b> files` : agent.branch ? 'Branch not created yet' : 'Starts later'}${agent.startedOn ? `<br>started ${ago(agent.startedOn)}` : ''}${agent.finishedOn ? `<br>finished ${ago(agent.finishedOn)}` : ''}</div></article>`;
+    }).join('')}</div>`;
+  }
+
+  function renderBricks(stories) {
+    const groups = stories.reduce((map, story) => ({ ...map, [story.brick]: [...(map[story.brick] ?? []), story] }), {});
+    return `<div class="bricks">${Object.entries(groups).map(([brick, items]) => {
+      const points = items.reduce((s, story) => s + story.points, 0);
+      return `<div class="brick"><h3>${escape(brick)}</h3><p>${items.length} stories, ${points} points</p>${items.map((story) => `<div class="story is-${story.status}"><span class="id">${escape(story.id)}</span><div><div class="title">${escape(story.title)}</div><div class="meta"><span class="pill ${story.status}">${storyLabel[story.status]}</span><span>${story.points} pts</span>${story.isDefect ? '<span class="defect">Defect fix</span>' : ''}</div></div></div>`).join('')}</div>`;
+    }).join('')}</div>`;
+  }
+
+  function renderWork(status, live) {
+    const timeline = live.recent.slice(0, 12).map((c) => `<li><div class="when">${ago(c.on)}</div><div class="what"><code>${escape(c.hash)}</code>${escape(c.subject)}</div></li>`).join('');
+    const open = live.ownerRequests.items.filter((item) => !/provided|done|closed/i.test(item.status));
+    return `<div class="split">
+      <div><header><h2>Work created</h2><p>Latest commits on ${escape(status.cycle.baseBranch)}</p></header><ul class="timeline">${timeline || '<li>No commits found.</li>'}</ul></div>
+      <div><header><h2>Still to do</h2><p>In order</p></header><ol class="todo">${status.remaining.map((item) => `<li>${escape(item)}</li>`).join('')}</ol>
+        <div class="requests"><h3>Waiting on you</h3><div class="count">${open.length}</div><p style="color:var(--rose-dim);margin:4px 0 0">open requests in ${escape(status.ownerRequestsFile)}</p>
+        <details><summary>Show the requests</summary><ul>${open.map((item) => `<li><b>${escape(item.id)}</b> ${escape(item.need)}</li>`).join('')}</ul></details></div></div></div>`;
+  }
+
+  function render(status, live) {
+    const stories = promoteFromCommits(status.stories, live);
+    const numbers = measure(status, stories);
+    document.title = `Cycle ${status.cycle.number}: ${Math.round(numbers.overall * 100)}% — Delivery tracker`;
+    document.getElementById('app').innerHTML = `
+      <header class="masthead"><div><p class="cycle">Cycle ${status.cycle.number} of the delivery loop</p><h1>${escape(status.cycle.title)}</h1><p class="goal">${escape(status.cycle.goal)}</p></div>
+        <div class="freshness"><span class="live"><i></i><strong>Live from git</strong></span><br>Plan updated ${ago(status.updatedOn)}<br>Checked ${ago(live.readOn)}, head ${escape(live.head)}</div></header>
+      <div class="loop">${renderRing(status, numbers)}${renderSteps(status)}</div>
+      ${renderFigures(stories, numbers, live)}
+      <section><header><h2>Agents</h2><p>${status.agents.filter((a) => a.status === 'running').length} running, ${status.agents.filter((a) => a.status === 'done').length} finished, ${status.agents.filter((a) => a.status === 'pending').length} waiting</p></header>${renderAgents(status, stories, live)}</section>
+      <section><header><h2>Stories by brick</h2><p>A story counts as built once its agent commits it</p></header>${renderBricks(stories)}</section>
+      <section>${renderWork(status, live)}</section>
+      <footer>Reads tracker/status.json and the git branches every 15 seconds. Plan: ${escape(status.cycle.plan)}.</footer>`;
+  }
+
+  async function refresh() {
+    try {
+      const [status, live] = await Promise.all([fetch('status.json').then((r) => r.json()), fetch('live.json').then((r) => r.json())]);
+      render(status, live);
+    } catch (error) {
+      const app = document.getElementById('app');
+      const notice = `<div class="error">The tracker server is not answering. Start it with <b>npm run tracker</b> from the repository root, then reload this page.</div>`;
+      if (!app.querySelector('.masthead')) app.innerHTML = notice;
+      document.querySelector('.live')?.classList.add('stale');
+    }
+  }
+
+  refresh();
+  setInterval(refresh, 15000);
+</script>
+</body>
+</html>
