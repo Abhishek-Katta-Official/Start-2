@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-12T20:02:41.852Z",
+  "updatedOn": "2026-12-12T20:17:55.047Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -45,17 +45,17 @@
       "number": 5,
       "name": "Build",
       "agent": "brick agents, platform-engineer, code-quality-reviewer",
-      "status": "running",
+      "status": "done",
       "commit": "c63972e",
-      "summary": "All 15 stories merged: 733 tests pass, 0 warnings, 5 migrations applied; platform work and code review left"
+      "summary": "15 stories merged, review fixes in, platform delivered: 758 tests pass, 0 warnings"
     },
     {
       "number": 6,
       "name": "Test",
       "agent": "e2e-tester",
-      "status": "pending",
+      "status": "running",
       "commit": null,
-      "summary": "Playwright and whole-application tests"
+      "summary": "Playwright tests of the whole application"
     },
     {
       "number": 7,
@@ -183,12 +183,12 @@
       "name": "code-quality-reviewer",
       "role": "Quality gate",
       "step": 5,
-      "status": "running",
+      "status": "done",
       "branch": null,
       "stories": [],
       "startedOn": "2026-12-12T19:55:43.599Z",
-      "finishedOn": null,
-      "notes": "Reviewing the merged cycle 1 code",
+      "finishedOn": "2026-12-12T20:17:54.677Z",
+      "notes": "6 fixed (2 high: walk-in phone probing, block leak), 7 open in docs/qa/review-2026-12-13.md; 758 tests pass",
       "model": "opus",
       "effort": "high",
       "modelNote": "Chosen by the router: high-risk review across 5 bricks"
@@ -359,7 +359,6 @@
   ],
   "remaining": [
     "Merge Identity, Interest, Privacy and safety, Profile, then Search last",
-    "Code-quality review of each merged brick",
     "Add the Privacy centre and Photo requests screens to the design tokens",
     "Step 6: Playwright tests for all 15 stories",
     "Step 7: fix what step 6 finds",

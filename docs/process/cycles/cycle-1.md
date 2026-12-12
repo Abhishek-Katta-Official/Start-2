@@ -65,7 +65,7 @@ All of these are new files, one type per file, except the two constant classes m
 | `IUserDisplayNameReader` | `Directory/IUserDisplayNameReader.cs` | `Task<IReadOnlyDictionary<Guid, string>> ListDisplayNamesAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken)` | 01 Identity (ID-25) | 17 PrivacySafety |
 | `PrivacySafetyEventTypes` (edit) | `Safety/PrivacySafetyEventTypes.cs` | add `PrivacyPreferencesChanged` | 17 publishes | 05 subscribes |
 | `ProfileEventTypes` (edit) | `Profiles/ProfileEventTypes.cs` | add `PhotoAccessRequested`, `PhotoAccessApproved`, `PhotoAccessDeclined`, `PhotoAccessRevoked`, `PhotoAccessWithdrawn` | 03 publishes | none yet |
-| `IInterestConnectionReader` | `Interests/IInterestConnectionReader.cs` | unchanged | 07 (existing) | 03 and 05 (new consumers) |
+| `IInterestConnectionReader` | `Interests/IInterestConnectionReader.cs` | adds `ListConnectedAmongAsync` (code review, batched activity band) | 07 (existing) | 03 and 05 (new consumers) |
 | `IPrivacySafetyEventSubscriber` | `Safety/IPrivacySafetyEventSubscriber.cs` | unchanged | 03 (new `ProfilePrivacySafetySubscriber`), 05 (new `SearchPrivacySafetySubscriber`) | 17 dispatches |
 
 ## 3. Migrations
