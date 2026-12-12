@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-12T19:21:11.212Z",
+  "updatedOn": "2026-12-12T19:27:48.107Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -79,7 +79,7 @@
       "name": "identity-brick",
       "role": "Identity",
       "step": 5,
-      "status": "running",
+      "status": "done",
       "branch": "worktree-agent-aa5c7e16ecbc2951a",
       "stories": [
         "ID-24",
@@ -87,8 +87,8 @@
         "ID-25"
       ],
       "startedOn": "2026-12-12T19:12:07.448Z",
-      "finishedOn": null,
-      "notes": "Resumed after the usage limit",
+      "finishedOn": "2026-12-12T19:27:37.568Z",
+      "notes": "ID-23..25 built; 534 tests pass; migration AddUserLastActiveOn",
       "model": "opus",
       "effort": "inherited",
       "modelNote": "Started before the router; resumed on its original model"
@@ -151,16 +151,16 @@
       "name": "search-brick",
       "role": "Search",
       "step": 5,
-      "status": "paused",
+      "status": "running",
       "branch": "worktree-agent-ac65df67181615187",
       "stories": [
         "SRCH-34",
         "SRCH-36",
         "SRCH-35"
       ],
-      "startedOn": "2026-12-12T20:09:17+05:30",
+      "startedOn": "2026-12-12T19:27:48.107Z",
       "finishedOn": null,
-      "notes": "Stopped by the 5-hour usage limit; work saved in its branch; merged last",
+      "notes": "Resumed; its dependencies (Identity, Interest, Privacy) are built",
       "model": "opus",
       "effort": "inherited",
       "modelNote": "Started before the router; resumed on its original model"
@@ -226,7 +226,7 @@
       "brick": "Identity",
       "title": "Walk-in registration refuses staff roles and placement",
       "points": 2,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": true
     },
     {
@@ -235,7 +235,7 @@
       "brick": "Identity",
       "title": "Last-active time and member activity reader",
       "points": 3,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     },
     {
@@ -244,7 +244,7 @@
       "brick": "Identity",
       "title": "Display names for other bricks",
       "points": 1,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     },
     {
