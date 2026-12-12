@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-12T19:55:05.263Z",
+  "updatedOn": "2026-12-12T19:55:43.601Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -183,14 +183,15 @@
       "name": "code-quality-reviewer",
       "role": "Quality gate",
       "step": 5,
-      "status": "pending",
+      "status": "running",
       "branch": null,
       "stories": [],
-      "startedOn": null,
+      "startedOn": "2026-12-12T19:55:43.599Z",
       "finishedOn": null,
-      "notes": "Runs after each merge",
-      "model": null,
-      "effort": null
+      "notes": "Reviewing the merged cycle 1 code",
+      "model": "opus",
+      "effort": "high",
+      "modelNote": "Chosen by the router: high-risk review across 5 bricks"
     },
     {
       "name": "e2e-tester",
