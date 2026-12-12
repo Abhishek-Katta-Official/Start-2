@@ -1,5 +1,6 @@
 using Matrimony.Api.Errors;
 using Matrimony.Api.Security;
+using Matrimony.DataLayer.Health;
 using Matrimony.Identity.Api;
 using Matrimony.Integrations.Registration;
 using Matrimony.SharedKernel;
@@ -20,7 +21,7 @@ public static class PlatformServiceRegistration
         services.AddProblemDetails().AddExceptionHandler<BusinessRuleExceptionHandler>();
         services.AddIdentityAuthentication(configuration).AddIntegrationSockets(configuration);
         services.AddControllers(ControllerConventions.Apply);
-        services.AddEndpointsApiExplorer().AddMatrimonySwagger();
+        services.AddEndpointsApiExplorer().AddMatrimonySwagger().AddPlatformHealthChecks(configuration);
         return services.AddPortalCors(configuration);
     }
 

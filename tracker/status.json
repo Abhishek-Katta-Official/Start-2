@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-12T19:55:43.601Z",
+  "updatedOn": "2026-12-12T20:02:41.852Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -169,12 +169,12 @@
       "name": "platform-engineer",
       "role": "Docker and Kubernetes",
       "step": 5,
-      "status": "running",
+      "status": "done",
       "branch": "worktree-agent-a4888029fe5ecc32c",
       "stories": [],
       "startedOn": "2026-12-12T19:21:11.212Z",
-      "finishedOn": null,
-      "notes": "Resumed after the usage limit",
+      "finishedOn": "2026-12-12T20:02:41.607Z",
+      "notes": "6 images build, 141/141 manifests valid, pipeline lint clean; health probes now HTTP",
       "model": "opus",
       "effort": "inherited",
       "modelNote": "Started before the router; resumed on its original model"
@@ -360,7 +360,6 @@
   "remaining": [
     "Merge Identity, Interest, Privacy and safety, Profile, then Search last",
     "Code-quality review of each merged brick",
-    "Merge the Docker and Kubernetes work and add an API health endpoint if missing",
     "Add the Privacy centre and Photo requests screens to the design tokens",
     "Step 6: Playwright tests for all 15 stories",
     "Step 7: fix what step 6 finds",

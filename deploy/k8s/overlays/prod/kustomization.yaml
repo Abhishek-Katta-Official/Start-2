@@ -16,6 +16,7 @@ resources:
 
 components:
   - ../../components/hostnames
+  - ../../components/http-health-probes
 
 configMapGenerator:
   - name: matrimony-app-config

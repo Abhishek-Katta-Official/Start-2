@@ -16,6 +16,7 @@ resources:
 
 components:
   - ../../components/hostnames
+  - ../../components/http-health-probes
 
 images:
   - name: matrimony-api
