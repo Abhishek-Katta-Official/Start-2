@@ -10,4 +10,5 @@ public static class PrivacySafetyEventTypes
     public const string SafetyRestrictionRemoved = "SafetyRestrictionRemoved";
     public const string DataSubjectRequestCreated = "DataSubjectRequestCreated";
     public const string DataSubjectRequestCompleted = "DataSubjectRequestCompleted";
+    public const string PrivacyPreferencesChanged = "PrivacyPreferencesChanged";
 }

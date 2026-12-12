@@ -18,4 +18,9 @@ public static class ProfileEventTypes
     public const string ProfilePhotoRejected = "ProfilePhotoRejected";
     public const string ProfileDocumentUploaded = "ProfileDocumentUploaded";
     public const string ProfileDocumentReviewed = "ProfileDocumentReviewed";
+    public const string PhotoAccessRequested = "PhotoAccessRequested";
+    public const string PhotoAccessApproved = "PhotoAccessApproved";
+    public const string PhotoAccessDeclined = "PhotoAccessDeclined";
+    public const string PhotoAccessRevoked = "PhotoAccessRevoked";
+    public const string PhotoAccessWithdrawn = "PhotoAccessWithdrawn";
 }
