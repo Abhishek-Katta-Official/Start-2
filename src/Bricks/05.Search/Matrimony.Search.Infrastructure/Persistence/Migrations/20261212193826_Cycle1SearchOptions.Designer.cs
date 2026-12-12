@@ -13,7 +13,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Matrimony.Search.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(SearchDbContext))]
-    [Migration("20261212193245_Cycle1SearchOptions")]
+    [Migration("20261212193826_Cycle1SearchOptions")]
     partial class Cycle1SearchOptions
     {
         /// <inheritdoc />
@@ -31,6 +31,10 @@ namespace Matrimony.Search.Infrastructure.Persistence.Migrations
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ActivityAudience")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<Guid?>("BranchId")
                         .HasColumnType("uniqueidentifier");
@@ -72,6 +76,9 @@ namespace Matrimony.Search.Infrastructure.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<DateTimeOffset>("JoinedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("LastActiveOn")
                         .HasColumnType("datetimeoffset");
 
                     b.Property<string>("MemberStatus")
@@ -283,6 +290,8 @@ namespace Matrimony.Search.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("CandidateUserId")
                         .IsUnique();
+
+                    b.HasIndex("LastActiveOn");
 
                     b.HasIndex("IsDiscoverable", "ProfileUpdatedOn");
 

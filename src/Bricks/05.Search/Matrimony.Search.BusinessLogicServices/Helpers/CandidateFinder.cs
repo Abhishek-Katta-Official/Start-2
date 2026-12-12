@@ -41,7 +41,8 @@ public sealed class CandidateFinder(ICandidateSearchDocumentRepository documents
             context.IsMemberContext,
             context.IsMemberContext ? null : context.Scope,
             clock.Today,
-            sort == SearchSort.Compatibility ? SearchSort.RecentlyUpdated : sort);
+            sort == SearchSort.Compatibility ? SearchSort.RecentlyUpdated : sort,
+            context.IsMemberContext);
 
     private async Task<CandidateResults> FindWithinAsync(SearchRun run, CandidateQuery query, CancellationToken cancellationToken) =>
         run.Sort == SearchSort.Compatibility && run.Context.MemberUserId is { } memberUserId

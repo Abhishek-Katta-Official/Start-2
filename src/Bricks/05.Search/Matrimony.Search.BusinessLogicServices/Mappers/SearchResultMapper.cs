@@ -17,7 +17,7 @@ public static class SearchResultMapper
             execution.PageSize,
             SearchPagingRules.CountPages(found.TotalCount, execution.PageSize),
             execution.Sort.ToString(),
-            found.Items.Select(document => document.MapToCandidate(today, found.Scores.GetValueOrDefault(document.CandidateUserId), execution.MemberUserId is null, ContactedExclusionRules.IsMarkedContacted(document.CandidateUserId, found.Exclusions))).ToList(),
+            found.Items.Select(document => document.MapToCandidate(today, found.Scores.GetValueOrDefault(document.CandidateUserId), execution.MemberUserId is null, ContactedExclusionRules.IsMarkedContacted(document.CandidateUserId, found.Exclusions), found.ActivityBands.TryGetValue(document.CandidateUserId, out var band) ? band : null)).ToList(),
             plan.Filters.MapToResponses(),
             plan.IgnoredCriteria,
             plan.PreferenceVersionNumber,

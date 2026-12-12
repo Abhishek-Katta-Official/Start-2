@@ -1,4 +1,5 @@
 using Matrimony.Search.Domain.Entities;
+using Matrimony.Search.Domain.Enums;
 using Matrimony.Search.DTOs.Responses;
 using Matrimony.SharedKernel.Extensions;
 using Matrimony.SharedKernel.Matching;
@@ -7,7 +8,7 @@ namespace Matrimony.Search.BusinessLogicServices.Mappers;
 
 public static class SearchCandidateMapper
 {
-    public static SearchCandidateResponse MapToCandidate(this CandidateSearchDocument document, DateOnly today, MatchScore? score, bool includesAdministration, bool isContacted = false) =>
+    public static SearchCandidateResponse MapToCandidate(this CandidateSearchDocument document, DateOnly today, MatchScore? score, bool includesAdministration, bool isContacted = false, ActivityBand? activityBand = null) =>
         new(
             document.CandidateUserId,
             document.ProfileId,
@@ -32,5 +33,6 @@ public static class SearchCandidateMapper
             document.JoinedOn,
             includesAdministration ? document.ProfileStatus : null,
             includesAdministration ? document.MemberStatus : null,
-            isContacted);
+            isContacted,
+            activityBand?.ToString());
 }

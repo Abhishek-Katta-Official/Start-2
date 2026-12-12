@@ -10,7 +10,7 @@ public static class CandidateQueryExtensions
     public static IQueryable<CandidateSearchDocument> ApplyQuery(this IQueryable<CandidateSearchDocument> source, CandidateQuery query) =>
         query.Filters.Aggregate(
             source.ApplyEligibility(query).ApplyScope(query.Scope),
-            (current, pair) => current.Where(CandidatePredicates.Build(pair.Field, pair.Filter, query.Today)));
+            (current, pair) => current.Where(CandidatePredicates.Build(pair.Field, pair.Filter, query.Today, query.IsAudienceRestricted)));
 
     private static IQueryable<CandidateSearchDocument> ApplyEligibility(this IQueryable<CandidateSearchDocument> source, CandidateQuery query)
     {

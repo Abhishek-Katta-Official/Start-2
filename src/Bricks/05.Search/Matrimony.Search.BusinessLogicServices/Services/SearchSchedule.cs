@@ -18,6 +18,7 @@ public sealed class SearchSchedule(IBackgroundJobScheduler scheduler) : IHostedS
         await scheduler.EnqueueAsync(SearchIndexRebuilder.JobName, SearchIndexRebuilder.RebuildAllAsync, cancellationToken);
         await scheduler.ScheduleRecurringAsync(SavedSearchAlertRunner.JobName, DailyAlertCronExpression, SavedSearchAlertRunner.AlertDueAsync, cancellationToken);
         await scheduler.ScheduleRecurringAsync(SearchHistoryPurger.JobName, DailyPurgeCronExpression, SearchHistoryPurger.PurgeExpiredAsync, cancellationToken);
+        await scheduler.ScheduleRecurringAsync(SearchActivityRefresher.JobName, SearchActivityRefresher.HourlyCronExpression, SearchActivityRefresher.RefreshRecentlyActiveAsync, cancellationToken);
         await scheduler.ScheduleRecurringAsync(ReconciliationJobName, DailyReconciliationCronExpression, SearchIndexRebuilder.RebuildAllAsync, cancellationToken);
     }
 

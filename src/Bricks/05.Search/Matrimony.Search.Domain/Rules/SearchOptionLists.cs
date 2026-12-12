@@ -12,6 +12,8 @@ public static class SearchOptionLists
 
     public static readonly IReadOnlyList<string> YesNo = ["true", "false"];
 
+    public static readonly IReadOnlyList<string> ActivityDays = ["7", "30", "90"];
+
     public static readonly IReadOnlyList<string> ProfileStatuses = ["Draft", "Submitted", "Published", "Rejected", "Suspended", "Unpublished", "Archived", "Removed"];
 
     public static readonly IReadOnlyList<string> MemberStatuses = ["Pending", "Incomplete", "Active", "Inactive", "Suspended", "ClosureRequested", "DeletionRequested", "Closed", "Merged"];

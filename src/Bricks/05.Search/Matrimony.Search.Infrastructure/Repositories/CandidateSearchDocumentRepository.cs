@@ -29,6 +29,9 @@ public sealed class CandidateSearchDocumentRepository(SearchDbContext context) :
     public async Task<IReadOnlyList<CandidateSearchDocument>> ListByUserIdsAsync(IReadOnlyCollection<Guid> candidateUserIds, CancellationToken cancellationToken) =>
         await context.CandidateSearchDocuments.AsNoTracking().Where(document => candidateUserIds.Contains(document.CandidateUserId)).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<CandidateSearchDocument>> ListForUpdateAsync(IReadOnlyCollection<Guid> candidateUserIds, CancellationToken cancellationToken) =>
+        await context.CandidateSearchDocuments.Where(document => candidateUserIds.Contains(document.CandidateUserId)).ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyList<Guid>> ListIndexedUserIdsAsync(CancellationToken cancellationToken) =>
         await context.CandidateSearchDocuments.AsNoTracking().Where(document => document.ProfileStatus != CandidateSearchDocument.RemovedStatus).Select(document => document.CandidateUserId).ToListAsync(cancellationToken);
 

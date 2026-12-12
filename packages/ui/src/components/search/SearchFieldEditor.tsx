@@ -2,6 +2,7 @@ import { searchOptions } from '../../constants/searchOptions';
 import type { SearchFieldEditorProps } from '../../types/SearchFieldEditorProps';
 import { ChoiceChips } from '../ChoiceChips';
 import { TextField } from '../TextField';
+import { mapOptionLabels, mapOptionValues } from '../../mappers/searchOptionMapper';
 import { LockedSearchField } from './LockedSearchField';
 
 export function SearchFieldEditor({ field, value, onChange }: SearchFieldEditorProps) {
@@ -16,7 +17,7 @@ export function SearchFieldEditor({ field, value, onChange }: SearchFieldEditorP
   ) : field.dataType === 'Boolean' ? (
     <ChoiceChips label={label} options={searchOptions.yesNo} selected={value.values} onChange={(values) => onChange({ ...value, values })} />
   ) : field.options ? (
-    <ChoiceChips label={label} options={field.options} selected={value.values} onChange={(values) => onChange({ ...value, values })} allowsMultiple />
+    <ChoiceChips label={label} options={mapOptionLabels(field, field.options)} selected={mapOptionLabels(field, value.values)} onChange={(labels) => onChange({ ...value, values: mapOptionValues(field, labels) })} allowsMultiple={field.operators.includes('In')} />
   ) : (
     <TextField label={label} value={value.text} onChangeText={(text) => onChange({ ...value, text })} hint={field.helpText ?? 'Separate several values with commas.'} />
   );

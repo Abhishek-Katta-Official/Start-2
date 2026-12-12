@@ -121,8 +121,10 @@ export { PreferenceManagementPanel } from './components/preferences/PreferenceMa
 export type { PreferenceManagementPanelProps } from './types/PreferenceManagementPanelProps';
 export { CandidateSearchPanel } from './components/search/CandidateSearchPanel';
 export { SearchCandidateCard } from './components/search/SearchCandidateCard';
+export { ActivityChip } from './components/search/ActivityChip';
 export type { CandidateSearchPanelProps } from './types/CandidateSearchPanelProps';
 export type { SearchCandidateCardProps } from './types/SearchCandidateCardProps';
+export type { ActivityChipProps } from './types/ActivityChipProps';
 export { ProtectedPhoto } from './components/profiles/ProtectedPhoto';
 export { pickUploadFile } from './helpers/pickUploadFile';
 export { openDataUrl } from './helpers/openDataUrl';

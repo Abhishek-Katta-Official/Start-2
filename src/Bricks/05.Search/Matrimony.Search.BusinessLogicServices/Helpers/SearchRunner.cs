@@ -4,7 +4,7 @@ using Matrimony.Search.DTOs.Responses;
 
 namespace Matrimony.Search.BusinessLogicServices.Helpers;
 
-public sealed class SearchRunner(SearchFieldResolver fieldResolver, SearchPlanner planner, CandidateFinder finder, CandidateEligibilityChecker eligibility, SearchExecutionRecorder recorder, SearchClock clock)
+public sealed class SearchRunner(SearchFieldResolver fieldResolver, SearchPlanner planner, CandidateFinder finder, CandidateEligibilityChecker eligibility, ActivityBandResolver bands, SearchExecutionRecorder recorder, SearchClock clock)
 {
     public async Task<SearchResultResponse> RunAsync(SearchRun run, CancellationToken cancellationToken)
     {
@@ -19,6 +19,7 @@ public sealed class SearchRunner(SearchFieldResolver fieldResolver, SearchPlanne
     private async Task<CandidateResults> FindEligibleAsync(SearchRun run, SearchPlan plan, CancellationToken cancellationToken)
     {
         var found = await finder.FindAsync(run, plan, cancellationToken);
-        return found with { Items = await eligibility.KeepEligibleAsync(run.Context, found.Items, cancellationToken) };
+        var eligible = await eligibility.KeepEligibleAsync(run.Context, found.Items, cancellationToken);
+        return found with { Items = eligible, ActivityBands = await bands.ResolveAsync(run.Context, eligible, clock.Today, cancellationToken) };
     }
 }

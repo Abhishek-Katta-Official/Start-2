@@ -9,4 +9,5 @@ public sealed record CandidateQuery(
     bool IsDiscoverableOnly,
     StaffScope? Scope,
     DateOnly Today,
-    SearchSort Sort);
+    SearchSort Sort,
+    bool IsAudienceRestricted = false);

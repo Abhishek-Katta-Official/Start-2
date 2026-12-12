@@ -10,5 +10,6 @@ public enum SearchSectionCode
     Lifestyle,
     Family,
     Horoscope,
-    Administration
+    Administration,
+    Activity
 }
