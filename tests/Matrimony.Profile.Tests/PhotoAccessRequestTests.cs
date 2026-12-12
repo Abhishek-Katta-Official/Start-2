@@ -1,3 +1,4 @@
+using Matrimony.Profile.BusinessLogicServices.Mappers;
 using Matrimony.Profile.Domain.Entities;
 using Matrimony.Profile.Domain.Enums;
 using Matrimony.Profile.Domain.Rules;
@@ -110,6 +111,25 @@ public sealed class PhotoAccessRequestTests
     [InlineData(PhotoAccessRequestStatus.Withdrawn, PhotoRequestStanding.None)]
     public void StandingFollowsTheLatestRequest(PhotoAccessRequestStatus? status, PhotoRequestStanding expected) =>
         Assert.Equal(expected, PhotoAccessRequestPolicy.ReadStanding(status, Now, Now.AddDays(1)));
+
+    [Theory]
+    [InlineData(PhotoAccessRequestStatus.Revoked, PhotoRequestDirection.Outgoing, PhotoAccessRequestStatus.Declined)]
+    [InlineData(PhotoAccessRequestStatus.Revoked, PhotoRequestDirection.Incoming, PhotoAccessRequestStatus.Revoked)]
+    [InlineData(PhotoAccessRequestStatus.Declined, PhotoRequestDirection.Outgoing, PhotoAccessRequestStatus.Declined)]
+    [InlineData(PhotoAccessRequestStatus.Pending, PhotoRequestDirection.Outgoing, PhotoAccessRequestStatus.Pending)]
+    [InlineData(PhotoAccessRequestStatus.Approved, PhotoRequestDirection.Outgoing, PhotoAccessRequestStatus.Approved)]
+    public void RequesterSeesOneClosedStateForDeclinesAndRevokes(PhotoAccessRequestStatus status, PhotoRequestDirection direction, PhotoAccessRequestStatus expected) =>
+        Assert.Equal(expected, PhotoAccessRequestLifecycle.ReportFor(status, direction));
+
+    [Fact]
+    public void ABlockOnAPendingRequestLooksLikeADeclineToTheRequester()
+    {
+        var request = NewRequest();
+        request.CloseForBlock(Now);
+
+        Assert.Equal(nameof(PhotoAccessRequestStatus.Declined), request.MapToResponse(PhotoRequestDirection.Outgoing, null, DateOnly.FromDateTime(Now.UtcDateTime)).Status);
+        Assert.Equal(nameof(PhotoAccessRequestStatus.Revoked), request.MapToResponse(PhotoRequestDirection.Incoming, null, DateOnly.FromDateTime(Now.UtcDateTime)).Status);
+    }
 
     private static PhotoAccessRequest NewRequest() => PhotoAccessRequest.Create(PublishedProfile(), Requester, Requester, Now);
 }

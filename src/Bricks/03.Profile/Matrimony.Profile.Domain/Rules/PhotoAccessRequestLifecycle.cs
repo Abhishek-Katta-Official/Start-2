@@ -24,4 +24,7 @@ public static class PhotoAccessRequestLifecycle
 
     public static bool StartsCooldown(PhotoAccessRequestStatus status) =>
         status is PhotoAccessRequestStatus.Declined or PhotoAccessRequestStatus.Revoked;
+
+    public static PhotoAccessRequestStatus ReportFor(PhotoAccessRequestStatus status, PhotoRequestDirection direction) =>
+        direction == PhotoRequestDirection.Outgoing && status == PhotoAccessRequestStatus.Revoked ? PhotoAccessRequestStatus.Declined : status;
 }
