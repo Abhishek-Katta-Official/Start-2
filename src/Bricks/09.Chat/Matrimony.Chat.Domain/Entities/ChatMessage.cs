@@ -31,7 +31,7 @@ public sealed class ChatMessage : AuditableEntity
 
     public DateTimeOffset? EditedOn { get; private set; }
 
-    public DateTimeOffset? DeletedOn { get; private set; }
+    public DateTimeOffset? RemovedOn { get; private set; }
 
     public bool IsDelegated => SenderUserId != SenderMemberUserId;
 
@@ -53,7 +53,7 @@ public sealed class ChatMessage : AuditableEntity
     public void Delete(Guid memberUserId, DateTimeOffset now)
     {
         EnsureEditable(memberUserId);
-        (Text, Status, DeletedOn) = (null, ChatMessageStatus.Deleted, now);
+        (Text, Status, RemovedOn) = (null, ChatMessageStatus.Deleted, now);
     }
 
     private void EnsureEditable(Guid memberUserId)
