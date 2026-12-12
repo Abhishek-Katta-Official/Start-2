@@ -25,5 +25,8 @@
     "jira:confluence-publish": "node jira/scripts/publishConfluence.mjs",
     "design:build": "node design/scripts/buildDesign.mjs",
     "design:pull": "node design/scripts/pullFigma.mjs"
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.8": "^11.0.12"
   }
 }
