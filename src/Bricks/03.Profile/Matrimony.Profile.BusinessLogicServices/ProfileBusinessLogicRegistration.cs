@@ -3,6 +3,7 @@ using Matrimony.Profile.BusinessLogicServices.Interfaces;
 using Matrimony.Profile.BusinessLogicServices.Services;
 using Matrimony.SharedKernel.Matching;
 using Matrimony.SharedKernel.Profiles;
+using Matrimony.SharedKernel.Safety;
 using Matrimony.SharedKernel.Search;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -34,6 +35,9 @@ public static class ProfileBusinessLogicRegistration
             .AddScoped<ISearchCandidateSource, ProfileSearchCandidateSource>()
             .AddScoped<IProfileReferenceReader, ProfileReferenceReader>()
             .AddScoped<IProfileEventSubscriber, ProfileNotificationSubscriber>()
+            .AddScoped<IProfileEventSubscriber, PhotoAccessNotificationSubscriber>()
+            .AddScoped<IPrivacySafetyEventSubscriber, ProfilePrivacySafetySubscriber>()
+            .AddScoped<IPhotoAccessRequestService, PhotoAccessRequestService>()
             .AddScoped<ProfileOutboxDispatcher>()
             .AddScoped<ProfileMetricsBackfill>();
 
@@ -45,5 +49,7 @@ public static class ProfileBusinessLogicRegistration
             .AddScoped<ProfileLifecycleRunner>().AddScoped<ProfileRegistrar>().AddScoped<ProfileFileStore>().AddScoped<StaffScopeGuard>()
             .AddScoped<ProfileAccessResolver>().AddScoped<PhotoViewerRelationReader>().AddScoped<ProfilePhotoExposer>().AddScoped<ProfilePhotoCounter>().AddScoped<ProfilePhotoWriter>().AddScoped<ProfilePhotoModerator>()
             .AddScoped<ProfileDocumentWriter>().AddScoped<ProfileVersionRestorer>().AddScoped<ProfileConfigurationAuthority>()
-            .AddScoped<ProfileConfigurationLayerReader>().AddScoped<ProfileFieldSettingWriter>();
+            .AddScoped<ProfileConfigurationLayerReader>().AddScoped<ProfileFieldSettingWriter>()
+            .AddScoped<PhotoRequestAuthority>().AddScoped<PhotoRequestGate>().AddScoped<PhotoRequestRecorder>().AddScoped<PhotoRequestCreator>()
+            .AddScoped<PhotoRequestFinder>().AddScoped<PhotoRequestBlockCloser>().AddScoped<PhotoRequestResponseBuilder>();
 }

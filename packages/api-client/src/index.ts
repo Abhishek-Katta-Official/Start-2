@@ -224,6 +224,11 @@ export type { ProfileScopeConfiguration } from './types/ProfileScopeConfiguratio
 export type { ProfileViewSection } from './types/ProfileViewSection';
 export type { ProfileView } from './types/ProfileView';
 export type { PhotoAccessState } from './types/PhotoAccessState';
+export type { PhotoAccessRequest } from './types/PhotoAccessRequest';
+export type { PhotoAccessRequestStatus } from './types/PhotoAccessRequestStatus';
+export type { PhotoRequestCounterpart } from './types/PhotoRequestCounterpart';
+export type { PhotoRequestDirection } from './types/PhotoRequestDirection';
+export { profilePhotoRequestsApi } from './apis/profilePhotoRequestsApi';
 export type { ProfileStatus } from './types/ProfileStatus';
 export type { UploadFile } from './types/UploadFile';
 export type { ProfileWorkspaceApi } from './types/ProfileWorkspaceApi';

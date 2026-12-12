@@ -18,6 +18,7 @@ public static class ProfileInfrastructureRegistration
             .AddScoped<IProfileDocumentRepository, ProfileDocumentRepository>()
             .AddScoped<IProfileFieldSettingRepository, ProfileFieldSettingRepository>()
             .AddScoped<IProfileOutboxRepository, ProfileOutboxRepository>()
+            .AddScoped<IPhotoAccessRequestRepository, PhotoAccessRequestRepository>()
             .AddScoped<IProfileNumberSequence, ProfileNumberSequence>()
             .AddScoped<IProfileUnitOfWork, ProfileUnitOfWork>();
 }

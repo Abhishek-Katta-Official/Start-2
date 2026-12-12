@@ -3,6 +3,8 @@ import { requestForm } from '../request/requestForm';
 import { requestJson } from '../requestJson';
 import type { EducationSection } from '../types/EducationSection';
 import type { MyProfile } from '../types/MyProfile';
+import type { PhotoAccessRequest } from '../types/PhotoAccessRequest';
+import type { PhotoRequestDirection } from '../types/PhotoRequestDirection';
 import type { ProfileDocument } from '../types/ProfileDocument';
 import type { ProfileField } from '../types/ProfileField';
 import type { ProfileMedia } from '../types/ProfileMedia';
@@ -44,5 +46,10 @@ export const createProfileWorkspaceApi = (base: string) => {
     listDocuments: () => requestJson<ProfileDocument[]>(url('/documents')),
     uploadDocument: (file: UploadFile, fileName: string, kind?: string) => requestForm<ProfileDocument>(url('/documents'), file, fileName, kind),
     deleteDocument: (documentId: string) => requestJson<ProfileDocument[]>(url(`/documents/${documentId}`), send('DELETE')),
+    listPhotoRequests: (direction: PhotoRequestDirection, status?: string) =>
+      requestJson<PhotoAccessRequest[]>(url(`/photo-requests?direction=${direction}${status ? `&status=${status}` : ''}`)),
+    requestPhotos: (profileId: string) => requestJson<PhotoAccessRequest>(url('/photo-requests'), send('POST', { profileId })),
+    decidePhotoRequest: (requestId: string, decision: 'approve' | 'decline' | 'revoke' | 'withdraw') =>
+      requestJson<PhotoAccessRequest>(url(`/photo-requests/${requestId}/${decision}`), send('POST')),
   };
 };

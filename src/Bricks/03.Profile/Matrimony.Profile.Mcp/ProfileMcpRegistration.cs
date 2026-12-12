@@ -14,5 +14,5 @@ public static class ProfileMcpRegistration
             .AddProfileInfrastructure(configuration);
 
     public static IMcpServerBuilder AddProfileTools(this IMcpServerBuilder builder) =>
-        builder.WithTools<ProfileTools>();
+        builder.WithTools<ProfileTools>().WithTools<PhotoRequestTools>();
 }
