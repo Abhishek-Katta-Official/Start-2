@@ -107,6 +107,8 @@ export type { TimelineItem } from './types/TimelineItem';
 export type { ToggleSwitchProps } from './types/ToggleSwitchProps';
 export { MemberWorkspace } from './components/members/MemberWorkspace';
 export { shortDate } from './formatting/shortDate';
+export { formatMinorUnits } from './formatting/formatMinorUnits';
+export { describePaymentStatus } from './formatting/describePaymentStatus';
 export { useBureauNames } from './hooks/useBureauNames';
 export { useMemberChange } from './hooks/useMemberChange';
 export { useMemberDetails } from './hooks/useMemberDetails';

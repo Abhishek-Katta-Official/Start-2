@@ -1,15 +1,10 @@
 import type { DataTableRow, TimelineItem } from '@matrimony/ui';
-import { humanize, shortDate } from '@matrimony/ui';
+import { describePaymentStatus, formatMinorUnits, humanize, shortDate } from '@matrimony/ui';
 import type { PaymentOrder, PaymentOrderDetail, PaymentOrderStatus, SubscriptionPlan } from '@matrimony/api-client';
-import { formatMinorUnits } from '../helpers/formatMinorUnits';
 import type { PaymentOutcome } from '../types/PaymentOutcome';
 import type { PaymentSummaryItem } from '../types/PaymentSummaryItem';
 
 const formatMoment = (value: string) => new Date(value).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-
-const statusLabels: Record<PaymentOrderStatus, string> = {
-  Created: 'Waiting', Pending: 'Pending', Captured: 'Paid', Failed: 'Failed', Cancelled: 'Cancelled', Expired: 'Expired', PartiallyRefunded: 'Partly refunded', Refunded: 'Refunded',
-};
 
 const outcomes: Record<PaymentOrderStatus, Omit<PaymentOutcome, 'message'>> = {
   Created: { tone: 'info', title: 'Waiting for the payment' },
@@ -32,8 +27,6 @@ const outcomeMessages: Record<PaymentOrderStatus, string> = {
   PartiallyRefunded: 'Part of this payment was refunded to your original payment method.',
   Refunded: 'This payment was refunded to your original payment method.',
 };
-
-export const describePaymentStatus = (status: PaymentOrderStatus) => statusLabels[status];
 
 export const mapPaymentOutcome = (order: PaymentOrder): PaymentOutcome => ({ ...outcomes[order.status], message: outcomeMessages[order.status] });
 
