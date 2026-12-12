@@ -138,7 +138,7 @@ To plug in a real provider: add an adapter class in its own project (e.g. `Matri
 - Typecheck all portals: `npm run typecheck` (repo root)
 - Check the method-size rule: `npm run check:rules` (repo root; must report 0)
 - Check Expo health: `npx expo-doctor` inside `apps/<portal>`
-- Feature demo: `npm run demo` (or `demo:public`, `demo:data-entry`, `demo:metadata`; `demo:report` opens the videos) starts the API and the three portals and walks through every feature in Edge with captions (Playwright, `demo/`, see `demo/README.md`)
+- Feature demo: `npm run demo` (or `demo:journey` for the mouse-driven member journey from sign-in to sign-out, `demo:data` for the demo brokers and members, `demo:public`, `demo:data-entry`, `demo:metadata`; `demo:report` opens the videos) starts the API and the three portals and walks through every feature in Edge with captions (Playwright, `demo/`, see `demo/README.md`)
 - Add a frontend dependency: `npx expo install <package>` inside `apps/<portal>` (never plain `npm install`, so versions match the Expo SDK)
 
 ## Coding Rules

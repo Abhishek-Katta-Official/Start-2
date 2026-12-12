@@ -7,7 +7,9 @@ The demo starts everything locally, opens each portal in a visible browser and w
 From the repo root:
 
 ```bash
-npm run demo              # all three portals, one after another
+npm run demo              # demo data, the three portal tours, then the member journey
+npm run demo:journey      # demo data + the member journey only (sign-in to sign-out with the mouse)
+npm run demo:data         # create or check the demo brokers and members only
 npm run demo:public       # Public Portal only
 npm run demo:data-entry   # Data Entry Portal only
 npm run demo:metadata     # Metadata Portal only
@@ -26,6 +28,31 @@ The first run takes a few minutes, because the API builds and migrates LocalDB a
 | Metadata Portal | http://localhost:8083 | `npx expo start --web --port 8083` in `apps/metadata-portal` |
 
 The servers stop when the demo ends, unless they were already running before it started.
+
+## The member journey (with the mouse)
+
+[journey/memberJourney.ts](journey/memberJourney.ts) takes a new member, Ravi Kumar, through 32 chapters on a fresh phone number each run. A visible cursor moves, clicks (with an orange ripple) and types like a person would:
+
+1. Arrives as a guest, compares plans, signs in with the mobile code.
+2. Chooses "Myself", accepts terms and privacy, then fills all nine wizard steps: basic, personal, family, career, lifestyle, horoscope, contact, partner preferences, review and submit.
+3. A second window opens the Data Entry Portal. Broker Suresh signs in, approves Ravi in the verification queue and signs out.
+4. Back on Ravi's screen: the profile is published. He looks at preferences and onboarding, buys Premium through the Simulated gateway and checks his payment history.
+5. He searches (sorted by recently joined, filtered by city), shortlists Sravya, sends Ishita an interest with a message, views her profile and opens Matches with "Why?".
+6. Ishita accepts on her own phone (an API call), Ravi starts a chat, and her reply arrives in the thread.
+7. He visits Shortlists, Memberships, the bureau page and every Account tab, then signs out.
+
+## Demo data
+
+[data/seedDemoData.ts](data/seedDemoData.ts) runs first and can be run any number of times:
+
+| Who | Phone | What |
+|-----|-------|------|
+| Suresh Broker | 9000000011 | MATCHMAKER, Hyderabad branch: reviews and approves profiles |
+| Padma Broker | 9000000012 | BRANCH_STAFF, Bengaluru branch: registers and edits members, takes offline payments |
+| Ishita Malhotra, Sravya Kodali, Nandini Joshi, Tanvi Deshpande | 9833300001-04 | brides with complete, published profiles and active preferences |
+| Aditya Menon, Rohan Bhat, Siddharth Kapoor, Varun Chandra | 9833300005-08 | grooms with complete, published profiles and active preferences |
+
+Everything goes through the real API: OTP sign-in, member registration with consent, every profile section, preferences activation, submission, and approval by the platform admin. Brokers get their role and bureau access through the Identity endpoints.
 
 ## The tours
 
@@ -49,6 +76,11 @@ Set these as environment variables before `npm run demo`:
 |----------|---------|---------|
 | `DEMO_DWELL` | `3500` | milliseconds to stay on each feature |
 | `DEMO_SLOWMO` | `250` | milliseconds between browser actions |
+| `DEMO_MOUSE_STEPS` | `22` | steps the cursor takes moving to each target (more is smoother and slower) |
+| `DEMO_TYPING` | `35` | milliseconds between typed characters |
+| `DEMO_AFTER_CLICK` | `600` | milliseconds to wait after each click |
+| `DEMO_JOURNEY_PHONE` | new each run | phone number for Ravi in the member journey |
+| `DEMO_BROKER_PHONE` | `9000000011` | broker who approves Ravi |
 | `DEMO_HEADLESS` | unset | `1` runs without a visible window, as a quick check |
 | `DEMO_BROWSER` | `msedge` | Playwright channel: `msedge`, `chrome`, or `chromium` after `npx playwright install chromium` |
 | `DEMO_MEMBER_PHONE` | `9876500001` | member used by the Public Portal tour |
