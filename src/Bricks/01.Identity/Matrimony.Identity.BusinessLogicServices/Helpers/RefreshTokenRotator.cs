@@ -11,7 +11,7 @@ public sealed class RefreshTokenRotator(IUserSessionRepository sessions, IUserAc
     {
         var now = timeProvider.GetUtcNow();
         var token = await RequireTokenAsync(rawToken, now, cancellationToken);
-        var (session, user) = await RequireSessionAsync(token, now, cancellationToken);
+        var (session, user) = await ResumeSessionAsync(token, now, cancellationToken);
         var (issued, stored) = starter.IssueRefreshToken(session, now, ipAddress);
         token.RotateTo(stored, now, ipAddress);
         return (user, session, issued);
@@ -31,6 +31,13 @@ public sealed class RefreshTokenRotator(IUserSessionRepository sessions, IUserAc
         if (session is not null) await limiter.RevokeAsync(session, now, "Refresh token reused", cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         throw IdentityErrors.SessionExpired();
+    }
+
+    private async Task<(UserSession Session, UserAccount User)> ResumeSessionAsync(RefreshToken token, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var (session, user) = await RequireSessionAsync(token, now, cancellationToken);
+        user.RecordActivity(now);
+        return (session, user);
     }
 
     private async Task<(UserSession Session, UserAccount User)> RequireSessionAsync(RefreshToken token, DateTimeOffset now, CancellationToken cancellationToken)

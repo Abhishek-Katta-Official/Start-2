@@ -15,6 +15,12 @@ public interface IUserAccountRepository
 
     Task<UserSearchResult> SearchAsync(UserSearchCriteria criteria, CancellationToken cancellationToken);
 
+    Task<IReadOnlyDictionary<Guid, DateTimeOffset>> ListMemberLastActiveAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<Guid>> ListMembersActiveSinceAsync(DateTimeOffset since, CancellationToken cancellationToken);
+
+    Task<IReadOnlyDictionary<Guid, string>> ListDisplayNamesAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken);
+
     Task<int> CountCreatedByAsync(Guid creatorUserId, CancellationToken cancellationToken);
 
     Task SaveChangesAsync(CancellationToken cancellationToken);

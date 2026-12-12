@@ -33,6 +33,8 @@ public sealed class UserAccount : AuditableEntity, IChangeTracked
 
     public DateTimeOffset? LastSignInOn { get; private set; }
 
+    public DateTimeOffset? LastActiveOn { get; private set; }
+
     public DateTimeOffset? PasswordChangedOn { get; private set; }
 
     public string? StatusReason { get; private set; }
@@ -85,9 +87,13 @@ public sealed class UserAccount : AuditableEntity, IChangeTracked
     public void RecordSignIn(DateTimeOffset signedInOn)
     {
         LastSignInOn = signedInOn;
+        LastActiveOn = signedInOn;
         FailedLoginCount = 0;
         LockedUntil = null;
     }
+
+    public void RecordActivity(DateTimeOffset now) =>
+        LastActiveOn = UserActivityRules.ShouldRecord(LastActiveOn, now) ? now : LastActiveOn;
 
     public void RecordFailedSignIn(DateTimeOffset now, AccountLockoutPolicy policy)
     {
