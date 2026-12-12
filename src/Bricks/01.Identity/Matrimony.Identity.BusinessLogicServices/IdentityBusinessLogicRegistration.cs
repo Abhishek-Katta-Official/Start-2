@@ -2,6 +2,7 @@ using Matrimony.Identity.BusinessLogicServices.Helpers;
 using Matrimony.Identity.BusinessLogicServices.Interfaces;
 using Matrimony.Identity.BusinessLogicServices.Options;
 using Matrimony.Identity.BusinessLogicServices.Services;
+using Matrimony.SharedKernel.Activity;
 using Matrimony.SharedKernel.Authorization;
 using Matrimony.SharedKernel.Directory;
 using Matrimony.SharedKernel.Tenancy;
@@ -36,6 +37,7 @@ public static class IdentityBusinessLogicRegistration
             .AddScoped<ISessionValidator, SessionValidator>()
             .AddScoped<IStaffScopeReader, StaffScopeReader>()
             .AddScoped<IUserDirectory, UserDirectory>()
+            .AddScoped<IMemberActivityReader, MemberActivityReader>()
             .AddScoped<ITenantAccessGranter, TenantAccessGranter>()
             .AddScoped<IPermissionReader>(provider => provider.GetRequiredService<EffectiveAccessResolver>())
             .AddSingleton<IAccessTokenIssuer, AccessTokenIssuer>();

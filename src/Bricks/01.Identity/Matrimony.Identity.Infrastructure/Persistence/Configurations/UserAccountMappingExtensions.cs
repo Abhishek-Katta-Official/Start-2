@@ -24,6 +24,7 @@ public static class UserAccountMappingExtensions
         builder.HasIndex(user => user.PhoneNumber).IsUnique().HasFilter("[PhoneNumber] IS NOT NULL");
         builder.HasIndex(user => user.PublicId).IsUnique();
         builder.HasIndex(user => user.Status);
+        builder.HasIndex(user => user.LastActiveOn);
         builder.HasData(StaffSeed.Members.Select(staff => SeedStaff(staff.UserId, staff.Phone, staff.DisplayName, LegacyRoleMapping.ResolvePrimaryRole([staff.RoleCode]))));
     }
 

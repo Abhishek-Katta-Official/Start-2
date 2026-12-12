@@ -10999,6 +10999,9 @@ namespace Matrimony.Identity.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsPhoneVerified")
                         .HasColumnType("bit");
 
+                    b.Property<DateTimeOffset?>("LastActiveOn")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<DateTimeOffset?>("LastSignInOn")
                         .HasColumnType("datetimeoffset");
 
@@ -11044,6 +11047,8 @@ namespace Matrimony.Identity.Infrastructure.Persistence.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("LastActiveOn");
 
                     b.HasIndex("PhoneNumber")
                         .IsUnique()
