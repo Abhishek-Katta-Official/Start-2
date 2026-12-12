@@ -9,5 +9,7 @@ public sealed class PaymentOrderConfiguration : IEntityTypeConfiguration<Payment
     public void Configure(EntityTypeBuilder<PaymentOrder> builder)
     {
         builder.ToTable("PaymentOrders").MapOrderColumns().MapOrderIndexes();
+        builder.Ignore(order => order.RefundableMinorUnits);
+        builder.Ignore(order => order.IsOffline);
     }
 }

@@ -17,6 +17,12 @@ public sealed class PaymentLedgerRepository(PaymentDbContext context) : IPayment
     public async Task<IReadOnlyList<PaymentTransaction>> ListTransactionsAsync(Guid orderId, CancellationToken cancellationToken) =>
         await context.PaymentTransactions.AsNoTracking().Where(transaction => transaction.PaymentOrderId == orderId).OrderBy(transaction => transaction.OccurredOn).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<PaymentWebhookReceipt>> ListReceiptsAsync(int take, CancellationToken cancellationToken) =>
+        await context.PaymentWebhookReceipts.AsNoTracking().OrderByDescending(receipt => receipt.ReceivedOn).Take(take).ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<PaymentWebhookReceipt>> ListReceiptsForOrderAsync(Guid orderId, CancellationToken cancellationToken) =>
+        await context.PaymentWebhookReceipts.AsNoTracking().Where(receipt => receipt.PaymentOrderId == orderId).OrderBy(receipt => receipt.ReceivedOn).ToListAsync(cancellationToken);
+
     public Task<bool> HasProcessedReceiptAsync(string deduplicationKey, CancellationToken cancellationToken) =>
         context.PaymentWebhookReceipts.AnyAsync(receipt => receipt.DeduplicationKey == deduplicationKey && receipt.ProcessingStatus == WebhookProcessingStatus.Processed, cancellationToken);
 

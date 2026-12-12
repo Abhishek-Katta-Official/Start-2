@@ -14,6 +14,7 @@ public static class PaymentInfrastructureRegistration
             .AddBrickDbContext<PaymentDbContext>(configuration, PaymentDbContext.SchemaName)
             .AddScoped<IPaymentOrderRepository, PaymentOrderRepository>()
             .AddScoped<IPaymentLedgerRepository, PaymentLedgerRepository>()
+            .AddScoped<IPaymentSettlementRepository, PaymentSettlementRepository>()
             .AddScoped<IPaymentOrderNumberSequence, PaymentOrderNumberSequence>()
             .AddScoped<IPaymentUnitOfWork, PaymentUnitOfWork>();
 }

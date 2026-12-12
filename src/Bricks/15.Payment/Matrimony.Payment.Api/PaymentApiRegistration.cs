@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Payment.BusinessLogicServices;
 using Matrimony.Payment.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,5 +12,6 @@ public static class PaymentApiRegistration
         services
             .AddPaymentBusinessLogic()
             .AddPaymentSchedule()
-            .AddPaymentInfrastructure(configuration);
+            .AddPaymentInfrastructure(configuration)
+            .AddBrickControllers(typeof(PaymentApiRegistration).Assembly);
 }

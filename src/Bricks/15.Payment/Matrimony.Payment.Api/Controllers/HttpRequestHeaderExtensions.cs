@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Http;
 
-namespace Matrimony.Payment.Api.Endpoints;
+namespace Matrimony.Payment.Api.Controllers;
 
 public static class HttpRequestHeaderExtensions
 {

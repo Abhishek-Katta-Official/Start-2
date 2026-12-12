@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Identity.Api.Endpoints;
 using Matrimony.Member.Api.Endpoints;
 using Matrimony.MemberOnboarding.Api.Endpoints;
@@ -13,7 +14,6 @@ using Matrimony.Branch.Api.Endpoints;
 using Matrimony.Matchmaker.Api.Endpoints;
 using Matrimony.Crm.Api.Endpoints;
 using Matrimony.Subscription.Api.Endpoints;
-using Matrimony.Payment.Api.Endpoints;
 using Matrimony.Verification.Api.Endpoints;
 using Matrimony.PrivacySafety.Api.Endpoints;
 using Matrimony.Notification.Api.Endpoints;
@@ -41,10 +41,10 @@ public static class BrickEndpointMapping
             .MapMatchmakerEndpoints()
             .MapCrmEndpoints()
             .MapSubscriptionEndpoints()
-            .MapPaymentEndpoints()
             .MapVerificationEndpoints()
             .MapPrivacySafetyEndpoints()
             .MapNotificationEndpoints()
             .MapAdminEndpoints()
-            .MapReportingEndpoints();
+            .MapReportingEndpoints()
+            .MapBrickControllers();
 }

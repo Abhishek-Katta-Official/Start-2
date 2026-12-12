@@ -1,4 +1,6 @@
 using Matrimony.Payment.Domain.Entities;
+using Matrimony.Payment.Domain.Enums;
+using Matrimony.Payment.Domain.Values;
 
 namespace Matrimony.Payment.Domain.Repositories;
 
@@ -15,6 +17,8 @@ public interface IPaymentOrderRepository
     Task<IReadOnlyList<PaymentOrder>> ListByPayerAsync(Guid payerUserId, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<PaymentOrder>> ListAsync(int take, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<PaymentOrder>> ListInScopeAsync(PaymentScope scope, PaymentOrderStatus? status, int take, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<PaymentOrder>> ListOpenExpiredAsync(DateTimeOffset now, int take, CancellationToken cancellationToken);
 }

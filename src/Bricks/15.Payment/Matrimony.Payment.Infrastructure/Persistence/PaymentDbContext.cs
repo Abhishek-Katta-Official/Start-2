@@ -22,6 +22,10 @@ public sealed class PaymentDbContext(DbContextOptions<PaymentDbContext> options,
 
     public DbSet<PaymentOutboxMessage> PaymentOutboxMessages => Set<PaymentOutboxMessage>();
 
+    public DbSet<PaymentRefund> PaymentRefunds => Set<PaymentRefund>();
+
+    public DbSet<OfflinePayment> OfflinePayments => Set<OfflinePayment>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

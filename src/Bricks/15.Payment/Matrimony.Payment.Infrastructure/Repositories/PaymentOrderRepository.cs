@@ -1,6 +1,7 @@
 using Matrimony.Payment.Domain.Entities;
 using Matrimony.Payment.Domain.Enums;
 using Matrimony.Payment.Domain.Repositories;
+using Matrimony.Payment.Domain.Values;
 using Matrimony.Payment.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,6 +25,9 @@ public sealed class PaymentOrderRepository(PaymentDbContext context) : IPaymentO
 
     public async Task<IReadOnlyList<PaymentOrder>> ListAsync(int take, CancellationToken cancellationToken) =>
         await context.PaymentOrders.AsNoTracking().OrderByDescending(order => order.CreatedOn).Take(take).ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<PaymentOrder>> ListInScopeAsync(PaymentScope scope, PaymentOrderStatus? status, int take, CancellationToken cancellationToken) =>
+        await context.PaymentOrders.AsNoTracking().WithinScope(scope).Where(order => status == null || order.Status == status).OrderByDescending(order => order.CreatedOn).Take(take).ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<PaymentOrder>> ListOpenExpiredAsync(DateTimeOffset now, int take, CancellationToken cancellationToken) =>
         await context.PaymentOrders

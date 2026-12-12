@@ -2,11 +2,12 @@ using Matrimony.Payment.BusinessLogicServices.Helpers;
 using Matrimony.Payment.BusinessLogicServices.Mappers;
 using Matrimony.Payment.Domain.Entities;
 using Matrimony.Payment.Domain.Repositories;
+using Matrimony.SharedKernel.Members;
 using Matrimony.SharedKernel.Payments;
 
 namespace Matrimony.Payment.BusinessLogicServices.Services;
 
-public sealed class PaymentOrderService(IPaymentOrderRepository orders, IPaymentOrderNumberSequence numbers, GatewayCheckout checkout, PaymentCommitter committer, TimeProvider timeProvider) : IPaymentOrderService
+public sealed class PaymentOrderService(IPaymentOrderRepository orders, IPaymentOrderNumberSequence numbers, GatewayCheckout checkout, PaymentCommitter committer, IMemberPlacementReader placements, TimeProvider timeProvider) : IPaymentOrderService
 {
     public async Task<PaymentCheckout> CreateOrderAsync(PaymentOrderCommand command, CancellationToken cancellationToken) =>
         (await orders.FindByIdempotencyKeyAsync(command.IdempotencyKey, cancellationToken))?.MapToCheckout(null) ?? await StartNewAsync(command, cancellationToken);
@@ -21,7 +22,8 @@ public sealed class PaymentOrderService(IPaymentOrderRepository orders, IPayment
 
     private async Task<PaymentOrder> OpenAsync(PaymentOrderCommand command, CancellationToken cancellationToken)
     {
-        var order = PaymentOrder.Open(command.MapToOpening(await numbers.NextAsync(cancellationToken)), timeProvider.GetUtcNow());
+        var placement = await placements.ReadAsync(command.PayerUserId, cancellationToken);
+        var order = PaymentOrder.Open(command.MapToOpening(await numbers.NextAsync(cancellationToken), placement), timeProvider.GetUtcNow());
         orders.Add(order);
         await committer.CommitAsync(cancellationToken);
         return order;

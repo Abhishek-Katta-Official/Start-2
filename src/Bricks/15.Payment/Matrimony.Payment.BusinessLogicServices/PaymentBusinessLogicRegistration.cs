@@ -13,10 +13,12 @@ public static class PaymentBusinessLogicRegistration
     {
         services.TryAddSingleton(TimeProvider.System);
         return services
-            .AddScoped<PaymentCommitter>().AddScoped<PaymentOutcomeRecorder>().AddScoped<GatewayCheckout>().AddScoped<WebhookJudge>()
+            .AddScoped<PaymentCommitter>().AddScoped<PaymentOutcomeRecorder>().AddScoped<GatewayCheckout>().AddScoped<WebhookJudge>().AddScoped<PaymentAccessGuard>().AddScoped<RefundExecutor>()
             .AddScoped<IPaymentOrderService, PaymentOrderService>()
             .AddScoped<IPaymentWebhookService, PaymentWebhookService>()
             .AddScoped<IPaymentQueryService, PaymentQueryService>()
+            .AddScoped<IPaymentRefundService, PaymentRefundService>()
+            .AddScoped<IOfflinePaymentService, OfflinePaymentService>()
             .AddScoped<PaymentOutboxDispatcher>()
             .AddScoped<PaymentExpiryRunner>();
     }

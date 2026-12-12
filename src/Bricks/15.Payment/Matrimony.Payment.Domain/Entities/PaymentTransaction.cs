@@ -31,4 +31,11 @@ public sealed class PaymentTransaction : AuditableEntity
             PaymentOrderId = order.Id, TransactionType = type, Status = status, GatewayReference = order.GatewayPaymentReference, AmountMinorUnits = order.AmountMinorUnits,
             Currency = order.Currency, FailureCode = order.FailureCode, OccurredOn = now,
         };
+
+    public static PaymentTransaction RecordRefund(PaymentRefund refund, DateTimeOffset now) =>
+        new()
+        {
+            PaymentOrderId = refund.PaymentOrderId, TransactionType = PaymentTransactionType.Refund, Status = refund.Status == PaymentRefundStatus.Succeeded ? PaymentTransactionStatus.Succeeded : PaymentTransactionStatus.Failed,
+            GatewayReference = refund.GatewayRefundReference, AmountMinorUnits = refund.AmountMinorUnits, Currency = refund.Currency, FailureCode = refund.FailureCode, OccurredOn = now,
+        };
 }

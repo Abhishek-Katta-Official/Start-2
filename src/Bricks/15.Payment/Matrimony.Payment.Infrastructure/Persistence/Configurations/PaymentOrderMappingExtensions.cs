@@ -22,8 +22,14 @@ public static class PaymentOrderMappingExtensions
         builder.HasIndex(order => order.OrderNumber).IsUnique().HasFilter("[IsDeleted] = 0");
         builder.HasIndex(order => order.IdempotencyKey).IsUnique().HasFilter("[IsDeleted] = 0");
         builder.HasIndex(order => new { order.Gateway, order.GatewayOrderReference });
+        return builder.MapLookupIndexes();
+    }
+
+    private static EntityTypeBuilder<PaymentOrder> MapLookupIndexes(this EntityTypeBuilder<PaymentOrder> builder)
+    {
         builder.HasIndex(order => new { order.PayerUserId, order.CreatedOn });
         builder.HasIndex(order => new { order.Status, order.ExpiresOn });
+        builder.HasIndex(order => new { order.TenantId, order.BranchId, order.CreatedOn });
         return builder;
     }
 
