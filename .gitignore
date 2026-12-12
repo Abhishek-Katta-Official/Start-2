@@ -19,3 +19,5 @@ App_Data/
 
 demo/report/
 demo/results/
+
+.claude/worktrees/
