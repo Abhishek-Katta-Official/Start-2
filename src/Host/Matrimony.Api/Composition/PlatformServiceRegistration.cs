@@ -19,7 +19,8 @@ public static class PlatformServiceRegistration
         services.AddHttpContextAccessor().AddScoped<IUserContext, HttpUserContext>().AddScoped<ITenantContext, HttpTenantContext>();
         services.AddProblemDetails().AddExceptionHandler<BusinessRuleExceptionHandler>();
         services.AddIdentityAuthentication(configuration).AddIntegrationSockets(configuration);
-        services.AddEndpointsApiExplorer().AddSwaggerGen();
+        services.AddControllers(ControllerConventions.Apply);
+        services.AddEndpointsApiExplorer().AddMatrimonySwagger();
         return services.AddPortalCors(configuration);
     }
 
