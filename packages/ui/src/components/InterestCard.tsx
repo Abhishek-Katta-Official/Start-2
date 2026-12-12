@@ -2,6 +2,7 @@ import { ActivityIndicator } from 'react-native';
 import { colors } from '@matrimony/config';
 import { describeInterestBadges, describeInterestMeta, describeInterestNote } from '../formatting/describeInterest';
 import { listInterestActions } from '../formatting/listInterestActions';
+import { describeInterestActionLabel } from '../helpers/describeInterestActionLabel';
 import { describeMessageSheet } from '../helpers/describeMessageSheet';
 import { useInterestCardActions } from '../hooks/useInterestCardActions';
 import type { InterestCardProps } from '../types/InterestCardProps';
@@ -20,13 +21,17 @@ export function InterestCard({ interest, onAct, isBusy = false }: InterestCardPr
       matchLabel={describeInterestNote(interest)}
       badges={describeInterestBadges(interest)}
     >
-      {isBusy ? (
-        <ActivityIndicator color={colors.primary} accessibilityLabel="Updating this interest" />
-      ) : (
-        listInterestActions(interest).map((option) => (
-          <PremiumButton key={option.action} label={option.label} variant={option.variant} onPress={() => actions.press(option.action)} />
-        ))
-      )}
+      {listInterestActions(interest).map((option) => (
+        <PremiumButton
+          key={option.action}
+          label={option.label}
+          variant={option.variant}
+          accessibilityLabel={describeInterestActionLabel(option, interest.otherDisplayName)}
+          isDisabled={isBusy}
+          onPress={() => actions.press(option.action)}
+        />
+      ))}
+      {isBusy ? <ActivityIndicator color={colors.primary} accessibilityLabel="Updating this interest" /> : null}
       <DeclineReasonSheet isVisible={actions.openAction === 'decline'} personName={interest.otherDisplayName} onConfirm={actions.confirm} onClose={actions.close} />
       <InterestMessageSheet
         isVisible={actions.openAction === 'request-information' || actions.openAction === 'respond-information'}

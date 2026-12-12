@@ -10,14 +10,17 @@ const labelColors = {
   ghost: colors.primary,
 } as const;
 
-export function PremiumButton({ label, variant = 'primary', onPress }: PremiumButtonProps) {
+export function PremiumButton({ label, variant = 'primary', onPress, accessibilityLabel, isDisabled = false }: PremiumButtonProps) {
   const content = <Text style={[styles.label, { color: labelColors[variant] }]}>{label}</Text>;
 
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ disabled: isDisabled }}
+      disabled={isDisabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.base, styles[variant], pressed && styles.pressed]}
+      style={({ pressed }) => [styles.base, styles[variant], pressed && styles.pressed, isDisabled && styles.disabled]}
     >
       {variant === 'gold' ? (
         <LinearGradient colors={gradients.gold.colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.gradient}>
@@ -43,6 +46,7 @@ const styles = StyleSheet.create({
   secondary: { backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.primary },
   ghost: { backgroundColor: 'transparent' },
   pressed: { opacity: 0.85 },
+  disabled: { opacity: 0.5 },
   gradient: { paddingVertical: 12, paddingHorizontal: spacing.lg },
   label: { ...typography.bodyStrong, textAlign: 'center' },
 });
