@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Member.BusinessLogicServices;
 using Matrimony.Member.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,5 +12,6 @@ public static class MemberApiRegistration
         services
             .AddMemberBusinessLogic()
             .AddMemberOutboxDispatch()
-            .AddMemberInfrastructure(configuration);
+            .AddMemberInfrastructure(configuration)
+            .AddBrickControllers(typeof(MemberApiRegistration).Assembly);
 }

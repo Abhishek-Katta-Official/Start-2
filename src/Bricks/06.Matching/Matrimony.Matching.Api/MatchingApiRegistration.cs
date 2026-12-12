@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Matching.BusinessLogicServices;
 using Matrimony.Matching.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,5 +12,6 @@ public static class MatchingApiRegistration
         services
             .AddMatchingBusinessLogic()
             .AddMatchingDailyRecalculation()
-            .AddMatchingInfrastructure(configuration);
+            .AddMatchingInfrastructure(configuration)
+            .AddBrickControllers(typeof(MatchingApiRegistration).Assembly);
 }

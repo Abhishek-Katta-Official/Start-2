@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.PrivacySafety.BusinessLogicServices;
 using Matrimony.PrivacySafety.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,5 +12,6 @@ public static class PrivacySafetyApiRegistration
         services
             .AddPrivacySafetyBusinessLogic()
             .AddPrivacySafetySchedule()
-            .AddPrivacySafetyInfrastructure(configuration);
+            .AddPrivacySafetyInfrastructure(configuration)
+            .AddBrickControllers(typeof(PrivacySafetyApiRegistration).Assembly);
 }

@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Search.BusinessLogicServices;
 using Matrimony.Search.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,5 +12,6 @@ public static class SearchApiRegistration
         services
             .AddSearchBusinessLogic()
             .AddSearchSchedule()
-            .AddSearchInfrastructure(configuration);
+            .AddSearchInfrastructure(configuration)
+            .AddBrickControllers(typeof(SearchApiRegistration).Assembly);
 }

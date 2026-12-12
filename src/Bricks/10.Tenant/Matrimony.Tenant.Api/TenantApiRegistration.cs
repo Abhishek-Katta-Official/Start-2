@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Tenant.BusinessLogicServices;
 using Matrimony.Tenant.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,5 +12,6 @@ public static class TenantApiRegistration
         services
             .AddTenantBusinessLogic()
             .AddTenantOutboxDispatch()
-            .AddTenantInfrastructure(configuration);
+            .AddTenantInfrastructure(configuration)
+            .AddBrickControllers(typeof(TenantApiRegistration).Assembly);
 }

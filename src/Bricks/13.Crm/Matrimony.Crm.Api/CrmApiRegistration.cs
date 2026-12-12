@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Crm.BusinessLogicServices;
 using Matrimony.Crm.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -10,5 +11,6 @@ public static class CrmApiRegistration
     public static IServiceCollection AddCrmApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddCrmBusinessLogic()
-            .AddCrmInfrastructure(configuration);
+            .AddCrmInfrastructure(configuration)
+            .AddBrickControllers(typeof(CrmApiRegistration).Assembly);
 }

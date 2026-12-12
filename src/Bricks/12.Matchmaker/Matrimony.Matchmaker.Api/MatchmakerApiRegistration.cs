@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Matchmaker.BusinessLogicServices;
 using Matrimony.Matchmaker.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -10,5 +11,6 @@ public static class MatchmakerApiRegistration
     public static IServiceCollection AddMatchmakerApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddMatchmakerBusinessLogic()
-            .AddMatchmakerInfrastructure(configuration);
+            .AddMatchmakerInfrastructure(configuration)
+            .AddBrickControllers(typeof(MatchmakerApiRegistration).Assembly);
 }

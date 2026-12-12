@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Preferences.BusinessLogicServices;
 using Matrimony.Preferences.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,5 +12,6 @@ public static class PreferencesApiRegistration
         services
             .AddPreferencesBusinessLogic()
             .AddPreferenceSchedule()
-            .AddPreferencesInfrastructure(configuration);
+            .AddPreferencesInfrastructure(configuration)
+            .AddBrickControllers(typeof(PreferencesApiRegistration).Assembly);
 }

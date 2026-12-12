@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Chat.BusinessLogicServices;
 using Matrimony.Chat.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,5 +12,6 @@ public static class ChatApiRegistration
         services
             .AddChatBusinessLogic()
             .AddChatSchedule()
-            .AddChatInfrastructure(configuration);
+            .AddChatInfrastructure(configuration)
+            .AddBrickControllers(typeof(ChatApiRegistration).Assembly);
 }

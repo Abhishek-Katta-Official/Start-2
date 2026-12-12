@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Identity.BusinessLogicServices;
 using Matrimony.Identity.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -10,5 +11,6 @@ public static class IdentityApiRegistration
     public static IServiceCollection AddIdentityApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddIdentityBusinessLogic(configuration)
-            .AddIdentityInfrastructure(configuration);
+            .AddIdentityInfrastructure(configuration)
+            .AddBrickControllers(typeof(IdentityApiRegistration).Assembly);
 }

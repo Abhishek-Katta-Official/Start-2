@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Subscription.BusinessLogicServices;
 using Matrimony.Subscription.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,5 +12,6 @@ public static class SubscriptionApiRegistration
         services
             .AddSubscriptionBusinessLogic()
             .AddSubscriptionSchedule()
-            .AddSubscriptionInfrastructure(configuration);
+            .AddSubscriptionInfrastructure(configuration)
+            .AddBrickControllers(typeof(SubscriptionApiRegistration).Assembly);
 }

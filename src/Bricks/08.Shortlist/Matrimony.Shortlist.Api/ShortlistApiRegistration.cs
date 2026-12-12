@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Shortlist.BusinessLogicServices;
 using Matrimony.Shortlist.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,5 +12,6 @@ public static class ShortlistApiRegistration
         services
             .AddShortlistBusinessLogic()
             .AddShortlistSchedule()
-            .AddShortlistInfrastructure(configuration);
+            .AddShortlistInfrastructure(configuration)
+            .AddBrickControllers(typeof(ShortlistApiRegistration).Assembly);
 }

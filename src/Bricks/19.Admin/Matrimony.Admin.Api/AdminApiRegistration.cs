@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Admin.BusinessLogicServices;
 using Matrimony.Admin.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -10,5 +11,6 @@ public static class AdminApiRegistration
     public static IServiceCollection AddAdminApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddAdminBusinessLogic()
-            .AddAdminInfrastructure(configuration);
+            .AddAdminInfrastructure(configuration)
+            .AddBrickControllers(typeof(AdminApiRegistration).Assembly);
 }

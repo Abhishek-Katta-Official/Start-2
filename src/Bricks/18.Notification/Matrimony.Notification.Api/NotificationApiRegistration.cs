@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Notification.BusinessLogicServices;
 using Matrimony.Notification.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -10,5 +11,6 @@ public static class NotificationApiRegistration
     public static IServiceCollection AddNotificationApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddNotificationBusinessLogic()
-            .AddNotificationInfrastructure(configuration);
+            .AddNotificationInfrastructure(configuration)
+            .AddBrickControllers(typeof(NotificationApiRegistration).Assembly);
 }

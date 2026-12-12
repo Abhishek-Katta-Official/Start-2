@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Profile.BusinessLogicServices;
 using Matrimony.Profile.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,5 +12,6 @@ public static class ProfileApiRegistration
         services
             .AddProfileBusinessLogic()
             .AddProfileOutboxDispatch()
-            .AddProfileInfrastructure(configuration);
+            .AddProfileInfrastructure(configuration)
+            .AddBrickControllers(typeof(ProfileApiRegistration).Assembly);
 }

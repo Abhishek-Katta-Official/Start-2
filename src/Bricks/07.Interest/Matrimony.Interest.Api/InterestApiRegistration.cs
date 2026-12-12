@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Interest.BusinessLogicServices;
 using Matrimony.Interest.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,5 +12,6 @@ public static class InterestApiRegistration
         services
             .AddInterestBusinessLogic()
             .AddInterestSchedule()
-            .AddInterestInfrastructure(configuration);
+            .AddInterestInfrastructure(configuration)
+            .AddBrickControllers(typeof(InterestApiRegistration).Assembly);
 }

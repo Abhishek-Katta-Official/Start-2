@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Reporting.BusinessLogicServices;
 using Matrimony.Reporting.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -10,5 +11,6 @@ public static class ReportingApiRegistration
     public static IServiceCollection AddReportingApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddReportingBusinessLogic()
-            .AddReportingInfrastructure(configuration);
+            .AddReportingInfrastructure(configuration)
+            .AddBrickControllers(typeof(ReportingApiRegistration).Assembly);
 }

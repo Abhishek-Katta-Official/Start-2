@@ -1,3 +1,4 @@
+using Matrimony.Endpoints.Controllers;
 using Matrimony.Verification.BusinessLogicServices;
 using Matrimony.Verification.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -10,5 +11,6 @@ public static class VerificationApiRegistration
     public static IServiceCollection AddVerificationApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddVerificationBusinessLogic()
-            .AddVerificationInfrastructure(configuration);
+            .AddVerificationInfrastructure(configuration)
+            .AddBrickControllers(typeof(VerificationApiRegistration).Assembly);
 }
