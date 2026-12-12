@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-12T19:33:01.848Z",
+  "updatedOn": "2026-12-12T19:55:05.263Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -47,7 +47,7 @@
       "agent": "brick agents, platform-engineer, code-quality-reviewer",
       "status": "running",
       "commit": "c63972e",
-      "summary": "Wave 1: Identity, Interest and Privacy resumed; Profile, Platform and Search next (max three at once)"
+      "summary": "All 15 stories merged: 733 tests pass, 0 warnings, 5 migrations applied; platform work and code review left"
     },
     {
       "number": 6,
@@ -151,7 +151,7 @@
       "name": "search-brick",
       "role": "Search",
       "step": 5,
-      "status": "running",
+      "status": "done",
       "branch": "worktree-agent-ac65df67181615187",
       "stories": [
         "SRCH-34",
@@ -159,8 +159,8 @@
         "SRCH-35"
       ],
       "startedOn": "2026-12-12T19:27:48.107Z",
-      "finishedOn": null,
-      "notes": "Resumed; its dependencies (Identity, Interest, Privacy) are built",
+      "finishedOn": "2026-12-12T19:55:04.898Z",
+      "notes": "SRCH-34..36 built and merged; 733 tests pass on the merged code",
       "model": "opus",
       "effort": "inherited",
       "modelNote": "Started before the router; resumed on its original model"
@@ -253,7 +253,7 @@
       "brick": "Profile",
       "title": "Show Matches photos to connected members",
       "points": 3,
-      "status": "built",
+      "status": "merged",
       "isDefect": true
     },
     {
@@ -262,7 +262,7 @@
       "brick": "Profile",
       "title": "Photo requests for On request photos",
       "points": 5,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -271,7 +271,7 @@
       "brick": "Profile",
       "title": "Photo state on the profile view and a requests inbox",
       "points": 3,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -280,7 +280,7 @@
       "brick": "Search",
       "title": "Opposite-gender default in every member search",
       "points": 3,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": true
     },
     {
@@ -289,7 +289,7 @@
       "brick": "Search",
       "title": "Hide profiles I already contacted or declined",
       "points": 3,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -298,7 +298,7 @@
       "brick": "Search",
       "title": "Recently active filter and card signal",
       "points": 5,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -358,7 +358,6 @@
   ],
   "remaining": [
     "Merge Identity, Interest, Privacy and safety, Profile, then Search last",
-    "Apply the four migrations to LocalDB and run every check after each merge",
     "Code-quality review of each merged brick",
     "Merge the Docker and Kubernetes work and add an API health endpoint if missing",
     "Add the Privacy centre and Photo requests screens to the design tokens",
