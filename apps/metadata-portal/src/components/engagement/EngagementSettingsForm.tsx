@@ -10,7 +10,7 @@ export function EngagementSettingsForm({ interest, shortlist }: EngagementSettin
   const saver = useSaveEngagementSettings();
   return (
     <>
-      <FormCard title="Interests" subtitle="Unanswered interests expire after the waiting period (a daily job runs at 01:00 UTC). Paid means any active plan except Free.">
+      <FormCard title="Interests" subtitle="Unanswered interests expire after the waiting period (a daily job runs at 01:00 UTC). Paid means any active plan except Free. Members with too many overdue replies must answer them before sending more; matchmakers bypass this.">
         <ResponsiveGrid>
           {interestFields.map((field) => (
             <TextField key={field.key} label={field.label} value={form.values[field.key]} onChangeText={form.bind(field.key)} keyboardType="number-pad" maxLength={4} />

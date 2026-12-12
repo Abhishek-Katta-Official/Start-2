@@ -5,6 +5,8 @@ export const interestFields: readonly EngagementField[] = [
   { key: 'coolingOffDays', label: 'Cooling-off days after a decline' },
   { key: 'freeDailyInterestLimit', label: 'Interests per day (free members)' },
   { key: 'paidDailyInterestLimit', label: 'Interests per day (paid plans)' },
+  { key: 'replyNudgeThreshold', label: 'Overdue replies that pause sending (0 = off)' },
+  { key: 'replyNudgeAfterDays', label: 'Days before a received interest is overdue' },
 ];
 
 export const shortlistFields: readonly EngagementField[] = [

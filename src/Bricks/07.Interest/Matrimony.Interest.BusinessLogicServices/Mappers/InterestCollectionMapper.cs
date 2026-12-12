@@ -21,8 +21,20 @@ public static class InterestCollectionMapper
             summary.DailyLimit,
             summary.HasPaidPlan);
 
-    public static InterestSummaryResponse MapToSummary(this InterestCounts counts, int sentToday, int dailyLimit, bool hasPaidPlan) =>
-        new(counts.ReceivedAwaiting, counts.SentAwaiting, counts.Accepted, counts.ActiveConnections, sentToday, dailyLimit, hasPaidPlan);
+    public static InterestSummaryResponse MapToSummary(this InterestCounts counts, int sentToday, int dailyLimit, bool hasPaidPlan, InterestReplyBacklog backlog, InterestPolicySettings settings) =>
+        new(
+            counts.ReceivedAwaiting,
+            counts.SentAwaiting,
+            counts.Accepted,
+            counts.ActiveConnections,
+            sentToday,
+            dailyLimit,
+            hasPaidPlan,
+            backlog.AwaitingReply,
+            backlog.OverdueReply,
+            InterestReplyNudgeRules.IsSendingPaused(backlog.OverdueReply, settings),
+            settings.ReplyNudgeThreshold,
+            settings.ReplyNudgeAfterDays);
 
     public static InterestPageResponse MapToPage(this IReadOnlyList<InterestResponse> items, int totalCount, int page, int pageSize) => new(items, totalCount, page, pageSize);
 }

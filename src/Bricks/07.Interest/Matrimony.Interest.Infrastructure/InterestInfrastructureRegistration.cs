@@ -19,5 +19,6 @@ public static class InterestInfrastructureRegistration
             .AddScoped<IInterestAuditRepository, InterestAuditRepository>()
             .AddScoped<IInterestOutboxRepository, InterestOutboxRepository>()
             .AddScoped<IInterestUnitOfWork, InterestUnitOfWork>()
-            .AddScoped<IInterestConnectionReader, InterestConnectionReader>();
+            .AddScoped<IInterestConnectionReader, InterestConnectionReader>()
+            .AddScoped<IInterestHistoryReader, InterestHistoryReader>();
 }

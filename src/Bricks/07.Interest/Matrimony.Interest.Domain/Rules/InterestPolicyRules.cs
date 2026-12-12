@@ -26,6 +26,8 @@ public static class InterestPolicyRules
             (settings.MaximumInformationRequests is < 0 or > 5, "Information requests per interest must be between 0 and 5."),
             (settings.ReinterestCooldownDays is < 0 or > 365, "Re-interest cooldown must be between 0 and 365 days."),
             (settings.IntroductoryMessageRequired && !settings.AllowIntroductoryMessage, "A message can't be required when messages are turned off."),
+            (settings.ReplyNudgeThreshold is < 0 or > InterestReplyNudgeRules.MaximumThreshold, $"The reply nudge threshold must be between 0 (off) and {InterestReplyNudgeRules.MaximumThreshold}."),
+            (settings.ReplyNudgeAfterDays is < 1 or > InterestReplyNudgeRules.MaximumAfterDays, $"Days before an interest counts as overdue must be between 1 and {InterestReplyNudgeRules.MaximumAfterDays}."),
         }.Where(check => check.IsInvalid).Select(check => check.Issue).ToList();
 
     public static InterestPolicySettings Narrow(InterestPolicySettings parent, InterestPolicySettings child) =>
@@ -50,10 +52,13 @@ public static class InterestPolicyRules
             RequireSubscription = child.RequireSubscription || parent.RequireSubscription,
             RequireMatchmakerApproval = child.RequireMatchmakerApproval || parent.RequireMatchmakerApproval,
             AllowBulkInterest = child.AllowBulkInterest && parent.AllowBulkInterest,
+            ReplyNudgeThreshold = InterestReplyNudgeRules.NarrowThreshold(parent.ReplyNudgeThreshold, child.ReplyNudgeThreshold),
+            ReplyNudgeAfterDays = Math.Min(child.ReplyNudgeAfterDays, parent.ReplyNudgeAfterDays),
         };
 
     public static void EnsureOnlyTightens(InterestPolicySettings parent, InterestPolicySettings child)
     {
+        if (InterestReplyNudgeRules.Loosens(parent, child)) throw new BusinessRuleException("interest.policy_too_loose", "A tenant or branch can only tighten the reply nudge: a lower threshold above zero, or fewer days.", [$"parentThreshold={parent.ReplyNudgeThreshold}", $"parentAfterDays={parent.ReplyNudgeAfterDays}"]);
         if (Narrow(parent, child) != child) throw new BusinessRuleException("interest.policy_weakens_parent", "A tenant or branch policy can only tighten the limits and safety rules set above it.");
     }
 
@@ -70,6 +75,6 @@ public static class InterestPolicyRules
         {
             Enums.InterestPolicyScope.Branch => Resolve(layers with { Branch = null }).Settings,
             Enums.InterestPolicyScope.Tenant => Resolve(layers with { Tenant = null, Branch = null }).Settings,
-            _ => InterestPolicySettings.Default with { AllowReinterestAfterDecline = true, AllowBulkInterest = true, MaximumMessageLength = InterestMessageRules.AbsoluteMaximumLength, MaximumPendingOutgoing = 500, MaximumPendingIncoming = 5000, FreeDailyRequests = 100, PaidDailyRequests = 100, MaximumRemindersPerRequest = 5, MaximumInformationRequests = 5, ReinterestCooldownDays = 0 },
+            _ => InterestPolicySettings.Default with { AllowReinterestAfterDecline = true, AllowBulkInterest = true, MaximumMessageLength = InterestMessageRules.AbsoluteMaximumLength, MaximumPendingOutgoing = 500, MaximumPendingIncoming = 5000, FreeDailyRequests = 100, PaidDailyRequests = 100, MaximumRemindersPerRequest = 5, MaximumInformationRequests = 5, ReinterestCooldownDays = 0, ReplyNudgeThreshold = 0, ReplyNudgeAfterDays = InterestReplyNudgeRules.MaximumAfterDays },
         };
 }

@@ -4,5 +4,6 @@ public enum InterestMessageType
 {
     Introduction,
     InformationRequest,
-    InformationResponse
+    InformationResponse,
+    Decline
 }

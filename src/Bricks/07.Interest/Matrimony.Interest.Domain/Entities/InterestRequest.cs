@@ -115,8 +115,10 @@ public sealed class InterestRequest : AuditableEntity
     public void Decline(InterestChange change, InterestReplyInput reply, int maximumMessageLength)
     {
         EnsureRecipientCanAnswer(change);
+        var decline = new InterestReplyInput(InterestMessageRules.NormalizeOptional(reply.Message, maximumMessageLength), InterestDeclineReasons.Normalize(reply.ReasonCode));
         Move(InterestTransition.Decline, change);
-        Reply(InterestReplyType.Decline, reply with { Message = InterestMessageRules.NormalizeOptional(reply.Message, maximumMessageLength) }, change);
+        Reply(InterestReplyType.Decline, decline, change);
+        WriteDeclineMessage(decline, change);
     }
 
     public void RequestInformation(InterestChange change, InterestReplyInput reply, InterestPolicySettings settings)
@@ -223,6 +225,12 @@ public sealed class InterestRequest : AuditableEntity
     {
         if (Message is null) return;
         _messages.Add(InterestMessage.Write(Id, InterestMessageType.Introduction, SenderUserId, actor.UserId, Message, null, now));
+    }
+
+    private void WriteDeclineMessage(InterestReplyInput decline, InterestChange change)
+    {
+        if (decline.Message is null && decline.ReasonCode is null) return;
+        WriteMessage(InterestMessageType.Decline, ReceiverUserId, decline.Message ?? string.Empty, decline.ReasonCode, change);
     }
 
     private void WriteMessage(InterestMessageType type, Guid memberUserId, string text, string? reasonCode, InterestChange change)

@@ -3,6 +3,8 @@ export interface EngagementFormValues {
   coolingOffDays: string;
   freeDailyInterestLimit: string;
   paidDailyInterestLimit: string;
+  replyNudgeThreshold: string;
+  replyNudgeAfterDays: string;
   freeShortlistLimit: string;
   paidShortlistLimit: string;
   maxShortlists: string;

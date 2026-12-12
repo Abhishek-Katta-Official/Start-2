@@ -70,6 +70,8 @@ export type { InterestInbox } from './types/InterestInbox';
 export type { EffectiveInterestPolicy } from './types/EffectiveInterestPolicy';
 export type { InterestActionRequest } from './types/InterestActionRequest';
 export type { InterestConnection } from './types/InterestConnection';
+export type { InterestDeclineReason } from './types/InterestDeclineReason';
+export type { InterestDeclineRequest } from './types/InterestDeclineRequest';
 export type { InterestDetail } from './types/InterestDetail';
 export type { InterestHistoryEntry } from './types/InterestHistoryEntry';
 export type { InterestMessage } from './types/InterestMessage';

@@ -1,10 +1,17 @@
+import { ActivityIndicator } from 'react-native';
+import { colors } from '@matrimony/config';
 import { describeInterestBadges, describeInterestMeta, describeInterestNote } from '../formatting/describeInterest';
 import { listInterestActions } from '../formatting/listInterestActions';
+import { describeMessageSheet } from '../helpers/describeMessageSheet';
+import { useInterestCardActions } from '../hooks/useInterestCardActions';
 import type { InterestCardProps } from '../types/InterestCardProps';
+import { DeclineReasonSheet } from './DeclineReasonSheet';
+import { InterestMessageSheet } from './InterestMessageSheet';
 import { PremiumButton } from './PremiumButton';
 import { ProfileSummaryCard } from './ProfileSummaryCard';
 
-export function InterestCard({ interest, onAct }: InterestCardProps) {
+export function InterestCard({ interest, onAct, isBusy = false }: InterestCardProps) {
+  const actions = useInterestCardActions(interest, onAct);
   return (
     <ProfileSummaryCard
       name={interest.otherDisplayName}
@@ -13,9 +20,20 @@ export function InterestCard({ interest, onAct }: InterestCardProps) {
       matchLabel={describeInterestNote(interest)}
       badges={describeInterestBadges(interest)}
     >
-      {listInterestActions(interest).map((option) => (
-        <PremiumButton key={option.action} label={option.label} variant={option.variant} onPress={() => onAct(interest.id, option.action)} />
-      ))}
+      {isBusy ? (
+        <ActivityIndicator color={colors.primary} accessibilityLabel="Updating this interest" />
+      ) : (
+        listInterestActions(interest).map((option) => (
+          <PremiumButton key={option.action} label={option.label} variant={option.variant} onPress={() => actions.press(option.action)} />
+        ))
+      )}
+      <DeclineReasonSheet isVisible={actions.openAction === 'decline'} personName={interest.otherDisplayName} onConfirm={actions.confirm} onClose={actions.close} />
+      <InterestMessageSheet
+        isVisible={actions.openAction === 'request-information' || actions.openAction === 'respond-information'}
+        title={describeMessageSheet(actions.openAction, interest.otherDisplayName)}
+        onConfirm={actions.confirm}
+        onClose={actions.close}
+      />
     </ProfileSummaryCard>
   );
 }

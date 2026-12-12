@@ -12,4 +12,5 @@ public static class InterestAuditActions
     public const string PolicyDrafted = "interest.policy_drafted";
     public const string PolicyUpdated = "interest.policy_updated";
     public const string PolicyPublished = "interest.policy_published";
+    public const string ReplyNudgeBypassed = "interest.reply_nudge_bypassed";
 }

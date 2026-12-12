@@ -35,6 +35,10 @@ public interface IInterestRequestRepository
 
     Task<IReadOnlyList<InterestRequest>> ListAcceptedWithoutConnectionAsync(int take, CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<Guid>> ListContactedCounterpartsAsync(Guid memberUserId, CancellationToken cancellationToken);
+
+    Task<InterestReplyBacklog> CountReplyBacklogAsync(Guid receiverUserId, DateTimeOffset overdueBefore, DateTimeOffset now, CancellationToken cancellationToken);
+
     Task<InterestCounts> CountForMemberAsync(Guid memberUserId, CancellationToken cancellationToken);
 
     Task<IReadOnlyDictionary<string, int>> CountByStatusAsync(CancellationToken cancellationToken);

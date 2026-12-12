@@ -3,4 +3,6 @@ export interface EngagementSettings {
   coolingOffDays: number;
   freeDailyInterestLimit: number;
   paidDailyInterestLimit: number;
+  replyNudgeThreshold: number;
+  replyNudgeAfterDays: number;
 }
