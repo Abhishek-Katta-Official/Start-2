@@ -8,7 +8,7 @@ const workStatuses = ['pending', 'running', 'paused', 'done', 'skipped', 'failed
 
 function fail(message) {
   console.error(message);
-  console.error('Usage: tracker:set -- story <ID> <status> | agent <name> <status> [note] | step <number> <status> [summary] | remaining-done <text fragment>');
+  console.error('Usage: tracker:set -- story <ID> <status> | agent <name> <status> [note] | step <number> <status> [summary] | agent-model <name> <model> <effort> [note] | remaining-done <text fragment>');
   process.exit(1);
 }
 
@@ -27,6 +27,7 @@ const text = rest.join(' ');
 if (kind === 'story') update(tracker.stories, (story) => story.id === key, status, storyStatuses, {});
 else if (kind === 'agent') update(tracker.agents, (agent) => agent.name === key, status, workStatuses, { ...(status === 'running' ? { startedOn: now } : {}), ...(status === 'done' ? { finishedOn: now } : {}), ...(text ? { notes: text } : {}) });
 else if (kind === 'step') update(tracker.steps, (step) => String(step.number) === key, status, workStatuses, text ? { summary: text } : {});
+else if (kind === 'agent-model') { const agent = tracker.agents.find((item) => item.name === key); if (!agent) fail('Not found in tracker/status.json.'); Object.assign(agent, { model: status, effort: rest[0] ?? null, modelNote: rest.slice(1).join(' ') || null }); }
 else if (kind === 'remaining-done') tracker.remaining = tracker.remaining.filter((item) => !item.toLowerCase().includes([key, status, ...rest].join(' ').toLowerCase()));
 else fail(`Unknown kind: ${kind ?? '(none)'}`);
 tracker.updatedOn = now;

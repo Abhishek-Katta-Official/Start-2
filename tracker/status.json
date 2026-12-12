@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-12T19:09:30.452Z",
+  "updatedOn": "2026-12-12T19:13:57.402Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -47,7 +47,7 @@
       "agent": "brick agents, platform-engineer, code-quality-reviewer",
       "status": "running",
       "commit": "c63972e",
-      "summary": "Shared contracts done; six agents paused by the usage limit, resuming after 12:30 am"
+      "summary": "Wave 1: Identity, Interest and Privacy resumed; Profile, Platform and Search next (max three at once)"
     },
     {
       "number": 6,
@@ -79,22 +79,25 @@
       "name": "identity-brick",
       "role": "Identity",
       "step": 5,
-      "status": "paused",
+      "status": "running",
       "branch": "worktree-agent-aa5c7e16ecbc2951a",
       "stories": [
         "ID-24",
         "ID-23",
         "ID-25"
       ],
-      "startedOn": "2026-12-12T20:09:17+05:30",
+      "startedOn": "2026-12-12T19:12:07.448Z",
       "finishedOn": null,
-      "notes": "Stopped by the 5-hour usage limit; work saved in its branch; resume after 12:30 am"
+      "notes": "Resumed after the usage limit",
+      "model": "opus",
+      "effort": "inherited",
+      "modelNote": "Started before the router; resumed on its original model"
     },
     {
       "name": "interest-brick",
       "role": "Interest",
       "step": 5,
-      "status": "paused",
+      "status": "running",
       "branch": "worktree-agent-af48a03896610298a",
       "stories": [
         "INT-43",
@@ -102,23 +105,29 @@
         "INT-42",
         "INT-41"
       ],
-      "startedOn": "2026-12-12T20:09:17+05:30",
+      "startedOn": "2026-12-12T19:12:07.581Z",
       "finishedOn": null,
-      "notes": "Stopped by the 5-hour usage limit; work saved in its branch; resume after 12:30 am"
+      "notes": "Resumed after the usage limit",
+      "model": "opus",
+      "effort": "inherited",
+      "modelNote": "Started before the router; resumed on its original model"
     },
     {
       "name": "privacy-safety-brick",
       "role": "Privacy and safety",
       "step": 5,
-      "status": "paused",
+      "status": "running",
       "branch": "worktree-agent-a7e6f7b9e92990c5a",
       "stories": [
         "PS-18",
         "PS-15"
       ],
-      "startedOn": "2026-12-12T20:09:17+05:30",
+      "startedOn": "2026-12-12T19:12:07.716Z",
       "finishedOn": null,
-      "notes": "Stopped by the 5-hour usage limit; work saved in its branch; resume after 12:30 am"
+      "notes": "Resumed after the usage limit",
+      "model": "opus",
+      "effort": "inherited",
+      "modelNote": "Started before the router; resumed on its original model"
     },
     {
       "name": "profile-brick",
@@ -133,7 +142,10 @@
       ],
       "startedOn": "2026-12-12T20:09:17+05:30",
       "finishedOn": null,
-      "notes": "Stopped by the 5-hour usage limit; work saved in its branch; resume after 12:30 am"
+      "notes": "Stopped by the 5-hour usage limit; work saved in its branch; resume after 12:30 am",
+      "model": "opus",
+      "effort": "inherited",
+      "modelNote": "Started before the router; resumed on its original model"
     },
     {
       "name": "search-brick",
@@ -148,7 +160,10 @@
       ],
       "startedOn": "2026-12-12T20:09:17+05:30",
       "finishedOn": null,
-      "notes": "Stopped by the 5-hour usage limit; work saved in its branch; merged last"
+      "notes": "Stopped by the 5-hour usage limit; work saved in its branch; merged last",
+      "model": "opus",
+      "effort": "inherited",
+      "modelNote": "Started before the router; resumed on its original model"
     },
     {
       "name": "platform-engineer",
@@ -159,7 +174,10 @@
       "stories": [],
       "startedOn": "2026-12-12T20:09:17+05:30",
       "finishedOn": null,
-      "notes": "Dockerfiles, compose, Kubernetes, CI pipeline. Stopped by the 5-hour usage limit; work saved in its branch; resume after 12:30 am"
+      "notes": "Dockerfiles, compose, Kubernetes, CI pipeline. Stopped by the 5-hour usage limit; work saved in its branch; resume after 12:30 am",
+      "model": "opus",
+      "effort": "inherited",
+      "modelNote": "Started before the router; resumed on its original model"
     },
     {
       "name": "code-quality-reviewer",
@@ -170,7 +188,9 @@
       "stories": [],
       "startedOn": null,
       "finishedOn": null,
-      "notes": "Runs after each merge"
+      "notes": "Runs after each merge",
+      "model": null,
+      "effort": null
     },
     {
       "name": "e2e-tester",
@@ -181,7 +201,9 @@
       "stories": [],
       "startedOn": null,
       "finishedOn": null,
-      "notes": ""
+      "notes": "",
+      "model": null,
+      "effort": null
     },
     {
       "name": "demo-producer",
@@ -192,7 +214,9 @@
       "stories": [],
       "startedOn": null,
       "finishedOn": null,
-      "notes": ""
+      "notes": "",
+      "model": null,
+      "effort": null
     }
   ],
   "stories": [
@@ -333,7 +357,6 @@
     }
   ],
   "remaining": [
-    "After the usage limit resets (12:30 am), resume the six paused agents from their saved branches",
     "Merge Identity, Interest, Privacy and safety, Profile, then Search last",
     "Apply the four migrations to LocalDB and run every check after each merge",
     "Code-quality review of each merged brick",

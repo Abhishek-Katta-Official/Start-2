@@ -140,6 +140,26 @@
   .requests ul { margin: 10px 0 0; padding-left: 18px; color: var(--rose-dim); font-size: 14px; }
   .requests li { padding: 3px 0; }
 
+  .now { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin: 0 0 56px; border: 1px solid var(--wine-line); border-radius: 18px; overflow: hidden; background: linear-gradient(135deg, rgba(201,161,90,.08), rgba(51,16,36,.4)); }
+  .now > div { padding: 22px 24px; border-right: 1px solid var(--wine-line); }
+  .now > div:last-child { border-right: 0; }
+  .now b { display: block; font: 500 44px/1 var(--serif); color: var(--gold-soft); }
+  .now span { color: var(--rose-dim); font-size: 14px; }
+  .now .models { display: flex; flex-direction: column; gap: 8px; }
+  .now .models p { margin: 0; display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+  .model { font: 600 12px/1 var(--sans); padding: 5px 9px; border-radius: 6px; }
+  .model.opus { background: rgba(201,161,90,.18); color: var(--gold-soft); }
+  .model.sonnet { background: rgba(63,167,154,.16); color: #8FD8CD; }
+  .model.haiku { background: rgba(180,140,156,.16); color: var(--rose); }
+  .model.fable { background: rgba(226,103,122,.16); color: #F3A3B0; }
+  .model.unknown { background: var(--wine-raised); color: var(--rose-faint); }
+  .effort { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 8px; }
+  .effort i { width: 7px; height: 7px; border-radius: 50%; background: var(--wine-line); }
+  .effort i.on { background: var(--gold); }
+  .effort-name { font-size: 12px; color: var(--rose-dim); margin-left: 6px; }
+  .activity { margin-top: 10px; font-size: 13px; color: var(--rose-dim); display: flex; align-items: center; gap: 8px; }
+  .activity.hot { color: #8FD8CD; }
+  .activity.hot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); animation: beat 1.6s infinite; }
   .error { margin: 24px 0; padding: 16px 18px; border: 1px solid var(--danger); border-radius: 10px; color: var(--rose); }
   footer { color: var(--rose-faint); font-size: 13px; border-top: 1px solid var(--wine-line); padding-top: 20px; }
 
@@ -170,11 +190,13 @@
   const ago = (iso) => {
     if (!iso) return '';
     const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-    if (minutes < 1) return 'just now';
+    if (minutes < 1) { const seconds = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000)); return seconds < 5 ? 'just now' : `${seconds} s ago`; }
     if (minutes < 60) return `${minutes} min ago`;
     const hours = Math.round(minutes / 60);
     return hours < 24 ? `${hours} h ago` : `${Math.round(hours / 24)} d ago`;
   };
+
+  const stamp = (iso) => iso ? `<time data-iso="${escape(iso)}">${ago(iso)}</time>` : '';
 
   function promoteFromCommits(stories, live) {
     const mentioned = new Set();
@@ -213,6 +235,42 @@
       <div class="centre"><div class="percent">${Math.round(numbers.overall * 100)}<sup>%</sup></div><div class="caption">of cycle ${status.cycle.number} complete</div></div></div>`;
   }
 
+  const efforts = ['low', 'medium', 'high', 'xhigh', 'max'];
+  const isHot = (iso) => iso && Date.now() - new Date(iso).getTime() < 120000;
+
+  function modelOf(agent, live) {
+    const fallback = live.agentDefaults?.[agent.name] ?? {};
+    return { model: agent.model ?? fallback.model ?? 'unknown', effort: agent.effort ?? fallback.effort ?? null, note: agent.modelNote ?? (agent.model ? '' : 'Default from the agent file') };
+  }
+
+  function renderModel(agent, live) {
+    const { model, effort, note } = modelOf(agent, live);
+    const level = efforts.indexOf(effort);
+    const dots = level >= 0 ? `<span class="effort" aria-label="effort ${effort}">${efforts.map((_, i) => `<i class="${i <= level ? 'on' : ''}"></i>`).join('')}</span><span class="effort-name">${effort}</span>` : `<span class="effort-name">${escape(effort ?? '')}</span>`;
+    return `<div title="${escape(note)}"><span class="model ${escape(model)}">${escape(model)}</span>${dots}</div>`;
+  }
+
+  function liveState(agent, branch) {
+    if (branch && isHot(branch.lastChangeOn)) return 'working';
+    return agent.status;
+  }
+
+  function renderNow(status, stories, live) {
+    const branchFor = Object.fromEntries(live.branches.map((branch) => [branch.agent, branch]));
+    const states = status.agents.map((agent) => liveState(agent, branchFor[agent.name]));
+    const working = states.filter((state) => state === 'working').length;
+    const assigned = status.agents.filter((agent, i) => ['working', 'running'].includes(states[i]));
+    const tasks = stories.filter((story) => story.status === 'in_progress').length;
+    const tally = assigned.reduce((map, agent) => { const { model, effort } = modelOf(agent, live); const key = `${model}|${effort ?? ''}`; return { ...map, [key]: (map[key] ?? 0) + 1 }; }, {});
+    const uncommitted = live.branches.reduce((sum, branch) => sum + (branch.uncommitted ?? 0), 0);
+    return `<div class="now">
+      <div><b>${working}</b><span>agents editing right now</span></div>
+      <div><b>${assigned.length}</b><span>agents running, ${states.filter((s) => s === 'paused').length} paused, ${states.filter((s) => s === 'pending').length} waiting</span></div>
+      <div><b>${tasks}</b><span>tasks in progress of ${stories.length}</span></div>
+      <div><b>${uncommitted}</b><span>files changed, not yet committed</span></div>
+      <div class="models"><span>Models in use</span>${Object.entries(tally).map(([key, count]) => { const [model, effort] = key.split('|'); return `<p><span><span class="model ${escape(model)}">${escape(model)}</span> <span class="effort-name">${escape(effort)}</span></span><b style="font-size:20px;display:inline">${count}</b></p>`; }).join('') || '<p>None running</p>'}</div></div>`;
+  }
+
   function renderSteps(status) {
     return `<ol class="steps">${status.steps.map((step) => `<li class="step is-${step.status}"><span class="n">${step.number}</span><div><h3>${escape(step.name)}</h3><p>${escape(step.summary)}</p></div><span class="pill ${step.status}">${stepLabel[step.status] ?? step.status}</span></li>`).join('')}</ol>`;
   }
@@ -237,11 +295,11 @@
       const branch = branchFor[agent.name];
       const commits = branch?.commits?.slice(0, 3).map((c) => `<li><code>${escape(c.hash)}</code><span>${escape(c.subject)}</span></li>`).join('') ?? '';
       return `<article class="agent is-${agent.status}">
-        <div><h3>${escape(agent.name)}</h3><p class="role">${escape(agent.role)}, step ${agent.step}</p><span class="pill ${agent.status}">${stepLabel[agent.status] ?? agent.status}</span></div>
+        <div><h3>${escape(agent.name)}</h3><p class="role">${escape(agent.role)}, step ${agent.step}</p>${renderModel(agent, live)}<p style="margin:10px 0 0"><span class="pill ${liveState(agent, branch) === 'working' ? 'running' : agent.status}">${liveState(agent, branch) === 'working' ? 'Working now' : stepLabel[agent.status] ?? agent.status}</span></p></div>
         <div><div class="meter" aria-label="${Math.round(share * 100)} percent"><i style="width:${Math.round(share * 100)}%"></i></div>
           <div class="chips">${own.map((story) => `<span class="chip ${story.status}" title="${escape(story.title)}: ${storyLabel[story.status]}">${escape(story.id)}</span>`).join('')}</div>
-          ${commits ? `<ul class="commits">${commits}</ul>` : ''}${agent.notes ? `<p class="note">${escape(agent.notes)}</p>` : ''}</div>
-        <div class="stats">${branch?.exists ? `<b>${branch.ahead}</b> commits<br><span class="plus">+${branch.insertions}</span> <span class="minus">−${branch.deletions}</span> in <b>${branch.files}</b> files` : agent.branch ? 'Branch not created yet' : 'Starts later'}${agent.startedOn ? `<br>started ${ago(agent.startedOn)}` : ''}${agent.finishedOn ? `<br>finished ${ago(agent.finishedOn)}` : ''}</div></article>`;
+          ${commits ? `<ul class="commits">${commits}</ul>` : ''}${branch?.exists ? `<div class="activity ${isHot(branch.lastChangeOn) ? 'hot' : ''}">${branch.uncommitted} files being changed${branch.lastChangeOn ? `, last edit ${stamp(branch.lastChangeOn)}` : ''}</div>` : ''}${agent.notes ? `<p class="note">${escape(agent.notes)}</p>` : ''}</div>
+        <div class="stats">${branch?.exists ? `<b>${branch.ahead}</b> commits<br><span class="plus">+${branch.insertions}</span> <span class="minus">−${branch.deletions}</span> in <b>${branch.files}</b> files` : agent.branch ? 'Branch not created yet' : 'Starts later'}${agent.startedOn ? `<br>started ${stamp(agent.startedOn)}` : ''}${agent.finishedOn ? `<br>finished ${stamp(agent.finishedOn)}` : ''}</div></article>`;
     }).join('')}</div>`;
   }
 
@@ -254,44 +312,57 @@
   }
 
   function renderWork(status, live) {
-    const timeline = live.recent.slice(0, 12).map((c) => `<li><div class="when">${ago(c.on)}</div><div class="what"><code>${escape(c.hash)}</code>${escape(c.subject)}</div></li>`).join('');
+    const timeline = live.recent.slice(0, 12).map((c) => `<li><div class="when">${stamp(c.on)}</div><div class="what"><code>${escape(c.hash)}</code>${escape(c.subject)}</div></li>`).join('');
     const open = live.ownerRequests.items.filter((item) => !/provided|done|closed/i.test(item.status));
     return `<div class="split">
       <div><header><h2>Work created</h2><p>Latest commits on ${escape(status.cycle.baseBranch)}</p></header><ul class="timeline">${timeline || '<li>No commits found.</li>'}</ul></div>
       <div><header><h2>Still to do</h2><p>In order</p></header><ol class="todo">${status.remaining.map((item) => `<li>${escape(item)}</li>`).join('')}</ol>
         <div class="requests"><h3>Waiting on you</h3><div class="count">${open.length}</div><p style="color:var(--rose-dim);margin:4px 0 0">open requests in ${escape(status.ownerRequestsFile)}</p>
-        <details><summary>Show the requests</summary><ul>${open.map((item) => `<li><b>${escape(item.id)}</b> ${escape(item.need)}</li>`).join('')}</ul></details></div></div></div>`;
+        <details id="requests-list"><summary>Show the requests</summary><ul>${open.map((item) => `<li><b>${escape(item.id)}</b> ${escape(item.need)}</li>`).join('')}</ul></details></div></div></div>`;
   }
 
   function render(status, live) {
+    const openDetails = [...document.querySelectorAll('details[open]')].map((item) => item.id);
+    const scroll = window.scrollY;
+    draw(status, live);
+    openDetails.forEach((id) => document.getElementById(id)?.setAttribute('open', ''));
+    window.scrollTo(0, scroll);
+  }
+
+  function draw(status, live) {
     const stories = promoteFromCommits(status.stories, live);
     const numbers = measure(status, stories);
     document.title = `Cycle ${status.cycle.number}: ${Math.round(numbers.overall * 100)}% — Delivery tracker`;
     document.getElementById('app').innerHTML = `
       <header class="masthead"><div><p class="cycle">Cycle ${status.cycle.number} of the delivery loop</p><h1>${escape(status.cycle.title)}</h1><p class="goal">${escape(status.cycle.goal)}</p></div>
-        <div class="freshness"><span class="live"><i></i><strong>Live from git</strong></span><br>Plan updated ${ago(status.updatedOn)}<br>Checked ${ago(live.readOn)}, head ${escape(live.head)}</div></header>
+        <div class="freshness"><span class="live"><i></i><strong>Live, updates instantly</strong></span><br>Plan updated ${stamp(status.updatedOn)}<br>Checked ${stamp(live.readOn)}, head ${escape(live.head)}</div></header>
       <div class="loop">${renderRing(status, numbers)}${renderSteps(status)}</div>
+      ${renderNow(status, stories, live)}
       ${renderFigures(stories, numbers, live)}
       <section><header><h2>Agents</h2><p>${status.agents.filter((a) => a.status === 'running').length} running, ${status.agents.filter((a) => a.status === 'paused').length} paused, ${status.agents.filter((a) => a.status === 'done').length} finished, ${status.agents.filter((a) => a.status === 'pending').length} waiting</p></header>${renderAgents(status, stories, live)}</section>
       <section><header><h2>Stories by brick</h2><p>A story counts as built once its agent commits it</p></header>${renderBricks(stories)}</section>
       <section>${renderWork(status, live)}</section>
-      <footer>Reads tracker/status.json and the git branches every 15 seconds. Plan: ${escape(status.cycle.plan)}.</footer>`;
+      <footer>Pushed live from tracker/status.json, the agents' branches and their working folders. Plan: ${escape(status.cycle.plan)}.</footer>`;
   }
 
-  async function refresh() {
-    try {
-      const [status, live] = await Promise.all([fetch('status.json').then((r) => r.json()), fetch('live.json').then((r) => r.json())]);
-      render(status, live);
-    } catch (error) {
-      const app = document.getElementById('app');
-      const notice = `<div class="error">The tracker server is not answering. Start it with <b>npm run tracker</b> from the repository root, then reload this page.</div>`;
-      if (!app.querySelector('.masthead')) app.innerHTML = notice;
-      document.querySelector('.live')?.classList.add('stale');
-    }
+  let latest = null;
+
+  function showStale() {
+    document.querySelector('.live')?.classList.add('stale');
+    const app = document.getElementById('app');
+    if (!app.querySelector('.masthead')) app.innerHTML = '<div class="error">The tracker server is not answering. Start it with <b>npm run tracker</b> from the repository root; this page reconnects by itself.</div>';
   }
 
-  refresh();
-  setInterval(refresh, 15000);
+  function connect() {
+    const stream = new EventSource('events');
+    stream.onmessage = (event) => { latest = JSON.parse(event.data); document.querySelector('.live')?.classList.remove('stale'); render(latest.status, latest.live); };
+    stream.addEventListener('reload', () => window.location.reload());
+    stream.onerror = showStale;
+  }
+
+  connect();
+  setInterval(() => document.querySelectorAll('time[data-iso]').forEach((item) => { item.textContent = ago(item.dataset.iso); }), 1000);
+  setInterval(() => { if (latest) render(latest.status, latest.live); }, 15000);
 </script>
 </body>
 </html>
