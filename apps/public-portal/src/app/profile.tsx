@@ -1,7 +1,8 @@
 import { ActivityIndicator } from 'react-native';
+import { router, type Href } from 'expo-router';
 import { colors } from '@matrimony/config';
 import { profilesApi } from '@matrimony/api-client';
-import { ProfileManagementPanel, ScreenContainer } from '@matrimony/ui';
+import { ActionRow, ProfileManagementPanel, ScreenContainer } from '@matrimony/ui';
 import { ProfileStatusPanel } from '../components/profile/ProfileStatusPanel';
 import { StartProfileCard } from '../components/profile/StartProfileCard';
 import { RequireSession } from '../components/RequireSession';
@@ -27,6 +28,7 @@ export default function ProfileScreen() {
   return (
     <ScreenContainer overline="Phase 1 · Onboarding" title="My Profile" subtitle="Your biodata, completion, photos, documents, versions and how others see you.">
       <RequireSession>
+        <ActionRow actions={[{ label: 'Privacy', onPress: () => router.push('/privacy' as Href), variant: 'secondary' }]} />
         <ProfileOverview />
       </RequireSession>
     </ScreenContainer>

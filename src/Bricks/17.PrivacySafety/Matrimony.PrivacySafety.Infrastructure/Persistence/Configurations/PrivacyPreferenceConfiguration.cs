@@ -8,6 +8,6 @@ public sealed class PrivacyPreferenceConfiguration : IEntityTypeConfiguration<Pr
 {
     public void Configure(EntityTypeBuilder<PrivacyPreference> builder)
     {
-        builder.ToTable("PrivacyPreferences").MapPrivacyPreferenceColumns().MapPrivacyPreferenceIndexes();
+        builder.ToTable("PrivacyPreferences").MapPrivacyPreferenceColumns().MapPrivacyPreferenceIndexes().MapPrivacyPreferenceConcurrency();
     }
 }

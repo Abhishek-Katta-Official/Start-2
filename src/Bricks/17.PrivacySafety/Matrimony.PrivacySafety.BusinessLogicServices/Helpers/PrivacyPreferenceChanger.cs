@@ -2,6 +2,7 @@ using System.Globalization;
 using Matrimony.PrivacySafety.BusinessLogicServices.Mappers;
 using Matrimony.PrivacySafety.Domain.Entities;
 using Matrimony.PrivacySafety.Domain.Repositories;
+using Matrimony.PrivacySafety.Domain.Rules;
 using Matrimony.PrivacySafety.DTOs.Requests;
 using Matrimony.SharedKernel.Safety;
 
@@ -15,6 +16,7 @@ public sealed class PrivacyPreferenceChanger(IPrivacyPreferenceRepository prefer
     {
         var settings = request.MapToSettings();
         var preference = await preferences.FindAsync(userId, cancellationToken) ?? AddDefault(userId);
+        PrivacyPreferenceRules.EnsureExpectedVersion(preference.Version, request.ExpectedVersion);
         preference.Apply(settings, timeProvider.GetUtcNow());
         Record(userId, preference);
         return preference;

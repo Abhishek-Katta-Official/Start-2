@@ -42,5 +42,5 @@ public static class PrivacySafetyBusinessLogicRegistration
             .AddScoped<ConsentTextPublisher>().AddScoped<PrivacyDecisionFactsReader>().AddScoped<WithheldSubjectsReader>().AddScoped<SafetyReportIntake>()
             .AddScoped<ModerationCaseRouter>().AddScoped<ModerationScope>().AddScoped<CaseReportFollower>().AddScoped<RestrictionEvents>()
             .AddScoped<RestrictionIssuer>().AddScoped<ModerationActionTaker>().AddScoped<RestrictionLoader>().AddScoped<AppealHandler>()
-            .AddScoped<DataSubjectRequestHandler>().AddScoped<PrivacyPreferenceChanger>();
+            .AddScoped<DataSubjectRequestHandler>().AddScoped<PrivacyPreferenceChanger>().AddScoped<BlockedMemberNamer>();
 }

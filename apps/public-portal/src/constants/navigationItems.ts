@@ -12,6 +12,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Onboarding', path: '/onboarding' },
   { label: 'Preferences', path: '/preferences' },
   { label: 'Profile', path: '/profile' },
+  { label: 'Privacy', path: '/privacy' },
   { label: 'Memberships', path: '/memberships' },
   { label: 'Account', path: '/account' },
 ];
