@@ -14,7 +14,7 @@ Purpose: brokers and bureau staff enter member information manually and can chan
 | History | `/history` | Done | "Branch" view shows all branches until branch scope is enforced | ID-15 |
 | Leads | `/leads` | Missing | Placeholder only | BL-16-01 |
 | Family meetings | `/meetings` | Missing | — | JP5-05 |
-| Sell package and offline payment | `/members/[id]/billing` | Missing | — | BL-17-07, BL-17-08 |
+| Sell package and offline payment | `/payments`, `/members/[id]/billing` | Partial | `/payments` records and confirms offline payments and requests and approves refunds; selling a package from the member page is still missing | BL-17-07, BL-17-08 |
 | Moderation queue | `/moderation` | Missing | — | BL-14-03, BL-14-04 |
 | Support tools | `/support` | Missing | Lookup by phone and unlock exist in the Metadata Portal only | BL-18-07 |
 

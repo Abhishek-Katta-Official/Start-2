@@ -2,7 +2,7 @@
 
 This file compares "15. Payment" ([docs/specs/15-payment.md](../specs/15-payment.md), with [00-platform-baseline.md](../specs/00-platform-baseline.md)) and the brick's `REQUIREMENTS.md` with the code in `src/Bricks/15.Payment`. Stories PAY-01 to PAY-15, acceptance PAY-001 to PAY-020.
 
-Last reviewed: 2026-12-06. Overall coverage: about 40 % (orders, gateway checkout, webhook verification and idempotency, transactions, Subscription hand-off, expiry, permissions and tests built; refunds, invoices, tax, reconciliation, a real gateway and screens open).
+Last reviewed: 2026-12-12. Overall coverage: about 60 % (orders, plug-in gateway checkout, webhook verification and idempotency, transactions, Subscription hand-off, expiry, tenant scope, refunds with second-person approval, offline payments, staff screens, permissions and tests built; invoices, tax, reconciliation, void and asynchronous refunds open).
 
 ## Decisions taken
 
