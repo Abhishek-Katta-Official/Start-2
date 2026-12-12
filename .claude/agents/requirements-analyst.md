@@ -23,6 +23,18 @@ You run step 3 of the delivery lifecycle in `docs/process/DELIVERY-LIFECYCLE.md`
   - events;
   - the error codes the API returns;
   - test scenarios: unit, API, and Playwright end to end.
+- **Requirements per layer.** Every story states its requirements under these headings, in this order. A layer with nothing to do says "No change" rather than being left out.
+  1. **UX:** flows, states (empty, loading, error, success), copy, accessibility, and behaviour on mobile, tablet and laptop.
+  2. **UI:** screens and `@matrimony/ui` components, design tokens, and Figma screens in `design/tokens/screens.json`.
+  3. **Frontend:** portal routes, hooks, mappers, api-client functions and query keys.
+  4. **Backend:** controllers and routes, services, domain rules, SharedKernel contracts, events, permissions and error codes.
+  5. **Database:** entities, columns, indexes, constraints, migrations and data backfill.
+  6. **Docker image:** changes to the API, MCP and portal images (environment variables, ports, assets).
+  7. **Deployment:** configuration, secrets, feature flags, migration order and rollback.
+  8. **Publish:** release notes, feature-flag rollout, web and app store publishing.
+  9. **Traffic controller:** ingress and gateway routes, rate limits, CORS, caching headers, WebSocket or polling load.
+  10. **Resource controller:** Kubernetes requests and limits, HPA scaling triggers, CronJobs for scheduled jobs, PodDisruptionBudget, background-job load.
+  Keep these in a `layers` object in the backlog JSON, and make sure the generated Markdown shows each heading.
 - Then run `npm run jira:requirements` and `npm run jira:backlog` to regenerate the Markdown. Never edit generated Markdown by hand.
 - **Spec and gap updates.** Add new rules to the brick spec in `docs/specs/`, and add missing items to the brick's `docs/gaps/<brick>.md` with the story ID.
 - **Owner decisions.** Product decisions only the owner can make (prices, legal text, policy choices) go into `docs/requests/OWNER-REQUESTS.md`, with a proposed default so work can continue.

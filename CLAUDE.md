@@ -203,9 +203,9 @@ Every feature, brick, system or portal task follows the eight-step lifecycle in 
 
 1. Competitors' features and facilities: `market-research` → `docs/market/competitors.md`.
 2. Market gaps: `market-research` → `docs/market/gaps.md`.
-3. Requirements: `requirements-analyst` → `jira/plan/`, `docs/specs/`, `docs/gaps/`.
+3. Requirements, written per layer (UX, UI, frontend, backend, database, Docker image, deployment, publish, traffic controller, resource controller/Kubernetes): `requirements-analyst` → `jira/plan/`, `docs/specs/`, `docs/gaps/`.
 4. Integrations (socket, mock adapter, real adapter when keys exist): `integration-architect`.
-5. Code: secure, fast, consistent, latest stable technology, readable, one responsibility per action, with unit tests. Written by the matching `<brick>-brick` agent, then checked by `code-quality-reviewer`.
+5. Code: secure, fast, consistent, latest stable technology, readable, one responsibility per action, with unit tests. Written by the matching `<brick>-brick` agent, with `platform-engineer` for Docker, deployment, ingress and Kubernetes (`deploy/`), then checked by `code-quality-reviewer`.
 6. Playwright and whole-application tests that find business-rule, functional, UI and UX gaps: `e2e-tester` → `docs/qa/findings-<date>.md`.
 7. Fix the findings by repeating steps 1 to 7 until step 6 is clean.
 8. A detailed demo for each flow: `demo-producer` → `demo/`.
