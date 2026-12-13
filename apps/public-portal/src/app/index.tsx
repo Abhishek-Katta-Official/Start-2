@@ -12,7 +12,7 @@ import { useWelcome } from '../hooks/useWelcome';
 export default function WelcomeScreen() {
   const welcome = useWelcome();
   return (
-    <ScreenContainer overline="Welcome" title="A royal beginning to forever" subtitle="Self-service matrimony and trusted local marriage bureaus, together in one place.">
+    <ScreenContainer overline="Welcome" title="Where forever begins" subtitle="Self-service matrimony and trusted local marriage bureaus, together in one place.">
       <HeroBanner
         overline="Trusted by families"
         title={welcome.banner}

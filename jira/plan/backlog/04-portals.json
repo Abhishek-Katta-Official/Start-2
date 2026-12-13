@@ -829,7 +829,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 8,
-        "story": "As a platform admin or bureau admin, I want the Public Portal experience (Royal, Premium or Classic) stored as a platform default with optional tenant and branch overrides, and resolved on the server for every visitor, so that members of a bureau all see the structure the bureau chose without a release.",
+        "story": "As a platform admin or bureau admin, I want the Public Portal experience (Lean, Premium or Classic) stored as a platform default with optional tenant and branch overrides, and resolved on the server for every visitor, so that members of a bureau all see the structure the bureau chose without a release.",
         "acceptance": [
           [
             "the published portal-ui/public document has experience \"premium\" and no overrides exist",
@@ -842,9 +842,9 @@
             "the response is { experience: \"classic\", source: \"tenant\" } with Cache-Control private, max-age=60 and Vary: Authorization"
           ],
           [
-            "the tenant allows branch overrides and the member's branch is set to \"royal\"",
+            "the tenant allows branch overrides and the member's branch is set to \"lean\"",
             "the member calls the endpoint",
-            "the source is \"branch\" and the experience is \"royal\""
+            "the source is \"branch\" and the experience is \"lean\""
           ],
           [
             "the tenant does not allow branch overrides",
@@ -864,7 +864,7 @@
           [
             "nothing is published and the database is unreachable",
             "the endpoint is called",
-            "the response is { experience: \"royal\", source: \"default\" } and never a 500"
+            "the response is { experience: \"lean\", source: \"default\" } and never a 500"
           ],
           [
             "a staff member asks for a preview token for \"classic\"",
@@ -875,7 +875,7 @@
         "rules": [
           {
             "code": "admin.experience_values",
-            "text": "Experience is one of royal, premium, classic (case-insensitive, stored lower-case)."
+            "text": "Experience is one of lean, premium, classic (case-insensitive, stored lower-case)."
           },
           {
             "code": "admin.experience_platform_default",
@@ -883,7 +883,7 @@
           },
           {
             "code": "admin.experience_resolution",
-            "text": "Resolution order: valid preview token, branch override (only when the tenant allows it), tenant override, platform default, built-in royal."
+            "text": "Resolution order: valid preview token, branch override (only when the tenant allows it), tenant override, platform default, built-in lean."
           },
           {
             "code": "admin.experience_placement_server_side",
@@ -931,7 +931,7 @@
           "AuditEntry admin.experience_changed. No integration event: the Admin brick has no outbox and no brick subscribes (gap EXP-G14)."
         ],
         "errors": [
-          "admin.experience_unknown (400): value is not royal, premium or classic.",
+          "admin.experience_unknown (400): value is not lean, premium or classic.",
           "admin.experience_forbidden (403): tenant or branch outside the staff scope.",
           "admin.experience_branch_override_disabled (409): branch override while the tenant does not allow it.",
           "admin.experience_conflict (409): stale expectedVersion.",
@@ -1017,11 +1017,11 @@
             "API image: no new variables. Data protection keys must be shared by all API replicas (already required for cookies); confirm the key ring is persisted (platform-engineer)."
           ],
           "deployment": [
-            "Run the Admin migration in the migration Job before the API rollout. Rollback: the table is additive; old API versions ignore it and the portals fall back to royal.",
-            "No feature flag: with no overrides and no published experience the behaviour equals today (royal)."
+            "Run the Admin migration in the migration Job before the API rollout. Rollback: the table is additive; old API versions ignore it and the portals fall back to lean.",
+            "No feature flag: with no overrides and no published experience the behaviour equals today (lean)."
           ],
           "publish": [
-            "Release note: \"Bureaus can now choose how the member portal looks: Royal, Premium or Classic.\""
+            "Release note: \"Bureaus can now choose how the member portal looks: Lean, Premium or Classic.\""
           ],
           "traffic": [
             "Gateway route /api/admin/portal-ui/* already anonymous; allow GET .../experience to be cached by the edge for anonymous requests only (respect Cache-Control and Vary: Authorization).",
@@ -1053,7 +1053,7 @@
         "area": "frontend",
         "priority": "P0",
         "points": 5,
-        "story": "As a platform admin, I want to choose Royal, Premium or Classic for the Public Portal on the Portal UI screen, see it in a live preview on laptop, tablet and phone, and publish it, so that I can change the member structure safely.",
+        "story": "As a platform admin, I want to choose Lean, Premium or Classic for the Public Portal on the Portal UI screen, see it in a live preview on laptop, tablet and phone, and publish it, so that I can change the member structure safely.",
         "acceptance": [
           [
             "I open Portal UI and choose the Public Portal",
@@ -1326,7 +1326,7 @@
         "cycle": "EXP-1",
         "status": "To Do",
         "id": "BL-19-06",
-        "title": "ExperienceShell with the Royal, Premium and Classic shells",
+        "title": "ExperienceShell with the Lean, Premium and Classic shells",
         "portal": "Public",
         "area": "frontend",
         "priority": "P0",
@@ -1334,9 +1334,9 @@
         "story": "As a member, I want the portal's navigation to follow the structure my bureau chose (sidebar, glass top bar or editorial masthead) on laptop, tablet and phone, so that the portal feels designed for me and stays easy to use on every device.",
         "acceptance": [
           [
-            "the experience is Royal on a laptop",
+            "the experience is Lean on a laptop",
             "I press Close sidebar",
-            "the sidebar slides to 0 px and a floating Open menu button appears; Collapsed shows the 76 px seal rail with tooltips; the state is remembered on this device"
+            "the sidebar slides to 0 px and a floating Open menu button appears; Collapsed shows the 76 px icon rail with tooltips; the state is remembered on this device"
           ],
           [
             "the experience is Premium on a laptop",
@@ -1371,7 +1371,7 @@
           },
           {
             "code": "ui.experience_navigation_budget",
-            "text": "Royal at most 15 links under 5 headings; Premium at most 5 top-bar links plus Menu; Classic at most 7 tabs plus More (uxStandards experiences)."
+            "text": "Lean at most 15 links under 5 headings; Premium at most 5 top-bar links plus Menu; Classic at most 7 tabs plus More (uxStandards experiences)."
           },
           {
             "code": "ui.experience_navigation_priority",
@@ -1379,7 +1379,7 @@
           },
           {
             "code": "ui.sidebar_state_local",
-            "text": "Royal sidebar state (open, collapsed, closed) is stored per device in local storage, never on the server."
+            "text": "Lean sidebar state (open, collapsed, closed) is stored per device in local storage, never on the server."
           }
         ],
         "permissions": [
@@ -1390,7 +1390,7 @@
         ],
         "events": [],
         "errors": [
-          "No API errors; the shell falls back to royal when the experience cannot be read."
+          "No API errors; the shell falls back to lean when the experience cannot be read."
         ],
         "migrations": [
           "None."
@@ -1401,7 +1401,7 @@
             "status": "To Do"
           },
           {
-            "title": "Royal: SidebarNavigation closed state and FloatingMenuButton; seal rail for collapsed",
+            "title": "Lean: SidebarNavigation closed state and FloatingMenuButton; icon rail for collapsed",
             "status": "To Do"
           },
           {
@@ -1429,12 +1429,12 @@
         "layers": {
           "ux": [
             "Applies to every Public Portal page entry in design/ux/uxStandards.json; navigation is outside the page action budget (UX-02). Rules UX-02, UX-03, UX-08, UX-09, UX-10, UX-13.",
-            "Shell per device and experience exactly as docs/specs/experiences.md section 3 (navigation, header, account, More menu, safe areas). Guests on Welcome and Auth pages start with the Royal sidebar Closed.",
-            "Accessibility: Skip to content link first; navigation landmark; seals and icon-only items labelled with tooltips; floating button \"Open menu\"; Escape closes drawers and menus and returns focus to the trigger; 44 px targets.",
-            "States: while the experience resolves, render the stored experience (or Royal) immediately; never a blank shell."
+            "Shell per device and experience exactly as docs/specs/experiences.md section 3 (navigation, header, account, More menu, safe areas). Guests on Welcome and Auth pages start with the Lean sidebar Closed.",
+            "Accessibility: Skip to content link first; navigation landmark; rail icons and icon-only items labelled with tooltips; floating button \"Open menu\"; Escape closes drawers and menus and returns focus to the trigger; 44 px targets.",
+            "States: while the experience resolves, render the stored experience (or Lean) immediately; never a blank shell."
           ],
           "ui": [
-            "@matrimony/ui layout: ExperienceShell, StickyActionBar; navigation: TopBar, TopBarMenu, Masthead, TabRow, FloatingMenuButton, SidebarNavigation (closed state), MobileTabBar and NavigationDrawer (Royal only). Props types in types/. Tokens: experiences overrides from tokens.json plus new experienceLayout tokens (sidebar 260/76/0, top bar 64/56, masthead 88/64/56).",
+            "@matrimony/ui layout: ExperienceShell, StickyActionBar; navigation: TopBar, TopBarMenu, Masthead, TabRow, FloatingMenuButton, SidebarNavigation (closed state), MobileTabBar and NavigationDrawer (Lean only). Props types in types/. Tokens: experiences overrides from tokens.json plus new experienceLayout tokens (sidebar 260/76/0, top bar 64/56, masthead 88/64/56).",
             "Figma: shell state frames per experience (BL-07-08)."
           ],
           "frontend": [
@@ -1453,7 +1453,7 @@
             "No change."
           ],
           "publish": [
-            "Behind no flag: with royal resolved the structure equals today plus the closed state."
+            "Behind no flag: with lean resolved the structure equals today plus the closed state."
           ],
           "traffic": [
             "No change."
@@ -1469,7 +1469,7 @@
           ],
           "api": [],
           "e2e": [
-            "Per experience and device (laptop 1440, tablet 834, phone 390): navigation link counts within budget; Royal closed state reachable and reopenable; Premium phone has no bottom tabs; Classic More holds the rest."
+            "Per experience and device (laptop 1440, tablet 834, phone 390): navigation link counts within budget; Lean closed state reachable and reopenable; Premium phone has no bottom tabs; Classic More holds the rest."
           ]
         }
       },
@@ -1549,7 +1549,7 @@
             "status": "To Do"
           },
           {
-            "title": "Variants: PremiumButton gold, pill, square; FeatureCard framed, photo-led, ruled; BiodataRows; MatchCard and InterestCard variants; ProfileHero; Skeleton shapes per template",
+            "title": "Variants: PremiumButton solid ink, pill, square; FeatureCard flat, photo-led, ruled; BiodataRows; MatchCard and InterestCard variants; ProfileHero; Skeleton shapes per template",
             "status": "To Do"
           },
           {
@@ -1568,7 +1568,7 @@
             "Accessibility: headings in order (h1 page title in the header slot), sticky bars do not cover focused fields (scroll into view), 44 px targets."
           ],
           "ui": [
-            "@matrimony/ui layout templates and StickyActionBar; actions PremiumButton variants and OverflowMenu (popup or bottom sheet); display FeatureCard, BiodataRows, OrnamentDivider; engagement MatchCard, InterestCard variants; profiles ProfileHero, ProfileViewCard variant; feedback Skeleton, Notice. Figma components per variant in 02 Components (BL-07-08)."
+            "@matrimony/ui layout templates and StickyActionBar; actions PremiumButton variants and OverflowMenu (popup or bottom sheet); display FeatureCard, BiodataRows, SectionDivider; engagement MatchCard, InterestCard variants; profiles ProfileHero, ProfileViewCard variant; feedback Skeleton, Notice. Figma components per variant in 02 Components (BL-07-08)."
           ],
           "frontend": [
             "Exports from packages/ui/src/index.ts; templates read useExperience() and useDeviceClass(). No app routes change in this story."
@@ -1724,7 +1724,7 @@
             "five options show and \"Save search\" sits in the bottom-sheet overflow with Sort, Include contacted and Clear filters"
           ],
           [
-            "/profile-view/[profileId] in Royal on a phone",
+            "/profile-view/[profileId] in Lean on a phone",
             "it loads",
             "Send interest and Shortlist sit in a sticky row under the photo strip (PRF-42); Block, Report, Not interested and Share with family sit in the OverflowMenu"
           ],
@@ -2141,7 +2141,7 @@
           [
             "the experience endpoint fails",
             "the portal starts",
-            "it uses the stored experience or Royal and keeps working"
+            "it uses the stored experience or Lean and keeps working"
           ],
           [
             "I sign in or out",
@@ -2243,7 +2243,7 @@
         },
         "tests": {
           "unit": [
-            "Switch deferral with a dirty form; preview precedence; fallback order stored -> royal."
+            "Switch deferral with a dirty form; preview precedence; fallback order stored -> lean."
           ],
           "api": [],
           "e2e": [
@@ -2522,7 +2522,7 @@
         "area": "design",
         "priority": "P0",
         "points": 5,
-        "story": "As a designer and frontend engineer, I want Figma frames of Royal, Premium and Classic for every page template on laptop, tablet and phone, plus shell states and a motion spec, so that implementation follows one agreed structure.",
+        "story": "As a designer and frontend engineer, I want Figma frames of Lean, Premium and Classic for every page template on laptop, tablet and phone, plus shell states and a motion spec, so that implementation follows one agreed structure.",
         "acceptance": [
           [
             "the Figma plugin runs",
@@ -2537,7 +2537,7 @@
           [
             "each experience",
             "the shell section is opened",
-            "it shows Royal sidebar Open, Collapsed and Closed; Premium top bar with Menu on laptop and sheet on phone; Classic masthead with More on laptop and sheet on phone"
+            "it shows Lean sidebar Open, Collapsed and Closed; Premium top bar with Menu on laptop and sheet on phone; Classic masthead with More on laptop and sheet on phone"
           ],
           [
             "each experience",
@@ -2637,6 +2637,140 @@
             "npm run design:pull exports the frames; e2e screenshots in BL-21-05 are compared by eye with them."
           ]
         }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-07-09",
+        "title": "Lean premium visual direction for the Public Portal (replaces Royal)",
+        "portal": "Public",
+        "area": "design",
+        "priority": "P0",
+        "points": 5,
+        "story": "As a member, I want the Public Portal to look premium, clean and lean, with my matches' photos leading and nothing ornamental around them, so that the product feels modern and trustworthy rather than dated.",
+        "acceptance": [
+          [
+            "design/tokens/tokens.json",
+            "npm run design:build runs",
+            "packages/config exports the lean palette (porcelain, white, ink, one rosewood accent), Inter for every text style, radius 8/12/20 and the hairline card shadow; no Playfair Display reference remains in the Public theme"
+          ],
+          [
+            "the Figma plugin runs",
+            "the 03 Screens / Public Portal / Lean section is opened",
+            "every frame uses a white sidebar with a hairline edge, flat hairline cards and ink primary buttons, with no gradient chrome, seals, ornaments or gold rules"
+          ],
+          [
+            "any Public Portal frame or screen",
+            "a reviewer counts accent uses",
+            "the rosewood accent appears only on the match score, active marker, links, recommended plan outline and unread counts (VD-01)"
+          ],
+          [
+            "body, muted and on-photo text",
+            "contrast is measured",
+            "every pair is at least 4.5:1 (UX-10)"
+          ],
+          [
+            "the Data Entry and Metadata portals",
+            "their themes are built from design/tokens/staffPortals.json",
+            "their colours, spacing and navigation are unchanged and their headlines use Inter"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "design.one_accent",
+            "text": "One accent colour per screen; status colours only on badges and notices."
+          },
+          {
+            "code": "design.no_ornament",
+            "text": "No gradients on navigation or cards, no seals, ornaments, textures or gold frames."
+          },
+          {
+            "code": "design.tokens_only",
+            "text": "Screens and frames use tokens.json values only; no raw hex in apps."
+          }
+        ],
+        "permissions": [
+          "Not applicable."
+        ],
+        "privacy": [
+          "Sample people and stock photos only."
+        ],
+        "events": [],
+        "errors": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Lean palette, Inter type scale, radius and shadows in design/tokens/tokens.json; experiences royal -> lean",
+            "status": "Done"
+          },
+          {
+            "title": "Move the Data Entry and Metadata themes and screens to design/tokens/staffPortals.json and merge them in buildDesign.mjs",
+            "status": "Done"
+          },
+          {
+            "title": "Restyle the Lean shell, phone header, tab bar, detail hero, overlays and welcome in the Figma plugin",
+            "status": "Done"
+          },
+          {
+            "title": "Replace OrnamentDivider, seals and gradient chrome in @matrimony/ui and the Public Portal screens with SectionDivider and the lean shell",
+            "status": "To Do"
+          },
+          {
+            "title": "Run the plugin, then npm run design:pull (no --force)",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md section 0",
+          "design/tokens/tokens.json",
+          "design/tokens/staffPortals.json",
+          "design/figma-plugin/src/publicPortalDesigns.js"
+        ],
+        "layers": {
+          "ux": [
+            "VD-01 to VD-09 in docs/specs/experiences.md section 0: one accent, Inter only, flat hairline cards, whitespace instead of ornaments, photos lead."
+          ],
+          "ui": [
+            "Tokens and Figma frames as above; component work (SectionDivider, lean ExperienceShell) follows in BL-19-07."
+          ],
+          "frontend": [
+            "Remove Playfair Display loading once no theme uses it; replace OrnamentDivider and gold seals in the welcome page and HeroBanner."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "See acceptance."
+          ],
+          "api": [
+            "See acceptance."
+          ],
+          "e2e": [
+            "See acceptance."
+          ]
+        }
       }
     ]
   },
@@ -2655,7 +2789,7 @@
         "story": "As the product owner, I want automated checks that every Public Portal page respects its must-show, primary action, action budget and overflow in each experience and device, and that motion follows the rules, so that the three structures never drift from the UX standards.",
         "acceptance": [
           [
-            "the e2e suite runs with the experience forced to Royal, Premium and Classic (preview token) at 1440, 834 and 390 px",
+            "the e2e suite runs with the experience forced to Lean, Premium and Classic (preview token) at 1440, 834 and 390 px",
             "it visits all 29 public routes",
             "each page shows exactly one primary-styled button, visible options within the budget of that experience and device, and its overflow items inside the overflow container"
           ],
@@ -2726,7 +2860,7 @@
             "Templates expose data-testid hooks (no visual change)."
           ],
           "frontend": [
-            "tests/e2e or demo/ Playwright config: projects royal, premium, classic x laptop, tablet, phone."
+            "tests/e2e or demo/ Playwright config: projects lean, premium, classic x laptop, tablet, phone."
           ],
           "backend": [
             "No change."

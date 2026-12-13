@@ -1,27 +1,27 @@
 export const typography = {
   "displayLarge": {
-    "fontFamily": "PlayfairDisplay_600SemiBold",
+    "fontFamily": "Inter_600SemiBold",
     "fontSize": 40,
-    "lineHeight": 48,
-    "letterSpacing": -0.5
+    "lineHeight": 46,
+    "letterSpacing": -1.2
   },
   "displayMedium": {
-    "fontFamily": "PlayfairDisplay_600SemiBold",
-    "fontSize": 32,
-    "lineHeight": 40,
-    "letterSpacing": -0.25
+    "fontFamily": "Inter_600SemiBold",
+    "fontSize": 30,
+    "lineHeight": 36,
+    "letterSpacing": -0.8
   },
   "headline": {
-    "fontFamily": "PlayfairDisplay_600SemiBold",
-    "fontSize": 24,
-    "lineHeight": 32,
-    "letterSpacing": 0
+    "fontFamily": "Inter_600SemiBold",
+    "fontSize": 22,
+    "lineHeight": 28,
+    "letterSpacing": -0.4
   },
   "title": {
-    "fontFamily": "PlayfairDisplay_600SemiBold",
-    "fontSize": 18,
-    "lineHeight": 26,
-    "letterSpacing": 0
+    "fontFamily": "Inter_600SemiBold",
+    "fontSize": 17,
+    "lineHeight": 24,
+    "letterSpacing": -0.2
   },
   "body": {
     "fontFamily": "Inter_400Regular",
@@ -51,7 +51,7 @@ export const typography = {
     "fontFamily": "Inter_600SemiBold",
     "fontSize": 11,
     "lineHeight": 16,
-    "letterSpacing": 2,
+    "letterSpacing": 1.2,
     "textTransform": "uppercase"
   }
 } as const;

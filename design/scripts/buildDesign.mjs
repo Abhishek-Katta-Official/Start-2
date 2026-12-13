@@ -3,8 +3,11 @@ import { join } from 'node:path';
 
 const designFolder = join(import.meta.dirname, '..');
 const repositoryRoot = join(designFolder, '..');
-const tokens = JSON.parse(readFileSync(join(designFolder, 'tokens', 'tokens.json'), 'utf8'));
-const screens = JSON.parse(readFileSync(join(designFolder, 'tokens', 'screens.json'), 'utf8'));
+const readTokenFile = (fileName) => JSON.parse(readFileSync(join(designFolder, 'tokens', fileName), 'utf8'));
+const publicTokens = readTokenFile('tokens.json');
+const staffPortals = readTokenFile('staffPortals.json');
+const tokens = { ...publicTokens, themes: { ...publicTokens.themes, ...staffPortals.themes } };
+const screens = [...readTokenFile('screens.json'), ...staffPortals.screens];
 const configFolder = join(repositoryRoot, 'packages', 'config', 'src');
 
 const expoWeightNames = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' };

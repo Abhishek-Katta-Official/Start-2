@@ -33,7 +33,7 @@ Back office for the platform team, delivered mainly through the Metadata Portal:
 | US-19-01 | As a super admin, I want to manage master data (religions, castes, languages, education, occupations, locations) so that forms and filters stay consistent. | P0 |
 | US-19-02 | As a super admin, I want feature flags so that features can be enabled per tenant without a release. | P1 |
 | US-19-03 | As a super admin, I want an audit log of every administrative change. | P0 |
-| US-19-04 | As a platform admin or bureau admin, I want to choose the Public Portal experience (Royal, Premium or Classic) as a platform default with tenant and optional branch overrides, preview it and have members see it without a release (BL-18-15 to BL-18-17, docs/specs/experiences.md). | P0 |
+| US-19-04 | As a platform admin or bureau admin, I want to choose the Public Portal experience (Lean, Premium or Classic) as a platform default with tenant and optional branch overrides, preview it and have members see it without a release (BL-18-15 to BL-18-17, docs/specs/experiences.md). | P0 |
 
 ## 5. Acceptance criteria
 
@@ -58,7 +58,7 @@ Back office for the platform team, delivered mainly through the Metadata Portal:
 | BR-19-01 | Never check role names in code; use permissions and policies. |
 | BR-19-02 | Support agents cannot see ID documents or payment details. |
 | BR-19-03 | Audit log is append-only. |
-| BR-19-04 | Experience resolution: preview token, branch override (only when the tenant allows it), tenant override, platform default, then royal; tenant and branch come from IMemberPlacementReader on the server; there is no per-member experience (admin.experience_*). |
+| BR-19-04 | Experience resolution: preview token, branch override (only when the tenant allows it), tenant override, platform default, then lean; tenant and branch come from IMemberPlacementReader on the server; there is no per-member experience (admin.experience_*). |
 
 ## 8. Domain model
 

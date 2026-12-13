@@ -16,7 +16,7 @@ Generated from `design/ux/uxStandards.json` (version 1.0.0) by `npm run ux:stand
 - **UX-10 Accessible.** Touch targets are at least 44 px, every control has an accessible label, contrast meets WCAG AA, and focus order follows reading order.
 - **UX-11 Privacy first.** Photos, contact details and income appear only when the owner's privacy settings and the connection allow it; otherwise show why and how to ask.
 - **UX-12 Plain copy.** Headings say what the page is for; buttons start with a verb; errors say what to do next. No internal codes on screen.
-- **UX-13 One page, three structures.** Every Public Portal page uses one page template (Landing, Auth, Hub, List, Detail, Workspace, Wizard, Conversation, Commerce) and renders the same content in the Royal, Premium and Classic structures; the template, not the page, places must-show content, the primary action and overflow for the experience and device. Staff choose the experience; members never see a switch.
+- **UX-13 One page, three structures.** Every Public Portal page uses one page template (Landing, Auth, Hub, List, Detail, Workspace, Wizard, Conversation, Commerce) and renders the same content in the Lean, Premium and Classic structures; the template, not the page, places must-show content, the primary action and overflow for the experience and device. Staff choose the experience; members never see a switch.
 
 ## Experiences and action budgets
 
@@ -24,7 +24,7 @@ Visible clickable options in the content area, navigation excluded (laptop / tab
 
 | Experience | Structure | Budget | Navigation | Overflow |
 |------------|-----------|--------|------------|----------|
-| royal | Left sidebar that opens, collapses to seals and closes completely; content in cards with gold hairlines. | 2-12 / 2-10 / 2-6 | Sidebar groups; at most 15 links, grouped under at most 5 headings. | OverflowMenu popup on cards; SelectField for choices; bottom sheet on mobile. |
+| lean | Light left sidebar that opens, collapses to an icon rail and closes completely; flat white cards with hairline borders, generous whitespace and one ink primary action per page. | 2-12 / 2-10 / 2-6 | Sidebar groups; at most 15 links, grouped under at most 5 headings. | OverflowMenu popup on cards; SelectField for choices; bottom sheet on mobile. |
 | premium | Glass top bar with at most 5 links plus a Menu dropdown; full-bleed photography; large rounded photo-led cards. | 2-10 / 2-8 / 2-5 | Top bar: at most 5 links, the rest in the Menu dropdown; mobile shows the Menu only. | Everything past the budget goes into the More popup, a dropdown or a bottom sheet; cards show one action plus More. |
 | classic | Editorial: centred column, a tab row under the masthead, biodata-style rows. | 2-8 / 2-7 / 2-5 | Masthead tab row: at most 7 tabs, the rest in a More tab. | Secondary options become text links under the section or a More dropdown. |
 

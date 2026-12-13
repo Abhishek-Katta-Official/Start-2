@@ -193,7 +193,7 @@ Users: Brokers, matchmakers and bureau staff. Generated from `design/ux/uxStanda
 
 - **Audience:** staff
 - **Purpose:** Manage my account and the member experience I control.
-- **Must show:** Contacts and sessions; Experience switch for my bureau (tenant) or branch: Royal, Premium, Classic, with preview
+- **Must show:** Contacts and sessions; Experience switch for my bureau (tenant) or branch: Lean, Premium, Classic, with preview
 - **Primary action:** Save
 - **Visible options (4):** Experience (dropdown), Save, Change password, Sign out
 - **In popup / dropdown / sheet:** Sign out other sessions

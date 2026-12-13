@@ -1,6 +1,6 @@
 export const fontFamilies = {
   "display": {
-    "600": "PlayfairDisplay_600SemiBold"
+    "600": "Inter_600SemiBold"
   },
   "body": {
     "400": "Inter_400Regular",

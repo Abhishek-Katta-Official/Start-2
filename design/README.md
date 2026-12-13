@@ -3,16 +3,18 @@
 One set of design tokens drives both the Figma file and the apps.
 
 ```
-design/tokens/tokens.json ──┬──> design/figma-plugin/dist/code.js ──> Figma file (styles, variables, components, screens)
-design/tokens/screens.json ─┘
-design/tokens/tokens.json ────> packages/config/src/*.ts ──> @matrimony/ui ──> all three portals
+design/tokens/tokens.json ──────┬──> design/figma-plugin/dist/code.js ──> Figma file (styles, variables, components, screens)
+design/tokens/screens.json ─────┤
+design/tokens/staffPortals.json ┘
+design/tokens/tokens.json + staffPortals.json ──> packages/config/src/*.ts ──> @matrimony/ui ──> all three portals
 Figma file ──(npm run design:pull)──> design/figma/exports/*.png
 ```
 
 | Path | Contents |
 |------|----------|
-| `tokens/tokens.json` | Colors, gradients, fonts, type scale, spacing, radius, shadows, breakpoints, device sizes. **Edit this to change the look.** |
-| `tokens/screens.json` | Content of every designed screen (portals, navigation, cards, tables, plans). |
+| `tokens/tokens.json` | Base tokens (the Public Portal look), the `public` theme and the Public `experiences` (Lean, Premium, Classic): colors, gradients, fonts, type scale, spacing, radius, shadows, breakpoints, device sizes. **Edit this to change the Public look.** |
+| `tokens/screens.json` | Content of every designed Public Portal screen. |
+| `tokens/staffPortals.json` | The Data Entry and Metadata portals: their `themes` (overrides of the base tokens) and their `screens`, in the same shapes. `buildDesign.mjs` merges it with the two files above. |
 | `figma-plugin/` | Figma plugin that builds the whole design file. `src/plugin.js` is the source; `dist/code.js` is generated. |
 | `scripts/buildDesign.mjs` | Builds the plugin bundle and regenerates `packages/config/src`. |
 | `scripts/pullFigma.mjs` | Exports every screen frame from Figma as PNG into `figma/exports/`. |
@@ -21,11 +23,11 @@ Figma file ──(npm run design:pull)──> design/figma/exports/*.png
 
 ## Portal themes
 
-Each portal has its own theme in `tokens.json` under `themes` (overrides of the base tokens). The plugin builds styles, components and screens per theme, and `@matrimony/config` exports them as `portalThemes`.
+Each portal has its own theme: `public` in `tokens.json`, `dataEntry` and `metadata` in `staffPortals.json`, both under `themes` (overrides of the base tokens). The plugin builds styles, components and screens per theme, and `@matrimony/config` exports them as `portalThemes`.
 
 | Theme | Portal | Purpose | Look |
 |-------|--------|---------|------|
-| `public` · Matrimony Premium | Public | Members and guests find a partner | Wine, champagne gold, ivory; Playfair Display headlines; gradient navigation |
+| `public` · Matrimony | Public | Members and guests find a partner | Lean premium: porcelain and white, ink type and buttons, one rosewood accent; Inter only; light navigation with hairlines |
 | `dataEntry` · Bureau Workbench | Data Entry | Brokers enter and correct any member data | Teal `#0F6B6E` and saffron `#D9822B` on `#F3F6F6`; Inter only; compact spacing, 8 px corners, flat bordered cards; light sidebar |
 | `metadata` · Control Center | Metadata | Admins control UI, user preferences, users, permissions and back office | Graphite navy `#111827`, indigo `#4338CA`, cyan `#0EA5A4` on `#F6F7FB`; Inter only; dark sidebar; settings panels and matrices |
 
@@ -33,12 +35,12 @@ Screen blocks in `screens.json`: `hero`, `cards`, `tabs`, `themes`, `form`, `pro
 
 Every screen names its `brick` (`01 Identity` … `20 Reporting`, `System 01 · Member Onboarding`, or `00 Home`); the Screens page groups each portal's screens under one heading per brick. A `navigation` entry that starts with `# ` is a group heading in the laptop sidebar and is skipped in the tablet links and the phone tab bar. `navActive` names the navigation item a screen belongs to.
 
-## The Public Portal look
+## The Public Portal look (Lean, spec section 0 of `docs/specs/experiences.md`)
 
-- **Palette:** deep wine (`#3F0C25` → `#8E2C5A` gradient) with champagne gold (`#B8893B`) on ivory (`#FBF8F4`).
-- **Type:** Playfair Display for headlines and numbers, Inter for everything else.
-- **Surfaces:** white cards with a soft wine-tinted shadow, a gold accent bar and 12 px corners.
-- **Navigation:** wine gradient sidebar (laptop), gradient header with links (tablet), gradient header plus bottom tab bar (phone); the active item gets a gold marker.
+- **Palette:** porcelain `#FAFAF9` and white surfaces, ink `#18181B` text and primary buttons, muted `#71717A`, hairlines `#E7E5E4`, and one rosewood accent `#B4325E` (token key `gold`) for the match score, active marker, links and the recommended plan.
+- **Type:** Inter only, 600 headlines with tight tracking.
+- **Surfaces:** flat white cards with a 1 px hairline and 12 px corners; shadows only on menus, sheets and sticky bars; no gradients, ornaments or seals.
+- **Navigation:** white sidebar with a hairline edge (laptop), drawer (tablet), white header and bottom tab bar (phone); the active item sits on a mist fill.
 
 ## 1. Build
 

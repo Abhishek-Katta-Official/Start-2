@@ -39,7 +39,7 @@ Users: Platform admins. Generated from `design/ux/uxStandards.json`; see [UX sta
 
 - **Audience:** platformAdmin
 - **Purpose:** Control tabs, notices and the experience of each portal.
-- **Must show:** Portal (dropdown); Experience switch: Royal, Premium, Classic with live preview; Hidden tabs; Maintenance notice; Draft vs published
+- **Must show:** Portal (dropdown); Experience switch: Lean, Premium, Classic with live preview; Hidden tabs; Maintenance notice; Draft vs published
 - **Primary action:** Publish
 - **Visible options (5):** Portal (dropdown), Experience (dropdown), Hidden tabs (dropdown), Save draft, Publish
 - **In popup / dropdown / sheet:** Discard draft, Version history

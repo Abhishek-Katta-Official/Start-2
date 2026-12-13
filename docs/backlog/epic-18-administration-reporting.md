@@ -302,17 +302,17 @@ As a platform admin, I want every Metadata Portal change (UI, permissions, prefe
 
 **Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** backend | **Cycle:** EXP-1
 
-As a platform admin or bureau admin, I want the Public Portal experience (Royal, Premium or Classic) stored as a platform default with optional tenant and branch overrides, and resolved on the server for every visitor, so that members of a bureau all see the structure the bureau chose without a release.
+As a platform admin or bureau admin, I want the Public Portal experience (Lean, Premium or Classic) stored as a platform default with optional tenant and branch overrides, and resolved on the server for every visitor, so that members of a bureau all see the structure the bureau chose without a release.
 
 **Acceptance criteria**
 
 - **Given** the published portal-ui/public document has experience "premium" and no overrides exist **when** a guest calls GET /api/admin/portal-ui/public/experience **then** the response is { experience: "premium", source: "platform" } with Cache-Control public, max-age=60, stale-while-revalidate=600 and an ETag.
 - **Given** the member's tenant has an override "classic" **when** the signed-in member calls the endpoint **then** the response is { experience: "classic", source: "tenant" } with Cache-Control private, max-age=60 and Vary: Authorization.
-- **Given** the tenant allows branch overrides and the member's branch is set to "royal" **when** the member calls the endpoint **then** the source is "branch" and the experience is "royal".
+- **Given** the tenant allows branch overrides and the member's branch is set to "lean" **when** the member calls the endpoint **then** the source is "branch" and the experience is "lean".
 - **Given** the tenant does not allow branch overrides **when** a branch admin sets a branch override **then** the call fails with 409 admin.experience_branch_override_disabled.
 - **Given** a tenant admin of tenant A **when** they try to set the override of tenant B **then** the call fails with 403 admin.experience_forbidden and nothing is written.
 - **Given** two admins edit the same override **when** the second save arrives with an old expectedVersion **then** it fails with 409 admin.experience_conflict.
-- **Given** nothing is published and the database is unreachable **when** the endpoint is called **then** the response is { experience: "royal", source: "default" } and never a 500.
+- **Given** nothing is published and the database is unreachable **when** the endpoint is called **then** the response is { experience: "lean", source: "default" } and never a 500.
 - **Given** a staff member asks for a preview token for "classic" **when** the Public Portal calls the endpoint with ?preview=<token> within 30 minutes **then** the source is "preview" and the experience is "classic"; after 30 minutes the token is ignored and resolution falls through.
 
 **Tasks**
@@ -356,12 +356,12 @@ As a platform admin or bureau admin, I want the Public Portal experience (Royal,
 
 **7. Deployment**
 
-- Run the Admin migration in the migration Job before the API rollout. Rollback: the table is additive; old API versions ignore it and the portals fall back to royal.
-- No feature flag: with no overrides and no published experience the behaviour equals today (royal).
+- Run the Admin migration in the migration Job before the API rollout. Rollback: the table is additive; old API versions ignore it and the portals fall back to lean.
+- No feature flag: with no overrides and no published experience the behaviour equals today (lean).
 
 **8. Publish**
 
-- Release note: "Bureaus can now choose how the member portal looks: Royal, Premium or Classic."
+- Release note: "Bureaus can now choose how the member portal looks: Lean, Premium or Classic."
 
 **9. Traffic controller**
 
@@ -374,9 +374,9 @@ As a platform admin or bureau admin, I want the Public Portal experience (Royal,
 
 **Business rules**
 
-- `admin.experience_values`: Experience is one of royal, premium, classic (case-insensitive, stored lower-case).
+- `admin.experience_values`: Experience is one of lean, premium, classic (case-insensitive, stored lower-case).
 - `admin.experience_platform_default`: The platform default is the experience property of the published portal-ui/public configuration document (draft, publish, discard and version history unchanged).
-- `admin.experience_resolution`: Resolution order: valid preview token, branch override (only when the tenant allows it), tenant override, platform default, built-in royal.
+- `admin.experience_resolution`: Resolution order: valid preview token, branch override (only when the tenant allows it), tenant override, platform default, built-in lean.
 - `admin.experience_placement_server_side`: Tenant and branch come from IMemberPlacementReader for the signed-in user; the request never supplies them. Guests, members without a tenant and logins without a member account get the platform default.
 - `admin.experience_scope`: Staff change overrides only inside their scope (IStaffScopeReader): tenant admins their tenant, branch admins their branch.
 - `admin.experience_branch_requires_allow`: Branch overrides exist only while the tenant row has IsBranchOverrideAllowed; turning it off deletes (soft) the tenant's branch overrides.
@@ -406,7 +406,7 @@ As a platform admin or bureau admin, I want the Public Portal experience (Royal,
 
 **API error codes**
 
-- admin.experience_unknown (400): value is not royal, premium or classic.
+- admin.experience_unknown (400): value is not lean, premium or classic.
 - admin.experience_forbidden (403): tenant or branch outside the staff scope.
 - admin.experience_branch_override_disabled (409): branch override while the tenant does not allow it.
 - admin.experience_conflict (409): stale expectedVersion.
@@ -445,7 +445,7 @@ As a platform admin or bureau admin, I want the Public Portal experience (Royal,
 
 **Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** frontend | **Cycle:** EXP-1
 
-As a platform admin, I want to choose Royal, Premium or Classic for the Public Portal on the Portal UI screen, see it in a live preview on laptop, tablet and phone, and publish it, so that I can change the member structure safely.
+As a platform admin, I want to choose Lean, Premium or Classic for the Public Portal on the Portal UI screen, see it in a live preview on laptop, tablet and phone, and publish it, so that I can change the member structure safely.
 
 **Acceptance criteria**
 

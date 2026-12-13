@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-96](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-96) | Design | apps/public-portal, apps/data-entry-portal, apps/metadata-portal | 8 | 4 | 50% |
+| [SCRUM-96](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-96) | Design | apps/public-portal, apps/data-entry-portal, apps/metadata-portal | 9 | 4 | 44% |
 
 ## Purpose
 
@@ -25,7 +25,7 @@ Design the complete user experience for the Public, Data Entry and Metadata port
 
 No stories in Jira before this backlog.
 
-## To do: missing work (4)
+## To do: missing work (5)
 
 ### [ ] BL-07-03 Design screens for phases 4 to 6
 
@@ -81,13 +81,13 @@ As a member on Android or iOS, I want native navigation, gestures and keyboard h
 
 **Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** design | **Cycle:** EXP-1
 
-As a designer and frontend engineer, I want Figma frames of Royal, Premium and Classic for every page template on laptop, tablet and phone, plus shell states and a motion spec, so that implementation follows one agreed structure.
+As a designer and frontend engineer, I want Figma frames of Lean, Premium and Classic for every page template on laptop, tablet and phone, plus shell states and a motion spec, so that implementation follows one agreed structure.
 
 **Acceptance criteria**
 
 - **Given** the Figma plugin runs **when** it draws 03 Screens / Public Portal **then** there is one frame per experience x template x device (3 x 9 x 3 = 81) named "<Experience> / <Template> / <Device>".
 - **Given** each template frame **when** a reviewer counts the visible options **then** they match the per-page table in docs/specs/experiences.md section 6 for the example page shown.
-- **Given** each experience **when** the shell section is opened **then** it shows Royal sidebar Open, Collapsed and Closed; Premium top bar with Menu on laptop and sheet on phone; Classic masthead with More on laptop and sheet on phone.
+- **Given** each experience **when** the shell section is opened **then** it shows Lean sidebar Open, Collapsed and Closed; Premium top bar with Menu on laptop and sheet on phone; Classic masthead with More on laptop and sheet on phone.
 - **Given** each experience **when** the motion frame is opened **then** it lists the motion catalogue with durations and easings from section 8.
 - **Given** the Metadata and Data Entry sections **when** they are opened **then** they include Portal UI and experience and Account and experience frames with the switch and preview.
 
@@ -165,6 +165,105 @@ As a designer and frontend engineer, I want Figma frames of Royal, Premium and C
 - docs/specs/experiences.md section 12
 - docs/gaps/experiences.md EXP-G12
 - design/figma-plugin/src/experiences.js
+
+### [ ] BL-07-09 Lean premium visual direction for the Public Portal (replaces Royal)
+
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** design | **Cycle:** EXP-1
+
+As a member, I want the Public Portal to look premium, clean and lean, with my matches' photos leading and nothing ornamental around them, so that the product feels modern and trustworthy rather than dated.
+
+**Acceptance criteria**
+
+- **Given** design/tokens/tokens.json **when** npm run design:build runs **then** packages/config exports the lean palette (porcelain, white, ink, one rosewood accent), Inter for every text style, radius 8/12/20 and the hairline card shadow; no Playfair Display reference remains in the Public theme.
+- **Given** the Figma plugin runs **when** the 03 Screens / Public Portal / Lean section is opened **then** every frame uses a white sidebar with a hairline edge, flat hairline cards and ink primary buttons, with no gradient chrome, seals, ornaments or gold rules.
+- **Given** any Public Portal frame or screen **when** a reviewer counts accent uses **then** the rosewood accent appears only on the match score, active marker, links, recommended plan outline and unread counts (VD-01).
+- **Given** body, muted and on-photo text **when** contrast is measured **then** every pair is at least 4.5:1 (UX-10).
+- **Given** the Data Entry and Metadata portals **when** their themes are built from design/tokens/staffPortals.json **then** their colours, spacing and navigation are unchanged and their headlines use Inter.
+
+**Tasks**
+
+- [x] Lean palette, Inter type scale, radius and shadows in design/tokens/tokens.json; experiences royal -> lean
+- [x] Move the Data Entry and Metadata themes and screens to design/tokens/staffPortals.json and merge them in buildDesign.mjs
+- [x] Restyle the Lean shell, phone header, tab bar, detail hero, overlays and welcome in the Figma plugin
+- [ ] Replace OrnamentDivider, seals and gradient chrome in @matrimony/ui and the Public Portal screens with SectionDivider and the lean shell
+- [ ] Run the plugin, then npm run design:pull (no --force)
+
+**1. UX**
+
+- VD-01 to VD-09 in docs/specs/experiences.md section 0: one accent, Inter only, flat hairline cards, whitespace instead of ornaments, photos lead.
+
+**2. UI**
+
+- Tokens and Figma frames as above; component work (SectionDivider, lean ExperienceShell) follows in BL-19-07.
+
+**3. Frontend**
+
+- Remove Playfair Display loading once no theme uses it; replace OrnamentDivider and gold seals in the welcome page and HeroBanner.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `design.one_accent`: One accent colour per screen; status colours only on badges and notices.
+- `design.no_ornament`: No gradients on navigation or cards, no seals, ornaments, textures or gold frames.
+- `design.tokens_only`: Screens and frames use tokens.json values only; no raw hex in apps.
+
+**Permissions and scope**
+
+- Not applicable.
+
+**Privacy and safety**
+
+- Sample people and stock photos only.
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- See acceptance.
+
+**API tests**
+
+- See acceptance.
+
+**Playwright end-to-end tests**
+
+- See acceptance.
+
+**Design**
+
+- docs/specs/experiences.md section 0
+- design/tokens/tokens.json
+- design/tokens/staffPortals.json
+- design/figma-plugin/src/publicPortalDesigns.js
 
 ## Done in this backlog (4)
 

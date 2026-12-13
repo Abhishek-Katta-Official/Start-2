@@ -2,26 +2,26 @@ export const portalThemes = {
   "public": {
     "key": "public",
     "name": "Public",
-    "label": "Matrimony Royal",
-    "navigation": "dark",
-    "concept": "Royal and classic: maroon, antique gold and parchment ivory with serif headlines, gold hairline borders and ornamental dividers for members and families.",
+    "label": "Matrimony",
+    "navigation": "light",
+    "concept": "Lean premium: porcelain and white surfaces, ink type and actions, one rosewood accent, Inter throughout, hairline borders, generous whitespace and real photography doing the decorating. No gradients on chrome, no ornaments, no gold.",
     "colors": {
-      "primary": "#7A1F3D",
-      "primaryDark": "#2B0A1A",
-      "primaryLight": "#F6E9ED",
-      "gold": "#BF9445",
-      "goldLight": "#F4E8CE",
-      "background": "#F8F2E8",
-      "surface": "#FFFDF8",
-      "surfaceMuted": "#F2EADD",
-      "text": "#25161D",
-      "mutedText": "#6E5C63",
-      "border": "#E3D3B8",
-      "onPrimary": "#FFFDF8",
-      "success": "#2F7D5B",
-      "warning": "#C27C1A",
-      "danger": "#B23A48",
-      "info": "#3A6EA5",
+      "primary": "#18181B",
+      "primaryDark": "#09090B",
+      "primaryLight": "#F4F4F5",
+      "gold": "#B4325E",
+      "goldLight": "#FBEAF0",
+      "background": "#FAFAF9",
+      "surface": "#FFFFFF",
+      "surfaceMuted": "#F5F5F4",
+      "text": "#18181B",
+      "mutedText": "#71717A",
+      "border": "#E7E5E4",
+      "onPrimary": "#FFFFFF",
+      "success": "#15803D",
+      "warning": "#B45309",
+      "danger": "#B91C1C",
+      "info": "#1D4ED8",
       "accentRose": "#A8325E",
       "accentPlum": "#6E3A8C",
       "accentSapphire": "#2F5D8C",
@@ -32,20 +32,20 @@ export const portalThemes = {
     "gradients": {
       "hero": {
         "colors": [
-          "#2B0A1A",
-          "#7A1F3D"
+          "#09090B",
+          "#3F3F46"
         ],
-        "angle": 135
+        "angle": 160
       },
       "gold": {
         "colors": [
-          "#E5C57E",
-          "#A87B2D"
+          "#D0577F",
+          "#B4325E"
         ],
         "angle": 135
       }
     },
-    "displayFont": "PlayfairDisplay",
+    "displayFont": "Inter",
     "spacing": {
       "xxs": 2,
       "xs": 4,
@@ -56,9 +56,9 @@ export const portalThemes = {
       "xxl": 48
     },
     "radius": {
-      "sm": 4,
-      "md": 8,
-      "lg": 14,
+      "sm": 8,
+      "md": 12,
+      "lg": 20,
       "pill": 999
     }
   },
@@ -108,7 +108,7 @@ export const portalThemes = {
         "angle": 135
       }
     },
-    "displayFont": "PlayfairDisplay",
+    "displayFont": "Inter",
     "spacing": {
       "xxs": 2,
       "xs": 4,
@@ -171,7 +171,7 @@ export const portalThemes = {
         "angle": 135
       }
     },
-    "displayFont": "PlayfairDisplay",
+    "displayFont": "Inter",
     "spacing": {
       "xxs": 2,
       "xs": 4,

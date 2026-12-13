@@ -88,7 +88,7 @@ As a platform admin, I want Overview, Master Data, Portals and Tenants to show r
 
 - Depends on BL-18-01, BL-18-03, BL-18-04, BL-10-02
 
-### [ ] BL-19-06 ExperienceShell with the Royal, Premium and Classic shells
+### [ ] BL-19-06 ExperienceShell with the Lean, Premium and Classic shells
 
 **Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** frontend | **Cycle:** EXP-1
 
@@ -96,7 +96,7 @@ As a member, I want the portal's navigation to follow the structure my bureau ch
 
 **Acceptance criteria**
 
-- **Given** the experience is Royal on a laptop **when** I press Close sidebar **then** the sidebar slides to 0 px and a floating Open menu button appears; Collapsed shows the 76 px seal rail with tooltips; the state is remembered on this device.
+- **Given** the experience is Lean on a laptop **when** I press Close sidebar **then** the sidebar slides to 0 px and a floating Open menu button appears; Collapsed shows the 76 px icon rail with tooltips; the state is remembered on this device.
 - **Given** the experience is Premium on a laptop **when** I sign in **then** the glass top bar shows at most five links (Discover, Matches, Search, Interests, Chat), the rest in the Menu dropdown, and no sidebar.
 - **Given** the experience is Premium on a phone **when** I open the Menu **then** a full-screen sheet shows every navigation group; there is no bottom tab bar.
 - **Given** the experience is Classic on a laptop **when** I look at the masthead **then** I see at most seven tabs plus More, with a sliding underline on the active tab.
@@ -106,7 +106,7 @@ As a member, I want the portal's navigation to follow the structure my bureau ch
 **Tasks**
 
 - [ ] ExperienceShell (layout) with ExperienceProvider and useExperience; resolved value from BL-19-12 or the stored value
-- [ ] Royal: SidebarNavigation closed state and FloatingMenuButton; seal rail for collapsed
+- [ ] Lean: SidebarNavigation closed state and FloatingMenuButton; icon rail for collapsed
 - [ ] Premium: TopBar, TopBarMenu (dropdown on laptop and tablet, sheet on phone), account popup
 - [ ] Classic: Masthead, TabRow with sliding indicator, More dropdown and phone sheet
 - [ ] NavigationItem.priority and the five/seven selection helper; Public Portal navigationItems priorities
@@ -115,13 +115,13 @@ As a member, I want the portal's navigation to follow the structure my bureau ch
 **1. UX**
 
 - Applies to every Public Portal page entry in design/ux/uxStandards.json; navigation is outside the page action budget (UX-02). Rules UX-02, UX-03, UX-08, UX-09, UX-10, UX-13.
-- Shell per device and experience exactly as docs/specs/experiences.md section 3 (navigation, header, account, More menu, safe areas). Guests on Welcome and Auth pages start with the Royal sidebar Closed.
-- Accessibility: Skip to content link first; navigation landmark; seals and icon-only items labelled with tooltips; floating button "Open menu"; Escape closes drawers and menus and returns focus to the trigger; 44 px targets.
-- States: while the experience resolves, render the stored experience (or Royal) immediately; never a blank shell.
+- Shell per device and experience exactly as docs/specs/experiences.md section 3 (navigation, header, account, More menu, safe areas). Guests on Welcome and Auth pages start with the Lean sidebar Closed.
+- Accessibility: Skip to content link first; navigation landmark; rail icons and icon-only items labelled with tooltips; floating button "Open menu"; Escape closes drawers and menus and returns focus to the trigger; 44 px targets.
+- States: while the experience resolves, render the stored experience (or Lean) immediately; never a blank shell.
 
 **2. UI**
 
-- @matrimony/ui layout: ExperienceShell, StickyActionBar; navigation: TopBar, TopBarMenu, Masthead, TabRow, FloatingMenuButton, SidebarNavigation (closed state), MobileTabBar and NavigationDrawer (Royal only). Props types in types/. Tokens: experiences overrides from tokens.json plus new experienceLayout tokens (sidebar 260/76/0, top bar 64/56, masthead 88/64/56).
+- @matrimony/ui layout: ExperienceShell, StickyActionBar; navigation: TopBar, TopBarMenu, Masthead, TabRow, FloatingMenuButton, SidebarNavigation (closed state), MobileTabBar and NavigationDrawer (Lean only). Props types in types/. Tokens: experiences overrides from tokens.json plus new experienceLayout tokens (sidebar 260/76/0, top bar 64/56, masthead 88/64/56).
 - Figma: shell state frames per experience (BL-07-08).
 
 **3. Frontend**
@@ -146,7 +146,7 @@ As a member, I want the portal's navigation to follow the structure my bureau ch
 
 **8. Publish**
 
-- Behind no flag: with royal resolved the structure equals today plus the closed state.
+- Behind no flag: with lean resolved the structure equals today plus the closed state.
 
 **9. Traffic controller**
 
@@ -159,9 +159,9 @@ As a member, I want the portal's navigation to follow the structure my bureau ch
 **Business rules**
 
 - `ui.experience_shell_stable_content`: The page content is mounted once in a stable slot; switching shells never remounts it.
-- `ui.experience_navigation_budget`: Royal at most 15 links under 5 headings; Premium at most 5 top-bar links plus Menu; Classic at most 7 tabs plus More (uxStandards experiences).
+- `ui.experience_navigation_budget`: Lean at most 15 links under 5 headings; Premium at most 5 top-bar links plus Menu; Classic at most 7 tabs plus More (uxStandards experiences).
 - `ui.experience_navigation_priority`: Navigation items carry a priority; the top bar and tab row take the first items by priority after audience and hidden-tab filtering.
-- `ui.sidebar_state_local`: Royal sidebar state (open, collapsed, closed) is stored per device in local storage, never on the server.
+- `ui.sidebar_state_local`: Lean sidebar state (open, collapsed, closed) is stored per device in local storage, never on the server.
 
 **Permissions and scope**
 
@@ -173,7 +173,7 @@ As a member, I want the portal's navigation to follow the structure my bureau ch
 
 **API error codes**
 
-- No API errors; the shell falls back to royal when the experience cannot be read.
+- No API errors; the shell falls back to lean when the experience cannot be read.
 
 **Migrations**
 
@@ -186,7 +186,7 @@ As a member, I want the portal's navigation to follow the structure my bureau ch
 
 **Playwright end-to-end tests**
 
-- Per experience and device (laptop 1440, tablet 834, phone 390): navigation link counts within budget; Royal closed state reachable and reopenable; Premium phone has no bottom tabs; Classic More holds the rest.
+- Per experience and device (laptop 1440, tablet 834, phone 390): navigation link counts within budget; Lean closed state reachable and reopenable; Premium phone has no bottom tabs; Classic More holds the rest.
 
 **Design**
 
@@ -212,7 +212,7 @@ As a member, I want every page to place what matters first and one clear main ac
 
 - [ ] Nine templates in @matrimony/ui layout: LandingTemplate, AuthTemplate, HubTemplate, ListTemplate, DetailTemplate, WorkspaceTemplate, WizardTemplate, ConversationTemplate, CommerceTemplate
 - [ ] useActionBudget(visible, overflow) helper using uxStandards budgets (exported as experienceBudgets from @matrimony/config)
-- [ ] Variants: PremiumButton gold, pill, square; FeatureCard framed, photo-led, ruled; BiodataRows; MatchCard and InterestCard variants; ProfileHero; Skeleton shapes per template
+- [ ] Variants: PremiumButton solid ink, pill, square; FeatureCard flat, photo-led, ruled; BiodataRows; MatchCard and InterestCard variants; ProfileHero; Skeleton shapes per template
 - [ ] experienceLayout and experienceBudgets tokens in design/tokens/tokens.json, generated by npm run design:build
 
 **1. UX**
@@ -223,7 +223,7 @@ As a member, I want every page to place what matters first and one clear main ac
 
 **2. UI**
 
-- @matrimony/ui layout templates and StickyActionBar; actions PremiumButton variants and OverflowMenu (popup or bottom sheet); display FeatureCard, BiodataRows, OrnamentDivider; engagement MatchCard, InterestCard variants; profiles ProfileHero, ProfileViewCard variant; feedback Skeleton, Notice. Figma components per variant in 02 Components (BL-07-08).
+- @matrimony/ui layout templates and StickyActionBar; actions PremiumButton variants and OverflowMenu (popup or bottom sheet); display FeatureCard, BiodataRows, SectionDivider; engagement MatchCard, InterestCard variants; profiles ProfileHero, ProfileViewCard variant; feedback Skeleton, Notice. Figma components per variant in 02 Components (BL-07-08).
 
 **3. Frontend**
 
@@ -386,7 +386,7 @@ As a member, I want matches, search, interests, shortlists, chats, photo request
 **Acceptance criteria**
 
 - **Given** /search in Premium on a phone **when** it loads **then** five options show and "Save search" sits in the bottom-sheet overflow with Sort, Include contacted and Clear filters.
-- **Given** /profile-view/[profileId] in Royal on a phone **when** it loads **then** Send interest and Shortlist sit in a sticky row under the photo strip (PRF-42); Block, Report, Not interested and Share with family sit in the OverflowMenu.
+- **Given** /profile-view/[profileId] in Lean on a phone **when** it loads **then** Send interest and Shortlist sit in a sticky row under the photo strip (PRF-42); Block, Report, Not interested and Share with family sit in the OverflowMenu.
 - **Given** /interests in Premium **when** a received interest card shows **then** Accept and Decline are both visible (UX-04) and the rest is in More (EXP-C04).
 - **Given** /chat/[conversationId] in any experience **when** a new message arrives by polling **then** only the new message slides in; existing messages do not animate.
 - **Given** /shortlists/[shortlistId] **when** I remove an entry **then** it fades and collapses and the others slide up.
@@ -680,7 +680,7 @@ As a member, I want the portal to show my bureau's experience immediately on sta
 - **Given** the bureau switches from Premium to Classic **when** my open tab refetches (60 s or on focus) **then** the shell cross-fades in 360 ms, my route and scroll stay, nothing is refetched because of the switch and a quiet notice says "The look of the portal was updated".
 - **Given** I have unsaved changes on /profile **when** the switch arrives **then** it waits until I leave the page.
 - **Given** a staff preview link with ?preview=<token> **when** it opens **then** the tab shows the previewed experience with the ribbon "Previewing Classic. Exit preview"; Exit preview returns to the resolved experience; other tabs and local storage are unchanged.
-- **Given** the experience endpoint fails **when** the portal starts **then** it uses the stored experience or Royal and keeps working.
+- **Given** the experience endpoint fails **when** the portal starts **then** it uses the stored experience or Lean and keeps working.
 - **Given** I sign in or out **when** the session changes **then** the experience is resolved again for the new session.
 
 **Tasks**
@@ -759,7 +759,7 @@ As a member, I want the portal to show my bureau's experience immediately on sta
 
 **Unit tests**
 
-- Switch deferral with a dirty form; preview precedence; fallback order stored -> royal.
+- Switch deferral with a dirty form; preview precedence; fallback order stored -> lean.
 
 **Playwright end-to-end tests**
 

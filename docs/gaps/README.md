@@ -27,7 +27,7 @@ What the requirement specifications ask for and what the code does not do yet. E
 | [systems.md](systems.md) | System layer: Member Onboarding and Matchmaking | System Layer proposal, stories SYS1-01 to SYS2-14 |
 | [data-entry-portal.md](data-entry-portal.md) | Data Entry Portal (Bureau Workbench) | Figma 03 Screens › Data Entry Portal, EPIC-11 and EPIC-16 stories |
 | [metadata-portal.md](metadata-portal.md) | Metadata Portal (Control Center) | Figma 03 Screens › Metadata Portal, EPIC-09 and EPIC-18 stories |
-| [experiences.md](experiences.md) | Public Portal Royal, Premium and Classic structures; motion system for all portals | [experiences.md](../specs/experiences.md), stories BL-18-15 to BL-18-17, BL-19-06 to BL-19-14, BL-07-08, BL-21-05 |
+| [experiences.md](experiences.md) | Public Portal Lean, Premium and Classic structures; motion system for all portals | [experiences.md](../specs/experiences.md), stories BL-18-15 to BL-18-17, BL-19-06 to BL-19-14, BL-07-08, BL-21-05 |
 
 Status legend: **Done** (built and verified), **Partial** (built, some rules missing), **Missing** (not built).
 

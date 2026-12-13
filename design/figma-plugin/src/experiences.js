@@ -131,11 +131,11 @@ async function buildHeroCopy(width, align, onDark) {
 
 async function buildMenuSeal() {
   const seal = autoLayout('menu', 'HORIZONTAL', { gap: T.spacing.sm, paddingX: T.spacing.md, paddingY: T.spacing.sm, radius: T.radius.pill, align: 'CENTER' });
-  seal.fills = [solidPaint('#000000', 0.3)];
-  await seal.setStrokeStyleIdAsync(paintStyles.gold.id);
-  seal.strokeWeight = 1.5;
-  seal.appendChild(await text('☰', 'title', 'gold'));
-  seal.appendChild(await text(THEME.label, 'title', 'onPrimary'));
+  seal.fills = [solidPaint('#FFFFFF', 0.92)];
+  await seal.setStrokeStyleIdAsync(paintStyles.border.id);
+  seal.strokeWeight = 1;
+  seal.appendChild(await text('☰', 'title', 'text'));
+  seal.appendChild(await text(THEME.label, 'title', 'text'));
   return seal;
 }
 
@@ -178,9 +178,9 @@ async function buildEditorialTabs(width, active) {
   return header;
 }
 
-async function buildRoyalWelcome() {
-  const frame = plainFrame('Royal · Welcome (full screen, sign-in) · Laptop', 1440, 900);
-  place(frame, await buildVideoBackdrop(1440, 900, 0, 0.5), 0, 0);
+async function buildLeanWelcome() {
+  const frame = plainFrame('Lean · Welcome (full screen, sign-in) · Laptop', 1440, 900);
+  place(frame, await buildVideoBackdrop(1440, 900, 0, 0.35), 0, 0);
   place(frame, await buildMenuSeal(), 32, 28);
   place(frame, await buildHeroCopy(620, 'MIN', true), 120, 250);
   place(frame, await buildSignInCard(420, 0.94), 900, 190);
@@ -201,8 +201,8 @@ async function buildClassicWelcome() {
   await fill(frame, 'background');
   place(frame, await buildEditorialTabs(1440, 'Sign in'), 0, 0);
   const panel = await buildVideoBackdrop(1100, 380, 2, 0.15);
-  panel.strokes = [solidPaint(T.color.gold.value)];
-  panel.strokeWeight = 3;
+  panel.strokes = [solidPaint(T.color.border.value)];
+  panel.strokeWeight = 1;
   panel.strokeAlign = 'OUTSIDE';
   place(frame, panel, 170, 170);
   place(frame, await buildHeroCopy(760, 'CENTER', false), 340, 590);
@@ -215,7 +215,7 @@ async function buildMobileWelcome(key) {
   await fill(frame, 'background');
   const isClassic = key === 'classic';
   place(frame, await buildVideoBackdrop(390, isClassic ? 260 : 844, key === 'premium' ? 1 : key === 'classic' ? 2 : 0, isClassic ? 0.15 : 0.5), 0, isClassic ? 96 : 0);
-  if (key === 'royal') {
+  if (key === 'lean') {
     place(frame, await buildMenuSeal(), 16, 20);
   } else if (key === 'premium') {
     const bar = autoLayout('Glass top bar', 'HORIZONTAL', { paddingX: T.spacing.md, paddingY: T.spacing.sm, align: 'CENTER' });

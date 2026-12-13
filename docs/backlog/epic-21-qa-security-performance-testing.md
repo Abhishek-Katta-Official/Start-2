@@ -95,7 +95,7 @@ As the product owner, I want automated checks that every Public Portal page resp
 
 **Acceptance criteria**
 
-- **Given** the e2e suite runs with the experience forced to Royal, Premium and Classic (preview token) at 1440, 834 and 390 px **when** it visits all 29 public routes **then** each page shows exactly one primary-styled button, visible options within the budget of that experience and device, and its overflow items inside the overflow container.
+- **Given** the e2e suite runs with the experience forced to Lean, Premium and Classic (preview token) at 1440, 834 and 390 px **when** it visits all 29 public routes **then** each page shows exactly one primary-styled button, visible options within the budget of that experience and device, and its overflow items inside the overflow container.
 - **Given** a page breaks a budget **when** the suite runs **then** it fails naming the page, experience, device, count and budget.
 - **Given** reducedMotion "reduce" **when** the suite opens menus, sheets and pages **then** no transform animation runs and no welcome video downloads.
 - **Given** the suite finishes **when** findings exist **then** they are written to docs/qa/findings-<date>.md.
@@ -117,7 +117,7 @@ As the product owner, I want automated checks that every Public Portal page resp
 
 **3. Frontend**
 
-- tests/e2e or demo/ Playwright config: projects royal, premium, classic x laptop, tablet, phone.
+- tests/e2e or demo/ Playwright config: projects lean, premium, classic x laptop, tablet, phone.
 
 **4. Backend**
 
