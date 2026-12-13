@@ -37,9 +37,14 @@ function resolveTheme(key) {
   };
 }
 
+function readHoverImages() {
+  const patterns = tokens.buttonHover ? tokens.buttonHover.patterns : {};
+  return Object.fromEntries(Object.entries(patterns).map(([key, pattern]) => [key, readFileSync(join(repositoryRoot, pattern.file)).toString('base64')]));
+}
+
 function buildPlugin() {
   const source = readFileSync(join(designFolder, 'figma-plugin', 'src', 'plugin.js'), 'utf8');
-  const extras = ['textileMotifs.js', 'experiences.js', 'publicPortalDesigns.js'].map((file) => readFileSync(join(designFolder, 'figma-plugin', 'src', file), 'utf8'));
+  const extras = ['textileMotifs.js', 'buttonHover.js', 'experiences.js', 'publicPortalDesigns.js'].map((file) => readFileSync(join(designFolder, 'figma-plugin', 'src', file), 'utf8'));
   const declared = (code) => [...code.matchAll(/^(?:async )?function (\w+)|^(?:const|let) (\w+)/gm)].map((match) => match[1] || match[2]);
   const names = [source, ...extras].flatMap(declared);
   const clashes = names.filter((name, index) => names.indexOf(name) !== index);
@@ -51,6 +56,7 @@ function buildPlugin() {
     `const TOKENS = ${JSON.stringify(tokens)};`,
     `const SCREENS = ${JSON.stringify(screens)};`,
     `const UX_STANDARDS = ${uxStandards.trim()};`,
+    `const TEXTILE_HOVER_IMAGES = ${JSON.stringify(readHoverImages())};`,
     ...extras,
     source,
   ].join('\n');

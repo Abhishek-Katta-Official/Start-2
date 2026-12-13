@@ -54,6 +54,7 @@ function registerExperienceThemes() {
       overrides: experience.overrides,
       textile: experience.textile !== false,
       mode: experience.mode || 'light',
+      structure: experience.structure || key,
     };
   });
 }

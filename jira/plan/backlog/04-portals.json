@@ -3042,6 +3042,145 @@
             "See acceptance."
           ]
         }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-07-12",
+        "title": "Textile hover backgrounds on every Public Portal button",
+        "portal": "Public",
+        "area": "design",
+        "priority": "P1",
+        "points": 3,
+        "story": "As a member, I want buttons to reveal a beautiful Indian textile when I hover, focus or press them, so that every action feels crafted and the portal feels uniquely ours.",
+        "acceptance": [
+          [
+            "design/tokens/tokens.json",
+            "it is read",
+            "a buttonHover block maps Lean to Banarasi Paisley, Premium to Zardozi Jasmine, Classic to Kalamkari Bloom and Gold buttons to Peacock & Lotus, with the light (64% white, ink label) and dark (32% black, ivory label) overlays"
+          ],
+          [
+            "the Figma plugin runs",
+            "02 Components is opened for a Public theme",
+            "the Button set has Default and Hover variants for Primary, Gold, Secondary and Ghost, and Default changes to Hover while hovering"
+          ],
+          [
+            "any Public Portal prototype frame",
+            "the reviewer hovers a button in presentation mode",
+            "the textile pattern cross-fades in within 180 ms and the label, size and radius do not change"
+          ],
+          [
+            "a hovered button in light or dark mode",
+            "contrast is measured",
+            "the label is at least 4.5:1 against the pattern under its overlay"
+          ],
+          [
+            "a disabled, destructive, icon-only or sub-36 px control",
+            "it is hovered",
+            "no textile pattern is shown"
+          ],
+          [
+            "reduced motion is on",
+            "a button is hovered",
+            "the pattern appears instantly"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "design.hover_mapping",
+            "text": "Signature pattern per experience; Peacock & Lotus for Gold celebration buttons."
+          },
+          {
+            "code": "design.hover_contrast",
+            "text": "Light 64% white overlay with ink label; dark 32% black overlay with ivory label; label at least 4.5:1."
+          },
+          {
+            "code": "design.hover_scope",
+            "text": "Not on disabled, destructive, icon-only buttons, chips, links or controls under 36 px."
+          }
+        ],
+        "permissions": [
+          "Not applicable."
+        ],
+        "privacy": [
+          "Sample people and stock photos only."
+        ],
+        "events": [],
+        "errors": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Pull the four patterns from Figma into design/assets/textile-hover (960 x 320 JPEG)",
+            "status": "Done"
+          },
+          {
+            "title": "buttonHover block in tokens.json (patterns, mapping, overlays, motion, rules)",
+            "status": "Done"
+          },
+          {
+            "title": "Figma plugin: Hover variants, While hovering interactions, Foundations hover board",
+            "status": "Done"
+          },
+          {
+            "title": "PremiumButton hover / focus-visible / pressed textile state with ImageBackground and overlay in @matrimony/ui",
+            "status": "To Do"
+          },
+          {
+            "title": "Playwright hover screenshots of Primary, Gold, Secondary and Ghost in light and dark",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md section 0, VD-12",
+          "design/tokens/tokens.json buttonHover",
+          "design/assets/textile-hover/README.md",
+          "design/figma-plugin/src/buttonHover.js"
+        ],
+        "layers": {
+          "ux": [
+            "VD-12: hover, focus-visible and press reveal the textile; no layout change; reduced motion instant."
+          ],
+          "ui": [
+            "Four textile images, signature mapping per experience, light and dark overlays; Figma Hover variants."
+          ],
+          "frontend": [
+            "PremiumButton textile hover with bundled images (web hover, native press), overlay per colour mode."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "See acceptance."
+          ],
+          "api": [
+            "See acceptance."
+          ],
+          "e2e": [
+            "See acceptance."
+          ]
+        }
       }
     ]
   },

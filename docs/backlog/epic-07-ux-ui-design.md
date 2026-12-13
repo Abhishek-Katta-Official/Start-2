@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-96](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-96) | Design | apps/public-portal, apps/data-entry-portal, apps/metadata-portal | 11 | 4 | 36% |
+| [SCRUM-96](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-96) | Design | apps/public-portal, apps/data-entry-portal, apps/metadata-portal | 12 | 4 | 33% |
 
 ## Purpose
 
@@ -25,7 +25,7 @@ Design the complete user experience for the Public, Data Entry and Metadata port
 
 No stories in Jira before this backlog.
 
-## To do: missing work (7)
+## To do: missing work (8)
 
 ### [ ] BL-07-03 Design screens for phases 4 to 6
 
@@ -461,6 +461,106 @@ As a member, I want the portal in light or dark mode, following my phone or comp
 - docs/specs/experiences.md section 0, VD-11
 - design/ux/uxStandards.json UX-14
 - design/tokens/tokens.json modes
+
+### [ ] BL-07-12 Textile hover backgrounds on every Public Portal button
+
+**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** design | **Cycle:** EXP-1
+
+As a member, I want buttons to reveal a beautiful Indian textile when I hover, focus or press them, so that every action feels crafted and the portal feels uniquely ours.
+
+**Acceptance criteria**
+
+- **Given** design/tokens/tokens.json **when** it is read **then** a buttonHover block maps Lean to Banarasi Paisley, Premium to Zardozi Jasmine, Classic to Kalamkari Bloom and Gold buttons to Peacock & Lotus, with the light (64% white, ink label) and dark (32% black, ivory label) overlays.
+- **Given** the Figma plugin runs **when** 02 Components is opened for a Public theme **then** the Button set has Default and Hover variants for Primary, Gold, Secondary and Ghost, and Default changes to Hover while hovering.
+- **Given** any Public Portal prototype frame **when** the reviewer hovers a button in presentation mode **then** the textile pattern cross-fades in within 180 ms and the label, size and radius do not change.
+- **Given** a hovered button in light or dark mode **when** contrast is measured **then** the label is at least 4.5:1 against the pattern under its overlay.
+- **Given** a disabled, destructive, icon-only or sub-36 px control **when** it is hovered **then** no textile pattern is shown.
+- **Given** reduced motion is on **when** a button is hovered **then** the pattern appears instantly.
+
+**Tasks**
+
+- [x] Pull the four patterns from Figma into design/assets/textile-hover (960 x 320 JPEG)
+- [x] buttonHover block in tokens.json (patterns, mapping, overlays, motion, rules)
+- [x] Figma plugin: Hover variants, While hovering interactions, Foundations hover board
+- [ ] PremiumButton hover / focus-visible / pressed textile state with ImageBackground and overlay in @matrimony/ui
+- [ ] Playwright hover screenshots of Primary, Gold, Secondary and Ghost in light and dark
+
+**1. UX**
+
+- VD-12: hover, focus-visible and press reveal the textile; no layout change; reduced motion instant.
+
+**2. UI**
+
+- Four textile images, signature mapping per experience, light and dark overlays; Figma Hover variants.
+
+**3. Frontend**
+
+- PremiumButton textile hover with bundled images (web hover, native press), overlay per colour mode.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `design.hover_mapping`: Signature pattern per experience; Peacock & Lotus for Gold celebration buttons.
+- `design.hover_contrast`: Light 64% white overlay with ink label; dark 32% black overlay with ivory label; label at least 4.5:1.
+- `design.hover_scope`: Not on disabled, destructive, icon-only buttons, chips, links or controls under 36 px.
+
+**Permissions and scope**
+
+- Not applicable.
+
+**Privacy and safety**
+
+- Sample people and stock photos only.
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- See acceptance.
+
+**API tests**
+
+- See acceptance.
+
+**Playwright end-to-end tests**
+
+- See acceptance.
+
+**Design**
+
+- docs/specs/experiences.md section 0, VD-12
+- design/tokens/tokens.json buttonHover
+- design/assets/textile-hover/README.md
+- design/figma-plugin/src/buttonHover.js
 
 ## Done in this backlog (4)
 

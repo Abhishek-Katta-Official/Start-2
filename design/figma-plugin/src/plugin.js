@@ -338,6 +338,7 @@ async function createButtonComponents() {
     label.name = 'Label';
     component.appendChild(label);
     built.push(component);
+    if (hoverPatternKey(variant.name)) built.push(await createHoverVariant(component, variant.name));
   }
 
   return built;
@@ -635,6 +636,7 @@ async function buildFoundations(page, x) {
   let y = 0;
   const boards = [['Colors', colors], ['Typography', typography], ['Spacing · Radius · Shadows', scales]];
   if (hasTextile()) boards.push(['Textile accents', await buildTextileBoard()]);
+  if (hasTextile() && TOKENS.buttonHover) boards.push(['Button hover backgrounds', await buildHoverBoard()]);
   for (const [name, content] of boards) {
     const section = await placeInSection(page, name, x, y, markGenerated(content));
     y += section.height + 120;
@@ -645,6 +647,7 @@ async function buildFoundations(page, x) {
 async function buildComponents(page, x) {
   const buttonSet = figma.combineAsVariants(await createButtonComponents(), page);
   buttonSet.name = 'Button';
+  await wireButtonHover(buttonSet);
   const badgeSet = figma.combineAsVariants(await createBadgeComponents(), page);
   badgeSet.name = 'Badge';
   const navSet = figma.combineAsVariants(await createNavItemComponents(), page);
@@ -693,7 +696,8 @@ async function buildComponents(page, x) {
 }
 
 function variant(set, property, value) {
-  return set.children.find((child) => child.name === `${property}=${value}`) || set.children[0];
+  const matches = set.children.filter((child) => child.name.split(', ').indexOf(`${property}=${value}`) >= 0);
+  return matches.find((child) => child.name.indexOf('State=Hover') < 0) || matches[0] || set.children[0];
 }
 
 function shellText() {
