@@ -14,8 +14,8 @@ export const demoSettings = {
   bureauStaffPhone: process.env.DEMO_STAFF_PHONE ?? '9000000001',
   platformAdminPhone: process.env.DEMO_ADMIN_PHONE ?? '9000000000',
   portalUrls: {
-    public: 'http://localhost:8081',
-    dataEntry: 'http://localhost:8082',
-    metadata: 'http://localhost:8083',
+    public: process.env.DEMO_PUBLIC_URL ?? 'http://localhost:8081',
+    dataEntry: process.env.DEMO_DATA_ENTRY_URL ?? 'http://localhost:8082',
+    metadata: process.env.DEMO_METADATA_URL ?? 'http://localhost:8083',
   },
 };
