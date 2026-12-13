@@ -1441,6 +1441,7 @@ async function buildScreens(page) {
 async function generate() {
   figma.notify('Building Matrimony design system for three portals…', { timeout: 2000 });
   await removeGeneratedStyles();
+  registerExperienceThemes();
   const themeKeys = Object.keys(TOKENS.themes);
   for (const key of themeKeys) {
     activateTheme(key);
@@ -1469,10 +1470,10 @@ async function generate() {
     x = await buildComponents(pages[1], x);
   }
   await figma.setCurrentPageAsync(pages[2]);
-  const screenCount = await buildScreens(pages[2]);
+  const screenCount = await buildScreens(pages[2]) + await buildExperiences(pages[2]);
 
   figma.viewport.scrollAndZoomIntoView(pages[2].children.filter(isGenerated));
-  figma.closePlugin(`Matrimony: ${themeKeys.length} portal themes, ${themeKeys.length * 6} components, ${screenCount} screens.`);
+  figma.closePlugin(`Matrimony: ${themeKeys.length} themes and experiences, ${themeKeys.length * 6} components, ${screenCount} screens.`);
 }
 
 generate().catch((error) => {

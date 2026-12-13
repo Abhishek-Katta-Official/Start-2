@@ -36,9 +36,11 @@ function resolveTheme(key) {
 
 function buildPlugin() {
   const source = readFileSync(join(designFolder, 'figma-plugin', 'src', 'plugin.js'), 'utf8');
+  const experiences = readFileSync(join(designFolder, 'figma-plugin', 'src', 'experiences.js'), 'utf8');
   const bundle = [
     `const TOKENS = ${JSON.stringify(tokens)};`,
     `const SCREENS = ${JSON.stringify(screens)};`,
+    experiences,
     source,
   ].join('\n');
 
