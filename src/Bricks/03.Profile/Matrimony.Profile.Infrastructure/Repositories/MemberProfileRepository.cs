@@ -21,6 +21,9 @@ public sealed class MemberProfileRepository(ProfileDbContext context) : IMemberP
     public async Task<IReadOnlyList<MemberProfile>> ListAsync(CancellationToken cancellationToken) =>
         await context.MemberProfiles.AsNoTracking().OrderBy(profile => profile.CreatedOn).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<MemberProfile>> ListByOwnersAsync(IReadOnlyCollection<Guid> ownerUserIds, CancellationToken cancellationToken) =>
+        await context.MemberProfiles.AsNoTracking().Where(profile => ownerUserIds.Contains(profile.OwnerUserId)).ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyList<MemberProfile>> ListByStatusAsync(MemberProfileStatus status, CancellationToken cancellationToken) =>
         await context.MemberProfiles.AsNoTracking().Where(profile => profile.Status == status).OrderBy(profile => profile.SubmittedOn).ToListAsync(cancellationToken);
 

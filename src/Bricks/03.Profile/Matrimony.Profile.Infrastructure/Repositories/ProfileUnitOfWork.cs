@@ -16,6 +16,8 @@ public sealed class ProfileUnitOfWork(ProfileDbContext context) : IProfileUnitOf
         return hasEvents;
     }
 
+    public void DiscardChanges() => context.ChangeTracker.Clear();
+
     private async Task SaveTranslatingConflictsAsync(CancellationToken cancellationToken)
     {
         try
@@ -28,7 +30,7 @@ public sealed class ProfileUnitOfWork(ProfileDbContext context) : IProfileUnitOf
         }
         catch (DbUpdateException exception) when (exception.InnerException?.Message.Contains("duplicate key", StringComparison.OrdinalIgnoreCase) == true)
         {
-            throw new BusinessRuleException("profile.conflict", "This change conflicts with another record. Reload and try again.");
+            throw ProfileErrors.Conflict();
         }
     }
 }
