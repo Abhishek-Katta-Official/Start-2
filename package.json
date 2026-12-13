@@ -32,6 +32,7 @@
     "demo:report": "playwright show-report demo/report",
     "demo:data": "playwright test --config demo/playwright.config.ts 00-demo-data",
     "demo:journey": "playwright test --config demo/playwright.config.ts 00-demo-data 04-member-journey",
+    "demo:cycle1": "playwright test --config demo/playwright.config.ts 05-photo-requests 06-privacy-centre 07-interest-replies 08-search-options 09-walk-in-registration",
     "tracker": "node scripts/serveTracker.mjs",
     "route": "node scripts/routeModel.mjs",
     "route:sync": "node scripts/routeModel.mjs --sync-agents",

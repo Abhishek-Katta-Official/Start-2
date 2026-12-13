@@ -7,14 +7,17 @@ The demo starts everything locally, opens each portal in a visible browser and w
 From the repo root:
 
 ```bash
-npm run demo              # demo data, the three portal tours, then the member journey
+npm run demo              # demo data, the three portal tours, the member journey, then the cycle 1 flows
 npm run demo:journey      # demo data + the member journey only (sign-in to sign-out with the mouse)
 npm run demo:data         # create or check the demo brokers and members only
 npm run demo:public       # Public Portal only
 npm run demo:data-entry   # Data Entry Portal only
 npm run demo:metadata     # Metadata Portal only
+npm run demo:cycle1       # the five cycle 1 flow demos (photo requests, privacy, interest replies, search options, walk-in)
 npm run demo:report       # open the HTML report with a video of every run
 ```
+
+Run one cycle 1 flow on its own with its file prefix, for example `npx playwright test --config demo/playwright.config.ts 05-photo-requests`.
 
 The first run takes a few minutes, because the API builds and migrates LocalDB and each portal bundles for the web. Later runs reuse servers that are already running, such as `npm run public` or `dotnet run --project src/Host/Matrimony.Api`.
 
@@ -40,6 +43,24 @@ The servers stop when the demo ends, unless they were already running before it 
 5. He searches (sorted by recently joined, filtered by city), shortlists Sravya, sends Ishita an interest with a message, views her profile and opens Matches with "Why?".
 6. Ishita accepts on her own phone (an API call), Ravi starts a chat, and her reply arrives in the thread.
 7. He visits Shortlists, Memberships, the bureau page and every Account tab, then signs out.
+
+## Cycle 1 flow demos (with the mouse)
+
+Each flow is a journey in `journey/` with its spec in `tours/`, from sign-in to sign-out, with a caption for every chapter. The people are created fresh on every run through the API ([data/cycle1/](data/cycle1/), phones `93` + run id + counter), found by user id or profile number, and hidden from search and matches when the run ends, so the other tours and the QA suite are not affected. A second person who answers on screen gets their own window, with its own video in `demo/results/<flow>-<person>/`.
+
+| Spec | Journey | Chapters | Who | What it shows |
+|------|---------|----------|-----|---------------|
+| [05-photo-requests](tours/05-photo-requests.spec.ts) | [photoRequestsJourney](journey/photoRequestsJourney.ts) | 16 | Arjun (groom), Meera (bride, own window) | PRF-40..42: Arjun finds Meera in search, sees "Photos shared on request", requests; Meera declines Karthik and approves Arjun in Profile → Photo requests; Arjun sees the photos, withdraws his pending request to Divya; Meera revokes; the photos are hidden again |
+| [06-privacy-centre](tours/06-privacy-centre.spec.ts) | [privacyCentreJourney](journey/privacyCentreJourney.ts) | 14 | Priya (bride) | PS-15, PS-18: Profile → Privacy; Visibility (who can find me, photos, contact, online, last seen, save); Blocked (names and dates, keep blocked, unblock); Consents (registration consents, keep, withdraw) |
+| [07-interest-replies](tours/07-interest-replies.spec.ts) | [interestRepliesJourney](journey/interestRepliesJourney.ts) | 15 | Sneha (bride), Vikram (groom, own window) | INT-40..42: ten interests waiting four days pause her sending (banner and the refusal in Search); cards show only the server's actions; decline with a reason, ask for more information, accept; sending works again; Vikram reads only the kind message |
+| [08-search-options](tours/08-search-options.spec.ts) | [searchOptionsJourney](journey/searchOptionsJourney.ts) | 10 | Vivek (groom) | SRCH-34..36, ID-23: gender locked from his profile, only brides; contacted profiles hidden and shown; Recently active this week and this month, respecting the last-seen audience; Advanced keeps the lock |
+| [09-walk-in-registration](tours/09-walk-in-registration.spec.ts) | [walkInJourney](journey/walkInJourney.ts) | 12 | Suresh (Hyderabad matchmaker), Padma (Bengaluru staff, own window) | ID-24: branch choices from the staff scope with his own branch chosen, required fields, only the phone sent to Identity, the new member opens, the same phone again offers the existing record, Padma sees only her branch |
+
+With the default settings in a visible window the five take about 12 minutes together: photo requests 2.6 min, privacy centre 2.2, interest replies 3.3 (it creates twelve members first), search options 1.8, walk-in 2.4.
+
+Search result buttons are found inside the card that shows the profile number, so the demos work whether or not the accessible name includes it. After pulling new portal code, restart the portal dev servers with `--clear` if a screen still looks old: Metro on Windows can miss file changes.
+
+Set-up done through the API before the cameras roll (and said so in the captions): approved photos with "On request" visibility, Karthik's and Arjun's earlier photo requests, Priya's two blocks (the portal has no Block button yet) and her optional consent, the ten interests to Sneha (moved four days back in LocalDB with `sqlcmd`), Vivek's interest to Charitha and each bride's last-seen audience. Every spec fails if a chapter is skipped.
 
 ## Demo data
 
