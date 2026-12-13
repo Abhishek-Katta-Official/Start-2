@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-13T05:38:54.405Z",
+  "updatedOn": "2026-12-13T05:42:29.892Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -266,12 +266,12 @@
       "name": "fix: search-brick",
       "role": "Activity on publish, capped active list",
       "step": 7,
-      "status": "running",
+      "status": "done",
       "branch": null,
       "stories": [],
       "startedOn": "2026-12-13T05:32:32.495Z",
-      "finishedOn": null,
-      "notes": "QA-9, review item 12; starts when a slot frees",
+      "finishedOn": "2026-12-13T05:42:29.892Z",
+      "notes": "QA-9 activity filled on publish; active list paged at 500",
       "model": "sonnet",
       "effort": "high",
       "modelNote": "Chosen by the router"
