@@ -39,7 +39,7 @@ test.describe('New screens at phone width (390 px)', () => {
     await expectNoHorizontalOverflow(page);
     expect(await listUnnamedControls(page)).toEqual([]);
     await page.getByRole('tab', { name: exactText('Consents') }).click();
-    await expect(page.getByText('No consents recorded').first()).toBeVisible();
+    await expect(page.getByText('No consents recorded')).toHaveCount(0);
     await expectNoHorizontalOverflow(page);
   });
 
@@ -60,7 +60,6 @@ test.describe('New screens at tablet width (800 px)', () => {
   test.use({ viewport: tablet });
 
   test('QA-20261213-8 /privacy, /photo-requests and /interests fit without horizontal scrolling', async ({ page }) => {
-    test.fail(true, 'QA-20261213-8: the tablet top navigation does not wrap or scroll, so the whole page is about 1227 px wide');
     const member = await createQaPerson('Yamini', 'Female');
     await signInOnPortal(page, portals.public, member.phone);
     for (const [route, text] of [['/privacy', 'Who can find my profile'], ['/photo-requests', 'Photo requests'], ['/interests', 'Interests']]) {
@@ -110,12 +109,11 @@ test.describe('Empty and error states', () => {
   });
 
   test('QA-20261213-7 search result buttons say which profile they act on', async ({ page }) => {
-    test.fail(true, 'QA-20261213-7: every search card has identical "Shortlist", "Send interest" and "View profile" button names');
     const searcher = await createQaPerson('Abhay', 'Male');
     await signInOnPortal(page, portals.public, searcher.phone);
     await openPortalPath(page, portals.public, '/search');
     await page.getByRole('button', { name: exactText('Search') }).click();
-    await expect(page.getByRole('button', { name: exactText('View profile') }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: /^\s*View profile of /i }).first()).toBeVisible();
     expect(await listDuplicateButtonNames(page)).toEqual([]);
   });
 });

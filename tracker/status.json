@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-13T05:42:29.892Z",
+  "updatedOn": "2026-12-13T06:17:24.282Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -55,15 +55,15 @@
       "agent": "e2e-tester",
       "status": "done",
       "commit": null,
-      "summary": "67 tests: 61 pass, 6 confirmed bugs; 11 findings (5 existing)"
+      "summary": "QA suite 67 tests, 11 findings"
     },
     {
       "number": 7,
       "name": "Fix and repeat",
       "agent": "main session",
-      "status": "running",
+      "status": "done",
       "commit": null,
-      "summary": "Fixing QA findings and review items"
+      "summary": "Retest clean: 67/67 QA tests, 10 of 11 findings fixed, QA-6 carried to cycle 2"
     },
     {
       "number": 8,
@@ -284,7 +284,7 @@
       "brick": "Identity",
       "title": "Walk-in registration refuses staff roles and placement",
       "points": 2,
-      "status": "merged",
+      "status": "verified",
       "isDefect": true
     },
     {
@@ -293,7 +293,7 @@
       "brick": "Identity",
       "title": "Last-active time and member activity reader",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -302,7 +302,7 @@
       "brick": "Identity",
       "title": "Display names for other bricks",
       "points": 1,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -311,7 +311,7 @@
       "brick": "Profile",
       "title": "Show Matches photos to connected members",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": true
     },
     {
@@ -320,7 +320,7 @@
       "brick": "Profile",
       "title": "Photo requests for On request photos",
       "points": 5,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -329,7 +329,7 @@
       "brick": "Profile",
       "title": "Photo state on the profile view and a requests inbox",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -338,7 +338,7 @@
       "brick": "Search",
       "title": "Opposite-gender default in every member search",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": true
     },
     {
@@ -347,7 +347,7 @@
       "brick": "Search",
       "title": "Hide profiles I already contacted or declined",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -356,7 +356,7 @@
       "brick": "Search",
       "title": "Recently active filter and card signal",
       "points": 5,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -365,7 +365,7 @@
       "brick": "Interest",
       "title": "Interest history reader for other bricks",
       "points": 2,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -374,7 +374,7 @@
       "brick": "Interest",
       "title": "Polite decline reasons",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -383,7 +383,7 @@
       "brick": "Interest",
       "title": "Reply-pending nudge before sending new interests",
       "points": 5,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -392,7 +392,7 @@
       "brick": "Interest",
       "title": "Interest cards show only the actions allowed now",
       "points": 2,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -401,7 +401,7 @@
       "brick": "Privacy and safety",
       "title": "Who can see my activity, and a preferences-changed event",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -410,7 +410,7 @@
       "brick": "Privacy and safety",
       "title": "Privacy centre: visibility, blocks and consents",
       "points": 5,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     }
   ],

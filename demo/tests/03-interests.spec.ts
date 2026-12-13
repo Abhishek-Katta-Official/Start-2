@@ -115,7 +115,7 @@ test.describe('INT-42 reply-pending pause', () => {
     await page.getByRole('radio', { name: exactText('Recently joined') }).click();
     await page.getByRole('button', { name: exactText('Search') }).click();
     await expect(page.getByText(bypassTarget.firstName).first()).toBeVisible();
-    await page.getByRole('button', { name: exactText('Send interest') }).first().click();
+    await page.getByRole('button', { name: /^\s*Send interest to /i }).first().click();
     await page.getByRole('button', { name: exactText('Send interest') }).first().click();
     await expect(page.getByText(/Reply to your waiting interests first/).first()).toBeVisible();
     await saveShot(page, 'int42-send-refused-in-search');

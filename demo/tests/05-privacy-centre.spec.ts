@@ -37,7 +37,6 @@ test.describe('PS-15 privacy centre: visibility', () => {
   });
 
   test('QA-20261213-5 the selected privacy option is announced to screen readers', async ({ page }) => {
-    test.fail(true, 'QA-20261213-5: ChoiceChips set accessibilityState.checked, which react-native-web does not render, so no chip has aria-checked');
     await signInOnPortal(page, portals.public, owner.phone);
     await openPortalPath(page, portals.public, '/privacy');
     await expect(visibilityGroup(page, 'Who can find my profile').getByRole('radio').first()).toBeVisible();
@@ -112,7 +111,6 @@ test.describe('PS-15 privacy centre: blocks and consents', () => {
   });
 
   test('QA-20261213-4 the blocked list names the blocked member', async () => {
-    test.fail(true, 'QA-20261213-4: IUserDisplayNameReader reads Identity DisplayName, which is empty for members who signed up by OTP, so every block reads "Member"');
     const other = await createQaPerson('Suman', 'Male');
     await okApi('privacy-safety/blocks', { method: 'POST', token: await blocker.token(), body: { blockedUserId: other.userId, reasonCode: null, reason: null } });
     const blocks = await okApi('privacy-safety/blocks', { token: await blocker.token() });
@@ -138,7 +136,6 @@ test.describe('PS-15 privacy centre: blocks and consents', () => {
   });
 
   test('QA-20261213-3 consents given at registration appear in the privacy centre', async () => {
-    test.fail(true, 'QA-20261213-3: registration consents are stored by the Member brick only, so the consent authority has no record of them');
     const fresh = await createQaPerson('Rekha', 'Female');
     const records = await okApi('privacy-safety/consents', { token: await fresh.token() });
     const codes = (records as { purposeCode: string }[]).map((record) => record.purposeCode);

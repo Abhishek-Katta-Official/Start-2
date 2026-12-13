@@ -68,7 +68,8 @@ test.describe('ID-24 walk-in registration refuses roles and placement', () => {
     await page.getByLabel('First name', { exact: true }).fill(`Walkin${qaRun.suffix}`);
     await page.getByLabel('Date of birth (YYYY-MM-DD)', { exact: true }).fill('1996-02-10');
     await page.getByRole('radio', { name: exactText('Female') }).first().click();
-    await expect(page.getByRole('radio', { name: exactText('Bengaluru - Jayanagar') })).toBeVisible();
+    await expect(page.getByRole('radio', { name: exactText('Hyderabad - Banjara Hills') })).toBeVisible();
+    await expect(page.getByRole('radio', { name: exactText('Bengaluru - Jayanagar') })).toHaveCount(0);
     await saveShot(page, 'id24-walk-in-branch-choices');
     await page.getByRole('radio', { name: exactText('Hyderabad - Banjara Hills') }).click();
     await page.getByRole('radio', { name: exactText('Lakshmi P.') }).click();

@@ -1009,7 +1009,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 3,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member, I want every search I run (Basic, Advanced, Preference, Combined and saved-search alerts) to show only profiles of the opposite gender, and as a matchmaker searching for a member I want the same default, so that results are relevant. Today only Preference mode applies it (PreferenceSearchFilters.Build uses context.MemberGender).",
         "acceptance": [
           [
@@ -1190,7 +1190,7 @@
         "area": "fullstack",
         "priority": "P1",
         "points": 5,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member, I want to see who was active recently and filter to members active in the last 7, 30 or 90 days, so that I don't waste interests on stale profiles.",
         "acceptance": [
           [
@@ -1385,7 +1385,7 @@
         "area": "fullstack",
         "priority": "P1",
         "points": 3,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member, I want search to hide profiles I already sent an interest to, received one from, accepted or declined, with a toggle to show them again, so that I stop seeing the same people.",
         "acceptance": [
           [

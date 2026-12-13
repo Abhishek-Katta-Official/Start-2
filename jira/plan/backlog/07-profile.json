@@ -1360,7 +1360,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 3,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member who set a photo to Matches, I want only the members I am connected with to see it, so that my photos follow the relationship instead of being hidden from everyone (today a Matches photo is shown to nobody but me, my delegates and staff).",
         "acceptance": [
           [
@@ -1512,7 +1512,7 @@
         "area": "fullstack",
         "priority": "P0",
         "points": 5,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member, I want to ask to see photos set to On request, and as the owner (or the family member managing the profile) I want to approve, decline or later revoke that request, so that photos are revealed by consent and not by payment.",
         "acceptance": [
           [
@@ -1754,7 +1754,7 @@
         "area": "frontend",
         "priority": "P1",
         "points": 3,
-        "status": "In Progress",
+        "status": "Done",
         "portal": "public",
         "story": "As a member, I want the profile view to tell me when photos are visible after we connect or on request, and to give me a Request photo button, and as an owner I want one inbox for photo requests, so that the reveal flow is usable.",
         "acceptance": [

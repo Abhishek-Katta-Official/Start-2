@@ -9,7 +9,7 @@
         "area": "fullstack",
         "priority": "P1",
         "points": 3,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member declining an interest, I want to pick a polite reason in one tap, and as the sender I want a kind message instead of silence, so that declining is easy and respectful.",
         "acceptance": [
           [
@@ -142,7 +142,7 @@
         "area": "frontend",
         "priority": "P0",
         "points": 2,
-        "status": "In Progress",
+        "status": "Done",
         "portal": "public",
         "story": "As a member, I want the interest card to show exactly the actions the server allows (accept, decline, withdraw, remind, request information, respond), so that I never press a button that fails.",
         "acceptance": [
@@ -247,7 +247,7 @@
         "area": "fullstack",
         "priority": "P1",
         "points": 5,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member, I want to be reminded how many interests are waiting for my reply, and to answer overdue ones before I send more, so that everyone gets replies (Hinge-style reply limits raised responsiveness by 20 %).",
         "acceptance": [
           [
@@ -402,7 +402,7 @@
         "area": "backend",
         "priority": "P1",
         "points": 2,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As the Search brick, I need the ids of members someone has already contacted, accepted or declined, without reading Interest tables, so that search can hide them.",
         "acceptance": [
           [

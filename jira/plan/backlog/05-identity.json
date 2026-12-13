@@ -627,7 +627,7 @@
         "area": "backend",
         "priority": "P1",
         "points": 3,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As the platform, I want to know when each account was last active, counting session refreshes and not only fresh sign-ins, and to share it through a contract, so that search can show recently active members.",
         "acceptance": [
           [
@@ -759,7 +759,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 2,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a bureau administrator, I want walk-in registration to create member logins only and to refuse a staff role or a tenant and branch it would silently ignore, so that nobody believes they created staff through it and no one can use it to escalate privileges.",
         "acceptance": [
           [
@@ -891,7 +891,7 @@
         "area": "backend",
         "priority": "P1",
         "points": 1,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As the PrivacySafety brick, I need the display names of members a person has blocked, without reading Identity tables, so that the privacy centre can list blocks by name.",
         "acceptance": [
           [
