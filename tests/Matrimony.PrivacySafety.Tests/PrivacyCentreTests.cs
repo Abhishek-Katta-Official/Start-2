@@ -60,13 +60,44 @@ public sealed class PrivacyCentreTests
     public async Task The_namer_reads_all_names_in_one_call_and_skips_the_call_for_no_blocks()
     {
         var reader = new FakeUserDisplayNameReader(new Dictionary<Guid, string> { [Bob] = "Bob", [Moderator] = "Not blocked" });
-        var namer = new BlockedMemberNamer(reader);
+        var namer = new BlockedMemberNamer(new FakeSearchCandidateSource(new Dictionary<Guid, string>()), reader);
 
         var responses = await namer.MapAsync([MemberBlock.Create(Alice, Bob, null, null, Now), MemberBlock.Create(Alice, Carol, null, null, Now)], CancellationToken.None);
         await namer.MapAsync([], CancellationToken.None);
 
         Assert.Equal((1, "Bob", "Member"), (reader.CallCount, responses[0].BlockedDisplayName, responses[1].BlockedDisplayName));
     }
+
+    [Fact]
+    public async Task The_profile_name_is_preferred_and_identity_is_asked_only_for_members_without_one()
+    {
+        var reader = new FakeUserDisplayNameReader(new Dictionary<Guid, string> { [Bob] = "Bob Kumar", [Carol] = "Carol Rao" });
+        var namer = new BlockedMemberNamer(new FakeSearchCandidateSource(new Dictionary<Guid, string> { [Bob] = "Bob K.", [Carol] = "Member" }), reader);
+
+        var responses = await namer.MapAsync([MemberBlock.Create(Alice, Bob, null, null, Now), MemberBlock.Create(Alice, Carol, null, null, Now)], CancellationToken.None);
+
+        Assert.Equal((1, "Bob K.", "Carol Rao"), (reader.CallCount, responses[0].BlockedDisplayName, responses[1].BlockedDisplayName));
+    }
+
+    [Fact]
+    public async Task Identity_is_not_asked_when_every_blocked_member_has_a_profile_name()
+    {
+        var reader = new FakeUserDisplayNameReader(new Dictionary<Guid, string>());
+        var namer = new BlockedMemberNamer(new FakeSearchCandidateSource(new Dictionary<Guid, string> { [Bob] = "Bob K." }), reader);
+
+        var responses = await namer.MapAsync([MemberBlock.Create(Alice, Bob, null, null, Now)], CancellationToken.None);
+
+        Assert.Equal((0, "Bob K."), (reader.CallCount, responses[0].BlockedDisplayName));
+    }
+
+    [Theory]
+    [InlineData("Bob K.", "Bob Kumar", "Bob K.")]
+    [InlineData(null, "Bob Kumar", "Bob Kumar")]
+    [InlineData("Member", "  Bob Kumar ", "Bob Kumar")]
+    [InlineData("  ", null, "Member")]
+    [InlineData(null, "Member", "Member")]
+    public void The_display_name_prefers_a_real_profile_name_then_identity_then_the_placeholder(string? profileName, string? identityName, string expected) =>
+        Assert.Equal(expected, DisplayNameRules.Choose(profileName, identityName));
 
     [Fact]
     public void Withdrawing_a_consent_twice_is_an_invalid_transition()
