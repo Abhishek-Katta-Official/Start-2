@@ -8,5 +8,6 @@ export { portalThemes } from './portalThemes';
 export type { PortalThemeSettings } from './PortalThemeSettings';
 export { radius } from './radius';
 export { shadows } from './shadows';
+export { skinTokens } from './skinTokens';
 export { spacing } from './spacing';
 export { typography } from './typography';

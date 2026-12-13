@@ -5,6 +5,7 @@ import { MyAccountTab } from './MyAccountTab';
 import { SecurityTab } from './SecurityTab';
 import { SessionsTab } from './SessionsTab';
 import { SegmentedTabs } from '../navigation/SegmentedTabs';
+import { SkinTransition } from '../skin/SkinTransition';
 
 const accountTabs = ['My account', 'Contacts', 'Security', 'Sessions'] as const;
 
@@ -13,7 +14,9 @@ export function AccountCenter({ onSignedOut }: AccountCenterProps) {
   return (
     <>
       <SegmentedTabs tabs={accountTabs} active={tab} onChange={setTab} />
-      {tab === 'My account' ? <MyAccountTab /> : tab === 'Contacts' ? <ContactsTab /> : tab === 'Security' ? <SecurityTab onSignedOut={onSignedOut} /> : <SessionsTab />}
+      <SkinTransition transitionKey={tab} variant="tab">
+        {tab === 'My account' ? <MyAccountTab /> : tab === 'Contacts' ? <ContactsTab /> : tab === 'Security' ? <SecurityTab onSignedOut={onSignedOut} /> : <SessionsTab />}
+      </SkinTransition>
     </>
   );
 }

@@ -1,0 +1,1 @@
+export { heritageSkin } from './heritageSkin';

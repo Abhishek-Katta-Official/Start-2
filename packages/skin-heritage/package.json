@@ -1,0 +1,16 @@
+{
+  "name": "@matrimony/skin-heritage",
+  "version": "0.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@matrimony/config": "*",
+    "@matrimony/ui": "*"
+  },
+  "peerDependencies": {
+    "expo-linear-gradient": "*",
+    "react": "*",
+    "react-native": "*"
+  }
+}

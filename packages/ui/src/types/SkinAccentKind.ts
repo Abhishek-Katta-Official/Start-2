@@ -1,0 +1,1 @@
+export type SkinAccentKind = 'band' | 'rule' | 'mark' | 'corner' | 'edge';

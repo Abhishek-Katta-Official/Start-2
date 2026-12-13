@@ -186,8 +186,8 @@ Each experience is drawn in Light and Dark. Tablet frames exist only where the g
 | Sign in | ![Sign in Phone](experiences/lean-dark/sign-in-phone.png) | ![Sign in Tablet](experiences/lean-dark/sign-in-tablet.png) | ![Sign in Laptop](experiences/lean-dark/sign-in-laptop.png) |
 | Today's matches (sidebar closed) | — | — | ![Today's matches (sidebar closed) Laptop](experiences/lean-dark/today-s-matches-laptop-sidebar-closed.png) |
 | Today's matches | ![Today's matches Phone](experiences/lean-dark/today-s-matches-phone.png) | ![Today's matches Tablet](experiences/lean-dark/today-s-matches-tablet.png) | ![Today's matches Laptop](experiences/lean-dark/today-s-matches-laptop.png) |
-| Your onboarding | ![Your onboarding Phone](experiences/lean-dark/your-onboarding-phone.png) | ![Your onboarding Tablet](experiences/lean-dark/your-onboarding-tablet.png) | ![Your onboarding Laptop](experiences/lean-dark/your-onboarding-laptop.png) |
 | Welcome (full screen, sign-in) | — | — | ![Welcome (full screen, sign-in) Laptop](experiences/lean-dark/welcome-full-screen-sign-in-laptop.png) |
+| Your onboarding | ![Your onboarding Phone](experiences/lean-dark/your-onboarding-phone.png) | ![Your onboarding Tablet](experiences/lean-dark/your-onboarding-tablet.png) | ![Your onboarding Laptop](experiences/lean-dark/your-onboarding-laptop.png) |
 
 ### Premium
 
@@ -254,8 +254,8 @@ Each experience is drawn in Light and Dark. Tablet frames exist only where the g
 | Shortlists | ![Shortlists Phone](experiences/premium-dark/shortlists-phone.png) | — | ![Shortlists Laptop](experiences/premium-dark/shortlists-laptop.png) |
 | Sign in | ![Sign in Phone](experiences/premium-dark/sign-in-phone.png) | ![Sign in Tablet](experiences/premium-dark/sign-in-tablet.png) | ![Sign in Laptop](experiences/premium-dark/sign-in-laptop.png) |
 | Today's matches | ![Today's matches Phone](experiences/premium-dark/today-s-matches-phone.png) | ![Today's matches Tablet](experiences/premium-dark/today-s-matches-tablet.png) | ![Today's matches Laptop](experiences/premium-dark/today-s-matches-laptop.png) |
-| Your onboarding | ![Your onboarding Phone](experiences/premium-dark/your-onboarding-phone.png) | ![Your onboarding Tablet](experiences/premium-dark/your-onboarding-tablet.png) | ![Your onboarding Laptop](experiences/premium-dark/your-onboarding-laptop.png) |
 | Welcome (full screen, sign-in) | — | — | ![Welcome (full screen, sign-in) Laptop](experiences/premium-dark/welcome-full-screen-sign-in-laptop.png) |
+| Your onboarding | ![Your onboarding Phone](experiences/premium-dark/your-onboarding-phone.png) | ![Your onboarding Tablet](experiences/premium-dark/your-onboarding-tablet.png) | ![Your onboarding Laptop](experiences/premium-dark/your-onboarding-laptop.png) |
 
 ### Classic
 
@@ -322,5 +322,5 @@ Each experience is drawn in Light and Dark. Tablet frames exist only where the g
 | Shortlists | ![Shortlists Phone](experiences/classic-dark/shortlists-phone.png) | — | ![Shortlists Laptop](experiences/classic-dark/shortlists-laptop.png) |
 | Sign in | ![Sign in Phone](experiences/classic-dark/sign-in-phone.png) | ![Sign in Tablet](experiences/classic-dark/sign-in-tablet.png) | ![Sign in Laptop](experiences/classic-dark/sign-in-laptop.png) |
 | Today's matches | ![Today's matches Phone](experiences/classic-dark/today-s-matches-phone.png) | ![Today's matches Tablet](experiences/classic-dark/today-s-matches-tablet.png) | ![Today's matches Laptop](experiences/classic-dark/today-s-matches-laptop.png) |
-| Your onboarding | ![Your onboarding Phone](experiences/classic-dark/your-onboarding-phone.png) | ![Your onboarding Tablet](experiences/classic-dark/your-onboarding-tablet.png) | ![Your onboarding Laptop](experiences/classic-dark/your-onboarding-laptop.png) |
 | Welcome (sign-in) | — | — | ![Welcome (sign-in) Laptop](experiences/classic-dark/welcome-sign-in-laptop.png) |
+| Your onboarding | ![Your onboarding Phone](experiences/classic-dark/your-onboarding-phone.png) | ![Your onboarding Tablet](experiences/classic-dark/your-onboarding-tablet.png) | ![Your onboarding Laptop](experiences/classic-dark/your-onboarding-laptop.png) |

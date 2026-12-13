@@ -1,0 +1,1 @@
+export type PopupPhase = 'pending' | 'loading' | 'slow' | 'failed' | 'ready';

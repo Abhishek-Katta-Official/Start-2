@@ -8,6 +8,7 @@ import { Notice } from '../feedback/Notice';
 import { PhotoRequestInbox } from '../profiles/PhotoRequestInbox';
 import { SegmentedTabs } from '../navigation/SegmentedTabs';
 import { MemberTabContent } from './MemberTabContent';
+import { SkinTransition } from '../skin/SkinTransition';
 
 const photoRequestsTab = 'Photo requests';
 
@@ -20,11 +21,13 @@ export function MemberWorkspace({ memberId, onOpenProfile }: MemberWorkspaceProp
   ) : (
     <>
       <SegmentedTabs tabs={[...workspace.tabs, photoRequestsTab]} active={workspace.tab} onChange={workspace.setTab} />
-      {workspace.tab === photoRequestsTab ? (
-        <PhotoRequestInbox api={profilesApi.forMember(workspace.details.data.member.userId)} cacheKey={workspace.details.data.member.userId} />
-      ) : (
-        <MemberTabContent tab={workspace.tab} details={workspace.details.data} onOpenProfile={onOpenProfile} />
-      )}
+      <SkinTransition transitionKey={workspace.tab} variant="tab">
+        {workspace.tab === photoRequestsTab ? (
+          <PhotoRequestInbox api={profilesApi.forMember(workspace.details.data.member.userId)} cacheKey={workspace.details.data.member.userId} />
+        ) : (
+          <MemberTabContent tab={workspace.tab} details={workspace.details.data} onOpenProfile={onOpenProfile} />
+        )}
+      </SkinTransition>
     </>
   );
 }

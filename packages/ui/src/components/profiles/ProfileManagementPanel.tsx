@@ -6,6 +6,7 @@ import { ChangeError } from '../members/ChangeError';
 import { Notice } from '../feedback/Notice';
 import { SegmentedTabs } from '../navigation/SegmentedTabs';
 import { ProfileTabContent } from './ProfileTabContent';
+import { SkinTransition } from '../skin/SkinTransition';
 
 export function ProfileManagementPanel({ api, cacheKey, canRestoreArchived = false }: ProfileManagementPanelProps) {
   const management = useProfileManagement(api, cacheKey);
@@ -17,7 +18,9 @@ export function ProfileManagementPanel({ api, cacheKey, canRestoreArchived = fal
     <>
       <SegmentedTabs tabs={management.tabs} active={management.tab} onChange={management.setTab} />
       <ChangeError error={management.action.error} />
-      <ProfileTabContent management={management} profile={management.profile.data} canRestoreArchived={canRestoreArchived} />
+      <SkinTransition transitionKey={management.tab} variant="tab">
+        <ProfileTabContent management={management} profile={management.profile.data} canRestoreArchived={canRestoreArchived} />
+      </SkinTransition>
     </>
   );
 }

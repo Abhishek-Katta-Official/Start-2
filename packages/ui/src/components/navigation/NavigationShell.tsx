@@ -5,6 +5,7 @@ import { useDeviceClass } from '../../hooks/useDeviceClass';
 import { useNavigationState } from '../../hooks/useNavigationState';
 import { useSidebarState } from '../../hooks/useSidebarState';
 import type { NavigationShellProps } from '../../types/NavigationShellProps';
+import { SkinTransition } from '../skin/SkinTransition';
 import { MobileTabBar } from './MobileTabBar';
 import { CompactHeader } from './CompactHeader';
 import { NavigationDrawer } from './NavigationDrawer';
@@ -27,12 +28,12 @@ export function NavigationShell({ title, items, pathname, onNavigate, children }
         onToggle={sidebar.toggleCollapsed}
         onNavigate={onNavigate}
       />
-      <View style={styles.content}>{children}</View>
+      <SkinTransition transitionKey={pathname} style={styles.content}>{children}</SkinTransition>
     </View>
   ) : (
     <View style={styles.column}>
       <CompactHeader title={title} topInset={insets.top} onMenuPress={sidebar.openDrawer} />
-      <View style={styles.content}>{children}</View>
+      <SkinTransition transitionKey={pathname} style={styles.content}>{children}</SkinTransition>
       {deviceClass === 'mobile' && <MobileTabBar items={navigation.items} activePath={navigation.activePath} bottomInset={insets.bottom} onNavigate={onNavigate} />}
       {sidebar.isDrawerOpen && (
         <NavigationDrawer title={title} items={navigation.items} activePath={navigation.activePath} topInset={insets.top} onClose={sidebar.closeDrawer} onNavigate={onNavigate} />

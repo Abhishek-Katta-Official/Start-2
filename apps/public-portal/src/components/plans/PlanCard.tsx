@@ -5,7 +5,7 @@ import type { PlanCardProps } from '../../types/PlanCardProps';
 
 export function PlanCard({ plan, isCurrent, isPaymentPending, canSubscribe, onSubscribe }: PlanCardProps) {
   return (
-    <FormCard title={plan.name} subtitle={plan.tagline}>
+    <FormCard title={plan.name} subtitle={plan.tagline} isFeatured={plan.code === 'PREMIUM'}>
       <Text style={styles.price}>{plan.priceLabel}</Text>
       <View style={styles.features}>
         {plan.features.map((feature) => (

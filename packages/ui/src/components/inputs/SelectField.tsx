@@ -1,7 +1,12 @@
 import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors, radius, shadows, spacing, typography } from '@matrimony/config';
 import { useSelectField } from '../../hooks/useSelectField';
+import { useButtonHighlight } from '../../hooks/useButtonHighlight';
+import { useHighlightLabelColor } from '../../hooks/useHighlightLabelColor';
 import type { SelectFieldProps } from '../../types/SelectFieldProps';
+import { PopupSurface } from '../feedback/PopupSurface';
+import { SkinAccent } from '../skin/SkinAccent';
+import { SkinButtonBackdrop } from '../skin/SkinButtonBackdrop';
 import { FieldLabel } from './FieldLabel';
 import { SelectOptionList } from './select/SelectOptionList';
 
@@ -10,6 +15,8 @@ const searchableFrom = 8;
 export function SelectField(props: SelectFieldProps) {
   const { label, options, selected, allowsMultiple = false, isRequired, isEdited, placeholder } = props;
   const select = useSelectField(props);
+  const done = useButtonHighlight();
+  const doneColor = useHighlightLabelColor(done.isHighlighted, colors.onPrimary);
   return (
     <View style={styles.group}>
       <FieldLabel label={label} isRequired={isRequired} isEdited={isEdited} />
@@ -27,9 +34,10 @@ export function SelectField(props: SelectFieldProps) {
       </Pressable>
       <Modal visible={select.isOpen} transparent animationType="fade" onRequestClose={select.close}>
         <Pressable accessibilityLabel="Close options" style={styles.backdrop} onPress={select.close}>
-          <Pressable accessibilityRole="none" style={styles.sheet} onPress={() => undefined}>
+          <Pressable accessibilityRole="none" style={styles.sheetHolder} onPress={() => undefined}>
+            <PopupSurface style={styles.sheet}>
             <Text style={styles.sheetTitle}>{label}</Text>
-            <View style={styles.rule} />
+            <SkinAccent kind="rule" />
             {options.length >= searchableFrom && (
               <TextInput
                 accessibilityLabel={`Search ${label}`}
@@ -47,10 +55,12 @@ export function SelectField(props: SelectFieldProps) {
                   <Text style={styles.clear}>Clear</Text>
                 </Pressable>
               )}
-              <Pressable accessibilityRole="button" onPress={select.close} style={[styles.footerButton, styles.done]}>
-                <Text style={styles.doneLabel}>Done</Text>
+              <Pressable accessibilityRole="button" onPress={select.close} {...done.handlers} style={[styles.footerButton, styles.done]}>
+                <SkinButtonBackdrop variant="primary" isHighlighted={done.isHighlighted} />
+                <Text style={[styles.doneLabel, { color: doneColor }]}>Done</Text>
               </Pressable>
             </View>
+            </PopupSurface>
           </Pressable>
         </Pressable>
       </Modal>
@@ -74,21 +84,19 @@ const styles = StyleSheet.create({
   edited: { borderColor: colors.gold, borderWidth: 1.5 },
   value: { ...typography.body, color: colors.text, flex: 1 },
   placeholder: { color: colors.mutedText },
-  chevron: { ...typography.bodyStrong, color: colors.gold },
-  backdrop: { flex: 1, backgroundColor: 'rgba(20, 8, 14, 0.45)', alignItems: 'center', justifyContent: 'center', padding: spacing.md },
+  chevron: { ...typography.bodyStrong, color: colors.mutedText },
+  backdrop: { flex: 1, backgroundColor: 'rgba(9, 9, 11, 0.45)', alignItems: 'center', justifyContent: 'center', padding: spacing.md },
+  sheetHolder: { width: '100%', maxWidth: 440 },
   sheet: {
-    width: '100%',
-    maxWidth: 440,
     backgroundColor: colors.surface,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: colors.gold,
+    borderColor: colors.border,
     padding: spacing.md,
     gap: spacing.sm,
     ...shadows.raised,
   },
-  sheetTitle: { ...typography.headline, color: colors.primaryDark, textAlign: 'center' },
-  rule: { height: 1, backgroundColor: colors.gold, opacity: 0.5, marginHorizontal: spacing.xl },
+  sheetTitle: { ...typography.headline, color: colors.primaryDark },
   search: {
     ...typography.body,
     color: colors.text,
@@ -100,8 +108,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   footer: { flexDirection: 'row', justifyContent: 'flex-end', gap: spacing.sm },
-  footerButton: { paddingVertical: 10, paddingHorizontal: spacing.lg, borderRadius: radius.pill },
+  footerButton: { paddingVertical: 10, paddingHorizontal: spacing.lg, borderRadius: radius.pill, overflow: 'hidden' },
   clear: { ...typography.bodyStrong, color: colors.primary },
   done: { backgroundColor: colors.primary },
-  doneLabel: { ...typography.bodyStrong, color: colors.onPrimary },
+  doneLabel: { ...typography.bodyStrong },
 });

@@ -1,10 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, radius, shadows, spacing, typography } from '@matrimony/config';
 import type { FormCardProps } from '../../types/FormCardProps';
+import { SkinAccent } from '../skin/SkinAccent';
 
-export function FormCard({ title, subtitle, children }: FormCardProps) {
+export function FormCard({ title, subtitle, isFeatured = false, children }: FormCardProps) {
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, isFeatured && styles.featured]}>
+      {isFeatured && <SkinAccent kind="edge" style={styles.edge} />}
       <View style={styles.heading}>
         <Text accessibilityRole="header" style={styles.title}>{title}</Text>
         {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
@@ -15,7 +17,9 @@ export function FormCard({ title, subtitle, children }: FormCardProps) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, borderTopWidth: 3, borderTopColor: colors.gold, padding: spacing.lg, gap: spacing.md, ...shadows.card },
+  card: { backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, padding: spacing.lg, overflow: 'hidden', gap: spacing.md, ...shadows.card },
+  featured: { borderColor: colors.gold },
+  edge: { position: 'absolute', top: 0, left: 0, right: 0 },
   heading: { gap: spacing.xxs },
   title: { ...typography.headline, color: colors.primaryDark },
   subtitle: { ...typography.body, color: colors.mutedText },

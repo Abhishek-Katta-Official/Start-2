@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, layout, radius, shadows, spacing, typography } from '@matrimony/config';
 import { useMobileTabs } from '../../hooks/useMobileTabs';
 import type { MobileTabBarProps } from '../../types/MobileTabBarProps';
+import { SkinAccent } from '../skin/SkinAccent';
 
 export function MobileTabBar({ items, activePath, bottomInset, onNavigate }: MobileTabBarProps) {
   const view = useMobileTabs(items, activePath, onNavigate);
@@ -16,6 +17,7 @@ export function MobileTabBar({ items, activePath, bottomInset, onNavigate }: Mob
           ))}
         </View>
       )}
+      <SkinAccent kind="band" />
       <View style={[styles.bar, { paddingBottom: bottomInset }]}>
         {view.tabs.map((item) => (
           <Pressable key={item.path} accessibilityRole="tab" accessibilityState={{ selected: item.isActive }} onPress={() => view.press(item.path)} style={styles.item}>

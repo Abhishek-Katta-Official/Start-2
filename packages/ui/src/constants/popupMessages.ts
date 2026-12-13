@@ -1,0 +1,1 @@
+export const popupMessages = ['Getting things ready', 'Gathering the details', 'Almost there'] as const;

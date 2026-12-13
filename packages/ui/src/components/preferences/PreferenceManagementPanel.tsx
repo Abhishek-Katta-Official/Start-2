@@ -7,6 +7,7 @@ import { ChangeError } from '../members/ChangeError';
 import { Notice } from '../feedback/Notice';
 import { SegmentedTabs } from '../navigation/SegmentedTabs';
 import { PreferenceTabContent } from './PreferenceTabContent';
+import { SkinTransition } from '../skin/SkinTransition';
 
 export function PreferenceManagementPanel({ api, cacheKey }: PreferenceManagementPanelProps) {
   const management = usePreferenceManagement(api, cacheKey);
@@ -22,7 +23,9 @@ export function PreferenceManagementPanel({ api, cacheKey }: PreferenceManagemen
     <>
       <SegmentedTabs tabs={management.tabs} active={management.tab} onChange={management.setTab} />
       <ChangeError error={management.action.error} />
-      <PreferenceTabContent management={management} preference={management.preference.data} />
+      <SkinTransition transitionKey={management.tab} variant="tab">
+        <PreferenceTabContent management={management} preference={management.preference.data} />
+      </SkinTransition>
     </>
   );
 }

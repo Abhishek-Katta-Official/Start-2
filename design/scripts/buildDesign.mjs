@@ -65,6 +65,22 @@ function buildPlugin() {
   writeFileSync(join(designFolder, 'figma-plugin', 'dist', 'code.js'), bundle);
 }
 
+function buildSkinTokens(themeKey) {
+  const isTextileEnabled = tokens.themes[themeKey].textile === true;
+  const hover = tokens.buttonHover;
+  return {
+    isTextileEnabled,
+    threads: { light: tokens.textile.threads, dark: tokens.modes.dark.textileThreads ?? tokens.modes.textileThreads ?? tokens.textile.threads },
+    buttonHover: isTextileEnabled && hover ? {
+      signature: hover.signature[themeKey] ?? hover.signature.lean,
+      celebration: hover.celebration,
+      overlay: hover.overlay,
+      durationMs: hover.motion.durationMs,
+      minimumHeight: 36,
+    } : null,
+  };
+}
+
 function writeThemeFiles(theme, folder, sharedPath) {
   mkdirSync(folder, { recursive: true });
   writeConstant(folder, 'colors.ts', 'colors', theme.color);
@@ -79,6 +95,7 @@ function writeThemeFiles(theme, folder, sharedPath) {
     ...(key === 'overline' ? { textTransform: 'uppercase' } : {}),
   }])));
   writeConstant(folder, 'spacing.ts', 'spacing', theme.spacing);
+  writeConstant(folder, 'skinTokens.ts', 'skinTokens', buildSkinTokens(theme.meta.key));
   writeConstant(folder, 'radius.ts', 'radius', theme.radius);
   writeConstant(folder, 'shadows.ts', 'shadows', Object.fromEntries(Object.entries(theme.shadow).map(([key, shadow]) => [key, {
     boxShadow: `${shadow.x}px ${shadow.y}px ${shadow.blur}px ${shadow.spread}px ${hexToRgba(shadow.color, shadow.opacity)}`,
@@ -100,6 +117,7 @@ function writeThemeFiles(theme, folder, sharedPath) {
     `export type { PortalThemeSettings } from '${sharedPath}PortalThemeSettings';`,
     "export { radius } from './radius';",
     "export { shadows } from './shadows';",
+    "export { skinTokens } from './skinTokens';",
     "export { spacing } from './spacing';",
     "export { typography } from './typography';",
     '',

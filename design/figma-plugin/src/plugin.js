@@ -478,9 +478,9 @@ async function createProfileCardComponent(badgeSet, buttonSet) {
   details.appendChild(badges);
 
   const actions = autoLayout('Actions', 'VERTICAL', { gap: T.spacing.xs, align: 'MAX' });
-  const sendInterest = buttonSet.children[0].createInstance();
+  const sendInterest = variant(buttonSet, 'Variant', 'Primary').createInstance();
   await setInstanceText(sendInterest, 'Label', 'Send interest');
-  const shortlist = buttonSet.children[3].createInstance();
+  const shortlist = variant(buttonSet, 'Variant', 'Ghost').createInstance();
   await setInstanceText(shortlist, 'Label', 'Shortlist');
   actions.appendChild(sendInterest);
   actions.appendChild(shortlist);

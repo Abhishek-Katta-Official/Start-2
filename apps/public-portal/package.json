@@ -7,6 +7,7 @@
     "@expo-google-fonts/playfair-display": "^0.4.2",
     "@matrimony/api-client": "*",
     "@matrimony/config": "*",
+    "@matrimony/skin-heritage": "*",
     "@matrimony/ui": "*",
     "@tanstack/react-query": "^5.108.4",
     "expo": "~58.1.3",

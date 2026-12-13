@@ -6,6 +6,7 @@ import { searchErrorCodes } from '../../constants/searchErrorCodes';
 import { ActionRow } from '../actions/ActionRow';
 import { ChangeError } from '../members/ChangeError';
 import { SegmentedTabs } from '../navigation/SegmentedTabs';
+import { SkinTransition } from '../skin/SkinTransition';
 import { SavedSearchList } from './SavedSearchList';
 import { SaveSearchForm } from './SaveSearchForm';
 import { SearchFilterForm } from './SearchFilterForm';
@@ -22,17 +23,19 @@ export function CandidateSearchPanel({ api, cacheKey, renderActions, onOpenProfi
       <SegmentedTabs tabs={search.tabs} active={search.tab} onChange={search.setTab} />
       <ChangeError error={search.execution.action.error ?? search.action.error} />
       {search.execution.errorCode === searchErrorCodes.genderRequired && onOpenProfile && <ActionRow actions={[{ label: 'Add your gender to your profile', onPress: onOpenProfile }]} />}
-      {search.tab === 'Search' ? (
-        <>
-          <SearchFilterForm search={search} />
-          <SearchResultList search={search} renderActions={renderActions} />
-          <SaveSearchForm onSave={search.save} />
-        </>
-      ) : search.tab === 'Saved' ? (
-        <SavedSearchList search={search} />
-      ) : (
-        <SearchHistoryList search={search} />
-      )}
+      <SkinTransition transitionKey={search.tab} variant="tab">
+        {search.tab === 'Search' ? (
+          <>
+            <SearchFilterForm search={search} />
+            <SearchResultList search={search} renderActions={renderActions} />
+            <SaveSearchForm onSave={search.save} />
+          </>
+        ) : search.tab === 'Saved' ? (
+          <SavedSearchList search={search} />
+        ) : (
+          <SearchHistoryList search={search} />
+        )}
+      </SkinTransition>
     </>
   );
 }

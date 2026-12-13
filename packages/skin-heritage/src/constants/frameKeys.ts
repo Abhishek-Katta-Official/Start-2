@@ -1,0 +1,1 @@
+export const frameKeys = ['width', 'minWidth', 'maxWidth', 'height', 'minHeight', 'maxHeight', 'flex', 'flexGrow', 'flexShrink', 'flexBasis', 'alignSelf', 'margin', 'marginTop', 'marginRight', 'marginBottom', 'marginLeft', 'marginHorizontal', 'marginVertical', 'position', 'top', 'right', 'bottom', 'left', 'zIndex'] as const;

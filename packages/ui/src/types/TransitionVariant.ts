@@ -1,0 +1,1 @@
+export type TransitionVariant = 'page' | 'tab' | 'drawer';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SegmentedTabs } from '@matrimony/ui';
+import { SegmentedTabs, SkinTransition } from '@matrimony/ui';
 import { privacyTabs } from '../../constants/privacyTabs';
 import { BlockedMembersList } from './BlockedMembersList';
 import { ConsentList } from './ConsentList';
@@ -10,7 +10,9 @@ export function PrivacyCentre() {
   return (
     <>
       <SegmentedTabs tabs={privacyTabs} active={tab} onChange={setTab} />
-      {tab === 'Blocked' ? <BlockedMembersList /> : tab === 'Consents' ? <ConsentList /> : <PrivacyVisibilityPanel />}
+      <SkinTransition transitionKey={tab} variant="tab">
+        {tab === 'Blocked' ? <BlockedMembersList /> : tab === 'Consents' ? <ConsentList /> : <PrivacyVisibilityPanel />}
+      </SkinTransition>
     </>
   );
 }
