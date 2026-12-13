@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Matrimony.Search.BusinessLogicServices.Services;
 
-public sealed class SearchIndexRebuilder(ISearchCandidateSource candidates, ICandidateSearchDocumentRepository documents, CandidateProjectionBuilder projection, SearchActivityRefresher activity)
+public sealed class SearchIndexRebuilder(ISearchCandidateSource candidates, ICandidateSearchDocumentRepository documents, CandidateProjectionBuilder projection)
 {
     public const string JobName = "search.index-rebuild";
 
@@ -23,7 +23,6 @@ public sealed class SearchIndexRebuilder(ISearchCandidateSource candidates, ICan
         {
             await projection.RefreshManyAsync(batch, cancellationToken);
         }
-        await activity.RefreshAsync(owners, cancellationToken);
         return new SearchIndexRebuildResponse(owners.Count, orphans.Count);
     }
 }

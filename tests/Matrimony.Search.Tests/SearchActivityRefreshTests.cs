@@ -31,6 +31,36 @@ public sealed class SearchActivityRefreshTests
     }
 
     [Fact]
+    public async Task WalksTheWindowInBoundedPagesUntilNobodyIsLeft()
+    {
+        var documents = Enumerable.Range(0, 5).Select(_ => ActivityBandTests.Active(10, ActivityAudience.Members)).ToList();
+        var lastActive = documents.Select((document, index) => (document.CandidateUserId, On: SearchTestData.Now.AddMinutes(-index))).ToDictionary(entry => entry.CandidateUserId, entry => entry.On);
+        var activity = new FakeMemberActivityReader(lastActive, 2);
+
+        var changed = await Refresher(new InMemoryCandidateDocuments([.. documents]), new CountingSearchUnitOfWork(), activity, new Dictionary<Guid, ActivityAudience>()).RefreshRecentAsync(CancellationToken.None);
+
+        Assert.Equal((5, 4), (changed, activity.AskedSinces.Count));
+        Assert.All(documents, document => Assert.Equal(lastActive[document.CandidateUserId], document.LastActiveOn));
+    }
+
+    [Fact]
+    public async Task EveryPageStartsAfterTheNewestMemberOfThePageBefore()
+    {
+        var (first, second) = (Guid.NewGuid(), Guid.NewGuid());
+        var activity = new FakeMemberActivityReader(new Dictionary<Guid, DateTimeOffset> { [first] = SearchTestData.Now.AddMinutes(-30), [second] = SearchTestData.Now.AddMinutes(-10) }, 1);
+
+        await Refresher(new InMemoryCandidateDocuments(), new CountingSearchUnitOfWork(), activity, new Dictionary<Guid, ActivityAudience>()).RefreshRecentAsync(CancellationToken.None);
+
+        Assert.Equal([SearchTestData.Now.AddHours(-2), SearchTestData.Now.AddMinutes(-30).AddTicks(1), SearchTestData.Now.AddMinutes(-10).AddTicks(1)], activity.AskedSinces);
+    }
+
+    [Theory]
+    [InlineData(0, true)]
+    [InlineData(-5, false)]
+    public void StopsWhenAPageHasNoMemberStillActive(int minutesFromSince, bool isAdvanced) =>
+        Assert.Equal(isAdvanced, ActivityCursor.Advance(SearchTestData.Now, minutesFromSince == 0 ? [SearchTestData.Now] : []) is not null);
+
+    [Fact]
     public async Task IsIdempotent()
     {
         var document = ActivityBandTests.Active(10, ActivityAudience.Members);

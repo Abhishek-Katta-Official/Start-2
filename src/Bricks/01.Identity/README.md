@@ -56,7 +56,7 @@ Staff accounts are created by registering the login, then `POST /api/identity/us
 | Contract (SharedKernel) | Implementation | Returns | Rules |
 |-------------------------|----------------|---------|-------|
 | `IStaffScopeReader`, `IUserDirectory`, `ITenantAccessGranter`, `IPermissionReader` | `Services/` | see the interfaces | existing |
-| `Activity/IMemberActivityReader` (ID-23, used by Search) | `Services/MemberActivityReader` | `ListLastActiveAsync(ids)`: last-active time per id; `ListActiveSinceAsync(since)`: ids active since then | Member accounts only (`UserAccount.Role == Member`, the highest assigned role), never-active accounts are left out, timestamps only: no IP, device or session data |
+| `Activity/IMemberActivityReader` (ID-23, used by Search) | `Services/MemberActivityReader` | `ListLastActiveAsync(ids)`: last-active time per id; `ListActiveSinceAsync(since)`: ids active since then, oldest first, at most `UserActivityRules.ActiveMemberPageSize` (500) per call; the caller asks again from the newest timestamp it saw plus one tick | Member accounts only (`UserAccount.Role == Member`, the highest assigned role), never-active accounts are left out, timestamps only: no IP, device or session data |
 
 | `Directory/IUserDisplayNameReader` (ID-25, used by PrivacySafety's block list) | `Services/UserDisplayNameReader` | `ListDisplayNamesAsync(ids)`: display name per id | `DisplayName` only (no phone, email, role or status); ids without a display name are left out; callers show names only to someone entitled to see them |
 
