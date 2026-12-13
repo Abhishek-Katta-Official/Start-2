@@ -4,9 +4,13 @@ using Matrimony.Search.Domain.Values;
 
 namespace Matrimony.Search.Tests.Fakes;
 
-public sealed class InMemoryCandidateDocuments(params CandidateSearchDocument[] documents) : ICandidateSearchDocumentRepository
+public sealed class InMemoryCandidateDocuments(params CandidateSearchDocument[] seeded) : ICandidateSearchDocumentRepository
 {
-    public void Add(CandidateSearchDocument document) => throw new NotSupportedException();
+    private readonly List<CandidateSearchDocument> documents = [.. seeded];
+
+    public IReadOnlyList<CandidateSearchDocument> Stored => documents;
+
+    public void Add(CandidateSearchDocument document) => documents.Add(document);
 
     public Task<CandidateSearchDocument?> FindAsync(Guid candidateUserId, CancellationToken cancellationToken) =>
         Task.FromResult(documents.FirstOrDefault(document => document.CandidateUserId == candidateUserId));
