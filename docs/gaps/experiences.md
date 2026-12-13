@@ -28,6 +28,7 @@ Source of requirements: [docs/specs/experiences.md](../specs/experiences.md), ru
 | EXP-G12 | Figma has draft frames for Welcome, Profile and Matches only; the nine templates per experience and device, shell states and motion spec frames are missing | BL-07-08 |
 | EXP-G13 | `check:ux` checks budgets against the strictest laptop budget only; nothing checks the rendered pages per experience and device | BL-21-05 |
 | EXP-G14 | Admin brick has no outbox, so `PortalExperienceChanged` is recorded as an `AuditEntry` only; no other brick needs the event yet | Follow-up if a subscriber appears |
+| EXP-G16 | Textile accents (VD-10) exist in tokens and Figma only: no `TextileBand`, `KanthaRule`, `ButtaMark`, `JaaliCorner` or `ZariEdge` components in `@matrimony/ui` (react-native-svg) and no screen uses them | BL-07-10 |
 | EXP-G15 | Lean visual direction (spec section 0) is in the tokens and the Figma generator only: `@matrimony/ui` still draws OrnamentDivider, gold seals and the gradient sidebar, and still loads Playfair Display | BL-07-09 |
 
 ## Conflicts between existing story UX and the new structures

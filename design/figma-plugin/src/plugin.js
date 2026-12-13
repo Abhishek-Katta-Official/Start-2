@@ -633,7 +633,9 @@ async function buildFoundations(page, x) {
   scales.appendChild(shadows);
 
   let y = 0;
-  for (const [name, content] of [['Colors', colors], ['Typography', typography], ['Spacing · Radius · Shadows', scales]]) {
+  const boards = [['Colors', colors], ['Typography', typography], ['Spacing · Radius · Shadows', scales]];
+  if (hasTextile()) boards.push(['Textile accents', await buildTextileBoard()]);
+  for (const [name, content] of boards) {
     const section = await placeInSection(page, name, x, y, markGenerated(content));
     y += section.height + 120;
   }
@@ -736,8 +738,9 @@ async function buildSidebar(portal, screen) {
   const sidebar = autoLayout('Sidebar', 'VERTICAL', { gap: T.spacing.xs, paddingX: T.spacing.md, paddingY: T.spacing.xl });
   await paintShell(sidebar, 'RIGHT');
   sidebar.appendChild(await text(THEME.label, 'headline', shellText()));
-  const portalLabel = await text(portal.portal, 'overline', 'gold');
+  const portalLabel = await textileOverline(portal.portal, 'gold');
   sidebar.appendChild(portalLabel);
+  addKanthaRule(sidebar, T.layout.sidebarWidth - T.spacing.md * 2);
   const spacer = figma.createFrame();
   spacer.resize(10, T.spacing.lg);
   spacer.fills = [];
@@ -788,6 +791,7 @@ async function buildBottomBar(portal, screen) {
   const bar = autoLayout('Bottom Bar', 'HORIZONTAL', { paddingY: T.spacing.sm });
   await fill(bar, 'surface');
   await shadow(bar, 'raised');
+  addIkatBand(bar, T.device.mobile.width, 4, { isAbsolute: true, x: 0, y: 0 });
 
   const items = navItems(portal);
   const tabs = items.length > 5 ? items.slice(0, 4).concat(['More']) : items;
@@ -814,7 +818,7 @@ async function buildHero(hero, deviceKey) {
   const banner = autoLayout('Hero', 'VERTICAL', { gap: T.spacing.md, padding: deviceKey === 'mobile' ? T.spacing.lg : T.spacing.xxl, radius: T.radius.lg });
   await fill(banner, 'gradientHero');
   await shadow(banner, 'raised');
-  banner.appendChild(await text(hero.overline, 'overline', 'gold'));
+  banner.appendChild(await textileOverline(hero.overline, 'gold'));
   const title = await text(hero.title, deviceKey === 'mobile' ? 'displayMedium' : 'displayLarge', 'onPrimary');
   append(banner, title, 'FILL');
   title.textAutoResize = 'HEIGHT';
@@ -830,6 +834,7 @@ async function buildHero(hero, deviceKey) {
   actions.appendChild(primary);
   actions.appendChild(secondary);
   banner.appendChild(actions);
+  addJaaliCorner(banner, 120, 'ivory', 0.12);
   return banner;
 }
 
@@ -1008,6 +1013,7 @@ async function buildPlans(plans, deviceKey, contentWidth) {
     if (isFeatured) {
       await card.setStrokeStyleIdAsync(paintStyles.gold.id);
       card.strokeWeight = 2;
+      addZariEdge(card, width - T.spacing.lg * 2, 0);
     }
     const onDark = isLuxury ? 'onPrimary' : 'text';
     card.appendChild(await text(plan.tagline, 'overline', 'gold'));
@@ -1363,7 +1369,7 @@ async function buildScreen(portal, screen, deviceKey) {
   append(frame, content, 'FILL', 'HUG');
 
   const heading = autoLayout('Heading', 'VERTICAL', { gap: T.spacing.xs });
-  heading.appendChild(await text(screen.overline, 'overline', 'gold'));
+  heading.appendChild(await textileOverline(screen.overline, 'gold'));
   heading.appendChild(await text(screen.title, deviceKey === 'mobile' ? 'displayMedium' : 'displayLarge', 'primaryDark'));
   const subtitle = await text(screen.subtitle, 'body', 'mutedText');
   append(heading, subtitle, 'FILL');

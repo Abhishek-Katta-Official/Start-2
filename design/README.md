@@ -41,6 +41,7 @@ Every screen names its `brick` (`01 Identity` … `20 Reporting`, `System 01 · 
 - **Type:** Inter only, 600 headlines with tight tracking.
 - **Surfaces:** flat white cards with a 1 px hairline and 12 px corners; shadows only on menus, sheets and sticky bars; no gradients, ornaments or seals.
 - **Navigation:** white sidebar with a hairline edge (laptop), drawer (tablet), white header and bottom tab bar (phone); the active item sits on a mist fill.
+- **Textile accents (signature):** tiny Indian textile details on small areas only, from the `textile` block in `tokens.json` and drawn by `figma-plugin/src/textileMotifs.js`: ikat border (sign-in card, phone tab bar), kantha stitch (sidebar and section rules), butta paisley (overline bullet), jaali lattice (hero corners at low opacity) and zari edge (featured cards). Public Portal only; at most two per screen on phone, three on laptop. 01 Foundations shows them under "Textile accents".
 
 ## 1. Build
 

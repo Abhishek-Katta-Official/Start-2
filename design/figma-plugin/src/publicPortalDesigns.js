@@ -109,6 +109,7 @@ async function buildLeanSidebarShell(page, height, isClosed) {
   sidebar.strokeBottomWeight = 0;
   sidebar.strokeRightWeight = 1;
   sidebar.appendChild(await text(THEME.label, 'title', 'text'));
+  addKanthaRule(sidebar, 228);
   sidebar.appendChild(named(await text('Collapse', 'caption', 'mutedText'), 'toggle:closed'));
   const active = activeRouteOf(page);
   for (const [group, links] of audienceOf(page) === 'member' ? MEMBER_NAVIGATION : GUEST_NAVIGATION) {
@@ -195,6 +196,7 @@ async function buildPhoneTabs(experienceKey, page) {
   bar.primaryAxisAlignItems = 'SPACE_BETWEEN';
   await fill(bar, 'surface');
   await shadow(bar, 'raised');
+  addIkatBand(bar, width, 4, { isAbsolute: true, x: 0, y: 0 });
   const active = activeRouteOf(page);
   for (const [label, route] of PHONE_TABS[audienceOf(page)]) {
     const colorKey = route === active ? 'text' : 'mutedText';
@@ -251,7 +253,7 @@ async function buildPageHeading(page, experienceKey, width) {
   const heading = autoLayout('Heading', 'VERTICAL', { gap: T.spacing.xs, align: centered ? 'CENTER' : 'MIN' });
   heading.resize(width, 10);
   heading.counterAxisSizingMode = 'FIXED';
-  heading.appendChild(await text(page.audience === 'signedIn' ? 'PUBLIC PORTAL · MEMBER' : 'PUBLIC PORTAL', 'overline', 'gold'));
+  heading.appendChild(await textileOverline(page.audience === 'signedIn' ? 'PUBLIC PORTAL · MEMBER' : 'PUBLIC PORTAL', 'gold'));
   const title = await wrappedText(page.title, width > 500 ? 'displayLarge' : 'displayMedium', 'primaryDark', width);
   if (centered) title.textAlignHorizontal = 'CENTER';
   heading.appendChild(title);
@@ -388,6 +390,7 @@ async function buildChoiceContent(page, width, device) {
     if (index === 0) {
       card.strokes = [solidPaint(T.color.gold.value)];
       card.strokeWeight = 2;
+      addZariEdge(card, cardWidth - T.spacing.lg * 2, 0);
     }
     row.appendChild(card);
   }

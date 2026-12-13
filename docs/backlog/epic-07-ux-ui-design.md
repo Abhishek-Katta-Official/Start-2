@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-96](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-96) | Design | apps/public-portal, apps/data-entry-portal, apps/metadata-portal | 9 | 4 | 44% |
+| [SCRUM-96](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-96) | Design | apps/public-portal, apps/data-entry-portal, apps/metadata-portal | 10 | 4 | 40% |
 
 ## Purpose
 
@@ -25,7 +25,7 @@ Design the complete user experience for the Public, Data Entry and Metadata port
 
 No stories in Jira before this backlog.
 
-## To do: missing work (5)
+## To do: missing work (6)
 
 ### [ ] BL-07-03 Design screens for phases 4 to 6
 
@@ -264,6 +264,104 @@ As a member, I want the Public Portal to look premium, clean and lean, with my m
 - design/tokens/tokens.json
 - design/tokens/staffPortals.json
 - design/figma-plugin/src/publicPortalDesigns.js
+
+### [ ] BL-07-10 Textile accents: ikat, kantha, butta, jaali and zari details on small areas of the Public Portal
+
+**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** design | **Cycle:** EXP-1
+
+As a member, I want small, finely made details drawn from Indian textiles in the portal, so that the clean design feels like ours and unlike any other matrimony site.
+
+**Acceptance criteria**
+
+- **Given** design/tokens/tokens.json **when** it is read **then** a textile block defines the thread colours, the five motifs with origin, size and use, and the placement rules.
+- **Given** the Figma plugin runs **when** 01 Foundations is opened **then** the Public, Lean, Premium and Classic themes each show a "Textile accents" board with all five motifs, and the Data Entry and Metadata themes show none.
+- **Given** any Public Portal frame **when** a reviewer counts textile accents **then** there are at most two on a phone frame and three on a laptop frame, none behind body text, bands at most 12 px tall and corners at most 120 px.
+- **Given** the sign-in card, sidebar, overlines, hero banners, phone tab bar and featured cards **when** they are opened in Figma **then** they carry the ikat border, kantha stitch, butta, jaali corner and zari edge as listed in VD-10.
+- **Given** the portal runs with high contrast or a screen reader **when** a page with accents is shown **then** the accents are hidden from assistive technology and do not appear in high-contrast mode.
+
+**Tasks**
+
+- [x] textile block in design/tokens/tokens.json (threads, motifs, rules)
+- [x] design/figma-plugin/src/textileMotifs.js: SVG motifs, placement helpers and the Foundations board
+- [x] Place accents on the sign-in card, sidebars, overlines, heroes, phone tab bars and featured cards
+- [ ] @matrimony/ui display components TextileBand, KanthaRule, ButtaMark, JaaliCorner, ZariEdge with react-native-svg, aria-hidden
+- [ ] Run the plugin, then npm run design:pull (no --force)
+
+**1. UX**
+
+- VD-10: decorative accents on small areas only, two per phone screen, three per laptop screen; never compete with the one primary action.
+
+**2. UI**
+
+- Five motifs from tokens; 01 Foundations board; placements listed in VD-10.
+
+**3. Frontend**
+
+- Five decorative components in @matrimony/ui display (react-native-svg), hidden from screen readers and in high-contrast mode.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `design.textile_small_areas`: Textile accents only on small areas: bands at most 12 px, corners at most 120 px, motifs at most 24 px.
+- `design.textile_budget`: At most two textile accents per phone screen and three per laptop screen.
+- `design.textile_public_only`: Public Portal themes only; staff portals stay plain.
+
+**Permissions and scope**
+
+- Not applicable.
+
+**Privacy and safety**
+
+- Sample people and stock photos only.
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- See acceptance.
+
+**API tests**
+
+- See acceptance.
+
+**Playwright end-to-end tests**
+
+- See acceptance.
+
+**Design**
+
+- docs/specs/experiences.md section 0, VD-10
+- design/tokens/tokens.json textile
+- design/figma-plugin/src/textileMotifs.js
 
 ## Done in this backlog (4)
 

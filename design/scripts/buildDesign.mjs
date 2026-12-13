@@ -39,7 +39,7 @@ function resolveTheme(key) {
 
 function buildPlugin() {
   const source = readFileSync(join(designFolder, 'figma-plugin', 'src', 'plugin.js'), 'utf8');
-  const extras = ['experiences.js', 'publicPortalDesigns.js'].map((file) => readFileSync(join(designFolder, 'figma-plugin', 'src', file), 'utf8'));
+  const extras = ['textileMotifs.js', 'experiences.js', 'publicPortalDesigns.js'].map((file) => readFileSync(join(designFolder, 'figma-plugin', 'src', file), 'utf8'));
   const declared = (code) => [...code.matchAll(/^(?:async )?function (\w+)|^(?:const|let) (\w+)/gm)].map((match) => match[1] || match[2]);
   const names = [source, ...extras].flatMap(declared);
   const clashes = names.filter((name, index) => names.indexOf(name) !== index);

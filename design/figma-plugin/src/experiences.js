@@ -20,6 +20,7 @@ function registerExperienceThemes() {
       concept: experience.concept,
       specimen: experience.specimen || 'Where families find their perfect match',
       overrides: experience.overrides,
+      textile: experience.textile !== false,
     };
   });
 }
@@ -98,6 +99,7 @@ async function buildSignInCard(width, opacity) {
   await card.setStrokeStyleIdAsync(paintStyles.gold.id);
   card.strokeWeight = 1;
   await shadow(card, 'raised');
+  addIkatBand(card, width - T.spacing.lg * 2, 8);
   append(card, await wrappedText('Welcome back', 'headline', 'primaryDark', width - T.spacing.lg * 2), 'FILL');
   append(card, await wrappedText('Sign in with a one-time code or your email and password.', 'body', 'mutedText', width - T.spacing.lg * 2), 'FILL');
   const tabs = autoLayout('Tabs', 'HORIZONTAL', { gap: T.spacing.lg });
@@ -109,6 +111,7 @@ async function buildSignInCard(width, opacity) {
   append(card, await buildSignInField('Mobile number', '+91 98480 12345'), 'FILL');
   append(card, named(await buildButton('Primary', 'Send code'), 'go:/matches'), 'FILL');
   card.appendChild(await text('New here?  Create an account  ·  Visit a bureau', 'caption', 'mutedText'));
+  addJaaliCorner(card, 96, 'indigo', 0.08);
   return card;
 }
 

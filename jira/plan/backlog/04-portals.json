@@ -2771,6 +2771,139 @@
             "See acceptance."
           ]
         }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-07-10",
+        "title": "Textile accents: ikat, kantha, butta, jaali and zari details on small areas of the Public Portal",
+        "portal": "Public",
+        "area": "design",
+        "priority": "P1",
+        "points": 3,
+        "story": "As a member, I want small, finely made details drawn from Indian textiles in the portal, so that the clean design feels like ours and unlike any other matrimony site.",
+        "acceptance": [
+          [
+            "design/tokens/tokens.json",
+            "it is read",
+            "a textile block defines the thread colours, the five motifs with origin, size and use, and the placement rules"
+          ],
+          [
+            "the Figma plugin runs",
+            "01 Foundations is opened",
+            "the Public, Lean, Premium and Classic themes each show a \"Textile accents\" board with all five motifs, and the Data Entry and Metadata themes show none"
+          ],
+          [
+            "any Public Portal frame",
+            "a reviewer counts textile accents",
+            "there are at most two on a phone frame and three on a laptop frame, none behind body text, bands at most 12 px tall and corners at most 120 px"
+          ],
+          [
+            "the sign-in card, sidebar, overlines, hero banners, phone tab bar and featured cards",
+            "they are opened in Figma",
+            "they carry the ikat border, kantha stitch, butta, jaali corner and zari edge as listed in VD-10"
+          ],
+          [
+            "the portal runs with high contrast or a screen reader",
+            "a page with accents is shown",
+            "the accents are hidden from assistive technology and do not appear in high-contrast mode"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "design.textile_small_areas",
+            "text": "Textile accents only on small areas: bands at most 12 px, corners at most 120 px, motifs at most 24 px."
+          },
+          {
+            "code": "design.textile_budget",
+            "text": "At most two textile accents per phone screen and three per laptop screen."
+          },
+          {
+            "code": "design.textile_public_only",
+            "text": "Public Portal themes only; staff portals stay plain."
+          }
+        ],
+        "permissions": [
+          "Not applicable."
+        ],
+        "privacy": [
+          "Sample people and stock photos only."
+        ],
+        "events": [],
+        "errors": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "textile block in design/tokens/tokens.json (threads, motifs, rules)",
+            "status": "Done"
+          },
+          {
+            "title": "design/figma-plugin/src/textileMotifs.js: SVG motifs, placement helpers and the Foundations board",
+            "status": "Done"
+          },
+          {
+            "title": "Place accents on the sign-in card, sidebars, overlines, heroes, phone tab bars and featured cards",
+            "status": "Done"
+          },
+          {
+            "title": "@matrimony/ui display components TextileBand, KanthaRule, ButtaMark, JaaliCorner, ZariEdge with react-native-svg, aria-hidden",
+            "status": "To Do"
+          },
+          {
+            "title": "Run the plugin, then npm run design:pull (no --force)",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md section 0, VD-10",
+          "design/tokens/tokens.json textile",
+          "design/figma-plugin/src/textileMotifs.js"
+        ],
+        "layers": {
+          "ux": [
+            "VD-10: decorative accents on small areas only, two per phone screen, three per laptop screen; never compete with the one primary action."
+          ],
+          "ui": [
+            "Five motifs from tokens; 01 Foundations board; placements listed in VD-10."
+          ],
+          "frontend": [
+            "Five decorative components in @matrimony/ui display (react-native-svg), hidden from screen readers and in high-contrast mode."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "See acceptance."
+          ],
+          "api": [
+            "See acceptance."
+          ],
+          "e2e": [
+            "See acceptance."
+          ]
+        }
       }
     ]
   },
