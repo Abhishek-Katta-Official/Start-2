@@ -6,6 +6,8 @@ namespace Matrimony.Identity.Domain.Rules;
 
 public static class UserActivityRules
 {
+    public const int ActiveMemberPageSize = 500;
+
     public static readonly TimeSpan RecordingInterval = TimeSpan.FromMinutes(15);
 
     public static bool ShouldRecord(DateTimeOffset? lastActiveOn, DateTimeOffset now) =>

@@ -28,8 +28,8 @@ public sealed class InMemoryUserAccountRepository(params UserAccount[] accounts)
         return Task.FromResult<IReadOnlyDictionary<Guid, DateTimeOffset>>(active.ToDictionary(user => user.Id, user => user.LastActiveOn!.Value));
     }
 
-    public Task<IReadOnlyList<Guid>> ListMembersActiveSinceAsync(DateTimeOffset since, CancellationToken cancellationToken) =>
-        Task.FromResult<IReadOnlyList<Guid>>(accounts.Where(UserActivityRules.IsMemberActiveSince(since).Compile()).Select(user => user.Id).ToList());
+    public Task<IReadOnlyList<Guid>> ListMembersActiveSinceAsync(DateTimeOffset since, int limit, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyList<Guid>>(accounts.Where(UserActivityRules.IsMemberActiveSince(since).Compile()).OrderBy(user => user.LastActiveOn).ThenBy(user => user.Id).Take(limit).Select(user => user.Id).ToList());
 
     public Task<IReadOnlyDictionary<Guid, string>> ListDisplayNamesAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken)
     {

@@ -1,6 +1,7 @@
 using Matrimony.Identity.BusinessLogicServices.Services;
 using Matrimony.Identity.Domain.Entities;
 using Matrimony.Identity.Domain.Enums;
+using Matrimony.Identity.Domain.Rules;
 
 namespace Matrimony.Identity.Tests;
 
@@ -17,6 +18,17 @@ public sealed class MemberActivityReaderTests
         var active = await reader.ListActiveSinceAsync(Now.AddDays(-7), CancellationToken.None);
 
         Assert.Equal([recent.Id], active);
+    }
+
+    [Fact]
+    public async Task ListsAtMostOnePageOldestFirstSoACallerCanAdvanceTheCursor()
+    {
+        var members = Enumerable.Range(0, UserActivityRules.ActiveMemberPageSize + 1).Select(index => ActiveMember(Now.AddMinutes(-index))).ToList();
+        var reader = new MemberActivityReader(new InMemoryUserAccountRepository(members.ToArray()));
+
+        var page = await reader.ListActiveSinceAsync(Now.AddDays(-1), CancellationToken.None);
+
+        Assert.Equal(members.AsEnumerable().Reverse().Take(UserActivityRules.ActiveMemberPageSize).Select(member => member.Id), page);
     }
 
     [Fact]

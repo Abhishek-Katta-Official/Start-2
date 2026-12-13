@@ -36,10 +36,12 @@ public sealed class UserAccountRepository(IdentityDbContext context) : IUserAcco
             .Select(user => new { user.Id, LastActiveOn = user.LastActiveOn!.Value })
             .ToDictionaryAsync(user => user.Id, user => user.LastActiveOn, cancellationToken);
 
-    public async Task<IReadOnlyList<Guid>> ListMembersActiveSinceAsync(DateTimeOffset since, CancellationToken cancellationToken) =>
+    public async Task<IReadOnlyList<Guid>> ListMembersActiveSinceAsync(DateTimeOffset since, int limit, CancellationToken cancellationToken) =>
         await context.UserAccounts.AsNoTracking()
             .Where(UserActivityRules.IsMemberActiveSince(since))
-            .OrderByDescending(user => user.LastActiveOn)
+            .OrderBy(user => user.LastActiveOn)
+            .ThenBy(user => user.Id)
+            .Take(limit)
             .Select(user => user.Id)
             .ToListAsync(cancellationToken);
 

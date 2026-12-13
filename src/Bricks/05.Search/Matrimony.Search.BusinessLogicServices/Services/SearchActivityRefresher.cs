@@ -20,8 +20,16 @@ public sealed class SearchActivityRefresher(IMemberActivityReader activity, IAct
     public static Task RefreshRecentlyActiveAsync(IServiceProvider services, CancellationToken cancellationToken) =>
         services.GetRequiredService<SearchActivityRefresher>().RefreshRecentAsync(cancellationToken);
 
-    public async Task<int> RefreshRecentAsync(CancellationToken cancellationToken) =>
-        await RefreshAsync(await activity.ListActiveSinceAsync(clock.Now - Window, cancellationToken), cancellationToken);
+    public async Task<int> RefreshRecentAsync(CancellationToken cancellationToken)
+    {
+        var (changed, since) = (0, (DateTimeOffset?)(clock.Now - Window));
+        while (since is { } cursor && await activity.ListActiveSinceAsync(cursor, cancellationToken) is { Count: > 0 } page)
+        {
+            changed += await RefreshAsync(page, cancellationToken);
+            since = ActivityCursor.Advance(cursor, (await activity.ListLastActiveAsync(page, cancellationToken)).Values);
+        }
+        return changed;
+    }
 
     public async Task<int> RefreshAsync(IReadOnlyCollection<Guid> candidateUserIds, CancellationToken cancellationToken)
     {

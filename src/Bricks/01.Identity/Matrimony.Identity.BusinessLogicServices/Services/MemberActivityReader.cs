@@ -1,4 +1,5 @@
 using Matrimony.Identity.Domain.Repositories;
+using Matrimony.Identity.Domain.Rules;
 using Matrimony.SharedKernel.Activity;
 
 namespace Matrimony.Identity.BusinessLogicServices.Services;
@@ -11,5 +12,5 @@ public sealed class MemberActivityReader(IUserAccountRepository users) : IMember
         userIds.Count == 0 ? NoActivity : await users.ListMemberLastActiveAsync(userIds.Distinct().ToList(), cancellationToken);
 
     public Task<IReadOnlyList<Guid>> ListActiveSinceAsync(DateTimeOffset since, CancellationToken cancellationToken) =>
-        users.ListMembersActiveSinceAsync(since, cancellationToken);
+        users.ListMembersActiveSinceAsync(since, UserActivityRules.ActiveMemberPageSize, cancellationToken);
 }
