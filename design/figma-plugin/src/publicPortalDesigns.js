@@ -1,34 +1,5 @@
-const PORTAL_TEMPLATES = {
-  '/': 'landing',
-  '/sign-in': 'auth',
-  '/register': 'auth',
-  '/forgot-password': 'auth',
-  '/invitation': 'auth',
-  '/path': 'choice',
-  '/onboarding': 'workspace',
-  '/profile-wizard': 'wizard',
-  '/profile': 'workspace',
-  '/profile-view/[profileId]': 'detail',
-  '/preferences': 'workspace',
-  '/search': 'list',
-  '/matches': 'list',
-  '/interests': 'list',
-  '/shortlists': 'list',
-  '/shortlists/[shortlistId]': 'list',
-  '/chat': 'list',
-  '/chat/[conversationId]': 'conversation',
-  '/photo-requests': 'list',
-  '/privacy': 'workspace',
-  '/plans': 'commerce',
-  '/checkout': 'commerce',
-  '/payments/return': 'commerce',
-  '/payments': 'list',
-  '/bureau': 'hub',
-  '/memberships': 'list',
-  '/memberships/new': 'workspace',
-  '/memberships/[memberId]': 'workspace',
-  '/account': 'workspace',
-};
+const TEMPLATE_KEYS = { Landing: 'landing', Auth: 'auth', Hub: 'hub', Wizard: 'wizard', WorkspaceForm: 'workspace', Detail: 'detail', ListFeed: 'list', Conversation: 'conversation', Commerce: 'commerce' };
+const TABLET_EXAMPLES = ['/sign-in', '/onboarding', '/matches', '/profile-view/[profileId]', '/profile', '/profile-wizard', '/chat/[conversationId]', '/plans'];
 const MEMBER_NAVIGATION = [
   ['Discover', [['Discover', '/'], ['Search', '/search'], ['Matches', '/matches']]],
   ['Connect', [['Interests', '/interests'], ['Chat', '/chat'], ['Shortlists', '/shortlists'], ['Photo requests', '/photo-requests']]],
@@ -79,6 +50,10 @@ const PORTAL_MOTION = [
   ['Experience switch', 'Cross-fade 300 ms · route, scroll and data kept'],
   ['Reduced motion', 'Every movement becomes a 120 ms fade'],
 ];
+
+function templateOf(page) {
+  return TEMPLATE_KEYS[page.template] || 'workspace';
+}
 
 function portalPages() {
   return UX_STANDARDS.portals.find((portal) => portal.key === 'public').pages;
@@ -194,9 +169,9 @@ async function buildMastheadShell(page, width) {
   return header;
 }
 
-async function buildPhoneHeader(experienceKey, page) {
+async function buildPhoneHeader(experienceKey, page, width) {
   const header = autoLayout('Phone header', 'HORIZONTAL', { paddingX: T.spacing.md, paddingY: T.spacing.sm, align: 'CENTER' });
-  header.resize(390, 56);
+  header.resize(width || 390, 56);
   header.primaryAxisSizingMode = 'FIXED';
   header.counterAxisSizingMode = 'FIXED';
   header.primaryAxisAlignItems = 'SPACE_BETWEEN';
@@ -255,7 +230,7 @@ async function buildMoreButton() {
 }
 
 async function buildControls(page, experienceKey, device) {
-  const budget = TOKENS.experiences[experienceKey] ? UX_STANDARDS.experiences[experienceKey].budget[device === 'phone' ? 'mobile' : 'laptop'].max : 10;
+  const budget = TOKENS.experiences[experienceKey] ? UX_STANDARDS.experiences[experienceKey].budget[device === 'phone' ? 'mobile' : device].max : 10;
   const split = splitOptions(page, budget);
   const variantName = experienceKey === 'royal' ? 'Primary' : 'Gold';
   const row = autoLayout(`Options · ${split.shown.length} visible`, 'HORIZONTAL', { gap: T.spacing.sm, align: 'CENTER' });
@@ -349,7 +324,7 @@ async function buildListContent(page, experienceKey, width, device) {
     }
     return column;
   }
-  const columns = experienceKey === 'premium' ? 2 : 3;
+  const columns = experienceKey === 'premium' || device === 'tablet' ? 2 : 3;
   const cardWidth = Math.floor((width - (columns - 1) * T.spacing.lg) / columns);
   column.appendChild(await buildMatchGrid('Cards', columns, cardWidth, experienceKey === 'premium' ? 380 : 260));
   return column;
@@ -483,20 +458,25 @@ async function buildCommerceContent(page, experienceKey, width, device) {
   return row;
 }
 
+const HUB_SAMPLES = {
+  '/onboarding': [['Profile', '82% complete · photo approved', 'Done ✓'], ['Partner preferences', 'Active version 3', 'Done ✓'], ['Consent', 'Privacy and contact consent', 'To do'], ['Plan', 'Free plan · upgrade any time', 'Optional']],
+  '/memberships': LIST_SAMPLES['/memberships'],
+};
+
 async function buildHubContent(page, experienceKey, width, device) {
-  const column = autoLayout('Branches', 'VERTICAL', { gap: T.spacing.md });
-  for (const [index, branch] of [['Hyderabad · Banjara Hills', 'Mon-Sat 10:00-19:00', '3 matchmakers'], ['Karimnagar · Main Road', 'Mon-Sat 10:00-18:00', '2 matchmakers'], ['Bengaluru · Jayanagar', 'Tue-Sun 11:00-20:00', '2 matchmakers']].entries()) {
+  if (page.route === '/path') return buildChoiceContent(page, width, device);
+  const column = autoLayout('Hub', 'VERTICAL', { gap: T.spacing.md });
+  for (const [index, branch] of (HUB_SAMPLES[page.route] || [['Hyderabad · Banjara Hills', 'Mon-Sat 10:00-19:00', '3 matchmakers'], ['Karimnagar · Main Road', 'Mon-Sat 10:00-18:00', '2 matchmakers'], ['Bengaluru · Jayanagar', 'Tue-Sun 11:00-20:00', '2 matchmakers']]).entries()) {
     append(column, await buildRowCard(branch, width, index, experienceKey), 'FILL');
   }
   return column;
 }
 
 async function buildTemplateContent(page, experienceKey, width, device) {
-  const template = PORTAL_TEMPLATES[page.route];
+  const template = templateOf(page);
   if (template === 'list') return buildListContent(page, experienceKey, width, device);
   if (template === 'detail') return buildDetailContent(experienceKey, width, device);
   if (template === 'auth') return buildAuthContent(page, width);
-  if (template === 'choice') return buildChoiceContent(page, width, device);
   if (template === 'wizard') return buildWizardContent(width, device);
   if (template === 'conversation') return buildConversationContent(width, device);
   if (template === 'commerce') return buildCommerceContent(page, experienceKey, width, device);
@@ -505,13 +485,13 @@ async function buildTemplateContent(page, experienceKey, width, device) {
 }
 
 async function buildPageBody(page, experienceKey, width, device) {
-  const centered = experienceKey === 'classic' || PORTAL_TEMPLATES[page.route] === 'auth';
+  const centered = experienceKey === 'classic' || templateOf(page) === 'auth';
   const body = autoLayout('Page', 'VERTICAL', { gap: T.spacing.lg, align: centered ? 'CENTER' : 'MIN' });
   body.resize(width, 10);
   body.counterAxisSizingMode = 'FIXED';
   body.appendChild(await buildPageHeading(page, experienceKey, width));
   const controls = await buildControls(page, experienceKey, device);
-  if (PORTAL_TEMPLATES[page.route] !== 'auth') body.appendChild(controls.row);
+  if (templateOf(page) !== 'auth') body.appendChild(controls.row);
   body.appendChild(await buildTemplateContent(page, experienceKey, width, device));
   return { body, controls };
 }
@@ -524,7 +504,7 @@ function fitHeight(frame, minimum, nodes) {
 async function buildLaptopPage(page, experienceKey, isSidebarClosed) {
   const frame = plainFrame(`${TOKENS.experiences[experienceKey].name} · ${page.title} · Laptop${isSidebarClosed ? ' · sidebar closed' : ''}`, 1440, 900);
   await fill(frame, 'background');
-  if (PORTAL_TEMPLATES[page.route] === 'landing') return { frame: await { royal: buildRoyalWelcome, premium: buildPremiumWelcome, classic: buildClassicWelcome }[experienceKey](), controls: null };
+  if (templateOf(page) === 'landing') return { frame: await { royal: buildRoyalWelcome, premium: buildPremiumWelcome, classic: buildClassicWelcome }[experienceKey](), controls: null };
   const isRoyal = experienceKey === 'royal';
   const contentX = isRoyal ? (isSidebarClosed ? 120 : 300) : experienceKey === 'premium' ? 96 : 240;
   const contentWidth = isRoyal ? 1440 - contentX - 60 : experienceKey === 'premium' ? 1248 : 960;
@@ -545,16 +525,26 @@ async function buildLaptopPage(page, experienceKey, isSidebarClosed) {
 }
 
 async function buildPhonePage(page, experienceKey) {
-  if (PORTAL_TEMPLATES[page.route] === 'landing') return { frame: await buildMobileWelcome(experienceKey), controls: null };
+  if (templateOf(page) === 'landing') return { frame: await buildMobileWelcome(experienceKey), controls: null };
   const frame = plainFrame(`${TOKENS.experiences[experienceKey].name} · ${page.title} · Phone`, 390, 844);
   await fill(frame, 'background');
   const { body, controls } = await buildPageBody(page, experienceKey, 358, 'phone');
-  place(frame, await buildPhoneHeader(experienceKey, page), 0, 0);
+  place(frame, await buildPhoneHeader(experienceKey, page, 390), 0, 0);
   place(frame, body, 16, 80);
   fitHeight(frame, 844, [body]);
   frame.resize(390, frame.height + 72);
   const tabs = await buildPhoneTabs(experienceKey, page);
   place(frame, tabs, experienceKey === 'premium' ? 16 : 0, frame.height - (experienceKey === 'premium' ? 80 : 64));
+  return { frame, controls };
+}
+
+async function buildTabletPage(page, experienceKey) {
+  const frame = plainFrame(`${TOKENS.experiences[experienceKey].name} · ${page.title} · Tablet`, 834, 1112);
+  await fill(frame, 'background');
+  const { body, controls } = await buildPageBody(page, experienceKey, 770, 'tablet');
+  place(frame, await buildPhoneHeader(experienceKey, page, 834), 0, 0);
+  place(frame, body, 32, 88);
+  fitHeight(frame, 1112, [body]);
   return { frame, controls };
 }
 
@@ -589,7 +579,7 @@ async function buildAnnotation(page, experienceKey, laptopControls, phoneControl
   const budget = UX_STANDARDS.experiences[experienceKey].budget;
   const lines = [
     ['Experience', `${TOKENS.experiences[experienceKey].name} (${TOKENS.experiences[experienceKey].layout})`],
-    ['Template', PORTAL_TEMPLATES[page.route]],
+    ['Template', page.template || templateOf(page)],
     ['Must show', page.mustShow.join(' · ')],
     ['Primary action', page.primary],
     ['Visible laptop', laptopControls ? `${laptopControls.visibleCount} of max ${budget.laptop.max}` : 'Landing'],
@@ -681,7 +671,7 @@ function lookupFor(frames, experienceKey, device, page) {
     const route = name.indexOf('nav:') === 0 ? name.slice(4).split('|')[0] : name.indexOf('go:') === 0 ? name.slice(3) : null;
     if (route) return frames[frameKey(experienceKey, device, route)] ? { frame: frames[frameKey(experienceKey, device, route)] } : null;
     if (name === 'more' && page) return frames[`${experienceKey}|more|${page.route}`] ? { frame: frames[`${experienceKey}|more|${page.route}`], isOverlay: true } : null;
-    if (name === 'menu') return { frame: frames[`${experienceKey}|menu|${device}`], isOverlay: true };
+    if (name === 'menu') return { frame: frames[`${experienceKey}|menu|${device}`] || frames[`${experienceKey}|menu|phone`], isOverlay: true };
     if (name === 'toggle:closed') return page && page.route === '/matches' && frames[`${experienceKey}|closed`] ? { frame: frames[`${experienceKey}|closed`] } : null;
     if (name === 'toggle:open') return { frame: frames[frameKey(experienceKey, 'laptop', '/matches')] };
     return null;
@@ -714,17 +704,22 @@ async function buildExperienceSection(page, experienceKey, x, y, frames, flows) 
     place(section, phone.frame, 1620, cursor);
     frames[frameKey(experienceKey, 'laptop', uxPage.route)] = laptop.frame;
     frames[frameKey(experienceKey, 'phone', uxPage.route)] = phone.frame;
+    const tablet = TABLET_EXAMPLES.includes(uxPage.route) ? await buildTabletPage(uxPage, experienceKey) : null;
+    if (tablet) {
+      place(section, tablet.frame, 2110, cursor);
+      frames[frameKey(experienceKey, 'tablet', uxPage.route)] = tablet.frame;
+    }
     const overflow = laptop.controls ? laptop.controls.overflow.concat(phone.controls.overflow.filter((item) => !laptop.controls.overflow.includes(item))) : uxPage.overflow;
-    let rowHeight = Math.max(laptop.frame.height, phone.frame.height);
+    let rowHeight = Math.max(laptop.frame.height, phone.frame.height, tablet ? tablet.frame.height : 0);
     if (overflow.length) {
       const popup = await buildOverlay(`${TOKENS.experiences[experienceKey].name} · More · ${uxPage.title}`, 'More options', overflow.map((item) => [item.replace(/\s*\(.*\)/, ''), null]), 320);
-      place(section, popup, 2110, cursor);
+      place(section, popup, 3044, cursor);
       frames[`${experienceKey}|more|${uxPage.route}`] = popup;
       rowHeight = Math.max(rowHeight, popup.height);
     }
     const note = await buildAnnotation(uxPage, experienceKey, laptop.controls, phone.controls);
-    place(section, note, 2530, cursor);
-    rows.push({ page: uxPage, laptop: laptop.frame, phone: phone.frame });
+    place(section, note, 3464, cursor);
+    rows.push({ page: uxPage, laptop: laptop.frame, phone: phone.frame, tablet: tablet ? tablet.frame : null });
     cursor += Math.max(rowHeight, note.height) + 200;
   }
   if (experienceKey === 'royal') {
@@ -735,11 +730,12 @@ async function buildExperienceSection(page, experienceKey, x, y, frames, flows) 
     rows.push({ page: matches, laptop: closed.frame, phone: null });
     cursor += closed.frame.height + 200;
   }
-  section.resizeWithoutConstraints(3100, cursor);
+  section.resizeWithoutConstraints(3980, cursor);
   await fill(section, 'background');
   for (const row of rows) {
     await wireFrame(row.laptop, lookupFor(frames, experienceKey, 'laptop', row.page));
     if (row.phone) await wireFrame(row.phone, lookupFor(frames, experienceKey, 'phone', row.page));
+    if (row.tablet) await wireFrame(row.tablet, lookupFor(frames, experienceKey, 'tablet', row.page));
   }
   for (const overlay of Object.keys(frames).filter((key) => key.indexOf(`${experienceKey}|more|`) === 0)) {
     await wireFrame(frames[overlay], lookupFor(frames, experienceKey, 'laptop', null));
@@ -757,7 +753,7 @@ async function buildPublicPortalExperiences(page, top) {
   let x = 0;
   for (const experienceKey of Object.keys(TOKENS.experiences || {})) {
     await buildExperienceSection(page, experienceKey, x, top, frames, flows);
-    x += 3400;
+    x += 4300;
   }
   page.flowStartingPoints = (page.flowStartingPoints || []).filter((flow) => !/Public Portal · (laptop|phone)$/.test(flow.name)).concat(flows);
   activateTheme('public');
