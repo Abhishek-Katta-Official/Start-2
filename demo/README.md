@@ -34,13 +34,13 @@ The servers stop when the demo ends, unless they were already running before it 
 
 ## The member journey (with the mouse)
 
-[journey/memberJourney.ts](journey/memberJourney.ts) takes a new member, Ravi Kumar, through 32 chapters on a fresh phone number each run. A visible cursor moves, clicks (with an orange ripple) and types like a person would:
+[journey/memberJourney.ts](journey/memberJourney.ts) takes a new member, Ravi Kumar, through 37 chapters on a fresh phone number each run. A visible cursor moves, clicks (with an orange ripple) and types like a person would:
 
-1. Arrives as a guest, compares plans, signs in with the mobile code.
-2. Chooses "Myself", accepts terms and privacy, then fills all nine wizard steps: basic, personal, family, career, lifestyle, horoscope, contact, partner preferences, review and submit.
+1. Arrives as a guest (the sidebar shows only Discover, Plans and Sign in), looks through the royal welcome page, compares plans, signs in with the mobile code.
+2. Chooses "Myself", accepts terms and privacy, then fills all ten wizard steps: basic, personal, family, career, lifestyle, horoscope, contact, profile photo and gallery (the photo is mandatory; the demo uploads generated portraits through the file chooser), partner preferences, review and submit. Every choice is made in a dropdown.
 3. A second window opens the Data Entry Portal. Broker Suresh signs in, approves Ravi in the verification queue and signs out.
-4. Back on Ravi's screen: the profile is published. He looks at preferences and onboarding, buys Premium through the Simulated gateway and checks his payment history.
-5. He searches (sorted by recently joined, filtered by city), shortlists Sravya, sends Ishita an interest with a message, views her profile and opens Matches with "Why?".
+4. Back on Ravi's screen: the profile is published. The sidebar now shows every member tab in groups; he closes and opens it. He looks at preferences and onboarding, buys Premium through the Simulated gateway and checks his payment history.
+5. He searches (sorted by recently joined, filtered by city), shortlists Sravya, sends Ishita an interest with a message, views her profile (portrait, highlights, section cards), opens her photo gallery full screen and opens Matches with "Why?".
 6. Ishita accepts on her own phone (an API call), Ravi starts a chat, and her reply arrives in the thread.
 7. He visits Shortlists, Memberships, the bureau page and every Account tab, then signs out.
 
@@ -73,7 +73,14 @@ Set-up done through the API before the cameras roll (and said so in the captions
 | Ishita Malhotra, Sravya Kodali, Nandini Joshi, Tanvi Deshpande | 9833300001-04 | brides with complete, published profiles and active preferences |
 | Aditya Menon, Rohan Bhat, Siddharth Kapoor, Varun Chandra | 9833300005-08 | grooms with complete, published profiles and active preferences |
 
-Everything goes through the real API: OTP sign-in, member registration with consent, every profile section, preferences activation, submission, and approval by the platform admin. Brokers get their role and bureau access through the Identity endpoints.
+Everything goes through the real API: OTP sign-in, a profile photo and two gallery photos (portraits drawn by [data/portraitPng.ts](data/portraitPng.ts), approved by the platform admin; members seeded earlier get them on the next run), member registration with consent, every profile section, preferences activation, submission, and approval by the platform admin. Brokers get their role and bureau access through the Identity endpoints.
+
+## How the demos are built
+
+- **Tool:** [Playwright](https://playwright.dev) drives Microsoft Edge (`demo/playwright.config.ts`) and records a video of every run.
+- **Mouse and typing:** [support/human.ts](support/human.ts) moves a visible cursor ([support/installCursor.ts](support/installCursor.ts)) to each element, clicks with a ripple and types letter by letter. `choose` opens a dropdown and picks the options.
+- **Captions:** [journey/JourneyNarrator.ts](journey/JourneyNarrator.ts) and [support/runTour.ts](support/runTour.ts) draw the caption box ([support/renderCaption.ts](support/renderCaption.ts)) and attach a screenshot per chapter.
+- **Data:** [data/](data/) creates people through the real API before the cameras roll.
 
 ## The tours
 

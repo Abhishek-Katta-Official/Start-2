@@ -54,10 +54,31 @@ function chipGroup(page: Page, groupLabel: string) {
   return page.locator(`xpath=${label}/ancestor::div[.//*[${isChip}]][1]`).first();
 }
 
+const choiceRoles = '[role="radio"],[role="checkbox"]';
+
+async function closeDropdown(page: Page, dialog: Locator) {
+  if (!(await dialog.isVisible())) return;
+  await clickOn(page, dialog.getByRole('button', { name: 'Done', exact: true }).last());
+  if (await dialog.isVisible()) await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden({ timeout: 10_000 });
+}
+
+async function chooseFromDropdown(page: Page, trigger: Locator, options: string[]) {
+  await clickOn(page, trigger);
+  const dialog = page.getByRole('dialog').last();
+  for (const option of options) {
+    const choice = dialog.locator(choiceRoles).filter({ hasText: exactly(option) }).first();
+    if ((await choice.getAttribute('aria-checked')) !== 'true') await clickOn(page, choice);
+  }
+  await closeDropdown(page, dialog);
+}
+
 export async function choose(page: Page, groupLabel: string, ...options: string[]) {
+  const trigger = page.getByRole('button', { name: groupLabel.replace(/\s*\*$/, ''), exact: true }).filter({ visible: true });
+  if (await trigger.count()) return chooseFromDropdown(page, trigger.first(), options);
   const group = chipGroup(page, groupLabel);
   for (const option of options) {
-    const chip = group.locator('[role="radio"],[role="checkbox"]').filter({ hasText: exactly(option) }).first();
+    const chip = group.locator(choiceRoles).filter({ hasText: exactly(option) }).first();
     if ((await chip.getAttribute('aria-checked')) !== 'true') await clickOn(page, chip);
   }
 }

@@ -6,7 +6,7 @@ export const publicPortalTour: DemoTour = {
   portal: 'Public Portal',
   baseUrl: demoSettings.portalUrls.public,
   stops: [
-    { title: 'Discover', path: '/', narration: 'The landing page for guests and members. Its banner and tabs come from the Portal UI settings published in the Metadata Portal.' },
+    { title: 'Discover', path: '/', narration: 'The royal welcome page: hero, two paths, four steps and the trust promise. Guests see only Discover, Plans and Sign in; the banner comes from the Portal UI settings.' },
     { title: 'Plans (as a guest)', link: 'Plans', narration: 'Published plan versions are public. Prices are in minor units; "On request" plans are not self-service.' },
     {
       title: 'Sign in with a mobile code',
@@ -15,7 +15,17 @@ export const publicPortalTour: DemoTour = {
       act: (page) => signInWithOtp(page, demoSettings.memberPhone),
     },
     { title: 'My profile', link: 'Profile', narration: 'The member workspace: profile number, lifecycle status, completion and quality score, and every section (basic, personal, family, career, lifestyle, horoscope, contact).' },
-    { title: 'Profile wizard', path: '/profile-wizard', narration: 'Nine guided steps to build a profile. Every saved step writes a new profile version.' },
+    { title: 'Profile wizard', path: '/profile-wizard', narration: 'Ten guided steps, including a mandatory profile photo and an optional gallery. Every saved step writes a new profile version.' },
+    {
+      title: 'Close and open the sidebar',
+      link: 'Profile',
+      narration: 'Every portal sidebar collapses to a rail of gold seals and opens again. Tabs are grouped and shown only when the signed-in user can use them.',
+      act: async (page) => {
+        await page.getByRole('button', { name: 'Close sidebar' }).first().click();
+        await page.waitForTimeout(1500);
+        await page.getByRole('button', { name: 'Open sidebar' }).first().click();
+      },
+    },
     { title: 'Partner preferences', link: 'Preferences', narration: 'Criteria with modes (must-have, preferred, excluded) are edited in a draft, then activated as an immutable version used by Matching and Search.' },
     { title: 'Onboarding progress', link: 'Onboarding', narration: 'System 01 tracks each member from registration to publication: profile, preferences, consent and plan steps.' },
     { title: 'Search', link: 'Search', narration: 'Basic, advanced, preference and combined search over published profiles, with saved searches, alerts and history. Blocked members never appear.' },
