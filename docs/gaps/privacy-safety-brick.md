@@ -43,7 +43,7 @@ Last reviewed: 2026-12-12. Overall coverage: about 62 % (backend of PS-01, PS-02
 | Outbox | `PrivacySafetyOutboxDispatcher` → `IPrivacySafetyEventSubscriber`s, enqueued after each commit plus an hourly sweep (`PrivacySafetySchedule`). |
 | Permissions | 21 `PRIVACY.*` / `SAFETY.*` codes seeded in Identity (`AddPrivacySafetyPermissions`); moderation to tenant and branch admins, appeal review and data-request processing to tenant admins, consent view/grant to branch staff, self permissions to members. |
 | MCP | `privacy_safety_list_consent_purposes`, `_list_moderation_queue`, `_list_restrictions`, `_decide`, `_calculate_statistics` (read-only). |
-| Tests | `tests/Matrimony.PrivacySafety.Tests` (76): blocks, consent, decision rules, restrictions and appeals, moderation, data-subject requests, activity audiences, the preferences-changed event, stale versions, blocked display names. |
+| Tests | `tests/Matrimony.PrivacySafety.Tests` (74): blocks, consent, decision rules, restrictions and appeals, moderation, data-subject requests, activity audiences, the preferences-changed event, stale versions, blocked display names. |
 
 ## Acceptance criteria
 
