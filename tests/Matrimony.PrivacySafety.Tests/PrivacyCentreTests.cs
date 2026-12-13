@@ -13,12 +13,16 @@ public sealed class PrivacyCentreTests
 {
     private static readonly Guid Carol = Guid.Parse("019b0000-0000-7000-8000-0000000ca201");
 
-    [Theory]
-    [InlineData(3, null)]
-    [InlineData(3, 3)]
-    public void A_save_on_the_latest_version_or_without_a_version_is_accepted(int current, int? expected)
+    [Fact]
+    public void A_save_on_the_latest_version_is_accepted()
     {
-        PrivacyPreferenceRules.EnsureExpectedVersion(current, expected);
+        PrivacyPreferenceRules.EnsureExpectedVersion(3, 3);
+    }
+
+    [Fact]
+    public void A_save_without_an_expected_version_is_refused_as_invalid()
+    {
+        Assert.Equal("privacy_safety.expected_version_required", Assert.Throws<BusinessRuleException>(() => PrivacyPreferenceRules.EnsureExpectedVersion(3, null)).Code);
     }
 
     [Fact]

@@ -42,7 +42,7 @@ Member routes use `SignedIn` and always act on the caller. Staff routes use `PRI
 
 | Method | Route | Who |
 |--------|-------|-----|
-| GET, PUT | `/preferences` (PUT takes an optional `expectedVersion`; stale → 409 `privacy_safety.conflict`) | member |
+| GET, PUT | `/preferences` (PUT requires `expectedVersion`: missing → 400 `privacy_safety.expected_version_required`, stale → 409 `privacy_safety.conflict`) | member |
 | GET, POST | `/blocks` (each block carries `blockedDisplayName`) | member |
 | DELETE | `/blocks/{blockedUserId}` | member |
 | POST | `/admin/blocks/revoke` | `PRIVACY.BLOCK.REVOKE` |

@@ -7,5 +7,5 @@ export interface PrivacyPreferencesRequest {
   contactVisibility: AudienceVisibility;
   onlineStatusVisibility: AudienceVisibility;
   lastSeenVisibility: AudienceVisibility;
-  expectedVersion: number | null;
+  expectedVersion: number;
 }
