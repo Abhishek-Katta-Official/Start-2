@@ -1,4 +1,5 @@
 using Matrimony.Member.Domain.Enums;
+using Matrimony.Member.Domain.Values;
 
 namespace Matrimony.Member.Domain.Rules;
 
@@ -25,6 +26,9 @@ public static class RegistrationPolicy
         RegistrationChannel.Admin or RegistrationChannel.Import or RegistrationChannel.Api => ConsentChannel.Admin,
         _ => ConsentChannel.Web
     };
+
+    public static RegistrationConsents ConsentsFor(RegistrationPlan plan) =>
+        new(plan.Consents, CurrentPolicyVersion, ConsentChannelFor(plan.Channel));
 
     public static string DefaultSourceCode(RegistrationKind kind, RegistrationChannel channel) =>
         kind == RegistrationKind.BureauAssisted ? "WALK_IN" : channel == RegistrationChannel.Mobile ? "MOBILE_APP" : "WEBSITE";

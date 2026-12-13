@@ -9,4 +9,6 @@ public interface IConsentRecordRepository
     Task<ConsentRecord?> FindAsync(Guid recordId, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<ConsentRecord>> ListBySubjectAsync(Guid subjectUserId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<Guid>> ListSubjectsWithEvidenceAsync(IReadOnlyCollection<string> evidenceReferences, CancellationToken cancellationToken);
 }

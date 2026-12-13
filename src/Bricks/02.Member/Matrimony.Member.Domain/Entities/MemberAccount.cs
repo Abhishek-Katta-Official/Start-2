@@ -54,12 +54,12 @@ public sealed class MemberAccount : AuditableEntity, IChangeTracked
 
     public bool IsTerminal => MemberLifecycle.IsTerminal(Status);
 
-    public static MemberAccount Register(Guid userId, MemberType memberType, ProfileFor profileFor, string memberNumber, MemberAccountStatus initialStatus, ChangeContext context)
+    public static MemberAccount Register(Guid userId, MemberType memberType, ProfileFor profileFor, string memberNumber, MemberAccountStatus initialStatus, RegistrationConsents consents, ChangeContext context)
     {
         var member = new MemberAccount { UserId = userId, MemberType = memberType, MemberNumber = memberNumber, Status = initialStatus, RegisteredOn = context.Now, MatchmakingPath = MatchmakingPath.NotChosen };
         member.ChangeProfileFor(profileFor);
         member.ActivatedOn = initialStatus == MemberAccountStatus.Active ? context.Now : null;
-        member.Raise(member.CreateEvent(MemberEventTypes.MemberCreated, context, null, ("memberNumber", memberNumber), ("memberType", memberType.ToString())));
+        member.Raise(member.CreateEvent(MemberEventTypes.MemberCreated, context, null, MemberCreatedPayload.Describe(memberNumber, memberType, consents, context.ActorUserId)));
         return member;
     }
 

@@ -17,10 +17,10 @@ public static class MemberTestData
     public static ChangeContext Context(Guid? actor = null) => new(actor ?? Staff, Now, Guid.NewGuid());
 
     public static MemberAccount ActiveMember() =>
-        MemberAccount.Register(MemberKeyUser, MemberType.Individual, ProfileFor.Myself, "MBR-000001", MemberAccountStatus.Active, Context(MemberKeyUser));
+        MemberAccount.Register(MemberKeyUser, MemberType.Individual, ProfileFor.Myself, "MBR-000001", MemberAccountStatus.Active, RegistrationConsents.None, Context(MemberKeyUser));
 
     public static MemberAccount MemberIn(MemberAccountStatus status) =>
-        MemberAccount.Register(MemberKeyUser, MemberType.Individual, ProfileFor.Myself, "MBR-000002", status, Context(MemberKeyUser));
+        MemberAccount.Register(MemberKeyUser, MemberType.Individual, ProfileFor.Myself, "MBR-000002", status, RegistrationConsents.None, Context(MemberKeyUser));
 
     public static StatusReason Reason(string code = "TEST") => new(code, null);
 }

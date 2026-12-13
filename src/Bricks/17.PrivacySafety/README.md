@@ -34,7 +34,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md). Spec: [docs/specs/17-
 | `ISafetyReportSubmitter` | `SafetyReportSubmitter` | Chat |
 | `IActivityVisibilityReader` | `ActivityVisibilityReader`: the coarse "recently active" audience follows `LastSeenVisibility` (`ActivityAudienceMapper`); members without a stored preference get the default, Connections (PS-18) | Search |
 
-Contracts consumed: `IUserDisplayNameReader` (Identity, display names in the blocked list), `IMemberPlacementReader` (Member, moderation scope).
+Contracts consumed: `IUserDisplayNameReader` (Identity, display names in the blocked list), `IMemberPlacementReader` (Member, moderation scope), `IMemberEventSubscriber` (`PrivacySafetyMemberEventSubscriber` imports the registration consents carried by `MemberCreated`), and for the one-off startup `RegistrationConsentBackfill`: `IMemberConsentReader` (Member), `ISearchCandidateSource` (Profile owners) and `IMemberActivityReader` (Identity).
 
 ## REST endpoints
 

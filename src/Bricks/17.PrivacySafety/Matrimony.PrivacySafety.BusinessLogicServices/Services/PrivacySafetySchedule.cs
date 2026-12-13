@@ -15,6 +15,7 @@ public sealed class PrivacySafetySchedule(IBackgroundJobScheduler scheduler) : I
     {
         await scheduler.EnqueueAsync(PrivacySafetyOutboxDispatcher.JobName, PrivacySafetyOutboxDispatcher.DispatchPendingAsync, cancellationToken);
         await scheduler.ScheduleRecurringAsync(SweepJobName, HourlySweepCronExpression, PrivacySafetyOutboxDispatcher.DispatchPendingAsync, cancellationToken);
+        await scheduler.EnqueueAsync(RegistrationConsentBackfill.JobName, RegistrationConsentBackfill.RunOnceAsync, cancellationToken);
         await scheduler.ScheduleRecurringAsync(RestrictionExpiryRunner.JobName, HourlyExpiryCronExpression, RestrictionExpiryRunner.ExpireDueAsync, cancellationToken);
     }
 
