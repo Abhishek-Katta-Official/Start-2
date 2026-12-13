@@ -172,3 +172,20 @@ This sums up layers 6 to 10 of every story. The repository has no Dockerfiles, K
   - contacted profiles hidden;
   - opposite-gender results in every mode;
   - walk-in registration.
+
+## 7. Carried to cycle 2
+
+These came up in steps 5 to 7 of cycle 1. Each needs a new SharedKernel contract, an owner decision, or belongs to the P0 work.
+
+| Item | Source | Owner | Needs |
+|------|--------|-------|-------|
+| Paged Member contract that lists registration consents with date, channel and denials, so the consent backfill covers every member with the original details | Step 7, QA-20261213-3 | 02 Member, 17 PrivacySafety | `IMemberConsentReader.ListRegistrationConsentsAsync` (SharedKernel) |
+| Copy consents recorded after registration (`/api/members/{id}/consents`), move Onboarding to the PrivacySafety store and retire the Member consent route | Step 7, PS-01/PS-02 | 02, 17, System 01 | Story work |
+| Batched profile display names, instead of one lookup per blocked member | Step 7, QA-20261213-4 | 03 Profile, 17 | `ListDisplayNamesAsync` contract |
+| Shared Member event payload key names | Step 7 | SharedKernel `Members/` | `MemberEventPayloadKeys` |
+| Batched delegate check for hidden photo-request counterparts | Step 7, review item | 02 Member, 03 Profile | Batched `IMemberAccessReader` |
+| Interest status on search cards (Sent, Received, Declined) instead of "Contacted" | QA-20261213-6 | 05 Search, 07 Interest | Richer `IInterestHistoryReader` |
+| May staff send or withdraw photo requests for a member | Review item | Owner | Decision R-28 |
+| MCP tools have no caller authentication (now also the photo tools) | Review item | Hosts | P0 work |
+| Failed-sign-in fields still write change history (kept on purpose) | Review item | DataLayer | Decision |
+| Single photo-request actions use the batched privacy read | Step 7 | 03 Profile | Measure in the cycle 2 review |
