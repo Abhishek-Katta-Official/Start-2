@@ -1,3 +1,3 @@
-import { skinTokens } from '@matrimony/config';
+import { colorMode, skinTokens } from '@matrimony/config';
 
-export const threads = skinTokens.threads.light;
+export const threads = skinTokens.threads[colorMode];

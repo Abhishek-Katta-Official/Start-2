@@ -1,8 +1,11 @@
 export { breakpoints } from '../../breakpoints';
+export { colorMode, isColorModeSupported } from './colorMode';
+export type { ColorMode } from './colorMode';
 export { colors } from './colors';
 export { fontFamilies } from '../../fontFamilies';
 export { gradients } from './gradients';
 export { layout } from '../../layout';
+export { palettes } from './palettes';
 export { portalTheme } from './portalTheme';
 export { portalThemes } from '../../portalThemes';
 export type { PortalThemeSettings } from '../../PortalThemeSettings';

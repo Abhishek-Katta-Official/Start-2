@@ -1,0 +1,1 @@
+export const profileBadgeTones = { Verified: 'verified', Premium: 'premium', 'Recommended by your matchmaker': 'premium', Published: 'verified', Submitted: 'pending', Draft: 'pending', Rejected: 'rejected', Connected: 'verified', 'Awaiting reply': 'pending', Declined: 'rejected', Withdrawn: 'pending', Expired: 'rejected', 'Sent by matchmaker': 'premium' } as const;

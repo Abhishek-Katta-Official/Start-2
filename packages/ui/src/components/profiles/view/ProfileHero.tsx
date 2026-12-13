@@ -34,18 +34,18 @@ export function ProfileHero({ view, actions }: ProfileHeroProps) {
 }
 
 const styles = StyleSheet.create({
-  hero: { flexDirection: 'row', gap: spacing.xl, padding: spacing.xl, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.gold, alignItems: 'center', ...shadows.raised },
+  hero: { flexDirection: 'row', gap: spacing.xl, padding: spacing.xl, borderRadius: radius.lg, overflow: 'hidden', alignItems: 'center', ...shadows.raised },
   heroMobile: { flexDirection: 'column', padding: spacing.lg, gap: spacing.lg },
   details: { flex: 1, gap: spacing.sm, minWidth: 0 },
   detailsMobile: { alignSelf: 'stretch', alignItems: 'center' },
-  overline: { ...typography.overline, color: colors.gold },
-  name: { ...typography.displayLarge, color: colors.onPrimary },
-  nameMobile: { ...typography.displayMedium, color: colors.onPrimary, textAlign: 'center' },
-  age: { ...typography.title, color: colors.goldLight },
-  headline: { ...typography.body, color: colors.goldLight, fontStyle: 'italic' },
+  overline: { ...typography.overline, color: colors.onHero, opacity: 0.72 },
+  name: { ...typography.displayLarge, color: colors.onHero },
+  nameMobile: { ...typography.displayMedium, color: colors.onHero, textAlign: 'center' },
+  age: { ...typography.title, color: colors.onHero, opacity: 0.85 },
+  headline: { ...typography.body, color: colors.onHero, opacity: 0.8 },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  fact: { borderWidth: 1, borderColor: 'rgba(191, 148, 69, 0.55)', borderRadius: radius.sm, paddingVertical: spacing.xs, paddingHorizontal: spacing.sm, gap: spacing.xxs },
-  factLabel: { ...typography.overline, color: colors.gold },
-  factValue: { ...typography.bodyStrong, color: colors.onPrimary },
+  fact: { borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.24)', borderRadius: radius.sm, paddingVertical: spacing.xs, paddingHorizontal: spacing.sm, gap: spacing.xxs },
+  factLabel: { ...typography.overline, color: colors.onHero, opacity: 0.7 },
+  factValue: { ...typography.bodyStrong, color: colors.onHero },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.sm },
 });

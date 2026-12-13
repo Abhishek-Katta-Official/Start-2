@@ -1,24 +1,4 @@
-export const colors = {
-  "primary": "#26357A",
-  "primaryDark": "#0D1330",
-  "primaryLight": "#ECEEF8",
-  "gold": "#BF9445",
-  "goldLight": "#F4E8CE",
-  "background": "#F5F5F2",
-  "surface": "#FFFFFD",
-  "surfaceMuted": "#ECEDF2",
-  "text": "#111827",
-  "mutedText": "#5B6275",
-  "border": "#DCDCE4",
-  "onPrimary": "#FFFFFF",
-  "success": "#15803D",
-  "warning": "#B45309",
-  "danger": "#B91C1C",
-  "info": "#1D4ED8",
-  "accentRose": "#A8325E",
-  "accentPlum": "#6E3A8C",
-  "accentSapphire": "#2F5D8C",
-  "accentEmerald": "#2C7A6B",
-  "accentAmber": "#B8742A",
-  "accentRuby": "#9E2B3A"
-} as const;
+import { colorMode } from './colorMode';
+import { palettes } from './palettes';
+
+export const colors = palettes[colorMode].colors;

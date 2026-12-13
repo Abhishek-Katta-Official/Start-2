@@ -90,3 +90,8 @@ export function cardFor(page: Page, name: string, actionLabel: string) {
 export async function pressInCard(page: Page, name: string, actionLabel: string) {
   await clickOn(page, cardFor(page, name, actionLabel).getByRole('button', { name: exactly(actionLabel) }).first());
 }
+
+export async function chooseInCardMenu(page: Page, name: string, itemLabel: string) {
+  await pressInCard(page, name, 'More');
+  await clickOn(page, page.getByRole('menuitem', { name: exactly(itemLabel) }).first());
+}

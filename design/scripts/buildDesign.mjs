@@ -37,6 +37,60 @@ function resolveTheme(key) {
   };
 }
 
+function resolveDarkTheme(theme) {
+  const dark = tokens.modes?.dark?.[theme.meta.key];
+  return dark ? {
+    color: { ...theme.color, ...dark.color },
+    gradient: { ...theme.gradient, ...dark.gradient },
+    shadow: { ...theme.shadow, ...dark.shadow },
+  } : null;
+}
+
+const toGradients = (gradient) => Object.fromEntries(Object.entries(gradient).map(([key, value]) => [key, { colors: [value.from, value.to], angle: value.angle }]));
+
+const toShadows = (shadow) => Object.fromEntries(Object.entries(shadow).map(([key, value]) => [key, {
+  boxShadow: `${value.x}px ${value.y}px ${value.blur}px ${value.spread}px ${hexToRgba(value.color, value.opacity)}`,
+}]));
+
+const colorModeSource = "import { Appearance, Platform } from 'react-native';\n\nexport type ColorMode = 'light' | 'dark';\n\nexport const isColorModeSupported = __SUPPORTED__;\n\nfunction readStoredPreference(): string | null {\n  const holder = globalThis as { __matrimonyColorPreference?: string | null };\n  const isBrowser = Platform.OS === 'web' && typeof document !== 'undefined';\n  return isBrowser ? document.documentElement.dataset.colorPreference ?? null : holder.__matrimonyColorPreference ?? null;\n}\n\nfunction resolveColorMode(): ColorMode {\n  const preference = readStoredPreference();\n  if (preference === 'light' || preference === 'dark') return preference;\n  return Appearance.getColorScheme() === 'dark' ? 'dark' : 'light';\n}\n\nexport const colorMode: ColorMode = isColorModeSupported ? resolveColorMode() : 'light';\n";
+
+function writePaletteFiles(theme, folder) {
+  const dark = resolveDarkTheme(theme);
+  const light = { colors: theme.color, gradients: toGradients(theme.gradient), shadows: toShadows(theme.shadow) };
+  const darkPalette = dark ? { colors: dark.color, gradients: toGradients(dark.gradient), shadows: toShadows(dark.shadow) } : light;
+  writeConstant(folder, 'palettes.ts', 'palettes', { light, dark: darkPalette });
+  writeFileSync(join(folder, 'colorMode.ts'), colorModeSource.replace('__SUPPORTED__', String(Boolean(dark))));
+  for (const [fileName, name] of [['colors.ts', 'colors'], ['gradients.ts', 'gradients'], ['shadows.ts', 'shadows']]) {
+    writeFileSync(join(folder, fileName), `import { colorMode } from './colorMode';\nimport { palettes } from './palettes';\n\nexport const ${name} = palettes[colorMode].${name};\n`);
+  }
+  return { light, dark: darkPalette };
+}
+
+function writePrePaintPage(palettes) {
+  const page = join(repositoryRoot, 'apps', 'public-portal', 'public', 'index.html');
+  mkdirSync(join(repositoryRoot, 'apps', 'public-portal', 'public'), { recursive: true });
+  const script = `(function(){var p=null;try{p=localStorage.getItem('matrimony.colorMode');}catch(e){}var d=p==='dark'||((!p||p==='system')&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;if(p){r.dataset.colorPreference=p;}r.dataset.colorMode=d?'dark':'light';r.style.colorScheme=d?'dark':'light';r.style.backgroundColor=d?'${palettes.dark.colors.background}':'${palettes.light.colors.background}';var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'${palettes.dark.colors.background}':'${palettes.light.colors.background}');}})();`;
+  writeFileSync(page, [
+    '<!DOCTYPE html>',
+    '<html lang="en">',
+    '  <head>',
+    '    <meta charset="utf-8" />',
+    '    <meta http-equiv="X-UA-Compatible" content="IE=edge" />',
+    '    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />',
+    `    <meta name="theme-color" content="${palettes.light.colors.background}" />`,
+    '    <title>%WEB_TITLE%</title>',
+    `    <script>${script}</script>`,
+    '    <style>html,body{height:100%;margin:0;}body{overflow:hidden;}#root{display:flex;height:100%;flex:1;}</style>',
+    '  </head>',
+    '  <body>',
+    '    <noscript>You need to enable JavaScript to run this app.</noscript>',
+    '    <div id="root"></div>',
+    '  </body>',
+    '</html>',
+    '',
+  ].join('\n'));
+}
+
 function readHoverImages() {
   const patterns = tokens.buttonHover ? tokens.buttonHover.patterns : {};
   return Object.fromEntries(Object.entries(patterns).map(([key, pattern]) => [key, readFileSync(join(repositoryRoot, pattern.file)).toString('base64')]));
@@ -83,10 +137,7 @@ function buildSkinTokens(themeKey) {
 
 function writeThemeFiles(theme, folder, sharedPath) {
   mkdirSync(folder, { recursive: true });
-  writeConstant(folder, 'colors.ts', 'colors', theme.color);
-  writeConstant(folder, 'gradients.ts', 'gradients', Object.fromEntries(
-    Object.entries(theme.gradient).map(([key, gradient]) => [key, { colors: [gradient.from, gradient.to], angle: gradient.angle }]),
-  ));
+  const palettes = writePaletteFiles(theme, folder);
   writeConstant(folder, 'typography.ts', 'typography', Object.fromEntries(Object.entries(tokens.typography).map(([key, style]) => [key, {
     fontFamily: expoFontName(theme.font, style.font, style.weight),
     fontSize: style.size,
@@ -97,9 +148,6 @@ function writeThemeFiles(theme, folder, sharedPath) {
   writeConstant(folder, 'spacing.ts', 'spacing', theme.spacing);
   writeConstant(folder, 'skinTokens.ts', 'skinTokens', buildSkinTokens(theme.meta.key));
   writeConstant(folder, 'radius.ts', 'radius', theme.radius);
-  writeConstant(folder, 'shadows.ts', 'shadows', Object.fromEntries(Object.entries(theme.shadow).map(([key, shadow]) => [key, {
-    boxShadow: `${shadow.x}px ${shadow.y}px ${shadow.blur}px ${shadow.spread}px ${hexToRgba(shadow.color, shadow.opacity)}`,
-  }])));
   writeFileSync(join(folder, 'portalTheme.ts'), [
     `import type { PortalThemeSettings } from '${sharedPath}PortalThemeSettings';`,
     '',
@@ -108,10 +156,13 @@ function writeThemeFiles(theme, folder, sharedPath) {
   ].join('\n'));
   writeFileSync(join(folder, 'index.ts'), [
     `export { breakpoints } from '${sharedPath}breakpoints';`,
+    "export { colorMode, isColorModeSupported } from './colorMode';",
+    "export type { ColorMode } from './colorMode';",
     "export { colors } from './colors';",
     `export { fontFamilies } from '${sharedPath}fontFamilies';`,
     "export { gradients } from './gradients';",
     `export { layout } from '${sharedPath}layout';`,
+    "export { palettes } from './palettes';",
     "export { portalTheme } from './portalTheme';",
     `export { portalThemes } from '${sharedPath}portalThemes';`,
     `export type { PortalThemeSettings } from '${sharedPath}PortalThemeSettings';`,
@@ -122,6 +173,7 @@ function writeThemeFiles(theme, folder, sharedPath) {
     "export { typography } from './typography';",
     '',
   ].join('\n'));
+  return palettes;
 }
 
 function buildSharedConfig() {
@@ -158,7 +210,7 @@ function buildSharedConfig() {
 
 function buildAppConfig() {
   buildSharedConfig();
-  writeThemeFiles(resolveTheme('public'), configFolder, './');
+  writePrePaintPage(writeThemeFiles(resolveTheme('public'), configFolder, './'));
   for (const key of Object.keys(tokens.themes).filter((themeKey) => themeKey !== 'public')) {
     writeThemeFiles(resolveTheme(key), join(configFolder, 'themes', key), '../../');
   }

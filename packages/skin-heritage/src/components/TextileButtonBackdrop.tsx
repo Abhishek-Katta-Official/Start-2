@@ -1,5 +1,5 @@
 import { Animated, Image, StyleSheet, View } from 'react-native';
-import { skinTokens } from '@matrimony/config';
+import { colorMode, skinTokens } from '@matrimony/config';
 import type { ButtonBackdropProps } from '@matrimony/ui';
 import { hoverPatterns } from '../constants/hoverPatterns';
 import { useFade } from '../hooks/useFade';
@@ -18,5 +18,5 @@ export function TextileButtonBackdrop({ variant, isHighlighted, isReducedMotion 
 }
 
 const styles = StyleSheet.create({
-  overlay: { backgroundColor: hover ? hover.overlay.light.color : 'transparent', opacity: hover ? hover.overlay.light.opacity : 0 },
+  overlay: { backgroundColor: hover ? hover.overlay[colorMode].color : 'transparent', opacity: hover ? hover.overlay[colorMode].opacity : 0 },
 });

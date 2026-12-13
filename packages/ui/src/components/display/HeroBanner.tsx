@@ -37,9 +37,9 @@ const styles = StyleSheet.create({
   banner: { borderRadius: radius.lg, gap: spacing.md, alignItems: 'flex-start', overflow: 'hidden' },
   corner: { position: 'absolute', top: 0, right: 0 },
   overlineRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  overline: { ...typography.overline, color: colors.goldLight },
-  title: { ...typography.displayLarge, color: colors.onPrimary, maxWidth: 720 },
-  titleMobile: { ...typography.displayMedium, color: colors.onPrimary },
-  body: { ...typography.body, color: colors.onPrimary, opacity: 0.8, maxWidth: 640 },
+  overline: { ...typography.overline, color: colors.onHero, opacity: 0.72 },
+  title: { ...typography.displayLarge, color: colors.onHero, maxWidth: 720 },
+  titleMobile: { ...typography.displayMedium, color: colors.onHero },
+  body: { ...typography.body, color: colors.onHero, opacity: 0.8, maxWidth: 640 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.xs },
 });

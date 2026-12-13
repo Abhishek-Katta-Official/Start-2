@@ -3,8 +3,8 @@ import { colors, radius, spacing, typography } from '@matrimony/config';
 import type { NoticeProps } from '../../types/NoticeProps';
 
 const tones = {
-  info: { background: '#EAF1F8', accent: colors.info },
-  success: { background: '#E8F3EE', accent: colors.success },
+  info: { background: colors.surfaceMuted, accent: colors.info },
+  success: { background: colors.surfaceMuted, accent: colors.success },
   warning: { background: colors.goldLight, accent: colors.warning },
   danger: { background: colors.primaryLight, accent: colors.danger },
 } as const;

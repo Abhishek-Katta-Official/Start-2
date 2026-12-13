@@ -10,11 +10,13 @@ import { DeclineReasonSheet } from './DeclineReasonSheet';
 import { InterestMessageSheet } from './InterestMessageSheet';
 import { PremiumButton } from '../actions/PremiumButton';
 import { ProfileSummaryCard } from '../profiles/ProfileSummaryCard';
+import { ProfileTileCard } from '../profiles/ProfileTileCard';
 
-export function InterestCard({ interest, onAct, isBusy = false }: InterestCardProps) {
+export function InterestCard({ interest, onAct, isBusy = false, layout = 'rows' }: InterestCardProps) {
   const actions = useInterestCardActions(interest, onAct);
+  const Card = layout === 'tiles' ? ProfileTileCard : ProfileSummaryCard;
   return (
-    <ProfileSummaryCard
+    <Card
       name={interest.otherDisplayName}
       initials={interest.otherInitials}
       meta={describeInterestMeta(interest)}
@@ -39,6 +41,6 @@ export function InterestCard({ interest, onAct, isBusy = false }: InterestCardPr
         onConfirm={actions.confirm}
         onClose={actions.close}
       />
-    </ProfileSummaryCard>
+    </Card>
   );
 }

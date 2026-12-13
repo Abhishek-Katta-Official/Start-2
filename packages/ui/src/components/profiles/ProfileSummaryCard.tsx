@@ -3,8 +3,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import { colors, gradients, radius, shadows, spacing, typography } from '@matrimony/config';
 import type { ProfileSummaryCardProps } from '../../types/ProfileSummaryCardProps';
 import { StatusBadge } from '../feedback/StatusBadge';
+import { toBadgeTone } from '../../helpers/toBadgeTone';
 
-const badgeTones = { Verified: 'verified', Premium: 'premium', 'Recommended by your matchmaker': 'premium', Published: 'verified', Submitted: 'pending', Draft: 'pending', Rejected: 'rejected', Connected: 'verified', 'Awaiting reply': 'pending', Declined: 'rejected', Withdrawn: 'pending', Expired: 'rejected', 'Sent by matchmaker': 'premium' } as const;
 
 export function ProfileSummaryCard({ name, initials, meta, matchLabel, badges = [], children }: ProfileSummaryCardProps) {
   return (
@@ -19,7 +19,7 @@ export function ProfileSummaryCard({ name, initials, meta, matchLabel, badges = 
         {badges.length > 0 && (
           <View style={styles.badges}>
             {badges.map((badge) => (
-              <StatusBadge key={badge} label={badge} tone={badgeTones[badge as keyof typeof badgeTones] ?? 'pending'} />
+              <StatusBadge key={badge} label={badge} tone={toBadgeTone(badge)} />
             ))}
           </View>
         )}
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     ...shadows.card,
   },
   avatar: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
-  initials: { ...typography.headline, color: colors.onPrimary },
+  initials: { ...typography.headline, color: colors.onHero },
   details: { flex: 1, minWidth: 180, gap: spacing.xxs },
   name: { ...typography.headline, color: colors.text },
   meta: { ...typography.body, color: colors.mutedText },

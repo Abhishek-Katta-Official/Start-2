@@ -1,6 +1,6 @@
 import { ActivityIndicator } from 'react-native';
 import { colors } from '@matrimony/config';
-import { InterestCard, Notice, describeError } from '@matrimony/ui';
+import { InterestCard, Notice, ResponsiveGrid, describeError } from '@matrimony/ui';
 import { useInterestInbox } from '../../hooks/useInterestInbox';
 import { describeInterestActionSuccess } from '../../mappers/interestActionFeedbackMapper';
 import { describeDailyUsage } from '../../mappers/interestInboxMapper';
@@ -18,9 +18,13 @@ export function InterestTab({ direction }: InterestTabProps) {
       {inbox.data && items.length === 0 && (
         <Notice tone="info" title={direction === 'Received' ? 'No interests received yet' : 'You have not sent any interests yet'} message="Send interests from Matches or Search." />
       )}
-      {items.map((interest) => (
-        <InterestCard key={interest.id} interest={interest} onAct={onAct} isBusy={act.isPending && act.variables?.interestId === interest.id} />
-      ))}
+      {items.length > 0 && (
+        <ResponsiveGrid>
+          {items.map((interest) => (
+            <InterestCard key={interest.id} interest={interest} layout="tiles" onAct={onAct} isBusy={act.isPending && act.variables?.interestId === interest.id} />
+          ))}
+        </ResponsiveGrid>
+      )}
     </>
   );
 }

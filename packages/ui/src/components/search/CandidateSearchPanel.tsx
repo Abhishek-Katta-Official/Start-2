@@ -13,7 +13,7 @@ import { SearchFilterForm } from './SearchFilterForm';
 import { SearchHistoryList } from './SearchHistoryList';
 import { SearchResultList } from './SearchResultList';
 
-export function CandidateSearchPanel({ api, cacheKey, renderActions, onOpenProfile }: CandidateSearchPanelProps) {
+export function CandidateSearchPanel({ api, cacheKey, renderActions, onOpenProfile, resultLayout }: CandidateSearchPanelProps) {
   const search = useCandidateSearch(api, cacheKey);
   return search.filters.isPending ? (
     <ActivityIndicator color={colors.primary} />
@@ -27,7 +27,7 @@ export function CandidateSearchPanel({ api, cacheKey, renderActions, onOpenProfi
         {search.tab === 'Search' ? (
           <>
             <SearchFilterForm search={search} />
-            <SearchResultList search={search} renderActions={renderActions} />
+            <SearchResultList search={search} renderActions={renderActions} resultLayout={resultLayout} />
             <SaveSearchForm onSave={search.save} />
           </>
         ) : search.tab === 'Saved' ? (

@@ -1,8 +1,9 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { StatusBar } from 'expo-status-bar';
 import { configureApiBaseUrl } from '@matrimony/api-client';
+import { colorMode } from '@matrimony/config';
 import { heritageSkin } from '@matrimony/skin-heritage';
-import { configurePortalSession, SkinProvider, usePremiumFonts } from '@matrimony/ui';
+import { configurePortalSession, SkinProvider, usePremiumFonts, useSystemColorModeReload } from '@matrimony/ui';
 import { PortalShell } from '../components/PortalShell';
 import { apiBaseUrl } from '../constants/apiBaseUrl';
 import { queryClient } from '../constants/queryClient';
@@ -12,6 +13,7 @@ configurePortalSession();
 
 export default function RootLayout() {
   const areFontsReady = usePremiumFonts();
+  useSystemColorModeReload();
 
   if (!areFontsReady) {
     return null;
@@ -20,7 +22,7 @@ export default function RootLayout() {
   return (
     <SkinProvider skin={heritageSkin}>
       <QueryClientProvider client={queryClient}>
-        <StatusBar style="dark" />
+        <StatusBar style={colorMode === 'dark' ? 'light' : 'dark'} />
         <PortalShell />
       </QueryClientProvider>
     </SkinProvider>

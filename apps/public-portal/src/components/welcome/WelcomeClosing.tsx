@@ -17,5 +17,5 @@ export function WelcomeClosing({ actionLabel, onPress }: WelcomeClosingProps) {
 
 const styles = StyleSheet.create({
   band: { alignItems: 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.gold },
-  quote: { ...typography.headline, color: colors.onPrimary, textAlign: 'center', fontStyle: 'italic', maxWidth: 640 },
+  quote: { ...typography.headline, color: colors.onHero, textAlign: 'center', maxWidth: 640 },
 });

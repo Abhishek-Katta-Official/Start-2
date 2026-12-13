@@ -1,0 +1,1 @@
+export type ColorModePreference = 'system' | 'light' | 'dark';
