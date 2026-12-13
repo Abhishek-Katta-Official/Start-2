@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popup Loader Demo</title>
+<style>
+  @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: true; }
+  @property --c1 { syntax: '<color>'; initial-value: #c9a0dc; inherits: true; }
+  @property --c2 { syntax: '<color>'; initial-value: #e0a91b; inherits: true; }
+
+  :root {
+    --bg: #17181d;
+    --surface: #22232b;
+    --text: #e6e6e6;
+    --muted: #9a9caa;
+    --radius: 16px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* ---------- page chrome ---------- */
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;
+    padding: 16px 24px; border-bottom: 1px solid #2c2d36;
+  }
+  .toolbar h1 { font-size: 15px; font-weight: 600; margin: 0 12px 0 0; }
+  .toolbar label { display: flex; gap: 8px; align-items: center; color: var(--muted); }
+  .toolbar output { color: var(--text); min-width: 3.5em; font-variant-numeric: tabular-nums; }
+  button {
+    font: inherit; color: var(--text); background: #2c2d36; border: 1px solid #3a3b46;
+    border-radius: 8px; padding: 6px 14px; cursor: pointer;
+  }
+  button:hover { background: #353642; }
+  button.primary { background: #3b4bd8; border-color: #4a5ae6; }
+  button.primary:hover { background: #4757e6; }
+
+  .stage { display: grid; place-items: center; padding: 48px 24px; }
+
+  /* ---------- popup ---------- */
+  .popup {
+    position: relative; width: min(820px, 100%); height: 420px;
+    border-radius: var(--radius); background: var(--surface); overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    animation: popup-in 200ms var(--ease-out) both;
+  }
+  .popup.closing { animation: popup-out 150ms ease both; }
+  @keyframes popup-in  { from { opacity: 0; transform: scale(.98); } }
+  @keyframes popup-out { to   { opacity: 0; transform: scale(.98); } }
+
+  /* ---------- loader ---------- */
+  .loader {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    border-radius: inherit; pointer-events: none;
+    animation: palette 12s linear infinite, spin 3s linear infinite;
+    transition: opacity 250ms ease;
+  }
+  /* outer layer blurs, inner layer is a sharp edge ring (blur must wrap the mask) */
+  .glow { position: absolute; inset: 0; border-radius: inherit; filter: blur(22px); opacity: 1; }
+  /* second, sharper layer gives the bright line right on the edge */
+  .glow.edge { filter: blur(3px); opacity: .9; }
+  .glow.edge::before { padding: 2px; }
+  .glow::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 22px;
+    background: conic-gradient(from var(--angle) at 50% 50%,
+      transparent 0deg,
+      color-mix(in srgb, var(--c1) 60%, transparent) 40deg,
+      var(--c1) 80deg,
+      var(--c2) 125deg,
+      transparent 175deg,
+      transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  @keyframes spin { to { --angle: 360deg; } }
+  @keyframes palette {
+    0%, 100% { --c1: #c9a0dc; --c2: #e0a91b; }
+    25%      { --c1: #e0a91b; --c2: #e48fb8; }
+    50%      { --c1: #e5484d; --c2: #e07a9a; }
+    75%      { --c1: #8a6fd1; --c2: #5b6ee1; }
+  }
+
+  .status { position: relative; display: grid; transition: opacity 150ms ease; }
+  .status span {
+    grid-area: 1 / 1; text-align: center; white-space: nowrap;
+    transition: opacity 200ms ease;
+  }
+  .status span.out { opacity: 0; }
+
+  .error { display: none; gap: 12px; justify-items: center; pointer-events: auto; position: relative; }
+  .loader.failed .glow, .loader.failed .glow.edge { opacity: 0; transition: opacity 250ms ease; }
+  .loader.failed .status { display: none; }
+  .loader.failed .error { display: grid; }
+
+  .popup.done .loader { opacity: 0; }
+  .popup.done .status { opacity: 0; }
+
+  /* ---------- content ---------- */
+  .content {
+    position: absolute; inset: 0; padding: 20px 24px; display: flex; flex-direction: column; gap: 20px;
+    opacity: 0; visibility: hidden; transition: opacity 300ms ease 100ms, visibility 0s 400ms;
+  }
+  .popup.done .content { opacity: 1; visibility: visible; transition: opacity 300ms ease 100ms, visibility 0s; }
+  .chips { display: flex; gap: 8px; align-items: center; }
+  .chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #2c2d36; color: #cfd0d8; }
+  .chips button { margin-left: auto; font-size: 12px; padding: 4px 10px; }
+  .preview { flex: 1; display: grid; place-items: center; }
+  .denim {
+    position: relative; color: #e8eefc; font-weight: 600; border: none; border-radius: 4px;
+    padding: 14px 30px;
+    background-image: repeating-linear-gradient(135deg, #2c496b 0px 2px, #1e324a 2px 4px);
+    background-size: 6px 6px; transition: background-size 220ms var(--ease-out), transform 220ms ease;
+  }
+  .denim::after {
+    content: ""; position: absolute; right: -8px; top: 10px; bottom: 10px; width: 5px;
+    background: #d8452f; border-radius: 1px; transition: transform 220ms ease;
+  }
+  .denim:hover { background-size: 9px 9px; }
+  .denim:hover::after { transform: translateX(4px); }
+  pre {
+    margin: 0; padding: 14px 16px; border: 1px solid #33343e; border-radius: 10px;
+    background: #1d1e25; color: #c7c9d3; font: 12px/1.7 ui-monospace, Consolas, monospace; overflow: auto;
+  }
+  pre .k { color: #e0a91b; } pre .c { color: #7d8092; }
+
+  /* ---------- reduced motion (real or simulated) ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .popup, .loader { animation: none !important; }
+    .status span, .content { transition: none !important; }
+  }
+  body.reduced .popup, body.reduced .loader { animation: none !important; }
+  body.reduced .status span, body.reduced .content { transition: none !important; }
+  body.reduced .loader { --angle: 30deg; }
+
+  .legend { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>Popup loader demo</h1>
+    <button class="primary" id="open">Open popup</button>
+    <label>Load time <input type="range" id="load" min="0" max="12000" step="100" value="5200"><output id="loadOut"></output></label>
+    <label><input type="checkbox" id="fail"> Fail loading</label>
+    <label><input type="checkbox" id="reduced"> Reduced motion</label>
+  </div>
+
+  <div class="stage">
+    <div id="host" style="width:min(820px,100%)"></div>
+    <div class="legend" id="log">Click “Open popup”.</div>
+  </div>
+
+<template id="popupTpl">
+  <div class="popup">
+    <div class="loader" role="status" aria-live="polite" aria-busy="true">
+      <div class="glow"></div><div class="glow edge"></div>
+      <div class="status"><span></span><span class="out" aria-hidden="true"></span></div>
+      <div class="error">
+        <span>Couldn’t load this popup.</span>
+        <button class="retry">Retry</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="chips">
+        <span class="chip">:rest state</span>
+        <span class="chip">borderless · 6px pitch</span>
+        <button>Copy CSS</button>
+      </div>
+      <div class="preview"><button class="denim">Shop Denim →</button></div>
+<pre><span class="k">background-image</span>: repeating-linear-gradient(135deg, #2c496b 0px 2px, #1e324a 2px 4px);
+<span class="k">border</span>: none;
+<span class="k">transition</span>: background-size 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms ease;
+<span class="c">/* :hover -> weave expands smoothly &amp; selvedge tab glides outward */</span></pre>
+    </div>
+  </div>
+</template>
+
+<script>
+/**
+ * PopupLoader: shared behaviour for every async popup.
+ * options: messages[], messageInterval, minVisible, skipBelow, timeoutWarn, timeoutFail
+ */
+function createPopupLoader(host, load, opts = {}) {
+  const o = Object.assign({
+    messages: ['Formatting the display', 'Building your visual', 'Coding the visual'],
+    messageInterval: 3000, minMessage: 1500, minVisible: 600, skipBelow: 300,
+    timeoutWarn: 15000, timeoutFail: 30000,
+  }, opts);
+
+  host.replaceChildren(document.getElementById('popupTpl').content.cloneNode(true));
+  const popup = host.querySelector('.popup');
+  const loader = popup.querySelector('.loader');
+  const [a, b] = popup.querySelectorAll('.status span');
+  const timers = new Set();
+  const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; };
+  const clearAll = () => { timers.forEach(clearTimeout); timers.clear(); };
+
+  let front = a, back = b, msgIndex = 0, lastSwap = 0, shownAt = 0, finished = false;
+
+  function setText(text, instant) {
+    if (instant || !lastSwap) { front.textContent = text; lastSwap = performance.now(); return; }
+    back.textContent = text;
+    back.classList.remove('out'); back.removeAttribute('aria-hidden');
+    front.classList.add('out'); front.setAttribute('aria-hidden', 'true');
+    [front, back] = [back, front];
+    lastSwap = performance.now();
+  }
+  function nextMessage() {
+    if (finished) return;
+    if (msgIndex < o.messages.length - 1) { msgIndex++; setText(o.messages[msgIndex]); }
+    later(nextMessage, o.messageInterval);
+  }
+
+  function reveal() {
+    finished = true; clearAll();
+    // let the current text cross-fade settle and respect minimum readable / visible times
+    const sinceSwap = performance.now() - lastSwap;
+    const sinceShown = performance.now() - shownAt;
+    const wait = Math.max(0, 200 - sinceSwap, o.minVisible - sinceShown);
+    later(() => {
+      popup.classList.add('done');
+      loader.setAttribute('aria-busy', 'false');
+      log(`Revealed content at ${((performance.now() - t0) / 1000).toFixed(2)}s`);
+    }, wait);
+  }
+  function fail() {
+    finished = true; clearAll();
+    loader.classList.add('failed');
+    loader.setAttribute('aria-busy', 'false');
+    log('Load failed → error state');
+  }
+
+  const t0 = performance.now();
+  let settled = false;
+
+  // skip loader entirely for fast loads
+  popup.style.visibility = 'hidden';
+  const showLoader = later(() => {
+    popup.style.visibility = '';
+    popup.style.animation = 'none'; popup.offsetWidth; popup.style.animation = '';
+    shownAt = performance.now();
+    setText(o.messages[0], true);
+    // the first step in the video is short; later steps use the full interval
+    later(nextMessage, Math.max(o.minMessage, 450));
+    later(() => !finished && setText('Still working…'), o.timeoutWarn);
+    later(() => !finished && fail(), o.timeoutFail);
+  }, o.skipBelow);
+
+  load().then(() => {
+    settled = true;
+    if (!shownAt) {             // finished before skipBelow → no loader at all
+      clearTimeout(showLoader); timers.delete(showLoader);
+      finished = true;
+      popup.style.visibility = '';
+      popup.classList.add('done');
+      popup.querySelector('.content').style.transition = 'none';
+      loader.setAttribute('aria-busy', 'false');
+      log(`Fast load (${Math.round(performance.now() - t0)}ms) → loader skipped`);
+      return;
+    }
+    if (!finished) reveal();
+  }, () => {
+    settled = true;
+    popup.style.visibility = '';
+    if (!shownAt) { clearTimeout(showLoader); timers.delete(showLoader); shownAt = performance.now(); }
+    if (!finished) fail();
+  });
+
+  popup.querySelector('.retry').addEventListener('click', () => open());
+  return { destroy: clearAll };
+}
+
+/* ---------- demo wiring ---------- */
+const $ = id => document.getElementById(id);
+const host = $('host');
+const log = msg => { $('log').textContent = msg; };
+const loadOut = () => { $('loadOut').textContent = ($('load').value / 1000).toFixed(1) + 's'; };
+$('load').addEventListener('input', loadOut); loadOut();
+$('reduced').addEventListener('change', e => document.body.classList.toggle('reduced', e.target.checked));
+
+let current;
+function open() {
+  current?.destroy();
+  const ms = +$('load').value, shouldFail = $('fail').checked;
+  log(`Loading… (simulated ${(ms / 1000).toFixed(1)}s)`);
+  current = createPopupLoader(host, () => new Promise((res, rej) => setTimeout(shouldFail ? rej : res, ms)));
+}
+$('open').addEventListener('click', open);
+open();
+</script>
+</body>
+</html>
