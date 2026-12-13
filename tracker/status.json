@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-13T05:32:32.495Z",
+  "updatedOn": "2026-12-13T05:38:54.405Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -224,12 +224,12 @@
       "name": "fix: profile-brick",
       "role": "Inbox queries, duplicate request race",
       "step": 7,
-      "status": "running",
+      "status": "done",
       "branch": null,
       "stories": [],
       "startedOn": "2026-12-13T05:25:43.261Z",
-      "finishedOn": null,
-      "notes": "Review items 7 and 8",
+      "finishedOn": "2026-12-13T05:38:54.405Z",
+      "notes": "Review items: inbox ~400 -> ~7 queries; duplicate race returns the open request",
       "model": "opus",
       "effort": "high",
       "modelNote": "Chosen by the router"
