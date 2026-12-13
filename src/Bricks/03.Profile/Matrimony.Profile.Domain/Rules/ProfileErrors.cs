@@ -15,6 +15,12 @@ public static class ProfileErrors
 
     public static BusinessRuleException AlreadyExists() => new("profile.already_exists", "This member already has a profile. Update it instead of creating another.");
 
+    public const string ConflictCode = "profile.conflict";
+
+    public static BusinessRuleException Conflict() => new(ConflictCode, "This change conflicts with another record. Reload and try again.");
+
+    public static bool IsConflict(BusinessRuleException exception) => exception.Code == ConflictCode;
+
     public static BusinessRuleException ConcurrentChange() => new("profile.concurrent_change", "Someone else changed this profile. Reload it and try again.");
 
     public static BusinessRuleException Forbidden() => new("profile.forbidden", "You are not allowed to do this for this profile.");
