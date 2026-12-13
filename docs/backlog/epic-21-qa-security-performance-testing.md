@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-109](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-109) | Testing | - | 4 | 0 | 0% |
+| [SCRUM-109](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-109) | Testing | - | 5 | 0 | 0% |
 
 ## Purpose
 
@@ -22,7 +22,7 @@ Test strategy and execution: unit, integration, API, UI, E2E, regression, securi
 
 No stories in Jira before this backlog.
 
-## To do: missing work (4)
+## To do: missing work (5)
 
 ### [ ] BL-21-01 Write the test strategy and regression suite
 
@@ -86,6 +86,92 @@ As the data protection officer, I want the platform checked against the DPDP Act
 - Consent records
 - Data access and erasure (BL-11-02)
 - Privacy notice
+
+### [ ] BL-21-05 Playwright checks of structures, action budgets and motion per experience
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** qa | **Cycle:** EXP-1
+
+As the product owner, I want automated checks that every Public Portal page respects its must-show, primary action, action budget and overflow in each experience and device, and that motion follows the rules, so that the three structures never drift from the UX standards.
+
+**Acceptance criteria**
+
+- **Given** the e2e suite runs with the experience forced to Royal, Premium and Classic (preview token) at 1440, 834 and 390 px **when** it visits all 29 public routes **then** each page shows exactly one primary-styled button, visible options within the budget of that experience and device, and its overflow items inside the overflow container.
+- **Given** a page breaks a budget **when** the suite runs **then** it fails naming the page, experience, device, count and budget.
+- **Given** reducedMotion "reduce" **when** the suite opens menus, sheets and pages **then** no transform animation runs and no welcome video downloads.
+- **Given** the suite finishes **when** findings exist **then** they are written to docs/qa/findings-<date>.md.
+
+**Tasks**
+
+- [ ] data-testid conventions: primary-action, visible-option, overflow-trigger, overflow-item in the templates (BL-19-07)
+- [ ] Playwright project per experience and viewport
+- [ ] Budget, must-show and overflow assertions driven by uxStandards.json
+- [ ] Motion assertions (transform and opacity only, durations within tokens, reduced motion)
+
+**1. UX**
+
+- Checks every public page entry in design/ux/uxStandards.json against rules UX-01, UX-02, UX-03, UX-04, UX-06, UX-09 and UX-13 per experience and device.
+
+**2. UI**
+
+- Templates expose data-testid hooks (no visual change).
+
+**3. Frontend**
+
+- tests/e2e or demo/ Playwright config: projects royal, premium, classic x laptop, tablet, phone.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- CI job runs the matrix nightly and on pull requests touching packages/ui or apps/public-portal.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- CI runner time about 15 minutes for the matrix; shard by experience.
+
+**Business rules**
+
+- `qa.experience_matrix`: 29 routes x 3 experiences x 3 devices; guests for guest pages, a seeded member for signed-in pages.
+- `qa.budget_source`: Budgets and page entries are read from design/ux/uxStandards.json, never copied.
+
+**Permissions and scope**
+
+- Uses the seeded member and staff accounts; preview tokens from a staff session.
+
+**Privacy and safety**
+
+- Seeded demo data only.
+
+**Migrations**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- This story is the e2e suite.
+
+**Design**
+
+- docs/specs/experiences.md sections 2, 6 and 8
+- docs/gaps/experiences.md EXP-G13
 
 ## Done in this backlog (0)
 

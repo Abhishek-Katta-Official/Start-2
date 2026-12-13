@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-96](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-96) | Design | apps/public-portal, apps/data-entry-portal, apps/metadata-portal | 7 | 4 | 57% |
+| [SCRUM-96](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-96) | Design | apps/public-portal, apps/data-entry-portal, apps/metadata-portal | 8 | 4 | 50% |
 
 ## Purpose
 
@@ -25,7 +25,7 @@ Design the complete user experience for the Public, Data Entry and Metadata port
 
 No stories in Jira before this backlog.
 
-## To do: missing work (3)
+## To do: missing work (4)
 
 ### [ ] BL-07-03 Design screens for phases 4 to 6
 
@@ -76,6 +76,95 @@ As a member on Android or iOS, I want native navigation, gestures and keyboard h
 - Bottom tabs on native
 - Keyboard avoiding
 - Safe areas and status bar
+
+### [ ] BL-07-08 Figma designs of the three structures for every Public Portal template
+
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** design | **Cycle:** EXP-1
+
+As a designer and frontend engineer, I want Figma frames of Royal, Premium and Classic for every page template on laptop, tablet and phone, plus shell states and a motion spec, so that implementation follows one agreed structure.
+
+**Acceptance criteria**
+
+- **Given** the Figma plugin runs **when** it draws 03 Screens / Public Portal **then** there is one frame per experience x template x device (3 x 9 x 3 = 81) named "<Experience> / <Template> / <Device>".
+- **Given** each template frame **when** a reviewer counts the visible options **then** they match the per-page table in docs/specs/experiences.md section 6 for the example page shown.
+- **Given** each experience **when** the shell section is opened **then** it shows Royal sidebar Open, Collapsed and Closed; Premium top bar with Menu on laptop and sheet on phone; Classic masthead with More on laptop and sheet on phone.
+- **Given** each experience **when** the motion frame is opened **then** it lists the motion catalogue with durations and easings from section 8.
+- **Given** the Metadata and Data Entry sections **when** they are opened **then** they include Portal UI and experience and Account and experience frames with the switch and preview.
+
+**Tasks**
+
+- [ ] Extend design/figma-plugin/src/experiences.js with the nine templates per device
+- [ ] Shell state, state (empty, loading, error) and motion spec frames per experience
+- [ ] Components for the variants in section 10 in 02 Components
+- [ ] List every frame in design/tokens/screens.json
+- [ ] npm run design:build, run the plugin, npm run design:pull (no --force)
+
+**1. UX**
+
+- Each frame shows its example page entry from design/ux/uxStandards.json (Landing "/", Auth "/sign-in", Hub "/onboarding", List "/matches", Detail "/profile-view/[profileId]", Workspace "/profile", Wizard "/profile-wizard", Conversation "/chat/[conversationId]", Commerce "/plans") with must-show above the fold, one primary, visible within budget and overflow open in a companion frame. Rules UX-01 to UX-07, UX-09, UX-10, UX-13.
+
+**2. UI**
+
+- design/tokens/screens.json entries for the 81 template frames, 9 shell frames, 9 state frames, 3 motion frames, plus the two staff switch frames; 02 Components: ExperienceShell parts, TopBar, Masthead, TabRow, FloatingMenuButton, StickyActionBar, card and button variants, BiodataRows, WelcomeVideo poster.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `design.free_plan_pages`: Stay within 01 Foundations, 02 Components, 03 Screens (free plan); one section per portal.
+- `design.tokens_only`: Frames use tokens.json values only.
+
+**Permissions and scope**
+
+- Not applicable.
+
+**Privacy and safety**
+
+- Sample people and stock photos only.
+
+**Migrations**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- npm run design:pull exports the frames; e2e screenshots in BL-21-05 are compared by eye with them.
+
+**Design**
+
+- docs/specs/experiences.md section 12
+- docs/gaps/experiences.md EXP-G12
+- design/figma-plugin/src/experiences.js
 
 ## Done in this backlog (4)
 

@@ -154,3 +154,17 @@ validation/publication; ADM-07 flags; ADM-08 reference data; ADM-09
 support access; ADM-10 platform UI; ADM-11 tenant UI; ADM-12 branch UI;
 ADM-13 audit; ADM-14 health/jobs; ADM-15 security tests.
 ```
+
+## Project addition: portal experiences (BL-18-15 to BL-18-17)
+
+The Admin brick owns which Public Portal structure (Royal, Premium or Classic) members see. Full specification: [experiences.md](experiences.md) section 7.
+
+- `admin.experience_values`: the experience is one of `royal`, `premium`, `classic`; anything else is refused with `admin.experience_unknown` (400).
+- `admin.experience_platform_default`: the platform default is the `experience` property of the published `portal-ui/public` document; it follows the existing draft, publish and discard flow and version history.
+- `admin.experience_scope`: tenant and branch overrides are `PortalExperienceOverride` rows; staff change them only inside their own scope (`IStaffScopeReader`), otherwise `admin.experience_forbidden` (403).
+- `admin.experience_branch_requires_allow`: a branch override exists only when its tenant allows branch overrides, otherwise `admin.experience_branch_override_disabled` (409).
+- `admin.experience_resolution`: preview token, then branch, then tenant, then platform default, then `royal`; the member's placement is read on the server through `IMemberPlacementReader`, never taken from the request.
+- `admin.experience_concurrency`: updates carry `expectedVersion`; a stale version returns `admin.experience_conflict` (409).
+- `admin.experience_preview_token`: preview tokens are time-limited (30 minutes) data-protection tokens carrying only portal and experience; expired or tampered tokens are ignored (the resolution falls through) and the preview-token endpoint never returns member data.
+- `admin.experience_audit`: every change writes an `AuditEntry` with actor, level, tenant, branch, old and new value.
+- No per-member experience.

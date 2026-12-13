@@ -12,10 +12,11 @@ Generated from `design/ux/uxStandards.json` (version 1.0.0) by `npm run ux:stand
 - **UX-06 Must-show content first.** The must-show items of a page are visible without scrolling on laptop and tablet, and in the first screen and a half on mobile.
 - **UX-07 Every state designed.** Each page designs loading (skeleton or spinner within 300 ms), empty (what it means and the next step), error (plain words and Try again) and success (what changed).
 - **UX-08 Audience-aware.** Pages a guest cannot use are not linked for guests; a guest who opens one sees sign-in on the page, not an error.
-- **UX-09 Smooth motion.** Page changes fade and rise (220 ms), sheets and drawers slide (240 ms), dropdowns scale in (160 ms); reduced-motion users get plain fades.
+- **UX-09 Smooth motion everywhere.** Every portal (Public, Data Entry, Metadata) on web, Android and iOS uses the shared motion tokens: page changes fade and rise (220 ms), sidebars, drawers and sheets slide (260 ms), dropdowns and menus scale in (160 ms), tab indicators slide, list items appear, leave and reorder smoothly, skeletons fade into content. Animate transform and opacity only, at 60 fps, on the UI thread, never longer than 360 ms (welcome video cross-fade excepted) and never on data reloads. Reduced-motion and the OS remove-animations settings get plain fades of at most 120 ms or none.
 - **UX-10 Accessible.** Touch targets are at least 44 px, every control has an accessible label, contrast meets WCAG AA, and focus order follows reading order.
 - **UX-11 Privacy first.** Photos, contact details and income appear only when the owner's privacy settings and the connection allow it; otherwise show why and how to ask.
 - **UX-12 Plain copy.** Headings say what the page is for; buttons start with a verb; errors say what to do next. No internal codes on screen.
+- **UX-13 One page, three structures.** Every Public Portal page uses one page template (Landing, Auth, Hub, List, Detail, Workspace, Wizard, Conversation, Commerce) and renders the same content in the Royal, Premium and Classic structures; the template, not the page, places must-show content, the primary action and overflow for the experience and device. Staff choose the experience; members never see a switch.
 
 ## Experiences and action budgets
 

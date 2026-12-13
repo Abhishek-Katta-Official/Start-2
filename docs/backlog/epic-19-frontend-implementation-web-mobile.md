@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-107](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-107) | Build | apps/public-portal, apps/data-entry-portal, apps/metadata-portal, packages/ui, packages/api-client | 6 | 2 | 33% |
+| [SCRUM-107](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-107) | Build | apps/public-portal, apps/data-entry-portal, apps/metadata-portal, packages/ui, packages/api-client | 15 | 2 | 13% |
 
 ## Purpose
 
@@ -24,7 +24,7 @@ Implement the Public, Data Entry and Metadata portals (Expo: web, Android, iOS) 
 |--------|-----|------|---------|
 | [x] Done | [SCRUM-120](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-120) | Story | JP1-01 - Browse Discover as a guest |
 
-## To do: missing work (4)
+## To do: missing work (13)
 
 ### [ ] BL-19-02 Ship native Android and iOS builds
 
@@ -87,6 +87,877 @@ As a platform admin, I want Overview, Master Data, Portals and Tenants to show r
 **Tasks**
 
 - Depends on BL-18-01, BL-18-03, BL-18-04, BL-10-02
+
+### [ ] BL-19-06 ExperienceShell with the Royal, Premium and Classic shells
+
+**Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** frontend | **Cycle:** EXP-1
+
+As a member, I want the portal's navigation to follow the structure my bureau chose (sidebar, glass top bar or editorial masthead) on laptop, tablet and phone, so that the portal feels designed for me and stays easy to use on every device.
+
+**Acceptance criteria**
+
+- **Given** the experience is Royal on a laptop **when** I press Close sidebar **then** the sidebar slides to 0 px and a floating Open menu button appears; Collapsed shows the 76 px seal rail with tooltips; the state is remembered on this device.
+- **Given** the experience is Premium on a laptop **when** I sign in **then** the glass top bar shows at most five links (Discover, Matches, Search, Interests, Chat), the rest in the Menu dropdown, and no sidebar.
+- **Given** the experience is Premium on a phone **when** I open the Menu **then** a full-screen sheet shows every navigation group; there is no bottom tab bar.
+- **Given** the experience is Classic on a laptop **when** I look at the masthead **then** I see at most seven tabs plus More, with a sliding underline on the active tab.
+- **Given** any experience **when** the platform admin hides the Chat tab **then** Chat disappears from the sidebar, top bar, Menu, tab row and More (applyPortalUi still applies).
+- **Given** any experience **when** the experience changes while I am on /matches with scrolled results **then** the shell cross-fades, the route and scroll position stay and the matches are not refetched.
+
+**Tasks**
+
+- [ ] ExperienceShell (layout) with ExperienceProvider and useExperience; resolved value from BL-19-12 or the stored value
+- [ ] Royal: SidebarNavigation closed state and FloatingMenuButton; seal rail for collapsed
+- [ ] Premium: TopBar, TopBarMenu (dropdown on laptop and tablet, sheet on phone), account popup
+- [ ] Classic: Masthead, TabRow with sliding indicator, More dropdown and phone sheet
+- [ ] NavigationItem.priority and the five/seven selection helper; Public Portal navigationItems priorities
+- [ ] PortalShell in the Public Portal uses ExperienceShell; Data Entry and Metadata keep NavigationShell
+
+**1. UX**
+
+- Applies to every Public Portal page entry in design/ux/uxStandards.json; navigation is outside the page action budget (UX-02). Rules UX-02, UX-03, UX-08, UX-09, UX-10, UX-13.
+- Shell per device and experience exactly as docs/specs/experiences.md section 3 (navigation, header, account, More menu, safe areas). Guests on Welcome and Auth pages start with the Royal sidebar Closed.
+- Accessibility: Skip to content link first; navigation landmark; seals and icon-only items labelled with tooltips; floating button "Open menu"; Escape closes drawers and menus and returns focus to the trigger; 44 px targets.
+- States: while the experience resolves, render the stored experience (or Royal) immediately; never a blank shell.
+
+**2. UI**
+
+- @matrimony/ui layout: ExperienceShell, StickyActionBar; navigation: TopBar, TopBarMenu, Masthead, TabRow, FloatingMenuButton, SidebarNavigation (closed state), MobileTabBar and NavigationDrawer (Royal only). Props types in types/. Tokens: experiences overrides from tokens.json plus new experienceLayout tokens (sidebar 260/76/0, top bar 64/56, masthead 88/64/56).
+- Figma: shell state frames per experience (BL-07-08).
+
+**3. Frontend**
+
+- apps/public-portal/src/components/PortalShell.tsx renders ExperienceShell; constants/navigationItems.ts gains priority per item; hook useSidebarState gains closed and persistence.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- Behind no flag: with royal resolved the structure equals today plus the closed state.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `ui.experience_shell_stable_content`: The page content is mounted once in a stable slot; switching shells never remounts it.
+- `ui.experience_navigation_budget`: Royal at most 15 links under 5 headings; Premium at most 5 top-bar links plus Menu; Classic at most 7 tabs plus More (uxStandards experiences).
+- `ui.experience_navigation_priority`: Navigation items carry a priority; the top bar and tab row take the first items by priority after audience and hidden-tab filtering.
+- `ui.sidebar_state_local`: Royal sidebar state (open, collapsed, closed) is stored per device in local storage, never on the server.
+
+**Permissions and scope**
+
+- No new permissions; navigation audience rules unchanged (everyone, guest, signedIn, staff, platformAdmin).
+
+**Privacy and safety**
+
+- The account entry shows the signed-in user's display name and avatar only.
+
+**API error codes**
+
+- No API errors; the shell falls back to royal when the experience cannot be read.
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- selectTopBarItems and selectTabRowItems: budgets, audience, hidden tabs, priority order.
+- useSidebarState: open -> collapsed -> closed -> open, persistence.
+
+**Playwright end-to-end tests**
+
+- Per experience and device (laptop 1440, tablet 834, phone 390): navigation link counts within budget; Royal closed state reachable and reopenable; Premium phone has no bottom tabs; Classic More holds the rest.
+
+**Design**
+
+- docs/specs/experiences.md sections 3 and 4
+- docs/gaps/experiences.md EXP-G04
+- design/figma-plugin/src/experiences.js (draft sidebar states)
+
+### [ ] BL-19-07 Page templates for every experience and device
+
+**Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** frontend | **Cycle:** EXP-1
+
+As a member, I want every page to place what matters first and one clear main action where I expect it in my experience, so that the portal is calm and consistent whatever structure my bureau chose.
+
+**Acceptance criteria**
+
+- **Given** a page uses ListTemplate in Premium on a phone with six visible options **when** it renders **then** five show and the sixth moves into the bottom-sheet overflow before the page's own overflow items.
+- **Given** any template in any experience **when** it renders **then** exactly one primary action is drawn with the Primary or Gold button in the template's primary position (UX-01).
+- **Given** a template's data is loading **when** it renders **then** each slot shows a skeleton of itself within 300 ms; an error replaces the slot with plain words and Try again while header and navigation stay usable.
+- **Given** DetailTemplate in Classic **when** it renders **then** sections are BiodataRows label/value rows in the 760 px column with no cards.
+- **Given** WorkspaceTemplate in Premium on any device **when** it renders **then** the primary action sits in a sticky bottom bar above the bottom inset.
+
+**Tasks**
+
+- [ ] Nine templates in @matrimony/ui layout: LandingTemplate, AuthTemplate, HubTemplate, ListTemplate, DetailTemplate, WorkspaceTemplate, WizardTemplate, ConversationTemplate, CommerceTemplate
+- [ ] useActionBudget(visible, overflow) helper using uxStandards budgets (exported as experienceBudgets from @matrimony/config)
+- [ ] Variants: PremiumButton gold, pill, square; FeatureCard framed, photo-led, ruled; BiodataRows; MatchCard and InterestCard variants; ProfileHero; Skeleton shapes per template
+- [ ] experienceLayout and experienceBudgets tokens in design/tokens/tokens.json, generated by npm run design:build
+
+**1. UX**
+
+- Template placement for must-show (UX-06), primary (UX-01), visible budget (UX-02), overflow (UX-03, UX-04), choices (UX-05), states (UX-07), privacy (UX-11) per docs/specs/experiences.md section 5; the per-page table in section 6 is the acceptance reference for each uxStandards.json public page entry (field template).
+- States carried from existing stories: PRF-40 and PRF-42 photo states, PRF-41 inbox empty, INT-41 disabled actions while mutating, INT-42 reply banner, PS-15 conflict copy, SRCH-36 empty suggestion.
+- Accessibility: headings in order (h1 page title in the header slot), sticky bars do not cover focused fields (scroll into view), 44 px targets.
+
+**2. UI**
+
+- @matrimony/ui layout templates and StickyActionBar; actions PremiumButton variants and OverflowMenu (popup or bottom sheet); display FeatureCard, BiodataRows, OrnamentDivider; engagement MatchCard, InterestCard variants; profiles ProfileHero, ProfileViewCard variant; feedback Skeleton, Notice. Figma components per variant in 02 Components (BL-07-08).
+
+**3. Frontend**
+
+- Exports from packages/ui/src/index.ts; templates read useExperience() and useDeviceClass(). No app routes change in this story.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `ui.template_slots`: Templates expose slots header, mustShow, primary, visible, overflow and states; pages fill slots and never position them.
+- `ui.template_budget`: Templates cut the visible list at the experience and device budget and prepend the cut items to the overflow container.
+- `ui.template_states`: Loading, empty, error and success are placed by the template (docs/specs/experiences.md section 5).
+- `ui.no_hard_coded_widths`: Column widths come from experienceLayout tokens.
+
+**Permissions and scope**
+
+- Not applicable.
+
+**Privacy and safety**
+
+- Templates render PrivacySafety-filtered data only; photo slots use ProtectedPhoto and show the hidden-photo explanation (UX-11).
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- useActionBudget: cut points for every experience and device; overflow order.
+- Template snapshot per experience and device (react-test-renderer) for slot placement.
+
+**Playwright end-to-end tests**
+
+- Verified through the pages in BL-19-08 to BL-19-10 and the matrix in BL-21-05.
+
+**Design**
+
+- docs/specs/experiences.md sections 4, 5 and 10
+- docs/gaps/experiences.md EXP-G05
+
+### [ ] BL-19-08 Adopt the templates: Landing, Auth, Hub and Commerce pages
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** frontend | **Cycle:** EXP-1
+
+As a guest or member, I want sign-in, registration, path choice, onboarding, bureau, memberships, plans, checkout and payment status to follow my experience's structure, so that the first steps feel consistent.
+
+**Acceptance criteria**
+
+- **Given** each of /sign-in, /register, /forgot-password, /invitation, /path, /onboarding, /bureau, /memberships, /plans, /checkout, /payments/return **when** it is opened in each experience on laptop, tablet and phone **then** its must-show items are above the fold, one primary action sits in the template position and its visible options stay within the budget (per-page table in docs/specs/experiences.md section 6).
+- **Given** the plans page in Classic on a laptop **when** it loads **then** plans show as a comparison table with Choose plan per column and the recommended plan marked.
+- **Given** the payment status page polls **when** the order becomes final **then** the status changes without an enter animation and the primary "Go to my plan" appears.
+
+**Tasks**
+
+- [ ] Move the eleven screens onto AuthTemplate, HubTemplate and CommerceTemplate
+- [ ] Split large screens into components/<screen>/ per the coding rules
+
+**1. UX**
+
+- Page entries in design/ux/uxStandards.json: public "/sign-in", "/register", "/forgot-password", "/invitation" (template Auth), "/path", "/onboarding", "/bureau", "/memberships" (Hub), "/plans", "/checkout", "/payments/return" (Commerce). Rules UX-01, UX-02, UX-03, UX-06, UX-07, UX-08, UX-12, UX-13.
+- States per template (section 5); onboarding empty steps "Everything is done. We will publish your profile after review."
+
+**2. UI**
+
+- Templates from BL-19-07; no new components.
+
+**3. Frontend**
+
+- apps/public-portal/src/app: sign-in.tsx, register.tsx, forgot-password.tsx, invitation.tsx, path.tsx, onboarding.tsx, bureau.tsx, memberships/index.tsx, plans.tsx, checkout.tsx, payments/return.tsx; hooks and mappers unchanged.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `ui.template_slots`: Pages fill slots; no page positions its own actions.
+
+**Permissions and scope**
+
+- Unchanged route guards (RequireSession where used today).
+
+**Privacy and safety**
+
+- No change.
+
+**API error codes**
+
+- Existing errors only; shown in the template error slot with plain words.
+
+**Migrations**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- Budget and placement checks for these pages run in BL-21-05.
+
+**Design**
+
+- docs/specs/experiences.md sections 5.2, 5.3, 5.9 and 6
+- docs/gaps/experiences.md EXP-G06
+
+### [ ] BL-19-09 Adopt the templates: List/Feed, Detail and Conversation pages
+
+**Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** frontend | **Cycle:** EXP-1
+
+As a member, I want matches, search, interests, shortlists, chats, photo requests, payment history, a member's profile and a conversation to follow my experience's structure, so that finding and talking to matches feels natural.
+
+**Acceptance criteria**
+
+- **Given** /search in Premium on a phone **when** it loads **then** five options show and "Save search" sits in the bottom-sheet overflow with Sort, Include contacted and Clear filters.
+- **Given** /profile-view/[profileId] in Royal on a phone **when** it loads **then** Send interest and Shortlist sit in a sticky row under the photo strip (PRF-42); Block, Report, Not interested and Share with family sit in the OverflowMenu.
+- **Given** /interests in Premium **when** a received interest card shows **then** Accept and Decline are both visible (UX-04) and the rest is in More (EXP-C04).
+- **Given** /chat/[conversationId] in any experience **when** a new message arrives by polling **then** only the new message slides in; existing messages do not animate.
+- **Given** /shortlists/[shortlistId] **when** I remove an entry **then** it fades and collapses and the others slide up.
+
+**Tasks**
+
+- [ ] Move /matches, /search, /interests, /shortlists, /shortlists/[shortlistId], /chat, /photo-requests, /payments onto ListTemplate
+- [ ] Move /profile-view/[profileId] onto DetailTemplate
+- [ ] Move /chat/[conversationId] onto ConversationTemplate
+- [ ] Resolve conflicts EXP-C01, EXP-C03, EXP-C04, EXP-C05
+
+**1. UX**
+
+- Page entries in design/ux/uxStandards.json: public "/matches", "/search", "/interests", "/shortlists", "/shortlists/[shortlistId]", "/chat", "/photo-requests", "/payments" (template List), "/profile-view/[profileId]" (Detail), "/chat/[conversationId]" (Conversation). Rules UX-01 to UX-07, UX-11, UX-13.
+- States from INT-41, INT-42, PRF-40, PRF-41, PRF-42, SRCH-34, SRCH-36 placed per template (section 5.4, 5.5, 5.8).
+
+**2. UI**
+
+- MatchCard, InterestCard, ProfileHero, BiodataRows variants from BL-19-07; CandidateSearchPanel results in ListTemplate.
+
+**3. Frontend**
+
+- apps/public-portal/src/app: matches.tsx, search.tsx, interests.tsx, shortlists/index.tsx, shortlists/[shortlistId].tsx, chat/index.tsx, chat/[conversationId].tsx, photo-requests.tsx, payments/index.tsx, profile-view/[profileId].tsx.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `ui.template_slots`: Pages fill slots; no page positions its own actions.
+- `ui.card_actions`: Cards show at most two actions (UX-04); received interests keep Accept and Decline visible in every experience.
+
+**Permissions and scope**
+
+- Unchanged.
+
+**Privacy and safety**
+
+- Photo, contact and income visibility unchanged (UX-11, PRF-40, PRF-42).
+
+**API error codes**
+
+- interest.invalid_transition, interest.reply_pending, profile.photo_request_* shown in the template slots with existing copy.
+
+**Migrations**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- Budget and placement checks in BL-21-05; existing interest, shortlist and chat e2e flows still pass in each experience.
+
+**Design**
+
+- docs/specs/experiences.md sections 5.4, 5.5, 5.8 and 6
+- docs/gaps/experiences.md EXP-G06, EXP-C01, EXP-C03, EXP-C04, EXP-C05
+
+### [ ] BL-19-10 Adopt the templates: Workspace/Form and Wizard pages
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** frontend | **Cycle:** EXP-1
+
+As a member or family manager, I want my profile, preferences, privacy, account, family-member forms and the profile wizard to follow my experience's structure, so that long forms stay calm and the save button is always where I expect it.
+
+**Acceptance criteria**
+
+- **Given** /profile in Classic on a phone **when** it loads **then** five options show and "Preview as others see it" moves to the More dropdown.
+- **Given** /privacy in Classic on a laptop **when** it loads **then** each choice has its explanation as a muted line under it instead of a side panel (EXP-C02).
+- **Given** /profile-wizard in Premium **when** I press Save and continue **then** the next step slides in from the right; Back slides from the left; reduced motion shows a plain fade.
+- **Given** any Workspace page has unsaved changes **when** the experience switches at runtime **then** the switch waits until I leave the page.
+
+**Tasks**
+
+- [ ] Move /profile, /preferences, /privacy, /account, /memberships/new, /memberships/[memberId] onto WorkspaceTemplate
+- [ ] Move /profile-wizard onto WizardTemplate
+- [ ] Expose form dirtiness to ExperienceProvider (useFormState isDirty)
+- [ ] Resolve conflict EXP-C02
+
+**1. UX**
+
+- Page entries in design/ux/uxStandards.json: public "/profile", "/preferences", "/privacy", "/account", "/memberships/new", "/memberships/[memberId]" (template Workspace), "/profile-wizard" (Wizard). Rules UX-01, UX-02, UX-03, UX-05, UX-06, UX-07, UX-09, UX-13.
+- States from PS-15 (skeleton per tab, empty blocked and consents, conflict copy, success toast) and PRF stories; unsaved changes warn on leave.
+
+**2. UI**
+
+- WorkspaceTemplate, WizardTemplate, StickyActionBar, BiodataRows; ProfileManagementPanel, PreferenceManagementPanel and MemberWorkspace render inside the template slots.
+
+**3. Frontend**
+
+- apps/public-portal/src/app: profile.tsx, preferences.tsx, privacy.tsx, account.tsx, memberships/new.tsx, memberships/[memberId].tsx, profile-wizard.tsx.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `ui.template_slots`: Pages fill slots; no page positions its own actions.
+- `ui.experience_switch_waits_for_unsaved`: A runtime switch is deferred while a form is dirty.
+
+**Permissions and scope**
+
+- Unchanged (member, delegate and staff rules of each brick).
+
+**Privacy and safety**
+
+- No change.
+
+**API error codes**
+
+- profile.concurrent_change, preferences.concurrent_change, privacy_safety.conflict shown with the template conflict copy.
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- useFormState isDirty reported to ExperienceProvider.
+
+**Playwright end-to-end tests**
+
+- Budget checks in BL-21-05; wizard step transitions respect reduced motion.
+
+**Design**
+
+- docs/specs/experiences.md sections 5.6, 5.7 and 6
+- docs/gaps/experiences.md EXP-G06, EXP-C02
+
+### [ ] BL-19-11 Shared motion system for all three portals
+
+**Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** frontend | **Cycle:** EXP-1
+
+As any user of the Public, Data Entry or Metadata portal on web, Android or iOS, I want pages, menus, sheets, tabs and lists to move smoothly and consistently, and to stay still when I ask my device to reduce motion, so that the application feels premium without making anyone uncomfortable.
+
+**Acceptance criteria**
+
+- **Given** motion tokens exist in design/tokens/tokens.json **when** npm run design:build runs **then** @matrimony/config exports motion (durations, easings, distances, scales) for every portal theme.
+- **Given** I navigate to another page **when** the new page enters **then** it fades and rises 12 px in 220 ms; going back reverses the direction.
+- **Given** I open an OverflowMenu, SelectField or the Premium Menu **when** it appears **then** it scales from 0.96 and fades in 160 ms from its anchor; closing takes 70% of the time.
+- **Given** my OS has Reduce Motion (iOS), Remove animations (Android) or prefers-reduced-motion (web) on **when** any of these animations runs **then** it becomes a fade of at most 120 ms or nothing, and the lightbox opens without a zoom transition.
+- **Given** the Matches list is refetched in the background **when** new data arrives **then** existing cards do not animate; only cards new to the screen fade in.
+- **Given** a profiling run on a mid-range Android phone **when** I open drawers, sheets and change pages **then** frames stay at 60 fps (no dropped frames above 5%) and animations run on the UI thread.
+
+**Tasks**
+
+- [ ] motion block in design/tokens/tokens.json (section 8.1) and generation into @matrimony/config by scripts in design/
+- [ ] Install react-native-reanimated with npx expo install in each app; babel and web setup
+- [ ] MotionProvider, useReducedMotion, useMotion(token) in @matrimony/ui (feedback or layout category)
+- [ ] Primitives: FadeRise (route enter and exit), SlideSheet, ScalePopover, SlidingIndicator, AnimatedList (appear, remove, reorder), PressLift, SkeletonFade, ToastMotion, StepTransition, LightboxGestures (swipe, pinch, double-tap)
+- [ ] Wire primitives into NavigationShell, SidebarNavigation, NavigationDrawer, OverflowMenu, SelectField, SegmentedTabs, Notice, StepIndicator, ProfilePhotosPanel, InterestCard lists
+- [ ] Expo Router stack and tab transitions configured per platform to the same tokens
+
+**1. UX**
+
+- Rule UX-09 (extended: motion everywhere, transform and opacity only, 60 fps, max 360 ms, no reload animation, reduced motion) and UX-10. Applies to every page entry of all three portals in design/ux/uxStandards.json (68 pages).
+- Motion catalogue: docs/specs/experiences.md section 8.2 (route enter, exit and back; sidebar open, collapse and close; drawer; top-bar Menu; tabs and segmented tabs; dropdown, OverflowMenu, modal, bottom sheet; list appear, remove, reorder; card press and hover lift; skeleton to content; toast and Notice; validation messages; wizard steps; gallery and lightbox swipe and zoom; welcome video; runtime experience switch).
+- Accessibility: animations never delay focus or block input; screen readers announce route changes; reduced motion honoured on all platforms.
+
+**2. UI**
+
+- @matrimony/config motion tokens; @matrimony/ui motion primitives listed in tasks, used by navigation, actions, inputs, feedback, display, engagement and profiles components. Figma: one motion spec frame per experience (BL-07-08).
+
+**3. Frontend**
+
+- All three apps: root _layout wraps in MotionProvider; Expo Router screen options use the motion tokens; no app-level animation code (screens use the primitives).
+- Dependency: react-native-reanimated (installed with npx expo install in apps/public-portal, apps/data-entry-portal, apps/metadata-portal).
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- Portal images: no change beyond the larger bundle; confirm the web build includes the reanimated web shim.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- Native: reanimated requires a new native build (EAS) for Android and iOS; note it in the release.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `ui.motion_tokens_only`: Durations, easings and distances come from motion tokens; no literal durations in components.
+- `ui.motion_transform_opacity`: Animate transform and opacity only; height collapse of a removed list item is the single measured exception.
+- `ui.motion_max_duration`: No animation longer than 360 ms except the welcome video cross-fade (1200 ms).
+- `ui.motion_no_reload_animation`: Refetches, polling and background updates never trigger enter animations.
+- `ui.motion_reduced`: Reduced-motion settings on every platform reduce movement to fades of at most 120 ms or none; MotionProvider exposes isReducedMotion.
+- `ui.motion_ui_thread`: Native animations use react-native-reanimated worklets; web uses CSS transitions or the Web Animations API.
+
+**Permissions and scope**
+
+- Not applicable.
+
+**Privacy and safety**
+
+- No change.
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- useMotion returns reduced values when MotionProvider forces reduced motion.
+- AnimatedList animates only keys new to the list.
+
+**Playwright end-to-end tests**
+
+- Playwright with reducedMotion: "reduce" and "no-preference": route change, OverflowMenu and drawer computed styles use only transform and opacity; durations within tokens; no animation on refetch (BL-21-05).
+
+**Design**
+
+- docs/specs/experiences.md section 8
+- design/ux/uxStandards.json rule UX-09
+- docs/gaps/experiences.md EXP-G08
+- Owner decision R-34
+
+### [ ] BL-19-12 Runtime experience switch and staff preview in the Public Portal
+
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** frontend | **Cycle:** EXP-1
+
+As a member, I want the portal to show my bureau's experience immediately on start and to change smoothly if the bureau switches it, and as staff I want to open a preview link that shows another experience only in my tab, so that switching is safe and never disruptive.
+
+**Acceptance criteria**
+
+- **Given** I opened the portal before with Premium **when** I open it again offline **then** the first paint uses Premium from local storage, then revalidates when online.
+- **Given** the bureau switches from Premium to Classic **when** my open tab refetches (60 s or on focus) **then** the shell cross-fades in 360 ms, my route and scroll stay, nothing is refetched because of the switch and a quiet notice says "The look of the portal was updated".
+- **Given** I have unsaved changes on /profile **when** the switch arrives **then** it waits until I leave the page.
+- **Given** a staff preview link with ?preview=<token> **when** it opens **then** the tab shows the previewed experience with the ribbon "Previewing Classic. Exit preview"; Exit preview returns to the resolved experience; other tabs and local storage are unchanged.
+- **Given** the experience endpoint fails **when** the portal starts **then** it uses the stored experience or Royal and keeps working.
+- **Given** I sign in or out **when** the session changes **then** the experience is resolved again for the new session.
+
+**Tasks**
+
+- [ ] useResolvedExperience (api-client hook: experienceKeys.resolved, staleTime 60 s, refetch on focus and session change)
+- [ ] Experience storage helpers (web localStorage, native AsyncStorage or SecureStore-free storage) and preview session storage
+- [ ] ExperienceProvider switch logic with deferral on dirty forms and the cross-fade
+- [ ] PreviewRibbon (feedback) and the Exit preview action
+- [ ] Public /account shows the experience in use (read-only)
+
+**1. UX**
+
+- Page entries: every public page (UX-13); public "/account" must show "Experience in use (read-only)". Rules UX-07, UX-09, UX-12, UX-13.
+- Copy: "The look of the portal was updated" (polite live region); ribbon "Previewing Classic. Exit preview"; expired "This preview link has expired".
+- Accessibility: the switch announces "Layout updated"; focus stays on the element that had it.
+
+**2. UI**
+
+- feedback PreviewRibbon; layout ExperienceShell cross-fade (motion xl).
+
+**3. Frontend**
+
+- packages/api-client: useResolvedExperience, experienceKeys.resolved; packages/ui: ExperienceProvider, useExperience; apps/public-portal/src/components/PortalShell.tsx reads the preview query parameter once and passes it to the hook.
+- Native storage: @react-native-async-storage/async-storage installed with npx expo install (value is not secret).
+
+**4. Backend**
+
+- Uses BL-18-15.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- One GET per minute per open tab, edge-cached for guests (BL-18-15).
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `ui.experience_cache`: Store only the experience value in local storage (matrimony.experience); preview lives in session storage for its tab only.
+- `ui.experience_switch_keeps_state`: Switching keeps route, scroll, form state and the React Query cache.
+- `ui.experience_switch_waits_for_unsaved`: A dirty form defers the switch to the next route change.
+- `admin.experience_resolution`: The server resolves; the portal never computes tenant or branch.
+
+**Permissions and scope**
+
+- Anonymous resolved endpoint; preview token issued to staff only (BL-18-15).
+
+**Privacy and safety**
+
+- Local storage holds the experience name only. Tokens are never stored in local storage (CLAUDE.md).
+
+**API error codes**
+
+- Endpoint failures are silent (fallback); an invalid preview token shows "This preview link has expired" in the ribbon and uses the resolved experience.
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- Switch deferral with a dirty form; preview precedence; fallback order stored -> royal.
+
+**Playwright end-to-end tests**
+
+- Change the tenant experience while a member is on /matches: no network call to matches during the switch, scroll kept.
+- Preview link in one tab, normal tab unaffected; expired token falls back.
+
+**Design**
+
+- docs/specs/experiences.md sections 7.2 to 7.5
+- docs/gaps/experiences.md EXP-G10
+
+### [ ] BL-19-13 Welcome page with a looping wedding video and sign-in
+
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** frontend | **Cycle:** EXP-1
+
+As a guest, I want a full-screen welcome with a calm destination-wedding video behind the promise, the two paths and a sign-in card, so that my first impression is premium and I can sign in without leaving the page.
+
+**Acceptance criteria**
+
+- **Given** a guest opens / on a laptop with a good connection **when** the page loads **then** the poster shows at once, one of the three clips chosen at random fades in over 1.2 s, muted, and the next clips follow in random order with cross-fades.
+- **Given** the same guest **when** they enter their phone number and press Send code on the welcome page **then** the OTP step appears in the same card (OtpSignInPanel), with the password tab available.
+- **Given** reduced motion, data saver, a 2g connection, a native app or a playback error **when** the page loads **then** only the poster shows and no video file is downloaded.
+- **Given** the tab is hidden or the video scrolls out of view **when** the page is visible again **then** the video paused while hidden and resumes.
+- **Given** the page in each experience on laptop, tablet and phone **when** it loads **then** promise, two paths, sign-in card and trust signals are above the fold (UX-06) and the visible options are within budget.
+- **Given** a signed-in member opens / **when** the page loads **then** the sign-in card is replaced by "Continue my profile".
+
+**Tasks**
+
+- [ ] Download the three Pexels clips, trim to 8-12 s loops, encode MP4 and WebM at 1080p and 720p and posters (script in design/ or scripts/, not run in CI)
+- [ ] Place hashed files under apps/public-portal/assets/welcome/ and record the licence source
+- [ ] WelcomeVideo (display) with clip rotation, cross-fade, pause control, visibility and intersection handling, poster fallback
+- [ ] LandingTemplate composition in app/index.tsx with SignInPanel inside the card; useWelcome gains the signed-in variant
+
+**1. UX**
+
+- Page entry: uxStandards.json public "/" (template Landing; must show: full-screen looping wedding video with three clips in random order, brand and one-line promise, sign-in card on the page, two paths, trust signals; primary "Sign in / Send code"; visible Send code, Email and password tab, Begin your journey, Visit a bureau, Create an account; overflow How it works, Plans, Success stories). Rules UX-01, UX-02, UX-03, UX-06, UX-07, UX-08, UX-09, UX-10, UX-12, UX-13.
+- States: loading = poster plus card at once; error = poster stays, nothing broken shown; success = OTP sent notice in the card; signed-in = Continue my profile.
+- Accessibility: video aria-hidden, pause control 44 px "Pause background video", scrim keeps AA contrast, focus starts on the phone field only after the skip link.
+
+**2. UI**
+
+- display WelcomeVideo; layout LandingTemplate; auth SignInPanel in the framed, glass or paper card variant. Figma: Landing frames per experience and device with the video poster (BL-07-08).
+
+**3. Frontend**
+
+- apps/public-portal/src/app/index.tsx and components/welcome/*; hook useWelcomeVideo (clip order, data saver, reduced motion, visibility); on web a <video> through react-native-web DOM element; native shows the poster (R-35).
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- Public portal image (nginx): serve /assets/welcome/* with Cache-Control public, max-age=31536000, immutable, correct MIME types (video/mp4, video/webm) and HTTP range requests enabled; gzip off for video.
+
+**7. Deployment**
+
+- Production build excludes clips without a licence decision (build variable EXPO_PUBLIC_WELCOME_CLIPS, default "1,2" in production and "1,2,3" elsewhere).
+
+**8. Publish**
+
+- Release note; store listings unchanged (native shows posters).
+
+**9. Traffic controller**
+
+- Gateway/CDN: cache video and posters at the edge; allow range requests; no rate limit on static assets beyond the default.
+
+**10. Resource controller**
+
+- Portal pod memory unchanged (static files); expect up to 6 MB egress per new web visitor; CDN recommended once R-06/R-08 are provided.
+
+**Business rules**
+
+- `ui.welcome_video_static`: Video files are static assets of the Public Portal (or CDN), never served through the API.
+- `ui.welcome_video_budget`: Each file is 6 MB or less; MP4 H.264 and WebM VP9 at 1080p and 720p plus a poster JPG of 200 KB or less.
+- `ui.welcome_video_random`: One clip at random per visit (kept for the session), then the others in random order.
+- `ui.welcome_video_fallback`: Poster only on reduced motion, saveData, 2g or slow-2g, native, or error.
+- `ui.welcome_video_licence`: Production ships only clips with a recorded licence decision (R-29).
+
+**Permissions and scope**
+
+- Anonymous page; sign-in endpoints unchanged (AllowAnonymous).
+
+**Privacy and safety**
+
+- No analytics or third-party player; the video is self-hosted. People in the clips are stock models and must not appear as members or as endorsing the platform (R-29).
+
+**API error codes**
+
+- identity.* sign-in errors in the card error slot with plain copy.
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- useWelcomeVideo: random order without repeats, fallback conditions.
+
+**Playwright end-to-end tests**
+
+- Playwright: with reducedMotion reduce no video request is made; with no-preference one clip request starts and the poster shows first; Send code works on the welcome page; budgets per experience on laptop, tablet, phone.
+
+**Design**
+
+- docs/specs/experiences.md sections 5.1 and 9
+- design/ux/uxStandards.json public "/" entry
+- docs/gaps/experiences.md EXP-G11
+- Owner decisions R-29, R-35
+
+### [ ] BL-19-14 Apply the motion system in the Data Entry and Metadata portals
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** frontend | **Cycle:** EXP-1
+
+As bureau staff and platform admins, I want the same smooth, reduced-motion-aware transitions in the Bureau Workbench and the Control Center, so that the whole application feels like one product.
+
+**Acceptance criteria**
+
+- **Given** the Data Entry Portal **when** I open a member, switch section tabs, open the history and revert a change **then** the route enters with fade and rise, the tab indicator slides, history rows appear with the list motion and the reverted row updates without re-animating the list.
+- **Given** the Metadata Portal on a tablet **when** I open the drawer and an OverflowMenu **then** they slide and scale with the shared tokens.
+- **Given** reduced motion is on **when** I use either portal **then** only short fades remain.
+- **Given** tables refresh (payments, members) **when** data reloads **then** rows do not animate.
+
+**Tasks**
+
+- [ ] MotionProvider in both apps' root layouts
+- [ ] DataTable row appear and remove with AnimatedList rules
+- [ ] Check every staff screen for ad hoc animations and replace them with primitives
+
+**1. UX**
+
+- Rule UX-09 and UX-10 for every page entry of the dataEntry (18 pages) and metadata (21 pages) portals in design/ux/uxStandards.json; no page content or budget changes.
+
+**2. UI**
+
+- Uses BL-19-11 primitives; DataTable (display) gains row motion.
+
+**3. Frontend**
+
+- apps/data-entry-portal and apps/metadata-portal root _layout.tsx wrap in MotionProvider; react-native-reanimated installed with npx expo install.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- Native rebuild for both staff apps.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `ui.motion_tokens_only`: Same tokens and primitives as BL-19-11; no portal-specific animation code.
+- `ui.motion_no_reload_animation`: DataTable refreshes never animate existing rows.
+
+**Permissions and scope**
+
+- Not applicable.
+
+**Privacy and safety**
+
+- No change.
+
+**Migrations**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- Playwright reduced-motion and normal runs on Members, Edit member, History (Data Entry) and Portal UI, Payments (Metadata): transform and opacity only, durations within tokens.
+
+**Design**
+
+- docs/specs/experiences.md section 8
+- docs/gaps/experiences.md EXP-G09
 
 ## Done in this backlog (1)
 

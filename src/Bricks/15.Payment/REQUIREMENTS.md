@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `payment`
 **MVP:** Razorpay checkout, idempotent webhooks, invoices, refunds. Stripe and reconciliation dashboard in V1.
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-13
 
 ## 1. Purpose
 

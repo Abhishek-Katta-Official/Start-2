@@ -819,6 +819,1944 @@
           "Done: every Metadata change saved as a draft, published with a version, discarded; Overview lists configuration changes and publishes all drafts",
           "Open: roll back to an earlier version, scheduled publishing"
         ]
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-18-15",
+        "title": "Experience configuration with tenant and branch overrides and a resolved-experience API",
+        "portal": "Metadata",
+        "area": "backend",
+        "priority": "P0",
+        "points": 8,
+        "story": "As a platform admin or bureau admin, I want the Public Portal experience (Royal, Premium or Classic) stored as a platform default with optional tenant and branch overrides, and resolved on the server for every visitor, so that members of a bureau all see the structure the bureau chose without a release.",
+        "acceptance": [
+          [
+            "the published portal-ui/public document has experience \"premium\" and no overrides exist",
+            "a guest calls GET /api/admin/portal-ui/public/experience",
+            "the response is { experience: \"premium\", source: \"platform\" } with Cache-Control public, max-age=60, stale-while-revalidate=600 and an ETag"
+          ],
+          [
+            "the member's tenant has an override \"classic\"",
+            "the signed-in member calls the endpoint",
+            "the response is { experience: \"classic\", source: \"tenant\" } with Cache-Control private, max-age=60 and Vary: Authorization"
+          ],
+          [
+            "the tenant allows branch overrides and the member's branch is set to \"royal\"",
+            "the member calls the endpoint",
+            "the source is \"branch\" and the experience is \"royal\""
+          ],
+          [
+            "the tenant does not allow branch overrides",
+            "a branch admin sets a branch override",
+            "the call fails with 409 admin.experience_branch_override_disabled"
+          ],
+          [
+            "a tenant admin of tenant A",
+            "they try to set the override of tenant B",
+            "the call fails with 403 admin.experience_forbidden and nothing is written"
+          ],
+          [
+            "two admins edit the same override",
+            "the second save arrives with an old expectedVersion",
+            "it fails with 409 admin.experience_conflict"
+          ],
+          [
+            "nothing is published and the database is unreachable",
+            "the endpoint is called",
+            "the response is { experience: \"royal\", source: \"default\" } and never a 500"
+          ],
+          [
+            "a staff member asks for a preview token for \"classic\"",
+            "the Public Portal calls the endpoint with ?preview=<token> within 30 minutes",
+            "the source is \"preview\" and the experience is \"classic\"; after 30 minutes the token is ignored and resolution falls through"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "admin.experience_values",
+            "text": "Experience is one of royal, premium, classic (case-insensitive, stored lower-case)."
+          },
+          {
+            "code": "admin.experience_platform_default",
+            "text": "The platform default is the experience property of the published portal-ui/public configuration document (draft, publish, discard and version history unchanged)."
+          },
+          {
+            "code": "admin.experience_resolution",
+            "text": "Resolution order: valid preview token, branch override (only when the tenant allows it), tenant override, platform default, built-in royal."
+          },
+          {
+            "code": "admin.experience_placement_server_side",
+            "text": "Tenant and branch come from IMemberPlacementReader for the signed-in user; the request never supplies them. Guests, members without a tenant and logins without a member account get the platform default."
+          },
+          {
+            "code": "admin.experience_scope",
+            "text": "Staff change overrides only inside their scope (IStaffScopeReader): tenant admins their tenant, branch admins their branch."
+          },
+          {
+            "code": "admin.experience_branch_requires_allow",
+            "text": "Branch overrides exist only while the tenant row has IsBranchOverrideAllowed; turning it off deletes (soft) the tenant's branch overrides."
+          },
+          {
+            "code": "admin.experience_concurrency",
+            "text": "Override changes carry expectedVersion (row version)."
+          },
+          {
+            "code": "admin.experience_preview_token",
+            "text": "Preview tokens are ITimeLimitedDataProtector tokens (purpose \"experience-preview\", 30 minutes) carrying portal and experience only."
+          },
+          {
+            "code": "admin.experience_audit",
+            "text": "Every change writes an AuditEntry (actor, level, tenant, branch, old, new)."
+          },
+          {
+            "code": "admin.experience_no_member_choice",
+            "text": "There is no per-member experience (R-30)."
+          }
+        ],
+        "permissions": [
+          "GET /api/admin/portal-ui/{portal}/experience: AllowAnonymous.",
+          "PUT /api/admin/experiences/tenants/{tenantId} and PUT /api/admin/experiences/tenants/{tenantId}/branch-overrides (allow on or off): ADMIN.EXPERIENCE.TENANT.MANAGE, tenant scope.",
+          "PUT /api/admin/experiences/branches/{branchId} and DELETE: ADMIN.EXPERIENCE.TENANT.MANAGE, branch scope; GET /api/admin/experiences/tenants/{tenantId}: same permission, read.",
+          "Platform default through the existing /api/admin/configuration/portal-ui/public draft and publish: ADMIN.EXPERIENCE.MANAGE (platform scope) in addition to the existing PlatformAdmin policy.",
+          "POST /api/admin/experiences/preview-tokens: ADMIN.EXPERIENCE.PREVIEW (all staff roles).",
+          "New permissions seeded in the Identity catalogue (identity-brick): ADMIN.EXPERIENCE.MANAGE (PLATFORM_SUPER_ADMIN), ADMIN.EXPERIENCE.TENANT.MANAGE (TENANT_ADMIN, BRANCH_ADMIN), ADMIN.EXPERIENCE.PREVIEW (all staff roles) (default R-32)."
+        ],
+        "privacy": [
+          "The resolved response contains no member data; tenant and branch ids are not returned to members.",
+          "Preview tokens carry no user id that a viewer can read and grant no data access.",
+          "Audit entries hold ids and codes only."
+        ],
+        "events": [
+          "AuditEntry admin.experience_changed. No integration event: the Admin brick has no outbox and no brick subscribes (gap EXP-G14)."
+        ],
+        "errors": [
+          "admin.experience_unknown (400): value is not royal, premium or classic.",
+          "admin.experience_forbidden (403): tenant or branch outside the staff scope.",
+          "admin.experience_branch_override_disabled (409): branch override while the tenant does not allow it.",
+          "admin.experience_conflict (409): stale expectedVersion.",
+          "admin.experience_not_found (404): unknown tenant or branch (checked through ITenantDirectory and IBranchDirectory).",
+          "configuration.unknown_area (400): unchanged for other areas."
+        ],
+        "contracts": [
+          {
+            "name": "IMemberPlacementReader",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel",
+            "implementedBy": "02 Member",
+            "usedBy": "19 Admin",
+            "change": "existing, no change"
+          },
+          {
+            "name": "IStaffScopeReader",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel",
+            "implementedBy": "01 Identity",
+            "usedBy": "19 Admin",
+            "change": "existing, no change"
+          }
+        ],
+        "migrations": [
+          "Admin brick: AddPortalExperienceOverrides (table admin.PortalExperienceOverrides)."
+        ],
+        "tasks": [
+          {
+            "title": "Domain: ExperienceKind enum, PortalExperienceOverride entity (Portal, Level, TenantId, BranchId, Experience, IsBranchOverrideAllowed, RowVersion), ExperienceResolution rule in Domain/Rules with unit tests",
+            "status": "To Do"
+          },
+          {
+            "title": "PortalUiSettings gains experience (C# DTO and api-client type); ConfigurationRules validates the value for portal-ui documents",
+            "status": "To Do"
+          },
+          {
+            "title": "ExperienceService (resolve, set tenant, set branch, allow branch overrides, issue preview token) with ICacheStore caching for 60 s and eviction on change",
+            "status": "To Do"
+          },
+          {
+            "title": "ExperienceController and the anonymous resolved endpoint with cache headers and ETag",
+            "status": "To Do"
+          },
+          {
+            "title": "Permissions in the Identity catalogue (identity-brick, separate commit)",
+            "status": "To Do"
+          },
+          {
+            "title": "api-client: experienceApi (readResolved, readTenant, setTenant, setBranch, allowBranchOverrides, createPreviewToken), experienceKeys",
+            "status": "To Do"
+          },
+          {
+            "title": "MCP tool admin_experience_resolve (ReadOnly)",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md section 7",
+          "docs/gaps/experiences.md EXP-G01",
+          "docs/specs/19-admin.md, Project addition: portal experiences"
+        ],
+        "layers": {
+          "ux": [
+            "No new page. The resolved experience drives every Public Portal page entry in design/ux/uxStandards.json (rule UX-13); the Public /account entry shows \"Experience in use (read-only)\".",
+            "Copy for errors shown by the staff screens (BL-18-16, BL-18-17): \"You can change the experience only for your own bureau or branch\", \"Branch choices are turned off for this bureau\", \"Someone else changed this a moment ago. We loaded the latest.\""
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "api-client experienceApi and experienceKeys (resolved, tenant(tenantId)); PortalUiSettings.experience; export from index.ts. No screen in this story."
+          ],
+          "backend": [
+            "Admin brick: ExperienceController (/api/admin/experiences/...) and an action on ConfigurationController for GET portal-ui/{portal}/experience; IExperienceService and ExperienceService in BusinessLogicServices; ExperienceResolution, ExperienceOverrideRules in Domain/Rules; mappers ExperienceMapper.",
+            "Reads IMemberPlacementReader, IStaffScopeReader, ITenantDirectory, IBranchDirectory (SharedKernel only; no brick reference).",
+            "Data protection purpose \"experience-preview\" with ITimeLimitedDataProtector."
+          ],
+          "database": [
+            "admin.PortalExperienceOverrides: Id, Portal nvarchar(32), Level nvarchar(16) (Tenant, Branch), TenantId uniqueidentifier not null, BranchId uniqueidentifier null, Experience nvarchar(16), IsBranchOverrideAllowed bit (tenant rows), RowVersion, audit and soft-delete columns. Implements ITenantScoped.",
+            "Unique filtered indexes: (Portal, TenantId) where Level = Tenant and IsDeleted = 0; (Portal, BranchId) where Level = Branch and IsDeleted = 0. Check constraint: Branch rows have BranchId.",
+            "Migration AddPortalExperienceOverrides; no backfill (no rows means platform default)."
+          ],
+          "docker": [
+            "API image: no new variables. Data protection keys must be shared by all API replicas (already required for cookies); confirm the key ring is persisted (platform-engineer)."
+          ],
+          "deployment": [
+            "Run the Admin migration in the migration Job before the API rollout. Rollback: the table is additive; old API versions ignore it and the portals fall back to royal.",
+            "No feature flag: with no overrides and no published experience the behaviour equals today (royal)."
+          ],
+          "publish": [
+            "Release note: \"Bureaus can now choose how the member portal looks: Royal, Premium or Classic.\""
+          ],
+          "traffic": [
+            "Gateway route /api/admin/portal-ui/* already anonymous; allow GET .../experience to be cached by the edge for anonymous requests only (respect Cache-Control and Vary: Authorization).",
+            "Rate limit the preview-token endpoint with the staff limit (10 per minute per user)."
+          ],
+          "resources": [
+            "No new pods or CronJobs. Expected load: one call per portal start plus one per minute per open tab; served from ICacheStore."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "ExperienceResolution: every order combination, disallowed branch override ignored, expired preview falls through, unknown value refused.",
+            "ExperienceOverrideRules: scope checks, allow flag off deletes branch overrides, conflict on stale version."
+          ],
+          "api": [
+            "Anonymous resolved call returns platform value and public cache headers; member call returns tenant value with private headers; cross-tenant PUT returns 403; branch PUT without allow returns 409; preview token round trip; stale expectedVersion returns 409."
+          ],
+          "e2e": [
+            "Covered with the screens in BL-18-16, BL-18-17 and BL-21-05."
+          ]
+        }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-18-16",
+        "title": "Switch the platform experience from the Metadata Portal with a live preview",
+        "portal": "Metadata",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 5,
+        "story": "As a platform admin, I want to choose Royal, Premium or Classic for the Public Portal on the Portal UI screen, see it in a live preview on laptop, tablet and phone, and publish it, so that I can change the member structure safely.",
+        "acceptance": [
+          [
+            "I open Portal UI and choose the Public Portal",
+            "I pick Classic in the Experience dropdown",
+            "the preview frame cross-fades to the Classic shell with sample Landing, List and Detail templates, and the draft is not yet published"
+          ],
+          [
+            "I switch the preview device tabs",
+            "I choose Phone",
+            "the preview shows the Classic phone masthead and tab row with four tabs plus More"
+          ],
+          [
+            "I press Publish",
+            "the publish succeeds",
+            "a success notice says \"Members will see Classic within a minute\" and the version history shows the new version"
+          ],
+          [
+            "I press \"Open the Public Portal in preview\"",
+            "the new tab opens",
+            "the Public Portal shows Classic with the ribbon \"Previewing Classic. Exit preview\" while members still see the published experience"
+          ],
+          [
+            "the Data Entry or Metadata portal is chosen",
+            "I look for the Experience dropdown",
+            "it is not shown (experiences apply to the Public Portal only, R-34)"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "admin.experience_platform_default",
+            "text": "The choice is saved into the portal-ui/public draft and goes live only on Publish."
+          },
+          {
+            "code": "ui.experience_preview_is_local",
+            "text": "The in-page preview renders shared components with sample data; it never calls member APIs."
+          }
+        ],
+        "permissions": [
+          "RequirePlatformAdmin screen; save and publish need ADMIN.EXPERIENCE.MANAGE; preview token needs ADMIN.EXPERIENCE.PREVIEW. Platform scope."
+        ],
+        "privacy": [
+          "Preview uses sample people and stock photos, never real members."
+        ],
+        "events": [
+          "AuditEntry admin.experience_changed on publish (through the configuration publish)."
+        ],
+        "errors": [
+          "admin.experience_unknown (400), configuration.too_large (400), 403 without permission; shown as plain notices, never as codes (UX-12)."
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "ExperienceSwitch (admin category): SelectField with the three experiences and a one-line description of each structure",
+            "status": "To Do"
+          },
+          {
+            "title": "ExperiencePreview (admin category): device tabs (SegmentedTabs Laptop, Tablet, Phone) and a scaled frame with ExperienceShell and sample templates",
+            "status": "To Do"
+          },
+          {
+            "title": "Portal UI screen: Experience section for the Public Portal, wired into the existing draft and publish (PortalUiPanel, portalUiMapper)",
+            "status": "To Do"
+          },
+          {
+            "title": "Open in preview: create a preview token and open the Public Portal URL with ?preview=",
+            "status": "To Do"
+          },
+          {
+            "title": "Figma: Metadata Portal / Portal UI and experience frame (BL-07-08)",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md sections 7.1 and 7.4",
+          "design/ux/uxStandards.json metadata /portal-ui entry",
+          "docs/gaps/experiences.md EXP-G02"
+        ],
+        "layers": {
+          "ux": [
+            "Page entry: uxStandards.json metadata \"/portal-ui\" (must show: Portal dropdown, Experience switch with live preview, Hidden tabs, Maintenance notice, Draft vs published; primary Publish; visible Portal, Experience, Hidden tabs, Save draft, Publish; overflow Discard draft, Version history). Rules UX-01, UX-02, UX-03, UX-05 (three experiences in a SelectField because each needs a description), UX-07, UX-09, UX-12.",
+            "Flow: choose portal -> choose experience -> preview cross-fades (xl) -> switch device -> Save draft or Publish -> success notice. States: loading skeleton of the preview frame; error \"We couldn't load the published settings. Try again.\"; success \"Members will see Classic within a minute\"; unsaved draft badge.",
+            "Accessibility: preview frame is labelled \"Preview of the Public Portal in Classic on Phone\" and is not focusable inside; device tabs are a tablist. Laptop: settings left (5 columns), preview right (7); tablet: preview under the settings; phone: preview behind a \"Show preview\" button that opens a full-screen sheet."
+          ],
+          "ui": [
+            "@matrimony/ui admin: ExperienceSwitch, ExperiencePreview (props types in types/). Uses layout ExperienceShell and the templates from BL-19-07 with sample data, navigation SegmentedTabs, inputs SelectField, feedback Notice. Control Center theme tokens only."
+          ],
+          "frontend": [
+            "apps/metadata-portal/src/app/portal-ui.tsx: add the Experience section; hooks useExperienceDraft (reads and writes the experience field of the portal-ui draft) and usePreviewLink (experienceApi.createPreviewToken); mapper portalUiMapper gains experience; query keys from configuration and experienceKeys."
+          ],
+          "backend": [
+            "Uses BL-18-15 endpoints only."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "Metadata portal image: new build-time variable EXPO_PUBLIC_PUBLIC_PORTAL_URL (default http://localhost:8081) for the preview link."
+          ],
+          "deployment": [
+            "Set EXPO_PUBLIC_PUBLIC_PORTAL_URL per environment in the portal build (www. host of R-26)."
+          ],
+          "publish": [
+            "Release note in the Control Center: \"Choose the member portal experience on Portal UI.\""
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "portalUiMapper keeps unknown fields and round-trips experience."
+          ],
+          "api": [
+            "Covered by BL-18-15."
+          ],
+          "e2e": [
+            "Metadata Portal: choose Classic, preview phone, publish; Public Portal guest sees Classic within one refresh.",
+            "Open in preview shows the ribbon; a second guest browser still sees the published experience."
+          ]
+        }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-18-17",
+        "title": "Switch the bureau experience from the Data Entry Portal within the staff scope",
+        "portal": "Data Entry",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 5,
+        "story": "As a tenant admin (or a branch admin when the bureau allows it), I want to choose the experience my bureau's members see and preview it, so that the portal matches how our matchmakers guide members.",
+        "acceptance": [
+          [
+            "I am a tenant admin",
+            "I open Account and experience",
+            "I see my bureau's current experience, whether it comes from the platform default or our choice, and the Experience dropdown"
+          ],
+          [
+            "I choose Premium and save",
+            "a member of my bureau opens the Public Portal",
+            "they see Premium within a minute; members of other bureaus are unchanged"
+          ],
+          [
+            "I turn on \"Let branches choose\"",
+            "a branch admin of Karimnagar opens the screen",
+            "they can set a branch experience; with the switch off they see the bureau choice read-only with \"Branch choices are turned off for this bureau\""
+          ],
+          [
+            "I am a matchmaker",
+            "I open the screen",
+            "I can only preview (Preview button), not change"
+          ],
+          [
+            "I choose \"Use the platform default\"",
+            "I save",
+            "the tenant override is removed and members get the platform default"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "admin.experience_scope",
+            "text": "The screen lists only the tenant and branches in the staff scope."
+          },
+          {
+            "code": "admin.experience_branch_requires_allow",
+            "text": "Branch choices appear only when the tenant allows them."
+          },
+          {
+            "code": "ui.experience_role_view",
+            "text": "Matchmakers and branch staff see the experience read-only with Preview."
+          }
+        ],
+        "permissions": [
+          "RequireStaff screen. Change: ADMIN.EXPERIENCE.TENANT.MANAGE in tenant or branch scope; preview: ADMIN.EXPERIENCE.PREVIEW. Tenant from the staff default tenant (TenantResolutionMiddleware)."
+        ],
+        "privacy": [
+          "Preview uses sample data only."
+        ],
+        "events": [
+          "AuditEntry admin.experience_changed."
+        ],
+        "errors": [
+          "admin.experience_forbidden (403), admin.experience_branch_override_disabled (409), admin.experience_conflict (409, reload and say so), admin.experience_not_found (404)."
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Account and experience screen: Experience section (ExperienceSwitch with \"Use the platform default\", source label, Let branches choose toggle for tenant admins)",
+            "status": "To Do"
+          },
+          {
+            "title": "Branch row list for tenant admins when branch choices are on (SelectField per branch)",
+            "status": "To Do"
+          },
+          {
+            "title": "Preview with ExperiencePreview and Open in preview",
+            "status": "To Do"
+          },
+          {
+            "title": "Hooks useBureauExperience, useBranchExperiences; mapper bureauExperienceMapper",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md section 7.1",
+          "design/ux/uxStandards.json dataEntry \"/account\" entry",
+          "docs/gaps/experiences.md EXP-G03",
+          "Owner decisions R-30, R-32"
+        ],
+        "layers": {
+          "ux": [
+            "Page entry: uxStandards.json dataEntry \"/account\" (must show: Contacts and sessions, Experience switch for my bureau (tenant) or branch with preview; primary Save; visible Experience dropdown, Save, Change password, Sign out; overflow Sign out other sessions). The Let branches choose toggle and branch rows sit inside the Experience section and count once as a pattern (UX-02). Rules UX-01, UX-02, UX-04, UX-05, UX-07, UX-08, UX-12.",
+            "States: loading skeleton; read-only view for matchmakers with \"Your bureau uses Premium. Ask your bureau admin to change it.\"; conflict \"Someone else changed this a moment ago. We loaded the latest.\"; success \"Members of Sri Lakshmi Marriage Bureau will see Premium within a minute\".",
+            "Mobile: preview opens as a full-screen sheet; tablet and laptop: preview beside the form."
+          ],
+          "ui": [
+            "Reuses ExperienceSwitch and ExperiencePreview (admin), ToggleSwitch, SelectField, Notice. Bureau Workbench theme tokens."
+          ],
+          "frontend": [
+            "apps/data-entry-portal/src/app/account.tsx gains the Experience section (components/account/BureauExperienceSection.tsx); hooks useBureauExperience, useBranchExperiences; experienceKeys.tenant(tenantId)."
+          ],
+          "backend": [
+            "Uses BL-18-15 endpoints only."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "Data Entry portal image: EXPO_PUBLIC_PUBLIC_PORTAL_URL build variable (as BL-18-16)."
+          ],
+          "deployment": [
+            "Same variable per environment."
+          ],
+          "publish": [
+            "Release note for bureaus: \"Choose how your members' portal looks.\""
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "bureauExperienceMapper: platform default option maps to removal."
+          ],
+          "api": [
+            "Covered by BL-18-15."
+          ],
+          "e2e": [
+            "Tenant admin sets Premium; a seeded member of that tenant sees Premium; a platform-path member still sees the platform default.",
+            "Matchmaker sees read-only view; branch admin blocked until branch choices are on."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "epic": "EPIC-19",
+    "stories": [
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-19-06",
+        "title": "ExperienceShell with the Royal, Premium and Classic shells",
+        "portal": "Public",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 8,
+        "story": "As a member, I want the portal's navigation to follow the structure my bureau chose (sidebar, glass top bar or editorial masthead) on laptop, tablet and phone, so that the portal feels designed for me and stays easy to use on every device.",
+        "acceptance": [
+          [
+            "the experience is Royal on a laptop",
+            "I press Close sidebar",
+            "the sidebar slides to 0 px and a floating Open menu button appears; Collapsed shows the 76 px seal rail with tooltips; the state is remembered on this device"
+          ],
+          [
+            "the experience is Premium on a laptop",
+            "I sign in",
+            "the glass top bar shows at most five links (Discover, Matches, Search, Interests, Chat), the rest in the Menu dropdown, and no sidebar"
+          ],
+          [
+            "the experience is Premium on a phone",
+            "I open the Menu",
+            "a full-screen sheet shows every navigation group; there is no bottom tab bar"
+          ],
+          [
+            "the experience is Classic on a laptop",
+            "I look at the masthead",
+            "I see at most seven tabs plus More, with a sliding underline on the active tab"
+          ],
+          [
+            "any experience",
+            "the platform admin hides the Chat tab",
+            "Chat disappears from the sidebar, top bar, Menu, tab row and More (applyPortalUi still applies)"
+          ],
+          [
+            "any experience",
+            "the experience changes while I am on /matches with scrolled results",
+            "the shell cross-fades, the route and scroll position stay and the matches are not refetched"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "ui.experience_shell_stable_content",
+            "text": "The page content is mounted once in a stable slot; switching shells never remounts it."
+          },
+          {
+            "code": "ui.experience_navigation_budget",
+            "text": "Royal at most 15 links under 5 headings; Premium at most 5 top-bar links plus Menu; Classic at most 7 tabs plus More (uxStandards experiences)."
+          },
+          {
+            "code": "ui.experience_navigation_priority",
+            "text": "Navigation items carry a priority; the top bar and tab row take the first items by priority after audience and hidden-tab filtering."
+          },
+          {
+            "code": "ui.sidebar_state_local",
+            "text": "Royal sidebar state (open, collapsed, closed) is stored per device in local storage, never on the server."
+          }
+        ],
+        "permissions": [
+          "No new permissions; navigation audience rules unchanged (everyone, guest, signedIn, staff, platformAdmin)."
+        ],
+        "privacy": [
+          "The account entry shows the signed-in user's display name and avatar only."
+        ],
+        "events": [],
+        "errors": [
+          "No API errors; the shell falls back to royal when the experience cannot be read."
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "ExperienceShell (layout) with ExperienceProvider and useExperience; resolved value from BL-19-12 or the stored value",
+            "status": "To Do"
+          },
+          {
+            "title": "Royal: SidebarNavigation closed state and FloatingMenuButton; seal rail for collapsed",
+            "status": "To Do"
+          },
+          {
+            "title": "Premium: TopBar, TopBarMenu (dropdown on laptop and tablet, sheet on phone), account popup",
+            "status": "To Do"
+          },
+          {
+            "title": "Classic: Masthead, TabRow with sliding indicator, More dropdown and phone sheet",
+            "status": "To Do"
+          },
+          {
+            "title": "NavigationItem.priority and the five/seven selection helper; Public Portal navigationItems priorities",
+            "status": "To Do"
+          },
+          {
+            "title": "PortalShell in the Public Portal uses ExperienceShell; Data Entry and Metadata keep NavigationShell",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md sections 3 and 4",
+          "docs/gaps/experiences.md EXP-G04",
+          "design/figma-plugin/src/experiences.js (draft sidebar states)"
+        ],
+        "layers": {
+          "ux": [
+            "Applies to every Public Portal page entry in design/ux/uxStandards.json; navigation is outside the page action budget (UX-02). Rules UX-02, UX-03, UX-08, UX-09, UX-10, UX-13.",
+            "Shell per device and experience exactly as docs/specs/experiences.md section 3 (navigation, header, account, More menu, safe areas). Guests on Welcome and Auth pages start with the Royal sidebar Closed.",
+            "Accessibility: Skip to content link first; navigation landmark; seals and icon-only items labelled with tooltips; floating button \"Open menu\"; Escape closes drawers and menus and returns focus to the trigger; 44 px targets.",
+            "States: while the experience resolves, render the stored experience (or Royal) immediately; never a blank shell."
+          ],
+          "ui": [
+            "@matrimony/ui layout: ExperienceShell, StickyActionBar; navigation: TopBar, TopBarMenu, Masthead, TabRow, FloatingMenuButton, SidebarNavigation (closed state), MobileTabBar and NavigationDrawer (Royal only). Props types in types/. Tokens: experiences overrides from tokens.json plus new experienceLayout tokens (sidebar 260/76/0, top bar 64/56, masthead 88/64/56).",
+            "Figma: shell state frames per experience (BL-07-08)."
+          ],
+          "frontend": [
+            "apps/public-portal/src/components/PortalShell.tsx renders ExperienceShell; constants/navigationItems.ts gains priority per item; hook useSidebarState gains closed and persistence."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "Behind no flag: with royal resolved the structure equals today plus the closed state."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "selectTopBarItems and selectTabRowItems: budgets, audience, hidden tabs, priority order.",
+            "useSidebarState: open -> collapsed -> closed -> open, persistence."
+          ],
+          "api": [],
+          "e2e": [
+            "Per experience and device (laptop 1440, tablet 834, phone 390): navigation link counts within budget; Royal closed state reachable and reopenable; Premium phone has no bottom tabs; Classic More holds the rest."
+          ]
+        }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-19-07",
+        "title": "Page templates for every experience and device",
+        "portal": "Public",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 8,
+        "story": "As a member, I want every page to place what matters first and one clear main action where I expect it in my experience, so that the portal is calm and consistent whatever structure my bureau chose.",
+        "acceptance": [
+          [
+            "a page uses ListTemplate in Premium on a phone with six visible options",
+            "it renders",
+            "five show and the sixth moves into the bottom-sheet overflow before the page's own overflow items"
+          ],
+          [
+            "any template in any experience",
+            "it renders",
+            "exactly one primary action is drawn with the Primary or Gold button in the template's primary position (UX-01)"
+          ],
+          [
+            "a template's data is loading",
+            "it renders",
+            "each slot shows a skeleton of itself within 300 ms; an error replaces the slot with plain words and Try again while header and navigation stay usable"
+          ],
+          [
+            "DetailTemplate in Classic",
+            "it renders",
+            "sections are BiodataRows label/value rows in the 760 px column with no cards"
+          ],
+          [
+            "WorkspaceTemplate in Premium on any device",
+            "it renders",
+            "the primary action sits in a sticky bottom bar above the bottom inset"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "ui.template_slots",
+            "text": "Templates expose slots header, mustShow, primary, visible, overflow and states; pages fill slots and never position them."
+          },
+          {
+            "code": "ui.template_budget",
+            "text": "Templates cut the visible list at the experience and device budget and prepend the cut items to the overflow container."
+          },
+          {
+            "code": "ui.template_states",
+            "text": "Loading, empty, error and success are placed by the template (docs/specs/experiences.md section 5)."
+          },
+          {
+            "code": "ui.no_hard_coded_widths",
+            "text": "Column widths come from experienceLayout tokens."
+          }
+        ],
+        "permissions": [
+          "Not applicable."
+        ],
+        "privacy": [
+          "Templates render PrivacySafety-filtered data only; photo slots use ProtectedPhoto and show the hidden-photo explanation (UX-11)."
+        ],
+        "events": [],
+        "errors": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Nine templates in @matrimony/ui layout: LandingTemplate, AuthTemplate, HubTemplate, ListTemplate, DetailTemplate, WorkspaceTemplate, WizardTemplate, ConversationTemplate, CommerceTemplate",
+            "status": "To Do"
+          },
+          {
+            "title": "useActionBudget(visible, overflow) helper using uxStandards budgets (exported as experienceBudgets from @matrimony/config)",
+            "status": "To Do"
+          },
+          {
+            "title": "Variants: PremiumButton gold, pill, square; FeatureCard framed, photo-led, ruled; BiodataRows; MatchCard and InterestCard variants; ProfileHero; Skeleton shapes per template",
+            "status": "To Do"
+          },
+          {
+            "title": "experienceLayout and experienceBudgets tokens in design/tokens/tokens.json, generated by npm run design:build",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md sections 4, 5 and 10",
+          "docs/gaps/experiences.md EXP-G05"
+        ],
+        "layers": {
+          "ux": [
+            "Template placement for must-show (UX-06), primary (UX-01), visible budget (UX-02), overflow (UX-03, UX-04), choices (UX-05), states (UX-07), privacy (UX-11) per docs/specs/experiences.md section 5; the per-page table in section 6 is the acceptance reference for each uxStandards.json public page entry (field template).",
+            "States carried from existing stories: PRF-40 and PRF-42 photo states, PRF-41 inbox empty, INT-41 disabled actions while mutating, INT-42 reply banner, PS-15 conflict copy, SRCH-36 empty suggestion.",
+            "Accessibility: headings in order (h1 page title in the header slot), sticky bars do not cover focused fields (scroll into view), 44 px targets."
+          ],
+          "ui": [
+            "@matrimony/ui layout templates and StickyActionBar; actions PremiumButton variants and OverflowMenu (popup or bottom sheet); display FeatureCard, BiodataRows, OrnamentDivider; engagement MatchCard, InterestCard variants; profiles ProfileHero, ProfileViewCard variant; feedback Skeleton, Notice. Figma components per variant in 02 Components (BL-07-08)."
+          ],
+          "frontend": [
+            "Exports from packages/ui/src/index.ts; templates read useExperience() and useDeviceClass(). No app routes change in this story."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "useActionBudget: cut points for every experience and device; overflow order.",
+            "Template snapshot per experience and device (react-test-renderer) for slot placement."
+          ],
+          "api": [],
+          "e2e": [
+            "Verified through the pages in BL-19-08 to BL-19-10 and the matrix in BL-21-05."
+          ]
+        }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-19-08",
+        "title": "Adopt the templates: Landing, Auth, Hub and Commerce pages",
+        "portal": "Public",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 5,
+        "story": "As a guest or member, I want sign-in, registration, path choice, onboarding, bureau, memberships, plans, checkout and payment status to follow my experience's structure, so that the first steps feel consistent.",
+        "acceptance": [
+          [
+            "each of /sign-in, /register, /forgot-password, /invitation, /path, /onboarding, /bureau, /memberships, /plans, /checkout, /payments/return",
+            "it is opened in each experience on laptop, tablet and phone",
+            "its must-show items are above the fold, one primary action sits in the template position and its visible options stay within the budget (per-page table in docs/specs/experiences.md section 6)"
+          ],
+          [
+            "the plans page in Classic on a laptop",
+            "it loads",
+            "plans show as a comparison table with Choose plan per column and the recommended plan marked"
+          ],
+          [
+            "the payment status page polls",
+            "the order becomes final",
+            "the status changes without an enter animation and the primary \"Go to my plan\" appears"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "ui.template_slots",
+            "text": "Pages fill slots; no page positions its own actions."
+          }
+        ],
+        "permissions": [
+          "Unchanged route guards (RequireSession where used today)."
+        ],
+        "privacy": [
+          "No change."
+        ],
+        "events": [],
+        "errors": [
+          "Existing errors only; shown in the template error slot with plain words."
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Move the eleven screens onto AuthTemplate, HubTemplate and CommerceTemplate",
+            "status": "To Do"
+          },
+          {
+            "title": "Split large screens into components/<screen>/ per the coding rules",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md sections 5.2, 5.3, 5.9 and 6",
+          "docs/gaps/experiences.md EXP-G06"
+        ],
+        "layers": {
+          "ux": [
+            "Page entries in design/ux/uxStandards.json: public \"/sign-in\", \"/register\", \"/forgot-password\", \"/invitation\" (template Auth), \"/path\", \"/onboarding\", \"/bureau\", \"/memberships\" (Hub), \"/plans\", \"/checkout\", \"/payments/return\" (Commerce). Rules UX-01, UX-02, UX-03, UX-06, UX-07, UX-08, UX-12, UX-13.",
+            "States per template (section 5); onboarding empty steps \"Everything is done. We will publish your profile after review.\""
+          ],
+          "ui": [
+            "Templates from BL-19-07; no new components."
+          ],
+          "frontend": [
+            "apps/public-portal/src/app: sign-in.tsx, register.tsx, forgot-password.tsx, invitation.tsx, path.tsx, onboarding.tsx, bureau.tsx, memberships/index.tsx, plans.tsx, checkout.tsx, payments/return.tsx; hooks and mappers unchanged."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "api": [],
+          "e2e": [
+            "Budget and placement checks for these pages run in BL-21-05."
+          ]
+        }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-19-09",
+        "title": "Adopt the templates: List/Feed, Detail and Conversation pages",
+        "portal": "Public",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 8,
+        "story": "As a member, I want matches, search, interests, shortlists, chats, photo requests, payment history, a member's profile and a conversation to follow my experience's structure, so that finding and talking to matches feels natural.",
+        "acceptance": [
+          [
+            "/search in Premium on a phone",
+            "it loads",
+            "five options show and \"Save search\" sits in the bottom-sheet overflow with Sort, Include contacted and Clear filters"
+          ],
+          [
+            "/profile-view/[profileId] in Royal on a phone",
+            "it loads",
+            "Send interest and Shortlist sit in a sticky row under the photo strip (PRF-42); Block, Report, Not interested and Share with family sit in the OverflowMenu"
+          ],
+          [
+            "/interests in Premium",
+            "a received interest card shows",
+            "Accept and Decline are both visible (UX-04) and the rest is in More (EXP-C04)"
+          ],
+          [
+            "/chat/[conversationId] in any experience",
+            "a new message arrives by polling",
+            "only the new message slides in; existing messages do not animate"
+          ],
+          [
+            "/shortlists/[shortlistId]",
+            "I remove an entry",
+            "it fades and collapses and the others slide up"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "ui.template_slots",
+            "text": "Pages fill slots; no page positions its own actions."
+          },
+          {
+            "code": "ui.card_actions",
+            "text": "Cards show at most two actions (UX-04); received interests keep Accept and Decline visible in every experience."
+          }
+        ],
+        "permissions": [
+          "Unchanged."
+        ],
+        "privacy": [
+          "Photo, contact and income visibility unchanged (UX-11, PRF-40, PRF-42)."
+        ],
+        "events": [],
+        "errors": [
+          "interest.invalid_transition, interest.reply_pending, profile.photo_request_* shown in the template slots with existing copy."
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Move /matches, /search, /interests, /shortlists, /shortlists/[shortlistId], /chat, /photo-requests, /payments onto ListTemplate",
+            "status": "To Do"
+          },
+          {
+            "title": "Move /profile-view/[profileId] onto DetailTemplate",
+            "status": "To Do"
+          },
+          {
+            "title": "Move /chat/[conversationId] onto ConversationTemplate",
+            "status": "To Do"
+          },
+          {
+            "title": "Resolve conflicts EXP-C01, EXP-C03, EXP-C04, EXP-C05",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md sections 5.4, 5.5, 5.8 and 6",
+          "docs/gaps/experiences.md EXP-G06, EXP-C01, EXP-C03, EXP-C04, EXP-C05"
+        ],
+        "layers": {
+          "ux": [
+            "Page entries in design/ux/uxStandards.json: public \"/matches\", \"/search\", \"/interests\", \"/shortlists\", \"/shortlists/[shortlistId]\", \"/chat\", \"/photo-requests\", \"/payments\" (template List), \"/profile-view/[profileId]\" (Detail), \"/chat/[conversationId]\" (Conversation). Rules UX-01 to UX-07, UX-11, UX-13.",
+            "States from INT-41, INT-42, PRF-40, PRF-41, PRF-42, SRCH-34, SRCH-36 placed per template (section 5.4, 5.5, 5.8)."
+          ],
+          "ui": [
+            "MatchCard, InterestCard, ProfileHero, BiodataRows variants from BL-19-07; CandidateSearchPanel results in ListTemplate."
+          ],
+          "frontend": [
+            "apps/public-portal/src/app: matches.tsx, search.tsx, interests.tsx, shortlists/index.tsx, shortlists/[shortlistId].tsx, chat/index.tsx, chat/[conversationId].tsx, photo-requests.tsx, payments/index.tsx, profile-view/[profileId].tsx."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "api": [],
+          "e2e": [
+            "Budget and placement checks in BL-21-05; existing interest, shortlist and chat e2e flows still pass in each experience."
+          ]
+        }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-19-10",
+        "title": "Adopt the templates: Workspace/Form and Wizard pages",
+        "portal": "Public",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 5,
+        "story": "As a member or family manager, I want my profile, preferences, privacy, account, family-member forms and the profile wizard to follow my experience's structure, so that long forms stay calm and the save button is always where I expect it.",
+        "acceptance": [
+          [
+            "/profile in Classic on a phone",
+            "it loads",
+            "five options show and \"Preview as others see it\" moves to the More dropdown"
+          ],
+          [
+            "/privacy in Classic on a laptop",
+            "it loads",
+            "each choice has its explanation as a muted line under it instead of a side panel (EXP-C02)"
+          ],
+          [
+            "/profile-wizard in Premium",
+            "I press Save and continue",
+            "the next step slides in from the right; Back slides from the left; reduced motion shows a plain fade"
+          ],
+          [
+            "any Workspace page has unsaved changes",
+            "the experience switches at runtime",
+            "the switch waits until I leave the page"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "ui.template_slots",
+            "text": "Pages fill slots; no page positions its own actions."
+          },
+          {
+            "code": "ui.experience_switch_waits_for_unsaved",
+            "text": "A runtime switch is deferred while a form is dirty."
+          }
+        ],
+        "permissions": [
+          "Unchanged (member, delegate and staff rules of each brick)."
+        ],
+        "privacy": [
+          "No change."
+        ],
+        "events": [],
+        "errors": [
+          "profile.concurrent_change, preferences.concurrent_change, privacy_safety.conflict shown with the template conflict copy."
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Move /profile, /preferences, /privacy, /account, /memberships/new, /memberships/[memberId] onto WorkspaceTemplate",
+            "status": "To Do"
+          },
+          {
+            "title": "Move /profile-wizard onto WizardTemplate",
+            "status": "To Do"
+          },
+          {
+            "title": "Expose form dirtiness to ExperienceProvider (useFormState isDirty)",
+            "status": "To Do"
+          },
+          {
+            "title": "Resolve conflict EXP-C02",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md sections 5.6, 5.7 and 6",
+          "docs/gaps/experiences.md EXP-G06, EXP-C02"
+        ],
+        "layers": {
+          "ux": [
+            "Page entries in design/ux/uxStandards.json: public \"/profile\", \"/preferences\", \"/privacy\", \"/account\", \"/memberships/new\", \"/memberships/[memberId]\" (template Workspace), \"/profile-wizard\" (Wizard). Rules UX-01, UX-02, UX-03, UX-05, UX-06, UX-07, UX-09, UX-13.",
+            "States from PS-15 (skeleton per tab, empty blocked and consents, conflict copy, success toast) and PRF stories; unsaved changes warn on leave."
+          ],
+          "ui": [
+            "WorkspaceTemplate, WizardTemplate, StickyActionBar, BiodataRows; ProfileManagementPanel, PreferenceManagementPanel and MemberWorkspace render inside the template slots."
+          ],
+          "frontend": [
+            "apps/public-portal/src/app: profile.tsx, preferences.tsx, privacy.tsx, account.tsx, memberships/new.tsx, memberships/[memberId].tsx, profile-wizard.tsx."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "useFormState isDirty reported to ExperienceProvider."
+          ],
+          "api": [],
+          "e2e": [
+            "Budget checks in BL-21-05; wizard step transitions respect reduced motion."
+          ]
+        }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-19-11",
+        "title": "Shared motion system for all three portals",
+        "portal": "All",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 8,
+        "story": "As any user of the Public, Data Entry or Metadata portal on web, Android or iOS, I want pages, menus, sheets, tabs and lists to move smoothly and consistently, and to stay still when I ask my device to reduce motion, so that the application feels premium without making anyone uncomfortable.",
+        "acceptance": [
+          [
+            "motion tokens exist in design/tokens/tokens.json",
+            "npm run design:build runs",
+            "@matrimony/config exports motion (durations, easings, distances, scales) for every portal theme"
+          ],
+          [
+            "I navigate to another page",
+            "the new page enters",
+            "it fades and rises 12 px in 220 ms; going back reverses the direction"
+          ],
+          [
+            "I open an OverflowMenu, SelectField or the Premium Menu",
+            "it appears",
+            "it scales from 0.96 and fades in 160 ms from its anchor; closing takes 70% of the time"
+          ],
+          [
+            "my OS has Reduce Motion (iOS), Remove animations (Android) or prefers-reduced-motion (web) on",
+            "any of these animations runs",
+            "it becomes a fade of at most 120 ms or nothing, and the lightbox opens without a zoom transition"
+          ],
+          [
+            "the Matches list is refetched in the background",
+            "new data arrives",
+            "existing cards do not animate; only cards new to the screen fade in"
+          ],
+          [
+            "a profiling run on a mid-range Android phone",
+            "I open drawers, sheets and change pages",
+            "frames stay at 60 fps (no dropped frames above 5%) and animations run on the UI thread"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "ui.motion_tokens_only",
+            "text": "Durations, easings and distances come from motion tokens; no literal durations in components."
+          },
+          {
+            "code": "ui.motion_transform_opacity",
+            "text": "Animate transform and opacity only; height collapse of a removed list item is the single measured exception."
+          },
+          {
+            "code": "ui.motion_max_duration",
+            "text": "No animation longer than 360 ms except the welcome video cross-fade (1200 ms)."
+          },
+          {
+            "code": "ui.motion_no_reload_animation",
+            "text": "Refetches, polling and background updates never trigger enter animations."
+          },
+          {
+            "code": "ui.motion_reduced",
+            "text": "Reduced-motion settings on every platform reduce movement to fades of at most 120 ms or none; MotionProvider exposes isReducedMotion."
+          },
+          {
+            "code": "ui.motion_ui_thread",
+            "text": "Native animations use react-native-reanimated worklets; web uses CSS transitions or the Web Animations API."
+          }
+        ],
+        "permissions": [
+          "Not applicable."
+        ],
+        "privacy": [
+          "No change."
+        ],
+        "events": [],
+        "errors": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "motion block in design/tokens/tokens.json (section 8.1) and generation into @matrimony/config by scripts in design/",
+            "status": "To Do"
+          },
+          {
+            "title": "Install react-native-reanimated with npx expo install in each app; babel and web setup",
+            "status": "To Do"
+          },
+          {
+            "title": "MotionProvider, useReducedMotion, useMotion(token) in @matrimony/ui (feedback or layout category)",
+            "status": "To Do"
+          },
+          {
+            "title": "Primitives: FadeRise (route enter and exit), SlideSheet, ScalePopover, SlidingIndicator, AnimatedList (appear, remove, reorder), PressLift, SkeletonFade, ToastMotion, StepTransition, LightboxGestures (swipe, pinch, double-tap)",
+            "status": "To Do"
+          },
+          {
+            "title": "Wire primitives into NavigationShell, SidebarNavigation, NavigationDrawer, OverflowMenu, SelectField, SegmentedTabs, Notice, StepIndicator, ProfilePhotosPanel, InterestCard lists",
+            "status": "To Do"
+          },
+          {
+            "title": "Expo Router stack and tab transitions configured per platform to the same tokens",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md section 8",
+          "design/ux/uxStandards.json rule UX-09",
+          "docs/gaps/experiences.md EXP-G08",
+          "Owner decision R-34"
+        ],
+        "layers": {
+          "ux": [
+            "Rule UX-09 (extended: motion everywhere, transform and opacity only, 60 fps, max 360 ms, no reload animation, reduced motion) and UX-10. Applies to every page entry of all three portals in design/ux/uxStandards.json (68 pages).",
+            "Motion catalogue: docs/specs/experiences.md section 8.2 (route enter, exit and back; sidebar open, collapse and close; drawer; top-bar Menu; tabs and segmented tabs; dropdown, OverflowMenu, modal, bottom sheet; list appear, remove, reorder; card press and hover lift; skeleton to content; toast and Notice; validation messages; wizard steps; gallery and lightbox swipe and zoom; welcome video; runtime experience switch).",
+            "Accessibility: animations never delay focus or block input; screen readers announce route changes; reduced motion honoured on all platforms."
+          ],
+          "ui": [
+            "@matrimony/config motion tokens; @matrimony/ui motion primitives listed in tasks, used by navigation, actions, inputs, feedback, display, engagement and profiles components. Figma: one motion spec frame per experience (BL-07-08)."
+          ],
+          "frontend": [
+            "All three apps: root _layout wraps in MotionProvider; Expo Router screen options use the motion tokens; no app-level animation code (screens use the primitives).",
+            "Dependency: react-native-reanimated (installed with npx expo install in apps/public-portal, apps/data-entry-portal, apps/metadata-portal)."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "Portal images: no change beyond the larger bundle; confirm the web build includes the reanimated web shim."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "Native: reanimated requires a new native build (EAS) for Android and iOS; note it in the release."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "useMotion returns reduced values when MotionProvider forces reduced motion.",
+            "AnimatedList animates only keys new to the list."
+          ],
+          "api": [],
+          "e2e": [
+            "Playwright with reducedMotion: \"reduce\" and \"no-preference\": route change, OverflowMenu and drawer computed styles use only transform and opacity; durations within tokens; no animation on refetch (BL-21-05)."
+          ]
+        }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-19-12",
+        "title": "Runtime experience switch and staff preview in the Public Portal",
+        "portal": "Public",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 5,
+        "story": "As a member, I want the portal to show my bureau's experience immediately on start and to change smoothly if the bureau switches it, and as staff I want to open a preview link that shows another experience only in my tab, so that switching is safe and never disruptive.",
+        "acceptance": [
+          [
+            "I opened the portal before with Premium",
+            "I open it again offline",
+            "the first paint uses Premium from local storage, then revalidates when online"
+          ],
+          [
+            "the bureau switches from Premium to Classic",
+            "my open tab refetches (60 s or on focus)",
+            "the shell cross-fades in 360 ms, my route and scroll stay, nothing is refetched because of the switch and a quiet notice says \"The look of the portal was updated\""
+          ],
+          [
+            "I have unsaved changes on /profile",
+            "the switch arrives",
+            "it waits until I leave the page"
+          ],
+          [
+            "a staff preview link with ?preview=<token>",
+            "it opens",
+            "the tab shows the previewed experience with the ribbon \"Previewing Classic. Exit preview\"; Exit preview returns to the resolved experience; other tabs and local storage are unchanged"
+          ],
+          [
+            "the experience endpoint fails",
+            "the portal starts",
+            "it uses the stored experience or Royal and keeps working"
+          ],
+          [
+            "I sign in or out",
+            "the session changes",
+            "the experience is resolved again for the new session"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "ui.experience_cache",
+            "text": "Store only the experience value in local storage (matrimony.experience); preview lives in session storage for its tab only."
+          },
+          {
+            "code": "ui.experience_switch_keeps_state",
+            "text": "Switching keeps route, scroll, form state and the React Query cache."
+          },
+          {
+            "code": "ui.experience_switch_waits_for_unsaved",
+            "text": "A dirty form defers the switch to the next route change."
+          },
+          {
+            "code": "admin.experience_resolution",
+            "text": "The server resolves; the portal never computes tenant or branch."
+          }
+        ],
+        "permissions": [
+          "Anonymous resolved endpoint; preview token issued to staff only (BL-18-15)."
+        ],
+        "privacy": [
+          "Local storage holds the experience name only. Tokens are never stored in local storage (CLAUDE.md)."
+        ],
+        "events": [],
+        "errors": [
+          "Endpoint failures are silent (fallback); an invalid preview token shows \"This preview link has expired\" in the ribbon and uses the resolved experience."
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "useResolvedExperience (api-client hook: experienceKeys.resolved, staleTime 60 s, refetch on focus and session change)",
+            "status": "To Do"
+          },
+          {
+            "title": "Experience storage helpers (web localStorage, native AsyncStorage or SecureStore-free storage) and preview session storage",
+            "status": "To Do"
+          },
+          {
+            "title": "ExperienceProvider switch logic with deferral on dirty forms and the cross-fade",
+            "status": "To Do"
+          },
+          {
+            "title": "PreviewRibbon (feedback) and the Exit preview action",
+            "status": "To Do"
+          },
+          {
+            "title": "Public /account shows the experience in use (read-only)",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md sections 7.2 to 7.5",
+          "docs/gaps/experiences.md EXP-G10"
+        ],
+        "layers": {
+          "ux": [
+            "Page entries: every public page (UX-13); public \"/account\" must show \"Experience in use (read-only)\". Rules UX-07, UX-09, UX-12, UX-13.",
+            "Copy: \"The look of the portal was updated\" (polite live region); ribbon \"Previewing Classic. Exit preview\"; expired \"This preview link has expired\".",
+            "Accessibility: the switch announces \"Layout updated\"; focus stays on the element that had it."
+          ],
+          "ui": [
+            "feedback PreviewRibbon; layout ExperienceShell cross-fade (motion xl)."
+          ],
+          "frontend": [
+            "packages/api-client: useResolvedExperience, experienceKeys.resolved; packages/ui: ExperienceProvider, useExperience; apps/public-portal/src/components/PortalShell.tsx reads the preview query parameter once and passes it to the hook.",
+            "Native storage: @react-native-async-storage/async-storage installed with npx expo install (value is not secret)."
+          ],
+          "backend": [
+            "Uses BL-18-15."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "One GET per minute per open tab, edge-cached for guests (BL-18-15)."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "Switch deferral with a dirty form; preview precedence; fallback order stored -> royal."
+          ],
+          "api": [],
+          "e2e": [
+            "Change the tenant experience while a member is on /matches: no network call to matches during the switch, scroll kept.",
+            "Preview link in one tab, normal tab unaffected; expired token falls back."
+          ]
+        }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-19-13",
+        "title": "Welcome page with a looping wedding video and sign-in",
+        "portal": "Public",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 5,
+        "story": "As a guest, I want a full-screen welcome with a calm destination-wedding video behind the promise, the two paths and a sign-in card, so that my first impression is premium and I can sign in without leaving the page.",
+        "acceptance": [
+          [
+            "a guest opens / on a laptop with a good connection",
+            "the page loads",
+            "the poster shows at once, one of the three clips chosen at random fades in over 1.2 s, muted, and the next clips follow in random order with cross-fades"
+          ],
+          [
+            "the same guest",
+            "they enter their phone number and press Send code on the welcome page",
+            "the OTP step appears in the same card (OtpSignInPanel), with the password tab available"
+          ],
+          [
+            "reduced motion, data saver, a 2g connection, a native app or a playback error",
+            "the page loads",
+            "only the poster shows and no video file is downloaded"
+          ],
+          [
+            "the tab is hidden or the video scrolls out of view",
+            "the page is visible again",
+            "the video paused while hidden and resumes"
+          ],
+          [
+            "the page in each experience on laptop, tablet and phone",
+            "it loads",
+            "promise, two paths, sign-in card and trust signals are above the fold (UX-06) and the visible options are within budget"
+          ],
+          [
+            "a signed-in member opens /",
+            "the page loads",
+            "the sign-in card is replaced by \"Continue my profile\""
+          ]
+        ],
+        "rules": [
+          {
+            "code": "ui.welcome_video_static",
+            "text": "Video files are static assets of the Public Portal (or CDN), never served through the API."
+          },
+          {
+            "code": "ui.welcome_video_budget",
+            "text": "Each file is 6 MB or less; MP4 H.264 and WebM VP9 at 1080p and 720p plus a poster JPG of 200 KB or less."
+          },
+          {
+            "code": "ui.welcome_video_random",
+            "text": "One clip at random per visit (kept for the session), then the others in random order."
+          },
+          {
+            "code": "ui.welcome_video_fallback",
+            "text": "Poster only on reduced motion, saveData, 2g or slow-2g, native, or error."
+          },
+          {
+            "code": "ui.welcome_video_licence",
+            "text": "Production ships only clips with a recorded licence decision (R-29)."
+          }
+        ],
+        "permissions": [
+          "Anonymous page; sign-in endpoints unchanged (AllowAnonymous)."
+        ],
+        "privacy": [
+          "No analytics or third-party player; the video is self-hosted. People in the clips are stock models and must not appear as members or as endorsing the platform (R-29)."
+        ],
+        "events": [],
+        "errors": [
+          "identity.* sign-in errors in the card error slot with plain copy."
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Download the three Pexels clips, trim to 8-12 s loops, encode MP4 and WebM at 1080p and 720p and posters (script in design/ or scripts/, not run in CI)",
+            "status": "To Do"
+          },
+          {
+            "title": "Place hashed files under apps/public-portal/assets/welcome/ and record the licence source",
+            "status": "To Do"
+          },
+          {
+            "title": "WelcomeVideo (display) with clip rotation, cross-fade, pause control, visibility and intersection handling, poster fallback",
+            "status": "To Do"
+          },
+          {
+            "title": "LandingTemplate composition in app/index.tsx with SignInPanel inside the card; useWelcome gains the signed-in variant",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md sections 5.1 and 9",
+          "design/ux/uxStandards.json public \"/\" entry",
+          "docs/gaps/experiences.md EXP-G11",
+          "Owner decisions R-29, R-35"
+        ],
+        "layers": {
+          "ux": [
+            "Page entry: uxStandards.json public \"/\" (template Landing; must show: full-screen looping wedding video with three clips in random order, brand and one-line promise, sign-in card on the page, two paths, trust signals; primary \"Sign in / Send code\"; visible Send code, Email and password tab, Begin your journey, Visit a bureau, Create an account; overflow How it works, Plans, Success stories). Rules UX-01, UX-02, UX-03, UX-06, UX-07, UX-08, UX-09, UX-10, UX-12, UX-13.",
+            "States: loading = poster plus card at once; error = poster stays, nothing broken shown; success = OTP sent notice in the card; signed-in = Continue my profile.",
+            "Accessibility: video aria-hidden, pause control 44 px \"Pause background video\", scrim keeps AA contrast, focus starts on the phone field only after the skip link."
+          ],
+          "ui": [
+            "display WelcomeVideo; layout LandingTemplate; auth SignInPanel in the framed, glass or paper card variant. Figma: Landing frames per experience and device with the video poster (BL-07-08)."
+          ],
+          "frontend": [
+            "apps/public-portal/src/app/index.tsx and components/welcome/*; hook useWelcomeVideo (clip order, data saver, reduced motion, visibility); on web a <video> through react-native-web DOM element; native shows the poster (R-35)."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "Public portal image (nginx): serve /assets/welcome/* with Cache-Control public, max-age=31536000, immutable, correct MIME types (video/mp4, video/webm) and HTTP range requests enabled; gzip off for video."
+          ],
+          "deployment": [
+            "Production build excludes clips without a licence decision (build variable EXPO_PUBLIC_WELCOME_CLIPS, default \"1,2\" in production and \"1,2,3\" elsewhere)."
+          ],
+          "publish": [
+            "Release note; store listings unchanged (native shows posters)."
+          ],
+          "traffic": [
+            "Gateway/CDN: cache video and posters at the edge; allow range requests; no rate limit on static assets beyond the default."
+          ],
+          "resources": [
+            "Portal pod memory unchanged (static files); expect up to 6 MB egress per new web visitor; CDN recommended once R-06/R-08 are provided."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "useWelcomeVideo: random order without repeats, fallback conditions."
+          ],
+          "api": [],
+          "e2e": [
+            "Playwright: with reducedMotion reduce no video request is made; with no-preference one clip request starts and the poster shows first; Send code works on the welcome page; budgets per experience on laptop, tablet, phone."
+          ]
+        }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-19-14",
+        "title": "Apply the motion system in the Data Entry and Metadata portals",
+        "portal": "Data Entry, Metadata",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 5,
+        "story": "As bureau staff and platform admins, I want the same smooth, reduced-motion-aware transitions in the Bureau Workbench and the Control Center, so that the whole application feels like one product.",
+        "acceptance": [
+          [
+            "the Data Entry Portal",
+            "I open a member, switch section tabs, open the history and revert a change",
+            "the route enters with fade and rise, the tab indicator slides, history rows appear with the list motion and the reverted row updates without re-animating the list"
+          ],
+          [
+            "the Metadata Portal on a tablet",
+            "I open the drawer and an OverflowMenu",
+            "they slide and scale with the shared tokens"
+          ],
+          [
+            "reduced motion is on",
+            "I use either portal",
+            "only short fades remain"
+          ],
+          [
+            "tables refresh (payments, members)",
+            "data reloads",
+            "rows do not animate"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "ui.motion_tokens_only",
+            "text": "Same tokens and primitives as BL-19-11; no portal-specific animation code."
+          },
+          {
+            "code": "ui.motion_no_reload_animation",
+            "text": "DataTable refreshes never animate existing rows."
+          }
+        ],
+        "permissions": [
+          "Not applicable."
+        ],
+        "privacy": [
+          "No change."
+        ],
+        "events": [],
+        "errors": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "MotionProvider in both apps' root layouts",
+            "status": "To Do"
+          },
+          {
+            "title": "DataTable row appear and remove with AnimatedList rules",
+            "status": "To Do"
+          },
+          {
+            "title": "Check every staff screen for ad hoc animations and replace them with primitives",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md section 8",
+          "docs/gaps/experiences.md EXP-G09"
+        ],
+        "layers": {
+          "ux": [
+            "Rule UX-09 and UX-10 for every page entry of the dataEntry (18 pages) and metadata (21 pages) portals in design/ux/uxStandards.json; no page content or budget changes."
+          ],
+          "ui": [
+            "Uses BL-19-11 primitives; DataTable (display) gains row motion."
+          ],
+          "frontend": [
+            "apps/data-entry-portal and apps/metadata-portal root _layout.tsx wrap in MotionProvider; react-native-reanimated installed with npx expo install."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "Native rebuild for both staff apps."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "api": [],
+          "e2e": [
+            "Playwright reduced-motion and normal runs on Members, Edit member, History (Data Entry) and Portal UI, Payments (Metadata): transform and opacity only, durations within tokens."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "epic": "EPIC-07",
+    "stories": [
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-07-08",
+        "title": "Figma designs of the three structures for every Public Portal template",
+        "portal": "Public",
+        "area": "design",
+        "priority": "P0",
+        "points": 5,
+        "story": "As a designer and frontend engineer, I want Figma frames of Royal, Premium and Classic for every page template on laptop, tablet and phone, plus shell states and a motion spec, so that implementation follows one agreed structure.",
+        "acceptance": [
+          [
+            "the Figma plugin runs",
+            "it draws 03 Screens / Public Portal",
+            "there is one frame per experience x template x device (3 x 9 x 3 = 81) named \"<Experience> / <Template> / <Device>\""
+          ],
+          [
+            "each template frame",
+            "a reviewer counts the visible options",
+            "they match the per-page table in docs/specs/experiences.md section 6 for the example page shown"
+          ],
+          [
+            "each experience",
+            "the shell section is opened",
+            "it shows Royal sidebar Open, Collapsed and Closed; Premium top bar with Menu on laptop and sheet on phone; Classic masthead with More on laptop and sheet on phone"
+          ],
+          [
+            "each experience",
+            "the motion frame is opened",
+            "it lists the motion catalogue with durations and easings from section 8"
+          ],
+          [
+            "the Metadata and Data Entry sections",
+            "they are opened",
+            "they include Portal UI and experience and Account and experience frames with the switch and preview"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "design.free_plan_pages",
+            "text": "Stay within 01 Foundations, 02 Components, 03 Screens (free plan); one section per portal."
+          },
+          {
+            "code": "design.tokens_only",
+            "text": "Frames use tokens.json values only."
+          }
+        ],
+        "permissions": [
+          "Not applicable."
+        ],
+        "privacy": [
+          "Sample people and stock photos only."
+        ],
+        "events": [],
+        "errors": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Extend design/figma-plugin/src/experiences.js with the nine templates per device",
+            "status": "To Do"
+          },
+          {
+            "title": "Shell state, state (empty, loading, error) and motion spec frames per experience",
+            "status": "To Do"
+          },
+          {
+            "title": "Components for the variants in section 10 in 02 Components",
+            "status": "To Do"
+          },
+          {
+            "title": "List every frame in design/tokens/screens.json",
+            "status": "To Do"
+          },
+          {
+            "title": "npm run design:build, run the plugin, npm run design:pull (no --force)",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md section 12",
+          "docs/gaps/experiences.md EXP-G12",
+          "design/figma-plugin/src/experiences.js"
+        ],
+        "layers": {
+          "ux": [
+            "Each frame shows its example page entry from design/ux/uxStandards.json (Landing \"/\", Auth \"/sign-in\", Hub \"/onboarding\", List \"/matches\", Detail \"/profile-view/[profileId]\", Workspace \"/profile\", Wizard \"/profile-wizard\", Conversation \"/chat/[conversationId]\", Commerce \"/plans\") with must-show above the fold, one primary, visible within budget and overflow open in a companion frame. Rules UX-01 to UX-07, UX-09, UX-10, UX-13."
+          ],
+          "ui": [
+            "design/tokens/screens.json entries for the 81 template frames, 9 shell frames, 9 state frames, 3 motion frames, plus the two staff switch frames; 02 Components: ExperienceShell parts, TopBar, Masthead, TabRow, FloatingMenuButton, StickyActionBar, card and button variants, BiodataRows, WelcomeVideo poster."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "api": [],
+          "e2e": [
+            "npm run design:pull exports the frames; e2e screenshots in BL-21-05 are compared by eye with them."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "epic": "EPIC-21",
+    "stories": [
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-21-05",
+        "title": "Playwright checks of structures, action budgets and motion per experience",
+        "portal": "Public",
+        "area": "qa",
+        "priority": "P1",
+        "points": 5,
+        "story": "As the product owner, I want automated checks that every Public Portal page respects its must-show, primary action, action budget and overflow in each experience and device, and that motion follows the rules, so that the three structures never drift from the UX standards.",
+        "acceptance": [
+          [
+            "the e2e suite runs with the experience forced to Royal, Premium and Classic (preview token) at 1440, 834 and 390 px",
+            "it visits all 29 public routes",
+            "each page shows exactly one primary-styled button, visible options within the budget of that experience and device, and its overflow items inside the overflow container"
+          ],
+          [
+            "a page breaks a budget",
+            "the suite runs",
+            "it fails naming the page, experience, device, count and budget"
+          ],
+          [
+            "reducedMotion \"reduce\"",
+            "the suite opens menus, sheets and pages",
+            "no transform animation runs and no welcome video downloads"
+          ],
+          [
+            "the suite finishes",
+            "findings exist",
+            "they are written to docs/qa/findings-<date>.md"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "qa.experience_matrix",
+            "text": "29 routes x 3 experiences x 3 devices; guests for guest pages, a seeded member for signed-in pages."
+          },
+          {
+            "code": "qa.budget_source",
+            "text": "Budgets and page entries are read from design/ux/uxStandards.json, never copied."
+          }
+        ],
+        "permissions": [
+          "Uses the seeded member and staff accounts; preview tokens from a staff session."
+        ],
+        "privacy": [
+          "Seeded demo data only."
+        ],
+        "events": [],
+        "errors": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "data-testid conventions: primary-action, visible-option, overflow-trigger, overflow-item in the templates (BL-19-07)",
+            "status": "To Do"
+          },
+          {
+            "title": "Playwright project per experience and viewport",
+            "status": "To Do"
+          },
+          {
+            "title": "Budget, must-show and overflow assertions driven by uxStandards.json",
+            "status": "To Do"
+          },
+          {
+            "title": "Motion assertions (transform and opacity only, durations within tokens, reduced motion)",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md sections 2, 6 and 8",
+          "docs/gaps/experiences.md EXP-G13"
+        ],
+        "layers": {
+          "ux": [
+            "Checks every public page entry in design/ux/uxStandards.json against rules UX-01, UX-02, UX-03, UX-04, UX-06, UX-09 and UX-13 per experience and device."
+          ],
+          "ui": [
+            "Templates expose data-testid hooks (no visual change)."
+          ],
+          "frontend": [
+            "tests/e2e or demo/ Playwright config: projects royal, premium, classic x laptop, tablet, phone."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "CI job runs the matrix nightly and on pull requests touching packages/ui or apps/public-portal."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "CI runner time about 15 minutes for the matrix; shard by experience."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "api": [],
+          "e2e": [
+            "This story is the e2e suite."
+          ]
+        }
       }
     ]
   }

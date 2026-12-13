@@ -639,13 +639,14 @@
     "stories": [
       { "text": "As a super admin, I want to manage master data (religions, castes, languages, education, occupations, locations) so that forms and filters stay consistent.", "priority": "P0" },
       { "text": "As a super admin, I want feature flags so that features can be enabled per tenant without a release.", "priority": "P1" },
-      { "text": "As a super admin, I want an audit log of every administrative change.", "priority": "P0" }
+      { "text": "As a super admin, I want an audit log of every administrative change.", "priority": "P0" },
+      { "text": "As a platform admin or bureau admin, I want to choose the Public Portal experience (Royal, Premium or Classic) as a platform default with tenant and optional branch overrides, preview it and have members see it without a release (BL-18-15 to BL-18-17, docs/specs/experiences.md).", "priority": "P0" }
     ],
     "acceptance": [
       { "story": "Audit", "scenarios": [["a matchmaker changes a profile's visibility from Private to Members Only", "the change is saved", "an audit entry records actor, tenant, old and new value, IP, user agent and correlation id"]] }
     ],
     "functional": ["User, role and permission management (RBAC + policy-based).", "Configuration and feature flags (global and per tenant).", "Lookup values / master data.", "Verification queue access.", "Audit log search and export."],
-    "rules": ["Never check role names in code; use permissions and policies.", "Support agents cannot see ID documents or payment details.", "Audit log is append-only."],
+    "rules": ["Never check role names in code; use permissions and policies.", "Support agents cannot see ID documents or payment details.", "Audit log is append-only.", "Experience resolution: preview token, branch override (only when the tenant allows it), tenant override, platform default, then royal; tenant and branch come from IMemberPlacementReader on the server; there is no per-member experience (admin.experience_*)."],
     "aggregate": "Configuration",
     "entities": [["AdminUser", "admin.admin_users"], ["Configuration", "admin.configurations"], ["FeatureFlag", "admin.feature_flags"], ["LookupValue", "admin.lookup_values"], ["AuditLog", "audit.audit_logs"]],
     "events": { "publishes": ["ConfigurationChanged", "FeatureFlagChanged"], "consumes": ["all auditable events"] },

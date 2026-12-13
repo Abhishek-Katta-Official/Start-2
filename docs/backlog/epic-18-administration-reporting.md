@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-106](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-106) | Build | 19.Admin, 20.Reporting, apps/metadata-portal | 18 | 3 | 17% |
+| [SCRUM-106](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-106) | Build | 19.Admin, 20.Reporting, apps/metadata-portal | 21 | 3 | 14% |
 
 ## Purpose
 
@@ -27,7 +27,7 @@ Implement admin, member, matchmaker, branch and finance dashboards, user, role a
 | [ ] To Do | [SCRUM-169](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-169) | Story | JP6-05 - Report marriages by branch and matchmaker |
 | [x] Done | [SCRUM-174](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-174) | Story | JP7-05 - Audit staff actions |
 
-## To do: missing work (14)
+## To do: missing work (17)
 
 ### [ ] BL-18-01 Manage master data
 
@@ -297,6 +297,366 @@ As a platform admin, I want every Metadata Portal change (UI, permissions, prefe
 
 - Done: every Metadata change saved as a draft, published with a version, discarded; Overview lists configuration changes and publishes all drafts
 - Open: roll back to an earlier version, scheduled publishing
+
+### [ ] BL-18-15 Experience configuration with tenant and branch overrides and a resolved-experience API
+
+**Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** backend | **Cycle:** EXP-1
+
+As a platform admin or bureau admin, I want the Public Portal experience (Royal, Premium or Classic) stored as a platform default with optional tenant and branch overrides, and resolved on the server for every visitor, so that members of a bureau all see the structure the bureau chose without a release.
+
+**Acceptance criteria**
+
+- **Given** the published portal-ui/public document has experience "premium" and no overrides exist **when** a guest calls GET /api/admin/portal-ui/public/experience **then** the response is { experience: "premium", source: "platform" } with Cache-Control public, max-age=60, stale-while-revalidate=600 and an ETag.
+- **Given** the member's tenant has an override "classic" **when** the signed-in member calls the endpoint **then** the response is { experience: "classic", source: "tenant" } with Cache-Control private, max-age=60 and Vary: Authorization.
+- **Given** the tenant allows branch overrides and the member's branch is set to "royal" **when** the member calls the endpoint **then** the source is "branch" and the experience is "royal".
+- **Given** the tenant does not allow branch overrides **when** a branch admin sets a branch override **then** the call fails with 409 admin.experience_branch_override_disabled.
+- **Given** a tenant admin of tenant A **when** they try to set the override of tenant B **then** the call fails with 403 admin.experience_forbidden and nothing is written.
+- **Given** two admins edit the same override **when** the second save arrives with an old expectedVersion **then** it fails with 409 admin.experience_conflict.
+- **Given** nothing is published and the database is unreachable **when** the endpoint is called **then** the response is { experience: "royal", source: "default" } and never a 500.
+- **Given** a staff member asks for a preview token for "classic" **when** the Public Portal calls the endpoint with ?preview=<token> within 30 minutes **then** the source is "preview" and the experience is "classic"; after 30 minutes the token is ignored and resolution falls through.
+
+**Tasks**
+
+- [ ] Domain: ExperienceKind enum, PortalExperienceOverride entity (Portal, Level, TenantId, BranchId, Experience, IsBranchOverrideAllowed, RowVersion), ExperienceResolution rule in Domain/Rules with unit tests
+- [ ] PortalUiSettings gains experience (C# DTO and api-client type); ConfigurationRules validates the value for portal-ui documents
+- [ ] ExperienceService (resolve, set tenant, set branch, allow branch overrides, issue preview token) with ICacheStore caching for 60 s and eviction on change
+- [ ] ExperienceController and the anonymous resolved endpoint with cache headers and ETag
+- [ ] Permissions in the Identity catalogue (identity-brick, separate commit)
+- [ ] api-client: experienceApi (readResolved, readTenant, setTenant, setBranch, allowBranchOverrides, createPreviewToken), experienceKeys
+- [ ] MCP tool admin_experience_resolve (ReadOnly)
+
+**1. UX**
+
+- No new page. The resolved experience drives every Public Portal page entry in design/ux/uxStandards.json (rule UX-13); the Public /account entry shows "Experience in use (read-only)".
+- Copy for errors shown by the staff screens (BL-18-16, BL-18-17): "You can change the experience only for your own bureau or branch", "Branch choices are turned off for this bureau", "Someone else changed this a moment ago. We loaded the latest."
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- api-client experienceApi and experienceKeys (resolved, tenant(tenantId)); PortalUiSettings.experience; export from index.ts. No screen in this story.
+
+**4. Backend**
+
+- Admin brick: ExperienceController (/api/admin/experiences/...) and an action on ConfigurationController for GET portal-ui/{portal}/experience; IExperienceService and ExperienceService in BusinessLogicServices; ExperienceResolution, ExperienceOverrideRules in Domain/Rules; mappers ExperienceMapper.
+- Reads IMemberPlacementReader, IStaffScopeReader, ITenantDirectory, IBranchDirectory (SharedKernel only; no brick reference).
+- Data protection purpose "experience-preview" with ITimeLimitedDataProtector.
+
+**5. Database**
+
+- admin.PortalExperienceOverrides: Id, Portal nvarchar(32), Level nvarchar(16) (Tenant, Branch), TenantId uniqueidentifier not null, BranchId uniqueidentifier null, Experience nvarchar(16), IsBranchOverrideAllowed bit (tenant rows), RowVersion, audit and soft-delete columns. Implements ITenantScoped.
+- Unique filtered indexes: (Portal, TenantId) where Level = Tenant and IsDeleted = 0; (Portal, BranchId) where Level = Branch and IsDeleted = 0. Check constraint: Branch rows have BranchId.
+- Migration AddPortalExperienceOverrides; no backfill (no rows means platform default).
+
+**6. Docker image**
+
+- API image: no new variables. Data protection keys must be shared by all API replicas (already required for cookies); confirm the key ring is persisted (platform-engineer).
+
+**7. Deployment**
+
+- Run the Admin migration in the migration Job before the API rollout. Rollback: the table is additive; old API versions ignore it and the portals fall back to royal.
+- No feature flag: with no overrides and no published experience the behaviour equals today (royal).
+
+**8. Publish**
+
+- Release note: "Bureaus can now choose how the member portal looks: Royal, Premium or Classic."
+
+**9. Traffic controller**
+
+- Gateway route /api/admin/portal-ui/* already anonymous; allow GET .../experience to be cached by the edge for anonymous requests only (respect Cache-Control and Vary: Authorization).
+- Rate limit the preview-token endpoint with the staff limit (10 per minute per user).
+
+**10. Resource controller**
+
+- No new pods or CronJobs. Expected load: one call per portal start plus one per minute per open tab; served from ICacheStore.
+
+**Business rules**
+
+- `admin.experience_values`: Experience is one of royal, premium, classic (case-insensitive, stored lower-case).
+- `admin.experience_platform_default`: The platform default is the experience property of the published portal-ui/public configuration document (draft, publish, discard and version history unchanged).
+- `admin.experience_resolution`: Resolution order: valid preview token, branch override (only when the tenant allows it), tenant override, platform default, built-in royal.
+- `admin.experience_placement_server_side`: Tenant and branch come from IMemberPlacementReader for the signed-in user; the request never supplies them. Guests, members without a tenant and logins without a member account get the platform default.
+- `admin.experience_scope`: Staff change overrides only inside their scope (IStaffScopeReader): tenant admins their tenant, branch admins their branch.
+- `admin.experience_branch_requires_allow`: Branch overrides exist only while the tenant row has IsBranchOverrideAllowed; turning it off deletes (soft) the tenant's branch overrides.
+- `admin.experience_concurrency`: Override changes carry expectedVersion (row version).
+- `admin.experience_preview_token`: Preview tokens are ITimeLimitedDataProtector tokens (purpose "experience-preview", 30 minutes) carrying portal and experience only.
+- `admin.experience_audit`: Every change writes an AuditEntry (actor, level, tenant, branch, old, new).
+- `admin.experience_no_member_choice`: There is no per-member experience (R-30).
+
+**Permissions and scope**
+
+- GET /api/admin/portal-ui/{portal}/experience: AllowAnonymous.
+- PUT /api/admin/experiences/tenants/{tenantId} and PUT /api/admin/experiences/tenants/{tenantId}/branch-overrides (allow on or off): ADMIN.EXPERIENCE.TENANT.MANAGE, tenant scope.
+- PUT /api/admin/experiences/branches/{branchId} and DELETE: ADMIN.EXPERIENCE.TENANT.MANAGE, branch scope; GET /api/admin/experiences/tenants/{tenantId}: same permission, read.
+- Platform default through the existing /api/admin/configuration/portal-ui/public draft and publish: ADMIN.EXPERIENCE.MANAGE (platform scope) in addition to the existing PlatformAdmin policy.
+- POST /api/admin/experiences/preview-tokens: ADMIN.EXPERIENCE.PREVIEW (all staff roles).
+- New permissions seeded in the Identity catalogue (identity-brick): ADMIN.EXPERIENCE.MANAGE (PLATFORM_SUPER_ADMIN), ADMIN.EXPERIENCE.TENANT.MANAGE (TENANT_ADMIN, BRANCH_ADMIN), ADMIN.EXPERIENCE.PREVIEW (all staff roles) (default R-32).
+
+**Privacy and safety**
+
+- The resolved response contains no member data; tenant and branch ids are not returned to members.
+- Preview tokens carry no user id that a viewer can read and grant no data access.
+- Audit entries hold ids and codes only.
+
+**Events**
+
+- AuditEntry admin.experience_changed. No integration event: the Admin brick has no outbox and no brick subscribes (gap EXP-G14).
+
+**API error codes**
+
+- admin.experience_unknown (400): value is not royal, premium or classic.
+- admin.experience_forbidden (403): tenant or branch outside the staff scope.
+- admin.experience_branch_override_disabled (409): branch override while the tenant does not allow it.
+- admin.experience_conflict (409): stale expectedVersion.
+- admin.experience_not_found (404): unknown tenant or branch (checked through ITenantDirectory and IBranchDirectory).
+- configuration.unknown_area (400): unchanged for other areas.
+
+**SharedKernel contracts**
+
+- IMemberPlacementReader (src/BuildingBlocks/Matrimony.SharedKernel): implemented by 02 Member; used by 19 Admin; change: existing, no change
+- IStaffScopeReader (src/BuildingBlocks/Matrimony.SharedKernel): implemented by 01 Identity; used by 19 Admin; change: existing, no change
+
+**Migrations**
+
+- Admin brick: AddPortalExperienceOverrides (table admin.PortalExperienceOverrides).
+
+**Unit tests**
+
+- ExperienceResolution: every order combination, disallowed branch override ignored, expired preview falls through, unknown value refused.
+- ExperienceOverrideRules: scope checks, allow flag off deletes branch overrides, conflict on stale version.
+
+**API tests**
+
+- Anonymous resolved call returns platform value and public cache headers; member call returns tenant value with private headers; cross-tenant PUT returns 403; branch PUT without allow returns 409; preview token round trip; stale expectedVersion returns 409.
+
+**Playwright end-to-end tests**
+
+- Covered with the screens in BL-18-16, BL-18-17 and BL-21-05.
+
+**Design**
+
+- docs/specs/experiences.md section 7
+- docs/gaps/experiences.md EXP-G01
+- docs/specs/19-admin.md, Project addition: portal experiences
+
+### [ ] BL-18-16 Switch the platform experience from the Metadata Portal with a live preview
+
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** frontend | **Cycle:** EXP-1
+
+As a platform admin, I want to choose Royal, Premium or Classic for the Public Portal on the Portal UI screen, see it in a live preview on laptop, tablet and phone, and publish it, so that I can change the member structure safely.
+
+**Acceptance criteria**
+
+- **Given** I open Portal UI and choose the Public Portal **when** I pick Classic in the Experience dropdown **then** the preview frame cross-fades to the Classic shell with sample Landing, List and Detail templates, and the draft is not yet published.
+- **Given** I switch the preview device tabs **when** I choose Phone **then** the preview shows the Classic phone masthead and tab row with four tabs plus More.
+- **Given** I press Publish **when** the publish succeeds **then** a success notice says "Members will see Classic within a minute" and the version history shows the new version.
+- **Given** I press "Open the Public Portal in preview" **when** the new tab opens **then** the Public Portal shows Classic with the ribbon "Previewing Classic. Exit preview" while members still see the published experience.
+- **Given** the Data Entry or Metadata portal is chosen **when** I look for the Experience dropdown **then** it is not shown (experiences apply to the Public Portal only, R-34).
+
+**Tasks**
+
+- [ ] ExperienceSwitch (admin category): SelectField with the three experiences and a one-line description of each structure
+- [ ] ExperiencePreview (admin category): device tabs (SegmentedTabs Laptop, Tablet, Phone) and a scaled frame with ExperienceShell and sample templates
+- [ ] Portal UI screen: Experience section for the Public Portal, wired into the existing draft and publish (PortalUiPanel, portalUiMapper)
+- [ ] Open in preview: create a preview token and open the Public Portal URL with ?preview=
+- [ ] Figma: Metadata Portal / Portal UI and experience frame (BL-07-08)
+
+**1. UX**
+
+- Page entry: uxStandards.json metadata "/portal-ui" (must show: Portal dropdown, Experience switch with live preview, Hidden tabs, Maintenance notice, Draft vs published; primary Publish; visible Portal, Experience, Hidden tabs, Save draft, Publish; overflow Discard draft, Version history). Rules UX-01, UX-02, UX-03, UX-05 (three experiences in a SelectField because each needs a description), UX-07, UX-09, UX-12.
+- Flow: choose portal -> choose experience -> preview cross-fades (xl) -> switch device -> Save draft or Publish -> success notice. States: loading skeleton of the preview frame; error "We couldn't load the published settings. Try again."; success "Members will see Classic within a minute"; unsaved draft badge.
+- Accessibility: preview frame is labelled "Preview of the Public Portal in Classic on Phone" and is not focusable inside; device tabs are a tablist. Laptop: settings left (5 columns), preview right (7); tablet: preview under the settings; phone: preview behind a "Show preview" button that opens a full-screen sheet.
+
+**2. UI**
+
+- @matrimony/ui admin: ExperienceSwitch, ExperiencePreview (props types in types/). Uses layout ExperienceShell and the templates from BL-19-07 with sample data, navigation SegmentedTabs, inputs SelectField, feedback Notice. Control Center theme tokens only.
+
+**3. Frontend**
+
+- apps/metadata-portal/src/app/portal-ui.tsx: add the Experience section; hooks useExperienceDraft (reads and writes the experience field of the portal-ui draft) and usePreviewLink (experienceApi.createPreviewToken); mapper portalUiMapper gains experience; query keys from configuration and experienceKeys.
+
+**4. Backend**
+
+- Uses BL-18-15 endpoints only.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- Metadata portal image: new build-time variable EXPO_PUBLIC_PUBLIC_PORTAL_URL (default http://localhost:8081) for the preview link.
+
+**7. Deployment**
+
+- Set EXPO_PUBLIC_PUBLIC_PORTAL_URL per environment in the portal build (www. host of R-26).
+
+**8. Publish**
+
+- Release note in the Control Center: "Choose the member portal experience on Portal UI."
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `admin.experience_platform_default`: The choice is saved into the portal-ui/public draft and goes live only on Publish.
+- `ui.experience_preview_is_local`: The in-page preview renders shared components with sample data; it never calls member APIs.
+
+**Permissions and scope**
+
+- RequirePlatformAdmin screen; save and publish need ADMIN.EXPERIENCE.MANAGE; preview token needs ADMIN.EXPERIENCE.PREVIEW. Platform scope.
+
+**Privacy and safety**
+
+- Preview uses sample people and stock photos, never real members.
+
+**Events**
+
+- AuditEntry admin.experience_changed on publish (through the configuration publish).
+
+**API error codes**
+
+- admin.experience_unknown (400), configuration.too_large (400), 403 without permission; shown as plain notices, never as codes (UX-12).
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- portalUiMapper keeps unknown fields and round-trips experience.
+
+**API tests**
+
+- Covered by BL-18-15.
+
+**Playwright end-to-end tests**
+
+- Metadata Portal: choose Classic, preview phone, publish; Public Portal guest sees Classic within one refresh.
+- Open in preview shows the ribbon; a second guest browser still sees the published experience.
+
+**Design**
+
+- docs/specs/experiences.md sections 7.1 and 7.4
+- design/ux/uxStandards.json metadata /portal-ui entry
+- docs/gaps/experiences.md EXP-G02
+
+### [ ] BL-18-17 Switch the bureau experience from the Data Entry Portal within the staff scope
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** frontend | **Cycle:** EXP-1
+
+As a tenant admin (or a branch admin when the bureau allows it), I want to choose the experience my bureau's members see and preview it, so that the portal matches how our matchmakers guide members.
+
+**Acceptance criteria**
+
+- **Given** I am a tenant admin **when** I open Account and experience **then** I see my bureau's current experience, whether it comes from the platform default or our choice, and the Experience dropdown.
+- **Given** I choose Premium and save **when** a member of my bureau opens the Public Portal **then** they see Premium within a minute; members of other bureaus are unchanged.
+- **Given** I turn on "Let branches choose" **when** a branch admin of Karimnagar opens the screen **then** they can set a branch experience; with the switch off they see the bureau choice read-only with "Branch choices are turned off for this bureau".
+- **Given** I am a matchmaker **when** I open the screen **then** I can only preview (Preview button), not change.
+- **Given** I choose "Use the platform default" **when** I save **then** the tenant override is removed and members get the platform default.
+
+**Tasks**
+
+- [ ] Account and experience screen: Experience section (ExperienceSwitch with "Use the platform default", source label, Let branches choose toggle for tenant admins)
+- [ ] Branch row list for tenant admins when branch choices are on (SelectField per branch)
+- [ ] Preview with ExperiencePreview and Open in preview
+- [ ] Hooks useBureauExperience, useBranchExperiences; mapper bureauExperienceMapper
+
+**1. UX**
+
+- Page entry: uxStandards.json dataEntry "/account" (must show: Contacts and sessions, Experience switch for my bureau (tenant) or branch with preview; primary Save; visible Experience dropdown, Save, Change password, Sign out; overflow Sign out other sessions). The Let branches choose toggle and branch rows sit inside the Experience section and count once as a pattern (UX-02). Rules UX-01, UX-02, UX-04, UX-05, UX-07, UX-08, UX-12.
+- States: loading skeleton; read-only view for matchmakers with "Your bureau uses Premium. Ask your bureau admin to change it."; conflict "Someone else changed this a moment ago. We loaded the latest."; success "Members of Sri Lakshmi Marriage Bureau will see Premium within a minute".
+- Mobile: preview opens as a full-screen sheet; tablet and laptop: preview beside the form.
+
+**2. UI**
+
+- Reuses ExperienceSwitch and ExperiencePreview (admin), ToggleSwitch, SelectField, Notice. Bureau Workbench theme tokens.
+
+**3. Frontend**
+
+- apps/data-entry-portal/src/app/account.tsx gains the Experience section (components/account/BureauExperienceSection.tsx); hooks useBureauExperience, useBranchExperiences; experienceKeys.tenant(tenantId).
+
+**4. Backend**
+
+- Uses BL-18-15 endpoints only.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- Data Entry portal image: EXPO_PUBLIC_PUBLIC_PORTAL_URL build variable (as BL-18-16).
+
+**7. Deployment**
+
+- Same variable per environment.
+
+**8. Publish**
+
+- Release note for bureaus: "Choose how your members' portal looks."
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `admin.experience_scope`: The screen lists only the tenant and branches in the staff scope.
+- `admin.experience_branch_requires_allow`: Branch choices appear only when the tenant allows them.
+- `ui.experience_role_view`: Matchmakers and branch staff see the experience read-only with Preview.
+
+**Permissions and scope**
+
+- RequireStaff screen. Change: ADMIN.EXPERIENCE.TENANT.MANAGE in tenant or branch scope; preview: ADMIN.EXPERIENCE.PREVIEW. Tenant from the staff default tenant (TenantResolutionMiddleware).
+
+**Privacy and safety**
+
+- Preview uses sample data only.
+
+**Events**
+
+- AuditEntry admin.experience_changed.
+
+**API error codes**
+
+- admin.experience_forbidden (403), admin.experience_branch_override_disabled (409), admin.experience_conflict (409, reload and say so), admin.experience_not_found (404).
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- bureauExperienceMapper: platform default option maps to removal.
+
+**API tests**
+
+- Covered by BL-18-15.
+
+**Playwright end-to-end tests**
+
+- Tenant admin sets Premium; a seeded member of that tenant sees Premium; a platform-path member still sees the platform default.
+- Matchmaker sees read-only view; branch admin blocked until branch choices are on.
+
+**Design**
+
+- docs/specs/experiences.md section 7.1
+- design/ux/uxStandards.json dataEntry "/account" entry
+- docs/gaps/experiences.md EXP-G03
+- Owner decisions R-30, R-32
 
 ## Done in this backlog (0)
 
