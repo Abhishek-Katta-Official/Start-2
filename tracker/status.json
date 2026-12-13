@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-12T20:17:55.047Z",
+  "updatedOn": "2026-12-13T05:24:55.780Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -53,17 +53,17 @@
       "number": 6,
       "name": "Test",
       "agent": "e2e-tester",
-      "status": "running",
+      "status": "done",
       "commit": null,
-      "summary": "Playwright tests of the whole application"
+      "summary": "67 tests: 61 pass, 6 confirmed bugs; 11 findings (5 existing)"
     },
     {
       "number": 7,
       "name": "Fix and repeat",
       "agent": "main session",
-      "status": "pending",
+      "status": "running",
       "commit": null,
-      "summary": "Fix findings, loop steps 1 to 7"
+      "summary": "Fixing QA findings and review items"
     },
     {
       "number": 8,
@@ -191,20 +191,21 @@
       "notes": "6 fixed (2 high: walk-in phone probing, block leak), 7 open in docs/qa/review-2026-12-13.md; 758 tests pass",
       "model": "opus",
       "effort": "high",
-      "modelNote": "Chosen by the router: high-risk review across 5 bricks"
+      "modelNote": "Router: high-risk review across 5 bricks"
     },
     {
       "name": "e2e-tester",
       "role": "Playwright tests",
       "step": 6,
-      "status": "pending",
+      "status": "done",
       "branch": null,
       "stories": [],
-      "startedOn": null,
-      "finishedOn": null,
-      "notes": "",
-      "model": null,
-      "effort": null
+      "startedOn": "2026-12-13T04:58:00.273Z",
+      "finishedOn": "2026-12-13T05:24:55.483Z",
+      "notes": "67 tests (61 pass, 6 confirmed bugs); 11 findings; demo tours 5/5 on fresh portals",
+      "model": "opus",
+      "effort": "high",
+      "modelNote": "Router: payments and privacy in scope across 9 bricks"
     },
     {
       "name": "demo-producer",
@@ -360,7 +361,6 @@
   "remaining": [
     "Merge Identity, Interest, Privacy and safety, Profile, then Search last",
     "Add the Privacy centre and Photo requests screens to the design tokens",
-    "Step 6: Playwright tests for all 15 stories",
     "Step 7: fix what step 6 finds",
     "Step 8: demos for photo requests, privacy centre, polite replies and search",
     "Mark stories Done in jira/plan and regenerate the backlog"
