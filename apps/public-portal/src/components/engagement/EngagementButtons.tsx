@@ -1,11 +1,12 @@
 import { PremiumButton } from '@matrimony/ui';
-import type { EngagementProps } from '../../types/EngagementProps';
+import type { EngagementButtonsProps } from '../../types/EngagementButtonsProps';
 
-export function EngagementButtons({ engagement, canShortlist = true }: EngagementProps) {
+export function EngagementButtons({ engagement, canShortlist = true, personName }: EngagementButtonsProps) {
+  const suffix = personName ? ` ${personName}` : '';
   return (
     <>
-      {canShortlist && <PremiumButton label="Shortlist" variant="secondary" onPress={engagement.shortlist} />}
-      {!engagement.isComposing && <PremiumButton label="Send interest" variant="gold" onPress={engagement.compose} />}
+      {canShortlist && <PremiumButton label="Shortlist" accessibilityLabel={`Shortlist${suffix}`} variant="secondary" onPress={engagement.shortlist} />}
+      {!engagement.isComposing && <PremiumButton label="Send interest" accessibilityLabel={`Send interest${personName ? ` to ${personName}` : ''}`} variant="gold" onPress={engagement.compose} />}
     </>
   );
 }
