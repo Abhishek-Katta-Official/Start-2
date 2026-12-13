@@ -158,6 +158,7 @@ async function buildMastheadShell(page, width) {
   const header = autoLayout('Masthead', 'VERTICAL', { gap: T.spacing.sm, paddingY: T.spacing.lg, align: 'CENTER' });
   header.resize(width, 10);
   header.counterAxisSizingMode = 'FIXED';
+  header.primaryAxisSizingMode = 'AUTO';
   header.appendChild(await navText(THEME.label, '/', 'headline', 'primaryDark', false));
   const tabs = autoLayout('Tabs', 'HORIZONTAL', { gap: T.spacing.xl });
   const active = activeRouteOf(page);
@@ -254,6 +255,7 @@ async function buildPageHeading(page, experienceKey, width) {
   const heading = autoLayout('Heading', 'VERTICAL', { gap: T.spacing.xs, align: centered ? 'CENTER' : 'MIN' });
   heading.resize(width, 10);
   heading.counterAxisSizingMode = 'FIXED';
+  heading.primaryAxisSizingMode = 'AUTO';
   heading.appendChild(await textileOverline(page.audience === 'signedIn' ? 'PUBLIC PORTAL · MEMBER' : 'PUBLIC PORTAL', 'gold'));
   const title = await wrappedText(page.title, width > 500 ? 'displayLarge' : 'displayMedium', 'primaryDark', width);
   if (centered) title.textAlignHorizontal = 'CENTER';
@@ -274,6 +276,7 @@ async function buildSectionCard(title, width, rows) {
   const card = autoLayout(title, 'VERTICAL', { gap: T.spacing.sm, padding: T.spacing.lg, radius: T.radius.md });
   card.resize(width, 10);
   card.counterAxisSizingMode = 'FIXED';
+  card.primaryAxisSizingMode = 'AUTO';
   await fill(card, 'surface');
   await card.setStrokeStyleIdAsync(paintStyles.border.id);
   card.strokeWeight = 1;
@@ -292,6 +295,7 @@ async function buildRowCard(sample, width, index, experienceKey) {
   const row = autoLayout(sample[0], 'HORIZONTAL', { gap: T.spacing.md, padding: T.spacing.md, radius: structureOf(experienceKey) === 'classic' ? 0 : T.radius.md, align: 'CENTER' });
   row.resize(width, 10);
   row.primaryAxisSizingMode = 'FIXED';
+  row.counterAxisSizingMode = 'AUTO';
   if (structureOf(experienceKey) === 'classic') {
     row.strokes = [solidPaint(T.color.border.value)];
     row.strokeTopWeight = 0;
@@ -343,6 +347,7 @@ async function buildWorkspaceContent(page, experienceKey, width, device) {
     grid.counterAxisSpacing = T.spacing.lg;
     grid.resize(width, 10);
     grid.primaryAxisSizingMode = 'FIXED';
+    grid.counterAxisSizingMode = 'AUTO';
   }
   const cardWidth = twoColumns ? Math.floor((width - T.spacing.lg) / 2) : width;
   for (const item of page.mustShow) {
@@ -377,8 +382,8 @@ async function buildDetailContent(experienceKey, width, device) {
 async function buildAuthContent(page, width) {
   const card = await buildSignInCard(Math.min(width, 460), 1);
   if (page.route !== '/sign-in') {
-    card.children[0].characters = page.title;
-    card.children[1].characters = page.purpose;
+    card.findOne((node) => node.type === 'TEXT' && node.name === 'Card title').characters = page.title;
+    card.findOne((node) => node.type === 'TEXT' && node.name === 'Card purpose').characters = page.purpose;
   }
   return card;
 }
@@ -428,6 +433,7 @@ async function buildConversationContent(width, device) {
     const line = autoLayout('Line', 'HORIZONTAL', {});
     line.resize(width, 10);
     line.primaryAxisSizingMode = 'FIXED';
+    line.counterAxisSizingMode = 'AUTO';
     line.primaryAxisAlignItems = isMine ? 'MAX' : 'MIN';
     line.appendChild(bubble);
     column.appendChild(line);
@@ -435,6 +441,7 @@ async function buildConversationContent(width, device) {
   const composer = autoLayout('Composer', 'HORIZONTAL', { gap: T.spacing.sm, padding: T.spacing.sm, radius: T.radius.pill, align: 'CENTER' });
   composer.resize(width, 10);
   composer.primaryAxisSizingMode = 'FIXED';
+  composer.counterAxisSizingMode = 'AUTO';
   await fill(composer, 'surface');
   await composer.setStrokeStyleIdAsync(paintStyles.border.id);
   composer.strokeWeight = 1;
@@ -495,6 +502,7 @@ async function buildPageBody(page, experienceKey, width, device) {
   const body = autoLayout('Page', 'VERTICAL', { gap: T.spacing.lg, align: centered ? 'CENTER' : 'MIN' });
   body.resize(width, 10);
   body.counterAxisSizingMode = 'FIXED';
+  body.primaryAxisSizingMode = 'AUTO';
   body.appendChild(await buildPageHeading(page, experienceKey, width));
   const controls = await buildControls(page, experienceKey, device);
   if (templateOf(page) !== 'auth') body.appendChild(controls.row);
@@ -512,7 +520,7 @@ async function buildLaptopPage(page, experienceKey, isSidebarClosed) {
   const frame = plainFrame(`${TOKENS.experiences[experienceKey].name} · ${page.title} · Laptop${isSidebarClosed ? ' · sidebar closed' : ''}`, 1440, 900);
   await fill(frame, 'background');
   if (templateOf(page) === 'landing') frame.remove();
-  if (templateOf(page) === 'landing') return { frame: await { lean: buildLeanWelcome, premium: buildPremiumWelcome, classic: buildClassicWelcome }[structureOf(experienceKey)](), controls: null };
+  if (templateOf(page) === 'landing') return { frame: await { lean: buildLeanWelcome, premium: buildPremiumWelcome, classic: buildClassicWelcome }[structureOf(experienceKey)](experienceKey), controls: null };
   const isLean = structureOf(experienceKey) === 'lean';
   const contentX = isLean ? (isSidebarClosed ? 120 : 300) : structureOf(experienceKey) === 'premium' ? 96 : 240;
   const contentWidth = isLean ? 1440 - contentX - 60 : structureOf(experienceKey) === 'premium' ? 1248 : 960;
@@ -566,6 +574,7 @@ async function buildOverlay(name, title, items, width) {
   const column = autoLayout('Items', 'VERTICAL', { gap: T.spacing.xs, padding: T.spacing.md });
   column.resize(width, 10);
   column.counterAxisSizingMode = 'FIXED';
+  column.primaryAxisSizingMode = 'AUTO';
   column.appendChild(await text(title, 'headline', 'primaryDark'));
   for (const [label, route] of items) {
     const row = autoLayout(label, 'HORIZONTAL', { paddingX: T.spacing.sm, paddingY: 12, radius: T.radius.sm });
@@ -598,6 +607,7 @@ async function buildAnnotation(page, experienceKey, laptopControls, phoneControl
   const card = autoLayout(`Notes · ${page.title}`, 'VERTICAL', { gap: T.spacing.sm, padding: T.spacing.lg, radius: T.radius.md });
   card.resize(420, 10);
   card.counterAxisSizingMode = 'FIXED';
+  card.primaryAxisSizingMode = 'AUTO';
   await fill(card, 'surfaceMuted');
   card.appendChild(await wrappedText(`${page.title}  ${page.route}`, 'headline', 'primaryDark', 372));
   for (const [label, value] of lines) {
@@ -622,6 +632,7 @@ async function buildExperienceCover(experienceKey) {
   const card = autoLayout(`${experience.name} · cover`, 'VERTICAL', { gap: T.spacing.md, padding: T.spacing.xl, radius: T.radius.lg });
   card.resize(1440, 10);
   card.counterAxisSizingMode = 'FIXED';
+  card.primaryAxisSizingMode = 'AUTO';
   await fill(card, 'surface');
   const onDark = false;
   card.appendChild(await text(`${experience.name.toUpperCase()} · ${experience.layout.toUpperCase()} STRUCTURE · PUBLIC PORTAL`, 'overline', 'gold'));
@@ -641,6 +652,7 @@ async function buildStatesBoard(experienceKey) {
     const frame = autoLayout(`${TOKENS.experiences[experienceKey].name} · ${title}`, 'VERTICAL', { gap: T.spacing.md, padding: T.spacing.lg, radius: T.radius.md });
     frame.resize(420, 10);
     frame.counterAxisSizingMode = 'FIXED';
+    frame.primaryAxisSizingMode = 'AUTO';
     await fill(frame, 'surface');
     frame.appendChild(await text(title, 'headline', title === 'Error' ? 'danger' : 'primaryDark'));
     for (let index = 0; index < (title === 'Loading' ? 3 : 0); index += 1) {
@@ -769,11 +781,16 @@ async function buildPublicPortalExperiences(page, top) {
   const frames = {};
   const flows = [];
   let x = 0;
-  for (const experienceKey of Object.keys(TOKENS.experiences || {}).filter((key) => TOKENS.experiences[key].drawsScreens !== false)) {
+  for (const experienceKey of Object.keys(TOKENS.experiences || {}).filter((key) => TOKENS.experiences[key].drawsScreens !== false && isInRun(TOKENS.experiences[key].mode))) {
     await buildExperienceSection(page, experienceKey, x, top, frames, flows);
     x += 4300;
   }
-  page.flowStartingPoints = (page.flowStartingPoints || []).filter((flow) => !/Public Portal · (laptop|phone)$/.test(flow.name)).concat(flows);
+  // Figma rejects two starting points on the same frame, so a re-run drops any
+  // existing flow that shares a name or a frame with a new one, and keeps one
+  // flow per frame among the new ones.
+  const newFlows = flows.filter((flow, index) => flows.findIndex((other) => other.nodeId === flow.nodeId) === index);
+  const kept = (page.flowStartingPoints || []).filter((flow) => !newFlows.some((added) => added.name === flow.name || added.nodeId === flow.nodeId));
+  page.flowStartingPoints = kept.filter((flow, index) => kept.findIndex((other) => other.nodeId === flow.nodeId) === index).concat(newFlows);
   activateTheme('public');
   return Object.keys(frames).length;
 }

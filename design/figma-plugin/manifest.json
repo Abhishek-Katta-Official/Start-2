@@ -3,9 +3,30 @@
   "id": "matrimony-premium-design-generator",
   "api": "1.0.0",
   "main": "dist/code.js",
-  "editorType": ["figma"],
+  "editorType": [
+    "figma"
+  ],
   "documentAccess": "dynamic-page",
   "networkAccess": {
-    "allowedDomains": ["none"]
-  }
+    "allowedDomains": [
+      "none"
+    ]
+  },
+  "menu": [
+    {
+      "name": "Generate light and dark themes",
+      "command": "all"
+    },
+    {
+      "separator": true
+    },
+    {
+      "name": "Generate light theme only",
+      "command": "light"
+    },
+    {
+      "name": "Generate dark theme only",
+      "command": "dark"
+    }
+  ]
 }

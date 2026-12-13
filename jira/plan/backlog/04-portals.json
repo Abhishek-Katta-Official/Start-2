@@ -2945,6 +2945,31 @@
             "dark mode",
             "a profile photo or the welcome video is shown",
             "it is not inverted or dimmed and has a 1 px hairline"
+          ],
+          [
+            "the device setting changes while the portal is open and the choice is System",
+            "a second passes",
+            "the portal has switched mode with the 200 ms cross-fade and no data was reloaded"
+          ],
+          [
+            "the web portal in dark mode",
+            "the browser chrome and status bar are inspected",
+            "theme-color, color-scheme and the native status bar style match the mode"
+          ],
+          [
+            "an email, PDF export or printed page",
+            "it is produced while the portal is in dark mode",
+            "it is in light"
+          ],
+          [
+            "npm run design:build",
+            "a light colour token has no dark value",
+            "the build fails and names the token"
+          ],
+          [
+            "the Figma plugin menu",
+            "Generate dark theme only is chosen",
+            "only the dark styles, variable collections and frames are replaced and the light ones are untouched"
           ]
         ],
         "rules": [
@@ -2992,12 +3017,38 @@
           {
             "title": "Account: Appearance setting (Light, Dark, System); Playwright checks both modes",
             "status": "To Do"
+          },
+          {
+            "title": "Figma plugin menu: Generate light and dark / light only / dark only; mode-tagged nodes, styles and collections",
+            "status": "Done"
+          },
+          {
+            "title": "Detailed requirements DM-01 to DM-15 in docs/specs/experiences.md section 0.1; owner decisions R-36, R-37",
+            "status": "Done"
+          },
+          {
+            "title": "theme-color, color-scheme, status bar, navigation bar and splash per mode (DM-06, DM-07)",
+            "status": "To Do"
+          },
+          {
+            "title": "Dark brand mark and empty-state art; popup backdrop and video scrim per mode (DM-09, DM-10)",
+            "status": "To Do"
+          },
+          {
+            "title": "design:build fails on a light token without a dark value (DM-08)",
+            "status": "To Do"
+          },
+          {
+            "title": "Playwright both-mode runs with axe contrast checks and screenshots (DM-14)",
+            "status": "To Do"
           }
         ],
         "design": [
           "docs/specs/experiences.md section 0, VD-11",
           "design/ux/uxStandards.json UX-14",
-          "design/tokens/tokens.json modes"
+          "design/tokens/tokens.json modes",
+          "docs/specs/experiences.md section 0.1 (DM-01 to DM-15)",
+          "design/figma-plugin/manifest.json menu"
         ],
         "layers": {
           "ux": [

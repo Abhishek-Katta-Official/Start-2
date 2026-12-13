@@ -58,7 +58,11 @@ Figma's REST API cannot draw designs, so the design is created by a development 
 1. Install the **Figma desktop app** (development plugins only run in the desktop app) and sign in.
 2. Create a new design file, for example **Matrimony Premium**.
 3. Menu **Plugins → Development → Import plugin from manifest…** and choose `design/figma-plugin/manifest.json`.
-4. Menu **Plugins → Development → Matrimony Premium Design Generator**.
+4. Menu **Plugins → Development → Matrimony Premium Design Generator**, then one of:
+   - **Generate light and dark themes**: everything (longest run).
+   - **Generate light theme only** / **Generate dark theme only**: replaces only that mode; the other mode stays as it is.
+
+   If the sub-menu does not appear, re-import the manifest (step 3), because Figma reads the menu when the plugin is imported.
 
 The plugin builds three pages (the free plan allows three per file):
 

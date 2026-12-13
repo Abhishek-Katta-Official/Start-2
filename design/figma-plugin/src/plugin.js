@@ -12,6 +12,7 @@ const COLUMNS = { mobile: 1, tablet: 2, laptop: 3 };
 const ASIDE_WIDTH = 360;
 const registry = {};
 let T = TOKENS;
+let RUN_MODE = 'all';
 let THEME = null;
 let fonts = {};
 let paintStyles = {};
@@ -88,13 +89,35 @@ function gradientPaint(spec) {
   };
 }
 
+function themeMode() {
+  return THEME && THEME.mode === 'dark' ? 'dark' : 'light';
+}
+
+function isInRun(mode) {
+  return RUN_MODE === 'all' || (mode || 'light') === RUN_MODE;
+}
+
 function markGenerated(node) {
   node.setPluginData(GENERATED_KEY, 'generated');
+  node.setPluginData('mode', themeMode());
   return node;
 }
 
 function isGenerated(item) {
   return item.getPluginData(GENERATED_KEY) === 'generated';
+}
+
+function isGeneratedInRun(item) {
+  return isGenerated(item) && isInRun(item.getPluginData('mode'));
+}
+
+function isCollectionInRun(collection) {
+  return collection.name.indexOf(TOKENS.name) === 0 && isInRun(collection.name.indexOf(' Dark ') >= 0 ? 'dark' : 'light');
+}
+
+function rightEdgeOf(page) {
+  const edge = page.children.filter(isGenerated).reduce((right, node) => Math.max(right, node.x + node.width), 0);
+  return edge ? edge + 400 : 0;
 }
 
 async function resolveFont(family, weight) {
@@ -129,11 +152,11 @@ async function removeGeneratedStyles() {
     await figma.getLocalEffectStylesAsync(),
   ];
 
-  styleGroups.forEach((styles) => styles.filter(isGenerated).forEach((style) => style.remove()));
+  styleGroups.forEach((styles) => styles.filter(isGeneratedInRun).forEach((style) => style.remove()));
 
   try {
     const collections = await figma.variables.getLocalVariableCollectionsAsync();
-    collections.filter((collection) => collection.name.indexOf(TOKENS.name) === 0).forEach((collection) => collection.remove());
+    collections.filter(isCollectionInRun).forEach((collection) => collection.remove());
   } catch (error) {
     figma.notify('Variables are not available on this plan; styles are still created.');
   }
@@ -245,7 +268,7 @@ async function getOrCreatePage(name, index) {
 
 async function clearGeneratedNodes(page) {
   await page.loadAsync();
-  page.children.filter((node) => isGenerated(node) || /^Options · \d+ visible$/.test(node.name)).forEach((node) => node.remove());
+  page.children.filter((node) => isGeneratedInRun(node) || /^Options · \d+ visible$/.test(node.name)).forEach((node) => node.remove());
 }
 
 async function text(content, styleKey, colorKey) {
@@ -1449,10 +1472,11 @@ async function buildScreens(page) {
 }
 
 async function generate() {
-  figma.notify('Building Matrimony design system for three portals…', { timeout: 2000 });
+  RUN_MODE = ['light', 'dark'].indexOf(figma.command) >= 0 ? figma.command : 'all';
+  figma.notify(`Building Matrimony design system (${RUN_MODE === 'all' ? 'light and dark' : `${RUN_MODE} only`})…`, { timeout: 2000 });
   await removeGeneratedStyles();
   registerExperienceThemes();
-  const themeKeys = Object.keys(TOKENS.themes);
+  const themeKeys = Object.keys(TOKENS.themes).filter((key) => isInRun(TOKENS.themes[key].mode));
   for (const key of themeKeys) {
     activateTheme(key);
     await loadFonts();
@@ -1468,23 +1492,23 @@ async function generate() {
   }
 
   await figma.setCurrentPageAsync(pages[0]);
-  let x = 0;
+  let x = rightEdgeOf(pages[0]);
   for (const key of themeKeys) {
     activateTheme(key);
     x = await buildFoundations(pages[0], x);
   }
   await figma.setCurrentPageAsync(pages[1]);
-  x = 0;
+  x = rightEdgeOf(pages[1]);
   for (const key of themeKeys) {
     activateTheme(key);
     x = await buildComponents(pages[1], x);
   }
   await figma.setCurrentPageAsync(pages[2]);
-  const screenCount = await buildScreens(pages[2]) + await buildExperiences(pages[2]);
+  const screenCount = (RUN_MODE === 'dark' ? 0 : await buildScreens(pages[2])) + await buildExperiences(pages[2]);
 
   figma.viewport.scrollAndZoomIntoView(pages[2].children.filter(isGenerated));
   const wiring = WIRING_FAILURES.length ? ` ${WIRING_FAILURES.length} prototype links skipped, first: ${WIRING_FAILURES[0]}` : ' All prototype links wired.';
-  figma.closePlugin(`Matrimony: ${themeKeys.length} themes and experiences, ${themeKeys.length * 6} components, ${screenCount} screens.${wiring}`);
+  figma.closePlugin(`Matrimony (${RUN_MODE === 'all' ? 'light and dark' : `${RUN_MODE} only`}): ${themeKeys.length} themes, ${screenCount} screens.${wiring}`);
 }
 
 generate().catch((error) => {

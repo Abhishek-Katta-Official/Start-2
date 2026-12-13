@@ -25,6 +25,26 @@ Premium comes from restraint, not decoration. The member's photos are the only r
 
 Tokens: `design/tokens/tokens.json` (Public Portal base and `experiences`). The Data Entry and Metadata portals live in `design/tokens/staffPortals.json` and are not changed by this direction except that their headlines now use Inter, as their themes already required.
 
+### 0.1 Light and dark mode: detailed requirements (VD-11)
+
+| ID | Requirement |
+|----|-------------|
+| DM-01 Resolution | The mode is resolved in this order: the member's choice on this device (Light or Dark), else the device setting (System), else Light. Platform admins may set a different default for guests and new members (R-36). |
+| DM-02 Choice | Account → Appearance offers System, Light and Dark as SegmentedTabs; the change applies at once without reloading data or losing form state. Guests reach the same choice from the menu footer. |
+| DM-03 Storage | The choice is kept on the device only (web local storage key `matrimony.colorMode`, native `expo-secure-store`); it is not sent to the server, so signing in on a new device starts from System. Signing out keeps it. |
+| DM-04 No flash | Web: an inline script in the HTML head sets `data-color-mode` and `color-scheme` before the first paint; native: the mode is read before the splash screen hides. The first frame is always in the final mode. |
+| DM-05 Live change | When the choice is System, a change of the device setting while the portal is open switches the mode within one second with the 200 ms cross-fade. |
+| DM-06 Browser and OS chrome | `<meta name="theme-color">` and `color-scheme` follow the mode; the native status bar uses light content in dark mode and dark content in light mode; the Android navigation bar uses the surface colour. |
+| DM-07 Splash | The native splash screen and the web loading screen use the background of the resolved mode; the app icon does not change. |
+| DM-08 Token coverage | Every colour, gradient, shadow, overlay/backdrop, focus ring, selection, disabled state, skeleton, data accent and textile thread has a dark value. `npm run design:build` fails when a light token has no dark value, and screens use tokens only (no raw colours). |
+| DM-09 Components | Every `@matrimony/ui` component is reviewed in both modes: inputs (placeholder, error, disabled, focus), buttons (all variants and hover states), cards, sheets and popups (backdrop 60% black in dark, 45% ink in light), toasts and notices, badges and status pills, tabs, navigation (sidebar, top bar, masthead, tab bar), skeletons, charts and the chat bubbles (own bubble uses the accent tint in dark). |
+| DM-10 Media | Photos and videos are never inverted, filtered or dimmed; in dark mode they get a 1 px hairline. The brand mark has a light and a dark version; empty-state art and textile accents use the dark threads; the welcome video scrim is 55% ink in light and 65% black in dark. |
+| DM-11 Outside the portal | Emails, SMS, WhatsApp and push messages, PDF and CSV exports, print and the payment provider's hosted page stay in light; printing a page always prints light. |
+| DM-12 Accessibility | Both modes meet WCAG 2.2 AA (4.5:1 text, 3:1 large text, icons, input borders and focus rings); high-contrast settings on the device override the textile accents and overlays; the Appearance control is labelled and announced. |
+| DM-13 Staff portals | The Data Entry and Metadata portals keep their current single look until R-37 is decided; their Portal UI preview lets staff see a member page in Light and Dark. |
+| DM-14 Testing | Playwright runs the key pages (welcome, sign in, matches, profile view, my profile, chat, plans, checkout) in both modes with `emulateMedia({ colorScheme })`, checks contrast with axe and compares screenshots; a unit test checks the resolution order and storage. |
+| DM-15 Figma | The generator's menu has "Generate light and dark themes", "Generate light theme only" and "Generate dark theme only" (`design/figma-plugin/manifest.json`). Every generated node, style and variable collection is tagged with its mode, so a single-mode run replaces only that mode and places it beside the other. Dark themes are named "<Experience> Dark" and each has its own variable collection with a "Dark" mode (free plan: one mode per collection). |
+
 ## 1. Principles
 
 - **One page, three structures (UX-13).** Every Public Portal route renders the same content, hooks and data in all three experiences. Only the shell (navigation frame) and the page template layout change. No page has experience-specific business logic, and no experience hides a must-show item.
@@ -421,5 +441,7 @@ Exit animations use 70% of the enter duration.
 - Performance on a mid-range Android phone and a 4G connection: Largest Contentful Paint 2.5 s or less (poster counts, not video), Interaction to Next Paint 200 ms or less, Cumulative Layout Shift 0.05 or less including the experience switch; shell JavaScript for all three experiences 60 KB gzip or less extra over today (shells are code-split per experience on web); welcome video never on the critical path.
 
 ## 12. Figma frames for the design step
+
+Every frame below exists in Light and in Dark (DM-15): the dark sections repeat the light ones under "<Experience> Dark" names, and each mode can be regenerated on its own from the plugin menu.
 
 In the 03 Screens page, Public Portal section, one frame per experience (Lean, Premium, Classic) for each template (Landing, Auth, Hub, List/Feed, Detail, Workspace/Form, Wizard, Conversation, Commerce) at laptop 1440, tablet 834 and phone 390 (81 frames), plus per experience: the shell states (Lean sidebar Open, Collapsed and Closed; Premium top bar with Menu open on laptop and phone sheet; Classic masthead with More open on laptop and phone sheet), the empty, loading and error state of the List template, and one motion spec frame listing section 8 (3 x 1). The Metadata Portal Portal UI frame and the Data Entry Account and experience frame show the switch with preview. Screens are listed in `design/tokens/screens.json` (BL-07-08).

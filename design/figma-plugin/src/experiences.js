@@ -59,6 +59,11 @@ function registerExperienceThemes() {
   });
 }
 
+function onMedia(colorKey) {
+  if (THEME.mode !== 'dark') return colorKey;
+  return colorKey === 'goldLight' ? 'primary' : 'primaryDark';
+}
+
 function place(parent, node, x, y) {
   parent.appendChild(node);
   node.x = x;
@@ -102,7 +107,7 @@ async function buildVideoBackdrop(width, height, clipIndex, shade) {
   video.fills = videoPaints(clipIndex, shade);
   const badge = autoLayout('Video note', 'HORIZONTAL', { gap: T.spacing.xs, paddingX: T.spacing.sm, paddingY: T.spacing.xs, radius: T.radius.pill });
   badge.fills = [solidPaint('#000000', 0.35)];
-  badge.appendChild(await text(`▶  ${EXPERIENCE_CLIPS[clipIndex % EXPERIENCE_CLIPS.length]} · 1 of 3 · muted loop`, 'caption', 'onPrimary'));
+  badge.appendChild(await text(`▶  ${EXPERIENCE_CLIPS[clipIndex % EXPERIENCE_CLIPS.length]} · 1 of 3 · muted loop`, 'caption', onMedia('onPrimary')));
   place(video, badge, 24, height - 56);
   return video;
 }
@@ -129,13 +134,14 @@ async function buildSignInCard(width, opacity) {
   const card = autoLayout('Sign in card', 'VERTICAL', { gap: T.spacing.md, padding: T.spacing.lg, radius: T.radius.md });
   card.resize(width, 10);
   card.counterAxisSizingMode = 'FIXED';
+  card.primaryAxisSizingMode = 'AUTO';
   card.fills = [solidPaint(T.color.surface.value, opacity)];
   await card.setStrokeStyleIdAsync(paintStyles.gold.id);
   card.strokeWeight = 1;
   await shadow(card, 'raised');
   addIkatBand(card, width - T.spacing.lg * 2, 8);
-  append(card, await wrappedText('Welcome back', 'headline', 'primaryDark', width - T.spacing.lg * 2), 'FILL');
-  append(card, await wrappedText('Sign in with a one-time code or your email and password.', 'body', 'mutedText', width - T.spacing.lg * 2), 'FILL');
+  append(card, named(await wrappedText('Welcome back', 'headline', 'primaryDark', width - T.spacing.lg * 2), 'Card title'), 'FILL');
+  append(card, named(await wrappedText('Sign in with a one-time code or your email and password.', 'body', 'mutedText', width - T.spacing.lg * 2), 'Card purpose'), 'FILL');
   const tabs = autoLayout('Tabs', 'HORIZONTAL', { gap: T.spacing.lg });
   const active = await text('Mobile code', 'bodyStrong', 'primary');
   active.textDecoration = 'UNDERLINE';
@@ -153,10 +159,10 @@ async function buildHeroCopy(width, align, onDark) {
   const copy = autoLayout('Hero copy', 'VERTICAL', { gap: T.spacing.md, align: align === 'CENTER' ? 'CENTER' : 'MIN' });
   copy.appendChild(await text('TRUSTED BY FAMILIES', 'overline', 'gold'));
   copy.appendChild(await text('◇  ◆  ◇', 'title', 'gold'));
-  const title = await wrappedText('Where families find their perfect match', 'displayLarge', onDark ? 'onPrimary' : 'primaryDark', width);
+  const title = await wrappedText('Where families find their perfect match', 'displayLarge', onDark ? onMedia('onPrimary') : 'primaryDark', width);
   title.textAlignHorizontal = align === 'CENTER' ? 'CENTER' : 'LEFT';
   append(copy, title, 'FILL');
-  const body = await wrappedText('Verified profiles with photos, privacy you control, and matchmakers whenever you want them.', 'body', onDark ? 'goldLight' : 'mutedText', width);
+  const body = await wrappedText('Verified profiles with photos, privacy you control, and matchmakers whenever you want them.', 'body', onDark ? onMedia('goldLight') : 'mutedText', width);
   body.textAlignHorizontal = align === 'CENTER' ? 'CENTER' : 'LEFT';
   append(copy, body, 'FILL');
   const actions = autoLayout('Actions', 'HORIZONTAL', { gap: T.spacing.sm });
@@ -183,10 +189,10 @@ async function buildGlassTopBar(width, onDark) {
   bar.primaryAxisSizingMode = 'FIXED';
   bar.primaryAxisAlignItems = 'SPACE_BETWEEN';
   bar.fills = [solidPaint(onDark ? '#FFFFFF' : T.color.surface.value, onDark ? 0.14 : 0.92)];
-  bar.appendChild(await text(THEME.label, 'title', onDark ? 'onPrimary' : 'primaryDark'));
+  bar.appendChild(await text(THEME.label, 'title', onDark ? onMedia('onPrimary') : 'primaryDark'));
   const links = autoLayout('Menu', 'HORIZONTAL', { gap: T.spacing.lg });
   for (const [label, route] of [['Discover', '/'], ['Plans', '/plans'], ['Bureau', '/bureau'], ['Menu ▾', null]]) {
-    links.appendChild(named(await text(label, 'bodyStrong', onDark ? 'onPrimary' : 'text'), route ? `nav:${route}|${label}` : 'menu'));
+    links.appendChild(named(await text(label, 'bodyStrong', onDark ? onMedia('onPrimary') : 'text'), route ? `nav:${route}|${label}` : 'menu'));
   }
   bar.appendChild(links);
   bar.appendChild(named(await buildButton('Gold', 'Sign in'), 'nav:/sign-in|Sign in'));
@@ -197,6 +203,7 @@ async function buildEditorialTabs(width, active) {
   const header = autoLayout('Editorial header', 'VERTICAL', { gap: T.spacing.sm, paddingY: T.spacing.lg, align: 'CENTER' });
   header.resize(width, 10);
   header.counterAxisSizingMode = 'FIXED';
+  header.primaryAxisSizingMode = 'AUTO';
   header.appendChild(await text(THEME.label, 'headline', 'primaryDark'));
   const tabs = autoLayout('Tabs', 'HORIZONTAL', { gap: T.spacing.xl });
   const routes = { Discover: '/', Search: '/search', Matches: '/matches', Interests: '/interests', Profile: '/profile', Plans: '/plans', 'Sign in': '/sign-in', Account: '/account' };
@@ -215,8 +222,8 @@ async function buildEditorialTabs(width, active) {
   return header;
 }
 
-async function buildLeanWelcome() {
-  const frame = plainFrame('Lean · Welcome (full screen, sign-in) · Laptop', 1440, 900);
+async function buildLeanWelcome(key) {
+  const frame = plainFrame(`${TOKENS.experiences[key].name} · Welcome (full screen, sign-in) · Laptop`, 1440, 900);
   place(frame, await buildVideoBackdrop(1440, 900, 0, 0.35), 0, 0);
   place(frame, await buildMenuSeal(), 32, 28);
   place(frame, await buildHeroCopy(620, 'MIN', true), 120, 250);
@@ -224,8 +231,8 @@ async function buildLeanWelcome() {
   return frame;
 }
 
-async function buildPremiumWelcome() {
-  const frame = plainFrame('Premium · Welcome (full screen, sign-in) · Laptop', 1440, 900);
+async function buildPremiumWelcome(key) {
+  const frame = plainFrame(`${TOKENS.experiences[key].name} · Welcome (full screen, sign-in) · Laptop`, 1440, 900);
   place(frame, await buildVideoBackdrop(1440, 900, 1, 0.35), 0, 0);
   place(frame, await buildGlassTopBar(1440, true), 0, 0);
   place(frame, await buildHeroCopy(680, 'MIN', true), 96, 380);
@@ -233,8 +240,8 @@ async function buildPremiumWelcome() {
   return frame;
 }
 
-async function buildClassicWelcome() {
-  const frame = plainFrame('Classic · Welcome (sign-in) · Laptop', 1440, 1180);
+async function buildClassicWelcome(key) {
+  const frame = plainFrame(`${TOKENS.experiences[key].name} · Welcome (sign-in) · Laptop`, 1440, 1180);
   await fill(frame, 'background');
   place(frame, await buildEditorialTabs(1440, 'Sign in'), 0, 0);
   const panel = await buildVideoBackdrop(1100, 380, 2, 0.15);
@@ -242,8 +249,9 @@ async function buildClassicWelcome() {
   panel.strokeWeight = 1;
   panel.strokeAlign = 'OUTSIDE';
   place(frame, panel, 170, 170);
-  place(frame, await buildHeroCopy(760, 'CENTER', false), 340, 590);
-  place(frame, await buildSignInCard(460, 1), 490, 900);
+  const copy = place(frame, await buildHeroCopy(760, 'CENTER', false), 340, 590);
+  const card = place(frame, await buildSignInCard(460, 1), 490, copy.y + copy.height + T.spacing.xl);
+  frame.resize(1440, Math.max(1180, card.y + card.height + 80));
   return frame;
 }
 
@@ -260,13 +268,13 @@ async function buildMobileWelcome(key) {
     bar.primaryAxisSizingMode = 'FIXED';
     bar.primaryAxisAlignItems = 'SPACE_BETWEEN';
     bar.fills = [solidPaint('#FFFFFF', 0.14)];
-    bar.appendChild(await text(THEME.label, 'bodyStrong', 'onPrimary'));
-    bar.appendChild(await text('☰', 'title', 'onPrimary'));
+    bar.appendChild(await text(THEME.label, 'bodyStrong', onMedia('onPrimary')));
+    bar.appendChild(await text('☰', 'title', onMedia('onPrimary')));
     place(frame, bar, 0, 0);
   } else {
     place(frame, await wrappedText(THEME.label, 'headline', 'primaryDark', 390), 0, 32);
   }
-  const title = await wrappedText('Where families find their perfect match', 'displayMedium', isClassic ? 'primaryDark' : 'onPrimary', 342);
+  const title = await wrappedText('Where families find their perfect match', 'displayMedium', isClassic ? 'primaryDark' : onMedia('onPrimary'), 342);
   place(frame, title, 24, isClassic ? 380 : 170);
   place(frame, await buildSignInCard(342, 0.96), 24, isClassic ? 500 : 420);
   return frame;
@@ -296,7 +304,7 @@ async function buildFactChips(onDark) {
     chip.strokes = [solidPaint(T.color.gold.value, 0.6)];
     chip.strokeWeight = 1;
     chip.appendChild(await text(label.toUpperCase(), 'overline', 'gold'));
-    chip.appendChild(await text(value, 'bodyStrong', onDark ? 'onPrimary' : 'text'));
+    chip.appendChild(await text(value, 'bodyStrong', onDark ? onMedia('onPrimary') : 'text'));
     chips.appendChild(chip);
   }
   return chips;
@@ -306,6 +314,7 @@ async function buildDetailCard(title, rows, width) {
   const card = autoLayout(title, 'VERTICAL', { gap: T.spacing.sm, padding: T.spacing.lg, radius: T.radius.md });
   card.resize(width, 10);
   card.counterAxisSizingMode = 'FIXED';
+  card.primaryAxisSizingMode = 'AUTO';
   await fill(card, 'surface');
   await card.setStrokeStyleIdAsync(paintStyles.border.id);
   card.strokeWeight = 1;
@@ -326,6 +335,7 @@ async function buildGallery(count, size, columns) {
   gallery.layoutWrap = 'WRAP';
   gallery.resize(columns * size + (columns - 1) * T.spacing.sm, 10);
   gallery.primaryAxisSizingMode = 'FIXED';
+  gallery.counterAxisSizingMode = 'AUTO';
   for (let index = 0; index < count; index += 1) {
     const photo = figma.createRectangle();
     photo.name = `Gallery photo ${index + 1}`;
@@ -356,6 +366,7 @@ async function buildMatchCard(person, width, photoHeight, index) {
   const card = autoLayout(person[0], 'VERTICAL', { gap: T.spacing.sm, radius: T.radius.lg });
   card.resize(width, 10);
   card.counterAxisSizingMode = 'FIXED';
+  card.primaryAxisSizingMode = 'AUTO';
   card.clipsContent = true;
   await fill(card, 'surface');
   await shadow(card, 'card');
@@ -393,6 +404,7 @@ async function buildMatchGrid(name, columns, width, photoHeight) {
   grid.counterAxisSpacing = T.spacing.lg;
   grid.resize(columns * width + (columns - 1) * T.spacing.lg, 10);
   grid.primaryAxisSizingMode = 'FIXED';
+  grid.counterAxisSizingMode = 'AUTO';
   for (let index = 0; index < columns * 2; index += 1) {
     grid.appendChild(await buildMatchCard(MATCH_PEOPLE[index % MATCH_PEOPLE.length], width, photoHeight, index));
   }

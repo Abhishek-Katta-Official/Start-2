@@ -377,6 +377,11 @@ As a member, I want the portal in light or dark mode, following my phone or comp
 - **Given** a member with no saved choice **when** the device is in dark mode and the portal opens **then** the portal opens in dark mode with no flash of light mode.
 - **Given** a member **when** they choose Light, Dark or System in Account and reopen the portal **then** the choice is kept on the device and applied before the first paint.
 - **Given** dark mode **when** a profile photo or the welcome video is shown **then** it is not inverted or dimmed and has a 1 px hairline.
+- **Given** the device setting changes while the portal is open and the choice is System **when** a second passes **then** the portal has switched mode with the 200 ms cross-fade and no data was reloaded.
+- **Given** the web portal in dark mode **when** the browser chrome and status bar are inspected **then** theme-color, color-scheme and the native status bar style match the mode.
+- **Given** an email, PDF export or printed page **when** it is produced while the portal is in dark mode **then** it is in light.
+- **Given** npm run design:build **when** a light colour token has no dark value **then** the build fails and names the token.
+- **Given** the Figma plugin menu **when** Generate dark theme only is chosen **then** only the dark styles, variable collections and frames are replaced and the light ones are untouched.
 
 **Tasks**
 
@@ -385,6 +390,12 @@ As a member, I want the portal in light or dark mode, following my phone or comp
 - [ ] npm run design:build emits dark colours, gradients and shadows per theme in @matrimony/config
 - [ ] @matrimony/ui useColorMode (system, light, dark) with secure-store / local storage and pre-paint resolution on web
 - [ ] Account: Appearance setting (Light, Dark, System); Playwright checks both modes
+- [x] Figma plugin menu: Generate light and dark / light only / dark only; mode-tagged nodes, styles and collections
+- [x] Detailed requirements DM-01 to DM-15 in docs/specs/experiences.md section 0.1; owner decisions R-36, R-37
+- [ ] theme-color, color-scheme, status bar, navigation bar and splash per mode (DM-06, DM-07)
+- [ ] Dark brand mark and empty-state art; popup backdrop and video scrim per mode (DM-09, DM-10)
+- [ ] design:build fails on a light token without a dark value (DM-08)
+- [ ] Playwright both-mode runs with axe contrast checks and screenshots (DM-14)
 
 **1. UX**
 
@@ -461,6 +472,8 @@ As a member, I want the portal in light or dark mode, following my phone or comp
 - docs/specs/experiences.md section 0, VD-11
 - design/ux/uxStandards.json UX-14
 - design/tokens/tokens.json modes
+- docs/specs/experiences.md section 0.1 (DM-01 to DM-15)
+- design/figma-plugin/manifest.json menu
 
 ### [ ] BL-07-12 Textile hover backgrounds on every Public Portal button
 
