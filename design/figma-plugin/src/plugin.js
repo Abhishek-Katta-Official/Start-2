@@ -197,7 +197,7 @@ function createVariables() {
   try {
     const collection = figma.variables.createVariableCollection(`${TOKENS.name} · ${THEME.name}`);
     const modeId = collection.modes[0].modeId;
-    collection.renameMode(modeId, 'Light');
+    collection.renameMode(modeId, THEME.mode === 'dark' ? 'Dark' : 'Light');
 
     Object.keys(T.color).forEach((key) => {
       const variable = figma.variables.createVariable(`color/${key}`, collection, 'COLOR');

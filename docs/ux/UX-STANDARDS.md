@@ -17,6 +17,7 @@ Generated from `design/ux/uxStandards.json` (version 1.0.0) by `npm run ux:stand
 - **UX-11 Privacy first.** Photos, contact details and income appear only when the owner's privacy settings and the connection allow it; otherwise show why and how to ask.
 - **UX-12 Plain copy.** Headings say what the page is for; buttons start with a verb; errors say what to do next. No internal codes on screen.
 - **UX-13 One page, three structures.** Every Public Portal page uses one page template (Landing, Auth, Hub, List, Detail, Workspace, Wizard, Conversation, Commerce) and renders the same content in the Lean, Premium and Classic structures; the template, not the page, places must-show content, the primary action and overflow for the experience and device. Staff choose the experience; members never see a switch.
+- **UX-14 Light and dark mode.** Every Public Portal page works in Light and Dark with identical structure, content and actions. The mode follows the device setting unless the member picks Light, Dark or System in Account; the choice is applied before the first paint. Both modes meet WCAG AA, photos are never inverted, and switching never moves layout or loses data.
 
 ## Experiences and action budgets
 

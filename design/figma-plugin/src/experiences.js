@@ -10,7 +10,39 @@ function experienceThemeKey(key) {
   return `experience${key.charAt(0).toUpperCase()}${key.slice(1)}`;
 }
 
+function structureOf(experienceKey) {
+  const experience = TOKENS.experiences[experienceKey];
+  return experience && experience.structure ? experience.structure : experienceKey;
+}
+
+function darkOverridesFor(key, experience) {
+  const dark = TOKENS.modes.dark;
+  const own = dark.experiences[key] || {};
+  return {
+    color: Object.assign({}, experience.overrides.color, dark.public.color, own.color),
+    gradient: Object.assign({}, experience.overrides.gradient, dark.public.gradient, own.gradient),
+    radius: experience.overrides.radius,
+    shadow: Object.assign({}, experience.overrides.shadow, dark.public.shadow, own.shadow),
+  };
+}
+
+function addDarkExperiences() {
+  if (!TOKENS.modes || !TOKENS.modes.dark) return;
+  Object.keys(TOKENS.experiences).filter((key) => !TOKENS.experiences[key].mode).forEach((key) => {
+    const experience = TOKENS.experiences[key];
+    TOKENS.experiences[`${key}Dark`] = Object.assign({}, experience, {
+      name: `${experience.name} Dark`,
+      label: `${experience.label} · Dark`,
+      structure: key,
+      mode: 'dark',
+      drawsScreens: TOKENS.modes.dark.drawScreensFor.indexOf(key) >= 0,
+      overrides: darkOverridesFor(key, experience),
+    });
+  });
+}
+
 function registerExperienceThemes() {
+  addDarkExperiences();
   Object.keys(TOKENS.experiences || {}).forEach((key) => {
     const experience = TOKENS.experiences[key];
     TOKENS.themes[experienceThemeKey(key)] = {
@@ -21,6 +53,7 @@ function registerExperienceThemes() {
       specimen: experience.specimen || 'Where families find their perfect match',
       overrides: experience.overrides,
       textile: experience.textile !== false,
+      mode: experience.mode || 'light',
     };
   });
 }
@@ -134,7 +167,7 @@ async function buildHeroCopy(width, align, onDark) {
 
 async function buildMenuSeal() {
   const seal = autoLayout('menu', 'HORIZONTAL', { gap: T.spacing.sm, paddingX: T.spacing.md, paddingY: T.spacing.sm, radius: T.radius.pill, align: 'CENTER' });
-  seal.fills = [solidPaint('#FFFFFF', 0.92)];
+  seal.fills = [solidPaint(T.color.surface.value, 0.92)];
   await seal.setStrokeStyleIdAsync(paintStyles.border.id);
   seal.strokeWeight = 1;
   seal.appendChild(await text('☰', 'title', 'text'));
@@ -216,11 +249,11 @@ async function buildClassicWelcome() {
 async function buildMobileWelcome(key) {
   const frame = plainFrame(`${TOKENS.experiences[key].name} · Welcome · Mobile`, 390, 844);
   await fill(frame, 'background');
-  const isClassic = key === 'classic';
-  place(frame, await buildVideoBackdrop(390, isClassic ? 260 : 844, key === 'premium' ? 1 : key === 'classic' ? 2 : 0, isClassic ? 0.15 : 0.5), 0, isClassic ? 96 : 0);
-  if (key === 'lean') {
+  const isClassic = structureOf(key) === 'classic';
+  place(frame, await buildVideoBackdrop(390, isClassic ? 260 : 844, structureOf(key) === 'premium' ? 1 : isClassic ? 2 : 0, isClassic ? 0.15 : 0.5), 0, isClassic ? 96 : 0);
+  if (structureOf(key) === 'lean') {
     place(frame, await buildMenuSeal(), 16, 20);
-  } else if (key === 'premium') {
+  } else if (structureOf(key) === 'premium') {
     const bar = autoLayout('Glass top bar', 'HORIZONTAL', { paddingX: T.spacing.md, paddingY: T.spacing.sm, align: 'CENTER' });
     bar.resize(390, 56);
     bar.primaryAxisSizingMode = 'FIXED';

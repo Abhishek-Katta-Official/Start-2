@@ -5,7 +5,8 @@ function hasTextile() {
 }
 
 function thread(key) {
-  return TOKENS.textile.threads[key];
+  const isDark = THEME && THEME.mode === 'dark' && TOKENS.modes && TOKENS.modes.dark;
+  return isDark ? TOKENS.modes.dark.textileThreads[key] : TOKENS.textile.threads[key];
 }
 
 function svgDocument(width, height, shapes) {

@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-96](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-96) | Design | apps/public-portal, apps/data-entry-portal, apps/metadata-portal | 10 | 4 | 40% |
+| [SCRUM-96](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-96) | Design | apps/public-portal, apps/data-entry-portal, apps/metadata-portal | 11 | 4 | 36% |
 
 ## Purpose
 
@@ -25,7 +25,7 @@ Design the complete user experience for the Public, Data Entry and Metadata port
 
 No stories in Jira before this backlog.
 
-## To do: missing work (6)
+## To do: missing work (7)
 
 ### [ ] BL-07-03 Design screens for phases 4 to 6
 
@@ -362,6 +362,105 @@ As a member, I want small, finely made details drawn from Indian textiles in the
 - docs/specs/experiences.md section 0, VD-10
 - design/tokens/tokens.json textile
 - design/figma-plugin/src/textileMotifs.js
+
+### [ ] BL-07-11 Light and dark mode for every Public Portal experience
+
+**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** design | **Cycle:** EXP-1
+
+As a member, I want the portal in light or dark mode, following my phone or computer unless I choose otherwise, so that it is comfortable to use day and night.
+
+**Acceptance criteria**
+
+- **Given** design/tokens/tokens.json **when** it is read **then** a modes block defines the default (system), the options light, dark and system, dark palettes for Lean, Premium and Classic, dark textile threads and the mode rules.
+- **Given** the Figma plugin runs **when** the file is opened **then** 01 Foundations and 02 Components show Lean Dark, Premium Dark and Classic Dark next to their light themes, and 03 Screens has a dark section per experience with the same frames as the light one.
+- **Given** any dark frame **when** contrast is measured **then** text is at least 4.5:1 and icons, input borders and focus rings at least 3:1 against their background.
+- **Given** a member with no saved choice **when** the device is in dark mode and the portal opens **then** the portal opens in dark mode with no flash of light mode.
+- **Given** a member **when** they choose Light, Dark or System in Account and reopen the portal **then** the choice is kept on the device and applied before the first paint.
+- **Given** dark mode **when** a profile photo or the welcome video is shown **then** it is not inverted or dimmed and has a 1 px hairline.
+
+**Tasks**
+
+- [x] modes block in design/tokens/tokens.json (dark palettes, threads, rules)
+- [x] Figma plugin: dark theme per experience, Dark variable mode, dark screen sections, dark textile threads
+- [ ] npm run design:build emits dark colours, gradients and shadows per theme in @matrimony/config
+- [ ] @matrimony/ui useColorMode (system, light, dark) with secure-store / local storage and pre-paint resolution on web
+- [ ] Account: Appearance setting (Light, Dark, System); Playwright checks both modes
+
+**1. UX**
+
+- UX-14 and VD-11: same structure in both modes; system default; Appearance choice in Account.
+
+**2. UI**
+
+- Dark palettes per experience, dark textile threads; Figma dark sections.
+
+**3. Frontend**
+
+- Generated dark tokens, useColorMode, Appearance setting, no flash on load.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `design.mode_parity`: Light and dark share structure, content and actions; only colours, shadows and textile threads change.
+- `design.mode_contrast`: WCAG AA in both modes.
+- `design.mode_no_flash`: The mode is resolved before the first paint on web and native.
+
+**Permissions and scope**
+
+- Not applicable.
+
+**Privacy and safety**
+
+- Sample people and stock photos only.
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- See acceptance.
+
+**API tests**
+
+- See acceptance.
+
+**Playwright end-to-end tests**
+
+- See acceptance.
+
+**Design**
+
+- docs/specs/experiences.md section 0, VD-11
+- design/ux/uxStandards.json UX-14
+- design/tokens/tokens.json modes
 
 ## Done in this backlog (4)
 

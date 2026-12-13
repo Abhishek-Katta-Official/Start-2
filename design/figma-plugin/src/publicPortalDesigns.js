@@ -48,6 +48,7 @@ const PORTAL_MOTION = [
   ['Gallery', 'Zoom from thumbnail · 260 ms · swipe follows the finger'],
   ['Welcome video', 'Random clip · 1.2 s cross-fade between clips'],
   ['Experience switch', 'Cross-fade 300 ms · route, scroll and data kept'],
+  ['Light and dark switch', 'Colours cross-fade 200 ms · no layout movement · follows the device setting by default'],
   ['Reduced motion', 'Every movement becomes a 120 ms fade'],
 ];
 
@@ -182,14 +183,14 @@ async function buildPhoneHeader(experienceKey, page, width) {
   header.fills = [solidPaint(T.color.surface.value, 0.95)];
   const onDark = false;
   header.appendChild(named(await text('☰', 'title', onDark ? 'gold' : 'primaryDark'), 'menu'));
-  header.appendChild(await navText(THEME.label, '/', experienceKey === 'classic' ? 'headline' : 'bodyStrong', onDark ? 'onPrimary' : 'primaryDark', false));
+  header.appendChild(await navText(THEME.label, '/', structureOf(experienceKey) === 'classic' ? 'headline' : 'bodyStrong', onDark ? 'onPrimary' : 'primaryDark', false));
   header.appendChild(await navText(audienceOf(page) === 'member' ? '◎' : 'Sign in', audienceOf(page) === 'member' ? '/account' : '/sign-in', 'bodyStrong', onDark ? 'goldLight' : 'primary', false));
   return header;
 }
 
 async function buildPhoneTabs(experienceKey, page) {
-  const bar = autoLayout('Bottom tabs', 'HORIZONTAL', { paddingX: T.spacing.lg, paddingY: T.spacing.sm, align: 'CENTER', radius: experienceKey === 'premium' ? T.radius.pill : 0 });
-  const width = experienceKey === 'premium' ? 358 : 390;
+  const bar = autoLayout('Bottom tabs', 'HORIZONTAL', { paddingX: T.spacing.lg, paddingY: T.spacing.sm, align: 'CENTER', radius: structureOf(experienceKey) === 'premium' ? T.radius.pill : 0 });
+  const width = structureOf(experienceKey) === 'premium' ? 358 : 390;
   bar.resize(width, 64);
   bar.primaryAxisSizingMode = 'FIXED';
   bar.counterAxisSizingMode = 'FIXED';
@@ -234,9 +235,9 @@ async function buildMoreButton() {
 }
 
 async function buildControls(page, experienceKey, device) {
-  const budget = TOKENS.experiences[experienceKey] ? UX_STANDARDS.experiences[experienceKey].budget[device === 'phone' ? 'mobile' : device].max : 10;
+  const budget = TOKENS.experiences[experienceKey] ? UX_STANDARDS.experiences[structureOf(experienceKey)].budget[device === 'phone' ? 'mobile' : device].max : 10;
   const split = splitOptions(page, budget);
-  const variantName = experienceKey === 'lean' ? 'Primary' : 'Gold';
+  const variantName = structureOf(experienceKey) === 'lean' ? 'Primary' : 'Gold';
   const row = autoLayout(`Options · ${split.shown.length} visible`, 'HORIZONTAL', { gap: T.spacing.sm, align: 'CENTER' });
   row.layoutWrap = 'WRAP';
   row.counterAxisSpacing = T.spacing.sm;
@@ -249,7 +250,7 @@ async function buildControls(page, experienceKey, device) {
 }
 
 async function buildPageHeading(page, experienceKey, width) {
-  const centered = experienceKey === 'classic';
+  const centered = structureOf(experienceKey) === 'classic';
   const heading = autoLayout('Heading', 'VERTICAL', { gap: T.spacing.xs, align: centered ? 'CENTER' : 'MIN' });
   heading.resize(width, 10);
   heading.counterAxisSizingMode = 'FIXED';
@@ -260,7 +261,7 @@ async function buildPageHeading(page, experienceKey, width) {
   const purpose = await wrappedText(page.purpose, 'body', 'mutedText', width);
   if (centered) purpose.textAlignHorizontal = 'CENTER';
   heading.appendChild(purpose);
-  if (experienceKey === 'classic') {
+  if (structureOf(experienceKey) === 'classic') {
     const rule = figma.createRectangle();
     rule.resize(centered ? Math.min(240, width) : width, 1);
     await fill(rule, 'border');
@@ -288,10 +289,10 @@ function fieldsFrom(item) {
 }
 
 async function buildRowCard(sample, width, index, experienceKey) {
-  const row = autoLayout(sample[0], 'HORIZONTAL', { gap: T.spacing.md, padding: T.spacing.md, radius: experienceKey === 'classic' ? 0 : T.radius.md, align: 'CENTER' });
+  const row = autoLayout(sample[0], 'HORIZONTAL', { gap: T.spacing.md, padding: T.spacing.md, radius: structureOf(experienceKey) === 'classic' ? 0 : T.radius.md, align: 'CENTER' });
   row.resize(width, 10);
   row.primaryAxisSizingMode = 'FIXED';
-  if (experienceKey === 'classic') {
+  if (structureOf(experienceKey) === 'classic') {
     row.strokes = [solidPaint(T.color.border.value)];
     row.strokeTopWeight = 0;
     row.strokeLeftWeight = 0;
@@ -315,27 +316,27 @@ async function buildRowCard(sample, width, index, experienceKey) {
 }
 
 async function buildListContent(page, experienceKey, width, device) {
-  const column = autoLayout('List', 'VERTICAL', { gap: experienceKey === 'classic' ? 0 : T.spacing.md });
+  const column = autoLayout('List', 'VERTICAL', { gap: structureOf(experienceKey) === 'classic' ? 0 : T.spacing.md });
   const samples = LIST_SAMPLES[page.route];
   if (samples) {
     for (const [index, sample] of samples.entries()) append(column, await buildRowCard(sample, width, index, experienceKey), 'FILL');
     return column;
   }
-  if (experienceKey === 'classic' || device === 'phone') {
+  if (structureOf(experienceKey) === 'classic' || device === 'phone') {
     for (let index = 0; index < 3; index += 1) {
       const person = MATCH_PEOPLE[index];
-      append(column, experienceKey === 'classic' ? await buildRowCard([person[0], person[1], `${person[2]} match`], width, index, experienceKey) : await buildMatchCard(person, width, 260, index), 'FILL');
+      append(column, structureOf(experienceKey) === 'classic' ? await buildRowCard([person[0], person[1], `${person[2]} match`], width, index, experienceKey) : await buildMatchCard(person, width, 260, index), 'FILL');
     }
     return column;
   }
-  const columns = experienceKey === 'premium' || device === 'tablet' ? 2 : 3;
+  const columns = structureOf(experienceKey) === 'premium' || device === 'tablet' ? 2 : 3;
   const cardWidth = Math.floor((width - (columns - 1) * T.spacing.lg) / columns);
-  column.appendChild(await buildMatchGrid('Cards', columns, cardWidth, experienceKey === 'premium' ? 380 : 260));
+  column.appendChild(await buildMatchGrid('Cards', columns, cardWidth, structureOf(experienceKey) === 'premium' ? 380 : 260));
   return column;
 }
 
 async function buildWorkspaceContent(page, experienceKey, width, device) {
-  const twoColumns = device === 'laptop' && experienceKey !== 'classic';
+  const twoColumns = device === 'laptop' && structureOf(experienceKey) !== 'classic';
   const grid = autoLayout('Sections', twoColumns ? 'HORIZONTAL' : 'VERTICAL', { gap: T.spacing.lg });
   if (twoColumns) {
     grid.layoutWrap = 'WRAP';
@@ -351,23 +352,23 @@ async function buildWorkspaceContent(page, experienceKey, width, device) {
 }
 
 async function buildDetailContent(experienceKey, width, device) {
-  const column = autoLayout('Detail', 'VERTICAL', { gap: T.spacing.lg, align: experienceKey === 'classic' ? 'CENTER' : 'MIN' });
-  const hero = autoLayout('Hero', device === 'phone' || experienceKey === 'classic' ? 'VERTICAL' : 'HORIZONTAL', { gap: T.spacing.lg, padding: T.spacing.lg, radius: T.radius.lg, align: experienceKey === 'classic' ? 'CENTER' : 'MIN' });
+  const column = autoLayout('Detail', 'VERTICAL', { gap: T.spacing.lg, align: structureOf(experienceKey) === 'classic' ? 'CENTER' : 'MIN' });
+  const hero = autoLayout('Hero', device === 'phone' || structureOf(experienceKey) === 'classic' ? 'VERTICAL' : 'HORIZONTAL', { gap: T.spacing.lg, padding: T.spacing.lg, radius: T.radius.lg, align: structureOf(experienceKey) === 'classic' ? 'CENTER' : 'MIN' });
   hero.resize(width, 10);
-  hero.counterAxisSizingMode = device === 'phone' || experienceKey === 'classic' ? 'FIXED' : 'AUTO';
-  hero.primaryAxisSizingMode = device === 'phone' || experienceKey === 'classic' ? 'AUTO' : 'FIXED';
-  if (experienceKey === 'lean') await fill(hero, 'surface');
+  hero.counterAxisSizingMode = device === 'phone' || structureOf(experienceKey) === 'classic' ? 'FIXED' : 'AUTO';
+  hero.primaryAxisSizingMode = device === 'phone' || structureOf(experienceKey) === 'classic' ? 'AUTO' : 'FIXED';
+  if (structureOf(experienceKey) === 'lean') await fill(hero, 'surface');
   const onDark = false;
   hero.appendChild(await buildPortrait(device === 'phone' ? 160 : 220, device === 'phone' ? 200 : 270, false));
-  const copy = autoLayout('Identity', 'VERTICAL', { gap: T.spacing.sm, align: experienceKey === 'classic' ? 'CENTER' : 'MIN' });
+  const copy = autoLayout('Identity', 'VERTICAL', { gap: T.spacing.sm, align: structureOf(experienceKey) === 'classic' ? 'CENTER' : 'MIN' });
   copy.appendChild(await text('PRF-000214 · 92% match', 'overline', 'gold'));
   copy.appendChild(await text('Ishita Malhotra, 28', device === 'phone' ? 'displayMedium' : 'displayLarge', onDark ? 'onPrimary' : 'primaryDark'));
   copy.appendChild(await buildFactChips(onDark));
   hero.appendChild(copy);
   column.appendChild(hero);
   column.appendChild(await buildGallery(device === 'phone' ? 4 : 6, device === 'phone' ? 160 : 170, device === 'phone' ? 2 : 6));
-  const sections = autoLayout('Sections', device === 'phone' || experienceKey === 'classic' ? 'VERTICAL' : 'HORIZONTAL', { gap: T.spacing.lg });
-  const cardWidth = device === 'phone' || experienceKey === 'classic' ? width : Math.floor((width - 2 * T.spacing.lg) / 3);
+  const sections = autoLayout('Sections', device === 'phone' || structureOf(experienceKey) === 'classic' ? 'VERTICAL' : 'HORIZONTAL', { gap: T.spacing.lg });
+  const cardWidth = device === 'phone' || structureOf(experienceKey) === 'classic' ? width : Math.floor((width - 2 * T.spacing.lg) / 3);
   for (const [title, rows] of PROFILE_SECTIONS) sections.appendChild(await buildDetailCard(title, rows, cardWidth));
   column.appendChild(sections);
   return column;
@@ -455,7 +456,7 @@ async function buildCommerceContent(page, experienceKey, width, device) {
     if (index === 1) {
       card.strokes = [solidPaint(T.color.gold.value)];
       card.strokeWeight = 2;
-      card.insertChild(0, await text(experienceKey === 'classic' ? 'Recommended' : '★ RECOMMENDED', 'overline', 'gold'));
+      card.insertChild(0, await text(structureOf(experienceKey) === 'classic' ? 'Recommended' : '★ RECOMMENDED', 'overline', 'gold'));
     }
     card.appendChild(named(await buildButton(index === 1 ? 'Gold' : 'Secondary', 'Choose plan'), index === 1 ? 'go:/checkout' : 'option:Choose plan'));
     row.appendChild(card);
@@ -490,7 +491,7 @@ async function buildTemplateContent(page, experienceKey, width, device) {
 }
 
 async function buildPageBody(page, experienceKey, width, device) {
-  const centered = experienceKey === 'classic' || templateOf(page) === 'auth';
+  const centered = structureOf(experienceKey) === 'classic' || templateOf(page) === 'auth';
   const body = autoLayout('Page', 'VERTICAL', { gap: T.spacing.lg, align: centered ? 'CENTER' : 'MIN' });
   body.resize(width, 10);
   body.counterAxisSizingMode = 'FIXED';
@@ -511,11 +512,11 @@ async function buildLaptopPage(page, experienceKey, isSidebarClosed) {
   const frame = plainFrame(`${TOKENS.experiences[experienceKey].name} · ${page.title} · Laptop${isSidebarClosed ? ' · sidebar closed' : ''}`, 1440, 900);
   await fill(frame, 'background');
   if (templateOf(page) === 'landing') frame.remove();
-  if (templateOf(page) === 'landing') return { frame: await { lean: buildLeanWelcome, premium: buildPremiumWelcome, classic: buildClassicWelcome }[experienceKey](), controls: null };
-  const isLean = experienceKey === 'lean';
-  const contentX = isLean ? (isSidebarClosed ? 120 : 300) : experienceKey === 'premium' ? 96 : 240;
-  const contentWidth = isLean ? 1440 - contentX - 60 : experienceKey === 'premium' ? 1248 : 960;
-  const shellTop = isLean ? 0 : experienceKey === 'premium' ? 72 : 150;
+  if (templateOf(page) === 'landing') return { frame: await { lean: buildLeanWelcome, premium: buildPremiumWelcome, classic: buildClassicWelcome }[structureOf(experienceKey)](), controls: null };
+  const isLean = structureOf(experienceKey) === 'lean';
+  const contentX = isLean ? (isSidebarClosed ? 120 : 300) : structureOf(experienceKey) === 'premium' ? 96 : 240;
+  const contentWidth = isLean ? 1440 - contentX - 60 : structureOf(experienceKey) === 'premium' ? 1248 : 960;
+  const shellTop = isLean ? 0 : structureOf(experienceKey) === 'premium' ? 72 : 150;
   const { body, controls } = await buildPageBody(page, experienceKey, contentWidth, 'laptop');
   place(frame, body, contentX, shellTop + 48);
   if (isLean) {
@@ -525,7 +526,7 @@ async function buildLaptopPage(page, experienceKey, isSidebarClosed) {
     fitHeight(frame, 900, [body]);
     sidebar.resize(sidebar.width, frame.height);
   } else {
-    place(frame, experienceKey === 'premium' ? await buildTopBarShell(page, 1440) : await buildMastheadShell(page, 1440), 0, 0);
+    place(frame, structureOf(experienceKey) === 'premium' ? await buildTopBarShell(page, 1440) : await buildMastheadShell(page, 1440), 0, 0);
     fitHeight(frame, 900, [body]);
   }
   return { frame, controls };
@@ -541,7 +542,7 @@ async function buildPhonePage(page, experienceKey) {
   fitHeight(frame, 844, [body]);
   frame.resize(390, frame.height + 72);
   const tabs = await buildPhoneTabs(experienceKey, page);
-  place(frame, tabs, experienceKey === 'premium' ? 16 : 0, frame.height - (experienceKey === 'premium' ? 80 : 64));
+  place(frame, tabs, structureOf(experienceKey) === 'premium' ? 16 : 0, frame.height - (structureOf(experienceKey) === 'premium' ? 80 : 64));
   return { frame, controls };
 }
 
@@ -579,11 +580,11 @@ async function buildOverlay(name, title, items, width) {
 
 async function buildMenuOverlay(experienceKey, device) {
   const items = MEMBER_NAVIGATION.reduce((all, group) => all.concat(group[1]), []);
-  return buildOverlay(`${TOKENS.experiences[experienceKey].name} · Menu · ${device}`, experienceKey === 'lean' ? 'Menu' : 'All sections', items, 320);
+  return buildOverlay(`${TOKENS.experiences[experienceKey].name} · Menu · ${device}`, structureOf(experienceKey) === 'lean' ? 'Menu' : 'All sections', items, 320);
 }
 
 async function buildAnnotation(page, experienceKey, laptopControls, phoneControls) {
-  const budget = UX_STANDARDS.experiences[experienceKey].budget;
+  const budget = UX_STANDARDS.experiences[structureOf(experienceKey)].budget;
   const lines = [
     ['Experience', `${TOKENS.experiences[experienceKey].name} (${TOKENS.experiences[experienceKey].layout})`],
     ['Template', page.template || templateOf(page)],
@@ -617,7 +618,7 @@ function sectionFor(page, name, x, y) {
 
 async function buildExperienceCover(experienceKey) {
   const experience = TOKENS.experiences[experienceKey];
-  const budget = UX_STANDARDS.experiences[experienceKey].budget;
+  const budget = UX_STANDARDS.experiences[structureOf(experienceKey)].budget;
   const card = autoLayout(`${experience.name} · cover`, 'VERTICAL', { gap: T.spacing.md, padding: T.spacing.xl, radius: T.radius.lg });
   card.resize(1440, 10);
   card.counterAxisSizingMode = 'FIXED';
@@ -625,7 +626,7 @@ async function buildExperienceCover(experienceKey) {
   const onDark = false;
   card.appendChild(await text(`${experience.name.toUpperCase()} · ${experience.layout.toUpperCase()} STRUCTURE · PUBLIC PORTAL`, 'overline', 'gold'));
   card.appendChild(await text(experience.label, 'displayLarge', onDark ? 'onPrimary' : 'primaryDark'));
-  card.appendChild(await wrappedText(`${experience.concept}  ${UX_STANDARDS.experiences[experienceKey].structure}`, 'body', onDark ? 'goldLight' : 'mutedText', 1300));
+  card.appendChild(await wrappedText(`${experience.concept}  ${UX_STANDARDS.experiences[structureOf(experienceKey)].structure}`, 'body', onDark ? 'goldLight' : 'mutedText', 1300));
   card.appendChild(await text(`Action budget: laptop ${budget.laptop.min}-${budget.laptop.max} · tablet ${budget.tablet.min}-${budget.tablet.max} · phone ${budget.mobile.min}-${budget.mobile.max}. Prototype: press Play on this section's flow.`, 'bodyStrong', onDark ? 'onPrimary' : 'text'));
   return card;
 }
@@ -739,7 +740,7 @@ async function buildExperienceSection(page, experienceKey, x, y, frames, flows) 
     rows.push({ page: uxPage, laptop: laptop.frame, phone: phone.frame, tablet: tablet ? tablet.frame : null });
     cursor += Math.max(rowHeight, note.height) + 200;
   }
-  if (experienceKey === 'lean') {
+  if (structureOf(experienceKey) === 'lean') {
     const matches = portalPages().find((item) => item.route === '/matches');
     const closed = await buildLaptopPage(matches, experienceKey, true);
     place(section, closed.frame, 80, cursor);
@@ -768,7 +769,7 @@ async function buildPublicPortalExperiences(page, top) {
   const frames = {};
   const flows = [];
   let x = 0;
-  for (const experienceKey of Object.keys(TOKENS.experiences || {})) {
+  for (const experienceKey of Object.keys(TOKENS.experiences || {}).filter((key) => TOKENS.experiences[key].drawsScreens !== false)) {
     await buildExperienceSection(page, experienceKey, x, top, frames, flows);
     x += 4300;
   }

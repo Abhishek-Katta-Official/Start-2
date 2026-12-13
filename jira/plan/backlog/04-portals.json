@@ -2904,6 +2904,144 @@
             "See acceptance."
           ]
         }
+      },
+      {
+        "cycle": "EXP-1",
+        "status": "To Do",
+        "id": "BL-07-11",
+        "title": "Light and dark mode for every Public Portal experience",
+        "portal": "Public",
+        "area": "design",
+        "priority": "P1",
+        "points": 5,
+        "story": "As a member, I want the portal in light or dark mode, following my phone or computer unless I choose otherwise, so that it is comfortable to use day and night.",
+        "acceptance": [
+          [
+            "design/tokens/tokens.json",
+            "it is read",
+            "a modes block defines the default (system), the options light, dark and system, dark palettes for Lean, Premium and Classic, dark textile threads and the mode rules"
+          ],
+          [
+            "the Figma plugin runs",
+            "the file is opened",
+            "01 Foundations and 02 Components show Lean Dark, Premium Dark and Classic Dark next to their light themes, and 03 Screens has a dark section per experience with the same frames as the light one"
+          ],
+          [
+            "any dark frame",
+            "contrast is measured",
+            "text is at least 4.5:1 and icons, input borders and focus rings at least 3:1 against their background"
+          ],
+          [
+            "a member with no saved choice",
+            "the device is in dark mode and the portal opens",
+            "the portal opens in dark mode with no flash of light mode"
+          ],
+          [
+            "a member",
+            "they choose Light, Dark or System in Account and reopen the portal",
+            "the choice is kept on the device and applied before the first paint"
+          ],
+          [
+            "dark mode",
+            "a profile photo or the welcome video is shown",
+            "it is not inverted or dimmed and has a 1 px hairline"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "design.mode_parity",
+            "text": "Light and dark share structure, content and actions; only colours, shadows and textile threads change."
+          },
+          {
+            "code": "design.mode_contrast",
+            "text": "WCAG AA in both modes."
+          },
+          {
+            "code": "design.mode_no_flash",
+            "text": "The mode is resolved before the first paint on web and native."
+          }
+        ],
+        "permissions": [
+          "Not applicable."
+        ],
+        "privacy": [
+          "Sample people and stock photos only."
+        ],
+        "events": [],
+        "errors": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "modes block in design/tokens/tokens.json (dark palettes, threads, rules)",
+            "status": "Done"
+          },
+          {
+            "title": "Figma plugin: dark theme per experience, Dark variable mode, dark screen sections, dark textile threads",
+            "status": "Done"
+          },
+          {
+            "title": "npm run design:build emits dark colours, gradients and shadows per theme in @matrimony/config",
+            "status": "To Do"
+          },
+          {
+            "title": "@matrimony/ui useColorMode (system, light, dark) with secure-store / local storage and pre-paint resolution on web",
+            "status": "To Do"
+          },
+          {
+            "title": "Account: Appearance setting (Light, Dark, System); Playwright checks both modes",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/experiences.md section 0, VD-11",
+          "design/ux/uxStandards.json UX-14",
+          "design/tokens/tokens.json modes"
+        ],
+        "layers": {
+          "ux": [
+            "UX-14 and VD-11: same structure in both modes; system default; Appearance choice in Account."
+          ],
+          "ui": [
+            "Dark palettes per experience, dark textile threads; Figma dark sections."
+          ],
+          "frontend": [
+            "Generated dark tokens, useColorMode, Appearance setting, no flash on load."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "See acceptance."
+          ],
+          "api": [
+            "See acceptance."
+          ],
+          "e2e": [
+            "See acceptance."
+          ]
+        }
       }
     ]
   },
