@@ -25,6 +25,7 @@ export function ChoiceChips({ label, options, selected, onChange, allowsMultiple
               key={option}
               accessibilityRole={allowsMultiple ? 'checkbox' : 'radio'}
               accessibilityState={{ checked: isSelected }}
+              aria-checked={isSelected}
               onPress={() => toggle(option)}
               style={[styles.chip, isSelected && styles.chipSelected]}
             >

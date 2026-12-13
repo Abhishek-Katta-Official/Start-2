@@ -6,7 +6,7 @@ export const emptyWalkIn: WalkInForm = { phoneNumber: '', firstName: '', lastNam
 
 export const withBureauDefaults = (values: WalkInForm, bureau: BureauDirectory): WalkInForm => ({
   ...values,
-  branchId: values.branchId || bureau.myMatchmaker?.branchId || '',
+  branchId: values.branchId || bureau.defaultBranchId,
   matchmakerId: values.matchmakerId || bureau.myMatchmaker?.id || '',
 });
 

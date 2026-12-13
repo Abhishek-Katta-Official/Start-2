@@ -10,8 +10,8 @@ export function SearchCandidateActions({ candidate }: SearchCandidateActionsProp
   const profileId = candidate.profileId;
   return (
     <>
-      <EngagementButtons engagement={engagement} />
-      {profileId && <PremiumButton label="View profile" variant="ghost" onPress={() => router.navigate({ pathname: '/profile-view/[profileId]', params: { profileId } })} />}
+      <EngagementButtons engagement={engagement} personName={candidate.displayName} />
+      {profileId && <PremiumButton label="View profile" accessibilityLabel={`View profile of ${candidate.displayName}`} variant="ghost" onPress={() => router.navigate({ pathname: '/profile-view/[profileId]', params: { profileId } })} />}
       <EngagementPanel engagement={engagement} />
     </>
   );

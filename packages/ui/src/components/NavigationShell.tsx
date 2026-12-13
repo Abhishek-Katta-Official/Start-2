@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, gradients, layout, portalTheme, radius, spacing, typography } from '@matrimony/config';
 import { useDeviceClass } from '../hooks/useDeviceClass';
@@ -63,7 +63,7 @@ export function NavigationShell({ title, items, activePath, onNavigate, children
           <Text style={styles.portal}>{title}</Text>
         </View>
         {deviceClass === 'tablet' && (
-          <View style={styles.headerLinks}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.headerScroll} contentContainerStyle={styles.headerLinks}>
             {items.map((item) => (
               <Pressable
                 key={item.path}
@@ -74,7 +74,7 @@ export function NavigationShell({ title, items, activePath, onNavigate, children
                 <Text style={[styles.headerLink, isActive(item) && styles.headerLinkActive]}>{item.label}</Text>
               </Pressable>
             ))}
-          </View>
+          </ScrollView>
         )}
       </LinearGradient>
       <View style={styles.content}>{children}</View>
@@ -121,7 +121,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: isLightShell ? 1 : 0,
     borderBottomColor: colors.border,
   },
-  headerLinks: { flexDirection: 'row', gap: spacing.lg, flexWrap: 'wrap' },
+  headerScroll: { flexGrow: 0, flexShrink: 1, maxWidth: '100%' },
+  headerLinks: { flexDirection: 'row', gap: spacing.lg, alignItems: 'center' },
   headerLink: { ...typography.bodyStrong, color: linkText, opacity: idleOpacity },
   headerLinkActive: { color: activeLinkText, opacity: 1, textDecorationLine: 'underline' },
   content: { flex: 1 },

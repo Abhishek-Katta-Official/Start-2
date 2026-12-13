@@ -4,4 +4,5 @@ export interface BureauDirectory {
   branches: Branch[];
   matchmakers: Matchmaker[];
   myMatchmaker: Matchmaker | null;
+  defaultBranchId: string;
 }
