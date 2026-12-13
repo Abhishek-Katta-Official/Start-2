@@ -1,20 +1,10 @@
 const EXPERIENCE_CLIPS = ['Tropical ceremony at sunset', 'Elegant garden celebration', 'Drone view over the aisle'];
-const MOTION_SPEC = [
-  'Page change: fade and rise 12 px, 220 ms, ease-out',
-  'Sidebar: width open 260 / seals 76 / closed 0, spring 260 ms',
-  'Drawer and menu: slide from the edge with a fading backdrop, 240 ms',
-  'Dropdown: scale 0.96 to 1 and fade, 160 ms',
-  'Welcome video: three clips in random order, 1.2 s cross-fade, muted, loops',
-  'Cards: lift 2 px with a deeper shadow on hover, 150 ms',
-  'Reduced motion: every movement becomes a plain fade',
-];
 const PROFILE_FACTS = [['City', 'Hyderabad'], ['Profession', 'Architect'], ['Education', 'M.Arch'], ['Religion', 'Hindu'], ['Mother tongue', 'Telugu'], ['Height', '165 cm']];
 const PROFILE_SECTIONS = [
   ['Personal', [['Date of birth', '12 Mar 1997'], ['Marital status', 'Never married'], ['Diet', 'Vegetarian']]],
   ['Family', [['Father', 'Retired professor'], ['Mother', 'Homemaker'], ['Family values', 'Moderate']]],
   ['Career', [['Employer', 'Studio Arka'], ['Work city', 'Hyderabad'], ['Income', 'On request']]],
 ];
-const PUBLIC_NAVIGATION = ['# Discover', 'Discover', 'Search', 'Matches', '# Connect', 'Interests', 'Chat', 'Shortlists', '# My profile', 'Profile', 'Preferences', '# Membership', 'Plans', 'Payments', 'Account'];
 
 function experienceThemeKey(key) {
   return `experience${key.charAt(0).toUpperCase()}${key.slice(1)}`;
@@ -117,7 +107,7 @@ async function buildSignInCard(width, opacity) {
   tabs.appendChild(await text('Email and password', 'bodyStrong', 'mutedText'));
   card.appendChild(tabs);
   append(card, await buildSignInField('Mobile number', '+91 98480 12345'), 'FILL');
-  append(card, await buildButton('Primary', 'Send code'), 'FILL');
+  append(card, named(await buildButton('Primary', 'Send code'), 'go:/matches'), 'FILL');
   card.appendChild(await text('New here?  Create an account  ·  Visit a bureau', 'caption', 'mutedText'));
   return card;
 }
@@ -140,7 +130,7 @@ async function buildHeroCopy(width, align, onDark) {
 }
 
 async function buildMenuSeal() {
-  const seal = autoLayout('Menu (sidebar fully closed)', 'HORIZONTAL', { gap: T.spacing.sm, paddingX: T.spacing.md, paddingY: T.spacing.sm, radius: T.radius.pill, align: 'CENTER' });
+  const seal = autoLayout('menu', 'HORIZONTAL', { gap: T.spacing.sm, paddingX: T.spacing.md, paddingY: T.spacing.sm, radius: T.radius.pill, align: 'CENTER' });
   seal.fills = [solidPaint('#000000', 0.3)];
   await seal.setStrokeStyleIdAsync(paintStyles.gold.id);
   seal.strokeWeight = 1.5;
@@ -158,11 +148,11 @@ async function buildGlassTopBar(width, onDark) {
   bar.fills = [solidPaint(onDark ? '#FFFFFF' : T.color.surface.value, onDark ? 0.14 : 0.92)];
   bar.appendChild(await text(THEME.label, 'title', onDark ? 'onPrimary' : 'primaryDark'));
   const links = autoLayout('Menu', 'HORIZONTAL', { gap: T.spacing.lg });
-  for (const label of ['Discover', 'Plans', 'Bureau', 'Stories', 'Menu ▾']) {
-    links.appendChild(await text(label, 'bodyStrong', onDark ? 'onPrimary' : 'text'));
+  for (const [label, route] of [['Discover', '/'], ['Plans', '/plans'], ['Bureau', '/bureau'], ['Menu ▾', null]]) {
+    links.appendChild(named(await text(label, 'bodyStrong', onDark ? 'onPrimary' : 'text'), route ? `nav:${route}|${label}` : 'menu'));
   }
   bar.appendChild(links);
-  bar.appendChild(await buildButton('Gold', 'Sign in'));
+  bar.appendChild(named(await buildButton('Gold', 'Sign in'), 'nav:/sign-in|Sign in'));
   return bar;
 }
 
@@ -172,8 +162,9 @@ async function buildEditorialTabs(width, active) {
   header.counterAxisSizingMode = 'FIXED';
   header.appendChild(await text(THEME.label, 'headline', 'primaryDark'));
   const tabs = autoLayout('Tabs', 'HORIZONTAL', { gap: T.spacing.xl });
+  const routes = { Discover: '/', Search: '/search', Matches: '/matches', Interests: '/interests', Profile: '/profile', Plans: '/plans', 'Sign in': '/sign-in', Account: '/account' };
   for (const label of ['Discover', 'Search', 'Matches', 'Interests', 'Profile', 'Plans', active === 'Sign in' ? 'Sign in' : 'Account']) {
-    const tab = await text(label, 'bodyStrong', label === active ? 'primary' : 'mutedText');
+    const tab = named(await text(label, 'bodyStrong', label === active ? 'primary' : 'mutedText'), `nav:${routes[label]}|${label}`);
     if (label === active) {
       tab.textDecoration = 'UNDERLINE';
     }
@@ -311,83 +302,8 @@ async function buildGallery(count, size, columns) {
   return gallery;
 }
 
-async function buildRoyalProfile() {
-  const frame = plainFrame('Royal · Member profile · Laptop', 1440, 1100);
-  await fill(frame, 'background');
-  const sidebar = await buildSidebar({ portal: 'Public Portal', navigation: PUBLIC_NAVIGATION }, { name: 'Search', navActive: 'Search' });
-  place(frame, sidebar, 0, 0);
-  sidebar.primaryAxisSizingMode = 'FIXED';
-  sidebar.counterAxisSizingMode = 'FIXED';
-  sidebar.resize(260, 1100);
-  const hero = plainFrame('Hero', 1100, 380);
-  hero.cornerRadius = T.radius.lg;
-  await fill(hero, 'gradientHero');
-  place(hero, await buildPortrait(240, 300, false), 40, 40);
-  place(hero, await text('PROFILE PRF-000214', 'overline', 'gold'), 320, 56);
-  place(hero, await text('Ishita Malhotra', 'displayLarge', 'onPrimary'), 320, 84);
-  place(hero, await text('28 years  ·  “Designing homes, dreaming of one”', 'title', 'goldLight'), 320, 150);
-  place(hero, await buildFactChips(true), 320, 200);
-  place(frame, hero, 300, 40);
-  place(frame, await buildGallery(4, 150, 4), 300, 450);
-  const cards = autoLayout('Section cards', 'HORIZONTAL', { gap: T.spacing.lg });
-  for (const [title, rows] of PROFILE_SECTIONS) {
-    cards.appendChild(await buildDetailCard(title, rows, 350));
-  }
-  place(frame, cards, 300, 700);
-  return frame;
-}
 
-async function buildPremiumProfile() {
-  const frame = plainFrame('Premium · Member profile · Laptop', 1440, 1160);
-  await fill(frame, 'background');
-  place(frame, await buildVideoBackdrop(1440, 340, 1, 0.2), 0, 0);
-  place(frame, await buildGlassTopBar(1440, true), 0, 0);
-  place(frame, await buildPortrait(200, 200, true), 96, 230);
-  place(frame, await text('Ishita Malhotra, 28', 'displayLarge', 'primaryDark'), 330, 360);
-  place(frame, await buildFactChips(false), 330, 430);
-  const actions = autoLayout('Actions', 'HORIZONTAL', { gap: T.spacing.sm });
-  actions.appendChild(await buildButton('Gold', 'Send interest'));
-  actions.appendChild(await buildButton('Secondary', 'Shortlist'));
-  place(frame, actions, 1080, 370);
-  const column = autoLayout('Details', 'VERTICAL', { gap: T.spacing.lg });
-  for (const [title, rows] of PROFILE_SECTIONS) {
-    column.appendChild(await buildDetailCard(title, rows, 560));
-  }
-  place(frame, column, 96, 560);
-  place(frame, await buildGallery(6, 200, 3), 720, 560);
-  return frame;
-}
 
-async function buildClassicProfile() {
-  const frame = plainFrame('Classic · Member profile (biodata) · Laptop', 1440, 1240);
-  await fill(frame, 'background');
-  place(frame, await buildEditorialTabs(1440, 'Search'), 0, 0);
-  place(frame, await buildPortrait(200, 240, true), 620, 170);
-  const name = await wrappedText('Ishita Malhotra', 'displayLarge', 'primaryDark', 760);
-  name.textAlignHorizontal = 'CENTER';
-  place(frame, name, 340, 440);
-  const ornament = await wrappedText('◇  ◆  ◇', 'title', 'gold', 760);
-  ornament.textAlignHorizontal = 'CENTER';
-  place(frame, ornament, 340, 500);
-  const biodata = autoLayout('Biodata', 'VERTICAL', { gap: 0 });
-  biodata.resize(760, 10);
-  biodata.counterAxisSizingMode = 'FIXED';
-  for (const [label, value] of PROFILE_FACTS.concat(PROFILE_SECTIONS[0][1], PROFILE_SECTIONS[2][1])) {
-    const row = autoLayout(label, 'HORIZONTAL', { paddingY: T.spacing.sm });
-    row.primaryAxisAlignItems = 'SPACE_BETWEEN';
-    append(biodata, row, 'FILL');
-    row.strokes = [solidPaint(T.color.border.value)];
-    row.strokeTopWeight = 0;
-    row.strokeLeftWeight = 0;
-    row.strokeRightWeight = 0;
-    row.strokeBottomWeight = 1;
-    row.appendChild(await text(label, 'body', 'mutedText'));
-    row.appendChild(await text(value, 'title', 'text'));
-  }
-  place(frame, biodata, 340, 550);
-  place(frame, await buildGallery(4, 175, 4), 340, 1010);
-  return frame;
-}
 
 const MATCH_PEOPLE = [['Ishita, 28', 'Architect · Hyderabad', '92%'], ['Sravya, 27', 'Product manager · Hyderabad', '88%'], ['Nandini, 29', 'Doctor · Hyderabad', '85%'], ['Tanvi, 26', 'Chartered accountant · Chennai', '81%'], ['Meera, 27', 'Designer · Bengaluru', '79%'], ['Kavya, 28', 'Lawyer · Pune', '76%']];
 
@@ -446,137 +362,12 @@ async function buildMatchGrid(name, columns, width, photoHeight) {
   return grid;
 }
 
-async function buildRoyalMatches() {
-  const frame = plainFrame('Royal · Daily matches · Laptop', 1440, 1240);
-  await fill(frame, 'background');
-  const sidebar = await buildSidebar({ portal: 'Public Portal', navigation: PUBLIC_NAVIGATION }, { name: 'Matches', navActive: 'Matches' });
-  place(frame, sidebar, 0, 0);
-  sidebar.primaryAxisSizingMode = 'FIXED';
-  sidebar.counterAxisSizingMode = 'FIXED';
-  sidebar.resize(260, 1240);
-  place(frame, await text("TODAY'S MATCHES", 'overline', 'gold'), 300, 48);
-  place(frame, await text('Chosen for you this morning', 'displayLarge', 'primaryDark'), 300, 76);
-  place(frame, await buildFilterBar(1000), 300, 160);
-  place(frame, await buildMatchGrid('Match grid · 3 columns', 3, 340, 300), 300, 230);
-  return frame;
-}
 
-async function buildPremiumMatches() {
-  const frame = plainFrame('Premium · Daily matches · Laptop', 1440, 1300);
-  await fill(frame, 'background');
-  place(frame, await buildGlassTopBar(1440, false), 0, 0);
-  place(frame, await text('Chosen for you', 'displayLarge', 'primaryDark'), 96, 130);
-  place(frame, await buildFilterBar(1000), 96, 210);
-  const feature = await buildMatchCard(MATCH_PEOPLE[0], 600, 520, 0);
-  feature.name = 'Featured match (large photo-led card)';
-  place(frame, feature, 96, 290);
-  const side = autoLayout('Next matches', 'VERTICAL', { gap: T.spacing.lg });
-  for (let index = 1; index < 3; index += 1) {
-    side.appendChild(await buildMatchCard(MATCH_PEOPLE[index], 600, 200, index));
-  }
-  place(frame, side, 744, 290);
-  return frame;
-}
 
-async function buildClassicMatches() {
-  const frame = plainFrame('Classic · Daily matches · Laptop', 1440, 1240);
-  await fill(frame, 'background');
-  place(frame, await buildEditorialTabs(1440, 'Matches'), 0, 0);
-  const title = await wrappedText("Today's introductions", 'displayLarge', 'primaryDark', 860);
-  title.textAlignHorizontal = 'CENTER';
-  place(frame, title, 290, 180);
-  const list = autoLayout('Editorial list', 'VERTICAL', { gap: 0 });
-  list.resize(860, 10);
-  list.counterAxisSizingMode = 'FIXED';
-  for (let index = 0; index < 5; index += 1) {
-    const person = MATCH_PEOPLE[index];
-    const row = autoLayout(person[0], 'HORIZONTAL', { gap: T.spacing.lg, paddingY: T.spacing.lg, align: 'CENTER' });
-    append(list, row, 'FILL');
-    row.strokes = [solidPaint(T.color.border.value)];
-    row.strokeTopWeight = 0;
-    row.strokeLeftWeight = 0;
-    row.strokeRightWeight = 0;
-    row.strokeBottomWeight = 1;
-    row.appendChild(await buildPortrait(96, 96, true));
-    const copy = autoLayout('Copy', 'VERTICAL', { gap: T.spacing.xs });
-    copy.appendChild(await text(person[0], 'headline', 'primaryDark'));
-    copy.appendChild(await text(`${person[1]}  ·  ${person[2]} match`, 'body', 'mutedText'));
-    append(row, copy, 'FILL');
-    row.appendChild(await text('Read biodata  ›', 'bodyStrong', 'primary'));
-  }
-  place(frame, list, 290, 270);
-  return frame;
-}
 
-async function buildSidebarStates() {
-  const row = autoLayout('Sidebar states', 'HORIZONTAL', { gap: T.spacing.xl, align: 'MIN' });
-  const states = [['Open · 260', 260], ['Seals · 76', 76], ['Closed · 0 (menu button)', 0]];
-  for (const [label, width] of states) {
-    const column = autoLayout(label, 'VERTICAL', { gap: T.spacing.sm });
-    column.appendChild(await text(label, 'label', 'mutedText'));
-    const screen = plainFrame(`Sidebar ${label}`, 360, 420);
-    await fill(screen, 'background');
-    if (width > 0) {
-      const rail = plainFrame('Sidebar', width, 420);
-      await fill(rail, 'gradientHero');
-      place(screen, rail, 0, 0);
-    } else {
-      const seal = figma.createEllipse();
-      seal.resize(44, 44);
-      seal.strokes = [solidPaint(T.color.gold.value)];
-      seal.strokeWeight = 1.5;
-      await fill(seal, 'primaryDark');
-      place(screen, seal, 16, 16);
-    }
-    column.appendChild(screen);
-    row.appendChild(column);
-  }
-  return row;
-}
 
-async function buildMotionSpec() {
-  const card = autoLayout('Motion spec', 'VERTICAL', { gap: T.spacing.sm, padding: T.spacing.lg, radius: T.radius.md });
-  await fill(card, 'surface');
-  await card.setStrokeStyleIdAsync(paintStyles.gold.id);
-  card.strokeWeight = 1;
-  card.appendChild(await text('Motion · every experience', 'headline', 'primaryDark'));
-  for (const line of MOTION_SPEC) {
-    card.appendChild(await text(`◆  ${line}`, 'body', 'text'));
-  }
-  return card;
-}
-
-async function buildExperienceRow(key) {
-  activateTheme(experienceThemeKey(key));
-  const experience = TOKENS.experiences[key];
-  const block = autoLayout(`${experience.name} experience`, 'VERTICAL', { gap: T.spacing.lg });
-  block.appendChild(await text(`${experience.name.toUpperCase()} · ${experience.layout.toUpperCase()} LAYOUT`, 'overline', 'gold'));
-  block.appendChild(await text(experience.label, 'displayLarge', 'primaryDark'));
-  block.appendChild(await wrappedText(experience.concept, 'body', 'mutedText', 900));
-  const row = autoLayout('Screens', 'HORIZONTAL', { gap: 120, align: 'MIN' });
-  const welcome = { royal: buildRoyalWelcome, premium: buildPremiumWelcome, classic: buildClassicWelcome }[key];
-  const profile = { royal: buildRoyalProfile, premium: buildPremiumProfile, classic: buildClassicProfile }[key];
-  const matches = { royal: buildRoyalMatches, premium: buildPremiumMatches, classic: buildClassicMatches }[key];
-  row.appendChild(await welcome());
-  row.appendChild(await buildMobileWelcome(key));
-  row.appendChild(await profile());
-  row.appendChild(await matches());
-  block.appendChild(row);
-  if (key === 'royal') {
-    block.appendChild(await buildSidebarStates());
-  }
-  return block;
-}
 
 async function buildExperiences(page) {
   const top = page.children.reduce((edge, node) => Math.max(edge, node.y + node.height), 0) + 400;
-  const board = markGenerated(autoLayout('Experiences', 'VERTICAL', { gap: 200 }));
-  for (const key of Object.keys(TOKENS.experiences || {})) {
-    board.appendChild(await buildExperienceRow(key));
-  }
-  board.appendChild(await buildMotionSpec());
-  activateTheme('public');
-  const section = await placeInSection(page, 'Experiences · Royal, Premium, Classic', 0, top, board);
-  section.name = 'Experiences · Royal (sidebar) · Premium (top bar) · Classic (editorial)';
-  return Object.keys(TOKENS.experiences || {}).length * 4;
+  return buildPublicPortalExperiences(page, top);
 }

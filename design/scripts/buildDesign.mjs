@@ -36,16 +36,19 @@ function resolveTheme(key) {
 
 function buildPlugin() {
   const source = readFileSync(join(designFolder, 'figma-plugin', 'src', 'plugin.js'), 'utf8');
-  const experiences = readFileSync(join(designFolder, 'figma-plugin', 'src', 'experiences.js'), 'utf8');
+  const extras = ['experiences.js', 'publicPortalDesigns.js'].map((file) => readFileSync(join(designFolder, 'figma-plugin', 'src', file), 'utf8'));
   const declared = (code) => [...code.matchAll(/^(?:async )?function (\w+)|^(?:const|let) (\w+)/gm)].map((match) => match[1] || match[2]);
-  const clashes = declared(experiences).filter((name) => declared(source).includes(name));
+  const names = [source, ...extras].flatMap(declared);
+  const clashes = names.filter((name, index) => names.indexOf(name) !== index);
   if (clashes.length) {
-    throw new Error(`experiences.js redefines ${clashes.join(', ')} from plugin.js; rename them`);
+    throw new Error(`Figma plugin files define ${[...new Set(clashes)].join(', ')} more than once; rename them`);
   }
+  const uxStandards = readFileSync(join(designFolder, 'ux', 'uxStandards.json'), 'utf8');
   const bundle = [
     `const TOKENS = ${JSON.stringify(tokens)};`,
     `const SCREENS = ${JSON.stringify(screens)};`,
-    experiences,
+    `const UX_STANDARDS = ${uxStandards.trim()};`,
+    ...extras,
     source,
   ].join('\n');
 
