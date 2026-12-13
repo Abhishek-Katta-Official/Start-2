@@ -1,6 +1,6 @@
 import { mapCandidateBadges, mapCandidateMeta } from '../../mappers/candidateSearchMapper';
 import type { SearchCandidateCardProps } from '../../types/SearchCandidateCardProps';
-import { ProfileSummaryCard } from '../ProfileSummaryCard';
+import { ProfileSummaryCard } from '../profiles/ProfileSummaryCard';
 import { ActivityChip } from './ActivityChip';
 
 export function SearchCandidateCard({ candidate, children }: SearchCandidateCardProps) {

@@ -2,10 +2,10 @@ import { searchOptions } from '../../constants/searchOptions';
 import { useFormState } from '../../hooks/useFormState';
 import type { SaveSearchFormProps } from '../../types/SaveSearchFormProps';
 import type { SaveSearchFormValues } from '../../types/SaveSearchFormValues';
-import { SelectField } from '../SelectField';
-import { FormCard } from '../FormCard';
-import { PremiumButton } from '../PremiumButton';
-import { TextField } from '../TextField';
+import { SelectField } from '../inputs/SelectField';
+import { FormCard } from '../layout/FormCard';
+import { PremiumButton } from '../actions/PremiumButton';
+import { TextField } from '../inputs/TextField';
 
 const initialValues: SaveSearchFormValues = { name: '', alertFrequency: ['None'] };
 

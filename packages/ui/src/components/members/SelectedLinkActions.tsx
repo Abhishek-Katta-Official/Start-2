@@ -1,9 +1,9 @@
 import { humanize } from '../../formatting/humanize';
 import type { SelectedLinkActionsProps } from '../../types/SelectedLinkActionsProps';
-import { ActionRow } from '../ActionRow';
-import { FormCard } from '../FormCard';
-import { Notice } from '../Notice';
-import { TextField } from '../TextField';
+import { ActionRow } from '../actions/ActionRow';
+import { FormCard } from '../layout/FormCard';
+import { Notice } from '../feedback/Notice';
+import { TextField } from '../inputs/TextField';
 
 export function SelectedLinkActions({ users, link }: SelectedLinkActionsProps) {
   return (

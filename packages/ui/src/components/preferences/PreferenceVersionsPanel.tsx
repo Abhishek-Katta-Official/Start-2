@@ -1,9 +1,9 @@
 import { usePreferenceVersions } from '../../hooks/usePreferenceVersions';
 import { mapPreferenceVersionRows, preferenceVersionColumns } from '../../mappers/preferenceManagementMapper';
 import type { PreferencePanelProps } from '../../types/PreferencePanelProps';
-import { ActionRow } from '../ActionRow';
-import { DataTable } from '../DataTable';
-import { Notice } from '../Notice';
+import { ActionRow } from '../actions/ActionRow';
+import { DataTable } from '../display/DataTable';
+import { Notice } from '../feedback/Notice';
 
 export function PreferenceVersionsPanel({ management }: PreferencePanelProps) {
   const versions = usePreferenceVersions(management);

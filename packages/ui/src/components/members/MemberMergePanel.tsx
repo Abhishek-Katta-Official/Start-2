@@ -1,10 +1,10 @@
 import { useMemberMerge } from '../../hooks/useMemberMerge';
 import type { MemberPanelProps } from '../../types/MemberPanelProps';
-import { ActionRow } from '../ActionRow';
-import { FormCard } from '../FormCard';
-import { FormSection } from '../FormSection';
-import { Notice } from '../Notice';
-import { TextField } from '../TextField';
+import { ActionRow } from '../actions/ActionRow';
+import { FormCard } from '../layout/FormCard';
+import { FormSection } from '../layout/FormSection';
+import { Notice } from '../feedback/Notice';
+import { TextField } from '../inputs/TextField';
 import { ChangeError } from './ChangeError';
 
 export function MemberMergePanel({ details }: MemberPanelProps) {

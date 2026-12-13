@@ -2,9 +2,9 @@ import { ActivityIndicator } from 'react-native';
 import { colors } from '@matrimony/config';
 import { mapSavedSearchSubtitle } from '../../mappers/candidateSearchMapper';
 import type { CandidateSearchSectionProps } from '../../types/CandidateSearchSectionProps';
-import { ActionRow } from '../ActionRow';
-import { FormCard } from '../FormCard';
-import { Notice } from '../Notice';
+import { ActionRow } from '../actions/ActionRow';
+import { FormCard } from '../layout/FormCard';
+import { Notice } from '../feedback/Notice';
 
 export function SavedSearchList({ search }: CandidateSearchSectionProps) {
   const open = (search.saved.data ?? []).filter((savedSearch) => savedSearch.status !== 'Archived');

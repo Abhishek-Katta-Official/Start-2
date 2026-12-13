@@ -2,11 +2,11 @@ import { ActivityIndicator } from 'react-native';
 import { colors } from '@matrimony/config';
 import { describeError } from '../../formatting/describeError';
 import { useAccountProfile } from '../../hooks/useAccountProfile';
-import { ActionRow } from '../ActionRow';
-import { SettingsPanel } from '../SettingsPanel';
-import { StatusPill } from '../StatusPill';
-import { TextField } from '../TextField';
-import { Notice } from '../Notice';
+import { ActionRow } from '../actions/ActionRow';
+import { SettingsPanel } from './SettingsPanel';
+import { StatusPill } from '../feedback/StatusPill';
+import { TextField } from '../inputs/TextField';
+import { Notice } from '../feedback/Notice';
 
 export function MyAccountTab() {
   const view = useAccountProfile();

@@ -1,10 +1,10 @@
 import { useMemberTags } from '../../hooks/useMemberTags';
 import { mapTagRows, tagColumns } from '../../mappers/memberRowsMapper';
 import type { MemberPanelProps } from '../../types/MemberPanelProps';
-import { ActionRow } from '../ActionRow';
-import { SelectField } from '../SelectField';
-import { DataTable } from '../DataTable';
-import { FormCard } from '../FormCard';
+import { ActionRow } from '../actions/ActionRow';
+import { SelectField } from '../inputs/SelectField';
+import { DataTable } from '../display/DataTable';
+import { FormCard } from '../layout/FormCard';
 import { ChangeError } from './ChangeError';
 
 export function MemberTagsPanel({ details }: MemberPanelProps) {

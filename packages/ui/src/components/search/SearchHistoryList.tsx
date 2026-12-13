@@ -3,9 +3,9 @@ import { colors } from '@matrimony/config';
 import { shortDate } from '../../formatting/shortDate';
 import { mapFilterSummaries } from '../../mappers/candidateSearchMapper';
 import type { CandidateSearchSectionProps } from '../../types/CandidateSearchSectionProps';
-import { ActionRow } from '../ActionRow';
-import { FormCard } from '../FormCard';
-import { Notice } from '../Notice';
+import { ActionRow } from '../actions/ActionRow';
+import { FormCard } from '../layout/FormCard';
+import { Notice } from '../feedback/Notice';
 
 export function SearchHistoryList({ search }: CandidateSearchSectionProps) {
   const entries = search.history.data ?? [];

@@ -1,11 +1,11 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, spacing, typography } from '@matrimony/config';
 import type { ProfilePhotoCardProps } from '../../types/ProfilePhotoCardProps';
-import { FieldLabel } from '../FieldLabel';
-import { FormCard } from '../FormCard';
-import { Notice } from '../Notice';
-import { PremiumButton } from '../PremiumButton';
-import { StatusBadge } from '../StatusBadge';
+import { FieldLabel } from '../inputs/FieldLabel';
+import { FormCard } from '../layout/FormCard';
+import { Notice } from '../feedback/Notice';
+import { PremiumButton } from '../actions/PremiumButton';
+import { StatusBadge } from '../feedback/StatusBadge';
 import { ProfilePortrait } from './view/ProfilePortrait';
 
 const tones = { Approved: 'verified', Pending: 'pending', Rejected: 'rejected' } as const;

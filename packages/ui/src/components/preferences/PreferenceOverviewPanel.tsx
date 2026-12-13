@@ -2,11 +2,11 @@ import { humanize } from '../../formatting/humanize';
 import { shortDate } from '../../formatting/shortDate';
 import { describePreferenceIssues, mapPreferenceLifecycleActions } from '../../mappers/preferenceManagementMapper';
 import type { PreferencePanelProps } from '../../types/PreferencePanelProps';
-import { ActionRow } from '../ActionRow';
-import { DataTable } from '../DataTable';
-import { InfoCard } from '../InfoCard';
-import { Notice } from '../Notice';
-import { ResponsiveGrid } from '../ResponsiveGrid';
+import { ActionRow } from '../actions/ActionRow';
+import { DataTable } from '../display/DataTable';
+import { InfoCard } from '../display/InfoCard';
+import { Notice } from '../feedback/Notice';
+import { ResponsiveGrid } from '../layout/ResponsiveGrid';
 
 export function PreferenceOverviewPanel({ management, preference }: PreferencePanelProps) {
   const blocking = describePreferenceIssues(preference);

@@ -3,9 +3,9 @@ import { shortDate } from '../../formatting/shortDate';
 import { useMemberHistory } from '../../hooks/useMemberHistory';
 import { mapStatusTimeline } from '../../mappers/memberRowsMapper';
 import type { MemberPanelProps } from '../../types/MemberPanelProps';
-import { ChangeTimeline } from '../ChangeTimeline';
-import { InfoCard } from '../InfoCard';
-import { ResponsiveGrid } from '../ResponsiveGrid';
+import { ChangeTimeline } from '../display/ChangeTimeline';
+import { InfoCard } from '../display/InfoCard';
+import { ResponsiveGrid } from '../layout/ResponsiveGrid';
 
 export function MemberHistoryPanel({ details }: MemberPanelProps) {
   const history = useMemberHistory(details.member.id);

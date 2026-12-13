@@ -2,10 +2,10 @@ import { profileOptions } from '../../constants/profileOptions';
 import { useProfileDocuments } from '../../hooks/useProfileDocuments';
 import { documentColumns, mapDocumentRows } from '../../mappers/profileManagementMapper';
 import type { ProfilePanelProps } from '../../types/ProfilePanelProps';
-import { ActionRow } from '../ActionRow';
-import { SelectField } from '../SelectField';
-import { DataTable } from '../DataTable';
-import { FormCard } from '../FormCard';
+import { ActionRow } from '../actions/ActionRow';
+import { SelectField } from '../inputs/SelectField';
+import { DataTable } from '../display/DataTable';
+import { FormCard } from '../layout/FormCard';
 
 export function ProfileDocumentsPanel({ management }: ProfilePanelProps) {
   const documents = useProfileDocuments(management);

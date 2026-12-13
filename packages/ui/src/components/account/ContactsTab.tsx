@@ -1,11 +1,11 @@
 import { describeError } from '../../formatting/describeError';
 import { useAccountContacts } from '../../hooks/useAccountContacts';
-import { ActionRow } from '../ActionRow';
-import { DataTable } from '../DataTable';
-import { DevelopmentCodeNotice } from '../DevelopmentCodeNotice';
-import { FormCard } from '../FormCard';
-import { Notice } from '../Notice';
-import { TextField } from '../TextField';
+import { ActionRow } from '../actions/ActionRow';
+import { DataTable } from '../display/DataTable';
+import { DevelopmentCodeNotice } from '../feedback/DevelopmentCodeNotice';
+import { FormCard } from '../layout/FormCard';
+import { Notice } from '../feedback/Notice';
+import { TextField } from '../inputs/TextField';
 
 export function ContactsTab() {
   const view = useAccountContacts();

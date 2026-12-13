@@ -1,10 +1,10 @@
 import { accessFlags } from '../../mappers/memberFormMapper';
 import type { InviteUserFormProps } from '../../types/InviteUserFormProps';
-import { ActionRow } from '../ActionRow';
-import { SelectField } from '../SelectField';
-import { FormCard } from '../FormCard';
-import { FormSection } from '../FormSection';
-import { TextField } from '../TextField';
+import { ActionRow } from '../actions/ActionRow';
+import { SelectField } from '../inputs/SelectField';
+import { FormCard } from '../layout/FormCard';
+import { FormSection } from '../layout/FormSection';
+import { TextField } from '../inputs/TextField';
 
 const relationships = ['Self', 'Parent', 'Guardian', 'Spouse', 'Representative', 'Other'];
 

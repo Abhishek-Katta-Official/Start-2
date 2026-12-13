@@ -37,7 +37,9 @@
     "route": "node scripts/routeModel.mjs",
     "route:sync": "node scripts/routeModel.mjs --sync-agents",
     "test:route": "node --test scripts/routeModel.test.mjs",
-    "tracker:set": "node scripts/setTracker.mjs"
+    "tracker:set": "node scripts/setTracker.mjs",
+    "ux:standards": "node scripts/uxStandards.mjs build",
+    "check:ux": "node scripts/uxStandards.mjs check"
   },
   "overrides": {
     "minimatch@>=7.0.0 <11.0.8": "^11.0.12"

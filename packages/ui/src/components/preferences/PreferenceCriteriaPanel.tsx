@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { findFieldCriterion, listSectionFields } from '../../mappers/preferenceManagementMapper';
 import type { PreferencePanelProps } from '../../types/PreferencePanelProps';
-import { SelectField } from '../SelectField';
-import { Notice } from '../Notice';
+import { SelectField } from '../inputs/SelectField';
+import { Notice } from '../feedback/Notice';
 import { PreferenceFieldEditor } from './PreferenceFieldEditor';
 
 export function PreferenceCriteriaPanel({ management, preference }: PreferencePanelProps) {

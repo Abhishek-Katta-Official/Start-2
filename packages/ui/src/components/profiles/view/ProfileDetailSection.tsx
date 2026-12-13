@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, radius, shadows, spacing, typography } from '@matrimony/config';
 import type { ProfileDetailSectionProps } from '../../../types/ProfileDetailSectionProps';
-import { OrnamentDivider } from '../../OrnamentDivider';
+import { OrnamentDivider } from '../../display/OrnamentDivider';
 
 export function ProfileDetailSection({ title, rows }: ProfileDetailSectionProps) {
   return (

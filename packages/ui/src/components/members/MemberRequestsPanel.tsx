@@ -2,12 +2,12 @@ import { useMemberRequests } from '../../hooks/useMemberRequests';
 import { mapRequestRows, requestColumns } from '../../mappers/memberRowsMapper';
 import { can } from '../../mappers/memberWorkspaceMapper';
 import type { MemberPanelProps } from '../../types/MemberPanelProps';
-import { ActionRow } from '../ActionRow';
-import { SelectField } from '../SelectField';
-import { DataTable } from '../DataTable';
-import { FormCard } from '../FormCard';
-import { FormSection } from '../FormSection';
-import { TextField } from '../TextField';
+import { ActionRow } from '../actions/ActionRow';
+import { SelectField } from '../inputs/SelectField';
+import { DataTable } from '../display/DataTable';
+import { FormCard } from '../layout/FormCard';
+import { FormSection } from '../layout/FormSection';
+import { TextField } from '../inputs/TextField';
 import { ChangeError } from './ChangeError';
 
 const requestTypes = ['Close', 'Delete', 'Anonymize'];

@@ -1,7 +1,7 @@
 import { describeError } from '../../formatting/describeError';
 import { useAccountSessions } from '../../hooks/useAccountSessions';
-import { DataTable } from '../DataTable';
-import { Notice } from '../Notice';
+import { DataTable } from '../display/DataTable';
+import { Notice } from '../feedback/Notice';
 
 export function SessionsTab() {
   const view = useAccountSessions();

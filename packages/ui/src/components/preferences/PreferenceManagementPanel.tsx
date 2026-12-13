@@ -2,10 +2,10 @@ import { ActivityIndicator } from 'react-native';
 import { colors } from '@matrimony/config';
 import { usePreferenceManagement } from '../../hooks/usePreferenceManagement';
 import type { PreferenceManagementPanelProps } from '../../types/PreferenceManagementPanelProps';
-import { ActionRow } from '../ActionRow';
+import { ActionRow } from '../actions/ActionRow';
 import { ChangeError } from '../members/ChangeError';
-import { Notice } from '../Notice';
-import { SegmentedTabs } from '../SegmentedTabs';
+import { Notice } from '../feedback/Notice';
+import { SegmentedTabs } from '../navigation/SegmentedTabs';
 import { PreferenceTabContent } from './PreferenceTabContent';
 
 export function PreferenceManagementPanel({ api, cacheKey }: PreferenceManagementPanelProps) {

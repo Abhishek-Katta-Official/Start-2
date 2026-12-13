@@ -2,10 +2,10 @@ import { StyleSheet, View } from 'react-native';
 import { spacing } from '@matrimony/config';
 import { profileOptions } from '../../constants/profileOptions';
 import type { ProfileGalleryCardProps } from '../../types/ProfileGalleryCardProps';
-import { ActionRow } from '../ActionRow';
-import { FormCard } from '../FormCard';
-import { Notice } from '../Notice';
-import { SelectField } from '../SelectField';
+import { ActionRow } from '../actions/ActionRow';
+import { FormCard } from '../layout/FormCard';
+import { Notice } from '../feedback/Notice';
+import { SelectField } from '../inputs/SelectField';
 import { ProtectedPhoto } from './ProtectedPhoto';
 
 export function ProfileGalleryCard({ photos }: ProfileGalleryCardProps) {

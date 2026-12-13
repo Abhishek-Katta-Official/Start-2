@@ -2,7 +2,7 @@ import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'rea
 import { colors, radius, spacing, typography } from '@matrimony/config';
 import { useProtectedFile } from '../../hooks/useProtectedFile';
 import type { ProtectedPhotoProps } from '../../types/ProtectedPhotoProps';
-import { StatusBadge } from '../StatusBadge';
+import { StatusBadge } from '../feedback/StatusBadge';
 
 const tones = { Approved: 'verified', Pending: 'pending', Rejected: 'rejected' } as const;
 

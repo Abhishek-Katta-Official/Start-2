@@ -2,10 +2,10 @@ import { humanize } from '../../formatting/humanize';
 import { shortDate } from '../../formatting/shortDate';
 import { useBureauNames } from '../../hooks/useBureauNames';
 import type { MemberOverviewProps } from '../../types/MemberOverviewProps';
-import { ActionRow } from '../ActionRow';
-import { InfoCard } from '../InfoCard';
-import { Notice } from '../Notice';
-import { ResponsiveGrid } from '../ResponsiveGrid';
+import { ActionRow } from '../actions/ActionRow';
+import { InfoCard } from '../display/InfoCard';
+import { Notice } from '../feedback/Notice';
+import { ResponsiveGrid } from '../layout/ResponsiveGrid';
 import { MemberLifecyclePanel } from './MemberLifecyclePanel';
 
 export function MemberOverview({ details, onOpenProfile }: MemberOverviewProps) {

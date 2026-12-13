@@ -2,10 +2,10 @@ import { preferenceModeHints } from '../../constants/preferenceModeHints';
 import { usePreferenceFieldForm } from '../../hooks/usePreferenceFieldForm';
 import { mapPreferenceCriterionInput } from '../../mappers/preferenceFieldMapper';
 import type { PreferenceFieldEditorProps } from '../../types/PreferenceFieldEditorProps';
-import { ActionRow } from '../ActionRow';
-import { SelectField } from '../SelectField';
-import { FormCard } from '../FormCard';
-import { Notice } from '../Notice';
+import { ActionRow } from '../actions/ActionRow';
+import { SelectField } from '../inputs/SelectField';
+import { FormCard } from '../layout/FormCard';
+import { Notice } from '../feedback/Notice';
 import { PreferenceValueInput } from './PreferenceValueInput';
 
 export function PreferenceFieldEditor({ management, field, criterion }: PreferenceFieldEditorProps) {

@@ -1,7 +1,7 @@
 import { searchOptions } from '../../constants/searchOptions';
 import type { SearchFieldEditorProps } from '../../types/SearchFieldEditorProps';
-import { SelectField } from '../SelectField';
-import { TextField } from '../TextField';
+import { SelectField } from '../inputs/SelectField';
+import { TextField } from '../inputs/TextField';
 import { mapOptionLabels, mapOptionValues } from '../../mappers/searchOptionMapper';
 import { LockedSearchField } from './LockedSearchField';
 

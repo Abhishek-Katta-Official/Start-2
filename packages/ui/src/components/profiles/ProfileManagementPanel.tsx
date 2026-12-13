@@ -3,8 +3,8 @@ import { colors } from '@matrimony/config';
 import { useProfileManagement } from '../../hooks/useProfileManagement';
 import type { ProfileManagementPanelProps } from '../../types/ProfileManagementPanelProps';
 import { ChangeError } from '../members/ChangeError';
-import { Notice } from '../Notice';
-import { SegmentedTabs } from '../SegmentedTabs';
+import { Notice } from '../feedback/Notice';
+import { SegmentedTabs } from '../navigation/SegmentedTabs';
 import { ProfileTabContent } from './ProfileTabContent';
 
 export function ProfileManagementPanel({ api, cacheKey, canRestoreArchived = false }: ProfileManagementPanelProps) {

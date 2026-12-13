@@ -1,9 +1,9 @@
 import { useMemberLifecycle } from '../../hooks/useMemberLifecycle';
 import type { MemberPanelProps } from '../../types/MemberPanelProps';
-import { ActionRow } from '../ActionRow';
-import { FormCard } from '../FormCard';
-import { FormSection } from '../FormSection';
-import { TextField } from '../TextField';
+import { ActionRow } from '../actions/ActionRow';
+import { FormCard } from '../layout/FormCard';
+import { FormSection } from '../layout/FormSection';
+import { TextField } from '../inputs/TextField';
 import { ChangeError } from './ChangeError';
 
 export function MemberLifecyclePanel({ details }: MemberPanelProps) {

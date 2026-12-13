@@ -1,8 +1,8 @@
 import { countLabel } from '../../formatting/countLabel';
 import { mapFilterSummaries } from '../../mappers/candidateSearchMapper';
 import type { CandidateSearchSectionProps } from '../../types/CandidateSearchSectionProps';
-import { ActionRow } from '../ActionRow';
-import { Notice } from '../Notice';
+import { ActionRow } from '../actions/ActionRow';
+import { Notice } from '../feedback/Notice';
 import { SearchCandidateCard } from './SearchCandidateCard';
 
 export function SearchResultList({ search, renderActions }: CandidateSearchSectionProps) {

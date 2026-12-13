@@ -3,11 +3,11 @@ import { colors, spacing } from '@matrimony/config';
 import { describeError } from '../../formatting/describeError';
 import { usePhotoRequestInbox } from '../../hooks/usePhotoRequestInbox';
 import type { PhotoRequestInboxProps } from '../../types/PhotoRequestInboxProps';
-import { ActionRow } from '../ActionRow';
-import { FormCard } from '../FormCard';
+import { ActionRow } from '../actions/ActionRow';
+import { FormCard } from '../layout/FormCard';
 import { ChangeError } from '../members/ChangeError';
-import { Notice } from '../Notice';
-import { SegmentedTabs } from '../SegmentedTabs';
+import { Notice } from '../feedback/Notice';
+import { SegmentedTabs } from '../navigation/SegmentedTabs';
 import { PhotoRequestRow } from './PhotoRequestRow';
 
 const tabs = { Received: 'Incoming', Sent: 'Outgoing' } as const;

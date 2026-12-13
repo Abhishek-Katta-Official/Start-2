@@ -5,7 +5,7 @@ import { pickPrimaryPhoto } from '../../../helpers/pickPrimaryPhoto';
 import { pickProfileHighlights } from '../../../helpers/pickProfileHighlights';
 import { useDeviceClass } from '../../../hooks/useDeviceClass';
 import type { ProfileHeroProps } from '../../../types/ProfileHeroProps';
-import { OrnamentDivider } from '../../OrnamentDivider';
+import { OrnamentDivider } from '../../display/OrnamentDivider';
 import { ProfilePortrait } from './ProfilePortrait';
 
 export function ProfileHero({ view, actions }: ProfileHeroProps) {

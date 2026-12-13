@@ -4,8 +4,8 @@ import { useRequestPhoto } from '../../hooks/useRequestPhoto';
 import { mapPhotoAccess } from '../../mappers/photoAccessMapper';
 import type { ProfilePhotoAccessNoticeProps } from '../../types/ProfilePhotoAccessNoticeProps';
 import { ChangeError } from '../members/ChangeError';
-import { Notice } from '../Notice';
-import { PremiumButton } from '../PremiumButton';
+import { Notice } from '../feedback/Notice';
+import { PremiumButton } from '../actions/PremiumButton';
 
 export function ProfilePhotoAccessNotice({ view }: ProfilePhotoAccessNoticeProps) {
   const display = mapPhotoAccess(view);

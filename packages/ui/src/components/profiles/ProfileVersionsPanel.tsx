@@ -1,9 +1,9 @@
 import { useProfileVersions } from '../../hooks/useProfileVersions';
 import { mapVersionRows, versionColumns } from '../../mappers/profileManagementMapper';
 import type { ProfilePanelProps } from '../../types/ProfilePanelProps';
-import { ActionRow } from '../ActionRow';
-import { DataTable } from '../DataTable';
-import { Notice } from '../Notice';
+import { ActionRow } from '../actions/ActionRow';
+import { DataTable } from '../display/DataTable';
+import { Notice } from '../feedback/Notice';
 
 export function ProfileVersionsPanel({ management }: ProfilePanelProps) {
   const versions = useProfileVersions(management);

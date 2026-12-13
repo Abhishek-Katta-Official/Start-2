@@ -1,10 +1,10 @@
 import { searchOptions } from '../../constants/searchOptions';
 import { emptySearchFieldValue } from '../../helpers/emptySearchFieldValue';
 import type { CandidateSearchSectionProps } from '../../types/CandidateSearchSectionProps';
-import { SelectField } from '../SelectField';
-import { FormCard } from '../FormCard';
-import { PremiumButton } from '../PremiumButton';
-import { ToggleSwitch } from '../ToggleSwitch';
+import { SelectField } from '../inputs/SelectField';
+import { FormCard } from '../layout/FormCard';
+import { PremiumButton } from '../actions/PremiumButton';
+import { ToggleSwitch } from '../inputs/ToggleSwitch';
 import { SearchFieldEditor } from './SearchFieldEditor';
 
 export function SearchFilterForm({ search }: CandidateSearchSectionProps) {

@@ -1,12 +1,12 @@
 import { profileOptions } from '../../constants/profileOptions';
 import { useEducationForm } from '../../hooks/useEducationForm';
 import type { EducationFormProps } from '../../types/EducationFormProps';
-import { ActionRow } from '../ActionRow';
-import { SelectField } from '../SelectField';
-import { FormCard } from '../FormCard';
-import { ResponsiveGrid } from '../ResponsiveGrid';
-import { TextField } from '../TextField';
-import { ToggleSwitch } from '../ToggleSwitch';
+import { ActionRow } from '../actions/ActionRow';
+import { SelectField } from '../inputs/SelectField';
+import { FormCard } from '../layout/FormCard';
+import { ResponsiveGrid } from '../layout/ResponsiveGrid';
+import { TextField } from '../inputs/TextField';
+import { ToggleSwitch } from '../inputs/ToggleSwitch';
 
 export function EducationForm(props: EducationFormProps) {
   const { form, save, remove } = useEducationForm(props);

@@ -3,7 +3,7 @@ import { colors, radius, shadows, spacing, typography } from '@matrimony/config'
 import { useDeviceClass } from '../../../hooks/useDeviceClass';
 import { usePhotoGallery } from '../../../hooks/usePhotoGallery';
 import type { PhotoGalleryProps } from '../../../types/PhotoGalleryProps';
-import { OrnamentDivider } from '../../OrnamentDivider';
+import { OrnamentDivider } from '../../display/OrnamentDivider';
 import { GalleryThumbnail } from './GalleryThumbnail';
 import { PhotoLightbox } from './PhotoLightbox';
 

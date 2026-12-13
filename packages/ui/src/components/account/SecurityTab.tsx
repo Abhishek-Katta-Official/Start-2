@@ -1,10 +1,10 @@
 import { useChangePassword } from '../../hooks/useChangePassword';
 import { useSignOutAction } from '../../hooks/useSignOutAction';
 import type { AccountCenterProps } from '../../types/AccountCenterProps';
-import { ActionRow } from '../ActionRow';
-import { FormCard } from '../FormCard';
-import { Notice } from '../Notice';
-import { TextField } from '../TextField';
+import { ActionRow } from '../actions/ActionRow';
+import { FormCard } from '../layout/FormCard';
+import { Notice } from '../feedback/Notice';
+import { TextField } from '../inputs/TextField';
 
 export function SecurityTab({ onSignedOut }: AccountCenterProps) {
   const view = useChangePassword();

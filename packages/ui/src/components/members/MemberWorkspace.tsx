@@ -4,9 +4,9 @@ import { profilesApi } from '@matrimony/api-client';
 import { describeError } from '../../formatting/describeError';
 import { useMemberWorkspace } from '../../hooks/useMemberWorkspace';
 import type { MemberWorkspaceProps } from '../../types/MemberWorkspaceProps';
-import { Notice } from '../Notice';
+import { Notice } from '../feedback/Notice';
 import { PhotoRequestInbox } from '../profiles/PhotoRequestInbox';
-import { SegmentedTabs } from '../SegmentedTabs';
+import { SegmentedTabs } from '../navigation/SegmentedTabs';
 import { MemberTabContent } from './MemberTabContent';
 
 const photoRequestsTab = 'Photo requests';

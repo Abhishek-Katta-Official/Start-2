@@ -28,8 +28,8 @@ You run step 3 of the delivery lifecycle in `docs/process/DELIVERY-LIFECYCLE.md`
   - the error codes the API returns;
   - test scenarios: unit, API, and Playwright end to end.
 - **Requirements per layer.** Every story states its requirements under these headings, in this order. A layer with nothing to do says "No change" rather than being left out.
-  1. **UX:** flows, states (empty, loading, error, success), copy, accessibility, and behaviour on mobile, tablet and laptop.
-  2. **UI:** screens and `@matrimony/ui` components, design tokens, and Figma screens in `design/tokens/screens.json`.
+  1. **UX:** follows `docs/ux/UX-STANDARDS.md` (source `design/ux/uxStandards.json`). For every page the story adds or changes, write or update its entry in that JSON: route, audience, purpose, **must show** (what the page must display), the **one primary action**, the **visible options** (within the action budget of every experience: Royal 2-12, Premium 2-10, Classic 2-8 on laptop; Premium 2-5 on mobile) and the **overflow** (what goes into a More popup, a dropdown or a bottom sheet). Also give flows, states (empty, loading, error, success), copy, accessibility, and behaviour on mobile, tablet and laptop in each experience (Royal sidebar, Premium top bar, Classic editorial). Cite the rule ids (UX-01..UX-12) the story relies on. Then run `npm run ux:standards` and `npm run check:ux` (must report 0 problems).
+  2. **UI:** screens and `@matrimony/ui` components by category (`layout`, `navigation`, `actions`, `inputs`, `feedback`, `display`, `auth`, `engagement`, `profiles`, `preferences`, `search`, `members`, `account`, `admin`), design tokens, and Figma screens in `design/tokens/screens.json`.
   3. **Frontend:** portal routes, hooks, mappers, api-client functions and query keys.
   4. **Backend:** controllers and routes, services, domain rules, SharedKernel contracts, events, permissions and error codes.
   5. **Database:** entities, columns, indexes, constraints, migrations and data backfill.

@@ -3,7 +3,7 @@ import { spacing } from '@matrimony/config';
 import { humanize } from '../../formatting/humanize';
 import { mapEducationRows, mapSectionRows } from '../../mappers/profileDetailMapper';
 import type { ProfileViewCardProps } from '../../types/ProfileViewCardProps';
-import { Notice } from '../Notice';
+import { Notice } from '../feedback/Notice';
 import { ProfilePhotoAccessNotice } from './ProfilePhotoAccessNotice';
 import { PhotoGallery } from './view/PhotoGallery';
 import { ProfileDetailSection } from './view/ProfileDetailSection';

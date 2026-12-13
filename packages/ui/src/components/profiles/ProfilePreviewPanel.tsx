@@ -3,7 +3,7 @@ import { colors } from '@matrimony/config';
 import { describeError } from '../../formatting/describeError';
 import { useProfilePreview } from '../../hooks/useProfilePreview';
 import type { ProfilePanelProps } from '../../types/ProfilePanelProps';
-import { Notice } from '../Notice';
+import { Notice } from '../feedback/Notice';
 import { ProfileViewCard } from './ProfileViewCard';
 
 export function ProfilePreviewPanel({ management }: ProfilePanelProps) {

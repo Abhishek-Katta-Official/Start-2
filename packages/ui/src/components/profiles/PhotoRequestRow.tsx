@@ -2,9 +2,9 @@ import { StyleSheet, Text, View } from 'react-native';
 import { colors, radius, spacing, typography } from '@matrimony/config';
 import { mapPhotoRequestRow } from '../../mappers/photoRequestMapper';
 import type { PhotoRequestRowProps } from '../../types/PhotoRequestRowProps';
-import { ActionRow } from '../ActionRow';
-import { Notice } from '../Notice';
-import { StatusBadge } from '../StatusBadge';
+import { ActionRow } from '../actions/ActionRow';
+import { Notice } from '../feedback/Notice';
+import { StatusBadge } from '../feedback/StatusBadge';
 
 export function PhotoRequestRow({ request, isConfirming, onDecide }: PhotoRequestRowProps) {
   const row = mapPhotoRequestRow(request, isConfirming);

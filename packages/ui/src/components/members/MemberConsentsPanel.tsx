@@ -2,9 +2,9 @@ import { useMemberConsents } from '../../hooks/useMemberConsents';
 import { consentColumns, mapConsentRows } from '../../mappers/memberRowsMapper';
 import { can } from '../../mappers/memberWorkspaceMapper';
 import type { MemberPanelProps } from '../../types/MemberPanelProps';
-import { ActionRow } from '../ActionRow';
-import { DataTable } from '../DataTable';
-import { FormCard } from '../FormCard';
+import { ActionRow } from '../actions/ActionRow';
+import { DataTable } from '../display/DataTable';
+import { FormCard } from '../layout/FormCard';
 import { ChangeError } from './ChangeError';
 
 const managed = ['Terms', 'Privacy', 'Marketing', 'ServiceCommunication', 'DataProcessing'];

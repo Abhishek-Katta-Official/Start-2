@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { EducationRecord } from '@matrimony/api-client';
 import { educationColumns, mapEducationRows } from '../../mappers/profileManagementMapper';
 import type { ProfilePanelProps } from '../../types/ProfilePanelProps';
-import { DataTable } from '../DataTable';
+import { DataTable } from '../display/DataTable';
 import { EducationForm } from './EducationForm';
 
 export function ProfileEducationPanel({ management, profile }: ProfilePanelProps) {

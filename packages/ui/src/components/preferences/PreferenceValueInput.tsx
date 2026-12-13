@@ -1,6 +1,6 @@
 import type { PreferenceValueInputProps } from '../../types/PreferenceValueInputProps';
-import { SelectField } from '../SelectField';
-import { TextField } from '../TextField';
+import { SelectField } from '../inputs/SelectField';
+import { TextField } from '../inputs/TextField';
 
 export function PreferenceValueInput({ field, form }: PreferenceValueInputProps) {
   const isRange = ['Integer', 'Decimal', 'Date'].includes(field.dataType);
