@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-13T05:24:55.780Z",
+  "updatedOn": "2026-12-13T05:25:43.261Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -219,6 +219,62 @@
       "notes": "",
       "model": null,
       "effort": null
+    },
+    {
+      "name": "fix: profile-brick",
+      "role": "Inbox queries, duplicate request race",
+      "step": 7,
+      "status": "running",
+      "branch": null,
+      "stories": [],
+      "startedOn": "2026-12-13T05:25:43.261Z",
+      "finishedOn": null,
+      "notes": "Review items 7 and 8",
+      "model": "opus",
+      "effort": "high",
+      "modelNote": "Chosen by the router"
+    },
+    {
+      "name": "fix: privacy-safety-brick",
+      "role": "Registration consents, blocked names, required version",
+      "step": 7,
+      "status": "running",
+      "branch": null,
+      "stories": [],
+      "startedOn": "2026-12-13T05:25:43.261Z",
+      "finishedOn": null,
+      "notes": "QA-3, QA-4, review item 11",
+      "model": "opus",
+      "effort": "high",
+      "modelNote": "Chosen by the router"
+    },
+    {
+      "name": "fix: frontend",
+      "role": "Chips state, tablet nav, button names, walk-in branch",
+      "step": 7,
+      "status": "running",
+      "branch": null,
+      "stories": [],
+      "startedOn": "2026-12-13T05:25:43.261Z",
+      "finishedOn": null,
+      "notes": "QA-5, QA-7, QA-8, QA-10",
+      "model": "sonnet",
+      "effort": "medium",
+      "modelNote": "Chosen by the router"
+    },
+    {
+      "name": "fix: search-brick",
+      "role": "Activity on publish, capped active list",
+      "step": 7,
+      "status": "pending",
+      "branch": null,
+      "stories": [],
+      "startedOn": null,
+      "finishedOn": null,
+      "notes": "QA-9, review item 12; starts when a slot frees",
+      "model": "sonnet",
+      "effort": "high",
+      "modelNote": "Chosen by the router"
     }
   ],
   "stories": [
