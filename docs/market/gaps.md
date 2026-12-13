@@ -174,3 +174,56 @@ Coverage was checked in the code on 2026-12-12.
 | Date | Change |
 |------|--------|
 | 2026-12-12 | Cycle 1: first version, with 24 gaps and 5 cycle 1 candidates. |
+| 2026-12-14 | Cycle 2: added section 8, notification and real-time candidates CY2-1..CY2-14. |
+
+## 8. Cycle 2 candidates: notifications and real-time communication
+
+Written 2026-12-14 from the "Cycle 2" section of [competitors.md](competitors.md) (tags S39 onwards). Value and size are estimates. Code coverage was checked against [docs/gaps/notification-brick.md](../gaps/notification-brick.md) (about 5 % covered: only the socket layer and a logging channel exist; producers call `INotificationDispatcher` directly; no stored notification; chat polls, no SignalR).
+
+Market read:
+
+- No Indian matrimony competitor showed a notification centre, per-category preferences, quiet hours or an unsubscribe page (all n/f). Global dating apps have settings but not quiet hours either (n/f).
+- The loudest complaint is unwanted sales calls (N1, N2, [S43], [S5]), plus like-alert spam (N5) and notifications that fail to arrive (N4, N6).
+- Bureau tools deliver by WhatsApp card only [S22]; staff alerts and family notification rules were not found.
+- Shaadi's chat has delivery receipts and presence [S39]; Hinge and Bumble have no read receipts, Tinder sells them [S47].
+
+Ranked (1 = do first). "Core slice" means the cycle 2 scope (stored notifications, templates, preferences, suppression, retry, bus, push).
+
+| Rank | ID | Gap | Owner | Size | Value |
+|------|----|-----|-------|------|-------|
+| 1 | CY2-1 | Event bus and notification inbox with deduplication and outbox hand-off | Platform bus (SharedKernel + hosts) and 18 Notification | M | 5 |
+| 2 | CY2-2 | In-app notification centre and bell, unread count, mark read | 18 Notification (+ portals) | M | 5 |
+| 3 | CY2-3 | Real-time push to open portals (SignalR hub behind a socket) | Platform real-time socket | L | 5 |
+| 4 | CY2-4 | Per-category and per-channel preferences, with security always on | 18 Notification | M | 4 |
+| 5 | CY2-5 | Quiet hours and time zone | 18 Notification | S | 4 |
+| 6 | CY2-6 | Instant chat delivery: push of new messages, delivered state, typing | 09 Chat on the real-time socket | M | 4 |
+| 7 | CY2-7 | Interest and match alerts through the brick, rate-limited and grouped | 07 Interest, 18 Notification | S | 4 |
+| 8 | CY2-8 | Unsubscribe and suppression (opt-out, bounce), contact-method consent | 18 Notification | S | 4 |
+| 9 | CY2-9 | Retry with backoff and permanent/transient failure split, delivery receipts | 18 Notification | M | 3 |
+| 10 | CY2-10 | Versioned templates and locales with allowlisted variables | 18 Notification | M | 3 |
+| 11 | CY2-11 | Family or guardian copy of key alerts (with the member's consent) | 18 Notification with 02 Member links | M | 4 |
+| 12 | CY2-12 | Matchmaker and bureau staff task alerts (reply due, intro pending) | 18 Notification, 12 Matchmaker | M | 4 |
+| 13 | CY2-13 | Read receipts as a member-controlled privacy setting | 09 Chat with 17 PrivacySafety | S | 2 |
+| 14 | CY2-14 | Daily digest of low-priority alerts | 18 Notification | M | 3 |
+
+### Candidate detail
+
+- **CY2-1 Event bus and inbox.** Gap: producers call the dispatcher directly, so a retried source outbox can notify twice (see gaps file, pipeline step 3). Evidence: code review only; competitors give no public detail. Core slice: yes. Shape: in-process bus over the existing outboxes plus `NotificationEventInbox` unique on event id.
+- **CY2-2 Notification centre.** Gap: no competitor showed one (n/f), and the code stores nothing a member can read. Core slice: yes. Table, list and mark-read endpoints, bell in `NavigationShell`.
+- **CY2-3 Real-time push.** Gap: Chat polls; competitor chat is real time (Shaadi [S39]). Core slice: yes. Add a `IRealtimePublisher` socket in Integrations.Abstractions, SignalR adapter in the API host, portal client with polling fallback.
+- **CY2-4 Preferences.** Gap: only an unread Metadata Portal chip exists; global apps have toggles [S44]. Core slice: yes; categories TRANSACTIONAL, SECURITY, SERVICE, MARKETING as in the spec.
+- **CY2-5 Quiet hours.** Gap: n/f at every competitor, so a differentiator. Core slice: yes; defer-not-drop for non-urgent pushes.
+- **CY2-6 Chat delivery.** Gap: Chat has sequences and read counts but no push. Typing indicators are common (Bumble, Tinder [S47]). Core slice: push and delivered state; typing and presence later.
+- **CY2-7 Interest alerts.** Gap: complaint N5 (alert spam) and N3 (promised alerts not delivered). Core slice: route the existing Interest subscriber through the brick with a per-hour cap and grouping.
+- **CY2-8 Suppression.** Gap: unsubscribe not found at Indian competitors; sales-call complaints N1. Core slice: opt-out and contact-method consent from PrivacySafety `IConsentReader`; marketing never sent without consent.
+- **CY2-9 Retry and receipts.** Gap: N4, N6 (undelivered OTP and alerts). Core slice: yes, on `IBackgroundJobScheduler`; real provider receipts later.
+- **CY2-10 Templates.** Gap: 27 codes, no text. Core slice: minimal published templates in English; locales and admin editor later.
+- **CY2-11 Family copy.** Gap: n/f except RM contact; family involvement is a cycle 1 theme. Later, needs consent design.
+- **CY2-12 Staff alerts.** Gap: bureau software lacks them (n/f in [S22][S23]). Later; depends on Matchmaker brick maturity.
+- **CY2-13 Read receipts.** Mixed market (none, none, paid [S47]); low value. Later.
+- **CY2-14 Digests.** Daily alerts are common [S2][S10]; the brick table exists in the spec. Later, after quiet hours.
+
+### In or out for cycle 2
+
+- **In (core slice, bus and push):** CY2-1, 2, 3, 4, 5, 6 (push and delivered state only), 7, 8, 9, 10 (minimal).
+- **Later:** CY2-11, 12, 13, 14, typing and presence, provider health and admin screens, WhatsApp and email real providers (need owner accounts).

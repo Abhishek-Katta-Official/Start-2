@@ -184,3 +184,74 @@ All sources were accessed on 2026-12-12.
 - Official pricing pages for Shaadi, BharatMatrimony and Jeevansathi were not returned. Prices come from app store listings, which differ by storefront and include duplicate entries.
 - Android (Google Play) reviews were not sampled. App store review lists show only a few recent reviews, so complaint frequency is not measured. A review-analytics tool would fix this; see request R-16 in [OWNER-REQUESTS.md](../requests/OWNER-REQUESTS.md).
 - Consumer complaint sites hold unverified individual accounts. Several favourable press articles about Select Shaadi and VIPShaadi are sponsored, so they were not used as evidence.
+
+## Cycle 2: notifications and real-time communication
+
+Researched 2026-12-14. Scope: how competitors notify members and deliver messages. Source tags S39 onwards are listed in [Cycle 2 sources](#cycle-2-sources). Official help pages for Hinge, Bumble and Tinder returned 403 to the fetch tool, so those cells rest on search snippets or third-party guides and are marked *(third-party)*. **n/f** again means "not found", not "absent". No usage or delivery-time statistics were found for any competitor.
+
+### Notification matrix
+
+| Facility | Shaadi | BM | JS | Comm. | Elite / VIP | Bureau SW | Hinge | Bumble | Tinder | Aisle |
+|----------|--------|----|----|-------|-------------|-----------|-------|--------|--------|-------|
+| **In-app notification centre / bell** | n/f | n/f | n/f | n/f | n/f | n/f | n/f | n/f | n/f | n/f |
+| **Push for new match, interest or reply** | n/f (listing mentions daily alerts only) [S2] | "Mobile alerts" when there are new matches or a prospect responds [S5][S41] | "Instant notification about interests and accepts" [S10][S42] | Partner alerts [S16] | n/f | n/f | Chat-specific notifications (2025) [S24] | Push settings in app [S44] | Notification settings page exists [S46] | Repeated "somebody liked you" push, one reviewer reports 10-15 a day (single aggregator review) [S49] |
+| **Email alerts** | n/f | n/f | Top "Match Alerts" also emailed [S10] | n/f | n/f | n/f | Email settings exist (page not readable) [S45] | Email and browser notifications on web, with a separate notification email address [S44] | n/f | n/f |
+| **SMS** | n/f | n/f | SMS service launched 2006; current use n/f [S50] | n/f | n/f | n/f | none | none | none | none |
+| **WhatsApp** | WhatsApp messages for Premium [S1] | n/f | n/f | WhatsApp for Premium (third-party) [S15] | n/f | One-click WhatsApp biodata cards [S22] | none | none | none | none |
+| **Per-category preferences** | n/f | n/f | n/f | n/f | n/f | n/f | Yes, notification settings (page not readable) [S45] | Yes, toggles per type [S44] | Yes, managing-notifications page [S46] | n/f |
+| **Quiet hours / do not disturb** | n/f | n/f | n/f | n/f | n/f | n/f | n/f | n/f | n/f | n/f |
+| **Digests** | Daily alerts [S2] | n/f | Daily match alerts, top picks emailed [S10][S42] | n/f | n/f | n/f | none | Discover daily picks [S28] | n/f | n/f |
+| **Unsubscribe / opt-out** | Support contact only was found [S2] | n/f | n/f | n/f | n/f | n/f | n/f | Toggles [S44] | n/f | n/f |
+| **Instant chat delivery and receipts** | Shaadi Messenger on CometChat: delivery receipts, presence, sync [S39]; unlimited chat for Premium [S40] | SecureConnect masked calls [S5] | Free messaging praised by one reviewer [S42] | n/f | RM arranges meetings [S6] | n/f | Sent / delivered only, no read receipts (third-party) [S47] | No read receipts, typing dots (third-party) [S47] | Typing dots; read receipts paid (third-party) [S47] | n/f |
+| **Typing indicator** | n/f (not mentioned in [S39]) | n/f | n/f | n/f | n/f | n/f | n/f | Yes (third-party) [S47] | Yes (third-party) [S47] | n/f |
+| **Online presence / last seen** | Presence tracked, used to prioritise online users [S39] | n/f | n/f | n/f | n/f | n/f | n/f | n/f | n/f | n/f |
+| **Family or guardian notifications** | n/f | n/f | n/f | n/f | RM contacts the family (service claim) [S6] | WhatsApp cards sent to the family or client [S22][S23] | none | Share Date to trusted contacts [S28] | Share My Date to friends and family [S33] | n/f |
+| **Bureau or matchmaker alerts** | n/f | n/f | n/f | n/f | RM asks approval before introducing [S1] | Shortlist sent to client [S23]; staff alerts n/f | n/a | n/a | n/a | n/a |
+
+### Complaints about notifications and message delivery
+
+| # | Complaint | Evidence |
+|---|-----------|----------|
+| N1 | Sales calls after sign-up are the loudest "notification" complaint: one Telugu Matrimony user reports about 11 calls a day and asks for one or two a week; an App Store reviewer says daily calls stopped only after buying the assisted service | [S43], [S5] |
+| N2 | Frequent sales calls from a matrimony brand | Jeevansathi reviewer, 2023 [S42] |
+| N3 | Paid plans sold on a promise of regular notifications and filters that did not arrive | [S43] (consumer complaint, unverified) |
+| N4 | OTP not received when signing in by email | Jeevansathi reviewer [S42] |
+| N5 | Like alerts so frequent they feel like spam | Aisle, one reviewer, 10-15 a day [S49] |
+| N6 | Email or push not delivered although settings are on | Bumble lists it as a known issue [S44] |
+| N7 | Delivery delay and missed-message rates | not found for any competitor |
+
+### Notes per competitor (cycle 2 additions)
+
+- **Shaadi:** Chat runs on a third-party real-time service with delivery receipts and presence [S39]. Premium can leave contact details in a chat message when the other member is offline [S40]. No notification centre, preferences or quiet-hours page was found.
+- **BharatMatrimony:** Mobile alerts for new matches and replies [S5][S41]. Complaints centre on telesales calls, not app alerts [S43].
+- **Jeevansathi:** Daily match alerts, emailed top picks and instant interest and acceptance notifications [S10][S42]. No settings page found.
+- **Community portals:** Partner alerts [S16]; no preference controls found.
+- **Bureau software:** Delivery is WhatsApp-first (biodata cards) [S22]. No staff task alerts, follow-up reminders or family notification rules were found.
+- **Dating apps:** The three global apps offer in-app notification settings; Bumble also separates web email and browser alerts [S44]. Typing dots and read-receipt policy differ by app (Hinge none, Bumble none, Tinder paid) [S47], and Hinge limits long unanswered threads [S25].
+- **Aisle:** Invite-based Indian dating app; receiving invites is free, sending needs a purchase [S49]. Notification frequency complaint noted above.
+
+### Cycle 2 sources
+
+All accessed on 2026-12-14. Search snippets are noted where the page itself could not be read.
+
+| ID | Source | URL |
+|----|--------|-----|
+| S39 | CometChat: Shaadi.com real-time 1:1 messaging with delivery receipts, presence, sync | https://www.cometchat.com/blog/how-shaadi-com-built-safe-real-time-conversations-at-scale |
+| S40 | Shaadi help: advantage of chatting as a premium member (search snippet) | https://support.shaadi.com/support/solutions/articles/48000953223-what-advantage-do-i-have-in-chatting-as-a-premium-member- |
+| S41 | BharatMatrimony App Store listing: mobile alerts on new matches and replies (search summary) | https://apps.apple.com/us/app/id465923141 |
+| S42 | Jeevansathi App Store listing and reviews (fetched) | https://apps.apple.com/in/app/jeevansathi/id969994186 |
+| S43 | ConsumerComplaints.in: Telugu Matrimony (11 calls a day; search summary) | https://www.consumercomplaints.in/bycompany/telugu-matrimony-a254303.html |
+| S44 | Bumble support: managing notifications (search snippet; fetch 403) | https://support.bumble.com/hc/en-us/articles/28536417447837-Managing-notifications |
+| S45 | Hinge help: managing notifications (page title only; fetch 403) | https://help.hinge.co/hc/en-us/articles/360011142974-How-can-I-manage-my-notifications |
+| S46 | Tinder help: managing your notifications (page title only; fetch 403) | https://www.help.tinder.com/hc/en-us/articles/115003340683-Managing-your-notifications |
+| S47 | Third-party guides on read receipts and typing indicators (low quality, verify) | https://www.swipestats.io/blog/does-bumble-have-read-receipts and https://www.slashgear.com/1829766/hinge-app-read-receipts/ |
+| S49 | Aisle on apptail (App Store review aggregator) and Aisle listing | https://apptail.io/app/aisle-indian-dating-app-nbh/united-states |
+| S50 | OneIndia: Jeevansathi SMS service (2006) | https://www.oneindia.com/2006/06/20/jeevansathicom-intoduces-sms-service-1150811281.html |
+
+(S48 is unused.)
+
+### Limits of the cycle 2 research
+
+- No notification-centre, quiet-hours or unsubscribe page was found for any Indian matrimony site; that is weak evidence of absence, not proof.
+- Aisle, family-member and bureau-staff alert facilities are poorly documented publicly.
+- Delivery speed, opt-out rates and notification volume per user were not found for any competitor.
