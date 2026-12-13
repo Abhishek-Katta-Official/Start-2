@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-13T06:17:24.282Z",
+  "updatedOn": "2026-12-13T06:20:02.844Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -69,9 +69,9 @@
       "number": 8,
       "name": "Demo",
       "agent": "demo-producer",
-      "status": "pending",
+      "status": "running",
       "commit": null,
-      "summary": "Demo every new flow"
+      "summary": "demo-producer building cycle 1 flow demos"
     }
   ],
   "agents": [
@@ -217,8 +217,9 @@
       "startedOn": null,
       "finishedOn": null,
       "notes": "",
-      "model": null,
-      "effort": null
+      "model": "opus",
+      "effort": "high",
+      "modelNote": "step 8 cycle 1 demos"
     },
     {
       "name": "fix: profile-brick",

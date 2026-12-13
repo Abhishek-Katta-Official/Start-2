@@ -1792,6 +1792,38 @@
         ]
       },
       {
+        "brick": "03 Profile",
+        "name": "Photo requests",
+        "navActive": "Profile",
+        "overline": "YOUR PHOTOS, YOUR CHOICE",
+        "title": "Photo requests",
+        "subtitle": "Members ask to see your photos. Approve, decline or revoke at any time.",
+        "actions": [
+          "Approve",
+          "Decline"
+        ],
+        "cards": [
+          {
+            "title": "Waiting for you",
+            "value": "3",
+            "description": "Requests from members who are interested in you.",
+            "accent": "gold"
+          },
+          {
+            "title": "Approved",
+            "value": "5",
+            "description": "These members can see your photos until you revoke.",
+            "accent": "success"
+          },
+          {
+            "title": "Sent by you",
+            "value": "2",
+            "description": "Waiting for the other member to answer.",
+            "accent": "accentSapphire"
+          }
+        ]
+      },
+      {
         "brick": "17 Privacy & Safety",
         "name": "Report a profile",
         "navActive": "Chat",

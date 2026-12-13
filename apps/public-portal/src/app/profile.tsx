@@ -28,7 +28,7 @@ export default function ProfileScreen() {
   return (
     <ScreenContainer overline="Phase 1 · Onboarding" title="My Profile" subtitle="Your biodata, completion, photos, documents, versions and how others see you.">
       <RequireSession>
-        <ActionRow actions={[{ label: 'Privacy', onPress: () => router.push('/privacy' as Href), variant: 'secondary' }]} />
+        <ActionRow actions={[{ label: 'Privacy', onPress: () => router.push('/privacy' as Href), variant: 'secondary' }, { label: 'Photo requests', onPress: () => router.push('/photo-requests' as Href), variant: 'secondary' }]} />
         <ProfileOverview />
       </RequireSession>
     </ScreenContainer>
