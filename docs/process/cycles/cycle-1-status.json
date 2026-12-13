@@ -1,0 +1,426 @@
+{
+  "updatedOn": "2026-12-13T07:18:38.221Z",
+  "cycle": {
+    "number": 1,
+    "title": "Trust and courtesy",
+    "goal": "Close the five strongest market gaps the existing bricks can deliver, and fix the search gender and walk-in role defects.",
+    "baseBranch": "System_update",
+    "baseCommit": "c63972e",
+    "plan": "docs/process/cycles/cycle-1.md"
+  },
+  "steps": [
+    {
+      "number": 1,
+      "name": "Competitors",
+      "agent": "market-research",
+      "status": "done",
+      "commit": "3df02b4",
+      "summary": "10 competitors across 15 areas, 38 dated sources"
+    },
+    {
+      "number": 2,
+      "name": "Market gaps",
+      "agent": "market-research",
+      "status": "done",
+      "commit": "3df02b4",
+      "summary": "24 ranked gaps, 5 chosen for this cycle"
+    },
+    {
+      "number": 3,
+      "name": "Requirements",
+      "agent": "requirements-analyst",
+      "status": "done",
+      "commit": "362e183",
+      "summary": "15 stories, 48 points, written in ten layers"
+    },
+    {
+      "number": 4,
+      "name": "Integrations",
+      "agent": "integration-architect",
+      "status": "skipped",
+      "commit": null,
+      "summary": "No new outside service needed this cycle"
+    },
+    {
+      "number": 5,
+      "name": "Build",
+      "agent": "brick agents, platform-engineer, code-quality-reviewer",
+      "status": "done",
+      "commit": "c63972e",
+      "summary": "15 stories merged, review fixes in, platform delivered: 758 tests pass, 0 warnings"
+    },
+    {
+      "number": 6,
+      "name": "Test",
+      "agent": "e2e-tester",
+      "status": "done",
+      "commit": null,
+      "summary": "QA suite 67 tests, 11 findings"
+    },
+    {
+      "number": 7,
+      "name": "Fix and repeat",
+      "agent": "main session",
+      "status": "done",
+      "commit": null,
+      "summary": "Retest clean: 67/67 QA tests, 10 of 11 findings fixed, QA-6 carried to cycle 2"
+    },
+    {
+      "number": 8,
+      "name": "Demo",
+      "agent": "demo-producer",
+      "status": "done",
+      "commit": null,
+      "summary": "5 cycle 1 flow demos (npm run demo:cycle1), 5/5 pass; existing tours pass"
+    }
+  ],
+  "agents": [
+    {
+      "name": "identity-brick",
+      "role": "Identity",
+      "step": 5,
+      "status": "done",
+      "branch": "worktree-agent-aa5c7e16ecbc2951a",
+      "stories": [
+        "ID-24",
+        "ID-23",
+        "ID-25"
+      ],
+      "startedOn": "2026-12-12T19:12:07.448Z",
+      "finishedOn": "2026-12-12T19:27:37.568Z",
+      "notes": "ID-23..25 built; 534 tests pass; migration AddUserLastActiveOn",
+      "model": "opus",
+      "effort": "inherited",
+      "modelNote": "Started before the router; resumed on its original model"
+    },
+    {
+      "name": "interest-brick",
+      "role": "Interest",
+      "step": 5,
+      "status": "done",
+      "branch": "worktree-agent-af48a03896610298a",
+      "stories": [
+        "INT-43",
+        "INT-40",
+        "INT-42",
+        "INT-41"
+      ],
+      "startedOn": "2026-12-12T19:12:07.581Z",
+      "finishedOn": "2026-12-12T19:21:07.650Z",
+      "notes": "INT-40..43 built; 562 tests pass; INT-41 two accessibility items deferred",
+      "model": "opus",
+      "effort": "inherited",
+      "modelNote": "Started before the router; resumed on its original model"
+    },
+    {
+      "name": "privacy-safety-brick",
+      "role": "Privacy and safety",
+      "step": 5,
+      "status": "done",
+      "branch": "worktree-agent-a7e6f7b9e92990c5a",
+      "stories": [
+        "PS-18",
+        "PS-15"
+      ],
+      "startedOn": "2026-12-12T19:12:07.716Z",
+      "finishedOn": "2026-12-12T19:19:03.201Z",
+      "notes": "PS-18 and PS-15 part 1 built; 529 tests pass; merge with or after Identity",
+      "model": "opus",
+      "effort": "inherited",
+      "modelNote": "Started before the router; resumed on its original model"
+    },
+    {
+      "name": "profile-brick",
+      "role": "Profile",
+      "step": 5,
+      "status": "done",
+      "branch": "worktree-agent-a4a4e3dca7353e7eb",
+      "stories": [
+        "PRF-40",
+        "PRF-41",
+        "PRF-42"
+      ],
+      "startedOn": "2026-12-12T19:19:03.770Z",
+      "finishedOn": "2026-12-12T19:32:58.733Z",
+      "notes": "PRF-40..42 built; 567 tests pass; migration AddPhotoAccessRequests",
+      "model": "opus",
+      "effort": "inherited",
+      "modelNote": "Started before the router; resumed on its original model"
+    },
+    {
+      "name": "search-brick",
+      "role": "Search",
+      "step": 5,
+      "status": "done",
+      "branch": "worktree-agent-ac65df67181615187",
+      "stories": [
+        "SRCH-34",
+        "SRCH-36",
+        "SRCH-35"
+      ],
+      "startedOn": "2026-12-12T19:27:48.107Z",
+      "finishedOn": "2026-12-12T19:55:04.898Z",
+      "notes": "SRCH-34..36 built and merged; 733 tests pass on the merged code",
+      "model": "opus",
+      "effort": "inherited",
+      "modelNote": "Started before the router; resumed on its original model"
+    },
+    {
+      "name": "platform-engineer",
+      "role": "Docker and Kubernetes",
+      "step": 5,
+      "status": "done",
+      "branch": "worktree-agent-a4888029fe5ecc32c",
+      "stories": [],
+      "startedOn": "2026-12-12T19:21:11.212Z",
+      "finishedOn": "2026-12-12T20:02:41.607Z",
+      "notes": "6 images build, 141/141 manifests valid, pipeline lint clean; health probes now HTTP",
+      "model": "opus",
+      "effort": "inherited",
+      "modelNote": "Started before the router; resumed on its original model"
+    },
+    {
+      "name": "code-quality-reviewer",
+      "role": "Quality gate",
+      "step": 5,
+      "status": "done",
+      "branch": null,
+      "stories": [],
+      "startedOn": "2026-12-12T19:55:43.599Z",
+      "finishedOn": "2026-12-12T20:17:54.677Z",
+      "notes": "6 fixed (2 high: walk-in phone probing, block leak), 7 open in docs/qa/review-2026-12-13.md; 758 tests pass",
+      "model": "opus",
+      "effort": "high",
+      "modelNote": "Router: high-risk review across 5 bricks"
+    },
+    {
+      "name": "e2e-tester",
+      "role": "Playwright tests",
+      "step": 6,
+      "status": "done",
+      "branch": null,
+      "stories": [],
+      "startedOn": "2026-12-13T04:58:00.273Z",
+      "finishedOn": "2026-12-13T05:24:55.483Z",
+      "notes": "67 tests (61 pass, 6 confirmed bugs); 11 findings; demo tours 5/5 on fresh portals",
+      "model": "opus",
+      "effort": "high",
+      "modelNote": "Router: payments and privacy in scope across 9 bricks"
+    },
+    {
+      "name": "demo-producer",
+      "role": "Demos",
+      "step": 8,
+      "status": "done",
+      "branch": null,
+      "stories": [],
+      "startedOn": null,
+      "finishedOn": "2026-12-13T07:18:38.221Z",
+      "notes": "demos 05..09 committed 4d900a1",
+      "model": "opus",
+      "effort": "high",
+      "modelNote": "step 8 cycle 1 demos"
+    },
+    {
+      "name": "fix: profile-brick",
+      "role": "Inbox queries, duplicate request race",
+      "step": 7,
+      "status": "done",
+      "branch": null,
+      "stories": [],
+      "startedOn": "2026-12-13T05:25:43.261Z",
+      "finishedOn": "2026-12-13T05:38:54.405Z",
+      "notes": "Review items: inbox ~400 -> ~7 queries; duplicate race returns the open request",
+      "model": "opus",
+      "effort": "high",
+      "modelNote": "Chosen by the router"
+    },
+    {
+      "name": "fix: privacy-safety-brick",
+      "role": "Registration consents, blocked names, required version",
+      "step": 7,
+      "status": "running",
+      "branch": null,
+      "stories": [],
+      "startedOn": "2026-12-13T05:25:43.261Z",
+      "finishedOn": null,
+      "notes": "QA-3, QA-4, review item 11",
+      "model": "opus",
+      "effort": "high",
+      "modelNote": "Chosen by the router"
+    },
+    {
+      "name": "fix: frontend",
+      "role": "Chips state, tablet nav, button names, walk-in branch",
+      "step": 7,
+      "status": "done",
+      "branch": null,
+      "stories": [],
+      "startedOn": "2026-12-13T05:25:43.261Z",
+      "finishedOn": "2026-12-13T05:32:32.495Z",
+      "notes": "QA-5, QA-7, QA-8, QA-10 fixed and merged",
+      "model": "sonnet",
+      "effort": "medium",
+      "modelNote": "Chosen by the router"
+    },
+    {
+      "name": "fix: search-brick",
+      "role": "Activity on publish, capped active list",
+      "step": 7,
+      "status": "done",
+      "branch": null,
+      "stories": [],
+      "startedOn": "2026-12-13T05:32:32.495Z",
+      "finishedOn": "2026-12-13T05:42:29.892Z",
+      "notes": "QA-9 activity filled on publish; active list paged at 500",
+      "model": "sonnet",
+      "effort": "high",
+      "modelNote": "Chosen by the router"
+    }
+  ],
+  "stories": [
+    {
+      "id": "ID-24",
+      "item": "CY1-7",
+      "brick": "Identity",
+      "title": "Walk-in registration refuses staff roles and placement",
+      "points": 2,
+      "status": "verified",
+      "isDefect": true
+    },
+    {
+      "id": "ID-23",
+      "item": "CY1-3",
+      "brick": "Identity",
+      "title": "Last-active time and member activity reader",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "ID-25",
+      "item": "CY1-2",
+      "brick": "Identity",
+      "title": "Display names for other bricks",
+      "points": 1,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "PRF-40",
+      "item": "CY1-1",
+      "brick": "Profile",
+      "title": "Show Matches photos to connected members",
+      "points": 3,
+      "status": "verified",
+      "isDefect": true
+    },
+    {
+      "id": "PRF-41",
+      "item": "CY1-1",
+      "brick": "Profile",
+      "title": "Photo requests for On request photos",
+      "points": 5,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "PRF-42",
+      "item": "CY1-1",
+      "brick": "Profile",
+      "title": "Photo state on the profile view and a requests inbox",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "SRCH-34",
+      "item": "CY1-6",
+      "brick": "Search",
+      "title": "Opposite-gender default in every member search",
+      "points": 3,
+      "status": "verified",
+      "isDefect": true
+    },
+    {
+      "id": "SRCH-36",
+      "item": "CY1-5",
+      "brick": "Search",
+      "title": "Hide profiles I already contacted or declined",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "SRCH-35",
+      "item": "CY1-3",
+      "brick": "Search",
+      "title": "Recently active filter and card signal",
+      "points": 5,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "INT-43",
+      "item": "CY1-5",
+      "brick": "Interest",
+      "title": "Interest history reader for other bricks",
+      "points": 2,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "INT-40",
+      "item": "CY1-4",
+      "brick": "Interest",
+      "title": "Polite decline reasons",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "INT-42",
+      "item": "CY1-4",
+      "brick": "Interest",
+      "title": "Reply-pending nudge before sending new interests",
+      "points": 5,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "INT-41",
+      "item": "CY1-4",
+      "brick": "Interest",
+      "title": "Interest cards show only the actions allowed now",
+      "points": 2,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "PS-18",
+      "item": "CY1-3",
+      "brick": "Privacy and safety",
+      "title": "Who can see my activity, and a preferences-changed event",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "PS-15",
+      "item": "CY1-2",
+      "brick": "Privacy and safety",
+      "title": "Privacy centre: visibility, blocks and consents",
+      "points": 5,
+      "status": "verified",
+      "isDefect": false
+    }
+  ],
+  "remaining": [
+    "Merge Identity, Interest, Privacy and safety, Profile, then Search last",
+    "Add the Privacy centre and Photo requests screens to the design tokens",
+    "Step 7: fix what step 6 finds",
+    "Step 8: demos for photo requests, privacy centre, polite replies and search",
+    "Mark stories Done in jira/plan and regenerate the backlog"
+  ],
+  "ownerRequestsFile": "docs/requests/OWNER-REQUESTS.md"
+}
