@@ -1,33 +1,35 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { colors, spacing, typography } from '@matrimony/config';
+import { StyleSheet, View } from 'react-native';
+import { spacing } from '@matrimony/config';
 import { humanize } from '../../formatting/humanize';
+import { mapEducationRows, mapSectionRows } from '../../mappers/profileDetailMapper';
 import type { ProfileViewCardProps } from '../../types/ProfileViewCardProps';
-import { FormCard } from '../FormCard';
 import { Notice } from '../Notice';
 import { ProfilePhotoAccessNotice } from './ProfilePhotoAccessNotice';
-import { ProtectedPhoto } from './ProtectedPhoto';
+import { PhotoGallery } from './view/PhotoGallery';
+import { ProfileDetailSection } from './view/ProfileDetailSection';
+import { ProfileHero } from './view/ProfileHero';
 
-export function ProfileViewCard({ view }: ProfileViewCardProps) {
+export function ProfileViewCard({ view, actions }: ProfileViewCardProps) {
+  const galleryPhotos = view.photos.filter((photo) => photo.mediaType !== 'Horoscope');
   return (
-    <FormCard title={`${view.displayName}${view.age ? `, ${view.age}` : ''}`} subtitle={view.headline ?? `Profile ${view.profileNumber}`}>
-      <View style={styles.photos}>{view.photos.map((photo) => <ProtectedPhoto key={photo.id} photo={photo} />)}</View>
+    <View style={styles.page}>
+      <ProfileHero view={view} actions={actions} />
       <ProfilePhotoAccessNotice view={view} />
-      {view.sections.map((section) => (
-        <View key={section.section} style={styles.section}>
-          <Text style={styles.heading}>{humanize(section.section)}</Text>
-          {section.fields.map((field) => <Text key={field.code} style={styles.field}><Text style={styles.label}>{field.label}: </Text>{humanize(field.value)}</Text>)}
-        </View>
-      ))}
-      {view.educations.map((education) => <Text key={education.id} style={styles.field}>{humanize(education.level)} · {education.qualification ?? ''} {education.institution ? `· ${education.institution}` : ''}</Text>)}
-      {view.isBirthTimeUncertain && view.sections.some((section) => section.section === 'Horoscope') && <Notice tone="info" title="Approximate birth time" message="Horoscope details are based on an approximate or unknown birth time." />}
-    </FormCard>
+      <PhotoGallery title="Gallery" photos={galleryPhotos} emptyMessage="Photos are shared once this member allows it." />
+      <View style={styles.sections}>
+        {view.sections.map((section) => (
+          <ProfileDetailSection key={section.section} title={humanize(section.section)} rows={mapSectionRows(section)} />
+        ))}
+        {view.educations.length > 0 && <ProfileDetailSection title="Education" rows={mapEducationRows(view.educations)} />}
+      </View>
+      {view.isBirthTimeUncertain && view.sections.some((section) => section.section === 'Horoscope') && (
+        <Notice tone="info" title="Approximate birth time" message="Horoscope details are based on an approximate or unknown birth time." />
+      )}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  photos: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-  section: { gap: spacing.xs, paddingVertical: spacing.sm },
-  heading: { ...typography.label, color: colors.primary },
-  field: { ...typography.body, color: colors.text },
-  label: { ...typography.bodyStrong, color: colors.mutedText },
+  page: { gap: spacing.lg },
+  sections: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg },
 });

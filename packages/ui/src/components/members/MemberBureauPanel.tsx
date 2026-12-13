@@ -3,7 +3,7 @@ import { branchColumns, mapBranchRows, mapTenantRows, tenantColumns } from '../.
 import { can } from '../../mappers/memberWorkspaceMapper';
 import type { MemberPanelProps } from '../../types/MemberPanelProps';
 import { ActionRow } from '../ActionRow';
-import { ChoiceChips } from '../ChoiceChips';
+import { SelectField } from '../SelectField';
 import { DataTable } from '../DataTable';
 import { FormCard } from '../FormCard';
 import { FormSection } from '../FormSection';
@@ -22,7 +22,7 @@ export function MemberBureauPanel({ details }: MemberPanelProps) {
       {can(details, 'TransferBranch') && details.primaryTenant && (
         <FormCard title="Transfer to another branch" subtitle={`Current branch: ${bureau.names.branchName(details.currentBranchId)} · Bureau: ${bureau.names.tenantName(details.primaryTenant.tenantId)}. A branch of another bureau needs a bureau transfer.`}>
           <FormSection title="Destination">
-            <ChoiceChips label="Destination branch" options={sameTenant.map((branch) => branch.name)} selected={sameTenant.filter((branch) => branch.id === bureau.form.values.target).map((branch) => branch.name)} onChange={(selected) => bureau.form.bind('target')(sameTenant.find((branch) => branch.name === selected[0])?.id ?? '')} isRequired />
+            <SelectField label="Destination branch" options={sameTenant.map((branch) => branch.name)} selected={sameTenant.filter((branch) => branch.id === bureau.form.values.target).map((branch) => branch.name)} onChange={(selected) => bureau.form.bind('target')(sameTenant.find((branch) => branch.name === selected[0])?.id ?? '')} isRequired />
             <TextField label="Transfer reason" value={bureau.form.values.remarks} onChangeText={bureau.form.bind('remarks')} isRequired />
           </FormSection>
           <ActionRow actions={[{ label: bureau.change.isBusy ? 'Transferring…' : 'Confirm transfer', onPress: bureau.transfer }]} />

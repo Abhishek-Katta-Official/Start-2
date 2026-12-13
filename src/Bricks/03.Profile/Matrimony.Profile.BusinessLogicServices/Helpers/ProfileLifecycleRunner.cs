@@ -1,11 +1,12 @@
 using Matrimony.Profile.Domain.Entities;
+using Matrimony.Profile.Domain.Repositories;
 using Matrimony.Profile.Domain.Rules;
 using Matrimony.Profile.Domain.Values;
 using Matrimony.Profile.DTOs.Responses;
 
 namespace Matrimony.Profile.BusinessLogicServices.Helpers;
 
-public sealed class ProfileLifecycleRunner(ProfileLoader loader, ProfileFieldConfigurationResolver configuration, ProfileEventWriter events, ProfileChangeCommitter committer, ProfileResponseBuilder responses, ProfileClock clock)
+public sealed class ProfileLifecycleRunner(ProfileLoader loader, IProfileMediaRepository media, ProfileFieldConfigurationResolver configuration, ProfileEventWriter events, ProfileChangeCommitter committer, ProfileResponseBuilder responses, ProfileClock clock)
 {
     public async Task<MyProfileResponse> RunAsync(Guid memberUserId, Action<MemberProfile, ProfileTransitionContext> transition, string eventType, CancellationToken cancellationToken)
     {
@@ -24,7 +25,8 @@ public sealed class ProfileLifecycleRunner(ProfileLoader loader, ProfileFieldCon
     private async Task ApplyAsync(MemberProfile profile, Action<MemberProfile, ProfileTransitionContext> transition, string eventType, CancellationToken cancellationToken)
     {
         var fields = await configuration.ResolveForMemberAsync(profile.OwnerUserId, cancellationToken);
-        transition(profile, new ProfileTransitionContext(ProfileCompletion.Calculate(profile, fields).MissingLabels, clock.Now));
+        var photos = await media.ListByProfileAsync(profile.Id, cancellationToken);
+        transition(profile, new ProfileTransitionContext(ProfilePhotoRequirement.Apply(ProfileCompletion.Calculate(profile, fields), photos).MissingLabels, clock.Now));
         events.WriteStatus(eventType, profile);
         await committer.CommitAsync(cancellationToken);
     }

@@ -18,7 +18,7 @@ export const typography = {
     "letterSpacing": 0
   },
   "title": {
-    "fontFamily": "Inter_600SemiBold",
+    "fontFamily": "PlayfairDisplay_600SemiBold",
     "fontSize": 18,
     "lineHeight": 26,
     "letterSpacing": 0
@@ -51,7 +51,7 @@ export const typography = {
     "fontFamily": "Inter_600SemiBold",
     "fontSize": 11,
     "lineHeight": 16,
-    "letterSpacing": 1.2,
+    "letterSpacing": 2,
     "textTransform": "uppercase"
   }
 } as const;

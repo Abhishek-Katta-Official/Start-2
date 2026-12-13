@@ -3,7 +3,7 @@ import { mapRequestRows, requestColumns } from '../../mappers/memberRowsMapper';
 import { can } from '../../mappers/memberWorkspaceMapper';
 import type { MemberPanelProps } from '../../types/MemberPanelProps';
 import { ActionRow } from '../ActionRow';
-import { ChoiceChips } from '../ChoiceChips';
+import { SelectField } from '../SelectField';
 import { DataTable } from '../DataTable';
 import { FormCard } from '../FormCard';
 import { FormSection } from '../FormSection';
@@ -26,7 +26,7 @@ export function MemberRequestsPanel({ details }: MemberPanelProps) {
       ]} />}
       <FormCard title="Request closure or deletion" subtitle="Closing stops the membership; deletion and anonymisation are completed by the privacy team after review. Financial records are kept as required.">
         <FormSection title="Request">
-          <ChoiceChips label="Type" options={requestTypes} selected={[requests.form.values.kind]} onChange={(chosen) => requests.form.bind('kind')(chosen[0] ?? 'Close')} isRequired />
+          <SelectField label="Type" options={requestTypes} selected={[requests.form.values.kind]} onChange={(chosen) => requests.form.bind('kind')(chosen[0] ?? 'Close')} isRequired />
           <TextField label="Reason" value={requests.form.values.reasonCode} onChangeText={requests.form.bind('reasonCode')} placeholder="Found a match" isRequired />
           <TextField label="Remarks" value={requests.form.values.remarks} onChangeText={requests.form.bind('remarks')} />
         </FormSection>

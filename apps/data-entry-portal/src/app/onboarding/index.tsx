@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ChoiceChips, DataTable, ScreenContainer, humanize, shortDate } from '@matrimony/ui';
+import { SelectField, DataTable, ScreenContainer, humanize, shortDate } from '@matrimony/ui';
 import { RequireStaff } from '../../components/RequireStaff';
 import { onboardingStatuses } from '../../constants/onboardingStatuses';
 import { useOnboardingCases } from '../../hooks/useOnboardingCases';
@@ -8,7 +8,7 @@ function OnboardingCases() {
   const view = useOnboardingCases();
   return (
     <>
-      <ChoiceChips label="Status" options={onboardingStatuses} selected={[view.status]} onChange={(selected) => view.setStatus(selected[0] ?? 'All')} />
+      <SelectField label="Status" options={onboardingStatuses} selected={[view.status]} onChange={(selected) => view.setStatus(selected[0] ?? 'All')} />
       <DataTable
         title="Onboarding cases in your scope"
         columns={['Member', 'Channel', 'Progress', 'Next step', 'Started', 'Status']}

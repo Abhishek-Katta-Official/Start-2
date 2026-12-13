@@ -15,7 +15,7 @@ export function FormCard({ title, subtitle, children }: FormCardProps) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.lg, gap: spacing.md, ...shadows.card },
+  card: { backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, borderTopWidth: 3, borderTopColor: colors.gold, padding: spacing.lg, gap: spacing.md, ...shadows.card },
   heading: { gap: spacing.xxs },
   title: { ...typography.headline, color: colors.primaryDark },
   subtitle: { ...typography.body, color: colors.mutedText },

@@ -1,7 +1,8 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator } from 'react-native';
 import { colors } from '@matrimony/config';
-import { Notice, ProfileViewCard, ScreenContainer } from '@matrimony/ui';
+import { Notice, PremiumButton, ScreenContainer } from '@matrimony/ui';
+import { ProfileViewContent } from '../../components/profile-view/ProfileViewContent';
 import { RequireSession } from '../../components/RequireSession';
 import { useProfileView } from '../../hooks/useProfileView';
 import type { ProfileViewBodyProps } from '../../types/ProfileViewBodyProps';
@@ -11,7 +12,7 @@ function ProfileViewBody({ profileId }: ProfileViewBodyProps) {
   return view.isPending ? (
     <ActivityIndicator color={colors.primary} />
   ) : view.data ? (
-    <ProfileViewCard view={view.data} />
+    <ProfileViewContent view={view.data} />
   ) : (
     <Notice tone="info" title="This profile is not available" message="It may be hidden, archived or not yet published." />
   );
@@ -20,7 +21,12 @@ function ProfileViewBody({ profileId }: ProfileViewBodyProps) {
 export default function ProfileViewScreen() {
   const { profileId } = useLocalSearchParams<{ profileId: string }>();
   return (
-    <ScreenContainer overline="Discover" title="Member profile" subtitle="Only the details this member chose to share are shown.">
+    <ScreenContainer
+      overline="Member profile"
+      title="A life story, shared with care"
+      subtitle="Only the details this member chose to share are shown."
+      actions={<PremiumButton label="‹ Back" variant="ghost" onPress={() => (router.canGoBack() ? router.back() : router.navigate('/search'))} />}
+    >
       <RequireSession>
         <ProfileViewBody profileId={profileId} />
       </RequireSession>

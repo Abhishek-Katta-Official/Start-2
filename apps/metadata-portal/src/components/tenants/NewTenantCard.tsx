@@ -1,4 +1,4 @@
-import { ActionRow, ChoiceChips, FormCard, TextField } from '@matrimony/ui';
+import { ActionRow, SelectField, FormCard, TextField } from '@matrimony/ui';
 import { tenantTypes } from '../../constants/tenantOptions';
 import { useNewTenantForm } from '../../hooks/useNewTenantForm';
 import type { TenantPanelProps } from '../../types/TenantPanelProps';
@@ -8,7 +8,7 @@ export function NewTenantCard({ view }: TenantPanelProps) {
   return (
     <FormCard title="Create a bureau" subtitle="Platform only. Provisioning invites the owner and opens a default branch; activate when the readiness checks pass.">
       <TextField label="Tenant code (3-16 letters, digits, hyphens; cannot change later)" value={form.values.code} onChangeText={form.bind('code')} maxLength={16} />
-      <ChoiceChips label="Type" options={tenantTypes} selected={[form.values.tenantType]} onChange={(selected) => form.bind('tenantType')(selected[0] ?? 'Bureau')} />
+      <SelectField label="Type" options={tenantTypes} selected={[form.values.tenantType]} onChange={(selected) => form.bind('tenantType')(selected[0] ?? 'Bureau')} />
       <TextField label="Legal name" value={form.values.legalName} onChangeText={form.bind('legalName')} maxLength={200} />
       <TextField label="Display name" value={form.values.displayName} onChangeText={form.bind('displayName')} maxLength={150} />
       <TextField label="City" value={form.values.city} onChangeText={form.bind('city')} maxLength={100} />

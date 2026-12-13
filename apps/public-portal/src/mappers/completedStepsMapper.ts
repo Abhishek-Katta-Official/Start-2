@@ -4,5 +4,6 @@ const sectionNames = ['Basic', 'Personal', 'Family', 'Career', 'Lifestyle', 'Hor
 
 export const mapCompletedSteps = (profile: MyProfile | null | undefined, preference: PartnerPreference | null | undefined): number[] => [
   ...sectionNames.flatMap((name, index) => (profile?.completedSections.includes(name) ? [index] : [])),
-  ...(preference ? [sectionNames.length] : []),
+  ...(profile?.missingFields.includes('Profile photo') === false ? [sectionNames.length] : []),
+  ...(preference ? [sectionNames.length + 1] : []),
 ];

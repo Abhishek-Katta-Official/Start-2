@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
   screen: { backgroundColor: colors.background },
   inner: { width: '100%', maxWidth: layout.contentMaxWidth, alignSelf: 'center', gap: spacing.lg },
   innerWide: { maxWidth: layout.contentMaxWidth + asideWidth },
-  heading: { gap: spacing.xs },
+  heading: { gap: spacing.xs, paddingBottom: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border },
   overline: { ...typography.overline, color: colors.gold },
   title: { ...typography.displayLarge, color: colors.primaryDark },
   titleMobile: { ...typography.displayMedium, color: colors.primaryDark },

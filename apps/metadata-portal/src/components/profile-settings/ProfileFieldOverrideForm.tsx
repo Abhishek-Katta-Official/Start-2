@@ -1,4 +1,4 @@
-import { ChoiceChips, FormCard, FormSection, TextField } from '@matrimony/ui';
+import { SelectField, FormCard, FormSection, TextField } from '@matrimony/ui';
 import { triState } from '../../mappers/memberSettingsMapper';
 import type { ProfileFieldOverrideFormProps } from '../../types/ProfileFieldOverrideFormProps';
 
@@ -13,11 +13,11 @@ export function ProfileFieldOverrideForm({ form }: ProfileFieldOverrideFormProps
         <TextField label="Display order" value={form.values.displayOrder} onChangeText={form.bind('displayOrder')} keyboardType="number-pad" />
       </FormSection>
       <FormSection title="Rules">
-        <ChoiceChips label="Visible" options={triState} selected={[form.values.visible]} onChange={tri('visible')} />
-        <ChoiceChips label="Members can edit" options={triState} selected={[form.values.editable]} onChange={tri('editable')} />
-        <ChoiceChips label="Required to submit" options={triState} selected={[form.values.required]} onChange={tri('required')} />
-        <ChoiceChips label="Shown to other members" options={triState} selected={[form.values.publiclyVisible]} onChange={tri('publiclyVisible')} />
-        <ChoiceChips label="Searchable" options={triState} selected={[form.values.searchable]} onChange={tri('searchable')} />
+        <SelectField label="Visible" options={triState} selected={[form.values.visible]} onChange={tri('visible')} />
+        <SelectField label="Members can edit" options={triState} selected={[form.values.editable]} onChange={tri('editable')} />
+        <SelectField label="Required to submit" options={triState} selected={[form.values.required]} onChange={tri('required')} />
+        <SelectField label="Shown to other members" options={triState} selected={[form.values.publiclyVisible]} onChange={tri('publiclyVisible')} />
+        <SelectField label="Searchable" options={triState} selected={[form.values.searchable]} onChange={tri('searchable')} />
       </FormSection>
       <FormSection title="Validation">
         <TextField label="Minimum value" value={form.values.minValue} onChangeText={form.bind('minValue')} keyboardType="number-pad" />

@@ -2,22 +2,22 @@ export const portalThemes = {
   "public": {
     "key": "public",
     "name": "Public",
-    "label": "Matrimony Premium",
+    "label": "Matrimony Royal",
     "navigation": "dark",
-    "concept": "Premium and emotional: wine, champagne gold and ivory with serif headlines for members and families.",
+    "concept": "Royal and classic: maroon, antique gold and parchment ivory with serif headlines, gold hairline borders and ornamental dividers for members and families.",
     "colors": {
-      "primary": "#6B1A3F",
-      "primaryDark": "#3F0C25",
-      "primaryLight": "#F6E9EF",
-      "gold": "#B8893B",
-      "goldLight": "#F4EAD5",
-      "background": "#FBF8F4",
-      "surface": "#FFFFFF",
-      "surfaceMuted": "#F4EFEA",
-      "text": "#1F1A1E",
-      "mutedText": "#6E6670",
-      "border": "#E8E0E3",
-      "onPrimary": "#FFFFFF",
+      "primary": "#7A1F3D",
+      "primaryDark": "#2B0A1A",
+      "primaryLight": "#F6E9ED",
+      "gold": "#BF9445",
+      "goldLight": "#F4E8CE",
+      "background": "#F8F2E8",
+      "surface": "#FFFDF8",
+      "surfaceMuted": "#F2EADD",
+      "text": "#25161D",
+      "mutedText": "#6E5C63",
+      "border": "#E3D3B8",
+      "onPrimary": "#FFFDF8",
       "success": "#2F7D5B",
       "warning": "#C27C1A",
       "danger": "#B23A48",
@@ -32,15 +32,15 @@ export const portalThemes = {
     "gradients": {
       "hero": {
         "colors": [
-          "#3F0C25",
-          "#8E2C5A"
+          "#2B0A1A",
+          "#7A1F3D"
         ],
         "angle": 135
       },
       "gold": {
         "colors": [
-          "#D9B56A",
-          "#A8792E"
+          "#E5C57E",
+          "#A87B2D"
         ],
         "angle": 135
       }
@@ -56,9 +56,9 @@ export const portalThemes = {
       "xxl": 48
     },
     "radius": {
-      "sm": 6,
-      "md": 12,
-      "lg": 20,
+      "sm": 4,
+      "md": 8,
+      "lg": 14,
       "pill": 999
     }
   },
@@ -67,19 +67,19 @@ export const portalThemes = {
     "name": "Data Entry",
     "label": "Bureau Workbench",
     "navigation": "light",
-    "concept": "Fast, accurate manual entry for brokers: calm teal and saffron, cool paper background, Inter only, compact spacing, bordered flat cards and dense tables and forms.",
+    "concept": "Classic bureau ledger for brokers: deep teal with antique gold, parchment paper, serif headlines, compact spacing, bordered flat cards and dense tables and forms.",
     "colors": {
-      "primary": "#0F6B6E",
-      "primaryDark": "#0B3B3F",
+      "primary": "#0F5E61",
+      "primaryDark": "#0A2F33",
       "primaryLight": "#E2F1F0",
-      "gold": "#D9822B",
-      "goldLight": "#FCEEDC",
-      "background": "#F3F6F6",
-      "surface": "#FFFFFF",
-      "surfaceMuted": "#EAF0F0",
+      "gold": "#B8893B",
+      "goldLight": "#F4EAD5",
+      "background": "#F5F3EE",
+      "surface": "#FFFEFB",
+      "surfaceMuted": "#EEEBE3",
       "text": "#13262A",
       "mutedText": "#58696D",
-      "border": "#D3DEDE",
+      "border": "#DCD3C2",
       "onPrimary": "#FFFFFF",
       "success": "#23845F",
       "warning": "#C2700F",
@@ -95,20 +95,20 @@ export const portalThemes = {
     "gradients": {
       "hero": {
         "colors": [
-          "#0B3B3F",
-          "#14787B"
+          "#0A2F33",
+          "#0F5E61"
         ],
         "angle": 135
       },
       "gold": {
         "colors": [
-          "#F0A24A",
-          "#D27419"
+          "#DDBB72",
+          "#A87B2D"
         ],
         "angle": 135
       }
     },
-    "displayFont": "Inter",
+    "displayFont": "PlayfairDisplay",
     "spacing": {
       "xxs": 2,
       "xs": 4,
@@ -130,19 +130,19 @@ export const portalThemes = {
     "name": "Metadata",
     "label": "Control Center",
     "navigation": "dark",
-    "concept": "Back-office authority for platform admins: graphite navy shell, indigo actions, cyan signals, Inter only, structured settings panels, matrices and audit trails.",
+    "concept": "Royal control center for platform admins: midnight navy shell, sapphire actions, antique gold signals, serif headlines, structured settings panels, matrices and audit trails.",
     "colors": {
-      "primary": "#4338CA",
-      "primaryDark": "#111827",
-      "primaryLight": "#EEF0FF",
-      "gold": "#0EA5A4",
-      "goldLight": "#DDF5F4",
-      "background": "#F6F7FB",
-      "surface": "#FFFFFF",
-      "surfaceMuted": "#EEF0F6",
+      "primary": "#26357A",
+      "primaryDark": "#0D1330",
+      "primaryLight": "#ECEEF8",
+      "gold": "#BF9445",
+      "goldLight": "#F4E8CE",
+      "background": "#F5F5F2",
+      "surface": "#FFFFFD",
+      "surfaceMuted": "#ECEDF2",
       "text": "#111827",
       "mutedText": "#5B6275",
-      "border": "#E0E3EE",
+      "border": "#DCDCE4",
       "onPrimary": "#FFFFFF",
       "success": "#15803D",
       "warning": "#B45309",
@@ -158,20 +158,20 @@ export const portalThemes = {
     "gradients": {
       "hero": {
         "colors": [
-          "#111827",
-          "#312E81"
+          "#0D1330",
+          "#26357A"
         ],
         "angle": 135
       },
       "gold": {
         "colors": [
-          "#22C3C1",
-          "#0E8F8E"
+          "#E5C57E",
+          "#A87B2D"
         ],
         "angle": 135
       }
     },
-    "displayFont": "Inter",
+    "displayFont": "PlayfairDisplay",
     "spacing": {
       "xxs": 2,
       "xs": 4,

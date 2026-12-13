@@ -3,7 +3,7 @@ import { grantColumns, mapGrantRows } from '../../mappers/memberRowsMapper';
 import { can } from '../../mappers/memberWorkspaceMapper';
 import type { MemberPanelProps } from '../../types/MemberPanelProps';
 import { ActionRow } from '../ActionRow';
-import { ChoiceChips } from '../ChoiceChips';
+import { SelectField } from '../SelectField';
 import { DataTable } from '../DataTable';
 import { FormCard } from '../FormCard';
 import { FormSection } from '../FormSection';
@@ -24,7 +24,7 @@ export function AccessGrantsPanel({ details }: MemberPanelProps) {
         <FormCard title="Grant access" subtitle="Access ends on the expiry date or when revoked. You can only grant access you have yourself.">
           <FormSection title="Who and what">
             <TextField label="User ID" value={form.values.identityUserId} onChangeText={form.bind('identityUserId')} isRequired />
-            <ChoiceChips label="Scope" options={scopes} selected={[form.values.accessScope]} onChange={(selected) => form.bind('accessScope')(selected[0] ?? 'Profile')} isRequired />
+            <SelectField label="Scope" options={scopes} selected={[form.values.accessScope]} onChange={(selected) => form.bind('accessScope')(selected[0] ?? 'Profile')} isRequired />
             <TextField label="Expires in days (0 = never)" value={form.values.expiresInDays} onChangeText={form.bind('expiresInDays')} keyboardType="number-pad" />
             <TextField label="Reason" value={form.values.reason} onChangeText={form.bind('reason')} />
           </FormSection>

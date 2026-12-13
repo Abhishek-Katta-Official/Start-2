@@ -1,4 +1,4 @@
-import { ChoiceChips, FormCard, TextField, describeError, useFormState } from '@matrimony/ui';
+import { SelectField, FormCard, TextField, describeError, useFormState } from '@matrimony/ui';
 import { profileOptions } from '../../constants/profileOptions';
 import { useMyPreferences } from '../../hooks/useMyPreferences';
 import { useSavePreferences } from '../../hooks/useSavePreferences';
@@ -18,12 +18,12 @@ export function PreferencesStep({ onSaved }: WizardStepProps) {
         <TextField label="Minimum height (cm)" value={form.values.minHeight} onChangeText={form.bind('minHeight')} keyboardType="number-pad" maxLength={3} />
         <TextField label="Maximum height (cm)" value={form.values.maxHeight} onChangeText={form.bind('maxHeight')} keyboardType="number-pad" maxLength={3} />
       </FieldRow>
-      <ChoiceChips label="Marital status" options={profileOptions.maritalStatuses} selected={form.values.maritalStatuses} onChange={form.bind('maritalStatuses')} allowsMultiple />
-      <ChoiceChips label="Religion" options={profileOptions.religions} selected={form.values.religions} onChange={form.bind('religions')} allowsMultiple />
-      <ChoiceChips label="City" options={profileOptions.cities} selected={form.values.cities} onChange={form.bind('cities')} allowsMultiple />
-      <ChoiceChips label="Education" options={profileOptions.educations} selected={form.values.educations} onChange={form.bind('educations')} allowsMultiple />
-      <ChoiceChips label="Mother tongue" options={profileOptions.motherTongues} selected={form.values.motherTongues} onChange={form.bind('motherTongues')} allowsMultiple />
-      <ChoiceChips label="Must Have (never show profiles that miss these)" options={profileOptions.mustHaves} selected={form.values.mustHaves} onChange={form.bind('mustHaves')} allowsMultiple />
+      <SelectField label="Marital status" options={profileOptions.maritalStatuses} selected={form.values.maritalStatuses} onChange={form.bind('maritalStatuses')} allowsMultiple />
+      <SelectField label="Religion" options={profileOptions.religions} selected={form.values.religions} onChange={form.bind('religions')} allowsMultiple />
+      <SelectField label="City" options={profileOptions.cities} selected={form.values.cities} onChange={form.bind('cities')} allowsMultiple />
+      <SelectField label="Education" options={profileOptions.educations} selected={form.values.educations} onChange={form.bind('educations')} allowsMultiple />
+      <SelectField label="Mother tongue" options={profileOptions.motherTongues} selected={form.values.motherTongues} onChange={form.bind('motherTongues')} allowsMultiple />
+      <SelectField label="Must Have (never show profiles that miss these)" options={profileOptions.mustHaves} selected={form.values.mustHaves} onChange={form.bind('mustHaves')} allowsMultiple />
       <StepFooter isSaving={saver.isPending} error={describeError(saver.error)} onSave={() => saver.mutate(mapPreferencesRequest(form.values), { onSuccess: onSaved })} />
     </FormCard>
   );

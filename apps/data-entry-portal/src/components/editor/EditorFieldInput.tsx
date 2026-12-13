@@ -1,11 +1,11 @@
-import { ChoiceChips, TextField, humanize } from '@matrimony/ui';
+import { SelectField, TextField, humanize } from '@matrimony/ui';
 import type { EditorFieldInputProps } from '../../types/EditorFieldInputProps';
 
 const keyboardTypes = { number: 'number-pad', date: 'number-pad' } as const;
 
 export function EditorFieldInput({ field, value, isEdited, onChange }: EditorFieldInputProps) {
   return field.kind === 'choice' || field.kind === 'toggle' || field.kind === 'multi' ? (
-    <ChoiceChips
+    <SelectField
       label={field.label}
       options={field.options ?? []}
       selected={Array.isArray(value) ? value : value ? [value] : []}

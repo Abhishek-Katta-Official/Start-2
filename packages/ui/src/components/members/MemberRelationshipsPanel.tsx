@@ -3,7 +3,7 @@ import { mapRelationshipRows, relationshipColumns } from '../../mappers/memberRo
 import { can } from '../../mappers/memberWorkspaceMapper';
 import type { MemberPanelProps } from '../../types/MemberPanelProps';
 import { ActionRow } from '../ActionRow';
-import { ChoiceChips } from '../ChoiceChips';
+import { SelectField } from '../SelectField';
 import { DataTable } from '../DataTable';
 import { FormCard } from '../FormCard';
 import { FormSection } from '../FormSection';
@@ -28,7 +28,7 @@ export function MemberRelationshipsPanel({ details }: MemberPanelProps) {
         <FormCard title="Relate to another member" subtitle="Use this only when both people have their own membership. It never grants account access.">
           <FormSection title="Relationship">
             <TextField label="Related member number" value={relationships.form.values.target} onChangeText={relationships.form.bind('target')} placeholder="MBR-000125" isRequired />
-            <ChoiceChips label="This member is the related member's" options={relationshipTypes} selected={[relationships.form.values.kind]} onChange={(chosen) => relationships.form.bind('kind')(chosen[0] ?? 'Other')} isRequired />
+            <SelectField label="This member is the related member's" options={relationshipTypes} selected={[relationships.form.values.kind]} onChange={(chosen) => relationships.form.bind('kind')(chosen[0] ?? 'Other')} isRequired />
           </FormSection>
           <ActionRow actions={[{ label: 'Add relationship', onPress: relationships.relate }]} />
         </FormCard>

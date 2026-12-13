@@ -1,15 +1,15 @@
 export const gradients = {
   "hero": {
     "colors": [
-      "#111827",
-      "#312E81"
+      "#0D1330",
+      "#26357A"
     ],
     "angle": 135
   },
   "gold": {
     "colors": [
-      "#22C3C1",
-      "#0E8F8E"
+      "#E5C57E",
+      "#A87B2D"
     ],
     "angle": 135
   }

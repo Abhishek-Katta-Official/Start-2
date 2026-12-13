@@ -1,4 +1,4 @@
-import { ChoiceChips, FormCard, InfoCard, Notice, PremiumButton, ResponsiveGrid, TextField, describeError, useFormState } from '@matrimony/ui';
+import { SelectField, FormCard, InfoCard, Notice, PremiumButton, ResponsiveGrid, TextField, describeError, useFormState } from '@matrimony/ui';
 import { horoscopeChoices, weightFields } from '../../constants/weightFields';
 import { useRecalculateAll } from '../../hooks/useRecalculateAll';
 import { useSaveScoringSettings } from '../../hooks/useSaveScoringSettings';
@@ -20,7 +20,7 @@ export function ScoringSettingsForm({ settings }: ScoringSettingsFormProps) {
         <InfoCard title="Total" value={`${sumWeights(form.values)} points`} description="Horoscope points count only when both members opted in." />
       </FormCard>
       <FormCard title="Rules" subtitle="Horoscope matching and how many recommendations members get per day.">
-        <ChoiceChips label="Horoscope matching" options={horoscopeChoices} selected={form.values.horoscopeMatching} onChange={form.bind('horoscopeMatching')} />
+        <SelectField label="Horoscope matching" options={horoscopeChoices} selected={form.values.horoscopeMatching} onChange={form.bind('horoscopeMatching')} />
         <TextField label="Daily recommendations per member" value={form.values.dailyRecommendationLimit} onChangeText={form.bind('dailyRecommendationLimit')} keyboardType="number-pad" maxLength={3} />
         {saver.isSuccess && <Notice tone="success" title="Saved. Members get recalculated recommendations the next time they open Matches." />}
         {saver.error && <Notice tone="danger" title={describeError(saver.error) ?? ''} />}

@@ -4,6 +4,7 @@ import { ignoreWhen } from './ignoreWhen';
 import { mapPartnerPreference } from './mapPartnerPreference';
 import { mapProfileSections } from './mapProfileSections';
 import { signInByPhone } from './signInByPhone';
+import { uploadDemoPhoto } from './uploadDemoPhoto';
 
 interface ProfileState {
   id: string;
@@ -25,6 +26,7 @@ async function fillProfile(token: string, member: DemoMember) {
   for (const [section, body] of Object.entries(mapProfileSections(member))) await callApi(`profiles/me/${section}`, { method: 'PUT', token, body });
   await callApi('preferences/me', { method: 'PUT', token, body: mapPartnerPreference(member) });
   await callApi('preferences/me/activate', { method: 'POST', token, body: { confirmExclusions: true } }).catch(ignoreWhen([400, 409]));
+  await uploadDemoPhoto(token);
   return callApi<ProfileState>('profiles/me/submit', { method: 'POST', token });
 }
 

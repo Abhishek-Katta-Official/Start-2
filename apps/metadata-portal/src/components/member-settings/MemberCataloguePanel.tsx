@@ -1,4 +1,4 @@
-import { ActionRow, ChoiceChips, DataTable, FormCard, FormSection, Notice, TextField } from '@matrimony/ui';
+import { ActionRow, SelectField, DataTable, FormCard, FormSection, Notice, TextField } from '@matrimony/ui';
 import { useMemberCatalogue } from '../../hooks/useMemberCatalogue';
 import { mapEntryRows } from '../../mappers/memberSettingsMapper';
 import type { MemberCataloguePanelProps } from '../../types/MemberCataloguePanelProps';
@@ -19,8 +19,8 @@ export function MemberCataloguePanel({ kind }: MemberCataloguePanelProps) {
           <TextField label="Description" value={form.values.description} onChangeText={form.bind('description')} />
           {kind === 'sources'
             ? <TextField label="Display order" value={form.values.displayOrder} onChangeText={form.bind('displayOrder')} keyboardType="number-pad" />
-            : <ChoiceChips label="Category" options={categories} selected={[form.values.category]} onChange={(selected) => form.bind('category')(selected[0] ?? 'Business')} />}
-          <ChoiceChips label="Active" options={['Yes', 'No']} selected={[form.values.isActive]} onChange={(selected) => form.bind('isActive')(selected[0] ?? 'Yes')} />
+            : <SelectField label="Category" options={categories} selected={[form.values.category]} onChange={(selected) => form.bind('category')(selected[0] ?? 'Business')} />}
+          <SelectField label="Active" options={['Yes', 'No']} selected={[form.values.isActive]} onChange={(selected) => form.bind('isActive')(selected[0] ?? 'Yes')} />
         </FormSection>
         <ActionRow actions={[{ label: catalogue.change.isBusy ? 'Saving…' : 'Save', onPress: catalogue.save }, { label: 'New entry', onPress: catalogue.reset, variant: 'ghost' }]} />
       </FormCard>

@@ -35,7 +35,7 @@ export function PremiumButton({ label, variant = 'primary', onPress, accessibili
 
 const styles = StyleSheet.create({
   base: {
-    borderRadius: radius.pill,
+    borderRadius: radius.sm,
     overflow: 'hidden',
     alignSelf: 'flex-start',
     paddingVertical: 12,
@@ -43,10 +43,10 @@ const styles = StyleSheet.create({
   },
   primary: { backgroundColor: colors.primary },
   gold: { paddingVertical: 0, paddingHorizontal: 0 },
-  secondary: { backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.primary },
+  secondary: { backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.gold },
   ghost: { backgroundColor: 'transparent' },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
   gradient: { paddingVertical: 12, paddingHorizontal: spacing.lg },
-  label: { ...typography.bodyStrong, textAlign: 'center' },
+  label: { ...typography.bodyStrong, textAlign: 'center', letterSpacing: 0.6 },
 });

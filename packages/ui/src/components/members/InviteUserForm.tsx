@@ -1,7 +1,7 @@
 import { accessFlags } from '../../mappers/memberFormMapper';
 import type { InviteUserFormProps } from '../../types/InviteUserFormProps';
 import { ActionRow } from '../ActionRow';
-import { ChoiceChips } from '../ChoiceChips';
+import { SelectField } from '../SelectField';
 import { FormCard } from '../FormCard';
 import { FormSection } from '../FormSection';
 import { TextField } from '../TextField';
@@ -13,8 +13,8 @@ export function InviteUserForm({ users, isStaff }: InviteUserFormProps) {
   return (
     <FormCard title={isStaff ? 'Link or invite a person' : 'Invite a person'} subtitle="A relationship never grants access on its own. Choose exactly what they may do.">
       <FormSection title="Relationship and access">
-        <ChoiceChips label="Relationship" options={relationships} selected={[form.values.relationshipType]} onChange={(selected) => form.bind('relationshipType')(selected[0] ?? 'Other')} isRequired />
-        <ChoiceChips label="Access" options={accessFlags} selected={form.values.access} onChange={form.bind('access')} allowsMultiple />
+        <SelectField label="Relationship" options={relationships} selected={[form.values.relationshipType]} onChange={(selected) => form.bind('relationshipType')(selected[0] ?? 'Other')} isRequired />
+        <SelectField label="Access" options={accessFlags} selected={form.values.access} onChange={form.bind('access')} allowsMultiple />
       </FormSection>
       {isStaff && (
         <FormSection title="Link an existing account (staff)">

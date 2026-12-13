@@ -1,4 +1,4 @@
-import { ActionRow, ChoiceChips, FormCard, Notice, TextField, describeError, useFormState } from '@matrimony/ui';
+import { ActionRow, SelectField, FormCard, Notice, TextField, describeError, useFormState } from '@matrimony/ui';
 import type { NewRoleCardProps } from '../../types/NewRoleCardProps';
 
 export function NewRoleCard({ view }: NewRoleCardProps) {
@@ -9,7 +9,7 @@ export function NewRoleCard({ view }: NewRoleCardProps) {
       <TextField label="Code" value={form.values.code} onChangeText={form.bind('code')} placeholder="SUPPORT_DESK" isRequired />
       <TextField label="Name" value={form.values.name} onChangeText={form.bind('name')} isRequired />
       <TextField label="Description" value={form.values.description} onChangeText={form.bind('description')} />
-      <ChoiceChips label="Scope" options={['Platform', 'Tenant', 'Branch', 'User']} selected={[form.values.scopeType]} onChange={(selected) => form.bind('scopeType')(selected[0] ?? 'Branch')} />
+      <SelectField label="Scope" options={['Platform', 'Tenant', 'Branch', 'User']} selected={[form.values.scopeType]} onChange={(selected) => form.bind('scopeType')(selected[0] ?? 'Branch')} />
       <ActionRow actions={[{ label: 'Create role', onPress: () => view.create.mutate({ ...form.values, isActive: true }) }]} />
     </FormCard>
   );

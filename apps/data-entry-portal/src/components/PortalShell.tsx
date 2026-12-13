@@ -11,7 +11,7 @@ export function PortalShell() {
     <NavigationShell
       title="Data Entry Portal"
       items={applyPortalUi(navigationItems, portalUi)}
-      activePath={pathname}
+      pathname={pathname}
       onNavigate={(path) => router.navigate(path as Href)}
     >
       <PortalNotice settings={portalUi} />

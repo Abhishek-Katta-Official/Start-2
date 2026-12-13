@@ -1,4 +1,4 @@
-import { ChoiceChips, FormCard, FormSection, TextField } from '@matrimony/ui';
+import { SelectField, FormCard, FormSection, TextField } from '@matrimony/ui';
 import { triState } from '../../mappers/memberSettingsMapper';
 import type { SearchFieldOverrideFormProps } from '../../types/SearchFieldOverrideFormProps';
 
@@ -12,9 +12,9 @@ export function SearchFieldOverrideForm({ form, current }: SearchFieldOverrideFo
         <TextField label="Display order" value={form.values.displayOrder} onChangeText={form.bind('displayOrder')} keyboardType="number-pad" />
       </FormSection>
       <FormSection title="Availability and limits">
-        <ChoiceChips label="Visible" options={triState} selected={[form.values.visible]} onChange={tri('visible')} />
-        <ChoiceChips label="Enabled" options={triState} selected={[form.values.enabled]} onChange={tri('enabled')} />
-        <ChoiceChips label="Allowed operators (none = inherit)" options={current?.operators ?? []} selected={form.values.operators} onChange={form.bind('operators')} allowsMultiple />
+        <SelectField label="Visible" options={triState} selected={[form.values.visible]} onChange={tri('visible')} />
+        <SelectField label="Enabled" options={triState} selected={[form.values.enabled]} onChange={tri('enabled')} />
+        <SelectField label="Allowed operators (none = inherit)" options={current?.operators ?? []} selected={form.values.operators} onChange={form.bind('operators')} allowsMultiple />
         <TextField label="Minimum value" value={form.values.minValue} onChangeText={form.bind('minValue')} keyboardType="number-pad" />
         <TextField label="Maximum value" value={form.values.maxValue} onChangeText={form.bind('maxValue')} keyboardType="number-pad" />
       </FormSection>

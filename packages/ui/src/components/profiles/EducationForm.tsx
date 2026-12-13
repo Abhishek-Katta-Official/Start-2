@@ -2,7 +2,7 @@ import { profileOptions } from '../../constants/profileOptions';
 import { useEducationForm } from '../../hooks/useEducationForm';
 import type { EducationFormProps } from '../../types/EducationFormProps';
 import { ActionRow } from '../ActionRow';
-import { ChoiceChips } from '../ChoiceChips';
+import { SelectField } from '../SelectField';
 import { FormCard } from '../FormCard';
 import { ResponsiveGrid } from '../ResponsiveGrid';
 import { TextField } from '../TextField';
@@ -12,7 +12,7 @@ export function EducationForm(props: EducationFormProps) {
   const { form, save, remove } = useEducationForm(props);
   return (
     <FormCard title={props.record ? 'Edit qualification' : 'Add a qualification'} subtitle="Qualifications you enter are not verified until the bureau checks your documents.">
-      <ChoiceChips label="Level" options={profileOptions.educationLevels} selected={form.values.level} onChange={form.bind('level')} isRequired />
+      <SelectField label="Level" options={profileOptions.educationLevels} selected={form.values.level} onChange={form.bind('level')} isRequired />
       <ResponsiveGrid>
         <TextField label="Qualification" value={form.values.qualification} onChangeText={form.bind('qualification')} placeholder="B.Tech" />
         <TextField label="Specialisation" value={form.values.specialization} onChangeText={form.bind('specialization')} />

@@ -1,5 +1,5 @@
 import { router, type Href } from 'expo-router';
-import { ActionRow, ChoiceChips, FormCard, FormSection, Notice, TextField, describeError } from '@matrimony/ui';
+import { ActionRow, SelectField, FormCard, FormSection, Notice, TextField, describeError } from '@matrimony/ui';
 import { familyAccessOptions, familyConsentOptions } from '../../mappers/familyRegistrationMapper';
 import type { FamilyRegistrationStepProps } from '../../types/FamilyRegistrationStepProps';
 
@@ -12,20 +12,20 @@ export function FamilyRegistrationStep({ registration }: FamilyRegistrationStepP
     <FormCard title="Who is the membership for?" subtitle="They get their own member number. Their biodata is added in the profile afterwards.">
       <FormSection title="Person">
         <TextField label="Their full name" value={form.values.displayName} onChangeText={form.bind('displayName')} isRequired />
-        <ChoiceChips label="They are my" options={profileForOptions} selected={[form.values.profileFor]} onChange={(selected) => form.bind('profileFor')(selected[0] ?? 'Relative')} isRequired />
-        <ChoiceChips label="I am their" options={relationshipOptions} selected={[form.values.relationship]} onChange={(selected) => form.bind('relationship')(selected[0] ?? 'Other')} isRequired />
+        <SelectField label="They are my" options={profileForOptions} selected={[form.values.profileFor]} onChange={(selected) => form.bind('profileFor')(selected[0] ?? 'Relative')} isRequired />
+        <SelectField label="I am their" options={relationshipOptions} selected={[form.values.relationship]} onChange={(selected) => form.bind('relationship')(selected[0] ?? 'Other')} isRequired />
       </FormSection>
       <ActionRow actions={[{ label: 'Continue', onPress: () => setStep(1) }]} />
     </FormCard>
   ) : step === 1 ? (
     <FormCard title="What may you do for them?" subtitle="Being a parent or guardian does not grant access by itself. Choose it here; you can change it later.">
-      <ChoiceChips label="Your access" options={familyAccessOptions} selected={form.values.access} onChange={form.bind('access')} allowsMultiple />
+      <SelectField label="Your access" options={familyAccessOptions} selected={form.values.access} onChange={form.bind('access')} allowsMultiple />
       <ActionRow actions={[{ label: 'Back', onPress: () => setStep(0), variant: 'ghost' }, { label: 'Continue', onPress: () => setStep(2) }]} />
     </FormCard>
   ) : step === 2 ? (
     <FormCard title="Consent" subtitle="The terms and privacy policy are required. Offers and news are optional and never needed for the service.">
       {register.error && <Notice tone="danger" title={describeError(register.error) ?? ''} />}
-      <ChoiceChips label="Consent" options={familyConsentOptions} selected={form.values.consents} onChange={form.bind('consents')} allowsMultiple />
+      <SelectField label="Consent" options={familyConsentOptions} selected={form.values.consents} onChange={form.bind('consents')} allowsMultiple />
       <ActionRow actions={[{ label: 'Back', onPress: () => setStep(1), variant: 'ghost' }, { label: register.isPending ? 'Creating…' : 'Create membership', onPress: () => register.mutate() }]} />
     </FormCard>
   ) : (

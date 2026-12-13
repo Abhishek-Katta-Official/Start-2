@@ -1,5 +1,5 @@
 import { onboardingApi } from '@matrimony/api-client';
-import { ActionRow, ChoiceChips, FormCard, TextField } from '@matrimony/ui';
+import { ActionRow, SelectField, FormCard, TextField } from '@matrimony/ui';
 import type { OnboardingStaffActionsProps } from '../../types/OnboardingStaffActionsProps';
 
 export function OnboardingStaffActions({ userId, view }: OnboardingStaffActionsProps) {
@@ -14,7 +14,7 @@ export function OnboardingStaffActions({ userId, view }: OnboardingStaffActionsP
       ]} />
       <FormCard title="Decisions that need a reason" subtitle="Rejections go back to the member; overrides and cancellations are recorded in the case history.">
         <TextField label="Reason" value={form.values.reason} onChangeText={form.bind('reason')} multiline />
-        <ChoiceChips label="Step to override" options={overridable} selected={form.values.stepCode} onChange={form.bind('stepCode')} />
+        <SelectField label="Step to override" options={overridable} selected={form.values.stepCode} onChange={form.bind('stepCode')} />
         <ActionRow actions={[
           { label: 'Reject profile', onPress: () => run(() => onboardingApi.reject(userId, form.values.reason)), variant: 'secondary' },
           { label: 'Override step', onPress: () => run(() => onboardingApi.overrideStep(userId, form.values.stepCode[0] ?? '', form.values.reason)) },

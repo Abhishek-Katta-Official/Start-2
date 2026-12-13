@@ -1,4 +1,4 @@
-export interface ChoiceChipsProps {
+export interface SelectFieldProps {
   label: string;
   options: readonly string[];
   selected: readonly string[];
@@ -6,4 +6,5 @@ export interface ChoiceChipsProps {
   allowsMultiple?: boolean;
   isRequired?: boolean;
   isEdited?: boolean;
+  placeholder?: string;
 }

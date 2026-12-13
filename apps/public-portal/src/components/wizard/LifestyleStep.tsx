@@ -1,4 +1,4 @@
-import { ChoiceChips, FormCard, TextField, describeError, useFormState } from '@matrimony/ui';
+import { SelectField, FormCard, TextField, describeError, useFormState } from '@matrimony/ui';
 import { profileOptions } from '../../constants/profileOptions';
 import { useSaveSection } from '../../hooks/useSaveSection';
 import { mapLifestyleForm, mapLifestyleRequest } from '../../mappers/lifestyleFormMapper';
@@ -11,7 +11,7 @@ export function LifestyleStep({ profile, onSaved }: WizardStepProps) {
   const saver = useSaveSection('lifestyle');
   return (
     <FormCard title="Lifestyle and religion" subtitle="Religion is mandatory; everything else helps matching.">
-      <ChoiceChips label="Religion *" options={profileOptions.religions} selected={form.values.religion} onChange={form.bind('religion')} />
+      <SelectField label="Religion *" options={profileOptions.religions} selected={form.values.religion} onChange={form.bind('religion')} />
       <FieldRow>
         <TextField label="Community" value={form.values.community} onChangeText={form.bind('community')} />
         <TextField label="Sub-community" value={form.values.subCommunity} onChangeText={form.bind('subCommunity')} />
@@ -21,12 +21,12 @@ export function LifestyleStep({ profile, onSaved }: WizardStepProps) {
         <TextField label="Gotra" value={form.values.gotra} onChangeText={form.bind('gotra')} />
         <TextField label="Religious practice" value={form.values.religiousPractice} onChangeText={form.bind('religiousPractice')} hint="Community details are private by default." />
       </FieldRow>
-      <ChoiceChips label="Diet" options={profileOptions.diets} selected={form.values.diet} onChange={form.bind('diet')} />
-      <ChoiceChips label="Smoking" options={profileOptions.habits} selected={form.values.smoking} onChange={form.bind('smoking')} />
-      <ChoiceChips label="Drinking" options={profileOptions.habits} selected={form.values.drinking} onChange={form.bind('drinking')} />
-      <ChoiceChips label="Use horoscope matching" options={profileOptions.horoscopeChoices} selected={form.values.horoscopeOptIn} onChange={form.bind('horoscopeOptIn')} />
-      <ChoiceChips label="Birth star (nakshatra)" options={profileOptions.birthStars} selected={form.values.birthStar} onChange={form.bind('birthStar')} />
-      <ChoiceChips label="Fitness" options={profileOptions.fitnessLevels} selected={form.values.fitnessLevel} onChange={form.bind('fitnessLevel')} />
+      <SelectField label="Diet" options={profileOptions.diets} selected={form.values.diet} onChange={form.bind('diet')} />
+      <SelectField label="Smoking" options={profileOptions.habits} selected={form.values.smoking} onChange={form.bind('smoking')} />
+      <SelectField label="Drinking" options={profileOptions.habits} selected={form.values.drinking} onChange={form.bind('drinking')} />
+      <SelectField label="Use horoscope matching" options={profileOptions.horoscopeChoices} selected={form.values.horoscopeOptIn} onChange={form.bind('horoscopeOptIn')} />
+      <SelectField label="Birth star (nakshatra)" options={profileOptions.birthStars} selected={form.values.birthStar} onChange={form.bind('birthStar')} />
+      <SelectField label="Fitness" options={profileOptions.fitnessLevels} selected={form.values.fitnessLevel} onChange={form.bind('fitnessLevel')} />
       <FieldRow>
         <TextField label="Hobbies" value={form.values.hobbies} onChangeText={form.bind('hobbies')} multiline maxLength={1000} />
         <TextField label="Interests" value={form.values.interests} onChangeText={form.bind('interests')} multiline maxLength={1000} />
