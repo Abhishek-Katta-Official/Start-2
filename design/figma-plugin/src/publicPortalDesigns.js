@@ -494,6 +494,7 @@ async function buildPageBody(page, experienceKey, width, device) {
   body.appendChild(await buildPageHeading(page, experienceKey, width));
   const controls = await buildControls(page, experienceKey, device);
   if (templateOf(page) !== 'auth') body.appendChild(controls.row);
+  else controls.row.remove();
   body.appendChild(await buildTemplateContent(page, experienceKey, width, device));
   return { body, controls };
 }
@@ -506,6 +507,7 @@ function fitHeight(frame, minimum, nodes) {
 async function buildLaptopPage(page, experienceKey, isSidebarClosed) {
   const frame = plainFrame(`${TOKENS.experiences[experienceKey].name} · ${page.title} · Laptop${isSidebarClosed ? ' · sidebar closed' : ''}`, 1440, 900);
   await fill(frame, 'background');
+  if (templateOf(page) === 'landing') frame.remove();
   if (templateOf(page) === 'landing') return { frame: await { lean: buildLeanWelcome, premium: buildPremiumWelcome, classic: buildClassicWelcome }[experienceKey](), controls: null };
   const isLean = experienceKey === 'lean';
   const contentX = isLean ? (isSidebarClosed ? 120 : 300) : experienceKey === 'premium' ? 96 : 240;
@@ -659,12 +661,22 @@ function smartAnimate(duration) {
   return { type: 'SMART_ANIMATE', easing: { type: 'EASE_OUT' }, duration };
 }
 
+const WIRING_FAILURES = [];
+
+async function wireNode(frame, node, target) {
+  if (node.name === 'close') await node.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'CLOSE' }] }]);
+  else if (target && target.frame === frame) return;
+  else if (target && target.isOverlay) await linkNode(node, target.frame, 'OVERLAY', { type: 'DISSOLVE', easing: { type: 'EASE_OUT' }, duration: 0.16 });
+  else if (target) await linkNode(node, target.frame, 'NAVIGATE', smartAnimate(node.name.indexOf('toggle:') === 0 ? 0.26 : 0.22));
+}
+
 async function wireFrame(frame, lookup) {
   for (const node of frame.findAll((child) => /^(nav:|go:|more$|menu$|toggle:|close$)/.test(child.name))) {
-    const target = lookup(node.name);
-    if (node.name === 'close') await node.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'CLOSE' }] }]);
-    else if (target && target.isOverlay) await linkNode(node, target.frame, 'OVERLAY', { type: 'DISSOLVE', easing: { type: 'EASE_OUT' }, duration: 0.16 });
-    else if (target) await linkNode(node, target.frame, 'NAVIGATE', smartAnimate(node.name.indexOf('toggle:') === 0 ? 0.26 : 0.22));
+    try {
+      await wireNode(frame, node, lookup(node.name));
+    } catch (error) {
+      WIRING_FAILURES.push(`${frame.name} → ${node.name}: ${error.message}`);
+    }
   }
 }
 

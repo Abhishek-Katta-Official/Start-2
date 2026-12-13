@@ -245,7 +245,7 @@ async function getOrCreatePage(name, index) {
 
 async function clearGeneratedNodes(page) {
   await page.loadAsync();
-  page.children.filter(isGenerated).forEach((node) => node.remove());
+  page.children.filter((node) => isGenerated(node) || /^Options · \d+ visible$/.test(node.name)).forEach((node) => node.remove());
 }
 
 async function text(content, styleKey, colorKey) {
@@ -1473,7 +1473,8 @@ async function generate() {
   const screenCount = await buildScreens(pages[2]) + await buildExperiences(pages[2]);
 
   figma.viewport.scrollAndZoomIntoView(pages[2].children.filter(isGenerated));
-  figma.closePlugin(`Matrimony: ${themeKeys.length} themes and experiences, ${themeKeys.length * 6} components, ${screenCount} screens.`);
+  const wiring = WIRING_FAILURES.length ? ` ${WIRING_FAILURES.length} prototype links skipped, first: ${WIRING_FAILURES[0]}` : ' All prototype links wired.';
+  figma.closePlugin(`Matrimony: ${themeKeys.length} themes and experiences, ${themeKeys.length * 6} components, ${screenCount} screens.${wiring}`);
 }
 
 generate().catch((error) => {
