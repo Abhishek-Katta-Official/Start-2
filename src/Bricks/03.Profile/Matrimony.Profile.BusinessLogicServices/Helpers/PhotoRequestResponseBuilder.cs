@@ -6,24 +6,15 @@ using Matrimony.Profile.DTOs.Responses;
 
 namespace Matrimony.Profile.BusinessLogicServices.Helpers;
 
-public sealed class PhotoRequestResponseBuilder(IMemberProfileRepository profiles, ProfileAccessResolver access, ProfileClock clock)
+public sealed class PhotoRequestResponseBuilder(IMemberProfileRepository profiles, ProfileViewBatchResolver views, ProfileClock clock)
 {
     public async Task<PhotoAccessRequestResponse> BuildAsync(PhotoAccessRequest request, PhotoRequestDirection direction, Guid viewerUserId, CancellationToken cancellationToken) =>
-        request.MapToResponse(direction, await FindVisibleCounterpartAsync(request.CounterpartOf(direction), viewerUserId, cancellationToken), clock.Today);
+        (await BuildAllAsync([request], direction, viewerUserId, cancellationToken))[0];
 
     public async Task<IReadOnlyList<PhotoAccessRequestResponse>> BuildAllAsync(IReadOnlyList<PhotoAccessRequest> requests, PhotoRequestDirection direction, Guid viewerUserId, CancellationToken cancellationToken)
     {
-        var responses = new List<PhotoAccessRequestResponse>(requests.Count);
-        foreach (var request in requests)
-        {
-            responses.Add(await BuildAsync(request, direction, viewerUserId, cancellationToken));
-        }
-        return responses;
-    }
-
-    private async Task<MemberProfile?> FindVisibleCounterpartAsync(Guid counterpartUserId, Guid viewerUserId, CancellationToken cancellationToken)
-    {
-        var profile = await profiles.FindByOwnerAsync(counterpartUserId, cancellationToken);
-        return profile is not null && (await access.ResolveViewAsync(profile, viewerUserId, cancellationToken)).CanView ? profile : null;
+        var counterpartUserIds = requests.Select(request => request.CounterpartOf(direction)).Distinct().ToList();
+        var visible = await views.ListViewableAsync(counterpartUserIds.Count == 0 ? [] : await profiles.ListByOwnersAsync(counterpartUserIds, cancellationToken), viewerUserId, cancellationToken);
+        return requests.MapToResponses(direction, visible.ToDictionary(profile => profile.OwnerUserId), clock.Today);
     }
 }

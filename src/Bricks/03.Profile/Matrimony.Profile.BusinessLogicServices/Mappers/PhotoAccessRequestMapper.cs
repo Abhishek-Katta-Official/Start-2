@@ -21,6 +21,9 @@ public static class PhotoAccessRequestMapper
             PhotoAccessRequestLifecycle.StartsCooldown(request.Status) && request.DecidedOn is { } decidedOn ? PhotoAccessRequestPolicy.NextAllowedOn(decidedOn) : null,
             counterpart?.MapToCounterpart(today));
 
+    public static IReadOnlyList<PhotoAccessRequestResponse> MapToResponses(this IReadOnlyList<PhotoAccessRequest> requests, PhotoRequestDirection direction, IReadOnlyDictionary<Guid, MemberProfile> visibleCounterparts, DateOnly today) =>
+        requests.Select(request => request.MapToResponse(direction, visibleCounterparts.GetValueOrDefault(request.CounterpartOf(direction)), today)).ToList();
+
     private static PhotoRequestCounterpartResponse MapToCounterpart(this MemberProfile profile, DateOnly today) =>
         new(profile.Id, profile.ProfileNumber, profile.Basic.DisplayName ?? profile.Basic.FormatDisplayName(), profile.Basic.FormatInitials(), profile.CalculateAge(today), profile.Personal.Headline);
 }

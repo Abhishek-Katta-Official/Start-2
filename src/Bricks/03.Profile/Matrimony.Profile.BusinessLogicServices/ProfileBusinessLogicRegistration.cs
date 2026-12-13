@@ -51,5 +51,5 @@ public static class ProfileBusinessLogicRegistration
             .AddScoped<ProfileDocumentWriter>().AddScoped<ProfileVersionRestorer>().AddScoped<ProfileConfigurationAuthority>()
             .AddScoped<ProfileConfigurationLayerReader>().AddScoped<ProfileFieldSettingWriter>()
             .AddScoped<PhotoRequestAuthority>().AddScoped<PhotoRequestGate>().AddScoped<PhotoRequestRecorder>().AddScoped<PhotoRequestCreator>()
-            .AddScoped<PhotoRequestFinder>().AddScoped<PhotoRequestBlockCloser>().AddScoped<PhotoRequestResponseBuilder>();
+            .AddScoped<PhotoRequestFinder>().AddScoped<PhotoRequestBlockCloser>().AddScoped<PhotoRequestResponseBuilder>().AddScoped<ProfileViewerContextReader>().AddScoped<ProfileViewBatchResolver>();
 }

@@ -26,20 +26,20 @@ public static class ProfileTestData
 
     public static LifestyleDetails CompleteLifestyle => LifestyleDetails.Empty with { Religion = "Hindu", Diet = "Vegetarian" };
 
-    public static MemberProfile NewProfile() => MemberProfile.Create(Owner, "PRF-000001", ProfileFor.Self, ProfileManagedBy.Member);
+    public static MemberProfile NewProfile(Guid? ownerUserId = null) => MemberProfile.Create(ownerUserId ?? Owner, "PRF-000001", ProfileFor.Self, ProfileManagedBy.Member);
 
-    public static MemberProfile CompleteProfile()
+    public static MemberProfile CompleteProfile(Guid? ownerUserId = null)
     {
-        var profile = NewProfile();
+        var profile = NewProfile(ownerUserId);
         profile.UpdateBasic(CompleteBasic, MemberChange);
         profile.UpdatePersonal(CompletePersonal, MemberChange);
         profile.UpdateLifestyle(CompleteLifestyle, MemberChange);
         return profile;
     }
 
-    public static MemberProfile PublishedProfile()
+    public static MemberProfile PublishedProfile(Guid? ownerUserId = null)
     {
-        var profile = CompleteProfile();
+        var profile = CompleteProfile(ownerUserId);
         profile.Submit([], Now);
         profile.Approve(Staff, Now);
         return profile;

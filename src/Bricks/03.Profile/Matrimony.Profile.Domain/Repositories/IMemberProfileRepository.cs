@@ -14,6 +14,8 @@ public interface IMemberProfileRepository
 
     Task<IReadOnlyList<MemberProfile>> ListAsync(CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<MemberProfile>> ListByOwnersAsync(IReadOnlyCollection<Guid> ownerUserIds, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<MemberProfile>> ListByStatusAsync(MemberProfileStatus status, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<Guid>> ListOwnerUserIdsAsync(CancellationToken cancellationToken);
