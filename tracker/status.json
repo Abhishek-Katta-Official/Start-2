@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-13T06:20:02.844Z",
+  "updatedOn": "2026-12-13T07:18:38.221Z",
   "cycle": {
     "number": 1,
     "title": "Trust and courtesy",
@@ -69,9 +69,9 @@
       "number": 8,
       "name": "Demo",
       "agent": "demo-producer",
-      "status": "running",
+      "status": "done",
       "commit": null,
-      "summary": "demo-producer building cycle 1 flow demos"
+      "summary": "5 cycle 1 flow demos (npm run demo:cycle1), 5/5 pass; existing tours pass"
     }
   ],
   "agents": [
@@ -211,12 +211,12 @@
       "name": "demo-producer",
       "role": "Demos",
       "step": 8,
-      "status": "pending",
+      "status": "done",
       "branch": null,
       "stories": [],
       "startedOn": null,
-      "finishedOn": null,
-      "notes": "",
+      "finishedOn": "2026-12-13T07:18:38.221Z",
+      "notes": "demos 05..09 committed 4d900a1",
       "model": "opus",
       "effort": "high",
       "modelNote": "step 8 cycle 1 demos"

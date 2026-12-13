@@ -189,3 +189,4 @@ These came up in steps 5 to 7 of cycle 1. Each needs a new SharedKernel contract
 | MCP tools have no caller authentication (now also the photo tools) | Review item | Hosts | P0 work |
 | Failed-sign-in fields still write change history (kept on purpose) | Review item | DataLayer | Decision |
 | Single photo-request actions use the batched privacy read | Step 7 | 03 Profile | Measure in the cycle 2 review |
+| Members cannot block from the Public Portal (no Block on profile view or chat; the demo blocks through the API) | Step 8 demo finding | 17 PrivacySafety, Public Portal | PS-15 part 2 |
