@@ -8,7 +8,7 @@ namespace Matrimony.PrivacySafety.Tests;
 
 public sealed class PrivacyPreferenceChangeTests
 {
-    private static UpdatePrivacyPreferencesRequest Hidden() => new("Hidden", "Members", "Connections", "Members", "Nobody");
+    private static UpdatePrivacyPreferencesRequest Hidden(int expectedVersion = 0) => new("Hidden", "Members", "Connections", "Members", "Nobody", expectedVersion);
 
     [Fact]
     public async Task Saving_preferences_writes_exactly_one_preferences_changed_message_with_the_subject_and_version()
@@ -28,7 +28,7 @@ public sealed class PrivacyPreferenceChangeTests
         var fixture = new PrivacyPreferenceChangerFixture();
 
         await fixture.Changer.ChangeAsync(Alice, Hidden(), CancellationToken.None);
-        var second = await fixture.Changer.ChangeAsync(Alice, Hidden(), CancellationToken.None);
+        var second = await fixture.Changer.ChangeAsync(Alice, Hidden(1), CancellationToken.None);
 
         Assert.Single(fixture.Preferences.Stored);
         Assert.Equal((2, 2, "2"), (second.Version, fixture.Outbox.Messages.Count, fixture.Outbox.Messages[^1].Code));

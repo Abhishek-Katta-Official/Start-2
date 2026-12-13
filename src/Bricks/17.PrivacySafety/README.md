@@ -34,7 +34,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md). Spec: [docs/specs/17-
 | `ISafetyReportSubmitter` | `SafetyReportSubmitter` | Chat |
 | `IActivityVisibilityReader` | `ActivityVisibilityReader`: the coarse "recently active" audience follows `LastSeenVisibility` (`ActivityAudienceMapper`); members without a stored preference get the default, Connections (PS-18) | Search |
 
-Contracts consumed: `IUserDisplayNameReader` (Identity, display names in the blocked list), `IMemberPlacementReader` (Member, moderation scope).
+Contracts consumed: `ISearchCandidateSource.FindAsync` (Profile, preferred display name in the blocked list), `IUserDisplayNameReader` (Identity, fallback display name), `IMemberPlacementReader` (Member, moderation scope), `IMemberEventSubscriber` (`PrivacySafetyMemberEventSubscriber` imports the registration consents carried by `MemberCreated`), and for the one-off startup `RegistrationConsentBackfill`: `IMemberConsentReader` (Member), `ISearchCandidateSource` (Profile owners) and `IMemberActivityReader` (Identity).
 
 ## REST endpoints
 
@@ -42,7 +42,7 @@ Member routes use `SignedIn` and always act on the caller. Staff routes use `PRI
 
 | Method | Route | Who |
 |--------|-------|-----|
-| GET, PUT | `/preferences` (PUT takes an optional `expectedVersion`; stale → 409 `privacy_safety.conflict`) | member |
+| GET, PUT | `/preferences` (PUT requires `expectedVersion`: missing → 400 `privacy_safety.expected_version_required`, stale → 409 `privacy_safety.conflict`) | member |
 | GET, POST | `/blocks` (each block carries `blockedDisplayName`) | member |
 | DELETE | `/blocks/{blockedUserId}` | member |
 | POST | `/admin/blocks/revoke` | `PRIVACY.BLOCK.REVOKE` |

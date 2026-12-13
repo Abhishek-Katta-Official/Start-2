@@ -17,4 +17,11 @@ public sealed class ConsentRecordRepository(PrivacySafetyDbContext context) : IC
             .Where(record => record.SubjectUserId == subjectUserId)
             .OrderByDescending(record => record.CapturedOn)
             .ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<Guid>> ListSubjectsWithEvidenceAsync(IReadOnlyCollection<string> evidenceReferences, CancellationToken cancellationToken) =>
+        await context.ConsentRecords.AsNoTracking()
+            .Where(record => record.EvidenceReference != null && evidenceReferences.Contains(record.EvidenceReference))
+            .Select(record => record.SubjectUserId)
+            .Distinct()
+            .ToListAsync(cancellationToken);
 }

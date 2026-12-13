@@ -19,7 +19,7 @@ public sealed class MemberRegistrar(
     public async Task<MemberAccount> RegisterAsync(RegistrationPlan plan, ChangeContext context, CancellationToken cancellationToken)
     {
         var number = await numbers.IssueAsync(plan.TenantId, plan.BranchId, context.Now, cancellationToken);
-        var member = accounts.Add(MemberAccount.Register(plan.MemberUserId, RegistrationPolicy.MemberTypeFor(plan.Kind), plan.ProfileFor, number, RegistrationPolicy.InitialStatus(plan.Channel), context));
+        var member = accounts.Add(MemberAccount.Register(plan.MemberUserId, RegistrationPolicy.MemberTypeFor(plan.Kind), plan.ProfileFor, number, RegistrationPolicy.InitialStatus(plan.Channel), RegistrationPolicy.ConsentsFor(plan), context));
         RecordRegistration(member, plan, context);
         if (plan.TenantId is { } tenantId) await bureau.JoinAsync(member, new TenantJoin(tenantId, plan.BranchId, plan.ExternalReference, true, BranchAssignmentReason.Initial), context, cancellationToken);
         return member;

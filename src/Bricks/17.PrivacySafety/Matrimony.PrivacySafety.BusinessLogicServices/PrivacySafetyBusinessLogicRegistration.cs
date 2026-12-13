@@ -1,6 +1,7 @@
 using Matrimony.PrivacySafety.BusinessLogicServices.Helpers;
 using Matrimony.PrivacySafety.BusinessLogicServices.Interfaces;
 using Matrimony.PrivacySafety.BusinessLogicServices.Services;
+using Matrimony.SharedKernel.Members;
 using Matrimony.SharedKernel.Safety;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -34,7 +35,10 @@ public static class PrivacySafetyBusinessLogicRegistration
             .AddScoped<IPrivacyPolicyDecider, PrivacyPolicyDecider>()
             .AddScoped<IActivityVisibilityReader, ActivityVisibilityReader>()
             .AddScoped<PrivacySafetyOutboxDispatcher>()
-            .AddScoped<RestrictionExpiryRunner>();
+            .AddScoped<RestrictionExpiryRunner>()
+            .AddScoped<RegistrationConsentImportRunner>()
+            .AddScoped<RegistrationConsentBackfill>()
+            .AddScoped<IMemberEventSubscriber, PrivacySafetyMemberEventSubscriber>();
 
     private static IServiceCollection AddPrivacySafetyHelpers(this IServiceCollection services) =>
         services
@@ -42,5 +46,6 @@ public static class PrivacySafetyBusinessLogicRegistration
             .AddScoped<ConsentTextPublisher>().AddScoped<PrivacyDecisionFactsReader>().AddScoped<WithheldSubjectsReader>().AddScoped<SafetyReportIntake>()
             .AddScoped<ModerationCaseRouter>().AddScoped<ModerationScope>().AddScoped<CaseReportFollower>().AddScoped<RestrictionEvents>()
             .AddScoped<RestrictionIssuer>().AddScoped<ModerationActionTaker>().AddScoped<RestrictionLoader>().AddScoped<AppealHandler>()
-            .AddScoped<DataSubjectRequestHandler>().AddScoped<PrivacyPreferenceChanger>().AddScoped<BlockedMemberNamer>();
+            .AddScoped<DataSubjectRequestHandler>().AddScoped<PrivacyPreferenceChanger>().AddScoped<BlockedMemberNamer>()
+            .AddScoped<RegistrationConsentImporter>();
 }
