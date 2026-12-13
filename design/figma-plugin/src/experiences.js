@@ -28,6 +28,7 @@ function registerExperienceThemes() {
       label: experience.label,
       navigation: experience.navigation,
       concept: experience.concept,
+      specimen: experience.specimen || 'Where families find their perfect match',
       overrides: experience.overrides,
     };
   });
@@ -81,7 +82,7 @@ async function buildVideoBackdrop(width, height, clipIndex, shade) {
   return video;
 }
 
-async function buildField(label, value) {
+async function buildSignInField(label, value) {
   const group = autoLayout(label, 'VERTICAL', { gap: T.spacing.xs });
   group.appendChild(await text(label, 'label', 'mutedText'));
   const box = autoLayout('Field', 'HORIZONTAL', { paddingX: T.spacing.md, paddingY: 12, radius: T.radius.sm });
@@ -115,7 +116,7 @@ async function buildSignInCard(width, opacity) {
   tabs.appendChild(active);
   tabs.appendChild(await text('Email and password', 'bodyStrong', 'mutedText'));
   card.appendChild(tabs);
-  append(card, await buildField('Mobile number', '+91 98480 12345'), 'FILL');
+  append(card, await buildSignInField('Mobile number', '+91 98480 12345'), 'FILL');
   append(card, await buildButton('Primary', 'Send code'), 'FILL');
   card.appendChild(await text('New here?  Create an account  ·  Visit a bureau', 'caption', 'mutedText'));
   return card;
@@ -388,6 +389,125 @@ async function buildClassicProfile() {
   return frame;
 }
 
+const MATCH_PEOPLE = [['Ishita, 28', 'Architect · Hyderabad', '92%'], ['Sravya, 27', 'Product manager · Hyderabad', '88%'], ['Nandini, 29', 'Doctor · Hyderabad', '85%'], ['Tanvi, 26', 'Chartered accountant · Chennai', '81%'], ['Meera, 27', 'Designer · Bengaluru', '79%'], ['Kavya, 28', 'Lawyer · Pune', '76%']];
+
+async function buildOverflowButton() {
+  const more = autoLayout('More (popup)', 'HORIZONTAL', { paddingX: T.spacing.md, paddingY: 10, radius: T.radius.pill, align: 'CENTER' });
+  await more.setStrokeStyleIdAsync(paintStyles.border.id);
+  more.strokeWeight = 1;
+  more.appendChild(await text('⋯  More', 'bodyStrong', 'primary'));
+  return more;
+}
+
+async function buildMatchCard(person, width, photoHeight, index) {
+  const card = autoLayout(person[0], 'VERTICAL', { gap: T.spacing.sm, radius: T.radius.lg });
+  card.resize(width, 10);
+  card.counterAxisSizingMode = 'FIXED';
+  card.clipsContent = true;
+  await fill(card, 'surface');
+  await shadow(card, 'card');
+  const photo = figma.createRectangle();
+  photo.resize(width, photoHeight);
+  photo.fills = videoPaints(index, 0.05);
+  card.appendChild(photo);
+  const body = autoLayout('Body', 'VERTICAL', { gap: T.spacing.xs, paddingX: T.spacing.md, paddingY: T.spacing.sm });
+  append(card, body, 'FILL');
+  body.appendChild(await text(person[0], 'headline', 'primaryDark'));
+  body.appendChild(await text(`${person[1]}  ·  ${person[2]} match`, 'body', 'mutedText'));
+  const actions = autoLayout('Card actions (max 2 + More)', 'HORIZONTAL', { gap: T.spacing.sm, align: 'CENTER' });
+  actions.appendChild(await buildButton('Primary', 'Send interest'));
+  actions.appendChild(await buildOverflowButton());
+  body.appendChild(actions);
+  return card;
+}
+
+async function buildFilterBar(width) {
+  const bar = autoLayout('Filters (dropdowns)', 'HORIZONTAL', { gap: T.spacing.sm, align: 'CENTER' });
+  for (const label of ['Age 25-30 ▾', 'City ▾', 'Community ▾', 'More filters ▾']) {
+    const chip = autoLayout(label, 'HORIZONTAL', { paddingX: T.spacing.md, paddingY: 10, radius: T.radius.pill });
+    await chip.setStrokeStyleIdAsync(paintStyles.border.id);
+    chip.strokeWeight = 1;
+    await fill(chip, 'surface');
+    chip.appendChild(await text(label, 'bodyStrong', 'text'));
+    bar.appendChild(chip);
+  }
+  return bar;
+}
+
+async function buildMatchGrid(name, columns, width, photoHeight) {
+  const grid = autoLayout(name, 'HORIZONTAL', { gap: T.spacing.lg });
+  grid.layoutWrap = 'WRAP';
+  grid.counterAxisSpacing = T.spacing.lg;
+  grid.resize(columns * width + (columns - 1) * T.spacing.lg, 10);
+  grid.primaryAxisSizingMode = 'FIXED';
+  for (let index = 0; index < columns * 2; index += 1) {
+    grid.appendChild(await buildMatchCard(MATCH_PEOPLE[index % MATCH_PEOPLE.length], width, photoHeight, index));
+  }
+  return grid;
+}
+
+async function buildRoyalMatches() {
+  const frame = plainFrame('Royal · Daily matches · Laptop', 1440, 1240);
+  await fill(frame, 'background');
+  const sidebar = await buildSidebar({ portal: 'Public Portal', navigation: PUBLIC_NAVIGATION }, { name: 'Matches', navActive: 'Matches' });
+  place(frame, sidebar, 0, 0);
+  sidebar.primaryAxisSizingMode = 'FIXED';
+  sidebar.counterAxisSizingMode = 'FIXED';
+  sidebar.resize(260, 1240);
+  place(frame, await text("TODAY'S MATCHES", 'overline', 'gold'), 300, 48);
+  place(frame, await text('Chosen for you this morning', 'displayLarge', 'primaryDark'), 300, 76);
+  place(frame, await buildFilterBar(1000), 300, 160);
+  place(frame, await buildMatchGrid('Match grid · 3 columns', 3, 340, 300), 300, 230);
+  return frame;
+}
+
+async function buildPremiumMatches() {
+  const frame = plainFrame('Premium · Daily matches · Laptop', 1440, 1300);
+  await fill(frame, 'background');
+  place(frame, await buildGlassTopBar(1440, false), 0, 0);
+  place(frame, await text('Chosen for you', 'displayLarge', 'primaryDark'), 96, 130);
+  place(frame, await buildFilterBar(1000), 96, 210);
+  const feature = await buildMatchCard(MATCH_PEOPLE[0], 600, 520, 0);
+  feature.name = 'Featured match (large photo-led card)';
+  place(frame, feature, 96, 290);
+  const side = autoLayout('Next matches', 'VERTICAL', { gap: T.spacing.lg });
+  for (let index = 1; index < 3; index += 1) {
+    side.appendChild(await buildMatchCard(MATCH_PEOPLE[index], 600, 200, index));
+  }
+  place(frame, side, 744, 290);
+  return frame;
+}
+
+async function buildClassicMatches() {
+  const frame = plainFrame('Classic · Daily matches · Laptop', 1440, 1240);
+  await fill(frame, 'background');
+  place(frame, await buildEditorialTabs(1440, 'Matches'), 0, 0);
+  const title = await wrappedText("Today's introductions", 'displayLarge', 'primaryDark', 860);
+  title.textAlignHorizontal = 'CENTER';
+  place(frame, title, 290, 180);
+  const list = autoLayout('Editorial list', 'VERTICAL', { gap: 0 });
+  list.resize(860, 10);
+  list.counterAxisSizingMode = 'FIXED';
+  for (let index = 0; index < 5; index += 1) {
+    const person = MATCH_PEOPLE[index];
+    const row = autoLayout(person[0], 'HORIZONTAL', { gap: T.spacing.lg, paddingY: T.spacing.lg, align: 'CENTER' });
+    append(list, row, 'FILL');
+    row.strokes = [solidPaint(T.color.border.value)];
+    row.strokeTopWeight = 0;
+    row.strokeLeftWeight = 0;
+    row.strokeRightWeight = 0;
+    row.strokeBottomWeight = 1;
+    row.appendChild(await buildPortrait(96, 96, true));
+    const copy = autoLayout('Copy', 'VERTICAL', { gap: T.spacing.xs });
+    copy.appendChild(await text(person[0], 'headline', 'primaryDark'));
+    copy.appendChild(await text(`${person[1]}  ·  ${person[2]} match`, 'body', 'mutedText'));
+    append(row, copy, 'FILL');
+    row.appendChild(await text('Read biodata  ›', 'bodyStrong', 'primary'));
+  }
+  place(frame, list, 290, 270);
+  return frame;
+}
+
 async function buildSidebarStates() {
   const row = autoLayout('Sidebar states', 'HORIZONTAL', { gap: T.spacing.xl, align: 'MIN' });
   const states = [['Open · 260', 260], ['Seals · 76', 76], ['Closed · 0 (menu button)', 0]];
@@ -436,9 +556,11 @@ async function buildExperienceRow(key) {
   const row = autoLayout('Screens', 'HORIZONTAL', { gap: 120, align: 'MIN' });
   const welcome = { royal: buildRoyalWelcome, premium: buildPremiumWelcome, classic: buildClassicWelcome }[key];
   const profile = { royal: buildRoyalProfile, premium: buildPremiumProfile, classic: buildClassicProfile }[key];
+  const matches = { royal: buildRoyalMatches, premium: buildPremiumMatches, classic: buildClassicMatches }[key];
   row.appendChild(await welcome());
   row.appendChild(await buildMobileWelcome(key));
   row.appendChild(await profile());
+  row.appendChild(await matches());
   block.appendChild(row);
   if (key === 'royal') {
     block.appendChild(await buildSidebarStates());
@@ -456,5 +578,5 @@ async function buildExperiences(page) {
   activateTheme('public');
   const section = await placeInSection(page, 'Experiences · Royal, Premium, Classic', 0, top, board);
   section.name = 'Experiences · Royal (sidebar) · Premium (top bar) · Classic (editorial)';
-  return Object.keys(TOKENS.experiences || {}).length * 3;
+  return Object.keys(TOKENS.experiences || {}).length * 4;
 }

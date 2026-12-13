@@ -37,6 +37,11 @@ function resolveTheme(key) {
 function buildPlugin() {
   const source = readFileSync(join(designFolder, 'figma-plugin', 'src', 'plugin.js'), 'utf8');
   const experiences = readFileSync(join(designFolder, 'figma-plugin', 'src', 'experiences.js'), 'utf8');
+  const declared = (code) => [...code.matchAll(/^(?:async )?function (\w+)|^(?:const|let) (\w+)/gm)].map((match) => match[1] || match[2]);
+  const clashes = declared(experiences).filter((name) => declared(source).includes(name));
+  if (clashes.length) {
+    throw new Error(`experiences.js redefines ${clashes.join(', ')} from plugin.js; rename them`);
+  }
   const bundle = [
     `const TOKENS = ${JSON.stringify(tokens)};`,
     `const SCREENS = ${JSON.stringify(screens)};`,
