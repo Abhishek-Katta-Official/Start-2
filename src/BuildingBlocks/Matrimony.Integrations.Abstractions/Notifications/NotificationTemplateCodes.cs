@@ -55,4 +55,6 @@ public static class NotificationTemplateCodes
     public const string ShortlistReminder = "shortlist.reminder";
 
     public const string TenantInvitation = "tenant.invitation";
+
+    public const string ChatMessageReceived = "chat.message_received";
 }

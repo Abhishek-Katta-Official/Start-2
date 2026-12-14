@@ -52,6 +52,8 @@ public static class BusinessRuleStatusCodes
         ["tenant.closed"] = StatusCodes.Status409Conflict,
         ["identity.tenant_suspended"] = StatusCodes.Status403Forbidden,
         ["chat.not_found"] = StatusCodes.Status404NotFound,
+        ["notification.not_found"] = StatusCodes.Status404NotFound,
+        ["notification.concurrent_change"] = StatusCodes.Status409Conflict,
         ["chat.forbidden"] = StatusCodes.Status403Forbidden,
         ["chat.not_sender"] = StatusCodes.Status403Forbidden,
         ["chat.conflict"] = StatusCodes.Status409Conflict,
