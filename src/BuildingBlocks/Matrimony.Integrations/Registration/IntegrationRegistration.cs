@@ -1,11 +1,13 @@
 using Matrimony.Integrations.Abstractions.Caching;
 using Matrimony.Integrations.Abstractions.Jobs;
+using Matrimony.Integrations.Abstractions.Messaging;
 using Matrimony.Integrations.Abstractions.Notifications;
 using Matrimony.Integrations.Abstractions.Payments;
 using Matrimony.Integrations.Abstractions.Storage;
 using Matrimony.Integrations.Abstractions.Verification;
 using Matrimony.Integrations.Caching;
 using Matrimony.Integrations.Jobs;
+using Matrimony.Integrations.Messaging;
 using Matrimony.Integrations.Notifications;
 using Matrimony.Integrations.Options;
 using Matrimony.Integrations.PaymentPlugin.Registration;
@@ -28,7 +30,16 @@ public static class IntegrationRegistration
         return services
             .AddPaymentSocket(options, configuration)
             .AddNotificationSockets(options)
-            .AddInfrastructureSockets(options);
+            .AddInfrastructureSockets(options)
+            .AddMessagingSocket(options);
+    }
+
+    private static IServiceCollection AddMessagingSocket(this IServiceCollection services, IntegrationOptions options)
+    {
+        ProviderSelection.Require("EventBus", options.EventBus, IntegrationProviders.InProcess);
+        services.TryAddSingleton<IntegrationEventHandlerDirectory>();
+        services.TryAddSingleton<IEventBus, InProcessEventBus>();
+        return services;
     }
 
     private static IServiceCollection AddPaymentSocket(this IServiceCollection services, IntegrationOptions options, IConfiguration configuration)

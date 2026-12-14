@@ -17,4 +17,6 @@ public sealed class IntegrationOptions
     public string Cache { get; set; } = IntegrationProviders.Memory;
 
     public string BackgroundJobs { get; set; } = IntegrationProviders.InProcess;
+
+    public string EventBus { get; set; } = IntegrationProviders.InProcess;
 }

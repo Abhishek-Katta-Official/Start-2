@@ -11,8 +11,25 @@ Every external system the platform talks to sits behind a **socket**: an interfa
 | ID verification | `IIdentityDocumentVerifier` | `ManualReviewDocumentVerifier` (always manual review) | DigiLocker, IDfy, Signzy | `IdentityVerification` = `ManualReview` |
 | Cache | `ICacheStore` | `MemoryCacheStore` | Redis | `Cache` = `Memory` |
 | Background jobs | `IBackgroundJobScheduler` | `InProcessBackgroundJobScheduler` | Hangfire | `BackgroundJobs` = `InProcess` |
+| Event bus | `IEventBus`, `IIntegrationEventHandler`, `IntegrationEvent` | `InProcessEventBus` (every handler in its own DI scope) | Azure Service Bus or RabbitMQ (owner request R-38) | `EventBus` = `InProcess` |
 
 Both hosts call `AddIntegrationSockets(configuration)`. Choosing a provider that is not installed stops the host at startup with a clear message.
+
+## Event bus (story BL-20-05)
+
+The bus carries integration events between bricks without the bricks referencing each other. The envelope `IntegrationEvent` has `EventId` (Guid v7), `EventType` (`<module>.<event>.v<n>`), `SchemaVersion`, `SourceModule`, `OccurredOn`, `TenantId`, `CorrelationId` and `PayloadJson` (at most 64 KB, ids and codes only; a larger payload is refused with `ArgumentException` before any handler runs).
+
+Publishing from a brick:
+
+1. Write the outbox row in the same save as the business change (unchanged).
+2. In the outbox dispatcher, after commit, build the envelope and call `IEventBus.PublishAsync`. Use the outbox message id as `EventId`, so a retry carries the same id. Never publish inside a business transaction.
+3. If `PublishAsync` throws (the in-process bus throws `IntegrationEventDeliveryException` naming the failed subscribers), record the error on the outbox row and retry it later. Delivery is at least once.
+
+Subscribing: implement `IIntegrationEventHandler` (`EventType`, a unique `SubscriberName`, `HandleAsync`) and register it in the brick's own registration class (`services.AddScoped<IIntegrationEventHandler, MyHandler>()`). Make the handler idempotent through an inbox keyed by `(SourceModule, EventId)`. `InProcessEventBus` resolves each matching handler in a new DI scope and runs them one after another; one failing handler does not stop the others, and failures are logged with the event type, event id and subscriber name only (never the payload). An event without subscribers is logged at Debug.
+
+`IntegrationEventSerializer` (System.Text.Json web defaults) builds an envelope from an `IntegrationEventHeader` and a payload record, reads the payload back, and checks the size.
+
+Adding a broker adapter (R-38): create `Matrimony.Integrations.AzureServiceBus` (or `.RabbitMq`) with an `IEventBus` that sends the envelope to a topic named after `EventType`, and a hosted receiver that maps each handler's `SubscriberName` to a durable subscription, so failures are retried per subscriber. Register it for a new provider name next to `InProcess` in `IntegrationRegistration.AddMessagingSocket`, set `Integrations:EventBus`, and keep the connection string in the secret store (`matrimony-bus-connection`).
 
 ## Notification safety (story NTF-15)
 
