@@ -12,7 +12,7 @@ export function GlowPopupFrame({ phase, messages, isReducedMotion, onRetry, styl
   const isBusy = phase === 'loading' || phase === 'slow' || phase === 'failed';
   return (
     <Animated.View style={[styles.frame, entrance]}>
-      {(phase === 'loading' || phase === 'slow') && <GlowHalo radius={styles.radius} isReducedMotion={isReducedMotion} />}
+      <GlowHalo radius={styles.radius} isReducedMotion={isReducedMotion} isBusy={phase === 'loading' || phase === 'slow'} />
       <View style={[styles.surface, layout.surface]}>
         {children}
         {isBusy && (
