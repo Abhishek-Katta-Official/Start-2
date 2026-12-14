@@ -328,6 +328,9 @@
           "/hubs/chat with JWT",
           "Conversation groups",
           "Azure SignalR Service for scale"
+        ],
+        "progress": [
+          "Cycle 2: delivered by BL-20-08 (hub /hubs/realtime instead of /hubs/chat) and CHAT-07 (jira/plan/backlog/15-chat.json)."
         ]
       },
       {
@@ -450,6 +453,9 @@
         "tasks": [
           "NotificationPreference entity",
           "Settings screen"
+        ],
+        "progress": [
+          "Cycle 2: delivered by NTF-03 and NTF-10 (jira/plan/backlog/14-notification.json)."
         ]
       },
       {
@@ -470,6 +476,9 @@
         "tasks": [
           "Notification list and mark-read endpoints",
           "Bell in NavigationShell"
+        ],
+        "progress": [
+          "Cycle 2: delivered by NTF-07 (jira/plan/backlog/14-notification.json)."
         ]
       }
     ]

@@ -48,3 +48,16 @@ Last reviewed: 2026-12-06. Overall coverage: about 55 % (conversations, eligibil
 | Abuse controls | Missing | Send rate limits, link and contact-detail filters, load tests. | CHAT-15 |
 | Data Entry Portal | Missing | Matchmaker view for assisted members (the API already accepts `memberUserId`). | CHAT-14 |
 | REQUIREMENTS.md | Outdated | Regenerate from `jira/plan/brickRequirements.json` with the spec's status model. | — |
+
+## Cycle 2
+
+Planned 2026-12-14 in [cycle-2.md](../process/cycles/cycle-2.md); stories in `jira/plan/backlog/15-chat.json`.
+
+| Gap | Story | Cycle 2 scope | Status |
+|-----|-------|---------------|--------|
+| Real-time (CHAT-07; CHAT-014) | CHAT-07 | Pushes through the platform realtime socket (`IRealtimePublisher`, `/hubs/realtime`) from the outbox after commit; id-only hints; fetch after the last sequence on reconnect; polling only while realtime is offline. Typing and presence stay open. | Planned |
+| Notifications (CHAT-11; CHAT-015) | CHAT-11 | `chat.message_received` through the Notification brick, grouped per conversation, skipped when muted, generic text | Planned |
+| Delivered state (market CY2-6) | CHAT-16 | `LastDeliveredSequence`, `POST /conversations/{id}/delivered`, Sent and Delivered on the sender's messages; read receipts stay private | Planned |
+| Suspended or closed members still reach Chat (missing-parts P0-5) | CHAT-17 | Both members Active through `IMemberStatusReader` on open and send | Planned |
+
+Decision 7 above (polling) becomes the fallback only once CHAT-07 is verified. Still open after cycle 2: attachments, retention, tenant and branch scope, moderation transcript view, abuse controls, Data Entry Portal view, typing and presence, realtime for delegates, read receipts as a member setting (CY2-13).

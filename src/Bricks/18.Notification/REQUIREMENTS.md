@@ -50,6 +50,9 @@ One provider abstraction for email, SMS, push, in-app and WhatsApp, driven by do
 | FR-18-03 | Member notification preferences per event and channel. |
 | FR-18-04 | Background delivery with retries (Hangfire) and delivery attempts. |
 | FR-18-05 | In-app notification centre with read/unread. |
+| FR-18-06 | Cycle 2 (NTF-01, NTF-17): every producer publishes a NotificationRequest through INotificationRequestPublisher (SharedKernel), carried on the event bus socket; an inbox de-duplicates on (SourceModule, SourceEventId, RecipientUserId, TypeCode). |
+| FR-18-07 | Cycle 2 (NTF-07): GET /api/notifications/mine, /mine/unread-count, /{id}, POST /{id}/read, /read-all, /{id}/dismiss (recipient only); bell with a live unread count through the realtime socket and a polling fallback. |
+| FR-18-08 | Cycle 2 (NTF-03, NTF-10): preferences per category (Transactional, Security, Service, Marketing) and channel; quiet hours in the member's time zone (defer, never drop). |
 
 ## 7. Business rules
 
@@ -57,25 +60,31 @@ One provider abstraction for email, SMS, push, in-app and WhatsApp, driven by do
 |----|----|
 | BR-18-01 | Respect opt-outs and quiet hours. |
 | BR-18-02 | Transactional messages (OTP, payment) bypass marketing opt-outs. |
+| BR-18-03 | Security is always on; Transactional is always on in-app (NTF-03). |
+| BR-18-04 | Marketing on Email, SMS or WhatsApp needs the preference and an active MARKETING_<CHANNEL> consent through IConsentReader, checked right before send (NTF-03). |
+| BR-18-05 | One-time codes and tokens (OTP, contact verification, password reset, tenant invitation) never enter the brick; they stay on the secret-delivery socket path (NTF-01, NTF-17). |
+| BR-18-06 | Transient failures retry with full-jitter exponential backoff (30 s base, 1 h cap, 6 attempts); permanent failures stop at once (NTF-08). |
 
 ## 8. Domain model
 
-**Aggregate root:** Notification
+**Aggregate root:** UserNotification
 
 | Entity | Table |
 |----|----|
-| Template | notification.templates |
-| Notification | notification.notifications |
-| NotificationPreference | notification.notification_preferences |
-| DeliveryAttempt | notification.delivery_attempts |
-| NotificationEvent | notification.notification_events |
+| UserNotification | notification.UserNotifications |
+| NotificationDelivery | notification.NotificationDeliveries |
+| NotificationInboxEntry | notification.NotificationInboxEntries |
+| NotificationTemplate | notification.NotificationTemplates |
+| NotificationPreference | notification.NotificationPreferences |
+| NotificationRecipientSetting | notification.NotificationRecipientSettings |
+| NotificationOutboxMessage | notification.NotificationOutboxMessages |
 
 ## 9. Domain events
 
 | Direction | Events |
 |----|----|
-| Publishes | None |
-| Consumes | UserRegistered, InterestSent, InterestAccepted, MessageSent, MatchRecommendationCreated, PaymentSucceeded, SubscriptionExpired, VerificationApproved, VerificationRejected, MeetingScheduled |
+| Publishes | NotificationCreated, NotificationsRead, NotificationDeliveryFailed, NotificationPreferencesChanged |
+| Consumes | notification.requested.v1 (event bus, from every producer), UserRegistered, InterestSent, InterestAccepted, MessageSent, MatchRecommendationCreated, PaymentSucceeded, SubscriptionExpired, VerificationApproved, VerificationRejected, MeetingScheduled |
 
 ## 10. Non-functional requirements
 

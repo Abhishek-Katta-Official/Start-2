@@ -1,0 +1,1377 @@
+[
+  {
+    "epic": "EPIC-15",
+    "stories": [
+      {
+        "id": "NTF-15",
+        "cycle": "CY2-9",
+        "agent": "integration-architect",
+        "title": "Safe notification socket: masked logging and failure classification",
+        "area": "backend",
+        "priority": "P0",
+        "points": 2,
+        "status": "To Do",
+        "story": "As the platform owner, I want the notification socket to never write codes or payload values to the log and to say whether a failed send may be retried, so that sign-in codes stay secret and the Notification brick can stop retrying hopeless sends.",
+        "acceptance": [
+          [
+            "the Log adapter sends an OTP or a reset code",
+            "the application log is read",
+            "it contains the template code, the channel and a masked recipient (for example ******3210 or a***@d***.com) and no value from Values"
+          ],
+          [
+            "a channel adapter cannot reach its provider (timeout, 429 or 5xx)",
+            "it returns a receipt",
+            "IsAccepted is false and FailureKind is Transient"
+          ],
+          [
+            "a channel adapter is given an invalid recipient or the provider rejects the message",
+            "it returns a receipt",
+            "IsAccepted is false and FailureKind is Permanent with a FailureCode such as invalid_recipient"
+          ],
+          [
+            "an existing caller builds NotificationReceipt with three arguments",
+            "the solution builds",
+            "it compiles unchanged (the new members have defaults)"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "integrations.notification_log_masked",
+            "text": "LoggingNotificationChannel logs channel, template code, masked recipient and a value count only; never the Values dictionary (closes NTF-014 and gaps contradiction 1)."
+          },
+          {
+            "code": "integrations.notification_failure_kind",
+            "text": "Every adapter classifies a failed send as Transient (may retry) or Permanent (never retry). Unknown exceptions are Transient; validation and provider rejections are Permanent."
+          },
+          {
+            "code": "integrations.socket_additive",
+            "text": "Socket changes are additive: NotificationReceipt gains FailureKind (default None) and FailureCode (default null)."
+          }
+        ],
+        "permissions": [
+          "None (socket layer)."
+        ],
+        "privacy": [
+          "Recipient masking keeps the last 4 digits of a phone and the first letter of each email part; user ids are logged as they are (not personal data on their own)."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "None (receipts, not exceptions)."
+        ],
+        "contracts": [
+          {
+            "name": "NotificationFailureKind",
+            "file": "src/BuildingBlocks/Matrimony.Integrations.Abstractions/Notifications/NotificationFailureKind.cs",
+            "implementedBy": "socket enum: None, Transient, Permanent",
+            "usedBy": "every INotificationChannel adapter, 18 Notification delivery worker",
+            "change": "new (wave 0)"
+          },
+          {
+            "name": "NotificationReceipt",
+            "file": "src/BuildingBlocks/Matrimony.Integrations.Abstractions/Notifications/NotificationReceipt.cs",
+            "implementedBy": "socket record",
+            "usedBy": "18 Notification",
+            "change": "add NotificationFailureKind FailureKind = None, string? FailureCode = null (wave 0)"
+          }
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "RecipientMask helper and masked LoggingNotificationChannel",
+            "status": "To Do"
+          },
+          {
+            "title": "Failure classification in the logging and payment-free adapters (ProviderFailureClassifier)",
+            "status": "To Do"
+          },
+          {
+            "title": "Unit tests for masking and classification",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/gaps/notification-brick.md, contradiction 1 and P0 row 1; docs/market/gaps.md CY2-9"
+        ],
+        "layers": {
+          "ux": [
+            "No change (no screen)."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "Matrimony.Integrations/Notifications: RecipientMask (Helpers), LoggingNotificationChannel logs only safe fields; ProviderFailureClassifier maps exceptions and status codes to NotificationFailureKind.",
+            "Matrimony.Integrations.Abstractions/Notifications: NotificationFailureKind and the two additive NotificationReceipt members (added in wave 0)."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change to the API, MCP or portal images; no new environment variable or port."
+          ],
+          "deployment": [
+            "No flag, no migration. Rollback: redeploy the previous build (the receipt change is additive)."
+          ],
+          "publish": [
+            "Release note: \"Security: notification codes are no longer written to application logs.\" Server only; no web or store release."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "RecipientMask masks phones, emails and leaves Guids unchanged.",
+            "LoggingNotificationChannel never writes a value from Values (captured logger).",
+            "ProviderFailureClassifier: TimeoutException, HttpRequestException 503 and 429 are Transient; 400 and invalid recipient are Permanent."
+          ],
+          "api": [
+            "POST /api/identity/otp/request in Development, then search the captured log: no 6-digit code."
+          ],
+          "e2e": [
+            "None (no screen)."
+          ]
+        }
+      },
+      {
+        "id": "NTF-01",
+        "cycle": "CY2-1",
+        "agent": "notification-brick",
+        "title": "Notification records, event inbox and idempotent intake",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "story": "As a member, I want every platform event that concerns me to become exactly one stored notification, so that nothing is lost and nothing arrives twice when a source retries.",
+        "acceptance": [
+          [
+            "a producer publishes a NotificationRequest for interest.received through INotificationRequestPublisher",
+            "the event bus delivers it to the Notification brick",
+            "one UserNotification (NTF- number, Pending) and one NotificationDelivery per resolved channel are stored, and the inbox entry is Processed"
+          ],
+          [
+            "the same request (same SourceModule, SourceEventId, RecipientUserId and TypeCode) arrives again",
+            "intake runs",
+            "no second notification is created and the inbox entry records the duplicate (NTF-001, NTF-013)"
+          ],
+          [
+            "a request names an unknown type code or a deep link outside the allowlist",
+            "intake runs",
+            "the inbox entry is Rejected with notification.unknown_type or notification.invalid_deep_link and nothing is sent"
+          ],
+          [
+            "intake fails for a transient reason (database unavailable)",
+            "the producer's outbox retries",
+            "the request is processed once when the database is back (NTF-012)"
+          ],
+          [
+            "anyone calls the scaffold routes GET /api/notifications or POST /api/notifications",
+            "the request is routed",
+            "the routes no longer exist (404); GET /api/notifications/statistics stays staff-only"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "notification.inbox_unique",
+            "text": "NotificationInboxEntry is unique on (SourceModule, SourceEventId, RecipientUserId, TypeCode); a duplicate is acknowledged, never processed again."
+          },
+          {
+            "code": "notification.type_catalogue",
+            "text": "NotificationTypeCatalogue (Domain/Rules) is the only place that maps a type code to category (Transactional, Security, Service, Marketing), priority, default channels, allowed variables, allowed deep-link pattern and group policy. Producers never choose channels or category."
+          },
+          {
+            "code": "notification.no_secrets",
+            "text": "The brick never stores or queues one-time secrets. Types carrying a code or token (identity.otp, identity.contact_verification, identity.password_reset, tenant.invitation) are not in the catalogue and stay on the direct secret-delivery path (IOtpDelivery / INotificationDispatcher)."
+          },
+          {
+            "code": "notification.minimal_payload",
+            "text": "A request carries ids, codes and short display values allowed by the type; the stored PayloadJson is limited to 4 KB and never holds private notes, sensitive profile fields, documents or payment data."
+          },
+          {
+            "code": "notification.deep_link_allowlist",
+            "text": "DeepLink must match the type's route pattern (for example /interests, /chat/{id}, /photo-requests, /search, /shortlists/{id}, /profile); the target screen re-authorizes through its own API (NTF-017)."
+          },
+          {
+            "code": "notification.status_flow",
+            "text": "UserNotification: Pending -> Processing -> Sent | PartiallySent | Failed | Suppressed | Cancelled; NotificationDelivery: Queued -> Submitted -> Delivered | Failed | Suppressed. In-app deliveries are Delivered when stored."
+          },
+          {
+            "code": "notification.persist_before_send",
+            "text": "Notification, deliveries, inbox entry and outbox message are written in one save; channels are called only by the delivery worker after commit."
+          }
+        ],
+        "permissions": [
+          "No HTTP route in this story; intake runs as a bus handler under SystemUserContext.",
+          "GET /api/notifications/statistics: AuthorizationPolicies.Staff (unchanged)."
+        ],
+        "privacy": [
+          "Notifications are platform-scoped records keyed by RecipientUserId; TenantId is copied from the request for staff reporting only.",
+          "MemberDeletionRequested (Member event) is not consumed this cycle; recorded as a later gap."
+        ],
+        "events": [
+          "Consumes integration event notification.requested.v1 (bus).",
+          "Publishes through NotificationOutboxMessages: NotificationCreated (notification id, recipient id, type code, category)."
+        ],
+        "errors": [
+          "Inbox outcomes (not HTTP): notification.unknown_type, notification.invalid_deep_link, notification.payload_too_large, notification.duplicate."
+        ],
+        "contracts": [
+          {
+            "name": "NotificationRequest",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Notifications/NotificationRequest.cs",
+            "implementedBy": "SharedKernel record: string SourceModule, Guid SourceEventId, Guid RecipientUserId, string TypeCode, IReadOnlyDictionary<string, string> Variables, string? DeepLink, string? GroupKey, Guid? TenantId, Guid? ActorUserId, DateTimeOffset OccurredOn",
+            "usedBy": "every producer, 18 Notification",
+            "change": "new (wave 0)"
+          },
+          {
+            "name": "INotificationRequestPublisher",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Notifications/INotificationRequestPublisher.cs",
+            "implementedBy": "18 Notification (BusNotificationRequestPublisher: serializes to IntegrationEvent notification.requested.v1 and calls IEventBus.PublishAsync)",
+            "usedBy": "01 Identity, 02 Member, 03 Profile, 05 Search, 07 Interest, 08 Shortlist, 09 Chat, System 01 Onboarding",
+            "change": "new (wave 0): Task PublishAsync(NotificationRequest request, CancellationToken cancellationToken)"
+          },
+          {
+            "name": "IEventBus, IIntegrationEventHandler, IntegrationEvent",
+            "file": "src/BuildingBlocks/Matrimony.Integrations.Abstractions/Messaging/",
+            "implementedBy": "Matrimony.Integrations InProcessEventBus (BL-20-05)",
+            "usedBy": "18 Notification (publisher and NotificationRequestedHandler)",
+            "change": "new (wave 0)"
+          }
+        ],
+        "migrations": [
+          "Notification AddNotificationCore: drop the empty placeholder notification.NotificationMessages; create UserNotifications (Id, NotificationNumber unique, RecipientUserId, TenantId, TypeCode, Category, Priority, SourceModule, SourceEventId, TemplateCode, TemplateVersion, PayloadJson nvarchar(4000), DeepLink, Status, ScheduledOn, CompletedOn, ReadOn, DismissedOn, audit), NotificationDeliveries (NotificationId FK, Channel, Provider, ProviderMessageReference, Status, AttemptCount, LastAttemptOn, DeliveredOn, FailureCode), NotificationInboxEntries (unique SourceModule+SourceEventId+RecipientUserId+TypeCode, ProcessingStatus, Outcome, ReceivedOn), NotificationOutboxMessages; sequence notification.NotificationNumbers; index (RecipientUserId, ReadOn, CreatedOn desc)."
+        ],
+        "tasks": [
+          {
+            "title": "Entities UserNotification, NotificationDelivery, NotificationInboxEntry, NotificationOutboxMessage with configurations and AddNotificationCore",
+            "status": "To Do"
+          },
+          {
+            "title": "NotificationTypeCatalogue (Domain/Rules) for every non-secret code in NotificationTemplateCodes plus chat.message_received and the photo-request codes",
+            "status": "To Do"
+          },
+          {
+            "title": "BusNotificationRequestPublisher (INotificationRequestPublisher) and NotificationRequestedHandler (IIntegrationEventHandler) with NotificationIntake helper",
+            "status": "To Do"
+          },
+          {
+            "title": "Remove the scaffold list/create routes and MCP create tool; keep staff statistics",
+            "status": "To Do"
+          },
+          {
+            "title": "tests/Matrimony.Notification.Tests project with intake and catalogue tests",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/18-notification.md 18.2 and 18.3 steps 1-8; docs/gaps/notification-brick.md P0 rows 2-4; docs/market/gaps.md CY2-1"
+        ],
+        "layers": {
+          "ux": [
+            "No change (no screen in this story; NTF-07 shows the records)."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "Domain: UserNotification (named so the entity is not the brick name), NotificationDelivery, NotificationInboxEntry, NotificationOutboxMessage; enums NotificationCategory, NotificationPriority, UserNotificationStatus, NotificationDeliveryStatus, InboxProcessingStatus; rules NotificationTypeCatalogue, NotificationDeepLinkRules, NotificationLifecycle.",
+            "BusinessLogicServices: NotificationIntake (dedupe, validate, resolve channels, create records), BusNotificationRequestPublisher, NotificationRequestedHandler, NotificationOutboxDispatcher (publishes NotificationCreated to the bus after commit; NTF-07 adds the realtime push).",
+            "Registration: NotificationBusinessLogicRegistration registers INotificationRequestPublisher and the handler; nothing in the host changes.",
+            "Controller: NotificationController keeps GET /api/notifications/statistics (Staff); the scaffold list, find and create routes and the notification_create MCP tool are removed."
+          ],
+          "database": [
+            "Migration AddNotificationCore (see migrations). PayloadJson capped at 4000 characters; enums as strings; unique index on the inbox identity; filtered index on UserNotifications (RecipientUserId, CreatedOn) where DismissedOn is null.",
+            "Backfill: none (the placeholder table is empty in every environment; the migration checks and fails if it has rows)."
+          ],
+          "docker": [
+            "No change to the images; no new environment variable or port."
+          ],
+          "deployment": [
+            "Config: Notification:Channels:Enabled (default [InApp, Email, Sms]); Notification:PayloadMaxLength 4000.",
+            "Migration order: Notification AddNotificationCore before any producer moves (NTF-17, CHAT-11, INT-44).",
+            "Rollback: the producers that moved roll back first; the table drop of NotificationMessages is irreversible but the table was empty."
+          ],
+          "publish": [
+            "No member-visible change on its own; released together with NTF-07. Server only."
+          ],
+          "traffic": [
+            "No new public route; two scaffold routes removed."
+          ],
+          "resources": [
+            "Intake runs inside the producer's outbox job (in-process bus); one insert batch per request. No new CronJob; NotificationOutboxDispatcher is an IBackgroundJobScheduler job (enqueued on commit, 1-minute sweep)."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "NotificationIntake creates one notification and one delivery per default channel.",
+            "Duplicate identity is acknowledged without a second notification.",
+            "Unknown type, bad deep link and oversized payload are rejected with their codes.",
+            "NotificationTypeCatalogue has no secret-bearing code and every code has a category and a pattern."
+          ],
+          "api": [
+            "Send an interest twice through the outbox retry path (force a subscriber failure), then GET /api/notifications/mine as the receiver: one item.",
+            "GET /api/notifications as a member: 404."
+          ],
+          "e2e": [
+            "Covered by NTF-07 (the bell shows exactly one new interest)."
+          ]
+        }
+      },
+      {
+        "id": "NTF-02",
+        "cycle": "CY2-10",
+        "agent": "notification-brick",
+        "title": "Minimal published templates with allowlisted variables and safe rendering",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a member, I want every notification to read as a clear sentence in plain English, and as the platform owner I want only approved, versioned wording with known variables, so that no event can inject content or leak data.",
+        "acceptance": [
+          [
+            "a published template exists for interest.received, InApp, en-IN",
+            "intake renders it",
+            "the notification stores the rendered title and body, TemplateCode and TemplateVersion"
+          ],
+          [
+            "only a Draft template exists for a type and channel",
+            "intake runs",
+            "the delivery is Failed with notification.template_not_published and the in-app item uses the catalogue fallback text (NTF-002)"
+          ],
+          [
+            "a request carries a variable the template schema does not allow",
+            "rendering runs",
+            "rendering is refused with notification.unknown_variable and the inbox entry is Rejected (NTF-003)"
+          ],
+          [
+            "a variable value contains <script> or HTML",
+            "an Email template renders it",
+            "the value is HTML-encoded and the body passes the sanitizer (NTF-004)"
+          ],
+          [
+            "a published template is changed",
+            "an edit is attempted",
+            "it is refused; a new version must be created (published versions are immutable)"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "notification.template_published_only",
+            "text": "Only the Published version of (TemplateCode, Channel, Locale) is used; one Published version at a time; Retired and Draft are never used."
+          },
+          {
+            "code": "notification.template_immutable",
+            "text": "A Published template never changes; changes create a new Draft version."
+          },
+          {
+            "code": "notification.variables_allowlisted",
+            "text": "AllowedVariables lists every {{name}} a template may use; the renderer accepts only {{name}} placeholders (no expressions, loops or code) and refuses unknown variables in the request or the template."
+          },
+          {
+            "code": "notification.safe_render",
+            "text": "Values are encoded for the channel: HTML-encoded for Email, plain text for InApp, Push and Sms; Sms and Push bodies are cut at 160 and 120 characters."
+          },
+          {
+            "code": "notification.locale_fallback",
+            "text": "Locale falls back from the recipient locale to en-IN; only en-IN templates are seeded this cycle."
+          },
+          {
+            "code": "notification.lock_screen_safe",
+            "text": "Push and Sms templates never contain names, message text or profile details; they say what happened in general terms (\"You have a new interest\")."
+          }
+        ],
+        "permissions": [
+          "No HTTP route this cycle (admin template API and Metadata Portal editor are later, NTF-11/NTF-12)."
+        ],
+        "privacy": [
+          "Templates may use first names on InApp only, and only when the type allows the variable displayName."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "Internal outcomes: notification.template_not_published, notification.unknown_variable."
+        ],
+        "contracts": [],
+        "migrations": [
+          "Notification AddNotificationTemplates: NotificationTemplates (TemplateCode, Channel, Locale, Version, Status, SubjectTemplate, BodyTemplate, AllowedVariablesJson, EffectiveFrom, TenantId null); unique (TemplateCode, Channel, Locale, Version); filtered unique (TemplateCode, Channel, Locale) where Status = Published; seed en-IN InApp, Email, Sms and Push templates for every catalogue type (wording per owner request R-44)."
+        ],
+        "tasks": [
+          {
+            "title": "NotificationTemplate entity, lifecycle rule and AddNotificationTemplates with seed",
+            "status": "To Do"
+          },
+          {
+            "title": "TemplateRenderer (Domain/Rules) with placeholder parser, allowlist check and channel encoders",
+            "status": "To Do"
+          },
+          {
+            "title": "Intake uses the renderer; fallback text from the catalogue for in-app",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/18-notification.md 18.4; docs/gaps/notification-brick.md P1 templates; docs/market/gaps.md CY2-10 (minimal)"
+        ],
+        "layers": {
+          "ux": [
+            "Copy (UX-12): titles of at most 6 words, bodies of at most 2 short sentences, one action word in the deep-link label (\"View\", \"Reply\", \"Open chat\").",
+            "Privacy (UX-11): no names or details on Push and Sms (lock screen)."
+          ],
+          "ui": [
+            "No change (rendered text is shown by NTF-07 components)."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "Domain: NotificationTemplate, NotificationTemplateStatus, rules TemplateLifecycle and TemplateRenderer (Helpers: PlaceholderParser, ChannelEncoder, HtmlBodySanitizer).",
+            "Repositories: INotificationTemplateRepository.FindPublishedAsync(code, channel, locale)."
+          ],
+          "database": [
+            "Migration AddNotificationTemplates with seeded rows (see migrations)."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Config: Notification:DefaultLocale en-IN. Seeded wording can be replaced later through new versions without a deploy (admin API later)."
+          ],
+          "publish": [
+            "Release note together with NTF-07: \"Notifications now read as clear sentences.\""
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "Templates are cached per process for 5 minutes (ICacheStore); negligible load."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "Renderer fills known variables and refuses unknown ones in request or template.",
+            "Renderer HTML-encodes values for Email and truncates Sms and Push.",
+            "Only the Published version is selected; Draft and Retired are ignored.",
+            "Seed: every catalogue type has an en-IN InApp template and Push/Sms templates contain no {{displayName}}."
+          ],
+          "api": [
+            "Trigger profile.published for a member, then GET /api/notifications/mine: title \"Your profile is live\" with TemplateVersion 1."
+          ],
+          "e2e": [
+            "Covered by NTF-07."
+          ]
+        }
+      },
+      {
+        "id": "NTF-08",
+        "cycle": "CY2-9",
+        "agent": "notification-brick",
+        "title": "Delivery worker with bounded retry, backoff and jitter",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a member, I want an alert that failed because a provider was briefly down to arrive a little later, and as the platform owner I want hopeless sends to stop at once, so that alerts are reliable without hammering providers.",
+        "acceptance": [
+          [
+            "a Queued delivery is due",
+            "the worker runs",
+            "it leases the delivery, calls the channel through INotificationDispatcher and marks it Submitted when the receipt is accepted"
+          ],
+          [
+            "the receipt is Transient on attempt 2",
+            "the worker records it",
+            "NextAttemptOn = now + random(0, min(30 s x 2^attempt, 1 h)) and the delivery stays Queued (NTF-009)"
+          ],
+          [
+            "the receipt is Permanent",
+            "the worker records it",
+            "the delivery is Failed with the FailureCode and is never retried (NTF-008)"
+          ],
+          [
+            "a delivery reaches 6 attempts without success",
+            "the worker records the last failure",
+            "the delivery is Failed (dead-letter) and NotificationDeliveryFailed is written to the outbox (NTF-020)"
+          ],
+          [
+            "two API pods run the worker at the same time",
+            "both pick due deliveries",
+            "each delivery is attempted once per lease (row version and LeaseExpiresOn)"
+          ],
+          [
+            "a notification is older than the retention period (90 days)",
+            "the daily clean-up runs",
+            "it and its deliveries are deleted"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "notification.retry_backoff",
+            "text": "Delay = random(0, min(BaseDelay x 2^(attempt-1), MaxDelay)) (full jitter); defaults BaseDelay 30 s, MaxDelay 1 h, MaxAttempts 6."
+          },
+          {
+            "code": "notification.permanent_stops",
+            "text": "A Permanent failure ends the delivery immediately; only Transient failures are retried."
+          },
+          {
+            "code": "notification.delivery_lease",
+            "text": "The worker claims a batch with LeaseExpiresOn = now + 2 min under optimistic concurrency; an expired lease may be claimed again (at-least-once)."
+          },
+          {
+            "code": "notification.aggregate_status",
+            "text": "The notification becomes Sent when every non-suppressed delivery is Submitted or Delivered, PartiallySent when some failed, Failed when all failed."
+          },
+          {
+            "code": "notification.retention",
+            "text": "Notifications and deliveries are deleted 90 days after creation (owner request R-45); inbox entries are kept 30 days for de-duplication."
+          },
+          {
+            "code": "notification.accepted_is_not_read",
+            "text": "Submitted means the provider accepted; Delivered is set only for InApp (stored) until provider receipts arrive (later)."
+          }
+        ],
+        "permissions": [
+          "No HTTP route (the failed queue and retry admin API are later, NTF-12/NTF-13)."
+        ],
+        "privacy": [
+          "The worker logs notification number, channel, attempt and failure code only."
+        ],
+        "events": [
+          "NotificationDeliveryFailed (notification id, channel, failure code) to the outbox."
+        ],
+        "errors": [
+          "Delivery failure codes stored on the record: provider_unavailable, rate_limited, invalid_recipient, rejected, max_attempts."
+        ],
+        "contracts": [
+          {
+            "name": "NotificationReceipt / NotificationFailureKind",
+            "file": "src/BuildingBlocks/Matrimony.Integrations.Abstractions/Notifications/",
+            "implementedBy": "NTF-15",
+            "usedBy": "NotificationDeliveryWorker",
+            "change": "reads FailureKind and FailureCode"
+          }
+        ],
+        "migrations": [
+          "Notification AddNotificationDeliveryRetry: NotificationDeliveries gains NextAttemptOn, LeaseExpiresOn, FailureKind, RowVersion; index (Status, NextAttemptOn)."
+        ],
+        "tasks": [
+          {
+            "title": "RetrySchedule rule (Domain/Rules) with injectable random source",
+            "status": "To Do"
+          },
+          {
+            "title": "NotificationDeliveryWorker job (enqueued after intake, 1-minute recurring sweep) and lease claim in the repository",
+            "status": "To Do"
+          },
+          {
+            "title": "NotificationRetentionJob (daily 03:00 UTC)",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/18-notification.md 18.3 steps 9-14; docs/gaps/notification-brick.md P0 delivery worker; docs/market/gaps.md CY2-9"
+        ],
+        "layers": {
+          "ux": [
+            "No change (no screen; members see items in NTF-07 regardless of external channel failures)."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "BusinessLogicServices: NotificationDeliveryWorker, DeliveryAttemptRecorder (Helpers), NotificationRetentionJob, NotificationSchedule (IHostedService registering the jobs on IBackgroundJobScheduler).",
+            "Domain: RetrySchedule, NotificationDelivery.RecordAttempt(receipt, now, schedule)."
+          ],
+          "database": [
+            "Migration AddNotificationDeliveryRetry (see migrations)."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Config: Notification:Retry:BaseDelaySeconds 30, MaxDelaySeconds 3600, MaxAttempts 6; Notification:Retention:Days 90.",
+            "Rollback: redeploy; queued deliveries are kept and resumed."
+          ],
+          "publish": [
+            "Server only. Release note: \"Alerts are retried automatically when a provider is briefly unavailable.\""
+          ],
+          "traffic": [
+            "No change. Outbound provider traffic is bounded by the backoff."
+          ],
+          "resources": [
+            "Two recurring jobs on IBackgroundJobScheduler (sweep every minute, retention daily); idempotent and lease-protected, so no Kubernetes CronJob and safe on 2-6 API pods. When jobs move to Hangfire workers (BL-20-02), give that deployment its own requests and limits."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "RetrySchedule stays within bounds for attempts 1-6 and stops at MaxAttempts.",
+            "Permanent receipt fails the delivery at once; Transient re-queues it.",
+            "Aggregate status: Sent, PartiallySent and Failed combinations.",
+            "Lease: a leased delivery is not claimed again before expiry."
+          ],
+          "api": [
+            "With a test channel that fails twice transiently, the delivery ends Submitted after 3 attempts (fake time)."
+          ],
+          "e2e": [
+            "None (no screen)."
+          ]
+        }
+      },
+      {
+        "id": "NTF-03",
+        "cycle": "CY2-4, CY2-8",
+        "agent": "notification-brick",
+        "title": "Member notification preferences per category and channel, with consent",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "portal": "public",
+        "story": "As a member, I want to choose which kinds of alerts reach me on which channel, while security alerts always reach me and marketing never does without my consent, so that I'm informed without being pestered.",
+        "acceptance": [
+          [
+            "a member with no saved preferences",
+            "GET /api/notifications/preferences",
+            "the defaults are returned: Security on for InApp and Email or Sms (locked), Transactional InApp on (locked), Service InApp and Push on, Marketing off everywhere"
+          ],
+          [
+            "the member turns Email off for Service",
+            "a profile.published notification is created",
+            "no Email delivery is created and the in-app item still appears (NTF-005)"
+          ],
+          [
+            "the member tries to turn off Security on Email",
+            "PUT /api/notifications/preferences",
+            "400 notification.preference_locked is returned and nothing changes"
+          ],
+          [
+            "Marketing Email is on in preferences but MARKETING_EMAIL consent is not active",
+            "a marketing notification is about to be sent",
+            "the Email delivery is Suppressed with consent_missing, checked right before send (NTF-006, NTF-018)"
+          ],
+          [
+            "two tabs save preferences with the same expectedVersion",
+            "the second save arrives",
+            "409 notification.concurrent_change is returned"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "notification.security_always_on",
+            "text": "Security is always on for InApp and for the external channel the type names; Transactional is always on for InApp. Members cannot turn these off (BR-18-02)."
+          },
+          {
+            "code": "notification.preference_defaults",
+            "text": "Defaults: Service InApp and Push on, Email off, Sms off; Marketing off on every channel; WhatsApp off for every category until owner request R-42 decides."
+          },
+          {
+            "code": "notification.enabled_channels_only",
+            "text": "Only channels in Notification:Channels:Enabled are offered and resolved; Push is offered only when the platform enables it (no device registration this cycle)."
+          },
+          {
+            "code": "notification.marketing_consent",
+            "text": "Marketing on Email, Sms or WhatsApp needs the preference and an active consent (MARKETING_EMAIL, MARKETING_SMS, MARKETING_WHATSAPP through IConsentReader), checked immediately before send; a failed consent read suppresses (fail closed)."
+          },
+          {
+            "code": "notification.preference_version",
+            "text": "Preferences carry a Version; PUT needs expectedVersion; a stale version returns 409 notification.concurrent_change."
+          }
+        ],
+        "permissions": [
+          "GET/PUT /api/notifications/preferences: AuthorizationPolicies.SignedIn; the caller edits only their own preferences (no member or staff mount this cycle)."
+        ],
+        "privacy": [
+          "Preferences are visible only to the member; staff tools are later."
+        ],
+        "events": [
+          "NotificationPreferencesChanged (user id, version) to the outbox; no consumer yet."
+        ],
+        "errors": [
+          "notification.preference_locked (400), notification.invalid_channel (400), notification.concurrent_change (409)."
+        ],
+        "contracts": [
+          {
+            "name": "IConsentReader",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Safety/IConsentReader.cs",
+            "implementedBy": "17 PrivacySafety (existing)",
+            "usedBy": "18 Notification (new consumer)",
+            "change": "none"
+          },
+          {
+            "name": "MarketingConsentPurposes",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Safety/MarketingConsentPurposes.cs",
+            "implementedBy": "SharedKernel constants MARKETING_EMAIL, MARKETING_SMS, MARKETING_WHATSAPP (same values as the PrivacySafety seed)",
+            "usedBy": "18 Notification",
+            "change": "new (wave 0)"
+          }
+        ],
+        "migrations": [
+          "Notification AddNotificationPreferences: NotificationPreferences (UserId, Category, Channel, IsEnabled; unique UserId+Category+Channel) and NotificationRecipientSettings (UserId unique, Version, QuietHoursEnabled, QuietHoursStart, QuietHoursEnd, TimeZoneId) shared with NTF-10."
+        ],
+        "tasks": [
+          {
+            "title": "NotificationPreference and NotificationRecipientSetting entities, PreferenceRules (defaults and locks), migration",
+            "status": "To Do"
+          },
+          {
+            "title": "PreferenceResolver used by intake and ConsentGate used right before send",
+            "status": "To Do"
+          },
+          {
+            "title": "NotificationPreferencesController GET/PUT",
+            "status": "To Do"
+          },
+          {
+            "title": "api-client notificationsApi.readPreferences/updatePreferences; Public Portal /notifications/preferences with NotificationPreferencesPanel",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/18-notification.md 18.2 NotificationPreference, 18.4; docs/gaps/notification-brick.md P1 preferences and consent; docs/market/gaps.md CY2-4, CY2-8 (without suppression lists)"
+        ],
+        "layers": {
+          "ux": [
+            "Page /notifications/preferences (design/ux/uxStandards.json): must show categories with one switch per enabled channel, Security shown as always on (switch disabled with \"Always on for your safety\"), quiet hours and time zone (NTF-10), and a line under Marketing: \"Also needs your consent in Privacy\" with a link. Primary action Save settings; overflow Reset to defaults, Manage consents. Rules UX-01, UX-02, UX-05, UX-07, UX-10, UX-11, UX-12.",
+            "Flow: open from the bell menu or Account; change switches; Save; toast \"Notification settings saved\". Unsaved changes prompt before leaving.",
+            "States: loading skeleton of the grid; error \"Couldn't load your settings. Try again.\"; conflict \"These settings changed in another window. Reload to see them.\"",
+            "Accessibility: each switch is labelled \"<Category> on <Channel>\"; disabled switches announce why; grid becomes a list per category on mobile.",
+            "Lean (sidebar): grid of categories x channels inside a FormCard on laptop; Premium (top bar): same card full width; Classic (editorial): one section per category with switches in a row. Mobile: one card per category with stacked switches; tablet: two columns."
+          ],
+          "ui": [
+            "NotificationPreferencesPanel in @matrimony/ui account category (uses FormCard, SelectField, Notice, PremiumButton and the existing switch input); props type in types/NotificationPreferencesPanelProps.ts. Tokens only.",
+            "Figma: add \"Notification settings\" to the Public Portal section of design/tokens/screens.json after merge (main session), then npm run design:build."
+          ],
+          "frontend": [
+            "api-client: notificationsApi.readPreferences(), updatePreferences({ expectedVersion, preferences, quietHours }) ; notificationKeys.preferences(); types NotificationPreferences, NotificationCategory, NotificationChannel.",
+            "Public Portal: app/notifications/preferences.tsx inside RequireSession; hooks useNotificationPreferences (query + mutation); mapper notificationPreferencesMapper (mapPreferencesForm, mapPreferencesRequest); form type types/forms/NotificationPreferencesForm.ts."
+          ],
+          "backend": [
+            "Domain: NotificationPreference, NotificationRecipientSetting, PreferenceRules, ConsentRequirement.",
+            "BusinessLogicServices: INotificationPreferenceService (ReadMineAsync, UpdateMineAsync), PreferenceResolver (intake), ConsentGate (worker, right before send).",
+            "Api: NotificationPreferencesController [Route(\"api/notifications/preferences\")], SignedIn, actions return NotificationPreferencesResponse.",
+            "Errors: notification.preference_locked 400, notification.invalid_channel 400, notification.concurrent_change 409 (BusinessRuleStatusCodes, wave 0)."
+          ],
+          "database": [
+            "Migration AddNotificationPreferences (see migrations). No backfill: missing rows mean defaults."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Config: Notification:Channels:Enabled per environment (dev [InApp, Email, Sms]). Hide the screen with the portal-ui tab setting if needed.",
+            "Migration order: after AddNotificationDeliveryRetry."
+          ],
+          "publish": [
+            "Release note: \"Choose which alerts reach you and where. Security alerts are always on.\" Web: next Public Portal deploy. Android/iOS: EAS Update (JS only)."
+          ],
+          "traffic": [
+            "New routes under /api/notifications (existing prefix, no gateway change). Authenticated responses stay Cache-Control: no-store."
+          ],
+          "resources": [
+            "One preferences read per intake (cached 5 minutes per user through ICacheStore, invalidated on save); one consent read per marketing send. No new job."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "PreferenceRules defaults and locks for every category and channel.",
+            "PreferenceResolver drops disabled channels and keeps locked ones.",
+            "ConsentGate suppresses marketing without consent and when the reader throws."
+          ],
+          "api": [
+            "GET defaults; PUT Service Email off; PUT Security off -> 400 notification.preference_locked; stale expectedVersion -> 409."
+          ],
+          "e2e": [
+            "Member opens Notification settings, turns off Email for updates, saves, reloads: the switch stays off and Security shows Always on."
+          ]
+        }
+      },
+      {
+        "id": "NTF-10",
+        "cycle": "CY2-5",
+        "agent": "notification-brick",
+        "title": "Quiet hours in the member's time zone",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 2,
+        "status": "To Do",
+        "portal": "public",
+        "story": "As a member, I want push and text alerts held during my quiet hours and sent when they end, in my own time zone, so that the app never wakes me at night.",
+        "acceptance": [
+          [
+            "quiet hours are 22:00-07:00 in Asia/Kolkata and a Service Push delivery is created at 23:30 IST",
+            "intake schedules it",
+            "NextAttemptOn is 07:00 IST the next morning and the in-app item appears at once (NTF-007)"
+          ],
+          [
+            "a Security or Urgent notification is created during quiet hours",
+            "intake schedules it",
+            "it is sent at once"
+          ],
+          [
+            "a member saves an unknown time zone id",
+            "PUT /api/notifications/preferences",
+            "400 notification.invalid_time_zone is returned"
+          ],
+          [
+            "quiet hours start and end at the same time",
+            "the member saves",
+            "400 notification.invalid_quiet_hours is returned"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "notification.quiet_hours_defer",
+            "text": "During quiet hours, Push, Sms and WhatsApp deliveries of Service and Marketing are deferred to the end of the window (defer, never drop); Email and InApp are not deferred."
+          },
+          {
+            "code": "notification.quiet_hours_exempt",
+            "text": "Security and Transactional categories and Urgent priority ignore quiet hours."
+          },
+          {
+            "code": "notification.time_zone_iana",
+            "text": "TimeZoneId is an IANA id resolved with TimeZoneInfo; default Notification:DefaultTimeZone (Asia/Kolkata); windows may cross midnight; daylight-saving gaps move the send to the first valid minute."
+          },
+          {
+            "code": "notification.quiet_hours_default",
+            "text": "Quiet hours are on by default from 22:00 to 07:00 (owner request R-41)."
+          }
+        ],
+        "permissions": [
+          "Same as NTF-03 (SignedIn, own settings only)."
+        ],
+        "privacy": [
+          "The time zone is stored only for delivery timing and never shown to other members."
+        ],
+        "events": [
+          "NotificationPreferencesChanged (from NTF-03) covers quiet-hours changes."
+        ],
+        "errors": [
+          "notification.invalid_time_zone (400), notification.invalid_quiet_hours (400)."
+        ],
+        "contracts": [],
+        "migrations": [
+          "Covered by AddNotificationPreferences (NTF-03)."
+        ],
+        "tasks": [
+          {
+            "title": "QuietHoursWindow rule (Domain/Rules) with TimeProvider",
+            "status": "To Do"
+          },
+          {
+            "title": "Intake sets NextAttemptOn for deferred deliveries",
+            "status": "To Do"
+          },
+          {
+            "title": "Quiet hours and time zone fields on the preferences screen; device time zone suggested on first open",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/18-notification.md 18.4 \"Quiet hours timezone-aware\"; docs/market/gaps.md CY2-5"
+        ],
+        "layers": {
+          "ux": [
+            "On /notifications/preferences: a Quiet hours switch, From and To dropdowns in 30-minute steps (UX-05) and a Time zone dropdown with the device zone suggested (\"Use my device time zone: Asia/Kolkata\").",
+            "Copy: \"We hold push and text alerts during these hours and send them when they end. Security alerts always come through.\"",
+            "States and accessibility as NTF-03; dropdowns labelled \"Quiet hours start\", \"Quiet hours end\", \"Time zone\". Mobile: the three fields stack; tablet and laptop: one row."
+          ],
+          "ui": [
+            "Part of NotificationPreferencesPanel (SelectField x3, switch). No new component."
+          ],
+          "frontend": [
+            "helpers/listHalfHourTimes.ts and helpers/readDeviceTimeZone.ts (Intl.DateTimeFormat().resolvedOptions().timeZone) in the Public Portal; same request as NTF-03."
+          ],
+          "backend": [
+            "Domain: QuietHoursWindow.NextAllowedOn(now, settings), validated in NotificationRecipientSetting.Update.",
+            "Intake applies it per delivery by channel and category."
+          ],
+          "database": [
+            "No extra change (columns in AddNotificationPreferences)."
+          ],
+          "docker": [
+            "Base images must include ICU time zone data (the .NET runtime images do; the chiseled images need the -extra variant or InvariantGlobalization off). Check the API image in BL-23-06."
+          ],
+          "deployment": [
+            "Config: Notification:DefaultTimeZone Asia/Kolkata; Notification:QuietHours:DefaultStart 22:00, DefaultEnd 07:00."
+          ],
+          "publish": [
+            "Release note: \"Quiet hours: no push or text alerts at night.\" Web and EAS Update."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "Deferred deliveries wait in the table; the 07:00 burst is spread by the worker batch size (200 per run) and jitter."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "QuietHoursWindow: inside, outside, crossing midnight, equal bounds refused, unknown zone refused, DST gap in a DST zone.",
+            "Security and Urgent bypass; Email and InApp never deferred."
+          ],
+          "api": [
+            "PUT quiet hours with timeZoneId \"Mars/Base\" -> 400 notification.invalid_time_zone."
+          ],
+          "e2e": [
+            "Member sets quiet hours 21:00-06:00 and the device zone; after reload the values persist."
+          ]
+        }
+      },
+      {
+        "id": "NTF-07",
+        "cycle": "CY2-2, CY2-3",
+        "agent": "notification-brick",
+        "title": "In-app notification centre and bell with live unread count",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "portal": "public",
+        "story": "As a member, I want a bell with my unread count that updates instantly and a notification centre where I can open, mark read and dismiss alerts, so that I never miss an interest, message or update.",
+        "acceptance": [
+          [
+            "a member has 3 unread notifications",
+            "they open the Public Portal",
+            "the bell shows 3 and /notifications lists them newest first with time, unread marker and a View action"
+          ],
+          [
+            "the member is on any page with a live connection",
+            "a new interest arrives",
+            "the bell count rises within 2 seconds without a reload (realtime topic notification.created)"
+          ],
+          [
+            "the live connection is unavailable",
+            "a new notification arrives",
+            "the count updates within 60 seconds through polling fallback"
+          ],
+          [
+            "the member opens a notification",
+            "it is marked read and the deep link opens",
+            "the target screen loads through its own authorized API; if access is gone it shows the neutral not-found state (NTF-017)"
+          ],
+          [
+            "member B asks for member A's notification id",
+            "GET /api/notifications/{id} or POST /{id}/read",
+            "404 notification.not_found is returned (NTF-016)"
+          ],
+          [
+            "the member presses Mark all read while a new notification arrives",
+            "POST /api/notifications/read-all with upTo",
+            "only notifications created up to that time are marked read"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "notification.recipient_only",
+            "text": "Every member route filters by the caller's user id; another member's id returns 404 notification.not_found (existence not leaked)."
+          },
+          {
+            "code": "notification.read_idempotent",
+            "text": "Read and dismiss are idempotent; dismissed items leave the list but count as read."
+          },
+          {
+            "code": "notification.read_all_bounded",
+            "text": "read-all marks only items created at or before upTo (default now) and optionally one category."
+          },
+          {
+            "code": "notification.list_paged",
+            "text": "GET /mine is cursor-paged (before = CreatedOn,Id), limit 1-50 (default 20), newest first; category filter optional; response includes unreadCount."
+          },
+          {
+            "code": "notification.realtime_hint",
+            "text": "After commit, the outbox dispatcher publishes notification.created {notificationId, typeCode, category, unreadCount} and notification.unread_changed {unreadCount} to the recipient's user group through IRealtimePublisher; payloads never contain rendered text."
+          },
+          {
+            "code": "notification.polling_fallback",
+            "text": "Clients poll GET /mine/unread-count every 60 s only while the realtime connection is not connected."
+          }
+        ],
+        "permissions": [
+          "GET /api/notifications/mine, GET /mine/unread-count, GET /{id}, POST /{id}/read, POST /read-all, POST /{id}/dismiss: AuthorizationPolicies.SignedIn, recipient only. Staff and delegates see their own notifications only this cycle (family copy is later)."
+        ],
+        "privacy": [
+          "Bell count and list are never cached by shared proxies (no-store).",
+          "Realtime hints carry ids and counts only; text is fetched through the API."
+        ],
+        "events": [
+          "NotificationsRead (user id, count) to the outbox for the unread_changed push.",
+          "Realtime topics notification.created and notification.unread_changed."
+        ],
+        "errors": [
+          "notification.not_found (404), notification.invalid_cursor (400)."
+        ],
+        "contracts": [
+          {
+            "name": "IRealtimePublisher, RealtimeMessage, RealtimeTopics",
+            "file": "src/BuildingBlocks/Matrimony.Integrations.Abstractions/Realtime/",
+            "implementedBy": "Matrimony.Integrations.SignalR (BL-20-08)",
+            "usedBy": "18 Notification, 09 Chat",
+            "change": "new (wave 0)"
+          }
+        ],
+        "migrations": [
+          "None beyond AddNotificationCore (ReadOn, DismissedOn and the recipient index exist)."
+        ],
+        "tasks": [
+          {
+            "title": "NotificationCentreController (mine, unread-count, find, read, read-all, dismiss) and INotificationCentreService",
+            "status": "To Do"
+          },
+          {
+            "title": "NotificationRealtimeRelay in the outbox dispatcher (IRealtimePublisher)",
+            "status": "To Do"
+          },
+          {
+            "title": "api-client notificationsApi, notificationKeys, types; useRealtimeTopic invalidation of notificationKeys",
+            "status": "To Do"
+          },
+          {
+            "title": "NotificationBell (navigation) in NavigationShell header for signed-in members; NotificationItemCard (engagement)",
+            "status": "To Do"
+          },
+          {
+            "title": "Public Portal /notifications screen, hooks and navigation item",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/18-notification.md 18.5, 18.6; docs/gaps/notification-brick.md P0 member endpoints and centre; BL-15-08; JP7-04; docs/market/gaps.md CY2-2, CY2-3"
+        ],
+        "layers": {
+          "ux": [
+            "Page /notifications (design/ux/uxStandards.json): must show notifications newest first with time and unread marker, the unread count, and grouped items with their count (NTF-18). Primary action Open notification. Visible: notification row (pattern), Category filter (dropdown), Mark all read, Settings. Overflow per row: Mark read, Dismiss. Rules UX-01, UX-02, UX-03, UX-04, UX-05, UX-06, UX-07, UX-08, UX-10, UX-11, UX-12.",
+            "Bell: in the header of every signed-in page; badge shows 1-99 then \"99+\"; pressing opens /notifications (all devices; no dropdown preview this cycle). Hidden for guests (UX-08).",
+            "States: empty \"You're all caught up. New interests, messages and updates appear here.\"; loading skeleton of 5 rows; error \"Couldn't load notifications. Try again.\"; success toast \"All marked as read\". A small \"Live updates paused, refreshing every minute\" note when realtime is offline.",
+            "Accessibility: bell label \"Notifications, 3 unread\"; count changes announced politely (aria-live polite) at most once per 10 s; rows are buttons named by their title; unread marked by text \"Unread\" as well as colour.",
+            "Lean: bell in the top-right of the content header beside the account menu; sidebar shows a Notifications item with the count. Premium: bell in the glass top bar right side. Classic: bell beside the masthead links. Mobile: bell in the CompactHeader; list full-width with OverflowMenu as a bottom sheet. Tablet: drawer header. Laptop: list in a centred column (max width from layout tokens)."
+          ],
+          "ui": [
+            "NotificationBell (navigation) and NotificationItemCard (engagement) in @matrimony/ui with props types in types/; NavigationShell gains an optional headerAccessory slot used by the Public Portal layout. Uses OverflowMenu, StatusBadge, ScreenContainer, Notice; tokens only; SkinTransition for list updates.",
+            "Figma: add \"Notifications\" to the Public Portal section of design/tokens/screens.json after merge (main session)."
+          ],
+          "frontend": [
+            "api-client: notificationsApi.listMine({ category, before, limit }), countUnread(), find(id), markRead(id), markAllRead({ upTo, category }), dismiss(id); notificationKeys.all/mine(filter)/unreadCount()/item(id); types NotificationItem, NotificationPage.",
+            "Public Portal: app/notifications/index.tsx (RequireSession), components/notifications/*, hooks useNotificationCentre and useUnreadCount (useRealtimeTopic('notification.created' | 'notification.unread_changed') invalidates notificationKeys; refetchInterval from useRealtimeAwareInterval(60_000)); mapper notificationItemMapper (deep link -> router path); navigationItems adds Notifications (audience signedIn, group Account)."
+          ],
+          "backend": [
+            "Api: NotificationCentreController [Route(\"api/notifications\")] with SignedIn actions; each action one expression (User.ReadUserId()).",
+            "BusinessLogicServices: INotificationCentreService, NotificationItemMapper, NotificationRealtimeRelay (publishes after commit from NotificationOutboxDispatcher).",
+            "MCP: notification_list_mine (ReadOnly) for a given user id replaces the removed scaffold list tool."
+          ],
+          "database": [
+            "No change. Queries use the recipient index; unread count is a COUNT over (RecipientUserId, ReadOn null, DismissedOn null)."
+          ],
+          "docker": [
+            "No change to the images."
+          ],
+          "deployment": [
+            "Feature switch: the portal-ui setting can hide the Notifications tab and bell (hideTabs: notifications). Realtime off (Integrations:Realtime None) leaves polling."
+          ],
+          "publish": [
+            "Release note: \"New: a notification centre with a live bell.\" Web: next Public Portal deploy. Android/iOS: EAS Update (JS only)."
+          ],
+          "traffic": [
+            "Routes under /api/notifications (existing prefix). Unread-count polling at most 1 request per minute per offline client. Per-user limit 120 requests/minute on /api/notifications/* fits the existing API limit (600/min/IP).",
+            "Responses Cache-Control: no-store (gateway default)."
+          ],
+          "resources": [
+            "Realtime push replaces most polling; expected load one indexed COUNT per new notification per recipient. No new job."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "Centre service filters by recipient; foreign id -> notification.not_found.",
+            "read-all honours upTo and category.",
+            "Realtime relay publishes ids and counts only.",
+            "notificationItemMapper maps every catalogue deep link to a portal route."
+          ],
+          "api": [
+            "Member A cannot read or mark member B's notification (404).",
+            "GET /mine?limit=2 twice with the cursor returns 4 distinct items in order.",
+            "unread-count drops after read-all."
+          ],
+          "e2e": [
+            "Member B sends an interest to member A; A's bell shows 1 within 2 s without reload; A opens it and lands on Interests; the bell clears.",
+            "With the hub blocked, the bell updates within 60 s.",
+            "Empty state for a new member."
+          ]
+        }
+      },
+      {
+        "id": "NTF-18",
+        "cycle": "CY2-7",
+        "agent": "notification-brick",
+        "title": "Group repeated alerts and cap external sends per hour",
+        "area": "backend",
+        "priority": "P1",
+        "points": 2,
+        "status": "To Do",
+        "story": "As a member receiving many interests or messages, I want them grouped into one alert and at most a few pushes an hour, so that alerts stay useful instead of spammy.",
+        "acceptance": [
+          [
+            "an unread interest.received notification with group key interest.received exists",
+            "another interest.received request arrives",
+            "the existing in-app item becomes \"You have 2 new interests\" (GroupCount 2, moved to the top) instead of a new row"
+          ],
+          [
+            "the member already got 3 external interest.received sends in the last hour",
+            "a fourth arrives",
+            "its Push/Email/Sms deliveries are Suppressed with rate_capped and the in-app group is still updated"
+          ],
+          [
+            "the grouped item was read",
+            "a new request with the same group key arrives",
+            "a new item starts a new group"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "notification.group_unread",
+            "text": "A request whose type has a group policy merges into the recipient's newest unread, undismissed item with the same GroupKey: GroupCount + 1, LastOccurredOn = now, re-rendered with the grouped template variant; the inbox entry records MergedIntoNotificationId."
+          },
+          {
+            "code": "notification.external_cap",
+            "text": "Per recipient and type, external sends are capped per rolling hour by the catalogue (interest.received 3, chat.message_received 1 per conversation per 10 minutes, search.new_matches 1 per day); extras are Suppressed rate_capped (owner request R-43)."
+          },
+          {
+            "code": "notification.group_keys",
+            "text": "Group keys come from producers: interest.received, chat:{conversationId}, photo_request.received; the catalogue decides whether a type may group."
+          }
+        ],
+        "permissions": [
+          "None (intake rule)."
+        ],
+        "privacy": [
+          "Grouped text never lists the senders' names."
+        ],
+        "events": [
+          "NotificationCreated is published for a merge too (same id, new count) so the bell updates."
+        ],
+        "errors": [
+          "Suppression reason rate_capped (stored, not returned)."
+        ],
+        "contracts": [],
+        "migrations": [
+          "Notification AddNotificationGrouping: UserNotifications gains GroupKey, GroupCount (default 1), LastOccurredOn; index (RecipientUserId, GroupKey, ReadOn); NotificationInboxEntries gains MergedIntoNotificationId."
+        ],
+        "tasks": [
+          {
+            "title": "GroupPolicy and ExternalSendCap in the catalogue; grouped template variants in the seed",
+            "status": "To Do"
+          },
+          {
+            "title": "Intake merge path and cap check",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/market/gaps.md CY2-7 (complaint N5 alert spam)"
+        ],
+        "layers": {
+          "ux": [
+            "Grouped rows read \"You have 3 new interests\" with the latest time; opening goes to the list behind it (Interests, the conversation). UX-12 plain copy."
+          ],
+          "ui": [
+            "NotificationItemCard shows a count chip when GroupCount > 1 (NTF-07 component)."
+          ],
+          "frontend": [
+            "NotificationItem type gains groupCount; mapper chooses the grouped label."
+          ],
+          "backend": [
+            "Domain: GroupPolicy, ExternalSendCap (Domain/Rules); UserNotification.MergeOccurrence(now, rendered).",
+            "Repository: FindOpenGroupAsync(recipient, groupKey), CountExternalSendsSinceAsync(recipient, type, since)."
+          ],
+          "database": [
+            "Migration AddNotificationGrouping (see migrations)."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Caps are catalogue constants this cycle (owner request R-43 defaults); configuration later with the admin screens."
+          ],
+          "publish": [
+            "Release note: \"Fewer, smarter alerts: repeated alerts are grouped.\""
+          ],
+          "traffic": [
+            "Reduces outbound provider traffic."
+          ],
+          "resources": [
+            "One indexed lookup and one count per request; negligible."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "Merge into an unread group; new group after read; cap suppresses the fourth external send in an hour; caps reset after an hour (fake time)."
+          ],
+          "api": [
+            "Three interests to one member -> one in-app item with groupCount 3."
+          ],
+          "e2e": [
+            "Two members send interests to A; A's centre shows \"You have 2 new interests\"."
+          ]
+        }
+      },
+      {
+        "id": "NTF-17",
+        "cycle": "CY2-1",
+        "agent": "notification-brick",
+        "title": "Move every notification producer onto the Notification brick",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "To Do",
+        "story": "As a member, I want every alert the platform promises (profile approved, photo request, saved-search matches, shortlist reminder, account access, onboarding progress, password changed) to appear in my notification centre and follow my preferences, so that \"You get an in-app notification\" is true.",
+        "acceptance": [
+          [
+            "a profile is published",
+            "the Profile outbox dispatches ProfilePublished",
+            "the member has a profile.published item in /notifications and no INotificationDispatcher call is made by Profile"
+          ],
+          [
+            "a shortlist reminder is due",
+            "ShortlistNotificationSubscriber runs",
+            "a shortlist.reminder item appears with a deep link to the list"
+          ],
+          [
+            "a member changes their password",
+            "CredentialWriter saves",
+            "an identity.password_changed Security notification is requested (InApp and Email), after the credential save"
+          ],
+          [
+            "the solution is scanned",
+            "the architecture test runs",
+            "INotificationDispatcher is referenced only by the Notification brick, Integrations, Identity ChallengeDelivery and Tenant InvitationIssuer (secret-bearing sends)"
+          ],
+          [
+            "Member or Profile publish a notification",
+            "the request is built",
+            "it carries ids and allowed variables only, never the whole event payload (NTF-014)"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "notification.producers_use_contract",
+            "text": "Producers call INotificationRequestPublisher with SourceModule, SourceEventId (their outbox message id), recipient user id, type code, allowed variables, deep link and group key."
+          },
+          {
+            "code": "notification.secret_path_allowlist",
+            "text": "Only secret-bearing sends (OTP, contact verification, password reset, tenant invitation) may call INotificationDispatcher directly; an architecture test enforces the allowlist."
+          },
+          {
+            "code": "notification.source_event_id",
+            "text": "Producers without an outbox message (Identity password change, Search alert runner, Onboarding notifier) use a deterministic SourceEventId (UUIDv5 of brick, record id and occurrence) so retries de-duplicate."
+          }
+        ],
+        "permissions": [
+          "Unchanged in every producer."
+        ],
+        "privacy": [
+          "MemberNotificationSubscriber and ProfileNotificationSubscriber stop passing the event payload; they pass ids and status only.",
+          "Shortlist reminders keep notes private: only the list name id and the reminder id are sent."
+        ],
+        "events": [
+          "Producers' events unchanged; each produces notification.requested.v1 on the bus."
+        ],
+        "errors": [
+          "None new."
+        ],
+        "contracts": [
+          {
+            "name": "INotificationRequestPublisher",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Notifications/INotificationRequestPublisher.cs",
+            "implementedBy": "18 Notification (NTF-01)",
+            "usedBy": "01 Identity, 02 Member, 03 Profile, 05 Search, 08 Shortlist, System 01 Onboarding (this story); 07 Interest (INT-44); 09 Chat (CHAT-11)",
+            "change": "new consumers"
+          }
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Identity: CredentialWriter and PasswordChangedNotice use the publisher (ChallengeDelivery stays on the secret path)",
+            "status": "To Do"
+          },
+          {
+            "title": "Member: MemberNotificationSubscriber; Profile: ProfileNotificationSubscriber and PhotoAccessNotificationSubscriber",
+            "status": "To Do"
+          },
+          {
+            "title": "Search: SavedSearchAlertRunner; Shortlist: ShortlistNotificationSubscriber; Onboarding: OnboardingNotifier",
+            "status": "To Do"
+          },
+          {
+            "title": "Update the producers' unit tests to a fake publisher; NotificationDispatcherUsageTests architecture test",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/gaps/notification-brick.md \"Producers\" row, contradictions 2 and 4, P1 \"Migrate every producer\""
+        ],
+        "layers": {
+          "ux": [
+            "No new page. Copy on Shortlist UpcomingReminders (\"You get an in-app notification\") becomes true; no wording change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change (items show through NTF-07)."
+          ],
+          "backend": [
+            "Edits only these files and their tests: Identity CredentialWriter.cs, PasswordChangedNotice.cs; Member MemberNotificationSubscriber.cs; Profile ProfileNotificationSubscriber.cs, PhotoAccessNotificationSubscriber.cs; Search SavedSearchAlertRunner.cs; Shortlist ShortlistNotificationSubscriber.cs; Onboarding OnboardingNotifier.cs; plus the deterministic id helper GuidExtensions.ToDeterministicGuid in SharedKernel Extensions (wave 0).",
+            "Architecture test in tests/Matrimony.Notification.Tests scans the src tree for INotificationDispatcher references against the allowlist."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Deploy together with or after NTF-01. Rollback: redeploy the previous build; producers fall back to the old direct calls."
+          ],
+          "publish": [
+            "Release note: \"Profile, photo request, saved search, shortlist and account alerts now appear in your notification centre.\" Server only."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change; producers' outbox jobs now also run intake in-process (a few inserts per event)."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "Each moved subscriber publishes the expected type code, recipient, variables and group key (fake publisher).",
+            "Member and Profile requests contain no payload key outside the allowlist.",
+            "NotificationDispatcherUsageTests fails on a new direct reference."
+          ],
+          "api": [
+            "Publish a profile, request a photo, run a saved-search alert: three items in /api/notifications/mine for the right recipients."
+          ],
+          "e2e": [
+            "Staff approve a profile in the Data Entry Portal; the member sees \"Your profile is live\" in the bell."
+          ]
+        }
+      }
+    ]
+  }
+]

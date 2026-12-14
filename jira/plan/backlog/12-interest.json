@@ -506,6 +506,138 @@
             "Covered by SRCH-36."
           ]
         }
+      },
+      {
+        "id": "INT-44",
+        "cycle": "CY2-7",
+        "agent": "interest-brick",
+        "title": "Interest alerts through the Notification brick, grouped and live",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 2,
+        "status": "To Do",
+        "portal": "public",
+        "story": "As a member, I want interest received, accepted and other interest alerts in my notification centre, grouped when several arrive, and my Interests screen to update by itself, so that I respond quickly without alert spam.",
+        "acceptance": [
+          [
+            "B sends A an interest",
+            "the Interest outbox dispatches InterestCreated (Pending)",
+            "an interest.received request is published for A with group key interest.received and deep link /interests"
+          ],
+          [
+            "A accepts B's interest",
+            "InterestAccepted is dispatched",
+            "B gets interest.accepted (not grouped) with deep link /interests"
+          ],
+          [
+            "A has /interests open with a live connection",
+            "a new interest arrives",
+            "the received list refreshes within 2 seconds (notification.created with an interest.* type code invalidates interest queries)"
+          ],
+          [
+            "staff send an interest for an assisted member",
+            "the notification is requested",
+            "ActorUserId is the staff user and the receiver's alert does not name staff"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "interest.notifications_via_brick",
+            "text": "InterestNotificationSubscriber publishes through INotificationRequestPublisher (SourceModule interest, SourceEventId = outbox message id); it no longer calls INotificationDispatcher."
+          },
+          {
+            "code": "interest.alert_grouping",
+            "text": "interest.received and interest.reminder use group keys (interest.received, interest.reminder); accepted, declined, withdrawn, expired and information alerts are not grouped."
+          },
+          {
+            "code": "interest.alert_variables",
+            "text": "Variables: interestId only; no names, messages or decline reasons."
+          }
+        ],
+        "permissions": [
+          "Unchanged."
+        ],
+        "privacy": [
+          "Decline reasons stay private (INT-40); the declined alert uses the generic kind message."
+        ],
+        "events": [
+          "Interest events unchanged; each routed event produces notification.requested.v1."
+        ],
+        "errors": [
+          "None new."
+        ],
+        "contracts": [
+          {
+            "name": "INotificationRequestPublisher",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Notifications/INotificationRequestPublisher.cs",
+            "implementedBy": "18 Notification (NTF-01)",
+            "usedBy": "07 Interest",
+            "change": "new consumer"
+          }
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "InterestNotificationSubscriber on the publisher with group keys and deep links",
+            "status": "To Do"
+          },
+          {
+            "title": "Interests hooks subscribe to notification.created and invalidate interest keys for interest.* types",
+            "status": "To Do"
+          },
+          {
+            "title": "Unit tests with a fake publisher",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/market/gaps.md CY2-7; docs/gaps/notification-brick.md US-18-01"
+        ],
+        "layers": {
+          "ux": [
+            "No new page. /interests refreshes live; a small \"New interest\" toast (polite live region) when the received tab is not visible. UX-07, UX-10, UX-12."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "Public Portal interests hooks: useRealtimeTopic('notification.created') with typeCode starting interest. -> invalidate the interest inbox and sent query keys; useRealtimeAwareInterval for any existing polling."
+          ],
+          "backend": [
+            "InterestNotificationSubscriber rewritten on INotificationRequestPublisher; route table keeps recipients; tests updated."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Needs NTF-01 and NTF-18 deployed. Rollback: redeploy; Interest returns to the direct dispatcher (logs only)."
+          ],
+          "publish": [
+            "Release note: \"Interest alerts in your notification centre, grouped and live.\" Web and EAS Update."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "Each routed event publishes the right type, recipient, deep link and group key; pending check for InterestCreated kept."
+          ],
+          "api": [
+            "Send an interest; receiver's /api/notifications/mine contains interest.received with deepLink /interests."
+          ],
+          "e2e": [
+            "A on /interests; B sends an interest; A's received list shows it without reload."
+          ]
+        }
       }
     ]
   }

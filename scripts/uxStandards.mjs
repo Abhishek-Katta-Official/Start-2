@@ -26,7 +26,8 @@ function checkPortal(portal, problems) {
   const routeFiles = listRouteFiles(appFolder);
   const documented = new Set(portal.pages.map((page) => page.file));
   routeFiles.filter((file) => !documented.has(file)).forEach((file) => problems.push(`${portal.name}: page ${file} has no UX entry in design/ux/uxStandards.json`));
-  portal.pages.filter((page) => !routeFiles.includes(page.file)).forEach((page) => problems.push(`${portal.name}: UX entry ${page.file} has no screen`));
+  portal.pages.filter((page) => !page.planned && !routeFiles.includes(page.file)).forEach((page) => problems.push(`${portal.name}: UX entry ${page.file} has no screen`));
+  portal.pages.filter((page) => page.planned && routeFiles.includes(page.file)).forEach((page) => problems.push(`${portal.name}: UX entry ${page.file} is built; remove "planned" (${page.planned})`));
   const laptop = strictestBudget('laptop');
   portal.pages.forEach((page) => {
     if (!page.primary) problems.push(`${portal.name} ${page.route}: no primary action (UX-01)`);
@@ -46,8 +47,9 @@ function describeDeviceSplit(page, budget) {
 function renderPage(page) {
   const premium = standards.experiences.premium.budget;
   return [
-    `### ${page.title} \`${page.route}\``,
+    `### ${page.title} \`${page.route}\`${page.planned ? ' (planned)' : ''}`,
     '',
+    ...(page.planned ? [`- **Planned in:** ${page.planned}`] : []),
     `- **Audience:** ${page.audience}`,
     `- **Purpose:** ${page.purpose}`,
     `- **Must show:** ${page.mustShow.join('; ')}`,
@@ -66,7 +68,7 @@ function renderStandards() {
   return [
     '# UX standards',
     '',
-    `Generated from \`design/ux/uxStandards.json\` (version ${standards.version}) by \`npm run ux:standards\`. Edit the JSON, not this file. \`npm run check:ux\` fails when a screen has no entry or breaks a budget.`,
+    `Generated from \`design/ux/uxStandards.json\` (version ${standards.version}) by \`npm run ux:standards\`. Edit the JSON, not this file. \`npm run check:ux\` fails when a screen has no entry, an entry has no screen (unless it is marked planned with its story ids) or a page breaks a budget.`,
     '',
     '## Rules',
     '',

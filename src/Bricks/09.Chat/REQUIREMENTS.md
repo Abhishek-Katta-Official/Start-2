@@ -48,6 +48,9 @@ Real-time conversations between connected members. Chat is a separate technical 
 | FR-09-02 | Mask phone numbers and emails in messages until contact unlock. |
 | FR-09-03 | Push notification when offline. |
 | FR-09-04 | Report message; block ends the conversation. |
+| FR-09-05 | Cycle 2 (CHAT-07): new messages, conversation changes and delivered state are pushed through the realtime socket (IRealtimePublisher) after commit as id-only hints; clients fetch after their last sequence and poll only while realtime is offline. |
+| FR-09-06 | Cycle 2 (CHAT-16): Sent and Delivered state on the sender's messages (LastDeliveredSequence); read state stays private. |
+| FR-09-07 | Cycle 2 (CHAT-11): chat.message_received notifications through the Notification brick, grouped per conversation, skipped for muted conversations. |
 
 ## 7. Business rules
 
@@ -55,6 +58,8 @@ Real-time conversations between connected members. Chat is a separate technical 
 |----|----|
 | BR-09-01 | UNIQUE(ConversationId, MemberId) for participants. |
 | BR-09-02 | Chat requires: accepted interest + subscription permission + privacy permission + no block + no moderation restriction. |
+| BR-09-03 | Both members must be Active (IMemberStatusReader) to open or send (CHAT-17). |
+| BR-09-04 | Realtime payloads carry ids and sequences only, never message text or names (CHAT-07). |
 
 ## 8. Domain model
 
@@ -72,14 +77,14 @@ Real-time conversations between connected members. Chat is a separate technical 
 ### State machine
 
 ```
-Created -> Active -> Paused -> Blocked -> Closed
+Active -> Suspended | UnderReview -> Active; any -> Closed (spec model, ConversationLifecycle)
 ```
 
 ## 9. Domain events
 
 | Direction | Events |
 |----|----|
-| Publishes | ConversationCreated, MessageSent |
+| Publishes | ConversationOpened, MessageSent, MessagesDelivered, ConversationSuspended, ConversationReactivated, ConversationClosed |
 | Consumes | InterestAccepted, MemberBlocked, SubscriptionExpired |
 
 ## 10. Non-functional requirements

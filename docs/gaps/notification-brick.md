@@ -219,3 +219,27 @@ Brick `REQUIREMENTS.md`: US-18-01 (notified on interest received/answered) is Pa
 7. Ask each producer brick to move to the new contract (Interest first for US-18-01, then Identity, Shortlist, Search, Profile, Member, Onboarding).
 8. NTF-04..06, NTF-09: real provider adapters and authenticated webhooks once providers are chosen.
 9. NTF-11, NTF-12, NTF-14: tenant templates, admin monitoring screens, security and load tests.
+
+## Cycle 2
+
+Planned 2026-12-14 in [cycle-2.md](../process/cycles/cycle-2.md); stories in `jira/plan/backlog/14-notification.json`. Status here changes to Done when each story is verified in step 6.
+
+| Gap (this file) | Story | Cycle 2 scope | Status |
+|-----------------|-------|---------------|--------|
+| P0 stop logging values; contradiction 1 | NTF-15 | Masked logging channel; `NotificationReceipt.FailureKind` and `FailureCode` | Planned |
+| P0 entities, inbox, producer contract; contradictions 3 and 4 (scaffold routes, producers decide delivery) | NTF-01 | `UserNotification`, `NotificationDelivery`, `NotificationInboxEntry`, `NotificationOutboxMessage`; `INotificationRequestPublisher` over the event bus socket; scaffold routes removed | Planned |
+| P1 templates | NTF-02 | Minimal: seeded en-IN published templates, allowlisted variables, safe rendering; admin API and editor later | Planned |
+| P0 delivery worker; contradiction 5 (no retryable intent) for every producer except the secret senders | NTF-08 | Lease-based worker, full-jitter backoff, transient vs permanent, dead-letter state, 90-day retention | Planned |
+| P1 preferences and consent | NTF-03 | Category x channel preferences, Security and Transactional locks, marketing consent through `IConsentReader` (no suppression lists) | Planned |
+| P1 quiet hours | NTF-10 | Quiet hours in the member's IANA time zone, defer not drop | Planned |
+| P0 member endpoints, api-client, centre; contradiction 2 (in-app lost) | NTF-07 | Recipient-only routes, bell with live unread count, `/notifications` screen | Planned |
+| Alert spam (market CY2-7) | NTF-18 | Grouping by key and hourly external caps | Planned |
+| P1 migrate every producer | NTF-17 | Identity (password changed), Member, Profile (two subscribers), Search, Shortlist, Onboarding; Interest in INT-44 and Chat in CHAT-11 | Planned |
+
+Decisions added in cycle 2:
+
+- Secret-bearing messages (`identity.otp`, `identity.contact_verification`, `identity.password_reset`, `tenant.invitation`) never enter the brick and stay on the direct secret path, so contradiction 5 remains for them by design; the user's Resend action is their retry.
+- Decision 6 above ("not a separate message broker") is superseded: the brick consumes `notification.requested.v1` from the event bus socket (`IEventBus`, in-process now, broker later, owner request R-38); delivery retries still run on `IBackgroundJobScheduler`.
+- Member routes use `SignedIn` and recipient filtering; the 13 `NOTIFICATION.*` permissions are seeded with the admin routes later.
+
+Still open after cycle 2 (later): suppression lists (opt-out, bounce, complaint), digests, provider webhooks and receipts (NTF-09), real provider adapters (NTF-04 to NTF-06), provider registry and admin monitoring (NTF-12), dead-letter replay (NTF-13), tenant templates (NTF-11), staff notifications in the Data Entry Portal, family copy, recipient contact resolution (`IRecipientContactReader`), device-token registration for push, `NOTIFICATION.*` permissions, `MemberDeletionRequested` clean-up, and security and load tests (NTF-14).

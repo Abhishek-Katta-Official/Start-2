@@ -1,0 +1,560 @@
+[
+  {
+    "epic": "EPIC-15",
+    "stories": [
+      {
+        "id": "CHAT-17",
+        "cycle": "CY2-6",
+        "agent": "chat-brick",
+        "title": "Suspended, closed or merged members cannot chat",
+        "area": "backend",
+        "priority": "P0",
+        "points": 2,
+        "status": "To Do",
+        "story": "As a member, I want chat to stop when the other person's membership is suspended, closed or merged, so that I am never talking to an account the bureau has stopped.",
+        "acceptance": [
+          [
+            "member B's membership is Suspended",
+            "member A opens or sends in their conversation",
+            "the request is refused with the neutral chat.not_available and nothing is stored"
+          ],
+          [
+            "member A's own membership is Suspended",
+            "A sends a message",
+            "chat.restricted is returned"
+          ],
+          [
+            "the status reader is unavailable",
+            "a send is attempted",
+            "the send is refused (fails closed) and the client may retry"
+          ],
+          [
+            "B is reactivated",
+            "A sends again",
+            "the message is accepted"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "chat.member_status_required",
+            "text": "ChatEligibility also requires both members to be Active through IMemberStatusReader (batched for the pair) on open and on every send; this closes missing-parts P0-5 for Chat."
+          },
+          {
+            "code": "chat.neutral_refusal",
+            "text": "The other member's status is never named; the refusal is chat.not_available. The caller's own restriction returns chat.restricted."
+          }
+        ],
+        "permissions": [
+          "Unchanged (SignedIn; delegates with Communication access)."
+        ],
+        "privacy": [
+          "A suspension is not disclosed to the other member."
+        ],
+        "events": [
+          "None new."
+        ],
+        "errors": [
+          "chat.not_available (400), chat.restricted (400) (existing codes)."
+        ],
+        "contracts": [
+          {
+            "name": "IMemberStatusReader",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Members/IMemberStatusReader.cs",
+            "implementedBy": "02 Member (existing)",
+            "usedBy": "09 Chat (new consumer)",
+            "change": "none"
+          }
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "ChatEligibility reads both members' status",
+            "status": "To Do"
+          },
+          {
+            "title": "Unit tests for suspended sender, suspended recipient and reader failure",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/reports/missing-parts-2026-12-12.md 3.1 item 4 (P0-5)"
+        ],
+        "layers": {
+          "ux": [
+            "Thread shows the existing notice for chat.not_available: \"You can't message this member right now.\" No new page."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change (describeError already maps the codes)."
+          ],
+          "backend": [
+            "ChatEligibility gains IMemberStatusReader; the check runs before the privacy decision to save a call."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No flag (defect fix). Rollback: redeploy."
+          ],
+          "publish": [
+            "Release note: \"Chat respects membership status.\" Server only."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "One batched status read per send; indexed."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "Eligibility refuses suspended recipient (not_available), suspended sender (restricted), reader exception (refused)."
+          ],
+          "api": [
+            "Staff suspend B, then A POSTs a message -> 400 chat.not_available; reactivate -> 201."
+          ],
+          "e2e": [
+            "Covered by the API test; no new screen."
+          ]
+        }
+      },
+      {
+        "id": "CHAT-16",
+        "cycle": "CY2-6",
+        "agent": "chat-brick",
+        "title": "Delivered state on my messages",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 2,
+        "status": "To Do",
+        "portal": "public",
+        "story": "As a member, I want to see whether my message has reached the other person's app (Sent, then Delivered), so that I know it went through without seeing whether they read it.",
+        "acceptance": [
+          [
+            "member B's app fetches or receives messages up to sequence 12",
+            "B's client calls POST /api/chat/conversations/{id}/delivered with upToSequence 12",
+            "B's LastDeliveredSequence becomes 12 and MessagesDelivered is written to the outbox"
+          ],
+          [
+            "member A views the thread",
+            "A's messages up to 12 are rendered",
+            "they show Delivered; later ones show Sent"
+          ],
+          [
+            "a client sends upToSequence beyond the conversation's LastSequence",
+            "the request is handled",
+            "it is capped at LastSequence"
+          ],
+          [
+            "a lower upToSequence than stored arrives",
+            "the request is handled",
+            "nothing changes (monotonic)"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "chat.delivered_monotonic",
+            "text": "LastDeliveredSequence only moves forward and never past LastSequence; reading implies delivered (MarkRead also raises it)."
+          },
+          {
+            "code": "chat.delivered_not_read",
+            "text": "The sender sees Sent or Delivered only; read state stays private to the reader (read receipts are later, CY2-13)."
+          },
+          {
+            "code": "chat.delivered_participant_only",
+            "text": "Only the participant (or their delegate with Communication access) may mark their own delivery; non-participants get chat.not_found."
+          }
+        ],
+        "permissions": [
+          "SignedIn; optional memberUserId for delegates with MemberAccessArea.Communication (as other chat routes)."
+        ],
+        "privacy": [
+          "Delivered reveals that the recipient's app was open at some point; owner request R-46 confirms showing it by default."
+        ],
+        "events": [
+          "MessagesDelivered (conversation id, member user id, up-to sequence) in ChatOutboxMessages; CHAT-07 pushes it to the sender."
+        ],
+        "errors": [
+          "chat.not_found (404)."
+        ],
+        "contracts": [
+          {
+            "name": "ChatEventTypes",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Chat/ChatEventTypes.cs",
+            "implementedBy": "09 Chat",
+            "usedBy": "09 Chat realtime relay",
+            "change": "add MessagesDelivered (wave 0)"
+          }
+        ],
+        "migrations": [
+          "Chat AddDeliveredSequence: ConversationPreferences gains LastDeliveredSequence (bigint, default 0) and LastDeliveredOn; backfill LastDeliveredSequence = LastReadSequence."
+        ],
+        "tasks": [
+          {
+            "title": "ConversationPreference.MarkDelivered, migration with backfill",
+            "status": "To Do"
+          },
+          {
+            "title": "POST /conversations/{id}/delivered; counterpart delivered sequence in the conversation response",
+            "status": "To Do"
+          },
+          {
+            "title": "chatApi.markDelivered; thread marks delivered after each fetch; ChatMessageBubble shows Sent or Delivered on own messages",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/market/gaps.md CY2-6 (delivered state); docs/gaps/chat-brick.md decision 7"
+        ],
+        "layers": {
+          "ux": [
+            "Page /chat/[conversationId]: must show gains \"Sent or Delivered on my messages\". Status text under the last own message only (\"Delivered\"), not on every bubble, to keep the thread calm. Rules UX-06, UX-11, UX-12.",
+            "Accessibility: the status is text, not only an icon; bubble label \"You, 10:42, Delivered\".",
+            "Mobile, tablet, laptop and every experience: same placement under the last own bubble."
+          ],
+          "ui": [
+            "ChatMessageBubble (Public Portal components/chat) gains a deliveryState prop; tokens only."
+          ],
+          "frontend": [
+            "api-client: chatApi.markDelivered(conversationId, upToSequence, memberUserId?); ConversationResponse gains counterpartDeliveredSequence.",
+            "useChatThread calls markDelivered after messages load (debounced 1 s); helpers/readDeliveryState.ts."
+          ],
+          "backend": [
+            "ConversationService.MarkDeliveredAsync; action on ConversationActionController; mapper adds counterpartDeliveredSequence.",
+            "MarkRead also advances delivered."
+          ],
+          "database": [
+            "Migration AddDeliveredSequence with backfill (see migrations)."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migration before the API. Rollback: redeploy; the column is additive."
+          ],
+          "publish": [
+            "Release note: \"See when your message is delivered.\" Web and EAS Update."
+          ],
+          "traffic": [
+            "One small POST per thread fetch, debounced; within the existing API limit."
+          ],
+          "resources": [
+            "Negligible."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "MarkDelivered is monotonic and capped; MarkRead raises delivered."
+          ],
+          "api": [
+            "B marks delivered 3; A's GET conversation shows counterpartDeliveredSequence 3; non-participant gets 404."
+          ],
+          "e2e": [
+            "A sends; B opens the thread; A's last message shows Delivered."
+          ]
+        }
+      },
+      {
+        "id": "CHAT-11",
+        "cycle": "CY2-6",
+        "agent": "chat-brick",
+        "title": "New-message notifications through the Notification brick",
+        "area": "backend",
+        "priority": "P1",
+        "points": 2,
+        "status": "To Do",
+        "story": "As a member, I want a notification when a connection messages me, grouped per conversation and silent for conversations I muted, so that I notice new messages without a flood.",
+        "acceptance": [
+          [
+            "B sends A a message in an unmuted conversation",
+            "the Chat outbox dispatches MessageSent",
+            "a chat.message_received request is published for A with group key chat:{conversationId} and deep link /chat/{conversationId}"
+          ],
+          [
+            "A muted the conversation",
+            "B sends a message",
+            "no notification is requested"
+          ],
+          [
+            "the Notification brick is unavailable",
+            "the message is sent",
+            "the message is stored and readable; the outbox retries the notification later (CHAT-015)"
+          ],
+          [
+            "B sends 5 messages in a minute",
+            "A opens the centre",
+            "one grouped item \"New messages in a conversation\" is shown (NTF-18)"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "chat.notify_unmuted_only",
+            "text": "ChatNotificationSubscriber requests chat.message_received only when the recipient's ConversationPreference is not muted and the conversation is Active."
+          },
+          {
+            "code": "chat.notify_no_content",
+            "text": "The request carries conversation id and sequence only; never message text or the sender's name."
+          },
+          {
+            "code": "chat.persist_before_notify",
+            "text": "Notification requests run from the outbox after the message commit; a notification failure never fails a send."
+          }
+        ],
+        "permissions": [
+          "Unchanged."
+        ],
+        "privacy": [
+          "Lock-screen and in-app text is generic (\"New message from a connection\")."
+        ],
+        "events": [
+          "Consumes its own MessageSent; produces notification.requested.v1 via INotificationRequestPublisher."
+        ],
+        "errors": [
+          "None new."
+        ],
+        "contracts": [
+          {
+            "name": "INotificationRequestPublisher",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Notifications/INotificationRequestPublisher.cs",
+            "implementedBy": "18 Notification (NTF-01)",
+            "usedBy": "09 Chat",
+            "change": "new consumer"
+          },
+          {
+            "name": "NotificationTemplateCodes",
+            "file": "src/BuildingBlocks/Matrimony.Integrations.Abstractions/Notifications/NotificationTemplateCodes.cs",
+            "implementedBy": "socket constants",
+            "usedBy": "09 Chat, 18 Notification",
+            "change": "add ChatMessageReceived = \"chat.message_received\" (wave 0)"
+          }
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "ChatNotificationSubscriber (IChatEventSubscriber) with mute check",
+            "status": "To Do"
+          },
+          {
+            "title": "Unit tests with a fake publisher",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/gaps/chat-brick.md Notifications row (CHAT-11, CHAT-015)"
+        ],
+        "layers": {
+          "ux": [
+            "No new page; items appear in /notifications (NTF-07) and open the conversation."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "ChatNotificationSubscriber registered in ChatBusinessLogicRegistration; uses SourceEventId = outbox message id."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Needs NTF-01 deployed (DI resolves INotificationRequestPublisher). Merge after the Notification brick."
+          ],
+          "publish": [
+            "Release note with NTF-07."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "One intake per message (grouped); negligible."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "Muted conversation -> no request; unmuted -> one request with group key and no text."
+          ],
+          "api": [
+            "B sends A two messages; A's /api/notifications/mine has one grouped chat item."
+          ],
+          "e2e": [
+            "A receives a message while on Matches; the bell rises; opening the item lands in the conversation."
+          ]
+        }
+      },
+      {
+        "id": "CHAT-07",
+        "cycle": "CY2-6",
+        "agent": "chat-brick",
+        "title": "Real-time chat delivery with reconnect sync and polling fallback",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "To Do",
+        "portal": "public",
+        "story": "As a connected member, I want new messages and conversation changes to appear instantly, and to catch up without duplicates after my connection drops, so that chatting feels live.",
+        "acceptance": [
+          [
+            "A and B both have the conversation open with live connections",
+            "B sends a message",
+            "A sees it within 1 second (P95) without a reload, fetched through GET messages?after={lastSequence}"
+          ],
+          [
+            "A's connection drops for 2 minutes while B sends 3 messages",
+            "A reconnects",
+            "A's thread fetches after its last sequence once and shows exactly the 3 messages in order (CHAT-014)"
+          ],
+          [
+            "A's realtime connection cannot be established",
+            "A has the thread open",
+            "the thread polls every 4 seconds and the list every 10 seconds as today"
+          ],
+          [
+            "B is blocked by A or the conversation is closed",
+            "the change commits",
+            "both open threads switch to the suspended or closed notice within 1 second (topic chat.conversation_changed)"
+          ],
+          [
+            "B's app marks messages delivered",
+            "MessagesDelivered commits",
+            "A's last message switches to Delivered live"
+          ],
+          [
+            "a third member's connection",
+            "a message is sent in A and B's conversation",
+            "it receives nothing (only the participants' user groups are addressed)"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "chat.realtime_after_commit",
+            "text": "ChatRealtimeSubscriber (IChatEventSubscriber) publishes through IRealtimePublisher only from the outbox after commit (persist before delivery)."
+          },
+          {
+            "code": "chat.realtime_hint_only",
+            "text": "Topics carry ids and sequences only: chat.message_sent {conversationId, sequence}, chat.conversation_changed {conversationId, status}, chat.messages_delivered {conversationId, upToSequence}; clients fetch content through the authorized REST API, which rechecks participation."
+          },
+          {
+            "code": "chat.realtime_participants",
+            "text": "Messages go to the two participants' member user groups; delegates acting for a member keep the polling fallback this cycle."
+          },
+          {
+            "code": "chat.sync_by_sequence",
+            "text": "Clients merge by sequence and drop duplicates; on reconnect they fetch after the highest sequence they hold (no server-side replay)."
+          },
+          {
+            "code": "chat.polling_fallback",
+            "text": "Polling runs only while the realtime status is not connected (useRealtimeAwareInterval)."
+          }
+        ],
+        "permissions": [
+          "Hub connection: any signed-in user, joined only to their own user group (BL-20-08). REST unchanged."
+        ],
+        "privacy": [
+          "No message text or names travel on the realtime channel."
+        ],
+        "events": [
+          "Realtime topics chat.message_sent, chat.conversation_changed, chat.messages_delivered from MessageSent, ConversationSuspended/Reactivated/Closed and MessagesDelivered."
+        ],
+        "errors": [
+          "None new (REST codes unchanged)."
+        ],
+        "contracts": [
+          {
+            "name": "IRealtimePublisher, RealtimeTopics",
+            "file": "src/BuildingBlocks/Matrimony.Integrations.Abstractions/Realtime/",
+            "implementedBy": "Matrimony.Integrations.SignalR (BL-20-08)",
+            "usedBy": "09 Chat",
+            "change": "new consumer"
+          }
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "ChatRealtimeSubscriber and topic payload mapper",
+            "status": "To Do"
+          },
+          {
+            "title": "useChatThread and useChatConversations subscribe to chat topics (useRealtimeTopic), fetch after the last sequence, merge by sequence",
+            "status": "To Do"
+          },
+          {
+            "title": "Replace fixed refetchInterval with useRealtimeAwareInterval(4_000 / 10_000)",
+            "status": "To Do"
+          },
+          {
+            "title": "Unit tests for the subscriber and the merge helper",
+            "status": "To Do"
+          }
+        ],
+        "design": [
+          "docs/specs/09-chat.md CHAT-07, CHAT-014; docs/gaps/chat-brick.md Real-time row; BL-15-01; JP5-01; docs/market/gaps.md CY2-3, CY2-6"
+        ],
+        "layers": {
+          "ux": [
+            "Pages /chat and /chat/[conversationId]: new messages slide in with SkinTransition (respecting reduced motion); the list reorders live. A quiet line \"Live updates paused, refreshing every few seconds\" shows only when realtime is offline. Rules UX-06, UX-07, UX-09, UX-10.",
+            "Accessibility: new incoming messages announced politely (aria-live polite) with \"New message\"; focus never jumps.",
+            "Mobile, tablet, laptop in every experience: unchanged layouts; the thread keeps the scroll position unless the member is at the bottom."
+          ],
+          "ui": [
+            "No new shared component; ChatThread and ConversationCard in the Public Portal use the realtime status for the paused line (Notice, tokens only)."
+          ],
+          "frontend": [
+            "Public Portal hooks: useChatThread (useRealtimeTopic('chat.message_sent'|'chat.messages_delivered'|'chat.conversation_changed') filtered by conversationId -> fetch after sequence via chatApi.listMessages({ after }) and setQueryData merge), useChatConversations (invalidate chatKeys.conversations()).",
+            "helpers/mergeMessagesBySequence.ts; refetch on realtime reconnect (useRealtimeStatus transitions to connected)."
+          ],
+          "backend": [
+            "ChatRealtimeSubscriber in Chat.BusinessLogicServices/Services, registered with the other IChatEventSubscribers; ChatRealtimePayloadMapper in Mappers."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change in this story (hub and backplane in BL-20-08 and BL-23-06)."
+          ],
+          "deployment": [
+            "Kill switch: Integrations:Realtime None -> polling everywhere. Needs BL-20-08 merged first."
+          ],
+          "publish": [
+            "Release note: \"Chat is now live: messages appear instantly.\" Web and EAS Update."
+          ],
+          "traffic": [
+            "Uses /hubs/realtime (BL-23-06). Polling drops from 15 requests/minute per open thread to 1 fetch per message."
+          ],
+          "resources": [
+            "Each message triggers two group sends (both participants); with the Redis backplane one publish per send. API memory per connection is covered in BL-23-06."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "ChatRealtimeSubscriber maps each event to its topic and addresses both participants only.",
+            "mergeMessagesBySequence drops duplicates and keeps order."
+          ],
+          "api": [
+            "Hub client as A receives chat.message_sent after B posts; a hub client as C receives nothing."
+          ],
+          "e2e": [
+            "Two browser contexts A and B: B sends, A sees it within 1 s with no polling request in between.",
+            "A goes offline (network emulation) while B sends 3 messages; A reconnects and shows exactly 3 new messages.",
+            "With the hub route blocked, messages still arrive within 4 s."
+          ]
+        }
+      }
+    ]
+  }
+]

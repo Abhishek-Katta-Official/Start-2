@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-111](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-111) | Deployment | - | 5 | 0 | 0% |
+| [SCRUM-111](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-111) | Deployment | - | 6 | 0 | 0% |
 
 ## Purpose
 
@@ -23,7 +23,7 @@ Infrastructure, CI/CD, environment configuration, secrets, database, application
 
 No stories in Jira before this backlog.
 
-## To do: missing work (5)
+## To do: missing work (6)
 
 ### [ ] BL-23-01 Build a CI pipeline
 
@@ -102,6 +102,112 @@ As an operator, I want dashboards and alerts for errors, latency and failed jobs
 - Application Insights dashboards
 - Alert rules
 - Hangfire failed job alerts
+
+### [ ] BL-23-06 WebSocket routing, Redis backplane and connection-aware scaling
+
+**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** devops | **Cycle:** CY2-3
+
+As the platform operator, I want the gateway to carry long-lived WebSocket connections to the API, the pods to share realtime messages through Redis, and scaling and shutdown to respect open connections, so that live updates work in staging and production as they do locally.
+
+**Acceptance criteria**
+
+- **Given** a client opens wss://api.<domain>/hubs/realtime?access_token=... **when** the Envoy gateway routes it **then** the upgrade succeeds and the connection stays open for at least 30 minutes of keep-alives.
+- **Given** the gateway access log is read **when** a hub connection was made **then** the access_token value is redacted.
+- **Given** a client opens more than 30 hub connections in a minute **when** the next one is attempted **then** the gateway returns 429.
+- **Given** the API runs 2 or more replicas in staging **when** a realtime publish happens on any pod **then** clients on every pod receive it (Redis backplane reachable through the NetworkPolicy).
+- **Given** an API pod is terminated during a rollout **when** its connections drop **then** clients reconnect to other pods within 30 seconds and resync; the PodDisruptionBudget keeps at least one pod.
+- **Given** docker compose up runs locally **when** the API starts **then** Integrations__Realtime is SignalR and the backplane uses the compose redis service.
+
+**Tasks**
+
+- [ ] deploy/k8s/base/traffic: matrimony-api-realtime HTTPRoute, BackendTrafficPolicy (connection rate limit, idle timeout), ClientTrafficPolicy or EnvoyProxy access-log redaction
+- [ ] deploy/k8s/base/api: env Integrations__Realtime, Integrations__RealtimeBackplane; preStop and grace period; memory requests; network-policies egress to Redis
+- [ ] deploy/compose: realtime env on the api service; deploy/scripts/validate.sh checks the new route
+- [ ] deploy/README.md: realtime section (route, backplane, scaling, kill switch)
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- No change beyond configuration keys read by BL-20-08.
+
+**5. Database**
+
+- No schema change; migration Job runs the cycle 2 migrations before the API (see migrations).
+
+**6. Docker image**
+
+- API image: confirm ICU and time zone data are present for NTF-10 (no InvariantGlobalization); no new port; new env vars Integrations__Realtime, Integrations__RealtimeBackplane, Integrations__EventBus. MCP image: Integrations__Realtime=None. Portal images: no change.
+
+**7. Deployment**
+
+- Kustomize: base sets Realtime SignalR and backplane Redis; dev overlay with 1 replica may set backplane None. Secrets: ConnectionStrings__Redis already comes from matrimony-redis-connection (R-25). Rollback: set Integrations__Realtime=None (clients poll) or redeploy the previous manifests.
+
+**8. Publish**
+
+- CI pipeline: kustomize build and validate.sh include the new route; no store release.
+
+**9. Traffic controller**
+
+- Gateway: /hubs on api., www., bureau. and control. hostnames to matrimony-api port 80 with WebSocket upgrade; 30 connects/minute per client IP; idle timeout 15 minutes; no response caching; CORS origins as the API route.
+
+**10. Resource controller**
+
+- API Deployment: memory request +128 Mi and limit +256 Mi for connections; HPA min 2, max 6 unchanged (CPU 70 %, memory 80 %); PDB minAvailable 1 unchanged; no CronJob (all cycle 2 jobs run on IBackgroundJobScheduler inside the API and are lease-protected). Redis: shared managed instance (R-39); backplane traffic is one publish per realtime message.
+
+**Business rules**
+
+- `deploy.websocket_route`: A separate HTTPRoute matrimony-api-realtime for PathPrefix /hubs with no request timeout (0s), idle timeout 15 minutes, WebSocket upgrade allowed, Cache-Control no-store and the same CORS SecurityPolicy origins.
+- `deploy.token_redaction`: Envoy access logs and the API request logging redact the access_token query parameter.
+- `deploy.backplane_required`: Overlays with more than one API replica set Integrations__RealtimeBackplane=Redis; NetworkPolicy allows API egress to Redis on 6379/6380.
+- `deploy.connection_drain`: API pods get a preStop delay (10 s) and terminationGracePeriodSeconds 30 so the gateway stops sending new upgrades before connections close.
+- `deploy.hpa_connections`: HPA stays on CPU and memory this cycle; API memory requests are raised for connections (budget about 20 KB per connection, target at most 5,000 connections per pod); a custom metric on SignalR connection count is a later item.
+
+**Permissions and scope**
+
+- No change.
+
+**Privacy and safety**
+
+- Token redaction in logs (see rules).
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- 429 from the gateway on hub connection floods.
+
+**Migrations**
+
+- Deploy order: Notification migrations (AddNotificationCore, AddNotificationTemplates, AddNotificationDeliveryRetry, AddNotificationPreferences, AddNotificationGrouping) and Chat AddDeliveredSequence run in the existing migration Job before the API rollout.
+
+**Unit tests**
+
+- None (manifests).
+
+**API tests**
+
+- validate.sh: kustomize build of dev, staging and prod contains matrimony-api-realtime with no request timeout and the Redis egress rule.
+
+**Playwright end-to-end tests**
+
+- Compose stack: the Public Portal bell updates live against the containerised API.
+
+**Design**
+
+- docs/process/cycles/cycle-2.md section 6; owner requests R-38, R-39
 
 ## Done in this backlog (0)
 

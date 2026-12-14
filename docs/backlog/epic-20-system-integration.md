@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-108](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-108) | Integration | - | 7 | 0 | 0% |
+| [SCRUM-108](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-108) | Integration | - | 9 | 0 | 0% |
 
 ## Purpose
 
@@ -21,7 +21,7 @@ Integrate authentication, profile, search, matching, chat, notifications, CRM, p
 
 No stories in Jira before this backlog.
 
-## To do: missing work (7)
+## To do: missing work (9)
 
 ### [ ] BL-20-01 Plug Redis into the cache socket
 
@@ -86,21 +86,123 @@ As a member, I want to pay with UPI, cards or net banking through Razorpay, so t
 - Checkout in the Plans screen
 - Webhook endpoint (BL-17-02)
 
-### [ ] BL-20-05 Deliver integration events between bricks
+### [ ] BL-20-05 Event bus socket with an in-process adapter
 
-**Status:** To Do | **Priority:** P1 | **Points:** 5 | **Area:** backend
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** backend | **Cycle:** CY2-1
 
-As a developer, I want the outbox dispatcher running, so that bricks react to each other's events (implements BL-04-05).
+As a developer, I want an event bus socket that bricks publish integration events to after commit and subscribe handlers on, with an in-process adapter now and a broker adapter later, so that bricks react to each other without referencing each other and the platform can move to a message broker by configuration (implements BL-04-05).
 
 **Acceptance criteria**
 
-- **Given** ProfilePublished is raised **when** the dispatcher runs **then** Matching and Notification handlers receive it once.
+- **Given** Integrations:EventBus is InProcess and two handlers are registered for notification.requested **when** a brick publishes an IntegrationEvent of that type **then** both handlers receive it once, each in its own DI scope.
+- **Given** one of two handlers throws **when** the event is published **then** the other handler still runs and PublishAsync throws IntegrationEventDeliveryException naming the failed subscriber, so the publisher's outbox retries.
+- **Given** an event has no handler **when** it is published **then** PublishAsync completes and logs the event type at Debug.
+- **Given** Integrations:EventBus names an unknown provider **when** the host starts **then** startup fails through ProviderSelection.Require.
+- **Given** a payload larger than 64 KB is published **when** PublishAsync runs **then** it is refused with ArgumentException before any handler runs.
 
 **Tasks**
 
-- Outbox interceptor in DataLayer
-- Dispatcher job
-- Handler registration per brick
+- [ ] InProcessEventBus, IntegrationEventDeliveryException and AddEventBusSocket in IntegrationRegistration (Integrations:EventBus = InProcess)
+- [ ] IntegrationEventSerializer helper (System.Text.Json, size check) shared by publishers
+- [ ] README section in src/BuildingBlocks/Matrimony.Integrations/README.md: how to publish from an outbox and how to add a broker adapter
+- [ ] Unit tests in tests/Matrimony.Integrations.Tests
+
+**1. UX**
+
+- No change (no screen).
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- Matrimony.Integrations.Abstractions/Messaging: IEventBus, IIntegrationEventHandler, IntegrationEvent (wave 0).
+- Matrimony.Integrations/Messaging: InProcessEventBus (resolves IEnumerable<IIntegrationEventHandler> in a new IServiceScope per handler), IntegrationEventDeliveryException, IntegrationEventSerializer; IntegrationOptions.EventBus; registration through ProviderSelection.Require.
+- Both hosts get the bus through AddIntegrationSockets; no host Composition change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change to the images; new optional environment variable Integrations__EventBus (default InProcess).
+
+**7. Deployment**
+
+- Config: Integrations:EventBus InProcess in every environment until R-38 is decided; the broker connection string goes to the secret store as matrimony-bus-connection when it exists.
+- Rollback: redeploy (no state).
+
+**8. Publish**
+
+- Internal; no release note.
+
+**9. Traffic controller**
+
+- No change (in-process).
+
+**10. Resource controller**
+
+- No change. With a broker later: one more managed dependency, a NetworkPolicy egress rule and a readiness check on the bus connection.
+
+**Business rules**
+
+- `bus.building_block`: The bus is a socket in Matrimony.Integrations.Abstractions (Messaging/), not a brick: bricks depend only on IEventBus, IIntegrationEventHandler and IntegrationEvent, never on each other or on a broker SDK.
+- `bus.after_commit`: Bricks publish only from their outbox dispatchers after the same-transaction outbox write has committed; nothing publishes inside a business transaction.
+- `bus.at_least_once`: Delivery is at least once. Every handler is idempotent through its own inbox keyed by (SourceModule, EventId) or a stronger business key.
+- `bus.envelope`: IntegrationEvent: EventId (Guid v7), EventType (<module>.<event>.v<n>), SchemaVersion, SourceModule, OccurredOn, TenantId?, CorrelationId?, PayloadJson (at most 64 KB, ids and codes only, no secrets or personal details beyond ids).
+- `bus.handler_isolation`: The in-process adapter runs every matching handler in a new scope; one failure does not stop the others; the publish fails if any handler failed. A broker adapter maps SubscriberName to a durable subscription so failures are retried per subscriber.
+- `bus.incremental_migration`: Cycle 2 moves only notification requests onto the bus. Existing I<Brick>EventSubscriber fan-out stays and migrates brick by brick later (see docs/process/cycles/cycle-2.md, decision D2).
+
+**Permissions and scope**
+
+- None (in-process infrastructure). Handlers run under SystemUserContext and platform tenant scope; they read TenantId from the envelope.
+
+**Privacy and safety**
+
+- Payloads carry ids and codes only; logs record EventType, EventId and SubscriberName only.
+
+**Events**
+
+- First event type: notification.requested.v1 (NTF-01). Notification publishes notification.created.v1 with no subscriber yet.
+
+**API error codes**
+
+- IntegrationEventDeliveryException (internal; caught by the publishing outbox, which records LastError and retries).
+
+**SharedKernel contracts**
+
+- IEventBus (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Messaging/IEventBus.cs): implemented by InProcessEventBus (Matrimony.Integrations/Messaging); broker adapter later (owner request R-38); used by 18 Notification (this cycle); every brick outbox later; change: new (wave 0): Task PublishAsync(IntegrationEvent integrationEvent, CancellationToken cancellationToken)
+- IIntegrationEventHandler (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Messaging/IIntegrationEventHandler.cs): implemented by subscribing bricks (18 Notification NotificationRequestedHandler); used by the bus adapters; change: new (wave 0): string EventType { get; }, string SubscriberName { get; }, Task HandleAsync(IntegrationEvent integrationEvent, CancellationToken cancellationToken)
+- IntegrationEvent (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Messaging/IntegrationEvent.cs): implemented by socket record; used by publishers and handlers; change: new (wave 0)
+
+**Migrations**
+
+- None (the in-process adapter keeps nothing; durability stays in each brick's outbox and the subscriber's inbox).
+
+**Unit tests**
+
+- Publish reaches every handler of the type once and none of other types.
+- A failing handler does not stop the others and the publish throws naming it.
+- Each handler gets its own scope (scoped service instances differ).
+- Payload over 64 KB is refused; unknown provider fails registration.
+
+**API tests**
+
+- Covered by NTF-01 (an interest creates exactly one notification through the bus).
+
+**Playwright end-to-end tests**
+
+- None (no screen).
+
+**Design**
+
+- docs/market/gaps.md CY2-1; docs/reports/missing-parts-2026-12-12.md (Member: reliable per-subscriber outbox delivery); docs/process/cycles/cycle-2.md decisions D1 and D2
 
 ### [ ] BL-20-06 Add the API gateway with tenant resolution and rate limits
 
@@ -133,6 +235,231 @@ As QA, I want automated tests from Discover to Marriage, so that the whole journ
 - Playwright for web portals
 - Seeded test tenant
 - Run in CI nightly
+
+### [ ] BL-20-08 Real-time push socket with a SignalR hub
+
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** backend | **Cycle:** CY2-3
+
+As a member with a portal open, I want the server to push a small signal the moment something of mine changes, so that my notifications and chats update instantly instead of waiting for the next poll.
+
+**Acceptance criteria**
+
+- **Given** a signed-in member connects to /hubs/realtime over WebSockets with a valid access token **when** the connection is accepted **then** it is added only to the group user:{sub}.
+- **Given** a connection has no token, an expired token or a revoked session **when** it connects **then** it is refused with 401; an open connection is closed when its token expires (CloseOnAuthenticationExpiration) and the client reconnects with a fresh token.
+- **Given** a brick calls IRealtimePublisher.PublishToUserAsync(userId, message) **when** the user has two open tabs **then** both receive the message on the client method "realtime" with { topic, payload, occurredOn }.
+- **Given** Integrations:RealtimeBackplane is Redis and the API runs 2 pods **when** a publish happens on pod 1 **then** a connection on pod 2 receives it.
+- **Given** Integrations:Realtime is None **when** a brick publishes **then** the call completes without error and the hub route is not mapped (clients fall back to polling).
+- **Given** a client tries to call a hub method to join another user's group **when** the call is made **then** the hub exposes no such method and the call fails.
+
+**Tasks**
+
+- [ ] New project src/BuildingBlocks/Matrimony.Integrations.SignalR (FrameworkReference Microsoft.AspNetCore.App; Microsoft.AspNetCore.SignalR.StackExchangeRedis) with RealtimeHub, SignalRRealtimePublisher, RealtimeHubTokenReader, AddRealtimeHub and MapRealtimeHub; add to Matrimony.sln
+- [ ] NullRealtimePublisher and Integrations:Realtime / RealtimeBackplane options in Matrimony.Integrations
+- [ ] API host: PlatformServiceRegistration adds AddRealtimeHub(configuration); ApplicationPipeline maps /hubs/realtime after authentication
+- [ ] Unit tests for group naming, token reader path filter and the null adapter
+
+**1. UX**
+
+- No page. The portals show a quiet "Live updates paused" line when the connection is down (BL-20-09, NTF-07, CHAT-07).
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- Client in BL-20-09.
+
+**4. Backend**
+
+- Matrimony.Integrations.SignalR: RealtimeHub (OnConnectedAsync adds user:{sub}; no client methods), SignalRRealtimePublisher (IHubContext<RealtimeHub>.Clients.Group(...).SendAsync("realtime", envelope)), RealtimeJwtQueryTokenConfiguration, RealtimeRegistration.AddRealtimeHub(services, configuration) and MapRealtimeHub(endpoints) with HttpConnectionDispatcherOptions { Transports = WebSockets, CloseOnAuthenticationExpiration = true }, keep-alive 15 s, client timeout 30 s, MaximumReceiveMessageSize 4 KB.
+- Matrimony.Integrations: NullRealtimePublisher, IntegrationOptions.Realtime and RealtimeBackplane.
+- API host Composition: PlatformServiceRegistration and ApplicationPipeline (one line each). MCP host uses Realtime None.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- API image: no new port (the hub shares port 8080). New environment variables Integrations__Realtime (SignalR), Integrations__RealtimeBackplane (Redis in staging and prod), ConnectionStrings__Redis (already provided by ExternalSecrets).
+
+**7. Deployment**
+
+- Config: development Realtime SignalR, backplane None; staging and prod backplane Redis (owner request R-39). Kill switch: Realtime None.
+- Order: deploy the hub before portals that connect to it; the portals tolerate a missing hub.
+
+**8. Publish**
+
+- Release note with NTF-07 and CHAT-07. Server side only.
+
+**9. Traffic controller**
+
+- New route /hubs/realtime (WebSocket upgrade), gateway rule in BL-23-06.
+
+**10. Resource controller**
+
+- Long-lived connections on the API pods; sizing and HPA notes in BL-23-06.
+
+**Business rules**
+
+- `realtime.socket`: IRealtimePublisher (Matrimony.Integrations.Abstractions/Realtime) is the only way bricks push; the SignalR adapter lives in the new project Matrimony.Integrations.SignalR and only the API host maps the hub.
+- `realtime.user_groups_only`: Connections join exactly one group, user:{sub}, on connect; the hub has no client-callable join, send or broadcast methods this cycle (typing and presence are later).
+- `realtime.jwt`: The hub uses the platform JWT; for WebSockets the token is read from the access_token query string only on /hubs/realtime (IPostConfigureOptions<JwtBearerOptions>, no Identity code change); session revalidation applies as for REST; connections close at token expiry.
+- `realtime.hint_only`: RealtimeMessage carries Topic, a small PayloadJson (ids, sequences, counts, type codes; at most 4 KB) and OccurredOn; content is always fetched through the REST API.
+- `realtime.websockets_only`: Clients use WebSockets with skipNegotiation, so no sticky sessions are needed; when WebSockets fail the portal falls back to REST polling, not SignalR long polling.
+- `realtime.backplane`: Integrations:RealtimeBackplane is None (single pod, development) or Redis (ConnectionStrings:Redis, channel prefix matrimony-realtime); more than one API replica requires Redis.
+- `realtime.origin_check`: WebSocket upgrades are accepted only from Cors:PortalOrigins (and native clients without an Origin header).
+
+**Permissions and scope**
+
+- Hub: AuthorizationPolicies.SignedIn. No permission code; the group is derived from the token's sub claim.
+
+**Privacy and safety**
+
+- Gateway and host access logs must redact the access_token query parameter (BL-23-06).
+- Payloads never contain names, message text or profile data.
+
+**Events**
+
+- None (push channel). Topics in RealtimeTopics: notification.created, notification.unread_changed, chat.message_sent, chat.conversation_changed, chat.messages_delivered.
+
+**API error codes**
+
+- 401 on connect without a valid token; publish failures are logged and swallowed by the adapter (realtime is best effort; clients resync on reconnect).
+
+**SharedKernel contracts**
+
+- IRealtimePublisher (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Realtime/IRealtimePublisher.cs): implemented by SignalRRealtimePublisher (Matrimony.Integrations.SignalR); NullRealtimePublisher (Matrimony.Integrations, Realtime None, MCP host); used by 18 Notification, 09 Chat; change: new (wave 0): Task PublishToUserAsync(Guid userId, RealtimeMessage message, CancellationToken cancellationToken); Task PublishToUsersAsync(IReadOnlyCollection<Guid> userIds, RealtimeMessage message, CancellationToken cancellationToken)
+- RealtimeMessage, RealtimeTopics (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Realtime/): implemented by socket record and constants; used by publishers and the api-client (same topic strings); change: new (wave 0)
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- Group name is user:{sub} and nothing else; publisher addresses each requested user group.
+- Token reader takes access_token only for /hubs/realtime paths.
+- Realtime None registers NullRealtimePublisher and maps no hub.
+
+**API tests**
+
+- WebSocket client with a member token receives a test publish; without a token gets 401; with a revoked session gets 401.
+
+**Playwright end-to-end tests**
+
+- Covered by NTF-07 and CHAT-07.
+
+**Design**
+
+- docs/gaps/chat-brick.md Real-time row; docs/reports/missing-parts-2026-12-12.md (No SignalR, production sockets); BL-15-01; docs/market/gaps.md CY2-3
+
+### [ ] BL-20-09 Realtime client in @matrimony/api-client with polling fallback
+
+**Status:** To Do | **Priority:** P0 | **Points:** 3 | **Area:** frontend | **Cycle:** CY2-3
+
+As a portal developer, I want one realtime client and three hooks in @matrimony/api-client, so that any screen can react to server pushes and fall back to polling without calling the hub or fetch directly.
+
+**Acceptance criteria**
+
+- **Given** a member signs in on web or native **when** the Public Portal layout mounts useRealtimeConnection **then** one WebSocket connection is opened with the in-memory access token and status becomes connected.
+- **Given** the access token is refreshed or expires **when** the connection closes **then** it reconnects with a fresh token from the session store (backoff 0, 2, 5, 10, 30 s plus jitter, then every 30 s).
+- **Given** the member signs out **when** the session clears **then** the connection stops and no reconnect is attempted.
+- **Given** a screen calls useRealtimeTopic('notification.created', handler) **when** a message on that topic arrives **then** the handler runs; it unsubscribes when the screen unmounts.
+- **Given** the connection is not connected **when** a hook uses useRealtimeAwareInterval(10_000) **then** it returns 10000 so React Query polls; once connected it returns false.
+- **Given** the connection comes back after being offline **when** status changes to connected **then** useRealtimeTopic subscribers to the reserved topic realtime.reconnected are called so screens resync.
+
+**Tasks**
+
+- [ ] Add @microsoft/signalr to packages/api-client (version compatible with React Native WebSocket; no Node polyfills)
+- [ ] packages/api-client/src/realtime: realtimeClient, realtimeTopics, useRealtimeConnection, useRealtimeStatus, useRealtimeTopic, useRealtimeAwareInterval
+- [ ] Export from index.ts; mount useRealtimeConnection in apps/public-portal/src/app/_layout.tsx
+
+**1. UX**
+
+- No page. Shared copy for the offline line: "Live updates paused. We'll keep checking." used by NTF-07 and CHAT-07 (UX-07, UX-12).
+
+**2. UI**
+
+- No new component (screens use Notice).
+
+**3. Frontend**
+
+- api-client realtime/: realtimeClient (HubConnectionBuilder, WebSockets transport, skipNegotiation true, custom retry policy with jitter), realtimeTopics (same strings as RealtimeTopics), hooks useRealtimeConnection (start/stop on session change), useRealtimeStatus, useRealtimeTopic(topic, handler), useRealtimeAwareInterval(ms).
+- Public Portal _layout.tsx calls useRealtimeConnection() once. Data Entry and Metadata portals do not connect this cycle.
+
+**4. Backend**
+
+- No change (hub in BL-20-08).
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- Portal image: no change (no new env var; the hub URL derives from EXPO_PUBLIC_API_URL).
+
+**7. Deployment**
+
+- No flag in the portal; the server kill switch (Realtime None) makes clients fall back.
+
+**8. Publish**
+
+- Web: next Public Portal deploy. Android/iOS: the SignalR client is JavaScript, so an EAS Update is enough; confirm with expo-doctor that no native module was added.
+
+**9. Traffic controller**
+
+- One WebSocket per open signed-in Public Portal tab; reconnect backoff with jitter prevents reconnect storms after a deploy.
+
+**10. Resource controller**
+
+- No server resource change beyond BL-20-08.
+
+**Business rules**
+
+- `realtime.client_single`: One connection per signed-in session, owned by api-client (realtimeClient); screens never create hub connections or call fetch.
+- `realtime.client_token`: accessTokenFactory reads the in-memory token through the session store (refreshing once if expired); tokens are never stored by the realtime client.
+- `realtime.client_fallback`: Status is connecting, connected or offline; every realtime-backed query uses useRealtimeAwareInterval so polling runs only when not connected.
+- `realtime.client_url`: Hub URL = configured API base URL + /hubs/realtime (EXPO_PUBLIC_API_URL); no new portal setting.
+
+**Permissions and scope**
+
+- Signed-in sessions only; guests never connect.
+
+**Privacy and safety**
+
+- Topic payloads are hints; the client does not persist them.
+
+**Events**
+
+- Client-side reserved topic realtime.reconnected.
+
+**API error codes**
+
+- Connection errors are not surfaced as ApiError; they set status offline.
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- useRealtimeAwareInterval returns the interval when offline and false when connected.
+- Retry policy delays stay within the schedule with jitter.
+
+**API tests**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- Sign in, observe one WebSocket to /hubs/realtime; sign out, the socket closes.
+
+**Design**
+
+- docs/gaps/chat-brick.md decision 7 (polling); docs/market/gaps.md CY2-3
 
 ## Done in this backlog (0)
 

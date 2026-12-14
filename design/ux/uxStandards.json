@@ -515,7 +515,8 @@
           "purpose": "See conversations with connections.",
           "mustShow": [
             "Conversations with last message, time and unread count",
-            "Pinned first"
+            "Pinned first",
+            "Live updates; refreshes every 10 seconds only when live updates are paused"
           ],
           "primary": "Open conversation",
           "visible": [
@@ -537,8 +538,10 @@
           "purpose": "Talk with a connection.",
           "mustShow": [
             "Messages in order with read state",
+            "Sent or Delivered under my last message",
             "Composer",
-            "Safety reminder"
+            "Safety reminder",
+            "A quiet note when live updates are paused"
           ],
           "primary": "Send",
           "visible": [
@@ -600,6 +603,70 @@
             "Download my data",
             "Delete account"
           ]
+        },
+        {
+          "route": "/notifications",
+          "file": "notifications/index.tsx",
+          "title": "Notifications",
+          "template": "ListFeed",
+          "audience": "signedIn",
+          "planned": "NTF-07",
+          "purpose": "See what happened and act on it.",
+          "mustShow": [
+            "Notifications newest first with time and an unread marker",
+            "Unread count",
+            "Grouped items with their count (for example 3 new interests)",
+            "A quiet note when live updates are paused"
+          ],
+          "primary": "Open notification",
+          "visible": [
+            "Notification row (pattern)",
+            "Category filter (dropdown)",
+            "Mark all read",
+            "Settings"
+          ],
+          "overflow": [
+            "Mark read",
+            "Dismiss"
+          ],
+          "states": {
+            "empty": "You're all caught up. New interests, messages and updates appear here.",
+            "loading": "Skeleton of five notification rows",
+            "error": "Couldn't load notifications. Try again.",
+            "success": "All marked as read"
+          }
+        },
+        {
+          "route": "/notifications/preferences",
+          "file": "notifications/preferences.tsx",
+          "title": "Notification settings",
+          "template": "WorkspaceForm",
+          "audience": "signedIn",
+          "planned": "NTF-03, NTF-10",
+          "purpose": "Choose which alerts reach me, where and when.",
+          "mustShow": [
+            "Each category with a switch per enabled channel",
+            "Security alerts shown as always on",
+            "Quiet hours and time zone",
+            "Marketing needs consent, with a link to Privacy"
+          ],
+          "primary": "Save settings",
+          "visible": [
+            "Channel switches (pattern)",
+            "Quiet hours (start and end dropdowns)",
+            "Time zone (dropdown)",
+            "Save settings"
+          ],
+          "overflow": [
+            "Reset to defaults",
+            "Manage consents"
+          ],
+          "states": {
+            "empty": "Defaults are shown until you change them",
+            "loading": "Skeleton of the settings grid",
+            "error": "Couldn't load your settings. Try again.",
+            "success": "Notification settings saved"
+          }
         },
         {
           "route": "/plans",

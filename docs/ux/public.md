@@ -171,7 +171,7 @@ Users: Guests, members and family managers. Generated from `design/ux/uxStandard
 
 - **Audience:** signedIn
 - **Purpose:** See conversations with connections.
-- **Must show:** Conversations with last message, time and unread count; Pinned first
+- **Must show:** Conversations with last message, time and unread count; Pinned first; Live updates; refreshes every 10 seconds only when live updates are paused
 - **Primary action:** Open conversation
 - **Visible options (2):** Conversation row (pattern), Filter (dropdown)
 - **In popup / dropdown / sheet:** Mute, Archive, Pin
@@ -182,7 +182,7 @@ Users: Guests, members and family managers. Generated from `design/ux/uxStandard
 
 - **Audience:** signedIn
 - **Purpose:** Talk with a connection.
-- **Must show:** Messages in order with read state; Composer; Safety reminder
+- **Must show:** Messages in order with read state; Sent or Delivered under my last message; Composer; Safety reminder; A quiet note when live updates are paused
 - **Primary action:** Send
 - **Visible options (3):** Composer, Send, View profile
 - **In popup / dropdown / sheet:** Edit or delete message, Mute, Report, Block
@@ -210,6 +210,30 @@ Users: Guests, members and family managers. Generated from `design/ux/uxStandard
 - **In popup / dropdown / sheet:** Unblock, Withdraw consent, Download my data, Delete account
 - **Premium on mobile (max 5):** Audience choices (dropdowns), Save privacy settings, Section tabs · More: Unblock, Withdraw consent, Download my data, Delete account
 - **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
+
+### Notifications `/notifications` (planned)
+
+- **Planned in:** NTF-07
+- **Audience:** signedIn
+- **Purpose:** See what happened and act on it.
+- **Must show:** Notifications newest first with time and an unread marker; Unread count; Grouped items with their count (for example 3 new interests); A quiet note when live updates are paused
+- **Primary action:** Open notification
+- **Visible options (4):** Notification row (pattern), Category filter (dropdown), Mark all read, Settings
+- **In popup / dropdown / sheet:** Mark read, Dismiss
+- **Premium on mobile (max 5):** Notification row (pattern), Category filter (dropdown), Mark all read, Settings · More: Mark read, Dismiss
+- **States:** loading: Skeleton of five notification rows; empty: You're all caught up. New interests, messages and updates appear here.; error: Couldn't load notifications. Try again.; success: All marked as read
+
+### Notification settings `/notifications/preferences` (planned)
+
+- **Planned in:** NTF-03, NTF-10
+- **Audience:** signedIn
+- **Purpose:** Choose which alerts reach me, where and when.
+- **Must show:** Each category with a switch per enabled channel; Security alerts shown as always on; Quiet hours and time zone; Marketing needs consent, with a link to Privacy
+- **Primary action:** Save settings
+- **Visible options (4):** Channel switches (pattern), Quiet hours (start and end dropdowns), Time zone (dropdown), Save settings
+- **In popup / dropdown / sheet:** Reset to defaults, Manage consents
+- **Premium on mobile (max 5):** Channel switches (pattern), Quiet hours (start and end dropdowns), Time zone (dropdown), Save settings · More: Reset to defaults, Manage consents
+- **States:** loading: Skeleton of the settings grid; empty: Defaults are shown until you change them; error: Couldn't load your settings. Try again.; success: Notification settings saved
 
 ### Plans `/plans`
 

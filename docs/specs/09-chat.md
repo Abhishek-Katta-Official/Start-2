@@ -181,3 +181,23 @@ integration; CHAT-10 Interest integration; CHAT-11 Notification
 integration; CHAT-12 reports/moderation; CHAT-13 member UI; CHAT-14
 delegated access; CHAT-15 audit, abuse and load tests.
 ```
+
+## Project additions: cycle 2 (2026-12-14)
+
+Added by lifecycle step 3 for cycle 2 ([cycle-2.md](../process/cycles/cycle-2.md)). Stories are in `jira/plan/backlog/15-chat.json`. Spec stories CHAT-07 (real-time; typing and presence later) and CHAT-11 are in scope; CHAT-16 (delivered state) and CHAT-17 (member status) are project additions.
+
+| Rule code | Rule | Story |
+|-----------|------|-------|
+| `chat.member_status_required` | Both members must be Active (`IMemberStatusReader`) to open a conversation or send; checked on every send, failing closed. | CHAT-17 |
+| `chat.neutral_refusal` | The other member's status is never named: `chat.not_available`; the caller's own restriction is `chat.restricted`. | CHAT-17 |
+| `chat.delivered_monotonic` | `LastDeliveredSequence` only moves forward and never past `LastSequence`; reading implies delivered. | CHAT-16 |
+| `chat.delivered_not_read` | The sender sees Sent or Delivered only; read state stays private (read receipts later). | CHAT-16 |
+| `chat.notify_unmuted_only` | `chat.message_received` is requested only for unmuted, active conversations. | CHAT-11 |
+| `chat.notify_no_content` | Notification requests carry the conversation id and sequence only; never text or names. | CHAT-11 |
+| `chat.persist_before_notify` | Notifications and realtime pushes run from the outbox after the message commit; their failure never fails a send (CHAT-015). | CHAT-11, CHAT-07 |
+| `chat.realtime_hint_only` | Topics `chat.message_sent`, `chat.conversation_changed`, `chat.messages_delivered` carry ids and sequences; clients fetch content through REST, which rechecks participation. | CHAT-07 |
+| `chat.realtime_participants` | Pushes go only to the two participants' user groups; delegates keep polling this cycle. | CHAT-07 |
+| `chat.sync_by_sequence` | Clients merge by sequence, drop duplicates and fetch after their highest sequence on reconnect (CHAT-014). | CHAT-07 |
+| `chat.polling_fallback` | The 4-second thread and 10-second list polling run only while realtime is not connected. | CHAT-07 |
+
+Route added: `POST /api/chat/conversations/{id}/delivered` (`SignedIn`, participant or delegate). Conversation responses gain `counterpartDeliveredSequence`. Event added: `MessagesDelivered` (`ChatEventTypes`). Migration: `AddDeliveredSequence`. Real-time transport: the platform realtime socket (`IRealtimePublisher`, hub `/hubs/realtime`, BL-20-08), not a chat-specific hub.

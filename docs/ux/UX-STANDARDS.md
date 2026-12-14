@@ -1,6 +1,6 @@
 # UX standards
 
-Generated from `design/ux/uxStandards.json` (version 1.0.0) by `npm run ux:standards`. Edit the JSON, not this file. `npm run check:ux` fails when a screen has no entry or breaks a budget.
+Generated from `design/ux/uxStandards.json` (version 1.0.0) by `npm run ux:standards`. Edit the JSON, not this file. `npm run check:ux` fails when a screen has no entry, an entry has no screen (unless it is marked planned with its story ids) or a page breaks a budget.
 
 ## Rules
 
@@ -31,6 +31,6 @@ Visible clickable options in the content area, navigation excluded (laptop / tab
 
 ## Pages
 
-- [Public Portal](public.md): 29 pages, for guests, members and family managers
+- [Public Portal](public.md): 31 pages, for guests, members and family managers
 - [Data Entry Portal](dataEntry.md): 18 pages, for brokers, matchmakers and bureau staff
 - [Metadata Portal (Control Center)](metadata.md): 21 pages, for platform admins
