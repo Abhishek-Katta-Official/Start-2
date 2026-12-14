@@ -5,7 +5,7 @@ Every external system the platform talks to sits behind a **socket**: an interfa
 | Socket | Interface | Development adapter | Real providers to plug in | Config key (`Integrations:`) |
 |--------|-----------|---------------------|---------------------------|-------------------------------|
 | Payments | `IPaymentGateway` | `SimulatedPaymentGateway` (captures instantly) | Payment plug-in service (`PaymentPluginGateway`: Razorpay, Cashfree), Stripe | `Payment` = `Simulated` or `PaymentPlugin` |
-| Notifications | `INotificationChannel` per channel, `INotificationDispatcher` | `LoggingNotificationChannel` (writes to the log) | SendGrid / SES (Email), MSG91 / Twilio (SMS), WhatsApp Business, FCM / APNs (Push) | `Notifications` = `Log` |
+| Notifications | `INotificationChannel` per channel, `INotificationDispatcher` | `LoggingNotificationChannel` (writes template, channel and masked recipient to the log, never the values) | SendGrid / SES (Email), MSG91 / Twilio (SMS), WhatsApp Business, FCM / APNs (Push) | `Notifications` = `Log` |
 | OTP delivery | `IOtpDelivery` | `SmsOtpDelivery` (through the SMS channel) | Any SMS channel | follows `Notifications` |
 | File storage | `IFileStorage` | `LocalDiskFileStorage` (`App_Data/files`) | Azure Blob Storage | `FileStorage` = `LocalDisk` |
 | ID verification | `IIdentityDocumentVerifier` | `ManualReviewDocumentVerifier` (always manual review) | DigiLocker, IDfy, Signzy | `IdentityVerification` = `ManualReview` |
@@ -13,6 +13,14 @@ Every external system the platform talks to sits behind a **socket**: an interfa
 | Background jobs | `IBackgroundJobScheduler` | `InProcessBackgroundJobScheduler` | Hangfire | `BackgroundJobs` = `InProcess` |
 
 Both hosts call `AddIntegrationSockets(configuration)`. Choosing a provider that is not installed stops the host at startup with a clear message.
+
+## Notification safety (story NTF-15)
+
+- Adapters never log `NotificationMessage.Values` (OTP codes, reset tokens, invitation links). They log the channel, the template code, the recipient masked by `RecipientMask` (`******3210`, `r***@e***.com`; user ids stay as they are) and the value count.
+- A failed send is a receipt, not an exception: `IsAccepted = false` with `FailureKind` and `FailureCode`.
+  - `Transient` (the Notification brick may retry): timeouts, `429`, `5xx`, an unreachable provider and any unexpected exception (`timeout`, `rate_limited`, `provider_unavailable`, `provider_unreachable`, `unexpected_error`).
+  - `Permanent` (never retried): an undeliverable recipient (`invalid_recipient`, checked by `RecipientValidator`) and any other `4xx` rejection (`provider_rejected`).
+- A real channel adapter wraps its provider call in `try`/`catch` and returns `ProviderFailureClassifier.Classify(exception).ToReceipt(provider)`, or `Classify(response.StatusCode)` for a non-success response; it throws `InvalidRecipientException` when the provider says the address is wrong.
 
 ## Plugging in a real provider (example: Razorpay)
 
