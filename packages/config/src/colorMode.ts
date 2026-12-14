@@ -12,8 +12,8 @@ function readStoredPreference(): string | null {
 
 function resolveColorMode(): ColorMode {
   const preference = readStoredPreference();
-  if (preference === 'light' || preference === 'dark') return preference;
-  return Appearance.getColorScheme() === 'dark' ? 'dark' : 'light';
+  if (preference === 'system') return Appearance.getColorScheme() === 'dark' ? 'dark' : 'light';
+  return preference === 'dark' ? 'dark' : 'light';
 }
 
 export const colorMode: ColorMode = isColorModeSupported ? resolveColorMode() : 'light';
