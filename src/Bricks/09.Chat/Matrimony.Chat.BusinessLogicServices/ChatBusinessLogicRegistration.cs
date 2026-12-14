@@ -30,6 +30,6 @@ public static class ChatBusinessLogicRegistration
 
     private static IServiceCollection AddChatHelpers(this IServiceCollection services) =>
         services
-            .AddScoped<ChatActorResolver>().AddScoped<ChatEligibility>().AddScoped<ChatRecorder>().AddScoped<ChatCommitter>().AddScoped<ConversationAccess>()
+            .AddScoped<ChatActorResolver>().AddScoped<ChatMemberStatusGuard>().AddScoped<ChatEligibility>().AddScoped<ChatRecorder>().AddScoped<ChatCommitter>().AddScoped<ConversationAccess>()
             .AddScoped<ConversationOpener>().AddScoped<MessageSender>().AddScoped<ChatReporter>().AddScoped<ConversationPairUpdater>();
 }
