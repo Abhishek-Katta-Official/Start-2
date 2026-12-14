@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-13T18:43:17.824Z",
+  "updatedOn": "2026-12-14T10:24:28.964Z",
   "cycle": {
     "number": 2,
     "title": "Faster communication",
@@ -27,19 +27,20 @@
       "number": 3,
       "name": "Requirements",
       "agent": "requirements-analyst",
-      "status": "running"
+      "status": "done",
+      "summary": "18 stories, 57 points (79% from gaps); commit 2bd7ae1"
     },
     {
       "number": 4,
       "name": "Integrations",
       "agent": "integration-architect",
-      "status": "pending"
+      "status": "running"
     },
     {
       "number": 5,
       "name": "Build",
       "agent": "notification-brick, chat-brick, platform-engineer, code-quality-reviewer",
-      "status": "pending"
+      "status": "running"
     },
     {
       "number": 6,
@@ -73,9 +74,218 @@
       "effort": "medium",
       "finishedOn": "2026-12-13T18:43:17.404Z",
       "notes": "commit dc970b8"
+    },
+    {
+      "name": "integration-architect",
+      "role": "Sockets",
+      "step": 4,
+      "status": "running",
+      "branch": "worktree",
+      "stories": [
+        "NTF-15",
+        "BL-20-05",
+        "BL-20-08",
+        "BL-20-09"
+      ],
+      "startedOn": "2026-12-14T10:24:28.964Z",
+      "model": "opus",
+      "effort": "high"
+    },
+    {
+      "name": "notification-brick",
+      "role": "Notification",
+      "step": 5,
+      "status": "running",
+      "branch": "worktree",
+      "stories": [
+        "NTF-01",
+        "NTF-02",
+        "NTF-08"
+      ],
+      "startedOn": "2026-12-14T10:24:28.964Z",
+      "model": "opus",
+      "effort": "high"
+    },
+    {
+      "name": "chat-brick",
+      "role": "Chat",
+      "step": 5,
+      "status": "running",
+      "branch": "worktree",
+      "stories": [
+        "CHAT-17",
+        "CHAT-16",
+        "CHAT-11"
+      ],
+      "startedOn": "2026-12-14T10:24:28.964Z",
+      "model": "opus",
+      "effort": "high"
     }
   ],
-  "stories": [],
+  "stories": [
+    {
+      "id": "NTF-15",
+      "item": "CY2-9",
+      "brick": "Platform",
+      "title": "Failure kinds on notification receipts",
+      "points": 2,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "BL-20-05",
+      "item": "CY2-1",
+      "brick": "Platform",
+      "title": "Event bus socket with in-process adapter",
+      "points": 5,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "BL-20-08",
+      "item": "CY2-3",
+      "brick": "Platform",
+      "title": "Real-time publisher with SignalR hub",
+      "points": 5,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "BL-20-09",
+      "item": "CY2-3",
+      "brick": "Platform",
+      "title": "Real-time client with polling fallback",
+      "points": 3,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "NTF-01",
+      "item": "CY2-1",
+      "brick": "Notification",
+      "title": "Notification and delivery records with inbox de-duplication",
+      "points": 5,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "NTF-02",
+      "item": "CY2-10",
+      "brick": "Notification",
+      "title": "Published templates with safe rendering",
+      "points": 3,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "NTF-08",
+      "item": "CY2-9",
+      "brick": "Notification",
+      "title": "Retry with backoff and jitter",
+      "points": 3,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "NTF-03",
+      "item": "CY2-4",
+      "brick": "Notification",
+      "title": "Category and channel preferences",
+      "points": 3,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "NTF-10",
+      "item": "CY2-5",
+      "brick": "Notification",
+      "title": "Quiet hours and time zone",
+      "points": 2,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "NTF-18",
+      "item": "CY2-7",
+      "brick": "Notification",
+      "title": "Grouped and rate-capped alerts",
+      "points": 2,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "NTF-07",
+      "item": "CY2-2",
+      "brick": "Notification",
+      "title": "In-app notification centre and bell",
+      "points": 5,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "NTF-17",
+      "item": "CY2-1",
+      "brick": "Notification",
+      "title": "Producers moved onto the brick",
+      "points": 3,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "CHAT-17",
+      "item": "P0-5",
+      "brick": "Chat",
+      "title": "Member status check before chat",
+      "points": 2,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "CHAT-16",
+      "item": "CY2-6",
+      "brick": "Chat",
+      "title": "Delivered state",
+      "points": 2,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "CHAT-11",
+      "item": "CY2-6",
+      "brick": "Chat",
+      "title": "Chat notifications through the brick",
+      "points": 2,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "CHAT-07",
+      "item": "CY2-6",
+      "brick": "Chat",
+      "title": "Instant message push replaces polling",
+      "points": 5,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "INT-44",
+      "item": "CY2-7",
+      "brick": "Interest",
+      "title": "Interest alerts through the brick",
+      "points": 2,
+      "status": "todo",
+      "isDefect": false
+    },
+    {
+      "id": "BL-23-06",
+      "item": "CY2-3",
+      "brick": "Platform",
+      "title": "WebSocket routing, Redis backplane and scaling in deploy",
+      "points": 3,
+      "status": "todo",
+      "isDefect": false
+    }
+  ],
   "remaining": [
     "Step 3: requirements for the Notification core slice, event bus and real-time push",
     "Step 4: event bus and real-time sockets with development adapters",
