@@ -44,7 +44,16 @@ Bricks push a small hint to a member's open portals through `IRealtimePublisher.
 - Backplane: `RealtimeBackplane = Redis` sends every publish through Redis (channel prefix `matrimony-realtime`) so a connection on another pod receives it. It needs `ConnectionStrings:Redis` from the environment or the secret store; without it the host stops at startup. Required whenever the API runs more than one replica.
 - Kill switch: `Realtime = None` registers `NullRealtimePublisher` and maps no hub; the portals fall back to polling. The MCP host always uses `None`.
 
-The portal side (`@matrimony/api-client` `realtime/`) is described in story BL-20-09: one connection per signed-in session, `useRealtimeConnection`, `useRealtimeStatus`, `useRealtimeTopic` and `useRealtimeAwareInterval`.
+### Portal client (story BL-20-09)
+
+`@matrimony/api-client` owns the only connection (`realtime/realtimeClient`, not exported); screens never build hub connections or call `fetch`.
+
+- `useRealtimeConnection()` is called once in the Public Portal root layout. It connects while a user is signed in (keyed by user id) and stops, without reconnecting, on sign-out. The hub URL is the configured API base URL plus `/hubs/realtime`; the transport is WebSockets with `skipNegotiation`.
+- The access token comes from the in-memory session store, refreshed once when it is within 30 s of expiry; the realtime client never stores it. When the server closes the connection (token expiry, deploy, network), it reconnects after 0, 2, 5, 10, then every 30 s, each plus jitter (`realtimeRetryDelay`).
+- `useRealtimeStatus()` returns `connecting`, `connected` or `offline`; connection errors never become `ApiError`. Screens show "Live updates paused. We'll keep checking." with `Notice` when not connected.
+- `useRealtimeTopic(realtimeTopics.notificationCreated, handler)` runs the handler for each message on that topic and unsubscribes on unmount. After a reconnect, subscribers of `realtimeTopics.reconnected` (`realtime.reconnected`, client side only) are called so screens refetch what they may have missed.
+- `useRealtimeAwareInterval(10_000)` returns the interval while not connected and `false` once connected; use it as React Query's `refetchInterval` on every realtime-backed query, so polling runs only as a fallback.
+- Unit tests: `npm test` in `packages/api-client` (Node's test runner over `src/realtime/tests`).
 
 ## Notification safety (story NTF-15)
 
