@@ -4,6 +4,7 @@ using Matrimony.Integrations.Registration;
 using Matrimony.Integrations.SignalR.Authentication;
 using Matrimony.Integrations.SignalR.Hubs;
 using Matrimony.Integrations.SignalR.Publishing;
+using Matrimony.Integrations.SignalR.Security;
 using Matrimony.SharedKernel;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
@@ -33,7 +34,8 @@ public static class RealtimeRegistration
     public static WebApplication MapRealtimeHub(this WebApplication app)
     {
         if (!ProviderSelection.IsSelected(IntegrationOptionsReader.Read(app.Configuration).Realtime, IntegrationProviders.SignalR)) return app;
-        app.UseWebSockets(BuildWebSocketOptions(app.Configuration));
+        app.UseMiddleware<RealtimeOriginMiddleware>(RealtimeOrigins.Read(app.Configuration));
+        app.UseWebSockets(new Microsoft.AspNetCore.Builder.WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(15) });
         app.MapHub<RealtimeHub>(RealtimeHubRoute.Path, ConfigureConnections).RequireAuthorization(AuthorizationPolicies.SignedIn);
         return app;
     }
@@ -55,13 +57,6 @@ public static class RealtimeRegistration
     {
         options.Transports = HttpTransportType.WebSockets;
         options.CloseOnAuthenticationExpiration = true;
-    }
-
-    private static Microsoft.AspNetCore.Builder.WebSocketOptions BuildWebSocketOptions(IConfiguration configuration)
-    {
-        var options = new Microsoft.AspNetCore.Builder.WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(15) };
-        foreach (var origin in RealtimeOrigins.Read(configuration)) options.AllowedOrigins.Add(origin);
-        return options;
     }
 
     private static string ReadRedisConnection(IConfiguration configuration) =>
