@@ -19,4 +19,8 @@ public sealed class IntegrationOptions
     public string BackgroundJobs { get; set; } = IntegrationProviders.InProcess;
 
     public string EventBus { get; set; } = IntegrationProviders.InProcess;
+
+    public string Realtime { get; set; } = IntegrationProviders.SignalR;
+
+    public string RealtimeBackplane { get; set; } = IntegrationProviders.None;
 }

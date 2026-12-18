@@ -3,6 +3,7 @@ using Matrimony.Api.Security;
 using Matrimony.DataLayer.Health;
 using Matrimony.Identity.Api;
 using Matrimony.Integrations.Registration;
+using Matrimony.Integrations.SignalR.Registration;
 using Matrimony.SharedKernel;
 
 namespace Matrimony.Api.Composition;
@@ -19,7 +20,7 @@ public static class PlatformServiceRegistration
     {
         services.AddHttpContextAccessor().AddScoped<IUserContext, HttpUserContext>().AddScoped<ITenantContext, HttpTenantContext>();
         services.AddProblemDetails().AddExceptionHandler<BusinessRuleExceptionHandler>();
-        services.AddIdentityAuthentication(configuration).AddIntegrationSockets(configuration);
+        services.AddIdentityAuthentication(configuration).AddIntegrationSockets(configuration).AddRealtimeHub(configuration);
         services.AddControllers(ControllerConventions.Apply);
         services.AddEndpointsApiExplorer().AddMatrimonySwagger().AddPlatformHealthChecks(configuration);
         return services.AddPortalCors(configuration);

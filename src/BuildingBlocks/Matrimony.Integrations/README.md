@@ -12,6 +12,7 @@ Every external system the platform talks to sits behind a **socket**: an interfa
 | Cache | `ICacheStore` | `MemoryCacheStore` | Redis | `Cache` = `Memory` |
 | Background jobs | `IBackgroundJobScheduler` | `InProcessBackgroundJobScheduler` | Hangfire | `BackgroundJobs` = `InProcess` |
 | Event bus | `IEventBus`, `IIntegrationEventHandler`, `IntegrationEvent` | `InProcessEventBus` (every handler in its own DI scope) | Azure Service Bus or RabbitMQ (owner request R-38) | `EventBus` = `InProcess` |
+| Real-time push | `IRealtimePublisher` | `SignalRRealtimePublisher` (project `Matrimony.Integrations.SignalR`, hub `/hubs/realtime`, API host only); `NullRealtimePublisher` when switched off | Redis backplane for 2+ API pods (owner request R-39), or Azure SignalR Service | `Realtime` = `SignalR` or `None`; `RealtimeBackplane` = `None` or `Redis` |
 
 Both hosts call `AddIntegrationSockets(configuration)`. Choosing a provider that is not installed stops the host at startup with a clear message.
 
@@ -30,6 +31,20 @@ Subscribing: implement `IIntegrationEventHandler` (`EventType`, a unique `Subscr
 `IntegrationEventSerializer` (System.Text.Json web defaults) builds an envelope from an `IntegrationEventHeader` and a payload record, reads the payload back, and checks the size.
 
 Adding a broker adapter (R-38): create `Matrimony.Integrations.AzureServiceBus` (or `.RabbitMq`) with an `IEventBus` that sends the envelope to a topic named after `EventType`, and a hosted receiver that maps each handler's `SubscriberName` to a durable subscription, so failures are retried per subscriber. Register it for a new provider name next to `InProcess` in `IntegrationRegistration.AddMessagingSocket`, set `Integrations:EventBus`, and keep the connection string in the secret store (`matrimony-bus-connection`).
+
+## Real-time push (story BL-20-08)
+
+Bricks push a small hint to a member's open portals through `IRealtimePublisher.PublishToUserAsync` / `PublishToUsersAsync` with a `RealtimeMessage` (`Topic` from `RealtimeTopics`, `PayloadJson` with ids, sequences, counts and type codes only, at most 4 KB, and `OccurredOn`). The client then fetches the content through the REST API, which re-authorizes. A payload over 4 KB is refused with `ArgumentException` before anything is sent; a delivery problem never throws: the failed send is logged with the topic and the recipient count only.
+
+- `Matrimony.Integrations.SignalR` needs the ASP.NET Core framework, so it is its own project and only the API host references it. `AddRealtimeHub(configuration)` (after `AddIntegrationSockets`) replaces the `NullRealtimePublisher` with `SignalRRealtimePublisher`; `MapRealtimeHub()` (after authentication and authorization) maps `RealtimeHub` at `/hubs/realtime`.
+- Transport: WebSockets only, so clients connect with `skipNegotiation` and no sticky sessions are needed. Keep-alive 15 s, client timeout 30 s, at most 4 KB per received message, `CloseOnAuthenticationExpiration` closes a connection when its 15-minute access token expires and the client reconnects with a fresh one.
+- Authentication: the platform JWT. Browsers cannot send headers on a WebSocket, so `RealtimeJwtQueryTokenConfiguration` (an `IPostConfigureOptions<JwtBearerOptions>`, no Identity change) reads `access_token` from the query string, on `/hubs/realtime` only. Session revalidation runs as for REST, so a revoked session is refused with 401.
+- Groups: each connection joins exactly one group, `user:{sub}`, on connect; a connection without a valid `sub` is aborted. The hub has no client-callable methods, so a client cannot join another user's group or broadcast.
+- Origins: when `Cors:PortalOrigins` is set (development, compose), WebSocket upgrades from other browser origins are refused; in the cluster the list is empty and the Gateway applies CORS.
+- Backplane: `RealtimeBackplane = Redis` sends every publish through Redis (channel prefix `matrimony-realtime`) so a connection on another pod receives it. It needs `ConnectionStrings:Redis` from the environment or the secret store; without it the host stops at startup. Required whenever the API runs more than one replica.
+- Kill switch: `Realtime = None` registers `NullRealtimePublisher` and maps no hub; the portals fall back to polling. The MCP host always uses `None`.
+
+The portal side (`@matrimony/api-client` `realtime/`) is described in story BL-20-09: one connection per signed-in session, `useRealtimeConnection`, `useRealtimeStatus`, `useRealtimeTopic` and `useRealtimeAwareInterval`.
 
 ## Notification safety (story NTF-15)
 
