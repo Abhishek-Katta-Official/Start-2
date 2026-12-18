@@ -1,5 +1,6 @@
 using Matrimony.Api.Security;
 using Matrimony.DataLayer;
+using Matrimony.Integrations.SignalR.Registration;
 
 namespace Matrimony.Api.Composition;
 
@@ -12,6 +13,7 @@ public static class ApplicationPipeline
         app.UseExceptionHandler();
         app.UseCors();
         app.UseRequestSecurity();
+        app.MapRealtimeHub();
     }
 
     private static async Task ApplyMigrationsWhenConfiguredAsync(this WebApplication app)

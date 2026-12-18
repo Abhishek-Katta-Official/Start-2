@@ -15,4 +15,10 @@ public static class IntegrationProviders
     public const string Memory = "Memory";
 
     public const string InProcess = "InProcess";
+
+    public const string SignalR = "SignalR";
+
+    public const string Redis = "Redis";
+
+    public const string None = "None";
 }

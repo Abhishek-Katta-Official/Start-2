@@ -1,15 +1,19 @@
 using Matrimony.Integrations.Abstractions.Caching;
 using Matrimony.Integrations.Abstractions.Jobs;
+using Matrimony.Integrations.Abstractions.Messaging;
 using Matrimony.Integrations.Abstractions.Notifications;
 using Matrimony.Integrations.Abstractions.Payments;
+using Matrimony.Integrations.Abstractions.Realtime;
 using Matrimony.Integrations.Abstractions.Storage;
 using Matrimony.Integrations.Abstractions.Verification;
 using Matrimony.Integrations.Caching;
 using Matrimony.Integrations.Jobs;
+using Matrimony.Integrations.Messaging;
 using Matrimony.Integrations.Notifications;
 using Matrimony.Integrations.Options;
 using Matrimony.Integrations.PaymentPlugin.Registration;
 using Matrimony.Integrations.Payments;
+using Matrimony.Integrations.Realtime;
 using Matrimony.Integrations.Storage;
 using Matrimony.Integrations.Verification;
 using Microsoft.Extensions.Configuration;
@@ -23,12 +27,30 @@ public static class IntegrationRegistration
 {
     public static IServiceCollection AddIntegrationSockets(this IServiceCollection services, IConfiguration configuration)
     {
-        var options = configuration.GetSection(IntegrationOptions.SectionName).Get<IntegrationOptions>() ?? new IntegrationOptions();
+        var options = IntegrationOptionsReader.Read(configuration);
         services.Configure<IntegrationOptions>(configuration.GetSection(IntegrationOptions.SectionName));
         return services
             .AddPaymentSocket(options, configuration)
             .AddNotificationSockets(options)
-            .AddInfrastructureSockets(options);
+            .AddInfrastructureSockets(options)
+            .AddMessagingSocket(options)
+            .AddRealtimeSocket(options);
+    }
+
+    private static IServiceCollection AddRealtimeSocket(this IServiceCollection services, IntegrationOptions options)
+    {
+        ProviderSelection.Require("Realtime", options.Realtime, IntegrationProviders.SignalR, IntegrationProviders.None);
+        ProviderSelection.Require("RealtimeBackplane", options.RealtimeBackplane, IntegrationProviders.None, IntegrationProviders.Redis);
+        services.TryAddSingleton<IRealtimePublisher, NullRealtimePublisher>();
+        return services;
+    }
+
+    private static IServiceCollection AddMessagingSocket(this IServiceCollection services, IntegrationOptions options)
+    {
+        ProviderSelection.Require("EventBus", options.EventBus, IntegrationProviders.InProcess);
+        services.TryAddSingleton<IntegrationEventHandlerDirectory>();
+        services.TryAddSingleton<IEventBus, InProcessEventBus>();
+        return services;
     }
 
     private static IServiceCollection AddPaymentSocket(this IServiceCollection services, IntegrationOptions options, IConfiguration configuration)

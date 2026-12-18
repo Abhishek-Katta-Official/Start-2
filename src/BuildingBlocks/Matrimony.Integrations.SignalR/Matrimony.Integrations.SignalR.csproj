@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="$(BclCryptographyVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Matrimony.Integrations.Abstractions\Matrimony.Integrations.Abstractions.csproj" />
+    <ProjectReference Include="..\Matrimony.Integrations\Matrimony.Integrations.csproj" />
+    <ProjectReference Include="..\Matrimony.SharedKernel\Matrimony.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>
