@@ -8,9 +8,15 @@ public static class NotificationOutcomeCodes
 
     public const string PayloadTooLarge = "notification.payload_too_large";
 
+    public const string UnknownVariable = "notification.unknown_variable";
+
     public const string Duplicate = "notification.duplicate";
 
-    private static readonly HashSet<string> Rejections = [UnknownType, InvalidDeepLink, PayloadTooLarge];
+    public const string TemplateNotPublished = "notification.template_not_published";
+
+    public const string TemplateImmutable = "notification.template_immutable";
+
+    private static readonly HashSet<string> Rejections = [UnknownType, InvalidDeepLink, PayloadTooLarge, UnknownVariable];
 
     public static bool IsRejection(string code) => Rejections.Contains(code);
 }

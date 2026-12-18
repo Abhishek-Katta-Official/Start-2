@@ -31,5 +31,5 @@ public static class NotificationBusinessLogicRegistration
     private static IServiceCollection AddNotificationHelpers(this IServiceCollection services) =>
         services
             .AddScoped<EnabledChannelReader>().AddScoped<NotificationIntake>().AddScoped<NotificationRecorder>()
-            .AddScoped<NotificationBuilder>().AddScoped<NotificationCommitter>().AddScoped<NotificationWorkScheduler>();
+            .AddScoped<NotificationBuilder>().AddScoped<NotificationContentComposer>().AddScoped<NotificationCommitter>().AddScoped<NotificationWorkScheduler>();
 }

@@ -16,6 +16,7 @@ public static class NotificationRequestRules
     private static string? FindRejection(NotificationRequest request, NotificationTypeDefinition definition, string payloadJson) =>
         !NotificationDeepLinkRules.IsAllowed(definition, request.DeepLink) ? NotificationOutcomeCodes.InvalidDeepLink
         : payloadJson.Length > UserNotification.MaximumPayloadLength ? NotificationOutcomeCodes.PayloadTooLarge
+        : request.Variables.Keys.Any(name => !definition.AllowedVariables.Contains(name, StringComparer.Ordinal)) ? NotificationOutcomeCodes.UnknownVariable
         : null;
 
     private static BusinessRuleException Reject(string code, string message) => new(code, message);

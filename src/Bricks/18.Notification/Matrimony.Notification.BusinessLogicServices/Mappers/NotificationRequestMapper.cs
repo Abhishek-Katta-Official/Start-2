@@ -19,9 +19,10 @@ public static class NotificationRequestMapper
             JsonSerializer.Serialize(request, NotificationJson.Options));
 
     public static NotificationRequest MapToNotificationRequest(this IntegrationEvent integrationEvent) =>
-        JsonSerializer.Deserialize<NotificationRequest>(integrationEvent.PayloadJson, NotificationJson.Options)
-            ?? throw new JsonException("The notification request payload is empty.");
+        JsonSerializer.Deserialize<NotificationRequest>(integrationEvent.PayloadJson, NotificationJson.Options) is { } request
+            ? request with { Variables = request.Variables ?? new Dictionary<string, string>() }
+            : throw new JsonException("The notification request payload is empty.");
 
     public static string MapToPayloadJson(this NotificationRequest request) =>
-        JsonSerializer.Serialize(request.Variables ?? new Dictionary<string, string>(), NotificationJson.Options);
+        JsonSerializer.Serialize(request.Variables, NotificationJson.Options);
 }

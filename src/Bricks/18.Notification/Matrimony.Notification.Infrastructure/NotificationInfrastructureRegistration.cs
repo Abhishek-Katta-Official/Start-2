@@ -16,5 +16,6 @@ public static class NotificationInfrastructureRegistration
             .AddScoped<INotificationInboxRepository, NotificationInboxRepository>()
             .AddScoped<INotificationOutboxRepository, NotificationOutboxRepository>()
             .AddScoped<INotificationNumberSequence, NotificationNumberSequence>()
+            .AddScoped<INotificationTemplateRepository, NotificationTemplateRepository>()
             .AddScoped<INotificationUnitOfWork, NotificationUnitOfWork>();
 }

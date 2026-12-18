@@ -9,6 +9,10 @@ public sealed class UserNotification : AuditableEntity
 {
     public const int MaximumPayloadLength = 4000;
 
+    public const int MaximumTitleLength = 120;
+
+    public const int MaximumBodyLength = 1000;
+
     private readonly List<NotificationDelivery> _deliveries = [];
 
     private UserNotification()
@@ -37,6 +41,10 @@ public sealed class UserNotification : AuditableEntity
 
     public int? TemplateVersion { get; private set; }
 
+    public string Title { get; private set; } = string.Empty;
+
+    public string Body { get; private set; } = string.Empty;
+
     public string PayloadJson { get; private set; } = string.Empty;
 
     public string? DeepLink { get; private set; }
@@ -55,7 +63,7 @@ public sealed class UserNotification : AuditableEntity
 
     public IReadOnlyCollection<NotificationDelivery> Deliveries => _deliveries.AsReadOnly();
 
-    public static UserNotification Create(string notificationNumber, NotificationRequest request, NotificationTypeDefinition definition, string payloadJson, DateTimeOffset now) =>
+    public static UserNotification Create(string notificationNumber, NotificationRequest request, NotificationTypeDefinition definition, string payloadJson, ComposedContent inApp, DateTimeOffset now) =>
         new()
         {
             NotificationNumber = notificationNumber,
@@ -67,7 +75,10 @@ public sealed class UserNotification : AuditableEntity
             SourceModule = request.SourceModule,
             SourceEventId = request.SourceEventId,
             ActorUserId = request.ActorUserId,
-            TemplateCode = definition.Code,
+            TemplateCode = inApp.TemplateCode,
+            TemplateVersion = inApp.TemplateVersion,
+            Title = (inApp.Subject ?? string.Empty).LimitTo(MaximumTitleLength),
+            Body = inApp.Body.LimitTo(MaximumBodyLength),
             PayloadJson = payloadJson,
             DeepLink = request.DeepLink,
             Status = UserNotificationStatus.Pending,
@@ -75,9 +86,9 @@ public sealed class UserNotification : AuditableEntity
             ScheduledOn = now,
         };
 
-    public void AddDeliveries(IEnumerable<DeliveryChannel> channels, DateTimeOffset now)
+    public void AddDeliveries(IEnumerable<ComposedDelivery> deliveries, DateTimeOffset now)
     {
-        _deliveries.AddRange(channels.Select(channel => NotificationDelivery.Create(Id, channel, now)));
+        _deliveries.AddRange(deliveries.Select(delivery => NotificationDelivery.Create(Id, delivery, now)));
         RefreshStatus(now);
     }
 

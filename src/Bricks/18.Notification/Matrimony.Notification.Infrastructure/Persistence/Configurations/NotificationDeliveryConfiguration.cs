@@ -11,6 +11,7 @@ public sealed class NotificationDeliveryConfiguration : IEntityTypeConfiguration
     {
         builder.ToTable("NotificationDeliveries");
         MapColumns(builder);
+        MapContent(builder);
         builder.HasIndex(delivery => new { delivery.NotificationId, delivery.Channel }).IsUnique();
     }
 
@@ -21,5 +22,11 @@ public sealed class NotificationDeliveryConfiguration : IEntityTypeConfiguration
         builder.Property(delivery => delivery.Provider).HasMaxLength(60);
         builder.Property(delivery => delivery.ProviderMessageReference).HasMaxLength(200);
         builder.Property(delivery => delivery.FailureCode).HasMaxLength(60);
+    }
+
+    private static void MapContent(EntityTypeBuilder<NotificationDelivery> builder)
+    {
+        builder.Property(delivery => delivery.RenderedSubject).HasMaxLength(NotificationDelivery.MaximumSubjectLength);
+        builder.Property(delivery => delivery.RenderedBody).HasMaxLength(NotificationDelivery.MaximumBodyLength);
     }
 }

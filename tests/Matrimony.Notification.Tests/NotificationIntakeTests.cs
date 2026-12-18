@@ -22,6 +22,7 @@ public sealed class NotificationIntakeTests
     {
         var fixture = new NotificationIntakeFixture();
         fixture.Options.Channels.Enabled = ["InApp", "Push"];
+        fixture.Templates.Templates.Add(TemplateTestData.Published("interest.received", DeliveryChannel.Push));
         await fixture.CreateIntake().ReceiveAsync(Guid.NewGuid(), NotificationTestData.InterestReceived(), CancellationToken.None);
         var notification = Assert.Single(fixture.Notifications.Notifications);
         Assert.Equal(UserNotificationStatus.Pending, notification.Status);

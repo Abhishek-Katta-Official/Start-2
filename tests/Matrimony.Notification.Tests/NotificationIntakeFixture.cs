@@ -1,7 +1,6 @@
 using Matrimony.Notification.BusinessLogicServices.Helpers;
 using Matrimony.Notification.BusinessLogicServices.Options;
 using Matrimony.Notification.Tests.Fakes;
-using Microsoft.Extensions.Options;
 
 namespace Matrimony.Notification.Tests;
 
@@ -13,18 +12,27 @@ public sealed class NotificationIntakeFixture
 
     public FakeOutboxRepository Outbox { get; } = new();
 
+    public FakeTemplateRepository Templates { get; } = new();
+
     public FakeUnitOfWork UnitOfWork { get; } = new();
 
     public FakeJobScheduler Scheduler { get; } = new();
 
     public NotificationOptions Options { get; } = new();
 
+    public static NotificationIntakeFixture WithChannels(params string[] channels)
+    {
+        var fixture = new NotificationIntakeFixture();
+        fixture.Options.Channels.Enabled = channels;
+        return fixture;
+    }
+
     public NotificationIntake CreateIntake()
     {
         var time = new FixedTimeProvider(NotificationTestData.Now);
-        var builder = new NotificationBuilder(new FakeNumberSequence(), new EnabledChannelReader(Microsoft.Extensions.Options.Options.Create(Options)));
-        var recorder = new NotificationRecorder(builder, Notifications, Outbox, time);
-        var committer = new NotificationCommitter(Inbox, UnitOfWork, new NotificationWorkScheduler(Scheduler));
-        return new NotificationIntake(Inbox, recorder, committer, time);
+        var options = Microsoft.Extensions.Options.Options.Create(Options);
+        var composer = new NotificationContentComposer(Templates, new EnabledChannelReader(options), options);
+        var recorder = new NotificationRecorder(new NotificationBuilder(new FakeNumberSequence(), composer), Notifications, Outbox, time);
+        return new NotificationIntake(Inbox, recorder, new NotificationCommitter(Inbox, UnitOfWork, new NotificationWorkScheduler(Scheduler)), time);
     }
 }

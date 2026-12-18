@@ -11,6 +11,7 @@ public sealed class UserNotificationConfiguration : IEntityTypeConfiguration<Use
     {
         builder.ToTable("UserNotifications");
         MapText(builder);
+        MapContent(builder);
         MapStates(builder);
         MapDeliveries(builder);
         MapIndexes(builder);
@@ -22,8 +23,14 @@ public sealed class UserNotificationConfiguration : IEntityTypeConfiguration<Use
         builder.Property(notification => notification.TypeCode).HasMaxLength(80).IsRequired();
         builder.Property(notification => notification.TemplateCode).HasMaxLength(80).IsRequired();
         builder.Property(notification => notification.SourceModule).HasMaxLength(40).IsRequired();
+    }
+
+    private static void MapContent(EntityTypeBuilder<UserNotification> builder)
+    {
         builder.Property(notification => notification.PayloadJson).HasMaxLength(UserNotification.MaximumPayloadLength).IsRequired();
         builder.Property(notification => notification.DeepLink).HasMaxLength(200);
+        builder.Property(notification => notification.Title).HasMaxLength(UserNotification.MaximumTitleLength).IsRequired();
+        builder.Property(notification => notification.Body).HasMaxLength(UserNotification.MaximumBodyLength).IsRequired();
     }
 
     private static void MapStates(EntityTypeBuilder<UserNotification> builder)

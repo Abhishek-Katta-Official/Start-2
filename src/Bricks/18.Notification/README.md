@@ -22,13 +22,20 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md). Spec: [docs/specs/18-
    - Notification, deliveries, inbox entry and the `NotificationCreated` outbox message are saved together (`notification.persist_before_send`).
 4. `NotificationOutboxDispatcher` publishes `notification.created.v1` to the bus after commit (enqueued on save, swept every minute by `NotificationSchedule`).
 
+## Templates and safe rendering (NTF-02)
+
+- `NotificationTemplate` is one version of (TemplateCode, Channel, Locale): Draft -> Published -> Retired (`TemplateLifecycle`). Only one Published version per (code, channel, locale) (filtered unique index); a Published template never changes (`notification.template_immutable`), so new wording is a new version.
+- `AddNotificationTemplates` seeds version 1, en-IN, Published, for InApp, Email, Sms and Push of every catalogue type from `NotificationWordingCatalogue`. Push, Sms and Email use the general wording with no placeholders (lock-screen safe); InApp may use the type's variables, such as `{{displayName}}`.
+- `NotificationComposer` picks the Published template for each channel (`TemplateSelector`: recipient locale, then `Notification:DefaultLocale` en-IN) and renders it with `TemplateRenderer`: `{{name}}` placeholders only (`PlaceholderParser`), every request variable and placeholder must be in the template's allowed variables (`notification.unknown_variable` rejects the request), values HTML-encoded for Email and plain elsewhere (`ChannelEncoder`), Email bodies sanitized (`HtmlBodySanitizer`), Sms cut at 160 and Push at 120 characters.
+- The notification stores the rendered InApp title and body with `TemplateCode` and `TemplateVersion`; each queued external delivery stores its rendered subject and body. Without a Published InApp template the catalogue wording is used (no version); without one for an external channel that delivery is `Failed` with `notification.template_not_published`.
+
 One-time secrets (`identity.otp`, `identity.contact_verification`, `identity.password_reset`, `tenant.invitation`) are not in the catalogue and never enter the brick.
 
 ## Projects
 
 | Project | Contains | References |
 |---------|----------|------------|
-| `Matrimony.Notification.Domain` | `Entities/` (`UserNotification`, `NotificationDelivery`, `NotificationInboxEntry`, `NotificationOutboxMessage`), `Enums/`, `Repositories/`, `Rules/` (`NotificationTypeCatalogue`, `NotificationDeepLinkRules`, `NotificationRequestRules`, `NotificationLifecycle`, `DeliveryChannelRules`) | SharedKernel |
+| `Matrimony.Notification.Domain` | `Entities/` (`UserNotification`, `NotificationDelivery`, `NotificationInboxEntry`, `NotificationOutboxMessage`, `NotificationTemplate`), `Enums/`, `Repositories/`, `Rules/` (`NotificationTypeCatalogue`, `NotificationDeepLinkRules`, `NotificationRequestRules`, `NotificationLifecycle`, `DeliveryChannelRules`, `NotificationWordingCatalogue`, `TemplateLifecycle`, `TemplateRenderer`, `NotificationComposer`) | SharedKernel |
 | `Matrimony.Notification.Models` | `ValueObjects/NotificationStatistics` | none |
 | `Matrimony.Notification.DTOs` | `Responses/NotificationStatisticsResponse` | none |
 | `Matrimony.Notification.BusinessLogicServices` | `Interfaces/`, `Services/` (publisher, handler, outbox dispatcher, schedule, statistics), `Helpers/` (intake steps), `Mappers/`, `Options/` | Domain, Models, DTOs, Integrations.Abstractions |
@@ -41,6 +48,7 @@ One-time secrets (`identity.otp`, `identity.contact_verification`, `identity.pas
 | Key | Default | Meaning |
 |-----|---------|---------|
 | `Notification:Channels:Enabled` | `InApp`, `Email`, `Sms` | External channels the brick may queue. Push stays off until device registration exists. |
+| `Notification:DefaultLocale` | `en-IN` | Template locale used when the recipient's locale has no Published template. |
 
 ## REST endpoints
 
@@ -58,4 +66,4 @@ The scaffold `GET /api/notifications`, `GET /api/notifications/{id}` and `POST /
 
 ## Tests
 
-`tests/Matrimony.Notification.Tests`: intake (channels, duplicates, rejections, payload limit), type catalogue, deep-link rules and aggregate status.
+`tests/Matrimony.Notification.Tests`: intake (channels, duplicates, rejections, payload limit, templates), type and wording catalogues, deep-link rules, aggregate status, template lifecycle and selection, and the renderer (allowlist, HTML encoding, sanitizer, Sms and Push limits).
