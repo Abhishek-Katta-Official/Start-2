@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-18T20:27:51.975Z",
+  "updatedOn": "2026-12-18T20:44:03.619Z",
   "cycle": {
     "number": 2,
     "title": "Faster communication",
@@ -79,7 +79,7 @@
       "name": "integration-architect",
       "role": "Sockets",
       "step": 4,
-      "status": "running",
+      "status": "done",
       "branch": "worktree",
       "stories": [
         "NTF-15",
@@ -89,7 +89,8 @@
       ],
       "startedOn": "2026-12-14T10:24:28.964Z",
       "model": "opus",
-      "effort": "high"
+      "effort": "high",
+      "finishedOn": "2026-12-18T20:44:03.619Z"
     },
     {
       "name": "notification-brick",
@@ -110,7 +111,7 @@
       "name": "chat-brick",
       "role": "Chat",
       "step": 5,
-      "status": "running",
+      "status": "done",
       "branch": "worktree",
       "stories": [
         "CHAT-17",
@@ -119,7 +120,8 @@
       ],
       "startedOn": "2026-12-14T10:24:28.964Z",
       "model": "opus",
-      "effort": "high"
+      "effort": "high",
+      "finishedOn": "2026-12-18T20:34:56.176Z"
     }
   ],
   "stories": [
@@ -129,7 +131,7 @@
       "brick": "Platform",
       "title": "Failure kinds on notification receipts",
       "points": 2,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -138,7 +140,7 @@
       "brick": "Platform",
       "title": "Event bus socket with in-process adapter",
       "points": 5,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -147,7 +149,7 @@
       "brick": "Platform",
       "title": "Real-time publisher with SignalR hub",
       "points": 5,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -156,7 +158,7 @@
       "brick": "Platform",
       "title": "Real-time client with polling fallback",
       "points": 3,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -246,7 +248,7 @@
       "brick": "Chat",
       "title": "Delivered state",
       "points": 2,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     },
     {
@@ -255,7 +257,7 @@
       "brick": "Chat",
       "title": "Chat notifications through the brick",
       "points": 2,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     },
     {
