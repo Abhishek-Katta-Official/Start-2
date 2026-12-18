@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-18T20:44:03.619Z",
+  "updatedOn": "2026-12-18T21:02:46.710Z",
   "cycle": {
     "number": 2,
     "title": "Faster communication",
@@ -34,7 +34,7 @@
       "number": 4,
       "name": "Integrations",
       "agent": "integration-architect",
-      "status": "running"
+      "status": "done"
     },
     {
       "number": 5,
@@ -96,7 +96,7 @@
       "name": "notification-brick",
       "role": "Notification",
       "step": 5,
-      "status": "running",
+      "status": "done",
       "branch": "worktree",
       "stories": [
         "NTF-01",
@@ -105,7 +105,8 @@
       ],
       "startedOn": "2026-12-14T10:24:28.964Z",
       "model": "opus",
-      "effort": "high"
+      "effort": "high",
+      "finishedOn": "2026-12-18T21:02:46.087Z"
     },
     {
       "name": "chat-brick",
@@ -167,7 +168,7 @@
       "brick": "Notification",
       "title": "Notification and delivery records with inbox de-duplication",
       "points": 5,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -176,7 +177,7 @@
       "brick": "Notification",
       "title": "Published templates with safe rendering",
       "points": 3,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -185,7 +186,7 @@
       "brick": "Notification",
       "title": "Retry with backoff and jitter",
       "points": 3,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -239,7 +240,7 @@
       "brick": "Chat",
       "title": "Member status check before chat",
       "points": 2,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -248,7 +249,7 @@
       "brick": "Chat",
       "title": "Delivered state",
       "points": 2,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -257,7 +258,7 @@
       "brick": "Chat",
       "title": "Chat notifications through the brick",
       "points": 2,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {

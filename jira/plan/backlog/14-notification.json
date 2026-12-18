@@ -10,7 +10,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 2,
-        "status": "To Do",
+        "status": "In Progress",
         "story": "As the platform owner, I want the notification socket to never write codes or payload values to the log and to say whether a failed send may be retried, so that sign-in codes stay secret and the Notification brick can stop retrying hopeless sends.",
         "acceptance": [
           [
@@ -151,7 +151,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 5,
-        "status": "To Do",
+        "status": "In Progress",
         "story": "As a member, I want every platform event that concerns me to become exactly one stored notification, so that nothing is lost and nothing arrives twice when a source retries.",
         "acceptance": [
           [
@@ -338,7 +338,7 @@
         "area": "backend",
         "priority": "P1",
         "points": 3,
-        "status": "To Do",
+        "status": "In Progress",
         "story": "As a member, I want every notification to read as a clear sentence in plain English, and as the platform owner I want only approved, versioned wording with known variables, so that no event can inject content or leak data.",
         "acceptance": [
           [
@@ -483,7 +483,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 3,
-        "status": "To Do",
+        "status": "In Progress",
         "story": "As a member, I want an alert that failed because a provider was briefly down to arrive a little later, and as the platform owner I want hopeless sends to stop at once, so that alerts are reliable without hammering providers.",
         "acceptance": [
           [

@@ -93,7 +93,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 5,
-        "status": "To Do",
+        "status": "In Progress",
         "story": "As a developer, I want an event bus socket that bricks publish integration events to after commit and subscribe handlers on, with an in-process adapter now and a broker adapter later, so that bricks react to each other without referencing each other and the platform can move to a message broker by configuration (implements BL-04-05).",
         "acceptance": [
           [
@@ -307,7 +307,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 5,
-        "status": "To Do",
+        "status": "In Progress",
         "story": "As a member with a portal open, I want the server to push a small signal the moment something of mine changes, so that my notifications and chats update instantly instead of waiting for the next poll.",
         "acceptance": [
           [
@@ -481,7 +481,7 @@
         "area": "frontend",
         "priority": "P0",
         "points": 3,
-        "status": "To Do",
+        "status": "In Progress",
         "portal": "public",
         "story": "As a portal developer, I want one realtime client and three hooks in @matrimony/api-client, so that any screen can react to server pushes and fall back to polling without calling the hub or fetch directly.",
         "acceptance": [

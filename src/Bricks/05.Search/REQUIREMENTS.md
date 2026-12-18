@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `search`
 **MVP:** Basic, advanced, preference and combined search over a SQL Server candidate projection, with configurable filters, block and discoverability rules, tenant scope, compatibility scores, saved searches, history and daily alerts.
-**Last updated:** 2026-12-13
+**Last updated:** 2026-12-18
 
 ## 1. Purpose
 

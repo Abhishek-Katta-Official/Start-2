@@ -10,7 +10,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 2,
-        "status": "To Do",
+        "status": "In Progress",
         "story": "As a member, I want chat to stop when the other person's membership is suspended, closed or merged, so that I am never talking to an account the bureau has stopped.",
         "acceptance": [
           [
@@ -133,7 +133,7 @@
         "area": "fullstack",
         "priority": "P1",
         "points": 2,
-        "status": "To Do",
+        "status": "In Progress",
         "portal": "public",
         "story": "As a member, I want to see whether my message has reached the other person's app (Sent, then Delivered), so that I know it went through without seeing whether they read it.",
         "acceptance": [
@@ -269,7 +269,7 @@
         "area": "backend",
         "priority": "P1",
         "points": 2,
-        "status": "To Do",
+        "status": "In Progress",
         "story": "As a member, I want a notification when a connection messages me, grouped per conversation and silent for conversations I muted, so that I notice new messages without a flood.",
         "acceptance": [
           [
