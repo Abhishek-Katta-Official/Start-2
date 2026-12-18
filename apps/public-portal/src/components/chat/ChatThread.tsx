@@ -18,7 +18,7 @@ export function ChatThread({ conversationId }: ChatThreadProps) {
       {conversation && describeConversationNote(conversation) && <Notice tone="warning" title={describeConversationNote(conversation) ?? ''} />}
       {thread.messages.data?.messages.length === 0 && <Notice tone="info" title="No messages yet. Say hello." />}
       <View style={styles.messages}>
-        {thread.messages.data?.messages.map((message) => <ChatMessageBubble key={message.id} message={message} onDelete={thread.remove} />)}
+        {thread.messages.data?.messages.map((message) => <ChatMessageBubble key={message.id} message={message} onDelete={thread.remove} deliveryState={thread.deliveryStateOf(message)} />)}
       </View>
       {conversation?.canSend && <ChatComposer draft={thread.draft} onChangeDraft={thread.setDraft} onSend={thread.send} isSending={thread.isSending} />}
       <ChatSafetyActions

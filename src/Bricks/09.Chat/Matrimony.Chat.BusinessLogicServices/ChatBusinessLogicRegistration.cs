@@ -1,6 +1,7 @@
 using Matrimony.Chat.BusinessLogicServices.Helpers;
 using Matrimony.Chat.BusinessLogicServices.Interfaces;
 using Matrimony.Chat.BusinessLogicServices.Services;
+using Matrimony.SharedKernel.Chat;
 using Matrimony.SharedKernel.Interests;
 using Matrimony.SharedKernel.Safety;
 using Microsoft.Extensions.DependencyInjection;
@@ -26,10 +27,12 @@ public static class ChatBusinessLogicRegistration
             .AddScoped<IConnectionCapabilityReader, ChatCapabilityReader>()
             .AddScoped<IPrivacySafetyEventSubscriber, ChatPrivacySafetySubscriber>()
             .AddScoped<IInterestEventSubscriber, ChatInterestSubscriber>()
+            .AddScoped<IChatEventSubscriber, ChatNotificationSubscriber>()
             .AddScoped<ChatOutboxDispatcher>();
 
     private static IServiceCollection AddChatHelpers(this IServiceCollection services) =>
         services
-            .AddScoped<ChatActorResolver>().AddScoped<ChatEligibility>().AddScoped<ChatRecorder>().AddScoped<ChatCommitter>().AddScoped<ConversationAccess>()
-            .AddScoped<ConversationOpener>().AddScoped<MessageSender>().AddScoped<ChatReporter>().AddScoped<ConversationPairUpdater>();
+            .AddScoped<ChatActorResolver>().AddScoped<ChatMemberStatusGuard>().AddScoped<ChatEligibility>().AddScoped<ChatRecorder>().AddScoped<ChatCommitter>().AddScoped<ConversationAccess>()
+            .AddScoped<ConversationOpener>().AddScoped<MessageSender>().AddScoped<ChatReporter>().AddScoped<ConversationPairUpdater>()
+            .AddScoped<ChatReceiptRecorder>().AddScoped<ConversationResponder>().AddScoped<ChatNotificationGate>();
 }

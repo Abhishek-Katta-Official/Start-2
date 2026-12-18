@@ -18,6 +18,8 @@ public sealed class ChatOutboxMessage : AuditableEntity
 
     public Guid RecipientMemberUserId { get; private set; }
 
+    public long? Sequence { get; private set; }
+
     public DateTimeOffset OccurredOn { get; private set; }
 
     public DateTimeOffset? PublishedOn { get; private set; }
@@ -26,8 +28,8 @@ public sealed class ChatOutboxMessage : AuditableEntity
 
     public string? LastError { get; private set; }
 
-    public static ChatOutboxMessage Create(string eventType, Guid conversationId, Guid senderMemberUserId, Guid recipientMemberUserId, DateTimeOffset now) =>
-        new() { EventType = eventType, ConversationId = conversationId, SenderMemberUserId = senderMemberUserId, RecipientMemberUserId = recipientMemberUserId, OccurredOn = now };
+    public static ChatOutboxMessage Create(string eventType, Guid conversationId, Guid senderMemberUserId, Guid recipientMemberUserId, DateTimeOffset now, long? sequence = null) =>
+        new() { EventType = eventType, ConversationId = conversationId, SenderMemberUserId = senderMemberUserId, RecipientMemberUserId = recipientMemberUserId, OccurredOn = now, Sequence = sequence };
 
     public void MarkPublished(DateTimeOffset now) => (PublishedOn, AttemptCount, LastError) = (now, AttemptCount + 1, null);
 

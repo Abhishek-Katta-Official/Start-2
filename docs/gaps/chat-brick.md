@@ -21,7 +21,7 @@ Last reviewed: 2026-12-06. Overall coverage: about 55 % (conversations, eligibil
 | Area | Evidence |
 |------|----------|
 | Domain and schema (CHAT-01) | `Conversation` (canonical member pair, `CHT-` number from a sequence, `LastSequence`, preview), `ChatMessage` (client message id, per-conversation `Sequence`, sender member and actor, delegated flag), `ConversationPreference` (read sequence, unread count, mute/archive/pin), `ConversationStatusHistory`, `ChatReportReference`, `ChatOutboxMessage`. Migration `AddConversations`. |
-| Eligibility (CHAT-02, CHAT-001, CHAT-002) | `ChatEligibility`: an active Interest connection, the PrivacySafety `chat.send` decision (fails closed) and `CHAT_ENABLED` on either member. Shortlisting alone never opens chat. |
+| Eligibility (CHAT-02, CHAT-001, CHAT-002) | `ChatEligibility`: an active Interest connection, both members' membership not stopped (`IMemberStatusReader`, CHAT-17), the PrivacySafety `chat.send` decision (fails closed) and `CHAT_ENABLED` on either member. Shortlisting alone never opens chat. |
 | Conversation APIs (CHAT-03) | `POST/GET /conversations`, `GET /conversations/{id}`, `PUT /preferences`, `POST /close`; opening is idempotent per pair; a closed pair can open a new conversation. |
 | Messages (CHAT-04, CHAT-003, CHAT-004, CHAT-007) | `POST /conversations/{id}/messages` rechecks participant, delegation and eligibility on every send; the same `clientMessageId` returns the original message; non-active conversations reject sends. Edit within 15 minutes and delete by the sender only. |
 | History (CHAT-05, CHAT-013) | `GET /conversations/{id}/messages?before=&after=&limit=` ordered by sequence, limit capped. |
@@ -41,7 +41,7 @@ Last reviewed: 2026-12-06. Overall coverage: about 55 % (conversations, eligibil
 |------|--------|-----|--------------------|
 | Real-time | Missing | SignalR hub with JWT auth, per-conversation groups, typing and reconnect sync; the portal polls today. | CHAT-07; CHAT-014 |
 | Attachments | Missing | Upload through `IFileStorage`, malware-scan socket, quarantine, signed short-lived download URLs. | CHAT-08; CHAT-005, CHAT-009, CHAT-010 |
-| Notifications | Missing | New-message notifications (muted conversations skipped) once the Notification brick exists. | CHAT-11; CHAT-015 |
+| Notifications | Built (CHAT-11) | New-message notifications (muted conversations skipped) through INotificationRequestPublisher; sequence is not in ChatEventEnvelope, so the request carries conversation id only. | CHAT-11; CHAT-015 |
 | Retention | Missing | Retention policy job and member deletion clean-up (`MemberDeletionRequested`). | CHAT-017 |
 | Tenant and branch scope | Missing | Conversations are platform-wide; staff views are not scoped. | CHAT-018 |
 | Moderation tools | Partial | Reports reach the moderation queue; no staff transcript view (audited), no `UnderReview` transition from a case, no `ChatSuspend` action effect yet. | CHAT-12 |
@@ -56,8 +56,8 @@ Planned 2026-12-14 in [cycle-2.md](../process/cycles/cycle-2.md); stories in `ji
 | Gap | Story | Cycle 2 scope | Status |
 |-----|-------|---------------|--------|
 | Real-time (CHAT-07; CHAT-014) | CHAT-07 | Pushes through the platform realtime socket (`IRealtimePublisher`, `/hubs/realtime`) from the outbox after commit; id-only hints; fetch after the last sequence on reconnect; polling only while realtime is offline. Typing and presence stay open. | Planned |
-| Notifications (CHAT-11; CHAT-015) | CHAT-11 | `chat.message_received` through the Notification brick, grouped per conversation, skipped when muted, generic text | Planned |
-| Delivered state (market CY2-6) | CHAT-16 | `LastDeliveredSequence`, `POST /conversations/{id}/delivered`, Sent and Delivered on the sender's messages; read receipts stay private | Planned |
-| Suspended or closed members still reach Chat (missing-parts P0-5) | CHAT-17 | Both members Active through `IMemberStatusReader` on open and send | Planned |
+| Notifications (CHAT-11; CHAT-015) | CHAT-11 | `chat.message_received` through the Notification brick, grouped per conversation, skipped when muted, generic text | Built |
+| Delivered state (market CY2-6) | CHAT-16 | `LastDeliveredSequence`, `POST /conversations/{id}/delivered`, Sent and Delivered on the sender's messages; read receipts stay private | Built |
+| Suspended or closed members still reach Chat (missing-parts P0-5) | CHAT-17 | Both members Active through `IMemberStatusReader` on open and send | Built: `ChatMemberStatusGuard` reads the pair in one batched call before the privacy decision; `ChatMemberStatusRules` refuses Inactive, Suspended, ClosureRequested, DeletionRequested, Closed and Merged (the caller gets `chat.restricted`, the other member's status is never named: `chat.not_available`); a reader failure fails closed. A member without a member account (legacy) is not refused, as in Interest. |
 
 Decision 7 above (polling) becomes the fallback only once CHAT-07 is verified. Still open after cycle 2: attachments, retention, tenant and branch scope, moderation transcript view, abuse controls, Data Entry Portal view, typing and presence, realtime for delegates, read receipts as a member setting (CY2-13).

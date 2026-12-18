@@ -14,4 +14,5 @@ export interface Conversation {
   isArchived: boolean;
   isPinned: boolean;
   canSend: boolean;
+  counterpartDeliveredSequence: number;
 }

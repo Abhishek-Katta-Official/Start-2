@@ -166,6 +166,9 @@ namespace Matrimony.Chat.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("SenderMemberUserId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<long?>("Sequence")
+                        .HasColumnType("bigint");
+
                     b.Property<string>("UpdatedBy")
                         .HasMaxLength(128)
                         .HasColumnType("nvarchar(128)");
@@ -353,6 +356,12 @@ namespace Matrimony.Chat.Infrastructure.Persistence.Migrations
 
                     b.Property<bool>("IsPinned")
                         .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LastDeliveredOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<long>("LastDeliveredSequence")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTimeOffset?>("LastReadOn")
                         .HasColumnType("datetimeoffset");

@@ -20,7 +20,9 @@ public interface IConversationRepository
 
     Task<ConversationPreference?> FindPreferenceAsync(Guid conversationId, Guid memberUserId, CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<ConversationPreference>> ListPreferencesAsync(Guid memberUserId, CancellationToken cancellationToken);
+    Task<IReadOnlyList<ConversationPreference>> ListPreferencesForConversationAsync(Guid conversationId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<ConversationPreference>> ListPreferencesAcrossConversationsOfAsync(Guid memberUserId, CancellationToken cancellationToken);
 
     Task<int> CountAsync(CancellationToken cancellationToken);
 }

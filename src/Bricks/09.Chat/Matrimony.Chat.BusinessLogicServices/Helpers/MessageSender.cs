@@ -26,6 +26,6 @@ public sealed class MessageSender(IChatMessageRepository messages, ConversationA
     private async Task CountForRecipientAsync(Conversation conversation, Guid senderMemberUserId, CancellationToken cancellationToken)
     {
         (await access.RequirePreferenceAsync(conversation, conversation.OtherMember(senderMemberUserId), cancellationToken)).CountIncoming();
-        recorder.Raise(ChatEventTypes.MessageSent, conversation, senderMemberUserId);
+        recorder.Raise(ChatEventTypes.MessageSent, conversation, senderMemberUserId, conversation.LastSequence);
     }
 }
