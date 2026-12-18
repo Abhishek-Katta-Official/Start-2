@@ -34,8 +34,13 @@ public sealed class ConversationRepository(ChatDbContext context) : IConversatio
     public Task<ConversationPreference?> FindPreferenceAsync(Guid conversationId, Guid memberUserId, CancellationToken cancellationToken) =>
         context.ConversationPreferences.FirstOrDefaultAsync(preference => preference.ConversationId == conversationId && preference.MemberUserId == memberUserId, cancellationToken);
 
-    public async Task<IReadOnlyList<ConversationPreference>> ListPreferencesAsync(Guid memberUserId, CancellationToken cancellationToken) =>
-        await context.ConversationPreferences.AsNoTracking().Where(preference => preference.MemberUserId == memberUserId).ToListAsync(cancellationToken);
+    public async Task<IReadOnlyList<ConversationPreference>> ListPreferencesForConversationAsync(Guid conversationId, CancellationToken cancellationToken) =>
+        await context.ConversationPreferences.Where(preference => preference.ConversationId == conversationId).ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<ConversationPreference>> ListPreferencesAcrossConversationsOfAsync(Guid memberUserId, CancellationToken cancellationToken) =>
+        await context.ConversationPreferences.AsNoTracking()
+            .Where(preference => context.Conversations.Any(conversation => conversation.Id == preference.ConversationId && (conversation.MemberAUserId == memberUserId || conversation.MemberBUserId == memberUserId)))
+            .ToListAsync(cancellationToken);
 
     public Task<int> CountAsync(CancellationToken cancellationToken) => context.Conversations.CountAsync(cancellationToken);
 }

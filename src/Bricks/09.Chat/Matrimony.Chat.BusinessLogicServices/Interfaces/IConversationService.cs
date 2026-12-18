@@ -13,6 +13,8 @@ public interface IConversationService
 
     Task<ConversationResponse> MarkReadAsync(Guid actorUserId, Guid? memberUserId, Guid conversationId, MarkReadRequest request, CancellationToken cancellationToken);
 
+    Task<ConversationResponse> MarkDeliveredAsync(Guid actorUserId, Guid? memberUserId, Guid conversationId, MarkDeliveredRequest request, CancellationToken cancellationToken);
+
     Task<ConversationResponse> UpdatePreferencesAsync(Guid actorUserId, Guid? memberUserId, Guid conversationId, ConversationPreferenceRequest request, CancellationToken cancellationToken);
 
     Task<ConversationResponse> CloseAsync(Guid actorUserId, Guid? memberUserId, Guid conversationId, CloseConversationRequest request, CancellationToken cancellationToken);

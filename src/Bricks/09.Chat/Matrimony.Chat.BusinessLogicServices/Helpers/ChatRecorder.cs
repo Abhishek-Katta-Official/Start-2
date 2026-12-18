@@ -14,8 +14,8 @@ public sealed class ChatRecorder(IConversationRepository conversations, IChatOut
         Raise(EventFor(change.To), conversation, conversation.MemberAUserId);
     }
 
-    public void Raise(string eventType, Conversation conversation, Guid senderMemberUserId) =>
-        outbox.Add(ChatOutboxMessage.Create(eventType, conversation.Id, senderMemberUserId, conversation.OtherMember(senderMemberUserId), timeProvider.GetUtcNow()));
+    public void Raise(string eventType, Conversation conversation, Guid senderMemberUserId, long? sequence = null) =>
+        outbox.Add(ChatOutboxMessage.Create(eventType, conversation.Id, senderMemberUserId, conversation.OtherMember(senderMemberUserId), timeProvider.GetUtcNow(), sequence));
 
     private static string EventFor(ConversationStatus status) =>
         status switch

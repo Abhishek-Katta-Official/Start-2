@@ -1,6 +1,5 @@
 using Matrimony.Chat.BusinessLogicServices.Helpers;
 using Matrimony.Chat.BusinessLogicServices.Interfaces;
-using Matrimony.Chat.BusinessLogicServices.Mappers;
 using Matrimony.Chat.Domain.Enums;
 using Matrimony.Chat.Domain.Repositories;
 using Matrimony.Chat.Domain.Rules;
@@ -19,6 +18,8 @@ public sealed class ConversationService(
     ChatRecorder recorder,
     ChatReporter reporter,
     ChatCommitter committer,
+    ChatReceiptRecorder receipts,
+    ConversationResponder responder,
     TimeProvider timeProvider) : IConversationService
 {
     public async Task<ConversationResponse> OpenAsync(Guid actorUserId, Guid? memberUserId, OpenConversationRequest request, CancellationToken cancellationToken)
@@ -26,28 +27,33 @@ public sealed class ConversationService(
         var member = await actors.ResolveMemberAsync(actorUserId, memberUserId, cancellationToken);
         var conversation = await opener.OpenOrFindAsync(actorUserId, member, request.OtherMemberUserId, cancellationToken);
         await committer.CommitAsync(cancellationToken);
-        return conversation.MapToResponse(member, await conversations.FindPreferenceAsync(conversation.Id, member, cancellationToken));
+        return await responder.RespondAsync(conversation, member, cancellationToken);
     }
 
-    public async Task<IReadOnlyList<ConversationResponse>> ListAsync(Guid actorUserId, Guid? memberUserId, CancellationToken cancellationToken)
-    {
-        var member = await actors.ResolveMemberAsync(actorUserId, memberUserId, cancellationToken);
-        var preferences = (await conversations.ListPreferencesAsync(member, cancellationToken)).ToDictionary(preference => preference.ConversationId);
-        return (await conversations.ListForMemberAsync(member, cancellationToken)).Select(conversation => conversation.MapToResponse(member, preferences.GetValueOrDefault(conversation.Id))).ToList();
-    }
+    public async Task<IReadOnlyList<ConversationResponse>> ListAsync(Guid actorUserId, Guid? memberUserId, CancellationToken cancellationToken) =>
+        await responder.ListAsync(await actors.ResolveMemberAsync(actorUserId, memberUserId, cancellationToken), cancellationToken);
 
     public async Task<ConversationResponse> FindAsync(Guid actorUserId, Guid? memberUserId, Guid conversationId, CancellationToken cancellationToken)
     {
         var (conversation, member) = await access.RequireAsync(actorUserId, conversationId, memberUserId, cancellationToken);
-        return conversation.MapToResponse(member, await conversations.FindPreferenceAsync(conversation.Id, member, cancellationToken));
+        return await responder.RespondAsync(conversation, member, cancellationToken);
     }
 
     public async Task<ConversationResponse> MarkReadAsync(Guid actorUserId, Guid? memberUserId, Guid conversationId, MarkReadRequest request, CancellationToken cancellationToken)
     {
         var (conversation, member) = await access.RequireAsync(actorUserId, conversationId, memberUserId, cancellationToken);
         var preference = await access.RequirePreferenceAsync(conversation, member, cancellationToken);
-        if (preference.MarkRead(request.UpToSequence, conversation.LastSequence, timeProvider.GetUtcNow())) await committer.CommitAsync(cancellationToken);
-        return conversation.MapToResponse(member, preference);
+        receipts.MarkRead(conversation, preference, request.UpToSequence);
+        await committer.CommitAsync(cancellationToken);
+        return await responder.RespondAsync(conversation, member, cancellationToken);
+    }
+
+    public async Task<ConversationResponse> MarkDeliveredAsync(Guid actorUserId, Guid? memberUserId, Guid conversationId, MarkDeliveredRequest request, CancellationToken cancellationToken)
+    {
+        var (conversation, member) = await access.RequireAsync(actorUserId, conversationId, memberUserId, cancellationToken);
+        receipts.MarkDelivered(conversation, await access.RequirePreferenceAsync(conversation, member, cancellationToken), request.UpToSequence);
+        await committer.CommitAsync(cancellationToken);
+        return await responder.RespondAsync(conversation, member, cancellationToken);
     }
 
     public async Task<ConversationResponse> UpdatePreferencesAsync(Guid actorUserId, Guid? memberUserId, Guid conversationId, ConversationPreferenceRequest request, CancellationToken cancellationToken)
@@ -56,7 +62,7 @@ public sealed class ConversationService(
         var preference = await access.RequirePreferenceAsync(conversation, member, cancellationToken);
         preference.Apply(request.IsMuted, request.IsArchived, request.IsPinned);
         await committer.CommitAsync(cancellationToken);
-        return conversation.MapToResponse(member, preference);
+        return await responder.RespondAsync(conversation, member, cancellationToken);
     }
 
     public async Task<ConversationResponse> CloseAsync(Guid actorUserId, Guid? memberUserId, Guid conversationId, CloseConversationRequest request, CancellationToken cancellationToken)
@@ -65,7 +71,7 @@ public sealed class ConversationService(
         var reason = request.Reason.TrimToNull() is { } text ? $"{ChatReasons.ClosedByMember}: {(text.Length > 150 ? text[..150] : text)}" : ChatReasons.ClosedByMember;
         recorder.RecordStatus(conversation, conversation.MoveTo(ConversationStatus.Closed, reason, timeProvider.GetUtcNow()), actorUserId);
         await committer.CommitAsync(cancellationToken);
-        return conversation.MapToResponse(member, await conversations.FindPreferenceAsync(conversation.Id, member, cancellationToken));
+        return await responder.RespondAsync(conversation, member, cancellationToken);
     }
 
     public async Task<ChatReportResponse> ReportAsync(Guid actorUserId, Guid? memberUserId, Guid conversationId, ReportConversationRequest request, CancellationToken cancellationToken)

@@ -1,4 +1,5 @@
 import type { ChatMessage, Conversation } from '@matrimony/api-client';
+import type { ChatDeliveryState } from '../types/ChatDeliveryState';
 
 const formatMoment = (value: string) => new Date(value).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
@@ -36,6 +37,10 @@ export function describeMessageMeta(message: ChatMessage): string {
   ]
     .filter(Boolean)
     .join(' · ');
+}
+
+export function describeMessageLabel(message: ChatMessage, deliveryState?: ChatDeliveryState): string {
+  return [message.isMine ? 'You' : 'Them', formatMoment(message.sentOn), deliveryState, describeMessageText(message)].filter(Boolean).join(', ');
 }
 
 export function describeMessageText(message: ChatMessage): string {

@@ -26,6 +26,8 @@ export const chatApi = {
   editMessage: (messageId: string, text: string, memberUserId?: string) => send<ChatMessage>(`/messages/${messageId}`, 'PUT', { text }, memberUserId),
   deleteMessage: (messageId: string, memberUserId?: string) => requestJson<ChatMessage>(chatUrl(`/messages/${messageId}`, { memberUserId }), { method: 'DELETE' }),
   markRead: (conversationId: string, upToSequence: number, memberUserId?: string) => send<Conversation>(`/conversations/${conversationId}/read`, 'POST', { upToSequence }, memberUserId),
+  markDelivered: (conversationId: string, upToSequence: number, memberUserId?: string) =>
+    send<Conversation>(`/conversations/${conversationId}/delivered`, 'POST', { upToSequence }, memberUserId),
   updatePreferences: (conversationId: string, request: ConversationPreferenceRequest, memberUserId?: string) =>
     send<Conversation>(`/conversations/${conversationId}/preferences`, 'PUT', request, memberUserId),
   close: (conversationId: string, reason: string | null, memberUserId?: string) => send<Conversation>(`/conversations/${conversationId}/close`, 'POST', { reason }, memberUserId),

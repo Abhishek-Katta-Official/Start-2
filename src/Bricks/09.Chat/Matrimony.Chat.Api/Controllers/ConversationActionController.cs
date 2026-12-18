@@ -18,6 +18,10 @@ public sealed class ConversationActionController(IConversationService service) :
     public Task<IResult> MarkReadAsync(Guid conversationId, MarkReadRequest request, Guid? memberUserId, CancellationToken cancellationToken) =>
         service.MarkReadAsync(User.ReadUserId(), memberUserId, conversationId, request, cancellationToken).ToOkAsync();
 
+    [HttpPost("delivered")]
+    public Task<IResult> MarkDeliveredAsync(Guid conversationId, MarkDeliveredRequest request, Guid? memberUserId, CancellationToken cancellationToken) =>
+        service.MarkDeliveredAsync(User.ReadUserId(), memberUserId, conversationId, request, cancellationToken).ToOkAsync();
+
     [HttpPut("preferences")]
     public Task<IResult> UpdatePreferencesAsync(Guid conversationId, ConversationPreferenceRequest request, Guid? memberUserId, CancellationToken cancellationToken) =>
         service.UpdatePreferencesAsync(User.ReadUserId(), memberUserId, conversationId, request, cancellationToken).ToOkAsync();

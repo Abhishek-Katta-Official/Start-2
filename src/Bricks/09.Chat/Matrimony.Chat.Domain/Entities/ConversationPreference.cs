@@ -16,6 +16,10 @@ public sealed class ConversationPreference : AuditableEntity
 
     public DateTimeOffset? LastReadOn { get; private set; }
 
+    public long LastDeliveredSequence { get; private set; }
+
+    public DateTimeOffset? LastDeliveredOn { get; private set; }
+
     public int UnreadCount { get; private set; }
 
     public bool IsMuted { get; private set; }
@@ -32,6 +36,15 @@ public sealed class ConversationPreference : AuditableEntity
     {
         if (upToSequence <= LastReadSequence) return false;
         (LastReadSequence, LastReadOn, UnreadCount) = (Math.Min(upToSequence, lastSequence), now, upToSequence >= lastSequence ? 0 : UnreadCount);
+        MarkDelivered(LastReadSequence, lastSequence, now);
+        return true;
+    }
+
+    public bool MarkDelivered(long upToSequence, long lastSequence, DateTimeOffset now)
+    {
+        var capped = Math.Min(upToSequence, lastSequence);
+        if (capped <= LastDeliveredSequence) return false;
+        (LastDeliveredSequence, LastDeliveredOn) = (capped, now);
         return true;
     }
 
