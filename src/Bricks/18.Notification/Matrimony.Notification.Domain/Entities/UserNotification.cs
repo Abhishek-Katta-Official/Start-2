@@ -92,6 +92,13 @@ public sealed class UserNotification : AuditableEntity
         RefreshStatus(now);
     }
 
+    public IReadOnlyList<NotificationDelivery> LeaseDueDeliveries(DateTimeOffset now, TimeSpan leaseDuration)
+    {
+        var leased = _deliveries.Where(delivery => delivery.TryLease(now, leaseDuration)).ToList();
+        Status = leased.Count > 0 && Status == UserNotificationStatus.Pending ? UserNotificationStatus.Processing : Status;
+        return leased;
+    }
+
     public void RefreshStatus(DateTimeOffset now)
     {
         Status = NotificationLifecycle.Aggregate(Status, _deliveries.Select(delivery => delivery.Status).ToList());

@@ -16,6 +16,8 @@ public static class NotificationOutcomeCodes
 
     public const string TemplateImmutable = "notification.template_immutable";
 
+    public const string ConcurrentChange = "notification.concurrent_change";
+
     private static readonly HashSet<string> Rejections = [UnknownType, InvalidDeepLink, PayloadTooLarge, UnknownVariable];
 
     public static bool IsRejection(string code) => Rejections.Contains(code);

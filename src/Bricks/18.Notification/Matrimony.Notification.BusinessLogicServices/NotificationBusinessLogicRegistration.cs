@@ -15,7 +15,7 @@ public static class NotificationBusinessLogicRegistration
     {
         services.TryAddSingleton(TimeProvider.System);
         services.AddOptions<NotificationOptions>().BindConfiguration(NotificationOptions.SectionName);
-        return services.AddNotificationHelpers().AddNotificationServices();
+        return services.AddSingleton<IJitterSource, SharedRandomJitterSource>().AddNotificationIntake().AddNotificationDelivery().AddNotificationServices();
     }
 
     public static IServiceCollection AddNotificationSchedule(this IServiceCollection services) =>
@@ -26,10 +26,17 @@ public static class NotificationBusinessLogicRegistration
             .AddScoped<INotificationStatisticsService, NotificationStatisticsService>()
             .AddScoped<INotificationRequestPublisher, BusNotificationRequestPublisher>()
             .AddScoped<IIntegrationEventHandler, NotificationRequestedHandler>()
-            .AddScoped<NotificationOutboxDispatcher>();
+            .AddScoped<NotificationOutboxDispatcher>()
+            .AddScoped<NotificationDeliveryWorker>()
+            .AddScoped<NotificationRetentionJob>();
 
-    private static IServiceCollection AddNotificationHelpers(this IServiceCollection services) =>
+    private static IServiceCollection AddNotificationIntake(this IServiceCollection services) =>
         services
             .AddScoped<EnabledChannelReader>().AddScoped<NotificationIntake>().AddScoped<NotificationRecorder>()
             .AddScoped<NotificationBuilder>().AddScoped<NotificationContentComposer>().AddScoped<NotificationCommitter>().AddScoped<NotificationWorkScheduler>();
+
+    private static IServiceCollection AddNotificationDelivery(this IServiceCollection services) =>
+        services
+            .AddScoped<DeliverySender>().AddScoped<DeliveryAttemptRecorder>().AddScoped<NotificationAttemptCommitter>()
+            .AddScoped<DeliveryLeaseClaimer>().AddScoped<NotificationDeliveryProcessor>();
 }

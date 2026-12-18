@@ -13,6 +13,11 @@ public static class NotificationOutboxMapper
             new NotificationCreatedPayload(notification.Id, notification.RecipientUserId, notification.TypeCode, notification.Category.ToString()),
             NotificationJson.Options);
 
+    public static string MapToDeliveryFailedPayload(this UserNotification notification, NotificationDelivery delivery) =>
+        JsonSerializer.Serialize(
+            new NotificationDeliveryFailedPayload(notification.Id, notification.RecipientUserId, delivery.Channel.ToString(), delivery.FailureCode),
+            NotificationJson.Options);
+
     public static IntegrationEvent MapToIntegrationEvent(this NotificationOutboxMessage message) =>
         new(
             message.Id,

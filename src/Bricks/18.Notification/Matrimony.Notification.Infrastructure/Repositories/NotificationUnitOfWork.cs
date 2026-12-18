@@ -28,7 +28,7 @@ public sealed class NotificationUnitOfWork(NotificationDbContext context) : INot
         catch (Exception exception)
         {
             context.ChangeTracker.Clear();
-            SaveFailureTranslator.ThrowWhenDuplicateKey(exception);
+            SaveFailureTranslator.ThrowWhenKnown(exception);
             throw;
         }
     }

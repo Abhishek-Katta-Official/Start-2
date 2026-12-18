@@ -29,16 +29,24 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md). Spec: [docs/specs/18-
 - `NotificationComposer` picks the Published template for each channel (`TemplateSelector`: recipient locale, then `Notification:DefaultLocale` en-IN) and renders it with `TemplateRenderer`: `{{name}}` placeholders only (`PlaceholderParser`), every request variable and placeholder must be in the template's allowed variables (`notification.unknown_variable` rejects the request), values HTML-encoded for Email and plain elsewhere (`ChannelEncoder`), Email bodies sanitized (`HtmlBodySanitizer`), Sms cut at 160 and Push at 120 characters.
 - The notification stores the rendered InApp title and body with `TemplateCode` and `TemplateVersion`; each queued external delivery stores its rendered subject and body. Without a Published InApp template the catalogue wording is used (no version); without one for an external channel that delivery is `Failed` with `notification.template_not_published`.
 
+## Delivery worker, retries and retention (NTF-08)
+
+- `NotificationDeliveryWorker` runs when intake queues an external delivery and every minute (`NotificationSchedule`). It lists notifications with due deliveries (Queued, `NextAttemptOn` reached, no live lease), then one notification at a time: leases the due deliveries for 2 minutes (`DeliveryLeaseClaimer`; the row version makes a second pod's claim fail, so each delivery is attempted once per lease), sends each through `INotificationDispatcher` (`DeliverySender`; recipient = user id, values = notification number, rendered subject and body) and records the receipt (`DeliveryAttemptRecorder`).
+- An accepted receipt makes the delivery `Submitted` (never `Delivered` until provider receipts exist). A `Permanent` failure is `Failed` at once. A `Transient` failure (or an exception) stays `Queued` with `NextAttemptOn = now + random(0, min(30 s x 2^(attempt-1), 1 h))` (`RetrySchedule`, full jitter, `IJitterSource`); after 6 attempts it is `Failed` with `max_attempts` (dead letter). Every final failure writes `NotificationDeliveryFailed` to the outbox (`notification.delivery_failed.v1` on the bus).
+- The notification status follows its deliveries (`NotificationLifecycle`): `Processing` while attempts run, then `Sent`, `PartiallySent` or `Failed`.
+- `NotificationRetentionJob` (daily 03:00 UTC) deletes notifications and their deliveries after 90 days, inbox entries and published outbox messages after 30 days.
+- The worker logs notification number, channel, attempt, status and failure code only.
+
 One-time secrets (`identity.otp`, `identity.contact_verification`, `identity.password_reset`, `tenant.invitation`) are not in the catalogue and never enter the brick.
 
 ## Projects
 
 | Project | Contains | References |
 |---------|----------|------------|
-| `Matrimony.Notification.Domain` | `Entities/` (`UserNotification`, `NotificationDelivery`, `NotificationInboxEntry`, `NotificationOutboxMessage`, `NotificationTemplate`), `Enums/`, `Repositories/`, `Rules/` (`NotificationTypeCatalogue`, `NotificationDeepLinkRules`, `NotificationRequestRules`, `NotificationLifecycle`, `DeliveryChannelRules`, `NotificationWordingCatalogue`, `TemplateLifecycle`, `TemplateRenderer`, `NotificationComposer`) | SharedKernel |
+| `Matrimony.Notification.Domain` | `Entities/` (`UserNotification`, `NotificationDelivery`, `NotificationInboxEntry`, `NotificationOutboxMessage`, `NotificationTemplate`), `Enums/`, `Repositories/`, `Rules/` (`NotificationTypeCatalogue`, `NotificationDeepLinkRules`, `NotificationRequestRules`, `NotificationLifecycle`, `DeliveryChannelRules`, `NotificationWordingCatalogue`, `TemplateLifecycle`, `TemplateRenderer`, `NotificationComposer`, `RetrySchedule`, `DeliveryAttemptRules`) | SharedKernel |
 | `Matrimony.Notification.Models` | `ValueObjects/NotificationStatistics` | none |
 | `Matrimony.Notification.DTOs` | `Responses/NotificationStatisticsResponse` | none |
-| `Matrimony.Notification.BusinessLogicServices` | `Interfaces/`, `Services/` (publisher, handler, outbox dispatcher, schedule, statistics), `Helpers/` (intake steps), `Mappers/`, `Options/` | Domain, Models, DTOs, Integrations.Abstractions |
+| `Matrimony.Notification.BusinessLogicServices` | `Interfaces/`, `Services/` (publisher, handler, outbox dispatcher, delivery worker, retention job, schedule, statistics), `Helpers/` (intake and delivery steps), `Mappers/`, `Options/` | Domain, Models, DTOs, Integrations.Abstractions |
 | `Matrimony.Notification.Infrastructure` | `Persistence/NotificationDbContext` (schema `notification`), `Configurations/`, `Migrations/`, `Repositories/` | Domain, DataLayer |
 | `Matrimony.Notification.Api` | `Controllers/NotificationController` | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Notification.Mcp` | `Tools/NotificationTools` | BusinessLogicServices, DTOs, Infrastructure |
@@ -48,6 +56,8 @@ One-time secrets (`identity.otp`, `identity.contact_verification`, `identity.pas
 | Key | Default | Meaning |
 |-----|---------|---------|
 | `Notification:Channels:Enabled` | `InApp`, `Email`, `Sms` | External channels the brick may queue. Push stays off until device registration exists. |
+| `Notification:Retry:BaseDelaySeconds`, `MaxDelaySeconds`, `MaxAttempts`, `LeaseSeconds` | 30, 3600, 6, 120 | Retry backoff and lease. |
+| `Notification:Retention:Days`, `InboxDays` | 90, 30 | Retention of notifications and of inbox entries. |
 | `Notification:DefaultLocale` | `en-IN` | Template locale used when the recipient's locale has no Published template. |
 
 ## REST endpoints
@@ -66,4 +76,4 @@ The scaffold `GET /api/notifications`, `GET /api/notifications/{id}` and `POST /
 
 ## Tests
 
-`tests/Matrimony.Notification.Tests`: intake (channels, duplicates, rejections, payload limit, templates), type and wording catalogues, deep-link rules, aggregate status, template lifecycle and selection, and the renderer (allowlist, HTML encoding, sanitizer, Sms and Push limits).
+`tests/Matrimony.Notification.Tests`: intake (channels, duplicates, rejections, payload limit, templates), type and wording catalogues, deep-link rules, aggregate status, template lifecycle and selection, the renderer (allowlist, HTML encoding, sanitizer, Sms and Push limits), the retry schedule, leases, attempt outcomes and the delivery worker (transient retries, permanent failure, dead letter).

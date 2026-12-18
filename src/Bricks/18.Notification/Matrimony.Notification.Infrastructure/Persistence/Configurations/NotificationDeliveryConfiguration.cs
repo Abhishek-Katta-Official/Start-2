@@ -13,19 +13,21 @@ public sealed class NotificationDeliveryConfiguration : IEntityTypeConfiguration
         MapColumns(builder);
         MapContent(builder);
         builder.HasIndex(delivery => new { delivery.NotificationId, delivery.Channel }).IsUnique();
+        builder.HasIndex(delivery => new { delivery.Status, delivery.NextAttemptOn });
     }
 
     private static void MapColumns(EntityTypeBuilder<NotificationDelivery> builder)
     {
         builder.Property(delivery => delivery.Channel).StoreAsRequiredString(20);
         builder.Property(delivery => delivery.Status).StoreAsRequiredString(20);
-        builder.Property(delivery => delivery.Provider).HasMaxLength(60);
-        builder.Property(delivery => delivery.ProviderMessageReference).HasMaxLength(200);
+        builder.Property(delivery => delivery.FailureKind).StoreAsRequiredString(20);
         builder.Property(delivery => delivery.FailureCode).HasMaxLength(60);
     }
 
     private static void MapContent(EntityTypeBuilder<NotificationDelivery> builder)
     {
+        builder.Property(delivery => delivery.Provider).HasMaxLength(60);
+        builder.Property(delivery => delivery.ProviderMessageReference).HasMaxLength(200);
         builder.Property(delivery => delivery.RenderedSubject).HasMaxLength(NotificationDelivery.MaximumSubjectLength);
         builder.Property(delivery => delivery.RenderedBody).HasMaxLength(NotificationDelivery.MaximumBodyLength);
     }

@@ -59,10 +59,21 @@ namespace Matrimony.Notification.Infrastructure.Persistence.Migrations
                         .HasMaxLength(60)
                         .HasColumnType("nvarchar(60)");
 
+                    b.Property<string>("FailureKind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
                     b.Property<DateTimeOffset?>("LastAttemptOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("LeaseExpiresOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("NextAttemptOn")
                         .HasColumnType("datetimeoffset");
 
                     b.Property<Guid>("NotificationId")
@@ -108,6 +119,8 @@ namespace Matrimony.Notification.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("NotificationId", "Channel")
                         .IsUnique();
+
+                    b.HasIndex("Status", "NextAttemptOn");
 
                     b.ToTable("NotificationDeliveries", "notification");
                 });
