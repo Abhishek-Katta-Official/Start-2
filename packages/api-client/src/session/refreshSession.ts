@@ -6,10 +6,12 @@ import { sessionStore } from './sessionStore';
 
 let inFlight: Promise<Session | null> | null = null;
 
+const rejectedStatuses = new Set([400, 401, 403]);
+
 const keepOrClear = async (response: Response): Promise<Session | null> => {
   const session = response.ok ? ((await response.json()) as Session) : null;
   if (session) sessionStore.save(session);
-  else sessionStore.clear();
+  else if (rejectedStatuses.has(response.status)) sessionStore.clear();
   return session;
 };
 
