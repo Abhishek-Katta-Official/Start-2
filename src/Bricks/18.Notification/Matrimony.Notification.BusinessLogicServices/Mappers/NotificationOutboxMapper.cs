@@ -1,0 +1,31 @@
+using System.Text.Json;
+using Matrimony.Integrations.Abstractions.Messaging;
+using Matrimony.Notification.BusinessLogicServices.Helpers;
+using Matrimony.Notification.Domain.Entities;
+using Matrimony.Notification.Domain.Rules;
+
+namespace Matrimony.Notification.BusinessLogicServices.Mappers;
+
+public static class NotificationOutboxMapper
+{
+    public static string MapToCreatedPayload(this UserNotification notification) =>
+        JsonSerializer.Serialize(
+            new NotificationCreatedPayload(notification.Id, notification.RecipientUserId, notification.TypeCode, notification.Category.ToString()),
+            NotificationJson.Options);
+
+    public static string MapToDeliveryFailedPayload(this UserNotification notification, NotificationDelivery delivery) =>
+        JsonSerializer.Serialize(
+            new NotificationDeliveryFailedPayload(notification.Id, notification.RecipientUserId, delivery.Channel.ToString(), delivery.FailureCode),
+            NotificationJson.Options);
+
+    public static IntegrationEvent MapToIntegrationEvent(this NotificationOutboxMessage message) =>
+        new(
+            message.Id,
+            message.EventType == NotificationEventTypes.NotificationCreated ? NotificationIntegrationEventTypes.NotificationCreated : NotificationIntegrationEventTypes.NotificationDeliveryFailed,
+            NotificationIntegrationEventTypes.SchemaVersion,
+            NotificationIntegrationEventTypes.SourceModule,
+            message.OccurredOn,
+            null,
+            message.NotificationId.ToString(),
+            message.PayloadJson);
+}
