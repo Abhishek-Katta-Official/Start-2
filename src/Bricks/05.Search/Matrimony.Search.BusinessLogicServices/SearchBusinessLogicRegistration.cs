@@ -22,6 +22,7 @@ public static class SearchBusinessLogicRegistration
             .AddScoped<ISearchConfigurationService, SearchConfigurationService>()
             .AddScoped<ISearchIndexService, SearchIndexService>()
             .AddScoped<SearchIndexRebuilder>()
+            .AddScoped<CandidateRefreshJob>()
             .AddScoped<SearchActivityRefresher>()
             .AddScoped<SearchHistoryPurger>()
             .AddScoped<SavedSearchAlertRunner>()
@@ -36,6 +37,7 @@ public static class SearchBusinessLogicRegistration
     private static IServiceCollection AddSearchHelpers(this IServiceCollection services) =>
         services
             .AddSingleton<SearchClock>()
+            .AddSingleton<CandidateRefreshGate>()
             .AddScoped<SearchPermissionGuard>()
             .AddScoped<SearchContextResolver>()
             .AddScoped<SearchFieldResolver>()

@@ -14,15 +14,25 @@ public sealed class CandidateProjectionBuilder(ISearchCandidateSource candidates
 {
     public Task RefreshAsync(Guid candidateUserId, CancellationToken cancellationToken) => RefreshManyAsync([candidateUserId], cancellationToken);
 
-    public async Task RefreshManyAsync(IReadOnlyCollection<Guid> candidateUserIds, CancellationToken cancellationToken)
+    public Task RefreshManyAsync(IReadOnlyCollection<Guid> candidateUserIds, CancellationToken cancellationToken) =>
+        unitOfWork.RetryOnConflictAsync(() => ApplyAndSaveAsync(candidateUserIds, cancellationToken));
+
+    private async Task<int> ApplyAndSaveAsync(IReadOnlyCollection<Guid> candidateUserIds, CancellationToken cancellationToken)
+    {
+        var live = await ApplyAllAsync(candidateUserIds, cancellationToken);
+        await ApplyActivityAsync(live, cancellationToken);
+        if (candidateUserIds.Count > 0) await unitOfWork.SaveChangesAsync(cancellationToken);
+        return live.Count;
+    }
+
+    private async Task<IReadOnlyList<CandidateSearchDocument>> ApplyAllAsync(IReadOnlyCollection<Guid> candidateUserIds, CancellationToken cancellationToken)
     {
         var live = new List<CandidateSearchDocument>();
         foreach (var candidateUserId in candidateUserIds)
         {
             live.AddRange(await ApplyAsync(candidateUserId, cancellationToken));
         }
-        await ApplyActivityAsync(live, cancellationToken);
-        if (candidateUserIds.Count > 0) await unitOfWork.SaveChangesAsync(cancellationToken);
+        return live;
     }
 
     private async Task<IReadOnlyList<CandidateSearchDocument>> ApplyAsync(Guid candidateUserId, CancellationToken cancellationToken) =>

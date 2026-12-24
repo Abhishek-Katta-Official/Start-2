@@ -36,7 +36,7 @@ public sealed class SearchActivityRefresher(IMemberActivityReader activity, IAct
         var changed = 0;
         foreach (var batch in candidateUserIds.Distinct().Chunk(BatchSize))
         {
-            changed += await RefreshBatchAsync(batch, cancellationToken);
+            changed += await unitOfWork.RetryOnConflictAsync(() => RefreshBatchAsync(batch, cancellationToken));
         }
         return changed;
     }
