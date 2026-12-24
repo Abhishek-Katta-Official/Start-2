@@ -11,4 +11,8 @@ public static class DeliveryFailureCodes
     public const string Rejected = "rejected";
 
     public const string MaxAttempts = "max_attempts";
+
+    public const string ConsentMissing = "consent_missing";
+
+    public const string PreferenceOff = "preference_off";
 }

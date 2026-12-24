@@ -60,6 +60,11 @@ public sealed class NotificationDelivery : AuditableEntity
         return true;
     }
 
+    public void Suppress(string reasonCode) =>
+        (Status, FailureCode, NextAttemptOn, LeaseExpiresOn) = (NotificationDeliveryStatus.Suppressed, reasonCode, null, null);
+
+    public void Defer(DateTimeOffset nextAttemptOn) => (NextAttemptOn, LeaseExpiresOn) = (nextAttemptOn, null);
+
     public void RecordAttempt(DeliveryAttemptResult result, DateTimeOffset now, TimeSpan? retryDelay)
     {
         var decision = DeliveryAttemptRules.Decide(result, retryDelay);

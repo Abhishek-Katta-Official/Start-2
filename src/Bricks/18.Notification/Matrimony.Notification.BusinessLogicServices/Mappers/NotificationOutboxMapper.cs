@@ -18,14 +18,17 @@ public static class NotificationOutboxMapper
             new NotificationDeliveryFailedPayload(notification.Id, notification.RecipientUserId, delivery.Channel.ToString(), delivery.FailureCode),
             NotificationJson.Options);
 
+    public static string MapToPreferencesChangedPayload(this NotificationRecipientSetting setting) =>
+        JsonSerializer.Serialize(new NotificationPreferencesChangedPayload(setting.UserId, setting.Version), NotificationJson.Options);
+
     public static IntegrationEvent MapToIntegrationEvent(this NotificationOutboxMessage message) =>
         new(
             message.Id,
-            message.EventType == NotificationEventTypes.NotificationCreated ? NotificationIntegrationEventTypes.NotificationCreated : NotificationIntegrationEventTypes.NotificationDeliveryFailed,
+            NotificationEventTypeMapper.MapToIntegrationEventType(message.EventType),
             NotificationIntegrationEventTypes.SchemaVersion,
             NotificationIntegrationEventTypes.SourceModule,
             message.OccurredOn,
             null,
-            message.NotificationId.ToString(),
+            message.NotificationId?.ToString(),
             message.PayloadJson);
 }

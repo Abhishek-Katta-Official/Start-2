@@ -49,6 +49,8 @@ public sealed class UserNotification : AuditableEntity
 
     public string? DeepLink { get; private set; }
 
+    public bool IsInApp { get; private set; }
+
     public UserNotificationStatus Status { get; private set; }
 
     public DateTimeOffset OccurredOn { get; private set; }
@@ -89,6 +91,7 @@ public sealed class UserNotification : AuditableEntity
     public void AddDeliveries(IEnumerable<ComposedDelivery> deliveries, DateTimeOffset now)
     {
         _deliveries.AddRange(deliveries.Select(delivery => NotificationDelivery.Create(Id, delivery, now)));
+        IsInApp = _deliveries.Any(delivery => delivery.Channel == DeliveryChannel.InApp);
         RefreshStatus(now);
     }
 

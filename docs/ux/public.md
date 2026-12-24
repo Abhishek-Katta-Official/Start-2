@@ -223,9 +223,8 @@ Users: Guests, members and family managers. Generated from `design/ux/uxStandard
 - **Premium on mobile (max 5):** Notification row (pattern), Category filter (dropdown), Mark all read, Settings · More: Mark read, Dismiss
 - **States:** loading: Skeleton of five notification rows; empty: You're all caught up. New interests, messages and updates appear here.; error: Couldn't load notifications. Try again.; success: All marked as read
 
-### Notification settings `/notifications/preferences` (planned)
+### Notification settings `/notifications/preferences`
 
-- **Planned in:** NTF-03, NTF-10
 - **Audience:** signedIn
 - **Purpose:** Choose which alerts reach me, where and when.
 - **Must show:** Each category with a switch per enabled channel; Security alerts shown as always on; Quiet hours and time zone; Marketing needs consent, with a link to Privacy

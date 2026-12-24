@@ -11,4 +11,6 @@ public static class NotificationIntegrationEventTypes
     public const string NotificationCreated = "notification.created.v1";
 
     public const string NotificationDeliveryFailed = "notification.delivery_failed.v1";
+
+    public const string NotificationPreferencesChanged = "notification.preferences_changed.v1";
 }

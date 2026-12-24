@@ -15,7 +15,7 @@ public static class NotificationBusinessLogicRegistration
     {
         services.TryAddSingleton(TimeProvider.System);
         services.AddOptions<NotificationOptions>().BindConfiguration(NotificationOptions.SectionName);
-        return services.AddSingleton<IJitterSource, SharedRandomJitterSource>().AddNotificationIntake().AddNotificationDelivery().AddNotificationServices();
+        return services.AddSingleton<IJitterSource, SharedRandomJitterSource>().AddNotificationIntake().AddNotificationDelivery().AddNotificationPreferences().AddNotificationServices();
     }
 
     public static IServiceCollection AddNotificationSchedule(this IServiceCollection services) =>
@@ -24,6 +24,7 @@ public static class NotificationBusinessLogicRegistration
     private static IServiceCollection AddNotificationServices(this IServiceCollection services) =>
         services
             .AddScoped<INotificationStatisticsService, NotificationStatisticsService>()
+            .AddScoped<INotificationPreferenceService, NotificationPreferenceService>()
             .AddScoped<INotificationRequestPublisher, BusNotificationRequestPublisher>()
             .AddScoped<IIntegrationEventHandler, NotificationRequestedHandler>()
             .AddScoped<NotificationOutboxDispatcher>()
@@ -35,8 +36,13 @@ public static class NotificationBusinessLogicRegistration
             .AddScoped<EnabledChannelReader>().AddScoped<NotificationIntake>().AddScoped<NotificationRecorder>()
             .AddScoped<NotificationBuilder>().AddScoped<NotificationContentComposer>().AddScoped<NotificationCommitter>().AddScoped<NotificationWorkScheduler>();
 
+    private static IServiceCollection AddNotificationPreferences(this IServiceCollection services) =>
+        services
+            .AddScoped<RecipientPreferenceReader>().AddScoped<PreferenceChoiceWriter>().AddScoped<PreferenceChanger>().AddScoped<PreferenceCommitter>();
+
     private static IServiceCollection AddNotificationDelivery(this IServiceCollection services) =>
         services
+            .AddScoped<ConsentGate>().AddScoped<DeliveryGate>().AddScoped<DeliveryAttempter>()
             .AddScoped<DeliverySender>().AddScoped<DeliveryAttemptRecorder>().AddScoped<NotificationAttemptCommitter>()
             .AddScoped<DeliveryLeaseClaimer>().AddScoped<NotificationDeliveryProcessor>();
 }

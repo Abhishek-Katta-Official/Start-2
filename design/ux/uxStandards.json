@@ -642,7 +642,6 @@
           "title": "Notification settings",
           "template": "WorkspaceForm",
           "audience": "signedIn",
-          "planned": "NTF-03, NTF-10",
           "purpose": "Choose which alerts reach me, where and when.",
           "mustShow": [
             "Each category with a switch per enabled channel",

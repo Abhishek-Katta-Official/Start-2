@@ -14,6 +14,8 @@ public sealed class NotificationIntakeFixture
 
     public FakeTemplateRepository Templates { get; } = new();
 
+    public FakePreferenceRepository Preferences { get; } = new();
+
     public FakeUnitOfWork UnitOfWork { get; } = new();
 
     public FakeJobScheduler Scheduler { get; } = new();
@@ -27,11 +29,13 @@ public sealed class NotificationIntakeFixture
         return fixture;
     }
 
+    public RecipientPreferenceReader CreatePreferenceReader() => new(Preferences, Microsoft.Extensions.Options.Options.Create(Options));
+
     public NotificationIntake CreateIntake()
     {
         var time = new FixedTimeProvider(NotificationTestData.Now);
         var options = Microsoft.Extensions.Options.Options.Create(Options);
-        var composer = new NotificationContentComposer(Templates, new EnabledChannelReader(options), options);
+        var composer = new NotificationContentComposer(Templates, new EnabledChannelReader(options), CreatePreferenceReader(), options);
         var recorder = new NotificationRecorder(new NotificationBuilder(new FakeNumberSequence(), composer), Notifications, Outbox, time);
         return new NotificationIntake(Inbox, recorder, new NotificationCommitter(Inbox, UnitOfWork, new NotificationWorkScheduler(Scheduler)), time);
     }

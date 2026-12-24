@@ -12,12 +12,19 @@ namespace Matrimony.Notification.BusinessLogicServices.Helpers;
 
 public sealed class DeliveryAttemptRecorder(INotificationOutboxRepository outbox, IJitterSource jitter, IOptions<NotificationOptions> options, TimeProvider timeProvider, ILogger<DeliveryAttemptRecorder> logger)
 {
-    public void Record(UserNotification notification, NotificationDelivery delivery, DeliveryAttemptResult result)
+    public void Record(UserNotification notification, NotificationDelivery delivery, DeliveryOutcome outcome)
     {
         var now = timeProvider.GetUtcNow();
-        delivery.RecordAttempt(result, now, RetrySchedule.NextDelay(options.Value.Retry.MapToPolicy(), delivery.AttemptCount + 1, jitter.NextFraction()));
+        Apply(delivery, outcome, now);
         notification.RefreshStatus(now);
         if (delivery.Status == NotificationDeliveryStatus.Failed) outbox.Add(NotificationOutboxMessage.Create(NotificationEventTypes.NotificationDeliveryFailed, notification, notification.MapToDeliveryFailedPayload(delivery), now));
         logger.LogInformation("Notification {NotificationNumber} {Channel} attempt {Attempt} is {Status} {FailureCode}", notification.NotificationNumber, delivery.Channel, delivery.AttemptCount, delivery.Status, delivery.FailureCode);
+    }
+
+    private void Apply(NotificationDelivery delivery, DeliveryOutcome outcome, DateTimeOffset now)
+    {
+        if (outcome.Decision.Verdict == DeliveryVerdict.Suppress) delivery.Suppress(outcome.Decision.ReasonCode!);
+        else if (outcome.Decision.Verdict == DeliveryVerdict.Defer) delivery.Defer(outcome.Decision.NextAttemptOn!.Value);
+        else delivery.RecordAttempt(outcome.Result!, now, RetrySchedule.NextDelay(options.Value.Retry.MapToPolicy(), delivery.AttemptCount + 1, jitter.NextFraction()));
     }
 }
