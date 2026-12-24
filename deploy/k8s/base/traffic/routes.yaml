@@ -157,6 +157,50 @@ spec:
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
+  name: matrimony-api-realtime
+  labels:
+    app.kubernetes.io/name: matrimony-api
+    matrimony.io/deploy-stage: workloads
+spec:
+  parentRefs:
+    - name: matrimony
+      sectionName: https-api
+    - name: matrimony
+      sectionName: https-public
+    - name: matrimony
+      sectionName: https-data-entry
+    - name: matrimony
+      sectionName: https-metadata
+  hostnames:
+    - api.matrimony.example
+    - www.matrimony.example
+    - bureau.matrimony.example
+    - control.matrimony.example
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /hubs
+      filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: Cache-Control
+                value: no-store
+              - name: Pragma
+                value: no-cache
+              - name: X-Content-Type-Options
+                value: nosniff
+      timeouts:
+        request: 0s
+        backendRequest: 0s
+      backendRefs:
+        - name: matrimony-api
+          port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
   name: matrimony-public-portal
   labels:
     app.kubernetes.io/name: matrimony-public-portal

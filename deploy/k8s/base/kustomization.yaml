@@ -43,6 +43,9 @@ configMapGenerator:
       - Integrations__IdentityVerification=ManualReview
       - Integrations__Cache=Memory
       - Integrations__BackgroundJobs=InProcess
+      - Integrations__EventBus=InProcess
+      - Integrations__Realtime=SignalR
+      - Integrations__RealtimeBackplane=Redis
 
 images:
   - name: matrimony-api

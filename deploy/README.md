@@ -48,9 +48,9 @@ docker compose -f deploy/compose/docker-compose.yml up --build
 | MCP | http://localhost:5002/mcp |
 | Public, Data Entry, Metadata portals | http://localhost:8081, 8082, 8083 |
 | SQL Server | `localhost,14333` (user `sa`) |
-| Redis | `localhost:6379` (no adapter uses it yet; `Integrations:Cache` is `Memory`) |
+| Redis | `localhost:6379` (SignalR backplane; `Integrations:Cache` stays `Memory`) |
 
-Every port is bound to 127.0.0.1. The migrator runs first and the API starts only after it succeeds. The OTP is returned in the response, as in local development. `deploy/compose/.env` is git-ignored.
+The API runs with `Integrations__Realtime=SignalR` and the Redis backplane; MCP runs with realtime off. Every port is bound to 127.0.0.1. The migrator runs first and the API starts only after it succeeds. The OTP is returned in the response, as in local development. `deploy/compose/.env` is git-ignored.
 
 ## Kubernetes
 
@@ -69,21 +69,41 @@ The traffic controller is the Gateway API (`Gateway` plus `HTTPRoute`s) with Env
 |------|-------|
 | TLS on every host, HTTP redirects to HTTPS, TLS 1.2 minimum | `Gateway` listeners (certificates by cert-manager), `matrimony-https-redirect`, `ClientTrafficPolicy` |
 | Hosts | `api.`, `www.` (Public), `bureau.` (Data Entry), `control.` (Metadata), set per overlay in `hostnames.yaml` |
-| `/api` on every host goes to the API; `/` on each portal host goes to its portal | `routes.yaml` |
+| `/api` and `/hubs` on every host go to the API; `/` on each portal host goes to its portal | `routes.yaml` |
 | `Cache-Control: no-store` and `Pragma: no-cache` on every API response, so no shared proxy caches authenticated data or photo content | `ResponseHeaderModifier` on all API routes |
 | CORS for the three portal origins with credentials, `If-Match`, `Idempotency-Key`, `X-Client-Platform`, `X-Tenant-Id` | `SecurityPolicy matrimony-api-cors` |
+| WebSockets on `/hubs`: see [Realtime](#realtime) | `matrimony-api-realtime` |
 | 600 requests a minute per client IP on the API | `BackendTrafficPolicy matrimony-api-rate-limit` |
 | 20 a minute per client IP on OTP, login, registration and password routes | `matrimony-api-sign-in-rate-limit` |
 | 30 POST a minute per user (per bearer token) on `/api/profiles/.../photo-requests`, plus 60 a minute per IP | `matrimony-api-photo-requests-rate-limit` |
 | MCP is never exposed | no route; its pods accept no ingress |
 
-The API's own CORS list (`Cors:PortalOrigins`) stays empty in the cluster, so CORS headers are added once, by the Gateway. Per-IP limits need the real client address: if the cloud load balancer hides it, configure client IP detection or proxy protocol on the Envoy proxy (R-23). There is no SignalR yet, so no sticky routing is configured. Add session affinity on the API route when SignalR hubs arrive.
+The API's own CORS list (`Cors:PortalOrigins`) stays empty in the cluster, so CORS headers are added once, by the Gateway. Per-IP limits need the real client address: if the cloud load balancer hides it, configure client IP detection or proxy protocol on the Envoy proxy (R-23).
+
+### Realtime
+
+The API serves the SignalR hub `/hubs/realtime`. Clients use WebSockets only with `skipNegotiation`, so there is no sticky routing.
+
+| Concern | Setting |
+|---------|---------|
+| Route | `HTTPRoute matrimony-api-realtime`, PathPrefix `/hubs` on all four hosts, request timeout `0s`, `Cache-Control: no-store`, the same CORS policy as the API. Envoy Gateway allows the WebSocket upgrade by default |
+| Timeouts | `connectionIdleTimeout: 15m`; the server sends a keep-alive every 15 seconds, so open connections are never idle |
+| Connect limit | 30 a minute per client IP, then 429. Users behind one NAT address share it; clients back off and poll meanwhile |
+| Token in logs | `EnvoyProxy matrimony-proxy` writes access logs with `REQ_WITHOUT_QUERY`, so `access_token` never appears. In the API image `Microsoft.AspNetCore` logs at `Warning`, so request lines are not logged; do not lower that category |
+| Backplane | `Integrations__RealtimeBackplane=Redis` in every overlay (all can run 2 or more API pods), using `ConnectionStrings__Redis`; egress on 6379 and 6380 is allowed. The API stops at startup if the connection string is missing. MCP sets `Realtime=None` |
+| Drain | `preStop` 10 s, shutdown timeout 15 s, grace period 30 s. Clients of a stopped pod reconnect with jittered backoff and resync |
+| Scaling | About 20 KB per connection, at most 5,000 per pod. API memory is 640Mi/1280Mi (prod 896Mi/1792Mi). The HPA stays on CPU and memory; it does not balance or count connections |
+| Kill switch | Set `Integrations__Realtime=None` and restart the API; portals poll |
+
+`matrimony-proxy` is referenced by the Gateway through `infrastructure.parametersRef`. It takes the place of any `EnvoyProxy` settings on the `GatewayClass`, so put cluster-specific proxy settings (for example the client IP setup of R-23) into this resource. The deploy service account needs rights on `envoyproxies`.
+
+Verify after the first cluster deploy: a `wss://api.<domain>/hubs/realtime` connection stays open for 30 minutes, the gateway log line for it has no `access_token`, and the 31st connect in a minute gets 429.
 
 ### Workloads and resources
 
 | Workload | Requests / limits | HPA (dev, staging, prod) | PDB |
 |----------|-------------------|--------------------------|-----|
-| API | 250m/512Mi to 1 CPU/1Gi (prod 500m/768Mi to 2 CPU/1.5Gi) | 1-2, 2-4, 3-10 on CPU 70% and memory 80% | maxUnavailable 1 |
+| API | 250m/640Mi to 1 CPU/1280Mi (prod 500m/896Mi to 2 CPU/1792Mi) | 1-2, 2-4, 3-10 on CPU 70% and memory 80% | maxUnavailable 1 |
 | MCP | 100m/256Mi to 500m/512Mi | 1-1, 1-2, 1-2 | maxUnavailable 1 |
 | Each portal | 25m/32Mi to 200m/128Mi | 1-2, 2-3, 2-6 (Public) | maxUnavailable 1 |
 
