@@ -1,12 +1,13 @@
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { colors, spacing } from '@matrimony/config';
+import { ActivityIndicator } from 'react-native';
+import { colors } from '@matrimony/config';
 import { FormCard, Notice, describeError } from '@matrimony/ui';
 import { useChatThread } from '../../hooks/useChatThread';
 import { describeConversationNote } from '../../mappers/chatMapper';
 import type { ChatThreadProps } from '../../types/ChatThreadProps';
 import { ChatComposer } from './ChatComposer';
-import { ChatMessageBubble } from './ChatMessageBubble';
+import { ChatMessageList } from './ChatMessageList';
 import { ChatSafetyActions } from './ChatSafetyActions';
+import { LiveUpdatesNotice } from './LiveUpdatesNotice';
 
 export function ChatThread({ conversationId }: ChatThreadProps) {
   const thread = useChatThread(conversationId);
@@ -17,9 +18,8 @@ export function ChatThread({ conversationId }: ChatThreadProps) {
       {thread.error && <Notice tone="danger" title={describeError(thread.error) ?? ''} />}
       {conversation && describeConversationNote(conversation) && <Notice tone="warning" title={describeConversationNote(conversation) ?? ''} />}
       {thread.messages.data?.messages.length === 0 && <Notice tone="info" title="No messages yet. Say hello." />}
-      <View style={styles.messages}>
-        {thread.messages.data?.messages.map((message) => <ChatMessageBubble key={message.id} message={message} onDelete={thread.remove} deliveryState={thread.deliveryStateOf(message)} />)}
-      </View>
+      <ChatMessageList page={thread.messages.data} onDelete={thread.remove} deliveryStateOf={thread.deliveryStateOf} />
+      <LiveUpdatesNotice />
       {conversation?.canSend && <ChatComposer draft={thread.draft} onChangeDraft={thread.setDraft} onSend={thread.send} isSending={thread.isSending} />}
       <ChatSafetyActions
         canClose={conversation?.status === 'Active'}
@@ -30,7 +30,3 @@ export function ChatThread({ conversationId }: ChatThreadProps) {
     </FormCard>
   );
 }
-
-const styles = StyleSheet.create({
-  messages: { gap: spacing.sm },
-});

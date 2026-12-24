@@ -18,7 +18,7 @@ public sealed class ChatNotificationSubscriberTests
 
         var request = Assert.Single(publisher.Requests);
         Assert.Equal(($"chat:{envelope.ConversationId}", $"/chat/{envelope.ConversationId}", Alice, envelope.EventId), (request.GroupKey, request.DeepLink, request.RecipientUserId, request.SourceEventId));
-        Assert.Empty(request.Variables);
+        Assert.Equal(new KeyValuePair<string, string>("conversationId", envelope.ConversationId.ToString()), Assert.Single(request.Variables));
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public sealed class ChatNotificationSubscriberTests
         preference.Apply(muted, false, false);
         publisher ??= new FakeNotificationRequestPublisher();
         var subscriber = new ChatNotificationSubscriber(new ChatNotificationGate(new FakeConversationRepository(conversation, preference)), publisher);
-        return (subscriber, publisher, new ChatEventEnvelope(Guid.NewGuid(), ChatEventTypes.MessageSent, conversation.Id, Bob, Alice, Now));
+        return (subscriber, publisher, new ChatEventEnvelope(Guid.NewGuid(), ChatEventTypes.MessageSent, conversation.Id, Bob, Alice, Now, 5));
     }
 
     private static Conversation ConversationIn(ConversationStatus status)

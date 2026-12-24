@@ -27,6 +27,7 @@ public static class ChatBusinessLogicRegistration
             .AddScoped<IConnectionCapabilityReader, ChatCapabilityReader>()
             .AddScoped<IPrivacySafetyEventSubscriber, ChatPrivacySafetySubscriber>()
             .AddScoped<IInterestEventSubscriber, ChatInterestSubscriber>()
+            .AddScoped<IChatEventSubscriber, ChatRealtimeSubscriber>()
             .AddScoped<IChatEventSubscriber, ChatNotificationSubscriber>()
             .AddScoped<ChatOutboxDispatcher>();
 

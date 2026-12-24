@@ -9,7 +9,7 @@ using Matrimony.Chat.DTOs.Responses;
 
 namespace Matrimony.Chat.BusinessLogicServices.Services;
 
-public sealed class ChatMessageService(IChatMessageRepository messages, ConversationAccess access, MessageSender sender, ChatCommitter committer, TimeProvider timeProvider) : IChatMessageService
+public sealed class ChatMessageService(IChatMessageRepository messages, ConversationAccess access, MessageSender sender, ChatRecorder recorder, ChatCommitter committer, TimeProvider timeProvider) : IChatMessageService
 {
     public const int DefaultPageSize = 30;
 
@@ -33,10 +33,9 @@ public sealed class ChatMessageService(IChatMessageRepository messages, Conversa
 
     public async Task<ChatMessageResponse> EditAsync(Guid actorUserId, Guid? memberUserId, Guid messageId, EditMessageRequest request, CancellationToken cancellationToken)
     {
-        var (message, _, member) = await RequireMessageAsync(actorUserId, memberUserId, messageId, cancellationToken);
+        var (message, conversation, member) = await RequireMessageAsync(actorUserId, memberUserId, messageId, cancellationToken);
         message.Edit(member, request.Text, timeProvider.GetUtcNow());
-        await committer.CommitAsync(cancellationToken);
-        return message.MapToResponse(member);
+        return await CommitRevisionAsync(message, conversation, member, cancellationToken);
     }
 
     public async Task<ChatMessageResponse> DeleteAsync(Guid actorUserId, Guid? memberUserId, Guid messageId, CancellationToken cancellationToken)
@@ -44,8 +43,14 @@ public sealed class ChatMessageService(IChatMessageRepository messages, Conversa
         var (message, conversation, member) = await RequireMessageAsync(actorUserId, memberUserId, messageId, cancellationToken);
         message.Delete(member, timeProvider.GetUtcNow());
         conversation.RecordDeletion(message.Sequence);
+        return await CommitRevisionAsync(message, conversation, member, cancellationToken);
+    }
+
+    private async Task<ChatMessageResponse> CommitRevisionAsync(ChatMessage message, Conversation conversation, Guid memberUserId, CancellationToken cancellationToken)
+    {
+        recorder.Raise(ChatRevisionEvents.MessageRevised, conversation, memberUserId, message.Sequence);
         await committer.CommitAsync(cancellationToken);
-        return message.MapToResponse(member);
+        return message.MapToResponse(memberUserId);
     }
 
     private async Task<(ChatMessage Message, Conversation Conversation, Guid MemberUserId)> RequireMessageAsync(Guid actorUserId, Guid? memberUserId, Guid messageId, CancellationToken cancellationToken)

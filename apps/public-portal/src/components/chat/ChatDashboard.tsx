@@ -4,12 +4,14 @@ import { colors } from '@matrimony/config';
 import { Notice, ResponsiveGrid, describeError } from '@matrimony/ui';
 import { useChatConversations } from '../../hooks/useChatConversations';
 import { ConversationCard } from './ConversationCard';
+import { LiveUpdatesNotice } from './LiveUpdatesNotice';
 import { StartChatCard } from './StartChatCard';
 
 export function ChatDashboard() {
   const { conversations, open, names, startable, error } = useChatConversations();
   return (
     <>
+      <LiveUpdatesNotice />
       {conversations.isPending && <ActivityIndicator color={colors.primary} />}
       {error && <Notice tone="danger" title={describeError(error) ?? ''} />}
       {conversations.data?.length === 0 && startable.length === 0 && (
