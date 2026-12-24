@@ -263,7 +263,7 @@ Decisions added in cycle 2:
 - NTF-18: grouped wording is seeded as its own template codes (`<type>.grouped`), whose only variable is `groupCount`, so no name can appear in it.
 - NTF-18: because a merge or a read can now change a notification while its push is being sent, the worker saves its result again on a conflict instead of leaving the lease to expire, which would have sent the push twice.
 - NTF-07: lists and cursors are ordered by (`LastOccurredOn`, id), not by `CreatedOn` as the story says, because a merged alert moves back to the top. `read-all` compares `upTo` with the same column and never goes past the server's current time.
-- NTF-07: `read`, `read-all` and `dismiss` return the new unread count, are idempotent, and write one `NotificationsRead` outbox message (`notification.read.v1`) only when something changed. A foreign or dismissed id is `notification.not_found` (404).
+- NTF-07: `read`, `read-all` and `dismiss` return the new unread count, are idempotent, and write one `NotificationsRead` outbox message (`notification.read.v1`) only when something changed. A foreign id is `notification.not_found` (404); a dismissed one stays readable by its owner through `GET /{id}` and dismissing it again changes nothing.
 - NTF-07: realtime hints (`notification.created`, `notification.unread_changed`) carry ids, type, category and counts, never text. A hint that fails is logged and does not hold back the outbox; portals poll every minute while the live connection is not connected.
 - NTF-07: the portal opens only the deep links in `notificationRoutes.ts` (the same patterns as `NotificationTypeCatalogue`); anything else marks the item read and stays on the list. The target screen authorizes itself.
 - NTF-07: hiding the Notifications tab in Portal UI also hides the bell and stops the polling. The Metadata Portal does not offer that tab yet (`managedPortals.ts`).
@@ -283,5 +283,20 @@ Open after NTF-17:
 - When INT-44 is merged, delete `ProducerAwaitingInterestStory` from `NotificationDispatcherUsageTests`.
 - The `interest.*` in-app templates also start with `{{displayName}}`, while INT-44 sends `interestId` only, which would show " is interested in your profile.". The brick should use the neutral wording when a personal variable is missing.
 - `member.created` for a family-managed member goes to the dependent account, which has no login, so nobody reads it; the manager gets only `member.user_linked`.
+
+Review of cycle 2 wave 2 (2026-12-24, NTF-03, 07, 08, 10, 18). Fixed: a worker whose lease was taken over could overwrite the other worker's accepted send and cause a third one; a provider timeout (`TaskCanceledException`) stopped the whole batch, and a send had no time limit; preferences were cached for a whole worker batch instead of read right before each send; retention deleted a group 90 days after its first alert even when it was merged yesterday; `read-all` loaded every unread row at once (now 200 per save); a `null` entry in the preferences PUT was a 500; an alert that arrived between the first page load and the first live connection was missed until the next one.
+
+Open from that review:
+
+| Severity | Finding | Where | Story |
+|----------|---------|-------|-------|
+| Medium | Reading a conversation does not mark its chat notification read, so the bell keeps counting messages the member has already seen, and it also rises while the thread is open. Chat should publish a "read up to" event that Notification uses to close the group `chat:{conversationId}`. | `ChatNotificationGate.cs`, `NotificationReadMarker.cs` | NTF-07, CHAT-11 |
+| Medium | When a session ends by an expired or revoked refresh token (not by Sign out), the React Query cache is kept. On a shared device the next member can briefly see the previous member's cached notifications and chats. Affects every portal; clear the cache when the user id changes. | `packages/api-client/src/session/refreshSession.ts` | ID-09, NTF-07 |
+| Low | A push held for quiet hours or a retry is still sent after the member has read the item in the app. Dropping it needs a rule for the group that opens afterwards, whose own push was capped because of the held one. | `DeliveryGate.cs` | NTF-10, NTF-18 |
+| Low | A live connection stays open for up to 15 minutes (access token lifetime) after sign-out on another device, suspension or lockout. It receives ids and counts only. | `RealtimeHub.cs` | BL-20-08 |
+| Low | Two alerts of one type for different groups that arrive at the same moment can both pass the external cap (count, then insert), so a member can get one alert more than the cap. | `DeliveryPlanner.cs` | NTF-18 |
+| Low | Marketing push and in-app items need only the member's own opt-in, because no consent purpose exists for them (`needsConsent` is false). No marketing type exists yet; decide before the first one. | `ConsentRequirement.cs` | NTF-03 |
+| Low | Reverting `AddNotificationGrouping` fails once a grouped notification has two deliveries on one channel (the old unique index cannot be created). Roll forward instead. | `20261224041413_AddNotificationGrouping.cs` | NTF-18 |
+| Low | Two outbox runs at the same time publish the same events twice and one of them logs a failed job. Consumers are idempotent, so only the noise and duplicate live hints remain. The same pattern is in the other bricks. | `NotificationOutboxDispatcher.cs` | NTF-01 |
 
 Still open after cycle 2 (later): suppression lists (opt-out, bounce, complaint), digests, provider webhooks and receipts (NTF-09), real provider adapters (NTF-04 to NTF-06), provider registry and admin monitoring (NTF-12), dead-letter replay (NTF-13), tenant templates (NTF-11), staff notifications in the Data Entry Portal, family copy, recipient contact resolution (`IRecipientContactReader`), device-token registration for push, `NOTIFICATION.*` permissions, `MemberDeletionRequested` clean-up, and security and load tests (NTF-14).

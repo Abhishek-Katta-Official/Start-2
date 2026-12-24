@@ -9,4 +9,6 @@ public sealed class NotificationRetryOptions
     public int MaxAttempts { get; set; } = 6;
 
     public int LeaseSeconds { get; set; } = 120;
+
+    public int SendTimeoutSeconds { get; set; } = 20;
 }

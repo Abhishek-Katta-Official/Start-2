@@ -21,7 +21,7 @@ export function NotificationPreferencesPanel({ categories, onToggle, isChanged, 
       {children}
       {isChanged && <Notice tone="warning" title="You have unsaved changes" message="Save to apply them. Leaving this screen discards them." />}
       <View style={styles.actions}>
-        <PremiumButton label={isSaving ? 'Savingâ€¦' : 'Save settings'} isDisabled={isSaving} onPress={onSave} />
+        <PremiumButton label={isSaving ? 'Saving…' : 'Save settings'} isDisabled={isSaving} onPress={onSave} />
         <OverflowMenu actions={moreActions} title="Notification settings" />
       </View>
     </View>

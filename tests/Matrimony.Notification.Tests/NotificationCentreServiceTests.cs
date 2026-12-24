@@ -1,3 +1,4 @@
+using Matrimony.Notification.BusinessLogicServices.Helpers;
 using Matrimony.Notification.Domain.Rules;
 using Matrimony.Notification.DTOs.Requests;
 using Matrimony.SharedKernel;
@@ -89,6 +90,16 @@ public sealed class NotificationCentreServiceTests
 
         Assert.Equal(1, response.UnreadCount);
         Assert.Null(fixture.Notifications[2].ReadOn);
+    }
+
+    [Fact]
+    public async Task MarkAllRead_WithMoreThanOneBatch_ReadsThemAll()
+    {
+        var fixture = await new CentreFixture().WithAsync([.. Enumerable.Range(0, NotificationReadMarker.BatchSize + 1).Select(_ => NotificationTestData.NewInterest(null))]);
+
+        var response = await fixture.CreateService().MarkAllReadAsync(UserId, new MarkNotificationsReadRequest(), CancellationToken.None);
+
+        Assert.Equal((0, 2), (response.UnreadCount, fixture.Intake.Outbox.Messages.Count(message => message.EventType == NotificationEventTypes.NotificationsRead)));
     }
 
     [Fact]

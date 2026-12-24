@@ -20,9 +20,9 @@ public sealed class FakeUserNotificationRepository : IUserNotificationRepository
             .Where(item => before is null || item.LastOccurredOn < before.LastOccurredOn || (item.LastOccurredOn == before.LastOccurredOn && item.Id.CompareTo(before.NotificationId) < 0))
             .OrderByDescending(item => item.LastOccurredOn).ThenByDescending(item => item.Id).Take(take).ToList());
 
-    public Task<IReadOnlyList<UserNotification>> ListUnreadAsync(Guid recipientUserId, NotificationCategory? category, DateTimeOffset upTo, CancellationToken cancellationToken) =>
+    public Task<IReadOnlyList<UserNotification>> ListUnreadAsync(Guid recipientUserId, NotificationCategory? category, DateTimeOffset upTo, int take, CancellationToken cancellationToken) =>
         Task.FromResult<IReadOnlyList<UserNotification>>(Notifications
-            .Where(item => item.RecipientUserId == recipientUserId && item.IsInApp && item.ReadOn is null && item.LastOccurredOn <= upTo && (category is null || item.Category == category)).ToList());
+            .Where(item => item.RecipientUserId == recipientUserId && item.IsInApp && item.ReadOn is null && item.LastOccurredOn <= upTo && (category is null || item.Category == category)).OrderBy(item => item.LastOccurredOn).Take(take).ToList());
 
     public Task<int> CountUnreadAsync(Guid recipientUserId, CancellationToken cancellationToken) =>
         Task.FromResult(Notifications.Count(item => item.RecipientUserId == recipientUserId && item.IsInApp && item.ReadOn is null && item.DismissedOn is null));

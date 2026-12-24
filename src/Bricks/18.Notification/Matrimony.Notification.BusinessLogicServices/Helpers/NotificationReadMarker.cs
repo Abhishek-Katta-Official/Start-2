@@ -8,14 +8,22 @@ namespace Matrimony.Notification.BusinessLogicServices.Helpers;
 
 public sealed class NotificationReadMarker(IUserNotificationRepository notifications, INotificationOutboxRepository outbox, INotificationUnitOfWork unitOfWork, NotificationWorkScheduler workScheduler, TimeProvider timeProvider)
 {
+    public const int BatchSize = 200;
+
     public Task<int> MarkReadAsync(Guid userId, Guid notificationId, CancellationToken cancellationToken) =>
         ConcurrencyRetry.RunAsync(async () => await SaveAsync(userId, [await notifications.RequireForRecipientAsync(userId, notificationId, cancellationToken)], (item, now) => item.MarkRead(now), cancellationToken));
 
     public Task<int> DismissAsync(Guid userId, Guid notificationId, CancellationToken cancellationToken) =>
         ConcurrencyRetry.RunAsync(async () => await SaveAsync(userId, [await notifications.RequireForRecipientAsync(userId, notificationId, cancellationToken)], (item, now) => item.Dismiss(now), cancellationToken));
 
-    public Task<int> MarkAllReadAsync(Guid userId, NotificationCategory? category, DateTimeOffset? upTo, CancellationToken cancellationToken) =>
-        ConcurrencyRetry.RunAsync(async () => await SaveAsync(userId, await notifications.ListUnreadAsync(userId, category, LimitToNow(upTo), cancellationToken), (item, now) => item.MarkRead(now), cancellationToken));
+    public async Task MarkAllReadAsync(Guid userId, NotificationCategory? category, DateTimeOffset? upTo, CancellationToken cancellationToken)
+    {
+        var limit = LimitToNow(upTo);
+        while (await MarkBatchReadAsync(userId, category, limit, cancellationToken) == BatchSize) cancellationToken.ThrowIfCancellationRequested();
+    }
+
+    private Task<int> MarkBatchReadAsync(Guid userId, NotificationCategory? category, DateTimeOffset limit, CancellationToken cancellationToken) =>
+        ConcurrencyRetry.RunAsync(async () => await SaveAsync(userId, await notifications.ListUnreadAsync(userId, category, limit, BatchSize, cancellationToken), (item, now) => item.MarkRead(now), cancellationToken));
 
     private async Task<int> SaveAsync(Guid userId, IReadOnlyList<UserNotification> items, Func<UserNotification, DateTimeOffset, bool> change, CancellationToken cancellationToken)
     {

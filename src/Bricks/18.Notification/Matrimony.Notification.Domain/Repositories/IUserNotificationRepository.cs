@@ -12,7 +12,7 @@ public interface IUserNotificationRepository
 
     Task<IReadOnlyList<UserNotification>> ListForRecipientAsync(Guid recipientUserId, NotificationCategory? category, NotificationCursor? before, int take, CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<UserNotification>> ListUnreadAsync(Guid recipientUserId, NotificationCategory? category, DateTimeOffset upTo, CancellationToken cancellationToken);
+    Task<IReadOnlyList<UserNotification>> ListUnreadAsync(Guid recipientUserId, NotificationCategory? category, DateTimeOffset upTo, int take, CancellationToken cancellationToken);
 
     Task<int> CountUnreadAsync(Guid recipientUserId, CancellationToken cancellationToken);
 

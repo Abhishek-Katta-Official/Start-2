@@ -20,6 +20,7 @@ public static class NotificationPreferenceMapper
 
     public static IReadOnlyList<PreferenceChoice> MapToChoices(this IEnumerable<NotificationPreferenceChange> changes, IReadOnlyList<DeliveryChannel> offeredChannels) =>
         changes
+            .OfType<NotificationPreferenceChange>()
             .Select(change => new PreferenceChoice(NotificationTextParser.ParseCategory(change.Category), NotificationTextParser.ParseOfferedChannel(change.Channel, offeredChannels), change.IsEnabled))
             .GroupBy(choice => (choice.Category, choice.Channel))
             .Select(group => group.Last())

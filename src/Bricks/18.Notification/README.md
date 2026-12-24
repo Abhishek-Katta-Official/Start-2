@@ -47,10 +47,10 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md). Spec: [docs/specs/18-
 
 ## Delivery worker, retries and retention (NTF-08)
 
-- `NotificationDeliveryWorker` runs when intake queues an external delivery and every minute (`NotificationSchedule`). It lists notifications with due deliveries (Queued, `NextAttemptOn` reached, no live lease), then one notification at a time: leases the due deliveries for 2 minutes (`DeliveryLeaseClaimer`; the row version makes a second pod's claim fail, so each delivery is attempted once per lease), sends each through `INotificationDispatcher` (`DeliverySender`; recipient = user id, values = notification number, rendered subject and body) and records the receipt (`DeliveryAttemptRecorder`).
+- `NotificationDeliveryWorker` runs when intake queues an external delivery and every minute (`NotificationSchedule`). It lists notifications with due deliveries (Queued, `NextAttemptOn` reached, no live lease), then one notification at a time: leases the due deliveries for 2 minutes (`DeliveryLeaseClaimer`; the row version makes a second pod's claim fail, so each delivery is attempted once per lease), sends each through `INotificationDispatcher` (`DeliverySender`; recipient = user id, values = notification number, rendered subject and body) and records the receipt (`DeliveryAttemptRecorder`). Each notification runs in its own service scope, so preferences and consent are read fresh, and one that fails is logged and does not stop the others. A result is recorded only while the delivery still holds the lease it was sent under. A provider that has not answered after `SendTimeoutSeconds` counts as a transient failure.
 - An accepted receipt makes the delivery `Submitted` (never `Delivered` until provider receipts exist). A `Permanent` failure is `Failed` at once. A `Transient` failure (or an exception) stays `Queued` with `NextAttemptOn = now + random(0, min(30 s x 2^(attempt-1), 1 h))` (`RetrySchedule`, full jitter, `IJitterSource`); after 6 attempts it is `Failed` with `max_attempts` (dead letter). Every final failure writes `NotificationDeliveryFailed` to the outbox (`notification.delivery_failed.v1` on the bus).
 - The notification status follows its deliveries (`NotificationLifecycle`): `Processing` while attempts run, then `Sent`, `PartiallySent` or `Failed`.
-- `NotificationRetentionJob` (daily 03:00 UTC) deletes notifications and their deliveries after 90 days, inbox entries and published outbox messages after 30 days.
+- `NotificationRetentionJob` (daily 03:00 UTC) deletes notifications and their deliveries 90 days after their last occurrence (a merged group counts from its newest alert), inbox entries and published outbox messages after 30 days.
 - The worker logs notification number, channel, attempt, status and failure code only.
 
 ## Preferences and consent (NTF-03)
@@ -94,7 +94,7 @@ One-time secrets (`identity.otp`, `identity.contact_verification`, `identity.pas
 | Key | Default | Meaning |
 |-----|---------|---------|
 | `Notification:Channels:Enabled` | `InApp`, `Email`, `Sms` | External channels the brick may queue. Push stays off until device registration exists. |
-| `Notification:Retry:BaseDelaySeconds`, `MaxDelaySeconds`, `MaxAttempts`, `LeaseSeconds` | 30, 3600, 6, 120 | Retry backoff and lease. |
+| `Notification:Retry:BaseDelaySeconds`, `MaxDelaySeconds`, `MaxAttempts`, `LeaseSeconds`, `SendTimeoutSeconds` | 30, 3600, 6, 120, 20 | Retry backoff, lease and the wait for one provider answer. Keep the timeout times the number of external channels below the lease. |
 | `Notification:Retention:Days`, `InboxDays` | 90, 30 | Retention of notifications and of inbox entries. |
 | `Notification:DefaultLocale` | `en-IN` | Template locale used when the recipient's locale has no Published template. |
 

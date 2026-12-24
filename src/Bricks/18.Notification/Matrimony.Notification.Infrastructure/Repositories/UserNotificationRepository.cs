@@ -24,9 +24,11 @@ public sealed class UserNotificationRepository(NotificationDbContext context) : 
             .Take(take)
             .ToListAsync(cancellationToken);
 
-    public async Task<IReadOnlyList<UserNotification>> ListUnreadAsync(Guid recipientUserId, NotificationCategory? category, DateTimeOffset upTo, CancellationToken cancellationToken) =>
+    public async Task<IReadOnlyList<UserNotification>> ListUnreadAsync(Guid recipientUserId, NotificationCategory? category, DateTimeOffset upTo, int take, CancellationToken cancellationToken) =>
         await FilterByRecipient(recipientUserId, category)
             .Where(notification => notification.ReadOn == null && notification.DismissedOn == null && notification.LastOccurredOn <= upTo)
+            .OrderBy(notification => notification.LastOccurredOn)
+            .Take(take)
             .ToListAsync(cancellationToken);
 
     public Task<int> CountUnreadAsync(Guid recipientUserId, CancellationToken cancellationToken) =>
