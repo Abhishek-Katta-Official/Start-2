@@ -71,6 +71,8 @@ public sealed class NotificationDelivery : AuditableEntity
         return true;
     }
 
+    public bool HoldsLease(DateTimeOffset? leaseExpiresOn) => Status == NotificationDeliveryStatus.Queued && LeaseExpiresOn == leaseExpiresOn;
+
     public void Suppress(string reasonCode) =>
         (Status, FailureCode, NextAttemptOn, LeaseExpiresOn) = (NotificationDeliveryStatus.Suppressed, reasonCode, null, null);
 

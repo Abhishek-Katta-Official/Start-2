@@ -17,7 +17,7 @@ public sealed class NotificationRetentionJob(INotificationRetentionRepository re
     public async Task<int> RunAsync(CancellationToken cancellationToken)
     {
         var now = timeProvider.GetUtcNow();
-        var notifications = await retention.PurgeNotificationsCreatedBeforeIncludingSoftDeletedAsync(now.AddDays(-options.Value.Retention.Days), cancellationToken);
+        var notifications = await retention.PurgeNotificationsLastOccurredBeforeIncludingSoftDeletedAsync(now.AddDays(-options.Value.Retention.Days), cancellationToken);
         var inbox = await retention.PurgeInboxEntriesReceivedBeforeIncludingSoftDeletedAsync(now.AddDays(-options.Value.Retention.InboxDays), cancellationToken);
         var outbox = await retention.PurgePublishedOutboxMessagesBeforeIncludingSoftDeletedAsync(now.AddDays(-options.Value.Retention.InboxDays), cancellationToken);
         return notifications + inbox + outbox;

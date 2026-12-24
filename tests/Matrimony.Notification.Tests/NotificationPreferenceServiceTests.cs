@@ -47,6 +47,16 @@ public sealed class NotificationPreferenceServiceTests
     }
 
     [Fact]
+    public async Task Update_WithAnEmptyEntry_IgnoresIt()
+    {
+        var fixture = new PreferenceServiceFixture();
+
+        await fixture.CreateService().UpdateMineAsync(UserId, new UpdateNotificationPreferencesRequest(0, [null!, new("Service", "Email", true)]), CancellationToken.None);
+
+        Assert.Equal("Email", Assert.Single(fixture.Intake.Preferences.Preferences).Channel.ToString());
+    }
+
+    [Fact]
     public async Task Update_WithAStaleVersion_IsAConcurrentChange()
     {
         var service = new PreferenceServiceFixture().CreateService();

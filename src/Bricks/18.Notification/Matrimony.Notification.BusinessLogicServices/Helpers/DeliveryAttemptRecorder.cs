@@ -25,8 +25,14 @@ public sealed class DeliveryAttemptRecorder(INotificationDeliveryRepository deli
     private async Task<bool> TryRecordAsync(Guid notificationId, IReadOnlyList<DeliveryOutcome> outcomes, CancellationToken cancellationToken)
     {
         if (await deliveries.FindWithDeliveriesAsync(notificationId, cancellationToken) is not { } notification) return true;
-        foreach (var outcome in outcomes) Record(notification, notification.Deliveries.Single(delivery => delivery.Id == outcome.DeliveryId), outcome);
+        foreach (var outcome in outcomes) RecordWhileLeased(notification, notification.Deliveries.Single(delivery => delivery.Id == outcome.DeliveryId), outcome);
         return await committer.TrySaveAsync(cancellationToken);
+    }
+
+    private void RecordWhileLeased(UserNotification notification, NotificationDelivery delivery, DeliveryOutcome outcome)
+    {
+        if (delivery.HoldsLease(outcome.LeaseExpiresOn)) Record(notification, delivery, outcome);
+        else logger.LogWarning("Notification {NotificationNumber} {Channel} was claimed again before this send finished, so its result is ignored", notification.NotificationNumber, delivery.Channel);
     }
 
     private void Record(UserNotification notification, NotificationDelivery delivery, DeliveryOutcome outcome)
