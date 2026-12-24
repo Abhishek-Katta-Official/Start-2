@@ -6,4 +6,5 @@ export interface MatchmakerSelection {
   selectedNames: string[];
   select: (names: string[]) => void;
   matchmaker: Matchmaker | undefined;
+  isChosenFull: boolean;
 }

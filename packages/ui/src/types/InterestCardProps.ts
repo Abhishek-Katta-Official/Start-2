@@ -6,4 +6,6 @@ export interface InterestCardProps {
   onAct: (interestId: string, action: InterestAction, request?: InterestActionRequest) => void;
   isBusy?: boolean;
   layout?: ProfileCardLayout;
+  blockedActions?: readonly InterestAction[];
+  blockedReason?: string;
 }

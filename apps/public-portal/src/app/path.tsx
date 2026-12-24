@@ -14,7 +14,7 @@ function PathChoice() {
       {chooser.error && <Notice tone="danger" title={describeError(chooser.error) ?? ''} />}
       <ResponsiveGrid>
         <InfoCard title="Path A · Self-service" value="Digital" description="Choose a plan from Free to Luxury, search and filter profiles, and view matches yourself." accentColor={colors.accentEmerald} />
-        <InfoCard title="Path B · Assisted" value="Bureau" description="Choose a local branch and a matchmaker who verifies your profile and searches the database for you." accentColor={colors.gold} />
+        <InfoCard title="Path B · Assisted" value="Bureau" description="Choose a local branch and a matchmaker who checks your profile and suggests matches. They act for you only with your permission." accentColor={colors.gold} />
       </ResponsiveGrid>
       <ResponsiveGrid>
         <PremiumButton label="Go self-service" onPress={() => chooser.mutate('SelfService')} />

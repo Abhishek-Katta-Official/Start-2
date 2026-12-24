@@ -9,6 +9,6 @@ export function useHistoryScreen() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const query = useHistoryQuery(tab);
   const directory = useMemberDirectory();
-  const actorContext = useActorContext(directory.bureau);
+  const actorContext = useActorContext();
   return { tab, setTab, query, directory, actorContext, selected: query.changes.find((change) => change.id === selectedId) ?? null, select: setSelectedId };
 }

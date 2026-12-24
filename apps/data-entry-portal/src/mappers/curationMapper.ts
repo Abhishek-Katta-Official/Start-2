@@ -1,4 +1,4 @@
-import type { MatchOverrideRequest, MatchRecommendation, MemberAccount, ProfileCard } from '@matrimony/api-client';
+import type { MatchOverrideRequest, DeskMember, MatchRecommendation, ProfileCard } from '@matrimony/api-client';
 import { describeProfileMeta } from '../helpers/describeProfileMeta';
 import type { CurationMember } from '../types/CurationMember';
 import type { OverrideDraft } from '../types/OverrideDraft';
@@ -13,8 +13,8 @@ export const mapCurationMember = (card: ProfileCard): CurationMember => ({
   meta: describeProfileMeta(card),
 });
 
-export const mapCurationMembers = (members: MemberAccount[] | undefined, published: ProfileCard[]): CurationMember[] =>
-  published.filter((card) => (members ?? []).some((member) => member.userId === card.ownerUserId)).map(mapCurationMember);
+export const mapCurationMembers = (members: DeskMember[] | undefined, published: ProfileCard[]): CurationMember[] =>
+  published.filter((card) => (members ?? []).some((member) => member.memberUserId === card.ownerUserId)).map(mapCurationMember);
 
 export const listAddableCandidates = (published: ProfileCard[], member: CurationMember, recommendations: MatchRecommendation[] | undefined): ProfileCard[] =>
   published.filter(

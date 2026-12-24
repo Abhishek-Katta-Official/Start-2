@@ -211,6 +211,17 @@ Users: Guests, members and family managers. Generated from `design/ux/uxStandard
 - **Premium on mobile (max 5):** Check card (pattern), Get this checked, Choose a document, Send for review · More: Ask for a second review, Withdraw
 - **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
 
+### My matchmaker `/matchmaker`
+
+- **Audience:** signedIn
+- **Purpose:** See who looks after you, give permission and answer proposed matches.
+- **Must show:** Who your matchmaker is and since when; What they may do for you and until when; Proposed matches with the reason; What was done for you
+- **Primary action:** Save
+- **Visible options (5):** Permission switches (pattern), For how long (dropdown), Save, Interested (pattern), Not for me (pattern)
+- **In popup / dropdown / sheet:** Ask for another matchmaker, Withdraw permission, View profile, Why not (dropdown)
+- **Premium on mobile (max 5):** Permission switches (pattern), For how long (dropdown), Save, Interested (pattern), Not for me (pattern) · More: Ask for another matchmaker, Withdraw permission, View profile, Why not (dropdown)
+- **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
+
 ### Privacy centre `/privacy`
 
 - **Audience:** signedIn
