@@ -2,8 +2,6 @@ namespace Matrimony.Notification.Tests.Architecture;
 
 public sealed class NotificationDispatcherUsageTests
 {
-    private const string ProducerAwaitingInterestStory = "src/Bricks/07.Interest/Matrimony.Interest.BusinessLogicServices/Services/InterestNotificationSubscriber.cs";
-
     private static readonly string[] DeliveryOwners = ["src/Bricks/18.Notification/", "src/BuildingBlocks/Matrimony.Integrations/", "src/BuildingBlocks/Matrimony.Integrations.Abstractions/"];
 
     private static readonly string[] SecretSenders =
@@ -18,7 +16,7 @@ public sealed class NotificationDispatcherUsageTests
     [Fact]
     public void OnlySecretSendersBypassTheNotificationBrick()
     {
-        Assert.Empty(DirectSenders.Except([.. SecretSenders, ProducerAwaitingInterestStory]));
+        Assert.Empty(DirectSenders.Except(SecretSenders));
     }
 
     [Fact]
