@@ -1,12 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, type Href } from 'expo-router';
-import { chatApi, chatKeys, interestsApi, type Conversation } from '@matrimony/api-client';
+import { chatApi, chatKeys, interestsApi, useRealtimeAwareInterval, type Conversation } from '@matrimony/api-client';
 import { listConnectionsWithoutChat } from '../helpers/listConnectionsWithoutChat';
 import { toNameDirectory } from '../helpers/toNameDirectory';
+import { useChatListRealtime } from './useChatListRealtime';
 
 export function useChatConversations() {
   const queryClient = useQueryClient();
-  const conversations = useQuery({ queryKey: chatKeys.conversations(), queryFn: () => chatApi.listConversations(), refetchInterval: 10_000 });
+  useChatListRealtime();
+  const conversations = useQuery({ queryKey: chatKeys.conversations(), queryFn: () => chatApi.listConversations(), staleTime: 0, refetchInterval: useRealtimeAwareInterval(10_000) });
   const connections = useQuery({ queryKey: ['interests', 'connections'], queryFn: () => interestsApi.listConnections() });
   const open = useMutation({
     mutationFn: (otherUserId: string) => chatApi.openConversation(otherUserId),

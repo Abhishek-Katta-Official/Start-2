@@ -1,3 +1,4 @@
+using Matrimony.Chat.BusinessLogicServices.Mappers;
 using Matrimony.Chat.Domain.Entities;
 using Matrimony.Chat.Domain.Repositories;
 using Matrimony.SharedKernel.Chat;
@@ -29,7 +30,7 @@ public sealed class ChatOutboxDispatcher(IChatOutboxRepository outbox, IChatUnit
     {
         try
         {
-            foreach (var subscriber in subscribers) await subscriber.HandleAsync(ToEnvelope(message), cancellationToken);
+            foreach (var subscriber in subscribers) await subscriber.HandleAsync(message.MapToEnvelope(), cancellationToken);
             message.MarkPublished(timeProvider.GetUtcNow());
         }
         catch (Exception exception)
@@ -37,7 +38,4 @@ public sealed class ChatOutboxDispatcher(IChatOutboxRepository outbox, IChatUnit
             message.MarkFailed(exception.Message);
         }
     }
-
-    private static ChatEventEnvelope ToEnvelope(ChatOutboxMessage message) =>
-        new(message.Id, message.EventType, message.ConversationId, message.SenderMemberUserId, message.RecipientMemberUserId, message.OccurredOn);
 }

@@ -35,6 +35,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "test": "node --test \"src/helpers/tests/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "private": true
