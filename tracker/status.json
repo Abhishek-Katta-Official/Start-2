@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-18T21:02:46.710Z",
+  "updatedOn": "2026-12-18T21:06:40.581Z",
   "cycle": {
     "number": 2,
     "title": "Faster communication",
@@ -96,14 +96,14 @@
       "name": "notification-brick",
       "role": "Notification",
       "step": 5,
-      "status": "done",
+      "status": "running",
       "branch": "worktree",
       "stories": [
         "NTF-01",
         "NTF-02",
         "NTF-08"
       ],
-      "startedOn": "2026-12-14T10:24:28.964Z",
+      "startedOn": "2026-12-18T21:06:39.932Z",
       "model": "opus",
       "effort": "high",
       "finishedOn": "2026-12-18T21:02:46.087Z"
@@ -112,14 +112,14 @@
       "name": "chat-brick",
       "role": "Chat",
       "step": 5,
-      "status": "done",
+      "status": "running",
       "branch": "worktree",
       "stories": [
         "CHAT-17",
         "CHAT-16",
         "CHAT-11"
       ],
-      "startedOn": "2026-12-14T10:24:28.964Z",
+      "startedOn": "2026-12-18T21:06:40.581Z",
       "model": "opus",
       "effort": "high",
       "finishedOn": "2026-12-18T20:34:56.176Z"
@@ -195,7 +195,7 @@
       "brick": "Notification",
       "title": "Category and channel preferences",
       "points": 3,
-      "status": "todo",
+      "status": "in_progress",
       "isDefect": false
     },
     {
@@ -204,7 +204,7 @@
       "brick": "Notification",
       "title": "Quiet hours and time zone",
       "points": 2,
-      "status": "todo",
+      "status": "in_progress",
       "isDefect": false
     },
     {
@@ -213,7 +213,7 @@
       "brick": "Notification",
       "title": "Grouped and rate-capped alerts",
       "points": 2,
-      "status": "todo",
+      "status": "in_progress",
       "isDefect": false
     },
     {
@@ -222,7 +222,7 @@
       "brick": "Notification",
       "title": "In-app notification centre and bell",
       "points": 5,
-      "status": "todo",
+      "status": "in_progress",
       "isDefect": false
     },
     {
@@ -267,7 +267,7 @@
       "brick": "Chat",
       "title": "Instant message push replaces polling",
       "points": 5,
-      "status": "todo",
+      "status": "in_progress",
       "isDefect": false
     },
     {
@@ -285,7 +285,7 @@
       "brick": "Platform",
       "title": "WebSocket routing, Redis backplane and scaling in deploy",
       "points": 3,
-      "status": "todo",
+      "status": "in_progress",
       "isDefect": false
     }
   ],
