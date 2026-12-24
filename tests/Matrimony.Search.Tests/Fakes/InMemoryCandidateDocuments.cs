@@ -17,7 +17,7 @@ public sealed class InMemoryCandidateDocuments(params CandidateSearchDocument[] 
 
     public Task<CandidatePage> SearchAsync(CandidateQuery query, SearchPaging paging, CancellationToken cancellationToken) => throw new NotSupportedException();
 
-    public Task<IReadOnlyList<Guid>> ListMatchingIdsAsync(CandidateQuery query, int limit, CancellationToken cancellationToken) => throw new NotSupportedException();
+    public Task<IReadOnlyList<Guid>> ListMatchingIdsAsync(CandidateQuery query, int limit, CancellationToken cancellationToken) => ListIndexedUserIdsAsync(cancellationToken);
 
     public Task<IReadOnlyList<CandidateSearchDocument>> ListByUserIdsAsync(IReadOnlyCollection<Guid> candidateUserIds, CancellationToken cancellationToken) => ListForUpdateAsync(candidateUserIds, cancellationToken);
 

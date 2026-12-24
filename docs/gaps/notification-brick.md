@@ -2,9 +2,9 @@
 
 This file compares "18. Notification" ([docs/specs/18-notification.md](../specs/18-notification.md), stories NTF-01 to NTF-14, acceptance criteria NTF-001 to NTF-020) and the brick's `REQUIREMENTS.md` (US-18-01..03, FR-18-01..05, BR-18-01..02) with the code in `src/Bricks/18.Notification` and the notification sockets in `src/BuildingBlocks/Matrimony.Integrations*`.
 
-Overall coverage: about 55% of the stories after cycle 2 wave 2. Built: intake with de-duplication, templates, preferences, quiet hours, grouping and caps, the retry worker, and the member notification centre. Missing: real providers, provider callbacks, suppression lists, admin screens, tenant templates and replay. Only Chat publishes through `INotificationRequestPublisher` so far, so chat messages are the only items in the centre until Identity, Member, Profile, Search, Shortlist and Onboarding (NTF-17) and Interest (INT-44) move.
+Overall coverage: about 60% of the stories after cycle 2 wave 3. Built: intake with de-duplication, templates, preferences, quiet hours, grouping and caps, the retry worker, and the member notification centre. Missing: real providers, provider callbacks, suppression lists, admin screens, tenant templates and replay. Chat, Identity (password changed), Member, Profile, Search, Shortlist and Onboarding publish through `INotificationRequestPublisher`; Interest follows with INT-44.
 
-Last reviewed: 2026-12-24 for the rows about NTF-01, 02, 03, 07, 08, 10 and 18. Other rows, "Risky contradictions" and "Gaps" are the 2026-12-05 review; the "Cycle 2" table shows what replaced them.
+Last reviewed: 2026-12-24 for the rows about NTF-01, 02, 03, 07, 08, 10, 17 and 18. Other rows, "Risky contradictions" and "Gaps" are the 2026-12-05 review; the "Cycle 2" table shows what replaced them.
 
 ## Decisions taken
 
@@ -29,7 +29,7 @@ Last reviewed: 2026-12-24 for the rows about NTF-01, 02, 03, 07, 08, 10 and 18. 
 | OTP socket | Partial | `IOtpDelivery` → `Integrations/Notifications/SmsOtpDelivery.cs` → dispatcher → SMS channel. |
 | Development adapter | Partial | `Integrations/Notifications/LoggingNotificationChannel.cs`, one instance per channel kind (`IntegrationRegistration.AddNotificationSockets`), `Integrations:Notifications = Log`. No real provider. |
 | Template codes | Partial | `NotificationTemplateCodes` lists 27 codes (identity, profile, interest, member, onboarding, search, shortlist). They are constants only: no template text, versions, locales or variable schema. |
-| Producers | Partial (bypass the brick) | Identity (`ChallengeDelivery`, `PasswordChangedNotice`, `OtpSignInService`), Member (`MemberNotificationSubscriber`), Profile (`ProfileNotificationSubscriber`), Interest (`InterestNotificationSubscriber`), Shortlist (`ShortlistNotificationSubscriber`, `shortlist.reminder`), Search (`SavedSearchAlertRunner`, `search.new_matches`) and the Onboarding system (`OnboardingNotifier`) call `INotificationDispatcher` directly, mostly on `InApp`. |
+| Producers | Built, except Interest (INT-44) | Identity (`PasswordChangedNotice`), Member (`MemberNotificationSubscriber`), Profile (`ProfileNotificationSubscriber`, `PhotoAccessNotificationSubscriber`), Search (`SavedSearchAlertRunner`), Shortlist (`ShortlistNotificationSubscriber`), Chat (`ChatNotificationSubscriber`) and Onboarding (`OnboardingNotifier`) call `INotificationRequestPublisher`. Only `ChallengeDelivery` and `InvitationIssuer` (one-time secrets) still call `INotificationDispatcher`; `NotificationDispatcherUsageTests` keeps that list closed. |
 | Source-side retries | Partial (outside the brick) | Producer bricks run their own outboxes (e.g. `Shortlist.Domain/Entities/ShortlistOutboxMessage.cs` with `AttemptCount` and `MaximumAttempts`, `ShortlistOutboxDispatcher`), so a failed dispatch is retried by the source, not by Notification. No backoff, jitter or permanent/transient split. |
 | Unit tests | Partial | `tests/Matrimony.Notification.Tests` covers intake, templates, preferences, quiet hours, grouping, the delivery worker, the centre and the realtime relay. |
 | Portal screens | Partial | Public Portal bell, `/notifications` and `/notifications/preferences`. No Data Entry or Metadata Portal screens. |
@@ -55,10 +55,10 @@ Last reviewed: 2026-12-24 for the rows about NTF-01, 02, 03, 07, 08, 10 and 18. 
 
 | Step | Status | Notes |
 |------|--------|-------|
-| 1 Receive versioned event or command | Partial | Producers call the dispatcher synchronously with a template code; there is no versioned notification event or command contract in SharedKernel. |
+| 1 Receive versioned event or command | Built | `NotificationRequest` through `INotificationRequestPublisher`, sent as `notification.requested.v1`. |
 | 2 Validate schema/authenticity | Missing | |
 | 3 Deduplicate event | Built | Inbox identity (source module, event id, recipient, type). |
-| 4 Resolve recipient and allowed type | Missing | Recipient is a raw string (user id, phone or email) chosen by the producer; no recipient resolution through a SharedKernel contract. |
+| 4 Resolve recipient and allowed type | Partial | Producers send a recipient user id and a catalogue type. The user id is not yet resolved to an email or phone (`IRecipientContactReader`). |
 | 5 Consent, preference, suppression, quiet hours, safety | Partial | Preferences, marketing consent and quiet hours are checked at intake and before each send; no suppression list or block check. |
 | 6 Select published template and locale | Built |  |
 | 7 Render allowlisted variables safely | Built |  |
@@ -77,7 +77,7 @@ Last reviewed: 2026-12-24 for the rows about NTF-01, 02, 03, 07, 08, 10 and 18. 
 | Schema-defined, allowlisted variables; no template injection; sanitized HTML email | Missing |
 | Tenant customizes only approved content; mandatory security wording locked | Missing |
 | Preview / test send behind permission | Missing |
-| No private notes, sensitive fields, documents or credentials in content | Missing; see contradiction 2 below |
+| No private notes, sensitive fields, documents or credentials in content | Built: requests carry ids, codes and allowed variables only; event payloads and reasons are never passed on |
 | Marketing needs consent and opt-out; suppression checked just before send | Partial: consent and opt-out are checked just before send; no suppression list |
 | Quiet hours in recipient time zone | Built |
 | Transactional/security categories platform-defined (BR-18-02) | Built |
@@ -127,7 +127,7 @@ Last reviewed: 2026-12-24 for the rows about NTF-01, 02, 03, 07, 08, 10 and 18. 
 | NTF-009 | Transient retries bounded | Built |
 | NTF-010 | Provider callback authenticated and deduplicated | Missing |
 | NTF-011 | Submitted and delivered distinguished | Missing |
-| NTF-012 | Provider outage does not lose intent | Partial (source outboxes keep the event until `MaximumAttempts`; Identity OTP and password notices have no outbox) |
+| NTF-012 | Provider outage does not lose intent | Partial (source outboxes keep the event until `MaximumAttempts`; OTP sends and the password-changed notice have no outbox) |
 | NTF-013 | Replay creates no duplicate | Missing |
 | NTF-014 | Sensitive payload excluded from logs | Violated (see contradiction 1) |
 | NTF-015 | Tenant cannot alter mandatory security content | Missing |
@@ -216,7 +216,7 @@ Brick `REQUIREMENTS.md`: US-18-01 (notified on interest received/answered) is Pa
 4. NTF-08 and NTF-13: delivery worker with backoff, permanent failures and dead-letter; extend `NotificationReceipt` additively.
 5. NTF-02: templates with versions, variable schema and safe rendering; seed the existing template codes; admin template API and Metadata Portal editor.
 6. NTF-03 and NTF-10: preferences, quiet hours, suppression and consent checks; Public Portal preferences screen.
-7. Ask each producer brick to move to the new contract (Interest first for US-18-01, then Identity, Shortlist, Search, Profile, Member, Onboarding).
+7. Done in NTF-17 for every producer except Interest (INT-44).
 8. NTF-04..06, NTF-09: real provider adapters and authenticated webhooks once providers are chosen.
 9. NTF-11, NTF-12, NTF-14: tenant templates, admin monitoring screens, security and load tests.
 
@@ -232,9 +232,9 @@ Planned 2026-12-14 in [cycle-2.md](../process/cycles/cycle-2.md); stories in `ji
 | P0 delivery worker; contradiction 5 (no retryable intent) for every producer except the secret senders | NTF-08 | Lease-based worker, full-jitter backoff, transient vs permanent, dead-letter state, 90-day retention | Built (migration `AddNotificationDeliveryRetry`; not yet verified) |
 | P1 preferences and consent | NTF-03 | Category x channel preferences, Security and Transactional locks, marketing consent through `IConsentReader` (no suppression lists) | Built (migration `AddNotificationPreferences`; not yet verified) |
 | P1 quiet hours | NTF-10 | Quiet hours in the member's IANA time zone, defer not drop | Built (columns in `AddNotificationPreferences`; not yet verified) |
-| P0 member endpoints, api-client, centre; contradiction 2 (in-app lost) | NTF-07 | Recipient-only routes, bell with live unread count, `/notifications` screen | Built (no migration; not yet verified). Shows chat messages only until the other producers move (NTF-17, INT-44) |
+| P0 member endpoints, api-client, centre; contradiction 2 (in-app lost) | NTF-07 | Recipient-only routes, bell with live unread count, `/notifications` screen | Built (no migration; not yet verified). Interest items follow with INT-44 |
 | Alert spam (market CY2-7) | NTF-18 | Grouping by key and hourly external caps | Built (migration `AddNotificationGrouping`; not yet verified) |
-| P1 migrate every producer | NTF-17 | Identity (password changed), Member, Profile (two subscribers), Search, Shortlist, Onboarding; Interest in INT-44 and Chat in CHAT-11 | Planned |
+| P1 migrate every producer | NTF-17 | Identity (password changed), Member, Profile (two subscribers), Search, Shortlist, Onboarding; Interest in INT-44 and Chat in CHAT-11 | Built (no migration; not yet verified) |
 
 Decisions added in cycle 2:
 
@@ -269,5 +269,19 @@ Decisions added in cycle 2:
 - NTF-07: hiding the Notifications tab in Portal UI also hides the bell and stops the polling. The Metadata Portal does not offer that tab yet (`managedPortals.ts`).
 - NTF-07: unread changes are announced politely at most once per 10 seconds on web and Android; iOS has no live regions, so VoiceOver reads the count only when the bell is focused.
 - NTF-07: no committed frontend test covers the item mapper, because the portals have no unit-test runner.
+- NTF-17: a member's own link from self-registration (`MemberUserLinked` where the target is the member) sends nothing, because the security message "New manager linked" would be wrong. A removed manager or revoked person gets a link to `/memberships`, since they can no longer open the membership.
+- NTF-17: `ProfilePublished` (the member republishes) now sends `profile.published`, like `ProfileApproved`; before, it sent nothing. Rejection reasons are free text, so `reasonCode` is left out and the member reads the reason on the profile.
+- NTF-17: photo request alerts name nobody. The in-app templates start with `{{displayName}}` and an omitted variable renders as empty text, so the producer sends the neutral "A member". Real names need a lookup that respects the other member's privacy settings.
+- NTF-17: the password-changed notice is requested after the credential save, ignores a dropped client connection, and a failure is logged instead of failing the saved change. It has no outbox, so a crash or outage at that moment loses the notice (NTF-012).
+- NTF-17: the password-changed alert goes to InApp and Email for everyone (type catalogue). It used to go straight to the contact, by SMS for phone-only accounts. With a real email provider it needs `IRecipientContactReader` first, because deliveries are addressed by user id (D8).
+- NTF-17: source event ids without an outbox: password change = user and time of change; saved search = search and local day (a rerun on the same day is a duplicate); onboarding = member, status and how many times the case entered it. A saved search whose alert fails stays due and no longer stops the other alerts.
+- NTF-17: `OnboardingNotifier` lets a failed request fail the refresh, so the status change is not saved and the next refresh asks again.
+- NTF-17: producer tests for Member, Profile, Shortlist and Onboarding live in `tests/Matrimony.Notification.Tests/Architecture` and check every request against the brick's own `NotificationRequestRules`, because intake stores a bad request as `Rejected` without telling the producer.
+
+Open after NTF-17:
+
+- When INT-44 is merged, delete `ProducerAwaitingInterestStory` from `NotificationDispatcherUsageTests`.
+- The `interest.*` in-app templates also start with `{{displayName}}`, while INT-44 sends `interestId` only, which would show " is interested in your profile.". The brick should use the neutral wording when a personal variable is missing.
+- `member.created` for a family-managed member goes to the dependent account, which has no login, so nobody reads it; the manager gets only `member.user_linked`.
 
 Still open after cycle 2 (later): suppression lists (opt-out, bounce, complaint), digests, provider webhooks and receipts (NTF-09), real provider adapters (NTF-04 to NTF-06), provider registry and admin monitoring (NTF-12), dead-letter replay (NTF-13), tenant templates (NTF-11), staff notifications in the Data Entry Portal, family copy, recipient contact resolution (`IRecipientContactReader`), device-token registration for push, `NOTIFICATION.*` permissions, `MemberDeletionRequested` clean-up, and security and load tests (NTF-14).

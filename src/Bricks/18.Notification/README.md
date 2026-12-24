@@ -22,6 +22,22 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md). Spec: [docs/specs/18-
    - Notification, deliveries, inbox entry and the `NotificationCreated` outbox message are saved together (`notification.persist_before_send`).
 4. `NotificationOutboxDispatcher` publishes `notification.created.v1` to the bus after commit (enqueued on save, swept every minute by `NotificationSchedule`).
 
+## Producers (NTF-17)
+
+| Source | Class | Types |
+|--------|-------|-------|
+| Identity | `CredentialWriter` with `PasswordChangedNotice` | `identity.password_changed` |
+| Member | `MemberNotificationSubscriber` | `member.*` |
+| Profile | `ProfileNotificationSubscriber`, `PhotoAccessNotificationSubscriber` | `profile.*` |
+| Search | `SavedSearchAlertRunner` | `search.new_matches` |
+| Shortlist | `ShortlistNotificationSubscriber` | `shortlist.reminder` |
+| Chat | `ChatNotificationSubscriber` | `chat.message_received` |
+| Onboarding system | `OnboardingNotifier` | `onboarding.status_changed` |
+
+- `SourceEventId` is the producer's outbox message id. Producers without one (password change, saved searches, onboarding) build it with `ToDeterministicGuid`, so a retry is a duplicate.
+- Requests carry ids, codes and the type's allowed variables only, never an event payload or a free-text reason. Send every variable the in-app wording uses: a missing one renders as empty text.
+- Interest still calls `INotificationDispatcher` until INT-44. After that only `ChallengeDelivery` and `InvitationIssuer` (one-time secrets) may; `NotificationDispatcherUsageTests` fails on any other direct use.
+
 ## Templates and safe rendering (NTF-02)
 
 - `NotificationTemplate` is one version of (TemplateCode, Channel, Locale): Draft -> Published -> Retired (`TemplateLifecycle`). Only one Published version per (code, channel, locale) (filtered unique index); a Published template never changes (`notification.template_immutable`), so new wording is a new version.
@@ -105,4 +121,4 @@ The scaffold `GET /api/notifications`, `GET /api/notifications/{id}` and `POST /
 
 ## Tests
 
-`tests/Matrimony.Notification.Tests`: intake (channels, duplicates, rejections, payload limit, templates), type and wording catalogues, deep-link rules, aggregate status, template lifecycle and selection, the renderer (allowlist, HTML encoding, sanitizer, Sms and Push limits), the retry schedule, leases, attempt outcomes the delivery worker (transient retries, permanent failure, dead letter), preferences and consent, quiet hours, grouping and caps, the notification centre (recipient only, cursor, read-all) and the realtime relay.
+`tests/Matrimony.Notification.Tests`: intake (channels, duplicates, rejections, payload limit, templates), type and wording catalogues, deep-link rules, aggregate status, template lifecycle and selection, the renderer (allowlist, HTML encoding, sanitizer, Sms and Push limits), the retry schedule, leases, attempt outcomes the delivery worker (transient retries, permanent failure, dead letter), preferences and consent, quiet hours, grouping and caps, the notification centre (recipient only, cursor, read-all) and the realtime relay. `Architecture/` holds the dispatcher allowlist test and the producer tests, which check each request against `NotificationRequestRules`.
