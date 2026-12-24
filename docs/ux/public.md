@@ -211,9 +211,8 @@ Users: Guests, members and family managers. Generated from `design/ux/uxStandard
 - **Premium on mobile (max 5):** Audience choices (dropdowns), Save privacy settings, Section tabs · More: Unblock, Withdraw consent, Download my data, Delete account
 - **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
 
-### Notifications `/notifications` (planned)
+### Notifications `/notifications`
 
-- **Planned in:** NTF-07
 - **Audience:** signedIn
 - **Purpose:** See what happened and act on it.
 - **Must show:** Notifications newest first with time and an unread marker; Unread count; Grouped items with their count (for example 3 new interests); A quiet note when live updates are paused

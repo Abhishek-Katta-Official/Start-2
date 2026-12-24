@@ -114,6 +114,20 @@ public sealed class UserNotification : AuditableEntity
         RefreshStatus(plan.Now);
     }
 
+    public bool MarkRead(DateTimeOffset now)
+    {
+        if (ReadOn is not null) return false;
+        ReadOn = now;
+        return true;
+    }
+
+    public bool Dismiss(DateTimeOffset now)
+    {
+        if (DismissedOn is not null) return false;
+        (DismissedOn, ReadOn) = (now, ReadOn ?? now);
+        return true;
+    }
+
     public IReadOnlyList<NotificationDelivery> LeaseDueDeliveries(DateTimeOffset now, TimeSpan leaseDuration)
     {
         var leased = _deliveries.Where(delivery => delivery.TryLease(now, leaseDuration)).ToList();

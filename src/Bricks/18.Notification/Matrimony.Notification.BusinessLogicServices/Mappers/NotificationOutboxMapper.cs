@@ -21,6 +21,9 @@ public static class NotificationOutboxMapper
     public static string MapToPreferencesChangedPayload(this NotificationRecipientSetting setting) =>
         JsonSerializer.Serialize(new NotificationPreferencesChangedPayload(setting.UserId, setting.Version), NotificationJson.Options);
 
+    public static string MapToReadPayload(Guid userId, int count) =>
+        JsonSerializer.Serialize(new NotificationsReadPayload(userId, count), NotificationJson.Options);
+
     public static IntegrationEvent MapToIntegrationEvent(this NotificationOutboxMessage message) =>
         new(
             message.Id,

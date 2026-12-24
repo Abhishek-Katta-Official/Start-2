@@ -37,18 +37,40 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md). Spec: [docs/specs/18-
 - `NotificationRetentionJob` (daily 03:00 UTC) deletes notifications and their deliveries after 90 days, inbox entries and published outbox messages after 30 days.
 - The worker logs notification number, channel, attempt, status and failure code only.
 
+## Preferences and consent (NTF-03)
+
+- `NotificationPreference` holds one choice per member, category and channel; anything not chosen uses the defaults in `PreferenceRules`. Security is locked on every channel except WhatsApp, and transactional in-app items cannot be turned off.
+- Marketing outside the app also needs the member's consent (`ConsentGate` over `IConsentReader`). `DeliveryGate` checks preference and consent at intake and again before every send.
+- An item whose category is off in the app is stored with `IsInApp` false and never appears in the centre or the unread count.
+
+## Quiet hours (NTF-10)
+
+- `NotificationRecipientSetting` keeps start, end and an IANA time zone. `QuietHoursWindow` finds the next allowed moment, including windows over midnight and daylight-saving changes.
+- Push, SMS and WhatsApp deliveries of Service and Marketing alerts that fall in the window wait (`NextAttemptOn`); they are never dropped. Security, transactional and urgent alerts, email and in-app items are not held back (`QuietHoursRules`).
+
+## Grouping and caps (NTF-18)
+
+- Types with `NotificationGroupPolicy.MergeUnread` merge into the open unread item for the same group key (`GroupCount`, `LastOccurredOn`), with grouped wording. A filtered unique index allows one open group; a race is retried (`ConcurrencyRetry`).
+- `ExternalSendCap` limits external alerts per type and time window. Over the cap the item still appears in the app.
+
+## Notification centre and bell (NTF-07)
+
+- `NotificationCentreService` reads and changes only the caller's items; another member's id is `notification.not_found`. Lists are newest first by last occurrence, with an opaque cursor (`NotificationCursor`).
+- After the outbox publishes to the bus, `NotificationRealtimeRelay` sends `notification.created` or `notification.unread_changed` to the member through `IRealtimePublisher`: ids and counts only. If that fails, the portal still catches up by polling every minute.
+- Public Portal: the bell in `PortalShell`, `/notifications` and `/notifications/preferences`.
+
 One-time secrets (`identity.otp`, `identity.contact_verification`, `identity.password_reset`, `tenant.invitation`) are not in the catalogue and never enter the brick.
 
 ## Projects
 
 | Project | Contains | References |
 |---------|----------|------------|
-| `Matrimony.Notification.Domain` | `Entities/` (`UserNotification`, `NotificationDelivery`, `NotificationInboxEntry`, `NotificationOutboxMessage`, `NotificationTemplate`), `Enums/`, `Repositories/`, `Rules/` (`NotificationTypeCatalogue`, `NotificationDeepLinkRules`, `NotificationRequestRules`, `NotificationLifecycle`, `DeliveryChannelRules`, `NotificationWordingCatalogue`, `TemplateLifecycle`, `TemplateRenderer`, `NotificationComposer`, `RetrySchedule`, `DeliveryAttemptRules`) | SharedKernel |
+| `Matrimony.Notification.Domain` | `Entities/` (`UserNotification`, `NotificationDelivery`, `NotificationInboxEntry`, `NotificationOutboxMessage`, `NotificationTemplate`, `NotificationPreference`, `NotificationRecipientSetting`), `Enums/`, `Repositories/`, `Rules/` (`NotificationTypeCatalogue`, `NotificationDeepLinkRules`, `NotificationRequestRules`, `NotificationLifecycle`, `DeliveryChannelRules`, `NotificationWordingCatalogue`, `TemplateLifecycle`, `TemplateRenderer`, `NotificationComposer`, `RetrySchedule`, `DeliveryAttemptRules`, `PreferenceRules`, `QuietHoursWindow`, `ExternalSendCap`, `NotificationCursor`) | SharedKernel |
 | `Matrimony.Notification.Models` | `ValueObjects/NotificationStatistics` | none |
-| `Matrimony.Notification.DTOs` | `Responses/NotificationStatisticsResponse` | none |
+| `Matrimony.Notification.DTOs` | `Requests/`, `Responses/` (centre, preferences, statistics) | none |
 | `Matrimony.Notification.BusinessLogicServices` | `Interfaces/`, `Services/` (publisher, handler, outbox dispatcher, delivery worker, retention job, schedule, statistics), `Helpers/` (intake and delivery steps), `Mappers/`, `Options/` | Domain, Models, DTOs, Integrations.Abstractions |
 | `Matrimony.Notification.Infrastructure` | `Persistence/NotificationDbContext` (schema `notification`), `Configurations/`, `Migrations/`, `Repositories/` | Domain, DataLayer |
-| `Matrimony.Notification.Api` | `Controllers/NotificationController` | BusinessLogicServices, DTOs, Infrastructure |
+| `Matrimony.Notification.Api` | `Controllers/` (`NotificationController`, `NotificationCentreController`, `NotificationPreferencesController`) | BusinessLogicServices, DTOs, Infrastructure |
 | `Matrimony.Notification.Mcp` | `Tools/NotificationTools` | BusinessLogicServices, DTOs, Infrastructure |
 
 ## Configuration
@@ -65,15 +87,22 @@ One-time secrets (`identity.otp`, `identity.contact_verification`, `identity.pas
 | Method | Route | Policy | Service method |
 |--------|-------|--------|----------------|
 | GET | `/api/notifications/statistics` | Staff | `INotificationStatisticsService.CalculateStatisticsAsync` |
+| GET | `/api/notifications/mine?category=&before=&limit=` | SignedIn | `INotificationCentreService.ListMineAsync` |
+| GET | `/api/notifications/mine/unread-count` | SignedIn | `CountUnreadAsync` |
+| GET | `/api/notifications/{id}` | SignedIn | `FindMineAsync` |
+| POST | `/api/notifications/{id}/read`, `/{id}/dismiss` | SignedIn | `MarkReadAsync`, `DismissAsync` |
+| POST | `/api/notifications/read-all` (`upTo`, `category`) | SignedIn | `MarkAllReadAsync` |
+| GET, PUT | `/api/notifications/preferences` | SignedIn | `INotificationPreferenceService.ReadMineAsync`, `UpdateMineAsync` |
 
-The scaffold `GET /api/notifications`, `GET /api/notifications/{id}` and `POST /api/notifications` were removed in NTF-01. Member routes arrive with NTF-07.
+The scaffold `GET /api/notifications`, `GET /api/notifications/{id}` and `POST /api/notifications` were removed in NTF-01.
 
 ## MCP tools
 
 | Tool | Read-only | Service method |
 |------|-----------|----------------|
 | `notification_calculate_statistics` | Yes | `CalculateStatisticsAsync` |
+| `notification_list_mine` | Yes | `ListMineAsync` |
 
 ## Tests
 
-`tests/Matrimony.Notification.Tests`: intake (channels, duplicates, rejections, payload limit, templates), type and wording catalogues, deep-link rules, aggregate status, template lifecycle and selection, the renderer (allowlist, HTML encoding, sanitizer, Sms and Push limits), the retry schedule, leases, attempt outcomes and the delivery worker (transient retries, permanent failure, dead letter).
+`tests/Matrimony.Notification.Tests`: intake (channels, duplicates, rejections, payload limit, templates), type and wording catalogues, deep-link rules, aggregate status, template lifecycle and selection, the renderer (allowlist, HTML encoding, sanitizer, Sms and Push limits), the retry schedule, leases, attempt outcomes the delivery worker (transient retries, permanent failure, dead letter), preferences and consent, quiet hours, grouping and caps, the notification centre (recipient only, cursor, read-all) and the realtime relay.

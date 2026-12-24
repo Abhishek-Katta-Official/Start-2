@@ -610,7 +610,6 @@
           "title": "Notifications",
           "template": "ListFeed",
           "audience": "signedIn",
-          "planned": "NTF-07",
           "purpose": "See what happened and act on it.",
           "mustShow": [
             "Notifications newest first with time and an unread marker",

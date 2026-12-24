@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Matrimony.Notification.BusinessLogicServices.Services;
 
-public sealed class NotificationOutboxDispatcher(INotificationOutboxRepository outbox, INotificationUnitOfWork unitOfWork, IEventBus eventBus, TimeProvider timeProvider)
+public sealed class NotificationOutboxDispatcher(INotificationOutboxRepository outbox, INotificationUnitOfWork unitOfWork, IEventBus eventBus, NotificationRealtimeRelay relay, TimeProvider timeProvider)
 {
     public const string JobName = "notification.outbox-dispatch";
 
@@ -32,6 +32,7 @@ public sealed class NotificationOutboxDispatcher(INotificationOutboxRepository o
         {
             await eventBus.PublishAsync(message.MapToIntegrationEvent(), cancellationToken);
             message.MarkPublished(timeProvider.GetUtcNow());
+            await relay.RelayAsync(message, cancellationToken);
         }
         catch (Exception exception)
         {

@@ -1,3 +1,4 @@
+using Matrimony.Notification.Domain.Rules;
 using Matrimony.Notification.Domain.Entities;
 using Matrimony.Notification.Domain.Enums;
 using Matrimony.Notification.Domain.Repositories;
@@ -9,6 +10,22 @@ public sealed class FakeUserNotificationRepository : IUserNotificationRepository
     public List<UserNotification> Notifications { get; } = [];
 
     public void Add(UserNotification notification) => Notifications.Add(notification);
+
+    public Task<UserNotification?> FindForRecipientAsync(Guid recipientUserId, Guid notificationId, CancellationToken cancellationToken) =>
+        Task.FromResult(Notifications.FirstOrDefault(item => item.Id == notificationId && item.RecipientUserId == recipientUserId && item.IsInApp));
+
+    public Task<IReadOnlyList<UserNotification>> ListForRecipientAsync(Guid recipientUserId, NotificationCategory? category, NotificationCursor? before, int take, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyList<UserNotification>>(Notifications
+            .Where(item => item.RecipientUserId == recipientUserId && item.IsInApp && item.DismissedOn is null && (category is null || item.Category == category))
+            .Where(item => before is null || item.LastOccurredOn < before.LastOccurredOn || (item.LastOccurredOn == before.LastOccurredOn && item.Id.CompareTo(before.NotificationId) < 0))
+            .OrderByDescending(item => item.LastOccurredOn).ThenByDescending(item => item.Id).Take(take).ToList());
+
+    public Task<IReadOnlyList<UserNotification>> ListUnreadAsync(Guid recipientUserId, NotificationCategory? category, DateTimeOffset upTo, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyList<UserNotification>>(Notifications
+            .Where(item => item.RecipientUserId == recipientUserId && item.IsInApp && item.ReadOn is null && item.LastOccurredOn <= upTo && (category is null || item.Category == category)).ToList());
+
+    public Task<int> CountUnreadAsync(Guid recipientUserId, CancellationToken cancellationToken) =>
+        Task.FromResult(Notifications.Count(item => item.RecipientUserId == recipientUserId && item.IsInApp && item.ReadOn is null && item.DismissedOn is null));
 
     public Task<UserNotification?> FindOpenGroupAsync(Guid recipientUserId, string typeCode, string groupKey, CancellationToken cancellationToken) =>
         Task.FromResult(Notifications.LastOrDefault(item => item.RecipientUserId == recipientUserId && item.TypeCode == typeCode && item.GroupKey == groupKey

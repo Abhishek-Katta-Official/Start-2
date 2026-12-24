@@ -4,7 +4,7 @@ import { colors, portalTheme, radius, spacing, typography } from '@matrimony/con
 import { shellPalette } from '../../constants/shellPalette';
 import type { CompactHeaderProps } from '../../types/CompactHeaderProps';
 
-export function CompactHeader({ title, topInset, onMenuPress }: CompactHeaderProps) {
+export function CompactHeader({ title, topInset, onMenuPress, accessory }: CompactHeaderProps) {
   return (
     <LinearGradient colors={shellPalette.background} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.header, { paddingTop: topInset + spacing.sm }]}>
       <Pressable accessibilityRole="button" accessibilityLabel="Open menu" onPress={onMenuPress} style={styles.menu}>
@@ -16,6 +16,7 @@ export function CompactHeader({ title, topInset, onMenuPress }: CompactHeaderPro
         <Text numberOfLines={1} style={styles.brand}>{portalTheme.label}</Text>
         <Text numberOfLines={1} style={styles.portal}>{title}</Text>
       </View>
+      {accessory}
     </LinearGradient>
   );
 }

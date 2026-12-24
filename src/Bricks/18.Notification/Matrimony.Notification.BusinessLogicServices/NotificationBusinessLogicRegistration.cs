@@ -25,6 +25,9 @@ public static class NotificationBusinessLogicRegistration
         services
             .AddScoped<INotificationStatisticsService, NotificationStatisticsService>()
             .AddScoped<INotificationPreferenceService, NotificationPreferenceService>()
+            .AddScoped<INotificationCentreService, NotificationCentreService>()
+            .AddScoped<NotificationReadMarker>()
+            .AddScoped<NotificationRealtimeRelay>()
             .AddScoped<INotificationRequestPublisher, BusNotificationRequestPublisher>()
             .AddScoped<IIntegrationEventHandler, NotificationRequestedHandler>()
             .AddScoped<NotificationOutboxDispatcher>()
