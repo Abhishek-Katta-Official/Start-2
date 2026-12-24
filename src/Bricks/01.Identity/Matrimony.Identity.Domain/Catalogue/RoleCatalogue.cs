@@ -38,7 +38,8 @@ public static class RoleCatalogue
         "PREFERENCE.MATCHMAKER.VIEW", "PREFERENCE.MATCHMAKER.EDIT", "PREFERENCE.OVERRIDE.REQUEST",
         "SEARCH.BASIC", "SEARCH.ADVANCED", "SEARCH.PREFERENCE", "SEARCH.VIEW_RESULTS", "SEARCH.SAVED.CREATE", "SEARCH.SAVED.VIEW", "SEARCH.SAVED.UPDATE", "SEARCH.SAVED.DELETE",
         "SEARCH.HISTORY.VIEW", "SEARCH.ALERT.MANAGE", "SEARCH.MATCHMAKER.EXECUTE", "SEARCH.TENANT.EXECUTE",
-        "PRIVACY.CONSENT.VIEW", "PRIVACY.CONSENT.GRANT"
+        "PRIVACY.CONSENT.VIEW", "PRIVACY.CONSENT.GRANT",
+        "VERIFICATION.TYPE.VIEW", "VERIFICATION.CASE.CREATE", "VERIFICATION.EVIDENCE.UPLOAD", "VERIFICATION.CASE.WITHDRAW"
     ];
 
     private static readonly string[] MemberSupervision =
@@ -47,10 +48,14 @@ public static class RoleCatalogue
         "PROFILE.ARCHIVE", "PROFILE.RESTORE", "PROFILE.VERSION.RESTORE", "PROFILE.DOCUMENT.VIEW", "PROFILE.FIELD.SENSITIVE.VIEW", "ONBOARDING.CASE.OVERRIDE",
         "PREFERENCE.ARCHIVE", "PREFERENCE.VERSION.RESTORE", "PREFERENCE.SENSITIVE.VIEW", "PREFERENCE.DELETE",
         "SEARCH.HISTORY.DELETE", "SEARCH.AUDIT.VIEW", "SEARCH.CONFIG.VIEW",
-        "INTEREST.CANCEL", "INTEREST.MODERATION.VIEW", "INTEREST.MODERATION.MANAGE", "INTEREST.AUDIT.VIEW", "INTEREST.CONFIG.VIEW"
+        "INTEREST.CANCEL", "INTEREST.MODERATION.VIEW", "INTEREST.MODERATION.MANAGE", "INTEREST.AUDIT.VIEW", "INTEREST.CONFIG.VIEW", "VERIFICATION.AUDIT.VIEW"
     ];
 
-    private static readonly string[] Matchmaking = ["PROFILE.REVIEW.APPROVE", "PROFILE.PUBLISH", "PROFILE.UNPUBLISH", "PROFILE.MEDIA.MODERATE", "PROFILE.DOCUMENT.MODERATE", "MATCHING.RECOMMENDATION.VIEW", "MATCHING.OVERRIDE.MANAGE", "INTEREST.ONBEHALF.SEND", "CRM.FOLLOWUP.CREATE", "CRM.NOTE.CREATE", .. InterestAssistance];
+    private static readonly string[] VerificationReview = ["VERIFICATION.REVIEW.QUEUE", "VERIFICATION.REVIEW.ASSIGN", "VERIFICATION.EVIDENCE.VIEW", "VERIFICATION.DECISION.MAKE"];
+
+    private static readonly string[] VerificationSelf = ["VERIFICATION.TYPE.VIEW", "VERIFICATION.CASE.CREATE", "VERIFICATION.CASE.VIEW.OWN", "VERIFICATION.EVIDENCE.UPLOAD", "VERIFICATION.CASE.WITHDRAW", "VERIFICATION.APPEAL.CREATE"];
+
+    private static readonly string[] Matchmaking = ["PROFILE.REVIEW.APPROVE", "PROFILE.PUBLISH", "PROFILE.UNPUBLISH", "PROFILE.MEDIA.MODERATE", "PROFILE.DOCUMENT.MODERATE", "MATCHING.RECOMMENDATION.VIEW", "MATCHING.OVERRIDE.MANAGE", "INTEREST.ONBEHALF.SEND", "CRM.FOLLOWUP.CREATE", "CRM.NOTE.CREATE", .. VerificationReview, .. InterestAssistance];
 
     private static readonly string[] ChatSelf = ["CHAT.CONVERSATION.VIEW", "CHAT.CONVERSATION.CREATE", "CHAT.MESSAGE.SEND", "CHAT.MESSAGE.EDIT", "CHAT.MESSAGE.DELETE", "CHAT.MESSAGE.READ", "CHAT.ATTACHMENT.UPLOAD", "CHAT.ATTACHMENT.DOWNLOAD", "CHAT.CONVERSATION.MUTE", "CHAT.CONVERSATION.ARCHIVE", "CHAT.REPORT.CREATE"];
 
@@ -76,6 +81,6 @@ public static class RoleCatalogue
         new(BranchAdmin, "Branch administrator", "Runs a branch and its staff.", RoleScope.Branch, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, .. PaymentDesk, .. PaymentSupervision, .. MemberSupervision, "MEMBER.HISTORY.REVERT", "TENANT.VIEW.OWN", .. SafetyModeration]),
         new(Matchmaker, "Matchmaker", "Works with assisted members of a branch.", RoleScope.Branch, [.. Self, .. MemberWork, .. Matchmaking, .. PaymentDesk]),
         new(BranchStaff, "Branch staff", "Enters member data at a branch.", RoleScope.Branch, [.. Self, .. MemberWork, .. PaymentDesk]),
-        new(Member, "Member", "A person looking for a life partner.", RoleScope.User, [.. Self, .. InterestSelf, .. PrivacySelf, .. CommerceSelf, .. ChatSelf]),
+        new(Member, "Member", "A person looking for a life partner.", RoleScope.User, [.. Self, .. InterestSelf, .. PrivacySelf, .. CommerceSelf, .. ChatSelf, .. VerificationSelf]),
     ];
 }

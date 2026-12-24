@@ -11,6 +11,7 @@ public static class VerificationApiRegistration
     public static IServiceCollection AddVerificationApi(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddVerificationBusinessLogic()
+            .AddVerificationSchedule()
             .AddVerificationInfrastructure(configuration)
             .AddBrickControllers(typeof(VerificationApiRegistration).Assembly);
 }

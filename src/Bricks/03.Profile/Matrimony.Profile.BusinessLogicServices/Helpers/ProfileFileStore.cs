@@ -2,6 +2,7 @@ using Matrimony.Integrations.Abstractions.Storage;
 using Matrimony.Profile.Domain.Rules;
 using Matrimony.Profile.Domain.Values;
 using Matrimony.Profile.DTOs.Requests;
+using Matrimony.SharedKernel.Files;
 
 namespace Matrimony.Profile.BusinessLogicServices.Helpers;
 

@@ -1,5 +1,6 @@
 using Matrimony.Profile.Domain.Rules;
 using Matrimony.SharedKernel;
+using Matrimony.SharedKernel.Files;
 
 namespace Matrimony.Profile.Tests;
 

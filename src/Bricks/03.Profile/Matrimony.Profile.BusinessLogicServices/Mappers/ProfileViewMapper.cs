@@ -4,12 +4,13 @@ using Matrimony.Profile.Domain.Enums;
 using Matrimony.Profile.Domain.Rules;
 using Matrimony.Profile.Domain.Values;
 using Matrimony.Profile.DTOs.Responses;
+using Matrimony.SharedKernel.Verification;
 
 namespace Matrimony.Profile.BusinessLogicServices.Mappers;
 
 public static class ProfileViewMapper
 {
-    public static ProfileViewResponse MapToView(this MemberProfile profile, IReadOnlyList<EffectiveProfileField> fields, ProfilePhotoExposure photos, DateOnly today, bool includesPrivateFields) =>
+    public static ProfileViewResponse MapToView(this MemberProfile profile, IReadOnlyList<EffectiveProfileField> fields, ProfilePhotoExposure photos, IReadOnlyList<VerifiedAttribute> verified, DateOnly today, bool includesPrivateFields) =>
         new(
             profile.Id,
             profile.OwnerUserId,
@@ -25,7 +26,8 @@ public static class ProfileViewMapper
             photos.Photos.MapToResponses(),
             photos.Access.ToString(),
             photos.HiddenPhotoCount,
-            photos.PhotoRequestId);
+            photos.PhotoRequestId,
+            verified.MapToResponses());
 
     private static IReadOnlyList<ProfileViewSectionResponse> ListSections(MemberProfile profile, IReadOnlyList<EffectiveProfileField> fields, bool includesPrivateFields) =>
         fields

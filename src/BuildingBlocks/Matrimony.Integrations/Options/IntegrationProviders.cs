@@ -20,5 +20,7 @@ public static class IntegrationProviders
 
     public const string Redis = "Redis";
 
+    public const string TestSignature = "TestSignature";
+
     public const string None = "None";
 }

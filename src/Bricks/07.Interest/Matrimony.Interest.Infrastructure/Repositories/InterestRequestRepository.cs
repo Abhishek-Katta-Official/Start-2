@@ -63,11 +63,10 @@ public sealed class InterestRequestRepository(InterestDbContext context) : IInte
     public async Task<IReadOnlyList<InterestRequest>> ListAcceptedWithoutConnectionAsync(int take, CancellationToken cancellationToken) =>
         await context.InterestRequests.Where(interest => interest.Status == InterestRequestStatus.Accepted && interest.ConnectionId == null).OrderBy(interest => interest.SentOn).Take(take).ToListAsync(cancellationToken);
 
-    public async Task<IReadOnlyList<Guid>> ListContactedCounterpartsAsync(Guid memberUserId, CancellationToken cancellationToken) =>
+    public async Task<IReadOnlyList<InterestRequest>> ListContactedAsync(Guid memberUserId, CancellationToken cancellationToken) =>
         await context.InterestRequests.AsNoTracking().Involving(memberUserId)
             .Where(interest => InterestHistoryRules.ContactedStatuses.Contains(interest.Status))
-            .Select(interest => interest.SenderUserId == memberUserId ? interest.ReceiverUserId : interest.SenderUserId)
-            .Distinct()
+            .OrderByDescending(interest => interest.SentOn)
             .ToListAsync(cancellationToken);
 
     public async Task<InterestReplyBacklog> CountReplyBacklogAsync(Guid receiverUserId, DateTimeOffset overdueBefore, DateTimeOffset now, CancellationToken cancellationToken)

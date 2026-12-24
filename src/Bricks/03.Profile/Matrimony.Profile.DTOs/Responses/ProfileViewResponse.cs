@@ -15,4 +15,5 @@ public sealed record ProfileViewResponse(
     IReadOnlyList<ProfileMediaResponse> Photos,
     string PhotoAccess,
     int HiddenPhotoCount,
-    Guid? PhotoRequestId);
+    Guid? PhotoRequestId,
+    IReadOnlyList<VerifiedAttributeResponse> VerifiedDetails);

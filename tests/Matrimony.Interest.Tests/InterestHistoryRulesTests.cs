@@ -1,17 +1,16 @@
+using Matrimony.Interest.Domain.Entities;
 using Matrimony.Interest.Domain.Enums;
 using Matrimony.Interest.Domain.Rules;
+using Matrimony.Interest.Domain.Values;
+using Matrimony.SharedKernel.Interests;
+using Matrimony.SharedKernel.Members;
 using static Matrimony.Interest.Tests.InterestTestData;
 
 namespace Matrimony.Interest.Tests;
 
 public sealed class InterestHistoryRulesTests
 {
-    private static readonly Guid B = Guid.Parse("00000000-0000-0000-0000-0000000000b1");
-    private static readonly Guid C = Guid.Parse("00000000-0000-0000-0000-0000000000c1");
-    private static readonly Guid D = Guid.Parse("00000000-0000-0000-0000-0000000000d1");
-    private static readonly Guid E = Guid.Parse("00000000-0000-0000-0000-0000000000e1");
-    private static readonly Guid F = Guid.Parse("00000000-0000-0000-0000-0000000000f1");
-    private static readonly Guid G = Guid.Parse("00000000-0000-0000-0000-0000000000a2");
+    private static readonly Guid Other = Guid.Parse("00000000-0000-0000-0000-0000000000b1");
 
     [Theory]
     [InlineData(InterestRequestStatus.Pending, true)]
@@ -30,30 +29,38 @@ public sealed class InterestHistoryRulesTests
     }
 
     [Fact]
-    public void CounterpartsComeFromBothDirectionsAndExcludeClosedRequests()
+    public void AnOpenInterestReadsSentOrReceivedDependingOnTheReader()
     {
-        var counterparts = InterestHistoryRules.ListCounterparts(Sender,
-        [
-            (Sender, B, InterestRequestStatus.Pending),
-            (C, Sender, InterestRequestStatus.InformationRequested),
-            (Sender, D, InterestRequestStatus.Accepted),
-            (E, Sender, InterestRequestStatus.Declined),
-            (Sender, F, InterestRequestStatus.Withdrawn),
-            (G, Sender, InterestRequestStatus.Expired),
-        ]);
-        Assert.Equal([B, C, D, E], counterparts);
+        var interest = Between(Sender, Other);
+        Assert.Equal([new InterestContact(Other, InterestStandings.Sent)], InterestHistoryRules.Summarize(Sender, [interest]));
+        Assert.Equal([new InterestContact(Sender, InterestStandings.Received)], InterestHistoryRules.Summarize(Other, [interest]));
     }
 
     [Fact]
-    public void ACounterpartWithSeveralRequestsAppearsOnce()
+    public void ACounterpartWithSeveralRequestsShowsOnlyTheNewest()
     {
-        var counterparts = InterestHistoryRules.ListCounterparts(Sender, [(Sender, B, InterestRequestStatus.Declined), (Sender, B, InterestRequestStatus.Pending), (B, Sender, InterestRequestStatus.Accepted)]);
-        Assert.Equal([B], counterparts);
+        var accepted = Between(Other, Sender);
+        accepted.Accept(By(Sender), new InterestReplyInput(null, null), 500);
+        Assert.Equal([new InterestContact(Other, InterestStandings.Accepted)], InterestHistoryRules.Summarize(Sender, [accepted, Between(Sender, Other)]));
     }
 
     [Fact]
-    public void RequestsBetweenOtherMembersAreIgnored()
+    public void AnInterestHeldForReviewStaysHiddenFromTheReceiver()
     {
-        Assert.Empty(InterestHistoryRules.ListCounterparts(Sender, [(B, C, InterestRequestStatus.Pending)]));
+        var held = Between(Sender, Other);
+        held.HoldForReview(By(Sender).Because("Safety check"));
+        Assert.Empty(InterestHistoryRules.Summarize(Other, [held]));
+        Assert.Single(InterestHistoryRules.Summarize(Sender, [held]));
     }
+
+    [Fact]
+    public void WithdrawnInterestsAreLeftOut()
+    {
+        var withdrawn = Between(Sender, Other);
+        withdrawn.Withdraw(By(Sender));
+        Assert.Empty(InterestHistoryRules.Summarize(Sender, [withdrawn]));
+    }
+
+    private static InterestRequest Between(Guid senderUserId, Guid receiverUserId) =>
+        InterestRequest.Send(new InterestOpening("INT-000001", receiverUserId, null, MemberPlacement.None, new EffectiveInterestPolicy(InterestPolicySettings.Default, "P1.T0.B0"), null), By(senderUserId));
 }

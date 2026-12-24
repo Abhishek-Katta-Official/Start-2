@@ -14,6 +14,10 @@ public static class NotificationTypeCatalogue
 
     private static readonly string[] InterestLinks = ["/interests"];
 
+    private static readonly string[] VerificationLinks = ["/verification"];
+
+    private static readonly string[] VerificationVariables = ["caseId", "checkName"];
+
     private static readonly string[] MembershipLinks = ["/memberships", "/memberships/{id}"];
 
     public static IReadOnlyList<NotificationTypeDefinition> All { get; } =
@@ -44,6 +48,11 @@ public static class NotificationTypeCatalogue
         new("search.new_matches", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["savedSearchId", "savedSearchName", "newMatchCount"], ["/search"], NotificationGroupPolicy.None, new ExternalSendCap(1, TimeSpan.FromDays(1))),
         new("shortlist.reminder", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["shortlistId", "shortlistItemId"], ["/shortlists/{id}", "/shortlists"]),
         new("chat.message_received", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["conversationId", "sequence"], ["/chat/{id}"], NotificationGroupPolicy.MergeUnread, new ExternalSendCap(1, TimeSpan.FromMinutes(10), true)),
+        new("verification.approved", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, VerificationVariables, VerificationLinks),
+        new("verification.not_approved", NotificationCategory.Service, NotificationPriority.High, InAppAndPush, VerificationVariables, VerificationLinks),
+        new("verification.more_information", NotificationCategory.Service, NotificationPriority.High, InAppAndPush, VerificationVariables, VerificationLinks),
+        new("verification.expiring", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, VerificationVariables, VerificationLinks),
+        new("verification.ended", NotificationCategory.Service, NotificationPriority.Normal, InAppOnly, VerificationVariables, VerificationLinks),
     ];
 
     private static readonly Dictionary<string, NotificationTypeDefinition> ByCode = All.ToDictionary(definition => definition.Code, StringComparer.Ordinal);

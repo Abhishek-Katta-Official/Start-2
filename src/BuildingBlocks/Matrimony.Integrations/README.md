@@ -9,6 +9,7 @@ Every external system the platform talks to sits behind a **socket**: an interfa
 | OTP delivery | `IOtpDelivery` | `SmsOtpDelivery` (through the SMS channel) | Any SMS channel | follows `Notifications` |
 | File storage | `IFileStorage` | `LocalDiskFileStorage` (`App_Data/files`) | Azure Blob Storage | `FileStorage` = `LocalDisk` |
 | ID verification | `IIdentityDocumentVerifier` | `ManualReviewDocumentVerifier` (always manual review) | DigiLocker, IDfy, Signzy | `IdentityVerification` = `ManualReview` |
+| Malware scanning | `IMalwareScanner` | `TestSignatureMalwareScanner` (refuses only the standard EICAR test file; not protection) | ClamAV, Microsoft Defender for Storage | `MalwareScanning` = `TestSignature` |
 | Cache | `ICacheStore` | `MemoryCacheStore` | Redis | `Cache` = `Memory` |
 | Background jobs | `IBackgroundJobScheduler` | `InProcessBackgroundJobScheduler` | Hangfire | `BackgroundJobs` = `InProcess` |
 | Event bus | `IEventBus`, `IIntegrationEventHandler`, `IntegrationEvent` | `InProcessEventBus` (every handler in its own DI scope) | Azure Service Bus or RabbitMQ (owner request R-38) | `EventBus` = `InProcess` |
