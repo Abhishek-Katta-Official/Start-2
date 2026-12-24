@@ -882,7 +882,7 @@
         "area": "devops",
         "priority": "P1",
         "points": 3,
-        "status": "To Do",
+        "status": "In Progress",
         "story": "As the platform operator, I want the gateway to carry long-lived WebSocket connections to the API, the pods to share realtime messages through Redis, and scaling and shutdown to respect open connections, so that live updates work in staging and production as they do locally.",
         "acceptance": [
           [

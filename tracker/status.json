@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-24T04:07:53.765Z",
+  "updatedOn": "2026-12-24T04:38:35.056Z",
   "cycle": {
     "number": 2,
     "title": "Faster communication",
@@ -96,7 +96,7 @@
       "name": "notification-brick",
       "role": "Notification",
       "step": 5,
-      "status": "running",
+      "status": "done",
       "branch": "worktree",
       "stories": [
         "NTF-01",
@@ -106,7 +106,8 @@
       "startedOn": "2026-12-18T21:06:39.932Z",
       "model": "opus",
       "effort": "high",
-      "finishedOn": "2026-12-18T21:02:46.087Z"
+      "finishedOn": "2026-12-24T04:38:35.056Z",
+      "notes": "wave 2 merged; wave 3 NTF-17 next"
     },
     {
       "name": "chat-brick",
@@ -196,7 +197,7 @@
       "brick": "Notification",
       "title": "Category and channel preferences",
       "points": 3,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -205,7 +206,7 @@
       "brick": "Notification",
       "title": "Quiet hours and time zone",
       "points": 2,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -214,7 +215,7 @@
       "brick": "Notification",
       "title": "Grouped and rate-capped alerts",
       "points": 2,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -223,7 +224,7 @@
       "brick": "Notification",
       "title": "In-app notification centre and bell",
       "points": 5,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     },
     {
@@ -268,7 +269,7 @@
       "brick": "Chat",
       "title": "Instant message push replaces polling",
       "points": 5,
-      "status": "built",
+      "status": "merged",
       "isDefect": false
     },
     {

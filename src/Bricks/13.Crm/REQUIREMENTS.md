@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `crm`
 **MVP:** Leads, sources, assignment, follow-ups, notes, pipeline.
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-24
 
 ## 1. Purpose
 

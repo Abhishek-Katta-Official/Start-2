@@ -4,7 +4,7 @@
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
 **Database schema:** `analytics`
 **MVP:** Operational reports (members, subscriptions, revenue, interests, verification, CRM). Analytics pipeline later.
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-24
 
 ## 1. Purpose
 

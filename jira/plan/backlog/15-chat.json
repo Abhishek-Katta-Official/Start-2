@@ -403,7 +403,7 @@
         "area": "fullstack",
         "priority": "P0",
         "points": 5,
-        "status": "To Do",
+        "status": "In Progress",
         "portal": "public",
         "story": "As a connected member, I want new messages and conversation changes to appear instantly, and to catch up without duplicates after my connection drops, so that chatting feels live.",
         "acceptance": [
