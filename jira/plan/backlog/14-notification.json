@@ -1236,7 +1236,7 @@
         "area": "backend",
         "priority": "P1",
         "points": 3,
-        "status": "To Do",
+        "status": "In Progress",
         "story": "As a member, I want every alert the platform promises (profile approved, photo request, saved-search matches, shortlist reminder, account access, onboarding progress, password changed) to appear in my notification centre and follow my preferences, so that \"You get an in-app notification\" is true.",
         "acceptance": [
           [

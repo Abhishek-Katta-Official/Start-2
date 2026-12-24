@@ -201,7 +201,7 @@ As a platform admin, I want to edit the text of every notification per channel a
 
 ### [ ] INT-44 Interest alerts through the Notification brick, grouped and live
 
-**Status:** To Do | **Priority:** P1 | **Points:** 2 | **Area:** fullstack | **Cycle:** CY2-7
+**Status:** In Progress | **Priority:** P1 | **Points:** 2 | **Area:** fullstack | **Cycle:** CY2-7
 
 As a member, I want interest received, accepted and other interest alerts in my notification centre, grouped when several arrive, and my Interests screen to update by itself, so that I respond quickly without alert spam.
 
@@ -1225,7 +1225,7 @@ As a member receiving many interests or messages, I want them grouped into one a
 
 ### [ ] NTF-17 Move every notification producer onto the Notification brick
 
-**Status:** To Do | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY2-1
+**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY2-1
 
 As a member, I want every alert the platform promises (profile approved, photo request, saved-search matches, shortlist reminder, account access, onboarding progress, password changed) to appear in my notification centre and follow my preferences, so that "You get an in-app notification" is true.
 

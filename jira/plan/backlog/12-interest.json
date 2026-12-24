@@ -515,7 +515,7 @@
         "area": "fullstack",
         "priority": "P1",
         "points": 2,
-        "status": "To Do",
+        "status": "In Progress",
         "portal": "public",
         "story": "As a member, I want interest received, accepted and other interest alerts in my notification centre, grouped when several arrive, and my Interests screen to update by itself, so that I respond quickly without alert spam.",
         "acceptance": [
