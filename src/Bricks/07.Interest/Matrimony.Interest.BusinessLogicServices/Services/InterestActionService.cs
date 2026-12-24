@@ -6,6 +6,7 @@ using Matrimony.Interest.Domain.Values;
 using Matrimony.Interest.DTOs.Requests;
 using Matrimony.Interest.DTOs.Responses;
 using Matrimony.SharedKernel.Interests;
+using Matrimony.SharedKernel.Matchmaking;
 
 namespace Matrimony.Interest.BusinessLogicServices.Services;
 
@@ -19,7 +20,7 @@ public sealed class InterestActionService(
 {
     public async Task<InterestDetailResponse> SendAsync(InterestActor actor, SendInterestRequest request, CancellationToken cancellationToken)
     {
-        await access.EnsureAsync(actor, InterestPermissions.MatchmakerSend, cancellationToken);
+        await access.EnsureDelegatedAsync(actor, InterestPermissions.MatchmakerSend, DelegatedActions.SendInterests, cancellationToken);
         var interest = await sender.FindExistingAsync(actor.MemberUserId, request, cancellationToken) ?? await sender.SendAsync(actor, request, cancellationToken);
         return await responses.BuildDetailAsync(interest, actor.MemberUserId, cancellationToken);
     }

@@ -2446,6 +2446,258 @@ namespace Matrimony.Notification.Infrastructure.Persistence.Migrations
                         },
                         new
                         {
+                            Id = new Guid("6f4f02b0-3608-5f6a-9d22-65f97cf386ff"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "{{displayName}} now looks after you. You decide what they may do for you.",
+                            Channel = "InApp",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "You have a matchmaker",
+                            TemplateCode = "matchmaker.assigned",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("bb20ac5f-0d61-5055-b626-28c92b335b76"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "<p>A matchmaker now looks after you. You decide what they may do for you.</p>",
+                            Channel = "Email",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "You have a matchmaker",
+                            TemplateCode = "matchmaker.assigned",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("9c6fa074-e5c2-553e-a64a-d1a793fd950b"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "A matchmaker now looks after you. You decide what they may do for you.",
+                            Channel = "Sms",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            TemplateCode = "matchmaker.assigned",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("93edf89e-3fa5-53e3-ae1c-e67aa8f909fd"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "A matchmaker now looks after you. You decide what they may do for you.",
+                            Channel = "Push",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "You have a matchmaker",
+                            TemplateCode = "matchmaker.assigned",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("cbdc45ba-2604-5ddc-b2b1-9fc73aff7172"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "Your matchmaker no longer looks after you. What you allowed them has ended.",
+                            Channel = "InApp",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "Your matchmaker has changed",
+                            TemplateCode = "matchmaker.ended",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("ced192bc-56c1-58d5-a545-0b39488e8387"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "<p>Your matchmaker no longer looks after you. What you allowed them has ended.</p>",
+                            Channel = "Email",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "Your matchmaker has changed",
+                            TemplateCode = "matchmaker.ended",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("1bbe0484-ade2-5d4e-8343-939f36f998d4"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "Your matchmaker no longer looks after you. What you allowed them has ended.",
+                            Channel = "Sms",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            TemplateCode = "matchmaker.ended",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("ed474e76-41f8-54f4-a3ef-2ce7f16ee197"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "Your matchmaker no longer looks after you. What you allowed them has ended.",
+                            Channel = "Push",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "Your matchmaker has changed",
+                            TemplateCode = "matchmaker.ended",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("ea750e7b-dd44-5b37-9957-5d3201ce182b"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "{{displayName}} recorded what you allowed them to do. If this is not right, withdraw it now.",
+                            Channel = "InApp",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "Your permission was recorded",
+                            TemplateCode = "matchmaker.permission_recorded",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("04c5a8bc-fae1-51fd-b845-323a1f19f8ea"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "<p>Your matchmaker recorded what you allowed them to do. If this is not right, withdraw it now.</p>",
+                            Channel = "Email",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "Your permission was recorded",
+                            TemplateCode = "matchmaker.permission_recorded",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("9d0819bb-95b6-5c2c-aa22-d9f1339d4d6f"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "Your matchmaker recorded what you allowed them to do. If this is not right, withdraw it now.",
+                            Channel = "Sms",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            TemplateCode = "matchmaker.permission_recorded",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("fae5a4af-d7c8-519c-b641-470754dc357f"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "Your matchmaker recorded what you allowed them to do. If this is not right, withdraw it now.",
+                            Channel = "Push",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "Your permission was recorded",
+                            TemplateCode = "matchmaker.permission_recorded",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("4ff4917a-04cd-51a5-962b-bef52a54c28b"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "{{displayName}} chose a profile for you. Tell them what you think.",
+                            Channel = "InApp",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "A match to look at",
+                            TemplateCode = "matchmaker.proposal",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("f2d20dea-46a5-5023-ab3d-405e5b7462ab"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "<p>Your matchmaker chose a profile for you. Tell them what you think.</p>",
+                            Channel = "Email",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "A match to look at",
+                            TemplateCode = "matchmaker.proposal",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("e42c1c13-4e5d-599c-84f7-f5a157764707"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "Your matchmaker chose a profile for you. Tell them what you think.",
+                            Channel = "Sms",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            TemplateCode = "matchmaker.proposal",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("38f0bb46-09aa-5b9f-af49-ef53b39a74c0"),
+                            AllowedVariablesJson = "[\"displayName\"]",
+                            BodyTemplate = "Your matchmaker chose a profile for you. Tell them what you think.",
+                            Channel = "Push",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "A match to look at",
+                            TemplateCode = "matchmaker.proposal",
+                            Version = 1
+                        },
+                        new
+                        {
                             Id = new Guid("4ebef852-bd8a-5bd2-a359-987b561ab23f"),
                             AllowedVariablesJson = "[\"groupCount\"]",
                             BodyTemplate = "Open your interests to see who would like to connect.",

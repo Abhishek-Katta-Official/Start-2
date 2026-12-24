@@ -10,7 +10,9 @@ public static class ChatNotificationRequestBuilder
     public static NotificationRequest Build(ChatEventEnvelope chatEvent) =>
         new(
             NotificationSourceModules.Chat, chatEvent.EventId, chatEvent.RecipientMemberUserId, NotificationTemplateCodes.ChatMessageReceived,
-            ReadVariables(chatEvent), $"/chat/{chatEvent.ConversationId}", $"chat:{chatEvent.ConversationId}", null, chatEvent.SenderMemberUserId, chatEvent.OccurredOn);
+            ReadVariables(chatEvent), $"/chat/{chatEvent.ConversationId}", ReadGroupKey(chatEvent.ConversationId), null, chatEvent.SenderMemberUserId, chatEvent.OccurredOn);
+
+    public static string ReadGroupKey(Guid conversationId) => $"chat:{conversationId}";
 
     private static Dictionary<string, string> ReadVariables(ChatEventEnvelope chatEvent)
     {
