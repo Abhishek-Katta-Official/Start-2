@@ -67,6 +67,8 @@ public sealed class InMemoryMatchmakerStore : IMatchmakerStaffRepository, IMatch
 
     Task<MatchmakerAssignment?> IMatchmakerAssignmentRepository.FindActiveAsync(Guid memberUserId, CancellationToken cancellationToken) => ReadActiveAsync(memberUserId, cancellationToken);
 
+    public void RequireUnchanged(MatchmakerAssignment assignment) => Assert.Contains(assignment, Assignments);
+
     public Task<MatchmakerAssignment?> ReadActiveAsync(Guid memberUserId, CancellationToken cancellationToken) => Task.FromResult(Assignments.FirstOrDefault(item => item.MemberUserId == memberUserId && item.IsActive));
 
     public Task<MatchmakerAssignment?> ReadServingAsync(Guid memberUserId, Guid matchmakerUserId, DateTimeOffset servedOn, CancellationToken cancellationToken) =>

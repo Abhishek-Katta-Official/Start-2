@@ -1,4 +1,5 @@
 import { Notice, describeError } from '@matrimony/ui';
+import { useCandidateSearch } from '../../hooks/useCandidateSearch';
 import { useMemberCuration } from '../../hooks/useMemberCuration';
 import { useOverrideDraft } from '../../hooks/useOverrideDraft';
 import { listAddableCandidates, mapOverrideRequest } from '../../mappers/curationMapper';
@@ -8,8 +9,9 @@ import { CuratedRecommendations } from './CuratedRecommendations';
 import { OverrideHistory } from './OverrideHistory';
 import { OverrideNoteForm } from './OverrideNoteForm';
 
-export function MemberCuration({ member, published }: MemberCurationProps) {
+export function MemberCuration({ member }: MemberCurationProps) {
   const curation = useMemberCuration(member.userId);
+  const search = useCandidateSearch(member.gender);
   const state = useOverrideDraft();
   const submit = () => state.draft && curation.add.mutate(mapOverrideRequest(member.userId, state.draft, state.note), { onSuccess: state.cancel });
   return (
@@ -21,7 +23,8 @@ export function MemberCuration({ member, published }: MemberCurationProps) {
         onRemove={(item) => state.begin({ kind: 'Exclude', candidateUserId: item.candidateUserId, candidateName: item.displayName })}
       />
       <CandidatePicker
-        candidates={listAddableCandidates(published, member, curation.recommendations.data)}
+        search={search}
+        candidates={listAddableCandidates(search.candidates, curation.recommendations.data)}
         onAdd={(card) => state.begin({ kind: 'Include', candidateUserId: card.ownerUserId, candidateName: card.displayName })}
       />
       <OverrideHistory overrides={curation.overrides.data ?? []} onUndo={curation.remove.mutate} />

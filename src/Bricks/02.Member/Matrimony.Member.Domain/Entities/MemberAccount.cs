@@ -98,6 +98,8 @@ public sealed class MemberAccount : AuditableEntity, IChangeTracked
         return true;
     }
 
+    public void RestoreMatchmaker(Guid? matchmakerId) => MatchmakerId = matchmakerId;
+
     public bool LeaveMatchmaker(Guid matchmakerId)
     {
         if (MatchmakerId != matchmakerId) return false;

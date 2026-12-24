@@ -12,7 +12,7 @@ public sealed class MatchmakerMemberFileReader(IMatchmakerStaffRepository staff,
         var matchmakers = await staff.ListInAnyTenantAsync(records.Assignments.Select(assignment => assignment.MatchmakerId).Distinct().ToList(), cancellationToken);
         var available = await candidates.ListAvailableAsync(memberUserId, records.ListCandidateIds(), cancellationToken);
         var names = await people.ListNamesAsync(records.ListPeopleIds(), cancellationToken);
-        return new MatchmakerMemberFile(records, matchmakers.ToDictionary(matchmaker => matchmaker.Id), available, names, timeProvider.GetUtcNow());
+        return new MatchmakerMemberFile(records, matchmakers.ToDictionary(matchmaker => matchmaker.Id), available, names, timeProvider.GetUtcNow()) { ProfileIds = await candidates.ListProfileIdsAsync(available.Keys, cancellationToken) };
     }
 
     private async Task<MatchmakerMemberRecords> ReadRecordsAsync(Guid memberUserId, Guid? tenantId, CancellationToken cancellationToken) =>

@@ -21,7 +21,7 @@ public sealed class MatchmakerDeskService(DeskAccess access, DeskAssigner assign
             null or MineScope => await ListMineAsync(staffUserId, cancellationToken),
             AllScope => await ListAllAsync(staffUserId, cancellationToken),
             _ => throw MatchmakerErrors.Invalid("scope_unknown", "Use the scope mine or all.")
-        }, cancellationToken);
+        }, staffUserId, cancellationToken);
 
     public async Task<DeskMemberDetailResponse> OpenAsync(MatchmakerServiceActor staff, CancellationToken cancellationToken)
     {

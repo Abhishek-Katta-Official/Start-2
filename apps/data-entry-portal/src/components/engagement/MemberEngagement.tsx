@@ -1,4 +1,5 @@
 import { Notice, describeError } from '@matrimony/ui';
+import { useCandidateSearch } from '../../hooks/useCandidateSearch';
 import { useInterestDraft } from '../../hooks/useInterestDraft';
 import { useMemberEngagement } from '../../hooks/useMemberEngagement';
 import { describeAssistedUsage, listEngageableCandidates, mapAssistedSendRequest } from '../../mappers/engagementMapper';
@@ -9,8 +10,9 @@ import { EngageableCandidates } from './EngageableCandidates';
 import { InterestDraftForm } from './InterestDraftForm';
 import { PermissionNeededNotice } from './PermissionNeededNotice';
 
-export function MemberEngagement({ member, published }: MemberEngagementProps) {
+export function MemberEngagement({ member }: MemberEngagementProps) {
   const { interests, permission, shortlist, add, remove, error, needsPermission } = useMemberEngagement(member.userId);
+  const search = useCandidateSearch(member.gender);
   const state = useInterestDraft();
   const submit = () => state.draft && interests.send.mutate(mapAssistedSendRequest(state.draft, state.message), { onSuccess: state.cancel });
   return (
@@ -30,9 +32,10 @@ export function MemberEngagement({ member, published }: MemberEngagementProps) {
         onSend={(entry) => state.begin({ candidateUserId: entry.candidateUserId, candidateName: entry.displayName })}
       />
       <EngageableCandidates
+        search={search}
         canSend={permission.canSend}
         canShortlist={permission.canShortlist}
-        candidates={listEngageableCandidates(published, member, interests.inbox.data)}
+        candidates={listEngageableCandidates(search.candidates, interests.inbox.data)}
         onShortlist={(card) => add.mutate({ candidateUserId: card.ownerUserId, note: null })}
         onSend={(card) => state.begin({ candidateUserId: card.ownerUserId, candidateName: card.displayName })}
       />

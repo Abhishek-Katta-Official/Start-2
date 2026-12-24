@@ -49,9 +49,10 @@ public sealed class MemberAccountService(
 
     public async Task<MemberAccountResponse> AssignBureauAsync(Guid actorUserId, Guid userId, AssignBureauRequest request, CancellationToken cancellationToken)
     {
+        var previous = BureauPlacement.Of(await lookup.RequireByUserAsync(userId, cancellationToken));
         var member = await startFlow.AssignBureauAsync(actorUserId, userId, request, cancellationToken);
         var response = await committer.CommitAsync(member.MapToResponse(), cancellationToken);
-        await matchmakers.AssignAsync(actorUserId, userId, request, cancellationToken);
+        await matchmakers.AssignOrRestoreAsync(actorUserId, member, previous, request);
         return response;
     }
 

@@ -1,10 +1,11 @@
 using Matrimony.SharedKernel.Matching;
 using Matrimony.SharedKernel.Members;
+using Matrimony.SharedKernel.Profiles;
 using Matrimony.SharedKernel.Safety;
 
 namespace Matrimony.Matchmaker.BusinessLogicServices.Helpers;
 
-public sealed class CandidateDirectory(IMatchProfileSource profiles, IPrivacyPolicyDecider privacy, IMemberStatusReader statuses)
+public sealed class CandidateDirectory(IMatchProfileSource profiles, IPrivacyPolicyDecider privacy, IMemberStatusReader statuses, IProfileReferenceReader references)
 {
     private static readonly IReadOnlyDictionary<Guid, MatchProfileSnapshot> NoCandidates = new Dictionary<Guid, MatchProfileSnapshot>();
 
@@ -13,13 +14,14 @@ public sealed class CandidateDirectory(IMatchProfileSource profiles, IPrivacyPol
             ? await ListPublishedAsync(candidateUserIds.Except(withheld).ToList(), cancellationToken)
             : NoCandidates;
 
+    public Task<IReadOnlyDictionary<Guid, Guid>> ListProfileIdsAsync(IEnumerable<Guid> candidateUserIds, CancellationToken cancellationToken) =>
+        references.ListProfileIdsAsync(candidateUserIds.ToList(), cancellationToken);
+
     private async Task<IReadOnlyDictionary<Guid, MatchProfileSnapshot>> ListPublishedAsync(IReadOnlyList<Guid> candidateUserIds, CancellationToken cancellationToken)
     {
-        var available = new Dictionary<Guid, MatchProfileSnapshot>();
         var known = await statuses.ListStatusesAsync(candidateUserIds, cancellationToken);
-        foreach (var userId in candidateUserIds.Where(userId => !MemberStatusRules.IsStopped(known.GetValueOrDefault(userId))))
-            if (await profiles.FindPublishedAsync(userId, cancellationToken) is { } profile) available[userId] = profile;
-        return available;
+        var active = candidateUserIds.Where(userId => !MemberStatusRules.IsStopped(known.GetValueOrDefault(userId))).ToList();
+        return (await profiles.ListPublishedAmongAsync(active, cancellationToken)).ToDictionary(profile => profile.UserId);
     }
 
     private async Task<IReadOnlyList<Guid>?> ReadWithheldAsync(Guid memberUserId, CancellationToken cancellationToken)

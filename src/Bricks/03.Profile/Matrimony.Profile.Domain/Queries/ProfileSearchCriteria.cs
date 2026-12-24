@@ -15,4 +15,6 @@ public sealed record ProfileSearchCriteria(
     IReadOnlyList<string> Cities,
     IReadOnlyList<string> Educations,
     IReadOnlyList<MaritalStatus> MaritalStatuses,
-    int Limit);
+    int Limit,
+    string? Text,
+    IReadOnlyList<Guid> OwnerUserIds);

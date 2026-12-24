@@ -7,6 +7,8 @@ public interface IMatchmakerAssignmentRepository
 {
     MatchmakerAssignment Add(MatchmakerAssignment assignment);
 
+    void RequireUnchanged(MatchmakerAssignment assignment);
+
     Task<MatchmakerAssignment?> FindActiveAsync(Guid memberUserId, CancellationToken cancellationToken);
 
     Task<MatchmakerAssignment?> ReadActiveAsync(Guid memberUserId, CancellationToken cancellationToken);

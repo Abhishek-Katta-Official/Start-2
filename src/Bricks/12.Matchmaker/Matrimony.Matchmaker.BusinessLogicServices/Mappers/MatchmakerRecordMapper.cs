@@ -20,8 +20,8 @@ public static class MatchmakerRecordMapper
     public static MatchmakerPermissionResponse MapToResponse(this MatchmakerDelegation delegation, IReadOnlyDictionary<Guid, string> names) =>
         new(delegation.Id, delegation.ListActions(), delegation.Method.ToString(), delegation.Note, delegation.GrantedByUserId == delegation.MemberUserId ? null : names.GetValueOrDefault(delegation.GrantedByUserId), delegation.GrantedOn, delegation.ExpiresOn);
 
-    public static MatchmakerProposalResponse MapToResponse(this MatchmakerProposal proposal, MatchProfileSnapshot? candidate, DateTimeOffset now) =>
-        new(proposal.Id, proposal.CandidateUserId, candidate?.DisplayName ?? UnavailableName, candidate?.Age, candidate?.City, candidate?.HighestEducation, candidate?.Occupation, candidate is not null, candidate is null ? string.Empty : proposal.Reason, proposal.ReadStatus(now).ToString(), proposal.PresentedOn, proposal.ExpiresOn, proposal.AnsweredOn, ProposalAnswerReasons.FindTitle(proposal.AnswerReasonCode), proposal.AnswerNote);
+    public static MatchmakerProposalResponse MapToResponse(this MatchmakerProposal proposal, MatchProfileSnapshot? candidate, Guid? profileId, DateTimeOffset now) =>
+        new(proposal.Id, proposal.CandidateUserId, candidate is null ? null : profileId, candidate?.DisplayName ?? UnavailableName, candidate?.Age, candidate?.City, candidate?.HighestEducation, candidate?.Occupation, candidate is not null, candidate is null ? string.Empty : proposal.Reason, proposal.ReadStatus(now).ToString(), proposal.PresentedOn, proposal.ExpiresOn, proposal.AnsweredOn, ProposalAnswerReasons.FindTitle(proposal.AnswerReasonCode), proposal.AnswerNote);
 
     public static MatchmakerActivityResponse MapToResponse(this MatchmakerActivity activity, MatchmakerMemberFile file) =>
         new(activity.Id, activity.Action, MatchmakerActivityActions.DescribeTitle(activity.Action), activity.ActorUserId is { } actor ? file.Names.GetValueOrDefault(actor) : null, activity.TargetUserId, activity.TargetUserId is { } target ? file.Candidates.GetValueOrDefault(target)?.DisplayName : null, activity.OccurredOn);

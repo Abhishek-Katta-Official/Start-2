@@ -12,7 +12,7 @@ export function DeskReassignCard({ detail, changes }: DeskSectionProps) {
   return (
     <FormCard title="Change matchmaker" subtitle="The current permission ends. The new matchmaker must ask again.">
       <SelectField label="New matchmaker" options={targets.map(describeReassignTarget)} selected={choice} onChange={setChoice} />
-      <TextField label="Reason" value={reason} onChangeText={setReason} hint="At least 5 characters." multiline maxLength={500} isRequired />
+      <TextField label="Reason" value={reason} onChangeText={setReason} hint="The member will read this. At least 5 characters." multiline maxLength={500} isRequired />
       <PremiumButton label="Change matchmaker" variant="secondary" isDisabled={changes.isBusy || !target?.hasRoom || reason.trim().length < 5} onPress={() => changes.assign({ matchmakerId: target!.id, reason: reason.trim() })} />
     </FormCard>
   );

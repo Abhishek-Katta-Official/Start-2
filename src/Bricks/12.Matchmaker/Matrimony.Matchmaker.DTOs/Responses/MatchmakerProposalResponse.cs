@@ -3,6 +3,7 @@ namespace Matrimony.Matchmaker.DTOs.Responses;
 public sealed record MatchmakerProposalResponse(
     Guid Id,
     Guid CandidateUserId,
+    Guid? ProfileId,
     string DisplayName,
     int? Age,
     string? City,

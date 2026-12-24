@@ -13,7 +13,7 @@ export function MatchmakerAssignmentCard({ assignment, changes }: MatchmakerAssi
   return (
     <FormCard title={assignment.displayName} subtitle={describeAssignment(assignment)}>
       {assignment.changeRequestedOn ? (
-        <Notice tone="info" title={`You asked for another matchmaker on ${shortDate(assignment.changeRequestedOn)}`} message="The branch will get back to you." />
+        <Notice tone="info" title={`You asked for another matchmaker on ${shortDate(assignment.changeRequestedOn)}`} message="Your branch can see your request. Your matchmaker cannot read the reason." />
       ) : isAsking ? (
         <MatchmakerChangeRequestForm onSend={send} onCancel={() => setIsAsking(false)} isBusy={changes.isBusy} />
       ) : (

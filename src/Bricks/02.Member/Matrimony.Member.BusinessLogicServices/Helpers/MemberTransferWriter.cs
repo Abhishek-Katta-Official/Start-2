@@ -22,11 +22,18 @@ public sealed class MemberTransferWriter(IMemberTenantRepository tenants, Member
 
     public async Task<MemberBranchHistory> TransferBranchAsync(MemberAccount member, TransferBranchRequest request, ChangeContext context, CancellationToken cancellationToken)
     {
+        return await MoveAsync(member, new BranchMove(request.BranchId, BranchAssignmentReason.Transfer, ReasonText.Require(request.Reason)), context, cancellationToken);
+    }
+
+    public Task<MemberBranchHistory> ReassignBranchAsync(MemberAccount member, AssignBranchRequest request, ChangeContext context, CancellationToken cancellationToken) =>
+        MoveAsync(member, new BranchMove(request.BranchId, BranchAssignmentReason.Reassignment, request.Remarks), context, cancellationToken);
+
+    private async Task<MemberBranchHistory> MoveAsync(MemberAccount member, BranchMove move, ChangeContext context, CancellationToken cancellationToken)
+    {
         var membership = await RequirePrimaryAsync(member.Id, cancellationToken);
-        var reason = ReasonText.Require(request.Reason);
         var current = (await tenants.ListBranchHistoryAsync(member.Id, cancellationToken)).FirstOrDefault(assignment => assignment.MemberTenantId == membership.Id && assignment.IsCurrent);
-        var assignment = await bureau.AssignAsync(member, membership, request.BranchId, BranchAssignmentReason.Transfer, reason, context, cancellationToken);
-        member.RecordEvent(MemberEventTypes.MemberBranchTransferred, context, null, ("fromBranchId", current?.BranchId.ToString()), ("toBranchId", request.BranchId.ToString()), ("reason", reason));
+        var assignment = await bureau.AssignAsync(member, membership, move.BranchId, move.Reason, move.Remarks, context, cancellationToken);
+        member.RecordEvent(MemberEventTypes.MemberBranchTransferred, context, null, ("fromBranchId", current?.BranchId.ToString()), ("toBranchId", move.BranchId.ToString()), ("reason", move.Remarks));
         return assignment;
     }
 

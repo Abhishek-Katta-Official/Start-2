@@ -8,6 +8,8 @@ public interface IMatchmakerStaffService
 
     Task<IReadOnlyList<MatchmakerListingResponse>> ListActiveAsync(Guid? branchId, CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<MatchmakerStaffResponse>> ListRecordsAsync(CancellationToken cancellationToken);
+
     Task<MatchmakerStaffResponse?> FindByUserAsync(Guid userId, CancellationToken cancellationToken);
 
     Task<MatchmakerStaffStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken);

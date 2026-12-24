@@ -19,6 +19,12 @@ public sealed class MatchmakerController(IMatchmakerStaffService service) : Cont
     public Task<IReadOnlyList<MatchmakerListingResponse>> ListActiveAsync(Guid? branchId, CancellationToken cancellationToken) =>
         service.ListActiveAsync(branchId, cancellationToken);
 
+    [HttpGet("records")]
+    [Authorize(Policy = AuthorizationPolicies.Staff)]
+    [EndpointSummary("Lists the matchmaker records of the caller's bureau, with their user ids.")]
+    public Task<IReadOnlyList<MatchmakerStaffResponse>> ListRecordsAsync(CancellationToken cancellationToken) =>
+        service.ListRecordsAsync(cancellationToken);
+
     [HttpGet("me")]
     [Authorize(Policy = AuthorizationPolicies.Staff)]
     [EndpointSummary("Reads the caller's own matchmaker record.")]

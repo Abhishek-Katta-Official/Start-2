@@ -8,7 +8,7 @@ export function DeskPermissionCard({ detail, changes }: DeskSectionProps) {
   const permission = detail.permission;
   return (
     <FormCard title="Permission" subtitle="What the member lets their matchmaker do in their name.">
-      {permission ? <Notice tone="success" title={`Allowed until ${shortDate(permission.expiresOn)}`} message={describePermissionRecord(permission)} /> : <Notice tone="info" title="No permission yet" />}
+      {permission ? <Notice tone="success" title={`Allowed until ${shortDate(permission.expiresOn)}`} message={describePermissionRecord(permission)} /> : <Notice tone="info" title="No permission yet" message={detail.isMine && !detail.canRecordPermission ? 'The member took it back. Only they can give it again, on their Matchmaker page.' : undefined} />}
       {detail.canRecordPermission && <DeskPermissionForm detail={detail} changes={changes} />}
       {permission && canWithdraw && <ActionRow actions={[{ label: 'Withdraw permission', onPress: changes.withdrawPermission, variant: 'ghost' }]} />}
     </FormCard>

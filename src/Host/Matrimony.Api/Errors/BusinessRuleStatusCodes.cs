@@ -6,6 +6,8 @@ public static class BusinessRuleStatusCodes
     {
         ["member.forbidden"] = StatusCodes.Status403Forbidden,
         ["member.own_link_protected"] = StatusCodes.Status403Forbidden,
+        ["member.only_member_can_give"] = StatusCodes.Status403Forbidden,
+        ["member.staff_recipient"] = StatusCodes.Status403Forbidden,
         ["staff.member_out_of_scope"] = StatusCodes.Status403Forbidden,
         ["member.not_found"] = StatusCodes.Status404NotFound,
         ["member.concurrent_change"] = StatusCodes.Status409Conflict,

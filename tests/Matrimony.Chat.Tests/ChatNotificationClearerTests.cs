@@ -1,5 +1,6 @@
 using Matrimony.Chat.BusinessLogicServices.Helpers;
 using Matrimony.Chat.Domain.Entities;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Matrimony.Chat.Tests;
 
@@ -12,7 +13,7 @@ public sealed class ChatNotificationClearerTests
     {
         var preference = ReceiveTwo();
         preference.MarkRead(2, 2, DateTimeOffset.UtcNow);
-        await new ChatNotificationClearer(notifications).ClearWhenAllReadAsync(preference, CancellationToken.None);
+        await new ChatNotificationClearer(notifications, NullLogger<ChatNotificationClearer>.Instance).ClearWhenAllReadAsync(preference, CancellationToken.None);
         Assert.Equal([$"{preference.MemberUserId}|chat.message_received|chat:{preference.ConversationId}"], notifications.ClearedGroups);
     }
 
@@ -21,7 +22,7 @@ public sealed class ChatNotificationClearerTests
     {
         var preference = ReceiveTwo();
         preference.MarkRead(1, 2, DateTimeOffset.UtcNow);
-        await new ChatNotificationClearer(notifications).ClearWhenAllReadAsync(preference, CancellationToken.None);
+        await new ChatNotificationClearer(notifications, NullLogger<ChatNotificationClearer>.Instance).ClearWhenAllReadAsync(preference, CancellationToken.None);
         Assert.Empty(notifications.ClearedGroups);
     }
 

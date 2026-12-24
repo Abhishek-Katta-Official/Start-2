@@ -19,7 +19,7 @@ function AssistedEngagement() {
     <>
       {view.error && <Notice tone="danger" title={describeError(view.error) ?? ''} />}
       <MemberPicker members={view.members} selectedUserId={selectedUserId} onSelect={setSelectedUserId} />
-      {member && <MemberEngagement key={member.userId} member={member} published={view.published} />}
+      {member && <MemberEngagement key={member.userId} member={member} />}
     </>
   );
 }

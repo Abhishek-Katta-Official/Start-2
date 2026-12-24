@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Matrimony.Matchmaker.Domain.Values;
 using Matrimony.SharedKernel.Interests;
 
@@ -24,25 +23,19 @@ public static class InterestActivityRules
     };
 
     public static IReadOnlyList<ReportedAction> List(InterestEventEnvelope interestEvent) =>
-        ReadActor(interestEvent.Payload) is { } actorUserId && !IsOwnConnection(interestEvent, actorUserId)
+        InterestEventActor.Read(interestEvent.Payload) is { } actor
             ? new[]
             {
-                Describe(interestEvent, actorUserId, SenderActions, interestEvent.SenderUserId, interestEvent.ReceiverUserId),
-                Describe(interestEvent, actorUserId, ReceiverActions, interestEvent.ReceiverUserId, interestEvent.SenderUserId)
+                Describe(interestEvent, actor, SenderActions, interestEvent.SenderUserId, interestEvent.ReceiverUserId),
+                Describe(interestEvent, actor, ReceiverActions, interestEvent.ReceiverUserId, interestEvent.SenderUserId)
             }.OfType<ReportedAction>().ToList()
             : [];
 
-    private static bool IsOwnConnection(InterestEventEnvelope interestEvent, Guid actorUserId) =>
-        interestEvent.EventType == InterestEventTypes.InterestConnectionClosed && (actorUserId == interestEvent.SenderUserId || actorUserId == interestEvent.ReceiverUserId);
-
-    private static ReportedAction? Describe(InterestEventEnvelope interestEvent, Guid actorUserId, IReadOnlyDictionary<string, string> actions, Guid? memberUserId, Guid? otherUserId) =>
-        actions.TryGetValue(interestEvent.EventType, out var action) && memberUserId is { } member && member != actorUserId
-            ? new ReportedAction(interestEvent.EventId, action, actorUserId, member, otherUserId, interestEvent.OccurredOn)
+    private static ReportedAction? Describe(InterestEventEnvelope interestEvent, InterestEventActor actor, IReadOnlyDictionary<string, string> actions, Guid? memberUserId, Guid? otherUserId) =>
+        actions.TryGetValue(interestEvent.EventType, out var action) && memberUserId is { } member && member != actor.UserId && Represents(interestEvent, actor, member)
+            ? new ReportedAction(interestEvent.EventId, action, actor.UserId, member, otherUserId, interestEvent.OccurredOn)
             : null;
 
-    private static Guid? ReadActor(string payload)
-    {
-        using var document = JsonDocument.Parse(payload);
-        return document.RootElement.TryGetProperty("ActorUserId", out var value) && value.ValueKind == JsonValueKind.String && value.TryGetGuid(out var actorUserId) ? actorUserId : null;
-    }
+    private static bool Represents(InterestEventEnvelope interestEvent, InterestEventActor actor, Guid memberUserId) =>
+        interestEvent.EventType != InterestEventTypes.InterestConnectionClosed || actor.MemberUserId == memberUserId;
 }

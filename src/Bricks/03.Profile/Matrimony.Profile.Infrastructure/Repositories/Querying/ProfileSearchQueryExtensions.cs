@@ -13,7 +13,12 @@ public static class ProfileSearchQueryExtensions
             .WhereGenderIs(criteria.Gender)
             .WhereBornBetween(criteria.BornOnOrAfter, criteria.BornOnOrBefore)
             .WhereHeightBetween(criteria.MinHeightCm, criteria.MaxHeightCm)
-            .WhereListsMatch(criteria);
+            .WhereListsMatch(criteria)
+            .WhereTextMatches(criteria.Text)
+            .Where(profile => criteria.OwnerUserIds.Count == 0 || criteria.OwnerUserIds.Contains(profile.OwnerUserId));
+
+    private static IQueryable<MemberProfile> WhereTextMatches(this IQueryable<MemberProfile> query, string? text) =>
+        text is null ? query : query.Where(profile => (profile.Basic.FirstName + " " + profile.Basic.LastName).Contains(text) || profile.Basic.DisplayName!.Contains(text) || profile.ProfileNumber.Contains(text) || profile.Personal.City!.Contains(text));
 
     private static IQueryable<MemberProfile> WhereOwnerIsNot(this IQueryable<MemberProfile> query, Guid? ownerUserId) =>
         ownerUserId is { } excluded ? query.Where(profile => profile.OwnerUserId != excluded) : query;

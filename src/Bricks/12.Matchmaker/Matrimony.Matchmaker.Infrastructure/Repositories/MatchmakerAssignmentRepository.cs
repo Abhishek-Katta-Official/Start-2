@@ -13,6 +13,9 @@ public sealed class MatchmakerAssignmentRepository(MatchmakerDbContext context) 
 
     public MatchmakerAssignment Add(MatchmakerAssignment assignment) => context.MatchmakerAssignments.Add(assignment).Entity;
 
+    public void RequireUnchanged(MatchmakerAssignment assignment) =>
+        context.Entry(assignment).Property(entity => entity.LastServedOn).IsModified = true;
+
     public Task<MatchmakerAssignment?> FindActiveAsync(Guid memberUserId, CancellationToken cancellationToken) =>
         Active.FirstOrDefaultAsync(assignment => assignment.MemberUserId == memberUserId, cancellationToken);
 

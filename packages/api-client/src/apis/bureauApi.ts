@@ -9,5 +9,6 @@ export const bureauApi = {
   listBranches: () => requestJson<Branch[]>(apiUrl('branches')),
   listTenants: () => requestJson<Tenant[]>(apiUrl('tenants')),
   listMatchmakers: (branchId: string) => requestJson<Matchmaker[]>(apiUrl(`matchmakers?branchId=${encodeURIComponent(branchId)}`)),
+  listMatchmakerRecords: () => requestJson<MatchmakerRecord[]>(apiUrl('matchmakers/records')),
   readMyMatchmakerRecord: () => requestJson<MatchmakerRecord>(apiUrl('matchmakers/me')),
 };

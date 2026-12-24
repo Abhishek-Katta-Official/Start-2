@@ -39,6 +39,16 @@ public sealed class ActivityTests
     }
 
     [Fact]
+    public async Task Closing_a_connection_is_recorded_only_for_the_represented_member()
+    {
+        office.PlaceMember(office.Candidate);
+        await office.ChooseAsync(office.Lakshmi);
+        await office.ChooseAsync(office.Lakshmi, office.Candidate);
+        await ReportAsync(InterestEventTypes.InterestConnectionClosed, false, office.Lakshmi.UserId);
+        Assert.Equal(office.Member, office.Store.Activities.Single(activity => activity.SourceEventId is not null).MemberUserId);
+    }
+
+    [Fact]
     public async Task Actions_of_the_member_or_of_unassigned_staff_are_ignored()
     {
         await office.ChooseAsync(office.Lakshmi);
@@ -80,6 +90,6 @@ public sealed class ActivityTests
     private Task ReportAsync(string eventType, bool isSender, Guid? actorUserId)
     {
         var (sender, receiver) = isSender ? (office.Member, office.Candidate) : (office.Candidate, office.Member);
-        return office.Get<IInterestEventSubscriber>().HandleAsync(new InterestEventEnvelope(Guid.NewGuid(), eventType, Guid.NewGuid(), null, sender, receiver, JsonSerializer.Serialize(new { ActorUserId = actorUserId }), office.Time.Now), CancellationToken.None);
+        return office.Get<IInterestEventSubscriber>().HandleAsync(new InterestEventEnvelope(Guid.NewGuid(), eventType, Guid.NewGuid(), null, sender, receiver, JsonSerializer.Serialize(new { ActorUserId = actorUserId, MemberUserId = office.Member }), office.Time.Now), CancellationToken.None);
     }
 }

@@ -33,8 +33,12 @@ public sealed class DelegationWriter(IMatchmakerAssignmentRepository assignments
 
     private async Task PrepareWithdrawalAsync(MatchmakerServiceActor actor, bool isMemberSide, CancellationToken cancellationToken)
     {
-        var assignment = await assignments.FindActiveAsync(actor.MemberUserId, cancellationToken);
-        if (assignment is null || await delegations.FindActiveAsync(actor.MemberUserId, cancellationToken) is not { } delegation) return;
+        if (await assignments.FindActiveAsync(actor.MemberUserId, cancellationToken) is { } assignment && await delegations.FindActiveAsync(actor.MemberUserId, cancellationToken) is { } delegation) Withdraw(assignment, delegation, actor, isMemberSide);
+    }
+
+    private void Withdraw(MatchmakerAssignment assignment, MatchmakerDelegation delegation, MatchmakerServiceActor actor, bool isMemberSide)
+    {
+        assignments.RequireUnchanged(assignment);
         delegation.Withdraw(actor.UserId, isMemberSide, recorder.Now);
         recorder.Record(assignment, MatchmakerActivityActions.PermissionWithdrawn, actor.UserId);
         recorder.Raise(MatchmakerEventTypes.DelegationRevoked, assignment, actor.UserId, delegation.Id);

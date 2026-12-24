@@ -10,7 +10,7 @@ using Matrimony.SharedKernel.Safety;
 
 namespace Matrimony.Matchmaker.Tests.Fakes;
 
-public sealed class FakePlatform : IPermissionReader, IStaffScopeReader, IMemberPlacementReader, IMemberStatusReader, IMemberAccessReader, IMatchProfileSource, IPrivacyPolicyDecider, IUserDisplayNameReader, IProfileClaimReader, IBackgroundJobScheduler, INotificationRequestPublisher, IAssistedMemberSource
+public sealed class FakePlatform : IProfileReferenceReader, IPermissionReader, IStaffScopeReader, IMemberPlacementReader, IMemberStatusReader, IMemberAccessReader, IMatchProfileSource, IPrivacyPolicyDecider, IUserDisplayNameReader, IProfileClaimReader, IBackgroundJobScheduler, INotificationRequestPublisher, IAssistedMemberSource
 {
     public HashSet<(Guid UserId, string Code)> Permissions { get; } = [];
 
@@ -76,4 +76,12 @@ public sealed class FakePlatform : IPermissionReader, IStaffScopeReader, IMember
         Notifications.Add(request);
         return Task.CompletedTask;
     }
+
+    public Task<IReadOnlyList<MatchProfileSnapshot>> ListPublishedAmongAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyList<MatchProfileSnapshot>>(Published.Values.Where(profile => userIds.Contains(profile.UserId)).ToList());
+
+    public Task<IReadOnlyDictionary<Guid, Guid>> ListProfileIdsAsync(IReadOnlyCollection<Guid> ownerUserIds, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyDictionary<Guid, Guid>>(ownerUserIds.ToDictionary(id => id, id => id));
+
+    public Task<Guid?> FindProfileIdAsync(Guid ownerUserId, CancellationToken cancellationToken) => Task.FromResult<Guid?>(ownerUserId);
 }

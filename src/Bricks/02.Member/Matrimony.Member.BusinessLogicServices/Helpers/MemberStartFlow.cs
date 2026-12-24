@@ -31,7 +31,7 @@ public sealed class MemberStartFlow(
     {
         var member = await lookup.RequireByUserAsync(userId, cancellationToken);
         await EnsureCanChangeAsync(actorUserId, member, MemberOperation.AssignBranch, cancellationToken);
-        await matchmakers.EnsureAssignableAsync(actorUserId, userId, request, cancellationToken);
+        await matchmakers.EnsureAssignableAsync(actorUserId, member, request, cancellationToken);
         member.AssignBureau(request.BranchId, request.MatchmakerId);
         await bureauSync.SyncAsync(member, request.BranchId, clock.For(actorUserId), cancellationToken);
         return member;

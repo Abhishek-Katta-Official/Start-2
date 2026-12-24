@@ -1,10 +1,12 @@
 import type { DeskMemberDetail, ProfileCard } from '@matrimony/api-client';
 import { describeProfileMeta } from '../helpers/describeProfileMeta';
+import type { ProposalOption } from '../types/ProposalOption';
 
-export const listProposalCandidates = (published: ProfileCard[], detail: DeskMemberDetail): ProfileCard[] => {
-  const gender = published.find((card) => card.ownerUserId === detail.member.memberUserId)?.gender;
-  const open = detail.proposals.filter((proposal) => proposal.status === 'Presented' || proposal.status === 'Interested');
-  return published.filter((card) => card.ownerUserId !== detail.member.memberUserId && (!gender || card.gender !== gender) && !open.some((proposal) => proposal.candidateUserId === card.ownerUserId));
-};
+const isOpenFor = (detail: DeskMemberDetail, userId: string): boolean =>
+  detail.proposals.some((proposal) => proposal.candidateUserId === userId && (proposal.status === 'Presented' || proposal.status === 'Interested'));
 
-export const describeProposalCandidate = (card: ProfileCard) => `${card.displayName} · ${describeProfileMeta(card)}`;
+export const listProposalCandidates = (found: ProfileCard[], detail: DeskMemberDetail): ProfileCard[] =>
+  found.filter((card) => !isOpenFor(detail, card.ownerUserId));
+
+export const mapProposalOptions = (cards: ProfileCard[]): ProposalOption[] =>
+  cards.map((card) => ({ card, label: [card.displayName, describeProfileMeta(card), card.profileNumber].filter(Boolean).join(' · ') }));

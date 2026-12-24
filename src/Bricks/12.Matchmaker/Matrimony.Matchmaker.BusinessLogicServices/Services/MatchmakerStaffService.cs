@@ -16,6 +16,9 @@ public sealed class MatchmakerStaffService(IMatchmakerStaffRepository repository
     public async Task<IReadOnlyList<MatchmakerListingResponse>> ListActiveAsync(Guid? branchId, CancellationToken cancellationToken) =>
         await MapToListingsAsync((await repository.ListAsync(cancellationToken)).Where(matchmaker => matchmaker.IsActive && (branchId is null || matchmaker.BranchId == branchId)).ToList(), cancellationToken);
 
+    public async Task<IReadOnlyList<MatchmakerStaffResponse>> ListRecordsAsync(CancellationToken cancellationToken) =>
+        (await repository.ListAsync(cancellationToken)).Select(matchmaker => matchmaker.MapToResponse()).ToList();
+
     public async Task<MatchmakerStaffResponse?> FindByUserAsync(Guid userId, CancellationToken cancellationToken) =>
         (await repository.ListAsync(cancellationToken)).FirstOrDefault(entity => entity.UserId == userId)?.MapToResponse();
 
