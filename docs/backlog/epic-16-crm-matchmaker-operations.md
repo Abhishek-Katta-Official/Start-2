@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-104](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-104) | Build | 12.Matchmaker, 13.Crm | 26 | 16 | 62% |
+| [SCRUM-104](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-104) | Build | 12.Matchmaker, 13.Crm | 27 | 18 | 67% |
 
 ## Purpose
 
@@ -30,7 +30,7 @@ Implement leads, lead sources and qualification, matchmaker assignment and workl
 | [ ] To Do | [SCRUM-164](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-164) | Story | JP5-05 - Schedule a family meeting |
 | [ ] To Do | [SCRUM-165](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-165) | Story | JP6-01 - Record family discussions |
 
-## To do: missing work (8)
+## To do: missing work (7)
 
 ### [ ] BL-16-01 Capture and track leads
 
@@ -148,21 +148,23 @@ As a platform admin, I want to define lead sources, pipeline stages and the maxi
 - Workload limit per tenant
 - Apply limit in matchmaker selection
 
-### [ ] MM-01 Matchmaker records without leaks
+## Done in this backlog (13)
 
-**Status:** In Progress | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY4-6
+### [x] MM-01 Matchmaker records without leaks
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** backend | **Cycle:** CY4-6, CY5-2
 
 As a member, I want to see who the matchmakers are without their account details, so that I can choose one safely.
 
 **Acceptance criteria**
 
 - **Given** a signed-in member **when** they list matchmakers **then** name, languages, experience and free places are shown, and no user or tenant id.
-- **Given** a supervisor **when** they create, edit or suspend a matchmaker **then** the record changes and it is audited (open).
+- **Given** a supervisor **when** they add, change, pause or archive a matchmaker **then** the record changes, an old copy is refused, and the history shows who and why.
 
 **Tasks**
 
 - [x] Listing without ids, staff record list
-- [~] Create, edit and suspend matchmakers
+- [x] Create, edit and suspend matchmakers
 
 **1. UX**
 
@@ -207,10 +209,12 @@ As a member, I want to see who the matchmakers are without their account details
 **Business rules**
 
 - `matchmaker.listing`: The public list holds no user id and no tenant id.
+- `matchmaker.one_open_record`: One open record per person.
+- `matchmaker.members_open`: A matchmaker with members cannot be archived.
 
 **Permissions and scope**
 
-- None new.
+- MATCHMAKER.RECORD.MANAGE
 
 **Privacy and safety**
 
@@ -223,21 +227,23 @@ As a member, I want to see who the matchmakers are without their account details
 **Migrations**
 
 - AddMatchmakerService
+- AddMatchmakerRecords
+- AddMatchmakerRevision
 
 **Unit tests**
 
 - AssignmentTests
+- MatchmakerRecordTests
 
 **Playwright end-to-end tests**
 
 - 13-matchmaker.spec.ts
+- 14-branches.spec.ts
 
 **Design**
 
 - docs/specs/12-matchmaker.md
 - docs/process/cycles/cycle-4.md
-
-## Done in this backlog (11)
 
 ### [x] MM-02 One matchmaker at a time, with history and reason
 
@@ -1275,4 +1281,88 @@ As a member, I want my shortlist closed to staff unless I allow it.
 
 - docs/specs/12-matchmaker.md
 - docs/process/cycles/cycle-4.md
+
+### [x] MM-16 Finish an interrupted choice of matchmaker
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY5-6
+
+As a member, I want the matchmaker I see to be the one who looks after me, so that nobody is waiting for a person who does not know.
+
+**Acceptance criteria**
+
+- **Given** a save stopped halfway **when** the hourly check runs **then** the assignment is finished, or the member's record is corrected.
+- **Given** one member is being changed at that moment **when** the check runs **then** the others are still repaired.
+
+**Tasks**
+
+- [x] Hourly repair
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `matchmaker.repair_wait`: Changes younger than ten minutes are left alone.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- Events and history hold ids and staff reasons only; no member contact data.
+
+**Events**
+
+- None.
+
+**SharedKernel contracts**
+
+- undefined (undefined): implemented by undefined; used by undefined; change: undefined
+
+**Unit tests**
+
+- AssignmentRepairTests
+
+**Design**
+
+- docs/specs/11-branch.md
+- docs/process/cycles/cycle-5.md
 

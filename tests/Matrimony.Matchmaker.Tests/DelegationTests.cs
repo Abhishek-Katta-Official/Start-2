@@ -61,7 +61,7 @@ public sealed class DelegationTests
     {
         await office.ChooseAsync(office.Lakshmi);
         await office.GiveAsync(DelegatedActions.SendInterests);
-        office.Lakshmi.Archive();
+        office.Lakshmi.Apply(MatchmakerAction.Archive);
         Assert.False(await office.CanAsync(office.Lakshmi, DelegatedActions.SendInterests));
     }
 

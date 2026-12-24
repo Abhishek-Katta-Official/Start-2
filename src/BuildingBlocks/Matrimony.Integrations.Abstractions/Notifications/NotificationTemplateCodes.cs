@@ -75,4 +75,8 @@ public static class NotificationTemplateCodes
     public const string MatchmakerPermissionRecorded = "matchmaker.permission_recorded";
 
     public const string MatchmakerProposal = "matchmaker.proposal";
+
+    public const string BranchMoveAsked = "branch.move_asked";
+
+    public const string BranchMoved = "branch.moved";
 }

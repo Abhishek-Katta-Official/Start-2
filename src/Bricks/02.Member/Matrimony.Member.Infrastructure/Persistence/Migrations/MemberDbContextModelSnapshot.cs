@@ -200,6 +200,8 @@ namespace Matrimony.Member.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("BranchId");
+
                     b.HasIndex("MatchmakerId");
 
                     b.HasIndex("MemberNumber")
@@ -1275,7 +1277,8 @@ namespace Matrimony.Member.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("Code")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("IX_MemberTags_Code");
 
                     b.ToTable("MemberTags", "member");
 

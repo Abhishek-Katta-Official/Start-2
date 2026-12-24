@@ -21,7 +21,7 @@ public sealed class BranchTools(IBureauBranchService service)
         service.FindAsync(id, cancellationToken);
 
     [McpServerTool(Name = "branch_calculate_statistics", ReadOnly = true)]
-    [Description("Calculates total, active and archived branch counts.")]
+    [Description("Calculates total, active and closed branch counts.")]
     public Task<BureauBranchStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken) =>
         service.CalculateStatisticsAsync(cancellationToken);
 }

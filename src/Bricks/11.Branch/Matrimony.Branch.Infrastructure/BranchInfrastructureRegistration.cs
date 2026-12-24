@@ -12,5 +12,10 @@ public static class BranchInfrastructureRegistration
     public static IServiceCollection AddBranchInfrastructure(this IServiceCollection services, IConfiguration configuration) =>
         services
             .AddBrickDbContext<BranchDbContext>(configuration, BranchDbContext.SchemaName)
-            .AddScoped<IBureauBranchRepository, BureauBranchRepository>();
+            .AddScoped<IBureauBranchRepository, BureauBranchRepository>()
+            .AddScoped<IBranchCalendarRepository, BranchCalendarRepository>()
+            .AddScoped<IBranchHistoryRepository, BranchHistoryRepository>()
+            .AddScoped<IBranchTransferRepository, BranchTransferRepository>()
+            .AddScoped<IBranchOutboxRepository, BranchOutboxRepository>()
+            .AddScoped<IBranchUnitOfWork, BranchUnitOfWork>();
 }

@@ -19,6 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Bricks\02.Member\Matrimony.Member.BusinessLogicServices\Matrimony.Member.BusinessLogicServices.csproj" />
     <ProjectReference Include="..\..\src\Bricks\02.Member\Matrimony.Member.Domain\Matrimony.Member.Domain.csproj" />
   </ItemGroup>
 

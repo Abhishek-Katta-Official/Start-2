@@ -25,18 +25,13 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 
 ## REST endpoints
 
-| Method | Route | Service method |
-|--------|-------|----------------|
-| GET | `/api/branches` | `ListAsync` |
-| GET | `/api/branches/{id}` | `FindAsync` |
-| POST | `/api/branches` | `CreateAsync` |
-| GET | `/api/branches/statistics` | `CalculateStatisticsAsync` |
+| Route | Controller | Who |
+|-------|-----------|-----|
+| `GET /api/branches`, `GET /api/branches/{id}` | `BranchController` | Signed in: open branches with hours |
+| `/api/branches/desk` and `/desk/{id}`, `/hours`, `/activate`, `/suspend`, `/close` | `BranchDeskController` | Staff with `BRANCH.*` in scope |
+| `/api/branches/transfers`, `/{id}/accept`, `/decline`, `/cancel` | `BranchTransferController` | Staff with `BRANCH.MEMBER.TRANSFER.*` |
+| `/api/branches/transfers/mine`, `/{id}/refuse` | `MyBranchTransferController` | The member, or a relative with communication access |
 
 ## MCP tools
 
-| Tool | Read-only | Service method |
-|------|-----------|----------------|
-| `branch_list` | Yes | `ListAsync` |
-| `branch_find` | Yes | `FindAsync` |
-| `branch_create` | No | `CreateAsync` |
-| `branch_calculate_statistics` | Yes | `CalculateStatisticsAsync` |
+`branch_list`, `branch_find` and `branch_calculate_statistics`, all read-only. Write tools stay off until the MCP host has authentication.

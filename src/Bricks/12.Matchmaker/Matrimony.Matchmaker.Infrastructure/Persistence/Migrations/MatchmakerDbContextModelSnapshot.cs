@@ -57,8 +57,8 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.Property<string>("Detail")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
@@ -94,6 +94,8 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("MatchmakerId");
 
                     b.HasIndex("TargetUserId");
 
@@ -524,6 +526,9 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<int>("Revision")
+                        .HasColumnType("int");
+
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
@@ -558,7 +563,9 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("TenantId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasFilter("[Status] <> N'Archived' AND [IsDeleted] = 0");
 
                     b.ToTable("MatchmakerStaff", "matchmaker");
 
@@ -574,6 +581,7 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
                             DisplayName = "Lakshmi P.",
                             IsDeleted = false,
                             Languages = "Telugu, Hindi, English",
+                            Revision = 0,
                             Status = "Active",
                             TenantId = new Guid("0193a000-0000-7000-8000-000000000200"),
                             UserId = new Guid("0193a000-0000-7000-8000-000000000101"),
@@ -590,6 +598,7 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
                             DisplayName = "Kiran V.",
                             IsDeleted = false,
                             Languages = "Telugu, English",
+                            Revision = 0,
                             Status = "Active",
                             TenantId = new Guid("0193a000-0000-7000-8000-000000000200"),
                             UserId = new Guid("0193a000-0000-7000-8000-000000000102"),
@@ -606,6 +615,7 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
                             DisplayName = "Anitha R.",
                             IsDeleted = false,
                             Languages = "Kannada, Telugu, English",
+                            Revision = 0,
                             Status = "Active",
                             TenantId = new Guid("0193a000-0000-7000-8000-000000000200"),
                             UserId = new Guid("0193a000-0000-7000-8000-000000000103"),

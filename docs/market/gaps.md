@@ -267,3 +267,18 @@ Written 2026-12-24 from the cycle 4 section of [competitors.md](competitors.md) 
 **Coverage today.** The platform does not cover CY4-1 to CY4-5 as described ([matchmaker gaps](../gaps/matchmaker-brick.md), P0 to P1); CY4-6 and CY4-7 are open defects.
 
 **Later:** task lists with SLA, introductions between two consenting members, performance reports.
+
+## 11. Cycle 5 candidates: branches that are run properly
+
+Written 2026-12-24 from the cycle 5 section of [competitors.md](competitors.md) and [the branch gaps file](../gaps/branch-brick.md). Size and value are estimates.
+
+| Rank | ID | Gap | Owner | Size | Value |
+|------|----|-----|-------|------|-------|
+| 1 | CY5-6 | Access gaps in our own code: no branch permissions, and interrupted saves that leave a member with the wrong matchmaker | 11 Branch, 12 Matchmaker, 01 Identity | M | 5 |
+| 2 | CY5-1 | Branches exist only as seed data: nobody can add, open, pause or close one | 11 Branch | M | 5 |
+| 3 | CY5-3 | Staff move a member at once; neither the new branch nor the member is asked | 11 Branch, 02 Member, portals | L | 5 |
+| 4 | CY5-4 | Nobody tells the member when a branch is open | 11 Branch, Public Portal | M | 4 |
+| 5 | CY5-2 | Matchmakers exist only as seed data; a branch cannot see who has access | 12 Matchmaker, 01 Identity | M | 4 |
+| 6 | CY5-5 | No screens for any of this | Data Entry Portal | M | 4 |
+
+**Later:** moving many members when a branch closes, distance and map, branch settings that inherit from the bureau, tasks with SLA.

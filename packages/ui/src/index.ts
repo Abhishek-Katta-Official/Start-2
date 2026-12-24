@@ -201,3 +201,8 @@ export { MatchmakerDaysField } from './components/matchmaker/MatchmakerDaysField
 export { MatchmakerPastList } from './components/matchmaker/MatchmakerPastList';
 export { MatchmakerProposalSummary } from './components/matchmaker/MatchmakerProposalSummary';
 export { describePermissionRecord } from './mappers/matchmakerMapper';
+export { BranchMoveNotice } from './components/branches/BranchMoveNotice';
+export { describeOpening } from './formatting/describeOpening';
+export { listOpeningHours } from './formatting/listOpeningHours';
+export { weekDays } from './constants/weekDays';
+export type { BranchMoveNoticeProps } from './types/BranchMoveNoticeProps';

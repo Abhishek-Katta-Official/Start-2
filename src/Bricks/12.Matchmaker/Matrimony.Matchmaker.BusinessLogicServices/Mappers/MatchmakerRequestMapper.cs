@@ -20,6 +20,9 @@ public static class MatchmakerRequestMapper
     public static ProposalAnswer MapToAnswer(this AnswerProposalRequest request, Guid actorUserId) =>
         new(actorUserId, request.IsInterested ?? throw MatchmakerErrors.Invalid("answer_required", "Say whether you are interested."), ProposalAnswerReasons.Read(request.ReasonCode), MatchmakerText.ReadNote(request.Note));
 
+    public static AssignmentOrder MapToRepairOrder(this AssistedMember member) =>
+        new(member.MemberUserId, member.BranchId ?? Guid.Empty, member.MatchmakerId, null, AssignmentReasons.Repaired, AssignmentReasons.Repaired);
+
     public static AssignmentOrder MapToOrder(this MatchmakerAssignmentCommand command)
     {
         var isChosenByMember = command.ActorUserId == command.MemberUserId;

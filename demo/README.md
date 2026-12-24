@@ -17,6 +17,7 @@ npm run demo:cycle1       # the five cycle 1 flow demos (photo requests, privacy
 npm run demo:live         # the cycle 2 flow: bell, grouped alerts, quiet hours and instant chat
 npm run demo:checks       # the cycle 3 flow: a checked detail, from consent to the badge
 npm run demo:matchmaker   # the cycle 4 flow: a matchmaker asks, the member allows, and takes it back
+npm run demo:branches     # the cycle 5 flow: a branch opens, a move is asked, refused and accepted
 npm run demo:report       # open the HTML report with a video of every run
 ```
 

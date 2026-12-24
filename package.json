@@ -44,7 +44,8 @@
     "demo:welcome": "playwright test --config demo/playwright.config.ts 11-welcome-page",
     "demo:live": "playwright test --config demo/playwright.config.ts 12-live-communication",
     "demo:checks": "playwright test --config demo/playwright.config.ts 13-verification",
-    "demo:matchmaker": "playwright test --config demo/playwright.config.ts 14-matchmaker"
+    "demo:matchmaker": "playwright test --config demo/playwright.config.ts 14-matchmaker",
+    "demo:branches": "playwright test --config demo/playwright.config.ts 15-branches"
   },
   "overrides": {
     "minimatch@>=7.0.0 <11.0.8": "^11.0.12"

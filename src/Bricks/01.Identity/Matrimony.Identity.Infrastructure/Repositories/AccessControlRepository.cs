@@ -1,5 +1,7 @@
 using Matrimony.Identity.Domain.Entities;
+using Matrimony.Identity.Domain.Enums;
 using Matrimony.Identity.Domain.Repositories;
+using Matrimony.Identity.Domain.Values;
 using Matrimony.Identity.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -40,5 +42,25 @@ public sealed class AccessControlRepository(IdentityDbContext context) : IAccess
     public async Task<IReadOnlyList<Guid>> ListUserIdsWithRolesAsync(IReadOnlyCollection<Guid> roleIds, CancellationToken cancellationToken) =>
         await context.UserRoles.Where(assignment => roleIds.Contains(assignment.RoleId) && assignment.IsActive).Select(assignment => assignment.UserId).Distinct().ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<BranchAccess>> ListBranchAccessAsync(IReadOnlyCollection<Guid> branchIds, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var assigned = await ReadRoleHoldersAsync(branchIds, now, cancellationToken);
+        var granted = await ReadGrantedAsync(branchIds, now, cancellationToken);
+        return assigned.Concat(granted).DistinctBy(access => (access.UserId, access.BranchId)).ToList();
+    }
+
     public Task SaveChangesAsync(CancellationToken cancellationToken) => context.SaveChangesAsync(cancellationToken);
+
+    private Task<List<BranchAccess>> ReadRoleHoldersAsync(IReadOnlyCollection<Guid> branchIds, DateTimeOffset now, CancellationToken cancellationToken) =>
+        (from assignment in context.UserRoles.AsNoTracking()
+         join role in context.Roles on assignment.RoleId equals role.Id
+         where assignment.IsActive && (assignment.ExpiresOn == null || assignment.ExpiresOn > now) && assignment.BranchId != null && branchIds.Contains(assignment.BranchId.Value)
+         orderby role.Name
+         select new BranchAccess(assignment.UserId, assignment.BranchId!.Value, role.Code, role.Name)).ToListAsync(cancellationToken);
+
+    private Task<List<BranchAccess>> ReadGrantedAsync(IReadOnlyCollection<Guid> branchIds, DateTimeOffset now, CancellationToken cancellationToken) =>
+        context.UserTenantAccess.AsNoTracking()
+            .Where(access => access.Status == TenantAccessStatus.Active && (access.ExpiresOn == null || access.ExpiresOn > now) && access.BranchId != null && branchIds.Contains(access.BranchId.Value))
+            .Select(access => new BranchAccess(access.UserId, access.BranchId!.Value, BranchAccess.GrantedCode, BranchAccess.GrantedName))
+            .ToListAsync(cancellationToken);
 }

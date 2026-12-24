@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-99](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-99) | Build | 10.Tenant, 11.Branch | 7 | 1 | 14% |
+| [SCRUM-99](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-99) | Build | 10.Tenant, 11.Branch | 16 | 10 | 63% |
 
 ## Purpose
 
@@ -106,7 +106,830 @@ As a platform admin, I want to approve new bureaus and suspend or reactivate the
 - Approve / suspend / reactivate endpoints with reason
 - Status actions on the Tenants screen
 
-## Done in this backlog (0)
+## Done in this backlog (9)
 
-None yet.
+### [x] BR-01 A branch record the bureau can rely on
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** backend | **Cycle:** CY5-1
+
+As a bureau, I want each branch to have a code, kind, contact, time zone and history, so that everyone works with the same facts.
+
+**Acceptance criteria**
+
+- **Given** a branch code is in use in the bureau **when** another branch asks for the same code **then** it is refused.
+- **Given** two people opened the same branch **when** the second one saves an old copy **then** it is refused and nothing is overwritten.
+
+**Tasks**
+
+- [x] Extend the record and backfill existing branches
+- [x] History and outbox
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- Code, kind, email, time zone, opened and closed dates, revision, history, outbox. Pending becomes Draft and Archived becomes Closed.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `branch.code_taken`: A code is unique in a bureau and never changes.
+- `branch.conflict`: Every change needs the revision the person saw.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- Events and history hold ids and staff reasons only; no member contact data.
+
+**Events**
+
+- BranchCreated
+
+**API error codes**
+
+- branch.code_taken
+- branch.conflict
+
+**Migrations**
+
+- AddBranchManagement
+
+**Unit tests**
+
+- BranchLifecycleTests
+
+**Playwright end-to-end tests**
+
+- 14-branches.spec.ts
+
+**Design**
+
+- docs/specs/11-branch.md
+- docs/process/cycles/cycle-5.md
+
+### [x] BR-02 Open, pause and close a branch
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** backend | **Cycle:** CY5-1
+
+As a bureau administrator, I want to open, pause and close branches, so that members only choose places that serve them.
+
+**Acceptance criteria**
+
+- **Given** a draft branch **when** an administrator opens it **then** members see it.
+- **Given** a branch is paused **when** a member looks for a branch **then** it is not listed, and its own members stay.
+- **Given** a branch still has members, matchmakers, staff or open moves **when** someone closes it **then** it is refused with what is left.
+
+**Tasks**
+
+- [x] Lifecycle rules
+- [x] Count open work across bricks
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `branch.work_open`: A branch closes only when nothing is left in it.
+- `branch.head_office_taken`: One active head office per bureau.
+- `branch.tenant_not_active`: Branches belong to an active bureau.
+
+**Permissions and scope**
+
+- BRANCH.CREATE
+- BRANCH.UPDATE
+- BRANCH.ACTIVATE
+- BRANCH.SUSPEND
+- BRANCH.CLOSE
+
+**Privacy and safety**
+
+- Events and history hold ids and staff reasons only; no member contact data.
+
+**Events**
+
+- BranchActivated
+- BranchSuspended
+- BranchClosed
+
+**API error codes**
+
+- branch.work_open
+- branch.invalid_transition
+
+**SharedKernel contracts**
+
+- undefined (undefined): implemented by undefined; used by undefined; change: undefined
+
+**Migrations**
+
+- AddBranchPermissions
+
+**Unit tests**
+
+- BranchLifecycleTests
+
+**Playwright end-to-end tests**
+
+- 14-branches.spec.ts
+
+**Design**
+
+- docs/specs/11-branch.md
+- docs/process/cycles/cycle-5.md
+
+### [x] BR-03 See who works at a branch
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY5-2
+
+As a branch administrator, I want to see everyone with access to my branch, so that I notice when someone should not have it.
+
+**Acceptance criteria**
+
+- **Given** a role is given at a branch **when** the branch is opened on the desk **then** the person is listed with the role.
+
+**Tasks**
+
+- [x] Staff list from Identity
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `branch.staff_source`: Identity stays the only place where access is given.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- Events and history hold ids and staff reasons only; no member contact data.
+
+**Events**
+
+- None.
+
+**SharedKernel contracts**
+
+- undefined (undefined): implemented by undefined; used by undefined; change: undefined
+
+**Unit tests**
+
+- BranchLifecycleTests
+
+**Playwright end-to-end tests**
+
+- 14-branches.spec.ts
+
+**Design**
+
+- docs/specs/11-branch.md
+- docs/process/cycles/cycle-5.md
+
+### [x] BR-05 A move the new branch accepts and the member can refuse
+
+**Status:** Done | **Priority:** P0 | **Points:** 8 | **Area:** backend | **Cycle:** CY5-3
+
+As a member, I want to be asked before my bureau moves me to another branch, so that I do not lose my matchmaker without knowing.
+
+**Acceptance criteria**
+
+- **Given** a member is at a branch **when** staff ask for a move **then** the member is told and stays until someone at the new branch accepts.
+- **Given** a move is open **when** the member chooses to stay **then** the move ends and nothing changes.
+- **Given** the new branch accepts **when** the save is interrupted **then** the move is finished later, once.
+- **Given** the member changes branch, closes or deletes the membership **when** a move is open **then** the move ends.
+
+**Tasks**
+
+- [x] Request, accept, decline, cancel, refuse
+- [x] Finish interrupted moves
+- [x] Tell the member
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `branch.same_person`: Someone else than the requester accepts.
+- `branch.transfer_open`: One open move per member.
+- `member.move_needs_request`: Staff cannot move a placed member directly.
+- `branch.transfer_days`: A move without an answer ends after 30 days.
+
+**Permissions and scope**
+
+- BRANCH.MEMBER.TRANSFER.REQUEST
+- BRANCH.MEMBER.TRANSFER.APPROVE
+
+**Privacy and safety**
+
+- Events and history hold ids and staff reasons only; no member contact data.
+
+**Events**
+
+- BranchTransferRequested
+- BranchTransferCompleted
+- BranchTransferEnded
+
+**API error codes**
+
+- branch.transfer_open
+- branch.transfer_closed
+- branch.same_person
+- member.move_needs_request
+
+**SharedKernel contracts**
+
+- undefined (undefined): implemented by undefined; used by undefined; change: undefined
+
+**Migrations**
+
+- AddBranchManagement
+- AddBranchNotifications
+- IndexMemberPlacement
+
+**Unit tests**
+
+- TransferTests
+- MemberBranchMoverTests
+
+**Playwright end-to-end tests**
+
+- 14-branches.spec.ts
+
+**Design**
+
+- docs/specs/11-branch.md
+- docs/process/cycles/cycle-5.md
+
+### [x] BR-07 Opening hours in the branch's own time
+
+**Status:** Done | **Priority:** P1 | **Points:** 5 | **Area:** backend | **Cycle:** CY5-4
+
+As a member, I want to know when a branch is open, so that I do not travel for nothing.
+
+**Acceptance criteria**
+
+- **Given** a branch is open until 18:30 in its time zone **when** a member looks at 18:00 there **then** it says open until 18:30.
+- **Given** a closed date is set **when** that day comes **then** the branch is closed and shows when it opens again.
+- **Given** hours pass midnight **when** a member looks after midnight **then** the branch is still open.
+
+**Tasks**
+
+- [x] Hours and closed dates
+- [x] Next change with overnight hours
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- BranchOpeningPeriods and BranchClosedDates.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `branch.hours_overlap`: Periods never overlap.
+- `branch.time_zone_unknown`: Hours follow the branch's IANA time zone.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- Events and history hold ids and staff reasons only; no member contact data.
+
+**Events**
+
+- None.
+
+**Unit tests**
+
+- OpeningClockTests
+- OpeningHoursTests
+
+**Playwright end-to-end tests**
+
+- 14-branches.spec.ts
+
+**Design**
+
+- docs/specs/11-branch.md
+- docs/process/cycles/cycle-5.md
+
+### [x] BR-08 Branch screens for staff
+
+**Status:** Done | **Priority:** P1 | **Points:** 5 | **Area:** frontend | **Cycle:** CY5-5
+
+As a branch administrator, I want one place for details, hours, people and history, so that I can keep my branch right myself.
+
+**Acceptance criteria**
+
+- **Given** a branch administrator **when** opens Branches **then** only their own branch is listed.
+- **Given** someone else changed the branch meanwhile **when** they come back to the form **then** they are told and can load the latest.
+
+**Tasks**
+
+- [x] List, add, details, hours, people, history
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- Data Entry Portal /branches, /branches/new, /branches/[branchId].
+
+**3. Frontend**
+
+- branchDeskApi, branchKeys.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `ux.budget`: Every screen stays inside its action budget.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- Events and history hold ids and staff reasons only; no member contact data.
+
+**Events**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- 14-branches.spec.ts
+
+**Design**
+
+- docs/specs/11-branch.md
+- docs/process/cycles/cycle-5.md
+
+### [x] BR-09 Screens for moves
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** frontend | **Cycle:** CY5-3
+
+As a branch administrator, I want to see the moves that wait for me, so that no family waits for weeks.
+
+**Acceptance criteria**
+
+- **Given** a move waits for my branch **when** I open Moves **then** I see who, from where, why and until when, and can accept or decline.
+- **Given** a move of mine is open **when** I open the Public Portal branches page **then** I see why and can stay.
+
+**Tasks**
+
+- [x] Moves queue
+- [x] Ask from the membership
+- [x] Notice for the member
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- Data Entry Portal /branches/moves, Bureau tab of a membership; Public Portal /branches.
+
+**3. Frontend**
+
+- branchMovesApi, BranchMoveNotice.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `branch.note_required`: Declining needs a reason.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- Events and history hold ids and staff reasons only; no member contact data.
+
+**Events**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- 14-branches.spec.ts
+
+**Design**
+
+- docs/specs/11-branch.md
+- docs/process/cycles/cycle-5.md
+
+### [x] BR-13 Find a branch that is open
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** frontend | **Cycle:** CY5-4
+
+As a member, I want to find a branch by city with its hours and phone, so that I can visit or call at the right time.
+
+**Acceptance criteria**
+
+- **Given** branches in several cities **when** I choose a city or Open now **then** only matching branches are shown.
+
+**Tasks**
+
+- [x] Finder page
+- [x] Opening state when choosing a branch
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- Public Portal /branches.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `branch.finder`: Paused, draft and closed branches are never listed.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- Events and history hold ids and staff reasons only; no member contact data.
+
+**Events**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- 14-branches.spec.ts
+
+**Design**
+
+- docs/specs/11-branch.md
+- docs/process/cycles/cycle-5.md
+
+### [x] BR-11 Permissions, scope and history for branches
+
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY5-6
+
+As a bureau, I want only the right people to change a branch, so that one branch cannot touch another.
+
+**Acceptance criteria**
+
+- **Given** staff of one branch **when** they open or change another branch **then** it is refused.
+- **Given** a member **when** they call a staff route **then** it is refused.
+
+**Tasks**
+
+- [x] Eight branch permissions
+- [x] Scope checks in the service
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `branch.forbidden`: Every operation checks the permission and the scope.
+
+**Permissions and scope**
+
+- BRANCH.VIEW.ASSIGNED
+
+**Privacy and safety**
+
+- Events and history hold ids and staff reasons only; no member contact data.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- branch.forbidden
+
+**Migrations**
+
+- AddBranchPermissions
+
+**Unit tests**
+
+- BranchLifecycleTests
+- TransferTests
+
+**Playwright end-to-end tests**
+
+- 14-branches.spec.ts
+
+**Design**
+
+- docs/specs/11-branch.md
+- docs/process/cycles/cycle-5.md
 

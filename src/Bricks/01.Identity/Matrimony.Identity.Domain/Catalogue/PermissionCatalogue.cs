@@ -247,5 +247,14 @@ public static class PermissionCatalogue
         new("MATCHMAKER.ASSIGNMENT.VIEW", "View assignments", "See who looks after which member in your scope, and the workload."),
         new("MATCHMAKER.ASSIGNMENT.MANAGE", "Change assignments", "Give a member another matchmaker, with a reason.", true),
         new("MATCHMAKER.CAPACITY.MANAGE", "Set caseload limits", "Change how many members a matchmaker can look after."),
+        new("MATCHMAKER.RECORD.MANAGE", "Manage matchmaker records", "Add matchmakers to a branch, change their details, pause and archive them.", true),
+        new("BRANCH.VIEW.ASSIGNED", "View your branches", "See the branches in your scope, their hours, people and history."),
+        new("BRANCH.CREATE", "Add branches", "Add a branch to your bureau.", true),
+        new("BRANCH.UPDATE", "Change branch details", "Change a branch's contact details and opening hours."),
+        new("BRANCH.ACTIVATE", "Open branches", "Open a new or paused branch to members.", true),
+        new("BRANCH.SUSPEND", "Pause branches", "Pause a branch, so that no new member can choose it.", true),
+        new("BRANCH.CLOSE", "Close branches", "Close an empty branch for good.", true),
+        new("BRANCH.MEMBER.TRANSFER.REQUEST", "Ask to move members", "Ask another branch to take over a member."),
+        new("BRANCH.MEMBER.TRANSFER.APPROVE", "Accept moved members", "Accept or decline members another branch wants to move to yours.", true),
     ];
 }

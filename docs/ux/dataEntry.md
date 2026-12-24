@@ -189,6 +189,50 @@ Users: Brokers, matchmakers and bureau staff. Generated from `design/ux/uxStanda
 - **Premium on mobile (max 5):** Back to my members, Save limit (pattern)
 - **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
 
+### Branches `/branches`
+
+- **Audience:** staff
+- **Purpose:** See every branch I may look at and what is waiting there.
+- **Must show:** Members, matchmakers and open moves per branch; Open now and status
+- **Primary action:** Open branch
+- **Visible options (3):** Add branch, Moves, Branch row (pattern)
+- **In popup / dropdown / sheet:** None
+- **Premium on mobile (max 5):** Add branch, Moves, Branch row (pattern)
+- **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
+
+### Add a branch `/branches/new`
+
+- **Audience:** staff
+- **Purpose:** Set up a branch as a draft.
+- **Must show:** What members see; Kind of branch and time zone
+- **Primary action:** Add branch
+- **Visible options (4):** Back to branches, Bureau (dropdown), Kind of branch (dropdown), Add branch
+- **In popup / dropdown / sheet:** None
+- **Premium on mobile (max 5):** Back to branches, Bureau (dropdown), Kind of branch (dropdown), Add branch
+- **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
+
+### Moves between branches `/branches/moves`
+
+- **Audience:** staff
+- **Purpose:** Answer requests to move a member.
+- **Must show:** Member, both branches, who asked and why; Until when it is open
+- **Primary action:** Accept member
+- **Visible options (5):** Back to branches, Tabs, Accept member (pattern), Decline (pattern), Take back the request (pattern)
+- **In popup / dropdown / sheet:** None
+- **Premium on mobile (max 5):** Back to branches, Tabs, Accept member (pattern), Decline (pattern), Take back the request (pattern)
+- **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
+
+### Branch `/branches/[branchId]`
+
+- **Audience:** staff
+- **Purpose:** Keep the details, hours and people of one branch right.
+- **Must show:** Status and open now; Members, matchmakers, staff and moves; History with who and why
+- **Primary action:** Save details
+- **Visible options (7):** Back to branches, Tabs, Save details, Save hours, Add hours, Add matchmaker, Open, pause or close
+- **In popup / dropdown / sheet:** Matchmaker: change details, pause, archive
+- **Premium on mobile (max 5):** Back to branches, Tabs, Save details, Save hours, Add hours · More: Add matchmaker, Open, pause or close, Matchmaker: change details, pause, archive
+- **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
+
 ### Leads `/leads`
 
 - **Audience:** staff

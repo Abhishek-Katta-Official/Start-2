@@ -1,6 +1,7 @@
+import { router, type Href } from 'expo-router';
 import { ActivityIndicator } from 'react-native';
 import { colors } from '@matrimony/config';
-import { Notice, ScreenContainer } from '@matrimony/ui';
+import { ActionRow, ScreenContainer } from '@matrimony/ui';
 import { BranchStep } from '../components/bureau/BranchStep';
 import { MatchmakerChosenNotice } from '../components/bureau/MatchmakerChosenNotice';
 import { MatchmakerStep } from '../components/bureau/MatchmakerStep';
@@ -30,7 +31,7 @@ function BureauChoice() {
 
 export default function BureauScreen() {
   return (
-    <ScreenContainer overline="Phase 2 · Path B" title="Local marriage bureau" subtitle="Choose a branch and a matchmaker for assisted matchmaking.">
+    <ScreenContainer overline="Assisted matchmaking" title="Local marriage bureau" subtitle="Choose a branch and a matchmaker for assisted matchmaking." actions={<ActionRow actions={[{ label: 'Branches and opening hours', onPress: () => router.push('/branches' as Href), variant: 'secondary' }]} />}>
       <RequireSession>
         <BureauChoice />
       </RequireSession>

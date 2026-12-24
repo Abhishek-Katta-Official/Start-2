@@ -1,3 +1,4 @@
+using Matrimony.Matchmaker.Domain.Rules;
 using Matrimony.Matchmaker.Domain.Entities;
 using Matrimony.Matchmaker.Domain.Repositories;
 using Matrimony.Matchmaker.Domain.Values;
@@ -15,7 +16,10 @@ public sealed class MatchmakerRecorder(IMatchmakerActivityRepository activities,
         activities.Add(MatchmakerActivity.Record(assignment, new ActivityDraft(reported.Action, reported.ActorUserId, reported.OccurredOn, reported.TargetUserId, reported.SourceEventId)));
 
     public void RecordCapacity(MatchmakerStaff matchmaker, int earlierLimit, Guid actorUserId) =>
-        activities.Add(MatchmakerActivity.RecordCapacity(matchmaker, earlierLimit, actorUserId, Now));
+        RecordAbout(matchmaker, MatchmakerActivityActions.CapacityChanged, $"{earlierLimit} to {matchmaker.CapacityLimit}", actorUserId);
+
+    public void RecordAbout(MatchmakerStaff matchmaker, string action, string? detail, Guid actorUserId) =>
+        activities.Add(MatchmakerActivity.RecordAbout(matchmaker, action, detail, actorUserId, Now));
 
     public void Raise(string eventType, MatchmakerAssignment assignment, Guid? actorUserId, Guid subjectId) =>
         outbox.Add(MatchmakerOutboxMessage.Create(eventType, assignment, actorUserId, subjectId, Now));

@@ -31,7 +31,7 @@ public sealed class ChatOutboxDispatcher(IChatOutboxRepository outbox, IChatUnit
     {
         try
         {
-            foreach (var subscriber in subscribers) await subscriber.HandleAsync(message.MapToEnvelope(), cancellationToken);
+            await subscribers.HandleInTurnAsync(subscriber => subscriber.HandleAsync(message.MapToEnvelope(), cancellationToken));
             message.MarkPublished(timeProvider.GetUtcNow());
         }
         catch (Exception exception)

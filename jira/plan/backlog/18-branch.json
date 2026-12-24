@@ -1,0 +1,935 @@
+[
+  {
+    "epic": "EPIC-10",
+    "stories": [
+      {
+        "id": "BR-01",
+        "cycle": "CY5-1",
+        "agent": "branch-brick",
+        "title": "A branch record the bureau can rely on",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a bureau, I want each branch to have a code, kind, contact, time zone and history, so that everyone works with the same facts.",
+        "acceptance": [
+          [
+            "a branch code is in use in the bureau",
+            "another branch asks for the same code",
+            "it is refused"
+          ],
+          [
+            "two people opened the same branch",
+            "the second one saves an old copy",
+            "it is refused and nothing is overwritten"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "branch.code_taken",
+            "text": "A code is unique in a bureau and never changes."
+          },
+          {
+            "code": "branch.conflict",
+            "text": "Every change needs the revision the person saw."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "Events and history hold ids and staff reasons only; no member contact data."
+        ],
+        "events": [
+          "BranchCreated"
+        ],
+        "errors": [
+          "branch.code_taken",
+          "branch.conflict"
+        ],
+        "contracts": [],
+        "migrations": [
+          "AddBranchManagement"
+        ],
+        "tasks": [
+          {
+            "title": "Extend the record and backfill existing branches",
+            "status": "Done"
+          },
+          {
+            "title": "History and outbox",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/11-branch.md",
+          "docs/process/cycles/cycle-5.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "Code, kind, email, time zone, opened and closed dates, revision, history, outbox. Pending becomes Draft and Archived becomes Closed."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "BranchLifecycleTests"
+          ],
+          "e2e": [
+            "14-branches.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "BR-02",
+        "cycle": "CY5-1",
+        "agent": "branch-brick",
+        "title": "Open, pause and close a branch",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a bureau administrator, I want to open, pause and close branches, so that members only choose places that serve them.",
+        "acceptance": [
+          [
+            "a draft branch",
+            "an administrator opens it",
+            "members see it"
+          ],
+          [
+            "a branch is paused",
+            "a member looks for a branch",
+            "it is not listed, and its own members stay"
+          ],
+          [
+            "a branch still has members, matchmakers, staff or open moves",
+            "someone closes it",
+            "it is refused with what is left"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "branch.work_open",
+            "text": "A branch closes only when nothing is left in it."
+          },
+          {
+            "code": "branch.head_office_taken",
+            "text": "One active head office per bureau."
+          },
+          {
+            "code": "branch.tenant_not_active",
+            "text": "Branches belong to an active bureau."
+          }
+        ],
+        "permissions": [
+          "BRANCH.CREATE",
+          "BRANCH.UPDATE",
+          "BRANCH.ACTIVATE",
+          "BRANCH.SUSPEND",
+          "BRANCH.CLOSE"
+        ],
+        "privacy": [
+          "Events and history hold ids and staff reasons only; no member contact data."
+        ],
+        "events": [
+          "BranchActivated",
+          "BranchSuspended",
+          "BranchClosed"
+        ],
+        "errors": [
+          "branch.work_open",
+          "branch.invalid_transition"
+        ],
+        "contracts": [
+          "IBranchWorkCounter"
+        ],
+        "migrations": [
+          "AddBranchPermissions"
+        ],
+        "tasks": [
+          {
+            "title": "Lifecycle rules",
+            "status": "Done"
+          },
+          {
+            "title": "Count open work across bricks",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/11-branch.md",
+          "docs/process/cycles/cycle-5.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "BranchLifecycleTests"
+          ],
+          "e2e": [
+            "14-branches.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "BR-03",
+        "cycle": "CY5-2",
+        "agent": "branch-brick",
+        "title": "See who works at a branch",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a branch administrator, I want to see everyone with access to my branch, so that I notice when someone should not have it.",
+        "acceptance": [
+          [
+            "a role is given at a branch",
+            "the branch is opened on the desk",
+            "the person is listed with the role"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "branch.staff_source",
+            "text": "Identity stays the only place where access is given."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "Events and history hold ids and staff reasons only; no member contact data."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [],
+        "contracts": [
+          "IBranchStaffReader"
+        ],
+        "migrations": [],
+        "tasks": [
+          {
+            "title": "Staff list from Identity",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/11-branch.md",
+          "docs/process/cycles/cycle-5.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "BranchLifecycleTests"
+          ],
+          "e2e": [
+            "14-branches.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "BR-05",
+        "cycle": "CY5-3",
+        "agent": "branch-brick",
+        "title": "A move the new branch accepts and the member can refuse",
+        "area": "backend",
+        "priority": "P0",
+        "points": 8,
+        "status": "Done",
+        "story": "As a member, I want to be asked before my bureau moves me to another branch, so that I do not lose my matchmaker without knowing.",
+        "acceptance": [
+          [
+            "a member is at a branch",
+            "staff ask for a move",
+            "the member is told and stays until someone at the new branch accepts"
+          ],
+          [
+            "a move is open",
+            "the member chooses to stay",
+            "the move ends and nothing changes"
+          ],
+          [
+            "the new branch accepts",
+            "the save is interrupted",
+            "the move is finished later, once"
+          ],
+          [
+            "the member changes branch, closes or deletes the membership",
+            "a move is open",
+            "the move ends"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "branch.same_person",
+            "text": "Someone else than the requester accepts."
+          },
+          {
+            "code": "branch.transfer_open",
+            "text": "One open move per member."
+          },
+          {
+            "code": "member.move_needs_request",
+            "text": "Staff cannot move a placed member directly."
+          },
+          {
+            "code": "branch.transfer_days",
+            "text": "A move without an answer ends after 30 days."
+          }
+        ],
+        "permissions": [
+          "BRANCH.MEMBER.TRANSFER.REQUEST",
+          "BRANCH.MEMBER.TRANSFER.APPROVE"
+        ],
+        "privacy": [
+          "Events and history hold ids and staff reasons only; no member contact data."
+        ],
+        "events": [
+          "BranchTransferRequested",
+          "BranchTransferCompleted",
+          "BranchTransferEnded"
+        ],
+        "errors": [
+          "branch.transfer_open",
+          "branch.transfer_closed",
+          "branch.same_person",
+          "member.move_needs_request"
+        ],
+        "contracts": [
+          "IMemberBranchMover"
+        ],
+        "migrations": [
+          "AddBranchManagement",
+          "AddBranchNotifications",
+          "IndexMemberPlacement"
+        ],
+        "tasks": [
+          {
+            "title": "Request, accept, decline, cancel, refuse",
+            "status": "Done"
+          },
+          {
+            "title": "Finish interrupted moves",
+            "status": "Done"
+          },
+          {
+            "title": "Tell the member",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/11-branch.md",
+          "docs/process/cycles/cycle-5.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "TransferTests",
+            "MemberBranchMoverTests"
+          ],
+          "e2e": [
+            "14-branches.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "BR-07",
+        "cycle": "CY5-4",
+        "agent": "branch-brick",
+        "title": "Opening hours in the branch's own time",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want to know when a branch is open, so that I do not travel for nothing.",
+        "acceptance": [
+          [
+            "a branch is open until 18:30 in its time zone",
+            "a member looks at 18:00 there",
+            "it says open until 18:30"
+          ],
+          [
+            "a closed date is set",
+            "that day comes",
+            "the branch is closed and shows when it opens again"
+          ],
+          [
+            "hours pass midnight",
+            "a member looks after midnight",
+            "the branch is still open"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "branch.hours_overlap",
+            "text": "Periods never overlap."
+          },
+          {
+            "code": "branch.time_zone_unknown",
+            "text": "Hours follow the branch's IANA time zone."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "Events and history hold ids and staff reasons only; no member contact data."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [],
+        "contracts": [],
+        "migrations": [],
+        "tasks": [
+          {
+            "title": "Hours and closed dates",
+            "status": "Done"
+          },
+          {
+            "title": "Next change with overnight hours",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/11-branch.md",
+          "docs/process/cycles/cycle-5.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "BranchOpeningPeriods and BranchClosedDates."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "OpeningClockTests",
+            "OpeningHoursTests"
+          ],
+          "e2e": [
+            "14-branches.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "BR-08",
+        "cycle": "CY5-5",
+        "agent": "branch-brick",
+        "title": "Branch screens for staff",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 5,
+        "status": "Done",
+        "story": "As a branch administrator, I want one place for details, hours, people and history, so that I can keep my branch right myself.",
+        "acceptance": [
+          [
+            "a branch administrator",
+            "opens Branches",
+            "only their own branch is listed"
+          ],
+          [
+            "someone else changed the branch meanwhile",
+            "they come back to the form",
+            "they are told and can load the latest"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "ux.budget",
+            "text": "Every screen stays inside its action budget."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "Events and history hold ids and staff reasons only; no member contact data."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [],
+        "contracts": [],
+        "migrations": [],
+        "tasks": [
+          {
+            "title": "List, add, details, hours, people, history",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/11-branch.md",
+          "docs/process/cycles/cycle-5.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "Data Entry Portal /branches, /branches/new, /branches/[branchId]."
+          ],
+          "frontend": [
+            "branchDeskApi, branchKeys."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "e2e": [
+            "14-branches.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "BR-09",
+        "cycle": "CY5-3",
+        "agent": "branch-brick",
+        "title": "Screens for moves",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a branch administrator, I want to see the moves that wait for me, so that no family waits for weeks.",
+        "acceptance": [
+          [
+            "a move waits for my branch",
+            "I open Moves",
+            "I see who, from where, why and until when, and can accept or decline"
+          ],
+          [
+            "a move of mine is open",
+            "I open the Public Portal branches page",
+            "I see why and can stay"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "branch.note_required",
+            "text": "Declining needs a reason."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "Events and history hold ids and staff reasons only; no member contact data."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [],
+        "contracts": [],
+        "migrations": [],
+        "tasks": [
+          {
+            "title": "Moves queue",
+            "status": "Done"
+          },
+          {
+            "title": "Ask from the membership",
+            "status": "Done"
+          },
+          {
+            "title": "Notice for the member",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/11-branch.md",
+          "docs/process/cycles/cycle-5.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "Data Entry Portal /branches/moves, Bureau tab of a membership; Public Portal /branches."
+          ],
+          "frontend": [
+            "branchMovesApi, BranchMoveNotice."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "e2e": [
+            "14-branches.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "BR-13",
+        "cycle": "CY5-4",
+        "agent": "branch-brick",
+        "title": "Find a branch that is open",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want to find a branch by city with its hours and phone, so that I can visit or call at the right time.",
+        "acceptance": [
+          [
+            "branches in several cities",
+            "I choose a city or Open now",
+            "only matching branches are shown"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "branch.finder",
+            "text": "Paused, draft and closed branches are never listed."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "Events and history hold ids and staff reasons only; no member contact data."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [],
+        "contracts": [],
+        "migrations": [],
+        "tasks": [
+          {
+            "title": "Finder page",
+            "status": "Done"
+          },
+          {
+            "title": "Opening state when choosing a branch",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/11-branch.md",
+          "docs/process/cycles/cycle-5.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "Public Portal /branches."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "e2e": [
+            "14-branches.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "BR-11",
+        "cycle": "CY5-6",
+        "agent": "branch-brick",
+        "title": "Permissions, scope and history for branches",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As a bureau, I want only the right people to change a branch, so that one branch cannot touch another.",
+        "acceptance": [
+          [
+            "staff of one branch",
+            "they open or change another branch",
+            "it is refused"
+          ],
+          [
+            "a member",
+            "they call a staff route",
+            "it is refused"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "branch.forbidden",
+            "text": "Every operation checks the permission and the scope."
+          }
+        ],
+        "permissions": [
+          "BRANCH.VIEW.ASSIGNED"
+        ],
+        "privacy": [
+          "Events and history hold ids and staff reasons only; no member contact data."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "branch.forbidden"
+        ],
+        "contracts": [],
+        "migrations": [
+          "AddBranchPermissions"
+        ],
+        "tasks": [
+          {
+            "title": "Eight branch permissions",
+            "status": "Done"
+          },
+          {
+            "title": "Scope checks in the service",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/11-branch.md",
+          "docs/process/cycles/cycle-5.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "BranchLifecycleTests",
+            "TransferTests"
+          ],
+          "e2e": [
+            "14-branches.spec.ts"
+          ]
+        }
+      }
+    ]
+  }
+]

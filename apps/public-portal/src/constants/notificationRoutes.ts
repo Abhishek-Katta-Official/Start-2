@@ -1,5 +1,6 @@
 export const notificationRoutes = [
   '/account',
+  '/branches',
   '/chat/{id}',
   '/interests',
   '/matchmaker',

@@ -8,5 +8,7 @@ public interface IMatchmakerActivityRepository
 
     Task<bool> IsRecordedAsync(Guid sourceEventId, Guid memberUserId, CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<MatchmakerActivity>> ListAboutRecordAsync(Guid matchmakerId, int take, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<MatchmakerActivity>> ListLatestAsync(Guid memberUserId, Guid? tenantId, int take, CancellationToken cancellationToken);
 }

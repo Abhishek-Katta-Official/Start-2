@@ -4,13 +4,13 @@
     "stories": [
       {
         "id": "MM-01",
-        "cycle": "CY4-6",
+        "cycle": "CY4-6, CY5-2",
         "agent": "matchmaker-brick",
         "title": "Matchmaker records without leaks",
         "area": "backend",
         "priority": "P0",
-        "points": 3,
-        "status": "In Progress",
+        "points": 5,
+        "status": "Done",
         "story": "As a member, I want to see who the matchmakers are without their account details, so that I can choose one safely.",
         "acceptance": [
           [
@@ -20,18 +20,26 @@
           ],
           [
             "a supervisor",
-            "they create, edit or suspend a matchmaker",
-            "the record changes and it is audited (open)"
+            "they add, change, pause or archive a matchmaker",
+            "the record changes, an old copy is refused, and the history shows who and why"
           ]
         ],
         "rules": [
           {
             "code": "matchmaker.listing",
             "text": "The public list holds no user id and no tenant id."
+          },
+          {
+            "code": "matchmaker.one_open_record",
+            "text": "One open record per person."
+          },
+          {
+            "code": "matchmaker.members_open",
+            "text": "A matchmaker with members cannot be archived."
           }
         ],
         "permissions": [
-          "None new."
+          "MATCHMAKER.RECORD.MANAGE"
         ],
         "privacy": [
           "No new personal data in events; ids only."
@@ -42,7 +50,9 @@
         "errors": [],
         "contracts": [],
         "migrations": [
-          "AddMatchmakerService"
+          "AddMatchmakerService",
+          "AddMatchmakerRecords",
+          "AddMatchmakerRevision"
         ],
         "tasks": [
           {
@@ -51,7 +61,7 @@
           },
           {
             "title": "Create, edit and suspend matchmakers",
-            "status": "In Progress"
+            "status": "Done"
           }
         ],
         "design": [
@@ -92,10 +102,12 @@
         },
         "tests": {
           "unit": [
-            "AssignmentTests"
+            "AssignmentTests",
+            "MatchmakerRecordTests"
           ],
           "e2e": [
-            "13-matchmaker.spec.ts"
+            "13-matchmaker.spec.ts",
+            "14-branches.spec.ts"
           ]
         }
       },
@@ -1249,6 +1261,97 @@
           "e2e": [
             "13-matchmaker.spec.ts"
           ]
+        }
+      },
+      {
+        "id": "MM-16",
+        "cycle": "CY5-6",
+        "agent": "matchmaker-brick",
+        "title": "Finish an interrupted choice of matchmaker",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want the matchmaker I see to be the one who looks after me, so that nobody is waiting for a person who does not know.",
+        "acceptance": [
+          [
+            "a save stopped halfway",
+            "the hourly check runs",
+            "the assignment is finished, or the member's record is corrected"
+          ],
+          [
+            "one member is being changed at that moment",
+            "the check runs",
+            "the others are still repaired"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "matchmaker.repair_wait",
+            "text": "Changes younger than ten minutes are left alone."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "Events and history hold ids and staff reasons only; no member contact data."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [],
+        "contracts": [
+          "IAssistedMemberCorrector"
+        ],
+        "migrations": [],
+        "tasks": [
+          {
+            "title": "Hourly repair",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/11-branch.md",
+          "docs/process/cycles/cycle-5.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "AssignmentRepairTests"
+          ],
+          "e2e": []
         }
       }
     ]

@@ -42,6 +42,7 @@ public sealed class MemberMatchmakerLink(IMatchmakerAssigner assigner, IMatchmak
     private async Task EnsureStaffCanAssignAsync(Guid actorUserId, MemberAccount member, AssignBureauRequest request, CancellationToken cancellationToken)
     {
         await tenantScope.EnsureBranchAsync(actorUserId, request.BranchId, cancellationToken);
+        BranchMoveRules.EnsureFirstPlacement(member.BranchId, request.BranchId);
         var isReplacing = member.MatchmakerId is { } current && current != request.MatchmakerId;
         if (isReplacing && !await permissions.HasPermissionAsync(actorUserId, AssignmentManagePermission, cancellationToken)) throw MemberErrors.Forbidden();
     }

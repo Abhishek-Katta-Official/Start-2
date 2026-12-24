@@ -24,8 +24,16 @@ public sealed class MemberBureauWriter(IMemberTenantRepository tenants, IBranchD
         await EnsureBranchInTenantAsync(branchId, membership.TenantId, cancellationToken);
         var current = (await tenants.ListBranchHistoryAsync(member.Id, cancellationToken)).Where(assignment => assignment.MemberTenantId == membership.Id && assignment.IsCurrent).ToList();
         CloseCurrent(current, branchId, context.Now);
-        member.ServeFromBranch(branchId);
+        if (membership.IsPrimary) member.ServeFromBranch(branchId);
         return tenants.Add(MemberBranchHistory.Assign(membership, branchId, reason, remarks, context));
+    }
+
+    public async Task LeaveBranchAsync(MemberAccount member, ChangeContext context, CancellationToken cancellationToken)
+    {
+        var current = (await tenants.ListBranchHistoryAsync(member.Id, cancellationToken)).Where(assignment => assignment.IsCurrent).ToList();
+        if (current.Count == 0) return;
+        foreach (var assignment in current) assignment.Unassign(context.Now);
+        member.RecordEvent(MemberEventTypes.MemberBranchTransferred, context, null, ("fromBranchId", current[0].BranchId.ToString()), ("toBranchId", null));
     }
 
     public async Task EnsureBranchInTenantAsync(Guid branchId, Guid tenantId, CancellationToken cancellationToken)

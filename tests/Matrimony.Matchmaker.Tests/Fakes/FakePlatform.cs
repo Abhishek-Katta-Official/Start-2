@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel;
 using Matrimony.Integrations.Abstractions.Jobs;
 using Matrimony.SharedKernel.Authorization;
 using Matrimony.SharedKernel.Directory;
@@ -10,7 +11,7 @@ using Matrimony.SharedKernel.Safety;
 
 namespace Matrimony.Matchmaker.Tests.Fakes;
 
-public sealed class FakePlatform : IProfileReferenceReader, IPermissionReader, IStaffScopeReader, IMemberPlacementReader, IMemberStatusReader, IMemberAccessReader, IMatchProfileSource, IPrivacyPolicyDecider, IUserDisplayNameReader, IProfileClaimReader, IBackgroundJobScheduler, INotificationRequestPublisher, IAssistedMemberSource
+public sealed class FakePlatform : IProfileReferenceReader, IPermissionReader, IStaffScopeReader, IMemberPlacementReader, IMemberStatusReader, IMemberAccessReader, IMatchProfileSource, IPrivacyPolicyDecider, IUserDisplayNameReader, IProfileClaimReader, IBackgroundJobScheduler, INotificationRequestPublisher, IAssistedMemberSource, IAssistedMemberCorrector, IBranchDirectory
 {
     public HashSet<(Guid UserId, string Code)> Permissions { get; } = [];
 
@@ -31,6 +32,21 @@ public sealed class FakePlatform : IProfileReferenceReader, IPermissionReader, I
     public List<NotificationRequest> Notifications { get; } = [];
 
     public List<AssistedMember> AssistedMembers { get; } = [];
+
+    public Dictionary<Guid, Guid?> Corrections { get; } = [];
+
+    public Dictionary<Guid, Guid> OpenBranches { get; } = [];
+
+    public Guid? BusyMember { get; set; }
+
+    public Task CorrectAsync(Guid memberUserId, Guid? matchmakerId, CancellationToken cancellationToken)
+    {
+        if (memberUserId == BusyMember) return Task.FromException(new BusinessRuleException("member.concurrent_change", "Reload."));
+        Corrections[memberUserId] = matchmakerId;
+        return Task.CompletedTask;
+    }
+
+    public Task<Guid?> FindTenantOfActiveBranchAsync(Guid branchId, CancellationToken cancellationToken) => Task.FromResult(OpenBranches.TryGetValue(branchId, out var tenantId) ? tenantId : (Guid?)null);
 
     public void Publish(Guid userId, string? gender, string name) =>
         Published[userId] = new MatchProfileSnapshot(userId, name, name[..1], gender, 28, 170, null, null, null, "Hyderabad", null, "MBA", "Teacher", null, null, null, null, null, null, false, null, null);

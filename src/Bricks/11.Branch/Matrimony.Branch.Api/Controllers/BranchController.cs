@@ -1,4 +1,6 @@
 using Matrimony.Branch.BusinessLogicServices.Interfaces;
+using Matrimony.Branch.DTOs.Responses;
+using Matrimony.Endpoints.Controllers;
 using Matrimony.SharedKernel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -8,21 +10,23 @@ namespace Matrimony.Branch.Api.Controllers;
 
 [ApiController]
 [Route("api/branches")]
+[Authorize(Policy = AuthorizationPolicies.SignedIn)]
 [Tags("Branch")]
 public sealed class BranchController(IBureauBranchService service) : ControllerBase
 {
     [HttpGet]
-    public async Task<IResult> ListActiveAsync(CancellationToken cancellationToken) =>
-        Results.Ok(await service.ListActiveAsync(cancellationToken));
+    [EndpointSummary("Lists the branches open for members, with their opening hours.")]
+    public Task<IReadOnlyList<BureauBranchResponse>> ListActiveAsync(CancellationToken cancellationToken) =>
+        service.ListActiveAsync(cancellationToken);
 
     [HttpGet("{id:guid}")]
-    public async Task<IResult> FindAsync(Guid id, CancellationToken cancellationToken) =>
-        await service.FindAsync(id, cancellationToken) is { } response
-                    ? Results.Ok(response)
-                    : Results.NotFound();
+    [EndpointSummary("Reads one branch that is open for members.")]
+    public Task<ActionResult<BureauBranchResponse>> FindAsync(Guid id, CancellationToken cancellationToken) =>
+        service.FindAsync(id, cancellationToken).ToOkOrNotFoundResultAsync();
 
     [HttpGet("statistics")]
     [Authorize(Policy = AuthorizationPolicies.Staff)]
-    public async Task<IResult> CalculateStatisticsAsync(CancellationToken cancellationToken) =>
-        Results.Ok(await service.CalculateStatisticsAsync(cancellationToken));
+    [EndpointSummary("Counts branches by status.")]
+    public Task<BureauBranchStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken) =>
+        service.CalculateStatisticsAsync(cancellationToken);
 }

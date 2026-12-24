@@ -15,6 +15,9 @@ public sealed class MemberTenantRepository(MemberDbContext context) : IMemberTen
     public async Task<IReadOnlyList<MemberTenant>> ListByMemberAsync(Guid memberId, CancellationToken cancellationToken) =>
         await context.MemberTenants.Where(membership => membership.MemberId == memberId).OrderByDescending(membership => membership.JoinedOn).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<MemberTenant>> ListByMemberInAnyTenantAsync(Guid memberId, CancellationToken cancellationToken) =>
+        await context.MemberTenants.IgnoreQueryFilters().Where(membership => !membership.IsDeleted && membership.MemberId == memberId).OrderByDescending(membership => membership.JoinedOn).ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyList<MemberTenant>> ListActiveByMembersAsync(IReadOnlyCollection<Guid> memberIds, CancellationToken cancellationToken) =>
         await context.MemberTenants.AsNoTracking().Where(membership => memberIds.Contains(membership.MemberId) && membership.MembershipStatus == TenantMembershipStatus.Active).ToListAsync(cancellationToken);
 

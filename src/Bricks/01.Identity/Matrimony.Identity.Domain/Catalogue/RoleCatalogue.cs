@@ -39,7 +39,8 @@ public static class RoleCatalogue
         "SEARCH.BASIC", "SEARCH.ADVANCED", "SEARCH.PREFERENCE", "SEARCH.VIEW_RESULTS", "SEARCH.SAVED.CREATE", "SEARCH.SAVED.VIEW", "SEARCH.SAVED.UPDATE", "SEARCH.SAVED.DELETE",
         "SEARCH.HISTORY.VIEW", "SEARCH.ALERT.MANAGE", "SEARCH.MATCHMAKER.EXECUTE", "SEARCH.TENANT.EXECUTE",
         "PRIVACY.CONSENT.VIEW", "PRIVACY.CONSENT.GRANT",
-        "VERIFICATION.TYPE.VIEW", "VERIFICATION.CASE.CREATE", "VERIFICATION.EVIDENCE.UPLOAD", "VERIFICATION.CASE.WITHDRAW"
+        "VERIFICATION.TYPE.VIEW", "VERIFICATION.CASE.CREATE", "VERIFICATION.EVIDENCE.UPLOAD", "VERIFICATION.CASE.WITHDRAW",
+        "BRANCH.VIEW.ASSIGNED", "BRANCH.MEMBER.TRANSFER.REQUEST"
     ];
 
     private static readonly string[] MemberSupervision =
@@ -49,7 +50,8 @@ public static class RoleCatalogue
         "PREFERENCE.ARCHIVE", "PREFERENCE.VERSION.RESTORE", "PREFERENCE.SENSITIVE.VIEW", "PREFERENCE.DELETE",
         "SEARCH.HISTORY.DELETE", "SEARCH.AUDIT.VIEW", "SEARCH.CONFIG.VIEW",
         "INTEREST.CANCEL", "INTEREST.MODERATION.VIEW", "INTEREST.MODERATION.MANAGE", "INTEREST.AUDIT.VIEW", "INTEREST.CONFIG.VIEW", "VERIFICATION.AUDIT.VIEW",
-        "MATCHMAKER.ASSIGNMENT.VIEW", "MATCHMAKER.ASSIGNMENT.MANAGE", "MATCHMAKER.CAPACITY.MANAGE"
+        "MATCHMAKER.ASSIGNMENT.VIEW", "MATCHMAKER.ASSIGNMENT.MANAGE", "MATCHMAKER.CAPACITY.MANAGE",
+        "BRANCH.UPDATE", "BRANCH.MEMBER.TRANSFER.APPROVE", "MATCHMAKER.RECORD.MANAGE"
     ];
 
     private static readonly string[] VerificationReview = ["VERIFICATION.REVIEW.QUEUE", "VERIFICATION.REVIEW.ASSIGN", "VERIFICATION.EVIDENCE.VIEW", "VERIFICATION.DECISION.MAKE"];
@@ -78,7 +80,7 @@ public static class RoleCatalogue
     [
         new(PlatformSuperAdmin, "Platform super admin", "Full control of the platform.", RoleScope.Platform, PermissionCatalogue.All.Select(permission => permission.Code).ToList()),
         new(PlatformSupport, "Platform support", "Helps members with sign-in and account problems.", RoleScope.Platform, [.. Self, UserView, UserUnlock, SessionViewAny, SessionRevokeAny, PermissionView, "MEMBER.PROFILE.VIEW", "MEMBER.VIEW", "MEMBER.HISTORY.VIEW", "MEMBER.USER.VIEW", "MEMBER.TENANT.VIEW", "MEMBER.CONSENT.VIEW", "PROFILE.VIEW", "PROFILE.PREVIEW", "PROFILE.HISTORY.VIEW", "PROFILE.CONFIG.VIEW", "ONBOARDING.CASE.VIEW", "PREFERENCE.VIEW", "PREFERENCE.CONFIG.VIEW", "SEARCH.CONFIG.VIEW", "INTEREST.CONFIG.VIEW", "INTEREST.MODERATION.VIEW", "TENANT.VIEW.PLATFORM", "TENANT.AUDIT.VIEW", "PRIVACY.CONSENT.VIEW", "SAFETY.MODERATION.VIEW", "SUBSCRIPTION.ADMIN.VIEW", "SUBSCRIPTION.AUDIT.VIEW", "PAYMENT.TRANSACTION.VIEW"]),
-        new(TenantAdmin, "Tenant administrator", "Runs a bureau and its branches.", RoleScope.Tenant, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, .. PaymentDesk, .. PaymentSupervision, UserSuspend, UserReactivate, SessionRevokeAny, TenantAccessManage, "MEMBER.HISTORY.REVERT", "ADMIN.BACKOFFICE.DECIDE", "TENANT.CONFIGURATION.UPDATE", "PROFILE.CONFIG.VIEW", "PROFILE.CONFIG.MANAGE", "PREFERENCE.CONFIG.VIEW", "PREFERENCE.CONFIG.MANAGE", "PREFERENCE.CONFIG.PUBLISH", "PREFERENCE.TEMPLATE.MANAGE", "SEARCH.CONFIG.MANAGE", "SEARCH.CONFIG.PUBLISH", "INTEREST.CONFIG.MANAGE", "INTEREST.CONFIG.PUBLISH", .. MemberSupervision, "MEMBER.TENANT.TRANSFER", "MEMBER.SOURCE.MANAGE", .. TenantSelfService, .. SafetyModeration, "SAFETY.MODERATION.APPEAL.REVIEW", "PRIVACY.CONSENT.WITHDRAW", "PRIVACY.BLOCK.REVOKE", "PRIVACY.DATA_REQUEST.PROCESS", "PRIVACY.AUDIT.VIEW"]),
+        new(TenantAdmin, "Tenant administrator", "Runs a bureau and its branches.", RoleScope.Tenant, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, .. PaymentDesk, .. PaymentSupervision, UserSuspend, UserReactivate, SessionRevokeAny, TenantAccessManage, "MEMBER.HISTORY.REVERT", "ADMIN.BACKOFFICE.DECIDE", "TENANT.CONFIGURATION.UPDATE", "PROFILE.CONFIG.VIEW", "PROFILE.CONFIG.MANAGE", "PREFERENCE.CONFIG.VIEW", "PREFERENCE.CONFIG.MANAGE", "PREFERENCE.CONFIG.PUBLISH", "PREFERENCE.TEMPLATE.MANAGE", "SEARCH.CONFIG.MANAGE", "SEARCH.CONFIG.PUBLISH", "INTEREST.CONFIG.MANAGE", "INTEREST.CONFIG.PUBLISH", .. MemberSupervision, "MEMBER.TENANT.TRANSFER", "MEMBER.SOURCE.MANAGE", "BRANCH.CREATE", "BRANCH.ACTIVATE", "BRANCH.SUSPEND", "BRANCH.CLOSE", .. TenantSelfService, .. SafetyModeration, "SAFETY.MODERATION.APPEAL.REVIEW", "PRIVACY.CONSENT.WITHDRAW", "PRIVACY.BLOCK.REVOKE", "PRIVACY.DATA_REQUEST.PROCESS", "PRIVACY.AUDIT.VIEW"]),
         new(BranchAdmin, "Branch administrator", "Runs a branch and its staff.", RoleScope.Branch, [.. Self, .. UserAdministration, .. MemberWork, .. Matchmaking, .. PaymentDesk, .. PaymentSupervision, .. MemberSupervision, "MEMBER.HISTORY.REVERT", "TENANT.VIEW.OWN", .. SafetyModeration]),
         new(Matchmaker, "Matchmaker", "Works with assisted members of a branch.", RoleScope.Branch, [.. Self, .. MemberWork, .. Matchmaking, .. PaymentDesk]),
         new(BranchStaff, "Branch staff", "Enters member data at a branch.", RoleScope.Branch, [.. Self, .. MemberWork, .. PaymentDesk]),

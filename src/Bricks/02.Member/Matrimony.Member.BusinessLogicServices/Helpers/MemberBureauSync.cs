@@ -5,6 +5,7 @@ using Matrimony.Member.Domain.Rules;
 using Matrimony.Member.Domain.Values;
 using Matrimony.SharedKernel;
 using Matrimony.SharedKernel.Directory;
+using Matrimony.SharedKernel.Members;
 
 namespace Matrimony.Member.BusinessLogicServices.Helpers;
 
@@ -24,7 +25,13 @@ public sealed class MemberBureauSync(IMemberTenantRepository tenants, IBranchDir
     private async Task<MemberTenant> ReassignAsync(MemberAccount member, MemberTenant membership, Guid branchId, ChangeContext context, CancellationToken cancellationToken)
     {
         var current = (await tenants.ListBranchHistoryAsync(member.Id, cancellationToken)).FirstOrDefault(assignment => assignment.MemberTenantId == membership.Id && assignment.IsCurrent);
-        if (current?.BranchId != branchId) await bureau.AssignAsync(member, membership, branchId, current is null ? BranchAssignmentReason.Initial : BranchAssignmentReason.Reassignment, "Chosen by the member", context, cancellationToken);
+        if (current?.BranchId != branchId) await ChangeAsync(member, membership, new BranchChoice(current?.BranchId, branchId), context, cancellationToken);
         return membership;
+    }
+
+    private async Task ChangeAsync(MemberAccount member, MemberTenant membership, BranchChoice choice, ChangeContext context, CancellationToken cancellationToken)
+    {
+        await bureau.AssignAsync(member, membership, choice.ToBranchId, choice.Reason, "Chosen by the member", context, cancellationToken);
+        if (choice.FromBranchId is { } left) member.RecordEvent(MemberEventTypes.MemberBranchTransferred, context, null, ("fromBranchId", left.ToString()), ("toBranchId", choice.ToBranchId.ToString()));
     }
 }

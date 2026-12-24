@@ -12,7 +12,7 @@ public sealed class MemberTransferWriter(IMemberTenantRepository tenants, Member
 {
     public async Task<MemberTenant> TransferTenantAsync(MemberAccount member, Guid tenantMembershipId, TransferTenantRequest request, ChangeContext context, CancellationToken cancellationToken)
     {
-        var membership = (await tenants.ListByMemberAsync(member.Id, cancellationToken)).FirstOrDefault(item => item.Id == tenantMembershipId && item.IsActive) ?? throw RecordErrors.TenantMembershipInactive();
+        var membership = await RequireLeavableAsync(member.Id, tenantMembershipId, request.DestinationTenantId, cancellationToken);
         await CloseBranchesAsync(member.Id, membership.Id, context.Now, cancellationToken);
         membership.Leave(TenantMembershipStatus.Transferred, context.Now);
         var joined = await bureau.JoinAsync(member, new TenantJoin(request.DestinationTenantId, request.DestinationBranchId, membership.ExternalMemberReference, true, BranchAssignmentReason.Transfer), context, cancellationToken);
@@ -38,7 +38,13 @@ public sealed class MemberTransferWriter(IMemberTenantRepository tenants, Member
     }
 
     public async Task<MemberTenant> RequirePrimaryAsync(Guid memberId, CancellationToken cancellationToken) =>
-        (await tenants.ListByMemberAsync(memberId, cancellationToken)).FirstOrDefault(membership => membership.IsActive && membership.IsPrimary) ?? throw RecordErrors.TenantMembershipInactive();
+        (await tenants.ListByMemberInAnyTenantAsync(memberId, cancellationToken)).FirstOrDefault(membership => membership.IsActive && membership.IsPrimary) ?? throw RecordErrors.TenantMembershipInactive();
+
+    private async Task<MemberTenant> RequireLeavableAsync(Guid memberId, Guid tenantMembershipId, Guid destinationTenantId, CancellationToken cancellationToken)
+    {
+        var membership = (await tenants.ListByMemberAsync(memberId, cancellationToken)).FirstOrDefault(item => item.Id == tenantMembershipId && item.IsActive) ?? throw RecordErrors.TenantMembershipInactive();
+        return membership.TenantId == destinationTenantId ? throw RecordErrors.SameTenant() : membership;
+    }
 
     private async Task CloseBranchesAsync(Guid memberId, Guid membershipId, DateTimeOffset now, CancellationToken cancellationToken) =>
         (await tenants.ListBranchHistoryAsync(memberId, cancellationToken)).Where(assignment => assignment.MemberTenantId == membershipId && assignment.IsCurrent).ToList().ForEach(assignment => assignment.Unassign(now));

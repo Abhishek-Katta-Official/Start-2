@@ -54,6 +54,7 @@ public sealed class MemberTenantService(
     {
         var guarded = await guard.RequireAsync(actorUserId, memberId, MemberOperation.AssignBranch, cancellationToken);
         await tenantScope.EnsureBranchAsync(actorUserId, request.BranchId, cancellationToken);
+        BranchMoveRules.EnsureFirstPlacement(guarded.Member.BranchId, request.BranchId);
         await transfers.ReassignBranchAsync(guarded.Member, request, clock.For(actorUserId), cancellationToken);
         await committer.CommitAsync(cancellationToken);
         return (await tenants.ListBranchHistoryAsync(memberId, cancellationToken)).MapToResponses();
@@ -63,6 +64,7 @@ public sealed class MemberTenantService(
     {
         var guarded = await guard.RequireAsync(actorUserId, memberId, MemberOperation.TransferBranch, cancellationToken);
         await tenantScope.EnsureBranchAsync(actorUserId, request.BranchId, cancellationToken);
+        BranchMoveRules.EnsureFirstPlacement(guarded.Member.BranchId, request.BranchId);
         await transfers.TransferBranchAsync(guarded.Member, request, clock.For(actorUserId), cancellationToken);
         await committer.CommitAsync(cancellationToken);
         return (await tenants.ListBranchHistoryAsync(memberId, cancellationToken)).MapToResponses();

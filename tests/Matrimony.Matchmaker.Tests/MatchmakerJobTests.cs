@@ -12,7 +12,7 @@ public sealed class MatchmakerJobTests
     public async Task Earlier_assisted_members_are_imported_once_without_permission_or_message()
     {
         office.Lakshmi.ChangeCapacity(1);
-        office.Platform.AssistedMembers.AddRange([new(office.Member, office.Lakshmi.Id), new(office.Candidate, office.Lakshmi.Id), new(Guid.NewGuid(), Guid.NewGuid())]);
+        office.Platform.AssistedMembers.AddRange([new(office.Member, office.Lakshmi.Id, MatchmakerOffice.Branch, office.Time.Now), new(office.Candidate, office.Lakshmi.Id, MatchmakerOffice.Branch, office.Time.Now), new(Guid.NewGuid(), Guid.NewGuid(), null, office.Time.Now)]);
         await ImportAsync();
         await ImportAsync();
         Assert.Equal((2, 0, 0), (office.Store.Assignments.Count, office.Store.Delegations.Count, office.Store.Outbox.Count));
@@ -23,7 +23,7 @@ public sealed class MatchmakerJobTests
     {
         await office.ChooseAsync(office.Lakshmi);
         await office.Assigner.ReleaseAsync(office.Member, office.Member, CancellationToken.None);
-        office.Platform.AssistedMembers.Add(new(office.Member, office.Lakshmi.Id));
+        office.Platform.AssistedMembers.Add(new(office.Member, office.Lakshmi.Id, MatchmakerOffice.Branch, office.Time.Now));
         await ImportAsync();
         Assert.False(office.Store.Assignments.Single().IsActive);
     }

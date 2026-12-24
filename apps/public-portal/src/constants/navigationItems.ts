@@ -16,7 +16,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Privacy', path: '/privacy', audience: 'signedIn', group: 'My profile' },
   { label: 'Plans', path: '/plans', audience: 'everyone', group: 'Membership', matches: ['/checkout'] },
   { label: 'Payments', path: '/payments', audience: 'signedIn', group: 'Membership' },
-  { label: 'Memberships', path: '/memberships', audience: 'signedIn', group: 'Membership', matches: ['/bureau', '/invitation'] },
+  { label: 'Memberships', path: '/memberships', audience: 'signedIn', group: 'Membership', matches: ['/branches', '/bureau', '/invitation'] },
   { label: 'Notifications', path: '/notifications', audience: 'signedIn', group: 'Account' },
   { label: 'Account', path: '/account', audience: 'signedIn', group: 'Account' },
   { label: 'Sign in', path: '/sign-in', audience: 'guest', group: 'Account', matches: ['/forgot-password', '/register'] },

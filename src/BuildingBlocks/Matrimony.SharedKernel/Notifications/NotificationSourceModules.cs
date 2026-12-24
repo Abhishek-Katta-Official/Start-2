@@ -20,4 +20,5 @@ public static class NotificationSourceModules
 
     public const string Onboarding = "onboarding";
     public const string Matchmaker = "matchmaker";
+    public const string Branch = "branch";
 }

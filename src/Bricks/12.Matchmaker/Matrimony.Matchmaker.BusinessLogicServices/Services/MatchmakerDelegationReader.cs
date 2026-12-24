@@ -19,5 +19,5 @@ public sealed class MatchmakerDelegationReader(IMatchmakerStaffRepository staff,
             .Any(delegation => delegation.AssignmentId == assignment.Id && delegation.Allows(action, timeProvider.GetUtcNow()));
 
     private async Task<bool> IsWorkingAsync(MatchmakerAssignment assignment, CancellationToken cancellationToken) =>
-        (await staff.ListInAnyTenantAsync([assignment.MatchmakerId], cancellationToken)).Any(matchmaker => matchmaker.IsActive && matchmaker.UserId == assignment.MatchmakerUserId);
+        (await staff.ListInAnyTenantAsync([assignment.MatchmakerId], cancellationToken)).Any(matchmaker => matchmaker.IsServing && matchmaker.UserId == assignment.MatchmakerUserId);
 }

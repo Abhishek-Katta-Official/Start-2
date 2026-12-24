@@ -30,7 +30,7 @@ public sealed class PreferenceOutboxDispatcher(IPreferenceOutboxRepository outbo
     {
         try
         {
-            await Task.WhenAll(subscribers.Select(subscriber => subscriber.HandleAsync(ToEnvelope(message), cancellationToken)));
+            await subscribers.HandleInTurnAsync(subscriber => subscriber.HandleAsync(ToEnvelope(message), cancellationToken));
             message.MarkPublished(timeProvider.GetUtcNow());
         }
         catch (Exception exception)

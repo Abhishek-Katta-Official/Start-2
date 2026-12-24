@@ -33,6 +33,18 @@ public sealed class InMemoryMatchmakerStore : IMatchmakerStaffRepository, IMatch
 
     public MatchmakerProposal Add(MatchmakerProposal proposal) => Track(Proposals, proposal);
 
+    public MatchmakerStaff Add(MatchmakerStaff matchmaker) => Track(Staff, matchmaker);
+
+    public Task<bool> HasOpenRecordAsync(Guid userId, CancellationToken cancellationToken) => Task.FromResult(Staff.Any(item => item.UserId == userId && item.Status != MatchmakerStaffStatus.Archived));
+
+    public Task<IReadOnlyDictionary<Guid, int>> CountOpenByBranchAsync(IReadOnlyCollection<Guid> branchIds, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyDictionary<Guid, int>>(Staff.Where(item => branchIds.Contains(item.BranchId) && item.Status != MatchmakerStaffStatus.Archived).GroupBy(item => item.BranchId).ToDictionary(group => group.Key, group => group.Count()));
+
+    public Task<IReadOnlyList<MatchmakerActivity>> ListAboutRecordAsync(Guid matchmakerId, int take, CancellationToken cancellationToken) => ToTask(Activities.Where(item => item.MatchmakerId == matchmakerId && item.MemberUserId is null).Reverse().Take(take));
+
+    public Task<IReadOnlyDictionary<Guid, bool>> ListUndeliveredMembersAsync(CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyDictionary<Guid, bool>>(Outbox.Where(item => item.PublishedOn is null).GroupBy(item => item.MemberUserId).ToDictionary(group => group.Key, group => group.Any(item => item.AttemptCount < MatchmakerOutboxMessage.MaximumAttempts)));
+
     public void Add(MatchmakerActivity activity) => Track(Activities, activity);
 
     public void Add(MatchmakerOutboxMessage message) => Track(Outbox, message);

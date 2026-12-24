@@ -12,6 +12,13 @@ public sealed class MatchmakerActivityRepository(MatchmakerDbContext context) : 
     public Task<bool> IsRecordedAsync(Guid sourceEventId, Guid memberUserId, CancellationToken cancellationToken) =>
         context.MatchmakerActivities.AnyAsync(activity => activity.SourceEventId == sourceEventId && activity.MemberUserId == memberUserId, cancellationToken);
 
+    public async Task<IReadOnlyList<MatchmakerActivity>> ListAboutRecordAsync(Guid matchmakerId, int take, CancellationToken cancellationToken) =>
+        await context.MatchmakerActivities.AsNoTracking()
+            .Where(activity => activity.MatchmakerId == matchmakerId && activity.MemberUserId == null)
+            .OrderByDescending(activity => activity.OccurredOn)
+            .Take(take)
+            .ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyList<MatchmakerActivity>> ListLatestAsync(Guid memberUserId, Guid? tenantId, int take, CancellationToken cancellationToken) =>
         await context.MatchmakerActivities.AsNoTracking()
             .Where(activity => activity.MemberUserId == memberUserId && (tenantId == null || activity.TenantId == tenantId))

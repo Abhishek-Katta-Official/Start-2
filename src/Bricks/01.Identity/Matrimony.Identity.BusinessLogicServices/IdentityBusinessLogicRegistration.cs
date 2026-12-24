@@ -4,6 +4,7 @@ using Matrimony.Identity.BusinessLogicServices.Options;
 using Matrimony.Identity.BusinessLogicServices.Services;
 using Matrimony.SharedKernel.Activity;
 using Matrimony.SharedKernel.Authorization;
+using Matrimony.SharedKernel.Branches;
 using Matrimony.SharedKernel.Directory;
 using Matrimony.SharedKernel.Tenancy;
 using Microsoft.Extensions.Configuration;
@@ -39,6 +40,8 @@ public static class IdentityBusinessLogicRegistration
             .AddScoped<IUserDirectory, UserDirectory>()
             .AddScoped<IMemberActivityReader, MemberActivityReader>()
             .AddScoped<IUserDisplayNameReader, UserDisplayNameReader>()
+            .AddScoped<IBranchStaffReader, BranchStaffReader>()
+            .AddScoped<IBranchWorkCounter, BranchStaffCounter>()
             .AddScoped<ITenantAccessGranter, TenantAccessGranter>()
             .AddScoped<IPermissionReader>(provider => provider.GetRequiredService<EffectiveAccessResolver>())
             .AddSingleton<IAccessTokenIssuer, AccessTokenIssuer>();
