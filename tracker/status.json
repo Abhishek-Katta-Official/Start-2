@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-24T04:41:22.885Z",
+  "updatedOn": "2026-12-24T04:50:01.425Z",
   "cycle": {
     "number": 2,
     "title": "Faster communication",
@@ -278,7 +278,7 @@
       "brick": "Interest",
       "title": "Interest alerts through the brick",
       "points": 2,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     },
     {
