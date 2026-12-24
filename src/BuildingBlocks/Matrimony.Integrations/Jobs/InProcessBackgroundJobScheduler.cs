@@ -17,7 +17,7 @@ public sealed class InProcessBackgroundJobScheduler(IServiceScopeFactory scopes,
     {
         if (RecurringScheduleReader.Read(cronExpression) is not { } schedule)
         {
-            logger.LogWarning("Recurring job {Job} ({Cron}) is not scheduled: the in-process adapter runs only daily 'm h * * *' and '*/n * * * *' schedules; plug in Hangfire.", jobName, cronExpression);
+            logger.LogWarning("Recurring job {Job} ({Cron}) is not scheduled: the in-process adapter runs only daily 'm h * * *', hourly 'm * * * *' and '*/n * * * *' schedules; plug in Hangfire.", jobName, cronExpression);
             return Task.CompletedTask;
         }
         _ = Task.Run(() => RunRecurringAsync(jobName, schedule, work), CancellationToken.None);

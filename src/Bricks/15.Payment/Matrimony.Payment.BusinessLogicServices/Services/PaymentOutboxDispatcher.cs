@@ -1,5 +1,6 @@
 using Matrimony.Payment.Domain.Entities;
 using Matrimony.Payment.Domain.Repositories;
+using Matrimony.SharedKernel.Outbox;
 using Matrimony.SharedKernel.Payments;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,7 +13,7 @@ public sealed class PaymentOutboxDispatcher(IPaymentLedgerRepository ledger, IPa
     public const int BatchSize = 100;
 
     public static Task DispatchPendingAsync(IServiceProvider services, CancellationToken cancellationToken) =>
-        services.GetRequiredService<PaymentOutboxDispatcher>().DispatchAsync(cancellationToken);
+        services.GetRequiredService<IOutboxDrainer>().DrainAsync(JobName, BatchSize, services.GetRequiredService<PaymentOutboxDispatcher>().DispatchAsync, cancellationToken);
 
     public async Task<int> DispatchAsync(CancellationToken cancellationToken)
     {

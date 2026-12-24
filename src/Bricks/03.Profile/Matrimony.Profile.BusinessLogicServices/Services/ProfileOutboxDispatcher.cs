@@ -1,5 +1,6 @@
 using Matrimony.Profile.Domain.Entities;
 using Matrimony.Profile.Domain.Repositories;
+using Matrimony.SharedKernel.Outbox;
 using Matrimony.SharedKernel.Profiles;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,7 +13,7 @@ public sealed class ProfileOutboxDispatcher(IProfileOutboxRepository outbox, IPr
     public const int BatchSize = 100;
 
     public static Task DispatchPendingAsync(IServiceProvider services, CancellationToken cancellationToken) =>
-        services.GetRequiredService<ProfileOutboxDispatcher>().DispatchAsync(cancellationToken);
+        services.GetRequiredService<IOutboxDrainer>().DrainAsync(JobName, BatchSize, services.GetRequiredService<ProfileOutboxDispatcher>().DispatchAsync, cancellationToken);
 
     public async Task<int> DispatchAsync(CancellationToken cancellationToken)
     {

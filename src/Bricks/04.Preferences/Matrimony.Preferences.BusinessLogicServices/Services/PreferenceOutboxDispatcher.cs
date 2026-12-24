@@ -1,5 +1,6 @@
 using Matrimony.Preferences.Domain.Entities;
 using Matrimony.Preferences.Domain.Repositories;
+using Matrimony.SharedKernel.Outbox;
 using Matrimony.SharedKernel.Preferences;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,7 +13,7 @@ public sealed class PreferenceOutboxDispatcher(IPreferenceOutboxRepository outbo
     public const int BatchSize = 100;
 
     public static Task DispatchPendingAsync(IServiceProvider services, CancellationToken cancellationToken) =>
-        services.GetRequiredService<PreferenceOutboxDispatcher>().DispatchAsync(cancellationToken);
+        services.GetRequiredService<IOutboxDrainer>().DrainAsync(JobName, BatchSize, services.GetRequiredService<PreferenceOutboxDispatcher>().DispatchAsync, cancellationToken);
 
     public async Task<int> DispatchAsync(CancellationToken cancellationToken)
     {

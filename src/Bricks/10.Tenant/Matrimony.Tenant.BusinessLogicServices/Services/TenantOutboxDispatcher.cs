@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel.Outbox;
 using Matrimony.SharedKernel.Tenancy;
 using Matrimony.Tenant.Domain.Entities;
 using Matrimony.Tenant.Domain.Repositories;
@@ -12,7 +13,7 @@ public sealed class TenantOutboxDispatcher(ITenantOutboxRepository outbox, ITena
     public const int BatchSize = 100;
 
     public static Task DispatchPendingAsync(IServiceProvider services, CancellationToken cancellationToken) =>
-        services.GetRequiredService<TenantOutboxDispatcher>().DispatchAsync(cancellationToken);
+        services.GetRequiredService<IOutboxDrainer>().DrainAsync(JobName, BatchSize, services.GetRequiredService<TenantOutboxDispatcher>().DispatchAsync, cancellationToken);
 
     public async Task<int> DispatchAsync(CancellationToken cancellationToken)
     {

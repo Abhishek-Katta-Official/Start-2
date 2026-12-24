@@ -2,6 +2,7 @@ using Matrimony.Integrations.Abstractions.Messaging;
 using Matrimony.Notification.BusinessLogicServices.Mappers;
 using Matrimony.Notification.Domain.Entities;
 using Matrimony.Notification.Domain.Repositories;
+using Matrimony.SharedKernel.Outbox;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Matrimony.Notification.BusinessLogicServices.Services;
@@ -13,7 +14,7 @@ public sealed class NotificationOutboxDispatcher(INotificationOutboxRepository o
     public const int BatchSize = 200;
 
     public static Task DispatchPendingAsync(IServiceProvider services, CancellationToken cancellationToken) =>
-        services.GetRequiredService<NotificationOutboxDispatcher>().DispatchAsync(cancellationToken);
+        services.GetRequiredService<IOutboxDrainer>().DrainAsync(JobName, BatchSize, services.GetRequiredService<NotificationOutboxDispatcher>().DispatchAsync, cancellationToken);
 
     public async Task<int> DispatchAsync(CancellationToken cancellationToken)
     {

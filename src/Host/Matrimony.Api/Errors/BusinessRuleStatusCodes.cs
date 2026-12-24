@@ -37,6 +37,7 @@ public static class BusinessRuleStatusCodes
         ["interest.already_accepted"] = StatusCodes.Status409Conflict,
         ["interest.reply_pending"] = StatusCodes.Status409Conflict,
         ["search.forbidden"] = StatusCodes.Status403Forbidden,
+        ["search.concurrent_change"] = StatusCodes.Status409Conflict,
         ["search.saved_not_found"] = StatusCodes.Status404NotFound,
         ["search.history_not_found"] = StatusCodes.Status404NotFound,
         ["tenant.not_found"] = StatusCodes.Status404NotFound,
