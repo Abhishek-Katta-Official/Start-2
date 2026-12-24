@@ -34,5 +34,5 @@ export const mapUpdateBranchRequest = (values: BranchFormValues, expectedRevisio
 export const mapCreateBranchRequest = (values: BranchFormValues, tenants: Tenant[]): CreateBranchRequest => ({
   ...mapDetails(values),
   code: values.code.trim(),
-  tenantId: tenants.find((tenant) => tenant.name === values.tenantName)?.id ?? null,
+  tenantId: (tenants.length === 1 ? tenants[0] : tenants.find((tenant) => tenant.name === values.tenantName))?.id ?? null,
 });

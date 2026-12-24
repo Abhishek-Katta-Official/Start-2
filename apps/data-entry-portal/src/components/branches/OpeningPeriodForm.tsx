@@ -13,7 +13,7 @@ export function OpeningPeriodForm({ onAdd }: OpeningPeriodFormProps) {
       <SelectField label="Days" options={weekDays} selected={days} onChange={setDays} allowsMultiple />
       <SelectField label="Opens at" options={quarterHours} selected={[opensAt]} onChange={(selected) => setOpensAt(selected[0] ?? opensAt)} isRequired />
       <SelectField label="Closes at" options={quarterHours} selected={[closesAt]} onChange={(selected) => setClosesAt(selected[0] ?? closesAt)} isRequired />
-      <PremiumButton label="Add hours" variant="secondary" isDisabled={days.length === 0} onPress={() => onAdd(mapPeriods(days, opensAt, closesAt))} />
+      <PremiumButton label="Add hours" variant="secondary" isDisabled={days.length === 0} onPress={() => [onAdd(mapPeriods(days, opensAt, closesAt)), setDays([])]} />
     </FormSection>
   );
 }

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { answerMove, askToMove, createQaStaff } from '../data/qa/qaBranches';
 import { chooseLakshmi, givePermission, kiran, lakshmi, propose, readService, sendFor, withdrawPermission } from '../data/qa/qaMatchmaker';
 import { adminToken, createQaPerson, type QaPerson } from '../data/qa/qaPeople';
 import { findReceived, sendInterest } from '../data/qa/qaInterests';
@@ -167,8 +168,10 @@ test.describe('MM a matchmaker who works with permission', () => {
   test('moving a member to another branch ends the matchmaker and the permission', async () => {
     await chooseLakshmi(third);
     await givePermission(third, ['interest.send', 'shortlist.manage']);
-    const member = await okApi('members/me', { token: await third.token() });
-    const moved = await rawApi(`members/${member.id}/branches`, { method: 'POST', token: await adminToken(), body: { branchId: kiran.branchId, remarks: 'Moved to Karimnagar' } });
+    const supervisor = await createQaStaff('Vikram', 'BRANCH_ADMIN', kiran.branchId);
+    const asked = await askToMove(third, kiran.branchId, await adminToken());
+    expect(asked.status, JSON.stringify(asked.body).slice(0, 200)).toBe(200);
+    const moved = await answerMove(asked.body.id, 'accept', await supervisor.token());
     expect(moved.status, JSON.stringify(moved.body).slice(0, 200)).toBe(200);
     await expect.poll(async () => (await readService(third)).assignment, { timeout: 20_000 }).toBeNull();
     expect((await rawApi(`shortlists/members/${third.userId}`, { token: await lakshmi.token() })).status).toBe(403);

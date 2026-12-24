@@ -6,7 +6,7 @@ import type { BranchSectionProps } from '../../types/BranchSectionProps';
 export function BranchSummary({ detail }: BranchSectionProps) {
   const { branch, opening, work } = detail;
   return (
-    <FormCard title={`${branch.name} (${branch.code})`} subtitle={branch.status === 'Active' ? describeOpening(opening) : 'Members can not see this branch.'}>
+    <FormCard title={`${branch.name} (${branch.code})`} subtitle={branch.status === 'Active' ? describeOpening(opening) : "Members don't see this branch in their list."}>
       <StatusBadge label={describeBranchStatus(branch.status)} tone={branch.status === 'Active' ? 'verified' : branch.status === 'Closed' ? 'rejected' : 'pending'} />
       <ResponsiveGrid>
         <InfoCard title="Members" value={String(readWork(work, 'members'))} />
