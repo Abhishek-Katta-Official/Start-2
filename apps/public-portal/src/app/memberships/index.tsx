@@ -28,6 +28,7 @@ export default function MembershipsScreen() {
       actions={<ActionRow actions={[
         { label: 'Register a family member', onPress: () => router.push('/memberships/new' as Href) },
         { label: 'Accept an invitation', onPress: () => router.push('/invitation' as Href), variant: 'secondary' },
+        { label: 'Branches', onPress: () => router.push('/branches' as Href), variant: 'ghost' },
       ]} />}
     >
       <RequireSession>

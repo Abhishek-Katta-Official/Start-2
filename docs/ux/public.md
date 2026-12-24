@@ -310,6 +310,17 @@ Users: Guests, members and family managers. Generated from `design/ux/uxStandard
 - **Premium on mobile (max 5):** City (dropdown), Branch card (pattern), Book bureau service · More: Call branch, Directions
 - **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
 
+### Our branches `/branches`
+
+- **Audience:** signedIn
+- **Purpose:** Find a branch, see when it is open, and answer a request to move.
+- **Must show:** Open now or when it opens; Address, hours, closed dates and phone; An open request to move, with the choice to stay
+- **Primary action:** Choose a branch and matchmaker
+- **Visible options (5):** City (dropdown), When (dropdown), Branch card (pattern), Call (pattern), Stay at my branch (pattern)
+- **In popup / dropdown / sheet:** None
+- **Premium on mobile (max 5):** City (dropdown), When (dropdown), Branch card (pattern), Call (pattern), Stay at my branch (pattern)
+- **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
+
 ### My memberships `/memberships`
 
 - **Audience:** signedIn

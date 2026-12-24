@@ -9,7 +9,7 @@ using Matrimony.SharedKernel.Tenancy;
 
 namespace Matrimony.Branch.Tests.Fakes;
 
-public sealed class FakeBranchPlatform : IPermissionReader, IStaffScopeReader, IMemberPlacementReader, IMemberStatusReader, IUserDisplayNameReader, IProfileClaimReader, IBackgroundJobScheduler, INotificationRequestPublisher, ITenantDirectory, ITenantStatusReader, IBranchStaffReader, IMemberBranchMover, IBranchWorkCounter
+public sealed class FakeBranchPlatform : IPermissionReader, IStaffScopeReader, IMemberPlacementReader, IMemberStatusReader, IUserDisplayNameReader, IProfileClaimReader, IBackgroundJobScheduler, INotificationRequestPublisher, ITenantDirectory, ITenantStatusReader, IBranchStaffReader, IMemberBranchMover, IBranchWorkCounter, IMemberAccessReader
 {
     public HashSet<(Guid UserId, string Code)> Permissions { get; } = [];
 
@@ -26,6 +26,11 @@ public sealed class FakeBranchPlatform : IPermissionReader, IStaffScopeReader, I
     public List<MemberBranchMove> Moves { get; } = [];
 
     public List<NotificationRequest> Notifications { get; } = [];
+
+    public HashSet<(Guid ActorUserId, Guid MemberUserId)> CommunicationAccess { get; } = [];
+
+    public Task<bool> CanActForAsync(Guid actorUserId, Guid memberUserId, MemberAccessArea area, CancellationToken cancellationToken) =>
+        Task.FromResult(actorUserId == memberUserId || (area == MemberAccessArea.Communication && CommunicationAccess.Contains((actorUserId, memberUserId))));
 
     public Exception? MoveFailure { get; set; }
 

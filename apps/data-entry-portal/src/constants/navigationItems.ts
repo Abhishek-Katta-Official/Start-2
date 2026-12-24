@@ -12,6 +12,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'My members', path: '/desk', audience: 'staff', group: 'Engagement' },
   { label: 'Interests', path: '/engagement', audience: 'staff', group: 'Engagement' },
   { label: 'Payments', path: '/payments', audience: 'staff', group: 'Engagement' },
+  { label: 'Branches', path: '/branches', audience: 'staff', group: 'Bureau' },
   { label: 'Account', path: '/account', audience: 'signedIn', group: 'Account' },
   { label: 'Sign in', path: '/sign-in', audience: 'guest', group: 'Account', matches: ['/forgot-password'] },
 ];

@@ -67,8 +67,8 @@ public sealed class TransferTests
     {
         await using var office = new BranchOffice();
         var asked = await office.AskAsync();
-        Assert.True(Assert.Single(await office.MemberTransfers.ListAsync(office.Member, CancellationToken.None)).CanRefuse);
-        Assert.Equal("RefusedByMember", Assert.Single(await office.MemberTransfers.RefuseAsync(office.Member, asked.Id, CancellationToken.None)).Status);
+        Assert.True(Assert.Single(await office.MemberTransfers.ListAsync(office.Member, office.Member, CancellationToken.None)).CanRefuse);
+        Assert.Equal("RefusedByMember", Assert.Single(await office.MemberTransfers.RefuseAsync(office.Member, office.Member, asked.Id, CancellationToken.None)).Status);
         Assert.Equal("branch.transfer_closed", await BranchOffice.RefusalAsync(() => office.AcceptAsync(asked.Id)));
         Assert.Empty(office.Platform.Moves);
     }
@@ -78,8 +78,18 @@ public sealed class TransferTests
     {
         await using var office = new BranchOffice();
         var asked = await office.AskAsync();
-        Assert.Empty(await office.MemberTransfers.ListAsync(Guid.NewGuid(), CancellationToken.None));
-        Assert.Equal("branch.transfer_not_found", await BranchOffice.RefusalAsync(() => office.MemberTransfers.RefuseAsync(Guid.NewGuid(), asked.Id, CancellationToken.None)));
+        var stranger = Guid.NewGuid();
+        Assert.Equal("branch.forbidden", await BranchOffice.RefusalAsync(() => office.MemberTransfers.ListAsync(stranger, office.Member, CancellationToken.None)));
+        Assert.Equal("branch.transfer_not_found", await BranchOffice.RefusalAsync(() => office.MemberTransfers.RefuseAsync(stranger, stranger, asked.Id, CancellationToken.None)));
+    }
+
+    [Fact]
+    public async Task A_parent_who_handles_messages_can_refuse_for_the_member()
+    {
+        await using var office = new BranchOffice();
+        var (parent, asked) = (Guid.NewGuid(), await office.AskAsync());
+        office.Platform.CommunicationAccess.Add((parent, office.Member));
+        Assert.Equal("RefusedByMember", Assert.Single(await office.MemberTransfers.RefuseAsync(parent, office.Member, asked.Id, CancellationToken.None)).Status);
     }
 
     [Fact]

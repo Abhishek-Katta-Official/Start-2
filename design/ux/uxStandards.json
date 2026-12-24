@@ -823,6 +823,28 @@
           ]
         },
         {
+          "route": "/branches",
+          "file": "branches.tsx",
+          "title": "Our branches",
+          "template": "Hub",
+          "audience": "signedIn",
+          "purpose": "Find a branch, see when it is open, and answer a request to move.",
+          "mustShow": [
+            "Open now or when it opens",
+            "Address, hours, closed dates and phone",
+            "An open request to move, with the choice to stay"
+          ],
+          "primary": "Choose a branch and matchmaker",
+          "visible": [
+            "City (dropdown)",
+            "When (dropdown)",
+            "Branch card (pattern)",
+            "Call (pattern)",
+            "Stay at my branch (pattern)"
+          ],
+          "overflow": []
+        },
+        {
           "route": "/memberships",
           "file": "memberships/index.tsx",
           "title": "My memberships",
@@ -1277,6 +1299,88 @@
             "Save limit (pattern)"
           ],
           "overflow": []
+        },
+        {
+          "route": "/branches",
+          "file": "branches/index.tsx",
+          "title": "Branches",
+          "audience": "staff",
+          "purpose": "See every branch I may look at and what is waiting there.",
+          "mustShow": [
+            "Members, matchmakers and open moves per branch",
+            "Open now and status"
+          ],
+          "primary": "Open branch",
+          "visible": [
+            "Add branch",
+            "Moves",
+            "Branch row (pattern)"
+          ],
+          "overflow": []
+        },
+        {
+          "route": "/branches/new",
+          "file": "branches/new.tsx",
+          "title": "Add a branch",
+          "audience": "staff",
+          "purpose": "Set up a branch as a draft.",
+          "mustShow": [
+            "What members see",
+            "Kind of branch and time zone"
+          ],
+          "primary": "Add branch",
+          "visible": [
+            "Back to branches",
+            "Bureau (dropdown)",
+            "Kind of branch (dropdown)",
+            "Add branch"
+          ],
+          "overflow": []
+        },
+        {
+          "route": "/branches/moves",
+          "file": "branches/moves.tsx",
+          "title": "Moves between branches",
+          "audience": "staff",
+          "purpose": "Answer requests to move a member.",
+          "mustShow": [
+            "Member, both branches, who asked and why",
+            "Until when it is open"
+          ],
+          "primary": "Accept member",
+          "visible": [
+            "Back to branches",
+            "Tabs",
+            "Accept member (pattern)",
+            "Decline (pattern)",
+            "Take back the request (pattern)"
+          ],
+          "overflow": []
+        },
+        {
+          "route": "/branches/[branchId]",
+          "file": "branches/[branchId].tsx",
+          "title": "Branch",
+          "audience": "staff",
+          "purpose": "Keep the details, hours and people of one branch right.",
+          "mustShow": [
+            "Status and open now",
+            "Members, matchmakers, staff and moves",
+            "History with who and why"
+          ],
+          "primary": "Save details",
+          "visible": [
+            "Back to branches",
+            "Tabs",
+            "Save details",
+            "Save hours",
+            "Add hours",
+            "Add matchmaker",
+            "Open, pause or close"
+          ],
+          "overflow": [
+            "Matchmaker: change details, pause, archive"
+          ]
         },
         {
           "route": "/leads",
