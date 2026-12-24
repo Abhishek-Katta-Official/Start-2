@@ -102,6 +102,8 @@ Compares the full Brick 02 Member Management specification ([docs/specs/02-membe
 | P2-6 | **The MCP server has no authentication, and its tools run as the system actor with platform-wide scope.** Keep it on localhost (CLAUDE.md note). | 10 | — | `Mcp/Tools/MemberTools.cs` |
 | P2-7 | **`GET /configuration/fields?tenantId=` lets any signed-in user read any tenant's field configuration.** The data is low-sensitivity, but no scope is checked. | 7.8 | MEM-24 | `Endpoints/MemberAdministrationEndpoints.MapFieldEndpoints` |
 
+Closed in cycle 5: staff can't move a placed member directly (`member.move_needs_request`); a bureau transfer to the same bureau is refused; a second bureau no longer changes the member's branch; choosing self-service closes the branch history.
+
 Closed since the previous review: tenant and branch scope on Profile and Preferences staff endpoints (ID-15) is now enforced by `Profile/Helpers/StaffScopeGuard.cs` and `Preferences/Helpers/PreferenceStaffScope.cs`.
 
 ## 3. Test scenario coverage (spec section 13)

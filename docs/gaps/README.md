@@ -14,7 +14,7 @@ What the requirement specifications ask for and what the code does not do yet. E
 | [shortlist-brick.md](shortlist-brick.md) | Brick 08 Shortlist | [08-shortlist.md](../specs/08-shortlist.md), stories SH-01 to SH-40 |
 | [chat-brick.md](chat-brick.md) | Brick 09 Chat | [09-chat.md](../specs/09-chat.md), stories CHAT-01 to CHAT-15 |
 | [tenant-brick.md](tenant-brick.md) | Brick 10 Tenant | [10-tenant.md](../specs/10-tenant.md), stories TEN-01 to TEN-15 |
-| [branch-brick.md](branch-brick.md) | Brick 11 Branch | [11-branch.md](../specs/11-branch.md), stories BR-01 to BR-12 |
+| [branch-brick.md](branch-brick.md) | Brick 11 Branch | [11-branch.md](../specs/11-branch.md), stories BR-01 to BR-13 |
 | [matchmaker-brick.md](matchmaker-brick.md) | Brick 12 Matchmaker | [12-matchmaker.md](../specs/12-matchmaker.md), stories MM-01 to MM-14 |
 | [crm-brick.md](crm-brick.md) | Brick 13 Crm | [13-crm.md](../specs/13-crm.md), stories CRM-01 to CRM-14 |
 | [subscription-brick.md](subscription-brick.md) | Brick 14 Subscription | [14-subscription.md](../specs/14-subscription.md), stories SUB-01 to SUB-17 |

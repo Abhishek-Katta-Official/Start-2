@@ -1,12 +1,12 @@
 {
-  "updatedOn": "2026-12-24T14:08:21.000Z",
+  "updatedOn": "2026-12-24T15:31:00.000Z",
   "cycle": {
-    "number": 4,
-    "title": "A matchmaker who works with your permission",
-    "goal": "A member knows who looks after them, decides what that person may do in their name, answers proposed matches and reads what was done.",
-    "baseBranch": "claude/project-thread-sgqw0h",
-    "baseCommit": "4622d0b",
-    "plan": "docs/process/cycles/cycle-4.md"
+    "number": 5,
+    "title": "Branches that are run properly",
+    "goal": "A bureau opens, pauses and closes its branches, members see when a branch is open, and nobody is moved to another branch without being asked.",
+    "baseBranch": "claude/project-thread-oo8b8f",
+    "baseCommit": "e6811c5",
+    "plan": "docs/process/cycles/cycle-5.md"
   },
   "steps": [
     {
@@ -14,56 +14,56 @@
       "name": "Competitors",
       "agent": "main session",
       "status": "done",
-      "summary": "Assisted matchmaking compared across competitors, sources S57-S64"
+      "summary": "How bureaus and directories run and show branches, sources S65-S69"
     },
     {
       "number": 2,
       "name": "Market gaps",
       "agent": "main session",
       "status": "done",
-      "summary": "CY4-1..CY4-7 in scope, gaps.md section 10"
+      "summary": "CY5-1..CY5-6 in scope, gaps.md section 11"
     },
     {
       "number": 3,
       "name": "Requirements",
       "agent": "main session",
       "status": "done",
-      "summary": "15 stories, 53 points"
+      "summary": "11 stories, 45 points, all from open gap rows"
     },
     {
       "number": 4,
       "name": "Integrations",
       "agent": "main session",
       "status": "done",
-      "summary": "No new vendor; new cross-brick contracts in SharedKernel/Matchmaking"
+      "summary": "No new vendor; new cross-brick contracts in SharedKernel/Branches"
     },
     {
       "number": 5,
       "name": "Build",
       "agent": "main session",
       "status": "done",
-      "summary": "Matchmaker brick, permission checks in Interest and Shortlist, portal screens"
+      "summary": "Branch brick, matchmaker records, moves through Member, portal screens"
     },
     {
       "number": 6,
       "name": "Test",
       "agent": "main session",
       "status": "done",
-      "summary": "114 browser tests over 13 specs; docs/qa/findings-2026-12-24-cycle-4.md"
+      "summary": "126 browser tests over 14 specs; docs/qa/findings-2026-12-24-cycle-5.md"
     },
     {
       "number": 7,
       "name": "Fix and repeat",
       "agent": "main session",
       "status": "done",
-      "summary": "All high and medium findings fixed; one crash case and two low ones in the gap file"
+      "summary": "All findings of the independent review and the browser tests fixed"
     },
     {
       "number": 8,
       "name": "Demo",
       "agent": "main session",
       "status": "done",
-      "summary": "13 chapters, two windows, none skipped"
+      "summary": "Demo of the whole branch flow, none skipped"
     }
   ],
   "agents": [
@@ -72,170 +72,130 @@
       "role": "All steps",
       "step": 8,
       "status": "done",
-      "branch": "claude/project-thread-oo8b8f",
+      "branch": "claude/project-thread-ae1isc",
       "stories": [
-        "CHAT-18",
-        "INT-46",
-        "MEM-35",
+        "BR-01",
+        "BR-02",
+        "BR-03",
+        "BR-05",
+        "BR-07",
+        "BR-08",
+        "BR-09",
+        "BR-11",
+        "BR-13",
         "MM-01",
-        "MM-02",
-        "MM-03",
-        "MM-04",
-        "MM-07",
-        "MM-08",
-        "MM-11",
-        "MM-12",
-        "MM-13",
-        "MM-14",
-        "MM-15",
-        "SH-41"
+        "MM-16"
       ],
-      "startedOn": "2026-12-24T12:56:00.000Z",
-      "finishedOn": "2026-12-24T14:08:21.000Z"
+      "startedOn": "2026-12-24T14:20:00.000Z",
+      "finishedOn": "2026-12-24T15:31:00.000Z"
     }
   ],
   "stories": [
     {
-      "id": "MM-01",
-      "item": "CY4-6",
-      "brick": "Matchmaker",
-      "title": "Matchmaker records without leaks",
-      "points": 3,
-      "status": "built",
+      "id": "BR-01",
+      "item": "CY5-1",
+      "brick": "Branch",
+      "title": "A branch record the bureau can rely on",
+      "points": 5,
+      "status": "verified",
       "isDefect": false
     },
     {
-      "id": "MM-02",
-      "item": "CY4-2",
+      "id": "BR-02",
+      "item": "CY5-1",
+      "brick": "Branch",
+      "title": "Open, pause and close a branch",
+      "points": 5,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "BR-03",
+      "item": "CY5-2",
+      "brick": "Branch",
+      "title": "See who works at a branch",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "MM-01",
+      "item": "CY5-2",
       "brick": "Matchmaker",
-      "title": "One matchmaker at a time, with history and reason",
+      "title": "Matchmaker records without leaks (rest)",
+      "points": 2,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "BR-05",
+      "item": "CY5-3",
+      "brick": "Branch",
+      "title": "A move the new branch accepts and the member can refuse",
       "points": 8,
       "status": "verified",
       "isDefect": false
     },
     {
-      "id": "MM-03",
-      "item": "CY4-1",
-      "brick": "Matchmaker",
-      "title": "Permission action by action",
-      "points": 7,
+      "id": "BR-09",
+      "item": "CY5-3",
+      "brick": "Branch",
+      "title": "Screens for moves",
+      "points": 3,
       "status": "verified",
       "isDefect": false
     },
     {
-      "id": "MM-04",
-      "item": "CY4-6",
-      "brick": "Matchmaker",
-      "title": "A desk for the matchmaker",
+      "id": "BR-07",
+      "item": "CY5-4",
+      "brick": "Branch",
+      "title": "Opening hours in the branch's own time",
       "points": 5,
       "status": "verified",
       "isDefect": false
     },
     {
-      "id": "MM-07",
-      "item": "CY4-3",
-      "brick": "Matchmaker",
-      "title": "Propose a match with a reason",
+      "id": "BR-13",
+      "item": "CY5-4",
+      "brick": "Branch",
+      "title": "Find a branch that is open",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "BR-08",
+      "item": "CY5-5",
+      "brick": "Branch",
+      "title": "Branch screens for staff",
       "points": 5,
       "status": "verified",
       "isDefect": false
     },
     {
-      "id": "MM-08",
-      "item": "CY4-3",
-      "brick": "Matchmaker",
-      "title": "Answer a proposed match",
+      "id": "BR-11",
+      "item": "CY5-6",
+      "brick": "Branch",
+      "title": "Permissions, scope and history for branches",
       "points": 3,
       "status": "verified",
       "isDefect": false
     },
     {
-      "id": "MM-11",
-      "item": "CY4-5",
+      "id": "MM-16",
+      "item": "CY5-6",
       "brick": "Matchmaker",
-      "title": "A limit on members per matchmaker",
+      "title": "Finish an interrupted choice of matchmaker",
       "points": 3,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "MM-12",
-      "item": "CY4-1",
-      "brick": "Matchmaker",
-      "title": "My matchmaker page",
-      "points": 3,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "MM-13",
-      "item": "CY4-6",
-      "brick": "Matchmaker",
-      "title": "Workload for supervisors",
-      "points": 3,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "MM-14",
-      "item": "CY4-6",
-      "brick": "Matchmaker",
-      "title": "Prove that nobody gets around the permission",
-      "points": 3,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "MM-15",
-      "item": "CY4-4",
-      "brick": "Matchmaker",
-      "title": "What was done for you",
-      "points": 3,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "SH-41",
-      "item": "CY4-6",
-      "brick": "Shortlist",
-      "title": "Shortlist only with the member's permission",
-      "points": 2,
-      "status": "verified",
-      "isDefect": true
-    },
-    {
-      "id": "INT-46",
-      "item": "CY4-6",
-      "brick": "Interest",
-      "title": "Interests in a member's name only with permission",
-      "points": 2,
-      "status": "verified",
-      "isDefect": true
-    },
-    {
-      "id": "MEM-35",
-      "item": "CY4-6",
-      "brick": "Member",
-      "title": "Staff cannot give access in the member's name",
-      "points": 2,
-      "status": "verified",
-      "isDefect": true
-    },
-    {
-      "id": "CHAT-18",
-      "item": "CY4-7",
-      "brick": "Chat",
-      "title": "Reading a chat clears its notification",
-      "points": 1,
       "status": "verified",
       "isDefect": true
     }
   ],
   "remaining": [
-    "Owner: merge the pull requests of cycles 2 to 4",
-    "MM-01: create, edit and suspend matchmakers",
+    "Owner: merge the pull requests of cycles 2 to 5, oldest first",
+    "Owner: answer R-53 to R-55",
     "Jira and Confluence sync (needs appsettings.Secrets.json)",
-    "Owner decisions R-47 to R-52"
+    "Next: move all members of a closing branch at once, settings a branch inherits, tasks with a due time"
   ],
   "ownerRequestsFile": "docs/requests/OWNER-REQUESTS.md"
 }

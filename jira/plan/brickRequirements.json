@@ -439,24 +439,91 @@
     "sources": ["1278137", "1278162"]
   },
   {
-    "folder": "11.Branch", "title": "Branch", "group": "Bureau Network", "schema": "tenant", "sdlcEpic": "EPIC-10: Multi-Tenant & Branch Management",
-    "mvp": "Branches with staff and members; branch finder.",
+    "folder": "11.Branch",
+    "title": "Branch",
+    "group": "Bureau Network",
+    "schema": "tenant",
+    "sdlcEpic": "EPIC-10: Multi-Tenant & Branch Management",
+    "mvp": "Branches with a code, kind, contact, opening hours and history; open, pause and close; moves of members that the new branch accepts and the member can refuse; a branch finder.",
     "purpose": "Physical branches of a tenant (e.g. Hyderabad, Karimnagar, Warangal, Bengaluru) with their own manager, matchmakers, support and finance staff, local configuration, plans, branding, leads and members.",
-    "actors": [["Member", "Chooses a branch in the assisted path"], ["Tenant Admin", "Creates branches"], ["Branch Manager", "Runs the branch"]],
-    "portals": { "public": "Find and choose a branch", "dataEntry": "Branch management, staff", "metadata": "Branch approval and local configuration" },
+    "actors": [
+      ["Member", "Finds a branch, sees when it is open, and can refuse a move"],
+      ["Matchmaker", "Asks for a member's move"],
+      ["Branch Admin", "Keeps details, hours and matchmaker records, and answers moves"],
+      ["Tenant Admin", "Adds, opens, pauses and closes branches"]
+    ],
+    "portals": {
+      "public": "Branch finder with hours; stay at my branch",
+      "dataEntry": "Branches, details, opening hours, people, history, moves",
+      "metadata": "Roles at a branch (Users)"
+    },
     "stories": [
-      { "text": "As a member, I want to find a branch near me so that I can get assisted matchmaking.", "priority": "P1" },
-      { "text": "As a tenant admin, I want to add a branch with address, hours and staff.", "priority": "P0" }
+      { "text": "As a bureau, I want each branch to have a code, kind, contact, time zone and history, so that everyone works with the same facts.", "priority": "P0" },
+      { "text": "As a bureau administrator, I want to open, pause and close branches, so that members only choose places that serve them.", "priority": "P0" },
+      { "text": "As a branch administrator, I want to see everyone with access to my branch, so that I notice when someone should not have it.", "priority": "P1" },
+      { "text": "As a member, I want to be asked before my bureau moves me to another branch, so that I do not lose my matchmaker without knowing.", "priority": "P0" },
+      { "text": "As a member, I want to know when a branch is open, so that I do not travel for nothing.", "priority": "P1" },
+      { "text": "As a branch administrator, I want one place for details, hours, people and history, so that I can keep my branch right myself.", "priority": "P1" },
+      { "text": "As a branch administrator, I want to see the moves that wait for me, so that no family waits for weeks.", "priority": "P1" },
+      { "text": "As a member, I want to find a branch by city with its hours and phone, so that I can visit or call at the right time.", "priority": "P1" },
+      { "text": "As a bureau, I want only the right people to change a branch, so that one branch cannot touch another.", "priority": "P0" }
     ],
     "acceptance": [
-      { "story": "Branch finder", "scenarios": [["a member allows location access", "they open the branch finder", "active branches are listed by distance"]] }
+      {
+        "story": "Open, pause and close a branch",
+        "scenarios": [
+          ["a draft branch", "an administrator opens it", "members see it"],
+          ["a branch is paused", "a member looks for a branch", "it is not listed, and its own members stay"],
+          ["a branch still has members, matchmakers, staff or open moves", "someone closes it", "it is refused with what is left"]
+        ]
+      },
+      {
+        "story": "A move the new branch accepts and the member can refuse",
+        "scenarios": [
+          ["a member is at a branch", "staff ask for a move", "the member is told and stays until someone at the new branch accepts"],
+          ["a move is open", "the member chooses to stay", "the move ends and nothing changes"],
+          ["the new branch accepts", "the save is interrupted", "the move is finished later, once"],
+          ["the member changes branch, closes or deletes the membership", "a move is open", "the move ends"]
+        ]
+      },
+      {
+        "story": "Opening hours in the branch's own time",
+        "scenarios": [
+          ["a branch is open until 18:30 in its time zone", "a member looks at 18:00 there", "it says open until 18:30"],
+          ["a closed date is set", "that day comes", "the branch is closed and shows when it opens again"],
+          ["hours pass midnight", "a member looks after midnight", "the branch is still open"]
+        ]
+      }
     ],
-    "functional": ["Create and edit branches: address, geo-location, contact, hours.", "Assign manager, matchmakers, support and finance staff.", "Local plans, configuration and branding.", "Deactivate a branch and move its members and leads."],
-    "rules": ["A branch belongs to one tenant.", "UNIQUE(TenantId, BranchCode)."],
+    "functional": [
+      "Add a branch as a draft, then open, pause, reopen or close it.",
+      "Weekly opening hours, overnight hours and closed dates in the branch's time zone.",
+      "Ask to move a member; the new branch accepts or declines; the member can stay.",
+      "Show staff with access and matchmaker records of a branch.",
+      "Keep a history of every change with who and why.",
+      "Later: bulk moves, distance, local settings, performance."
+    ],
+    "rules": [
+      "A branch belongs to one active bureau; its code is unique there and never changes.",
+      "One active head office per bureau.",
+      "Closing needs no members, matchmakers, staff with access or open moves.",
+      "The person who asked for a move cannot accept it.",
+      "One open move per member; it ends after 30 days without an answer.",
+      "A member's own choice of branch needs no approval."
+    ],
     "aggregate": "Branch",
-    "entities": [["Branch", "tenant.branches"], ["BranchStaff", "tenant.branch_staff"]],
-    "events": { "publishes": ["BranchDeactivated"], "consumes": ["TenantSuspended"] },
-    "nonFunctional": ["Branch finder works with a typed city when location is denied."],
+    "entities": [
+      ["BureauBranch", "tenant.BureauBranches"],
+      ["BranchOpeningPeriod", "tenant.BranchOpeningPeriods"],
+      ["BranchClosedDate", "tenant.BranchClosedDates"],
+      ["BranchTransfer", "tenant.BranchTransfers"],
+      ["BranchHistoryEntry", "tenant.BranchHistoryEntries"]
+    ],
+    "events": {
+      "publishes": ["BranchCreated", "BranchActivated", "BranchSuspended", "BranchClosed", "BranchTransferRequested", "BranchTransferCompleted", "BranchTransferEnded"],
+      "consumes": ["MemberBranchTransferred", "MemberTenantTransferred", "MemberClosed", "MemberMerged", "MemberDeletionRequested"]
+    },
+    "nonFunctional": ["An accepted move is finished exactly once, also after an interruption.", "The finder works without location access."],
     "questions": ["Will pricing differ by city or branch?", "Online booking of branch visits?"],
     "sources": ["1278137", "1278162"]
   },

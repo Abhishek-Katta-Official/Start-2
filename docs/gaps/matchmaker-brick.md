@@ -2,7 +2,7 @@
 
 This file compares "12. Matchmaker" ([docs/specs/12-matchmaker.md](../specs/12-matchmaker.md), baseline [00-platform-baseline.md](../specs/00-platform-baseline.md)) with the code in `src/Bricks/12.Matchmaker`.
 
-After cycle 4 the server side of MM-02, MM-03, MM-07, MM-08, MM-11 and MM-15 is built. MM-01 is partly built. The screens (MM-04, MM-12, MM-13) and the browser tests (MM-14, `demo/tests/13-matchmaker.spec.ts`) are done. MM-10 is not built.
+After cycle 5, matchmaker records can be added, changed, paused and archived (MM-01), and an hourly job finishes or corrects a choice that was interrupted (MM-16). Before that, in cycle 4, the server side of MM-02, MM-03, MM-07, MM-08, MM-11 and MM-15 was built. The screens (MM-04, MM-12, MM-13) and the browser tests (MM-14, `demo/tests/13-matchmaker.spec.ts`) are done. MM-10 is not built.
 
 Last reviewed: 2026-12-24.
 
@@ -23,6 +23,7 @@ The binding list is D1 to D10 in [cycle-4.md](../process/cycles/cycle-4.md). Dif
 | 9 | Hidden candidates | When a candidate becomes unavailable, the matchmaker's reason text is hidden too, because it may describe the person. |
 | 10 | Deletion request | Ends the assignment and erases proposals (also those where the person was the candidate), notes and activity targets. |
 | 11 | Stopped memberships | They cannot get a matchmaker, the matchmaker cannot act, and no message is sent. |
+| 12 | Paused matchmakers | They keep their members and may still act for them, but get no new ones. |
 
 ## Acceptance criteria
 
@@ -52,12 +53,11 @@ The binding list is D1 to D10 in [cycle-4.md](../process/cycles/cycle-4.md). Dif
 
 | Priority | Gap | Story |
 |----------|-----|-------|
-| P1 | A crash between the Member save and the Matchmaker save can leave a member showing a matchmaker without an assignment. Refusals and errors are undone; a crash is not. Choosing again repairs it | MM-02, Member brick |
-| P1 | Creating, editing and suspending matchmakers; work contacts and specialisations. Records only come from the seed | MM-01 |
+| P2 | Work contacts, employee codes and specialisations on a matchmaker record | MM-01 |
 | P2 | An event that fails once and is retried late can put an older matchmaker on the member record | MM-02 |
 | P2 | Supervisors are not notified of a change request; they see it on the workload and desk | MM-13 |
 | P2 | Delegation for profile and preference edits, and for Curate | MM-03, MM-06 |
-| P2 | Tasks with SLA. Needs business hours from Branch | MM-10 |
+| P2 | Tasks with SLA. Branch has opening hours since cycle 5, so this can be built | MM-10 |
 | P2 | Introductions between two members | MM-09 |
 | P2 | Performance figures for Reporting, and service tiers from Subscription | MM-11 |
 | P2 | Proposals and activity show the latest 50 without paging | MM-08, MM-15 |

@@ -340,3 +340,37 @@ All accessed on 2026-12-24.
 - "n/f" means not found in the public pages read, not proof that it is missing inside the apps or the contract.
 - S60 and S61 are single, old, unverified complaints. S58 and S63 are individual reviews; S58 and S63 were read from stored copies.
 - No page was read for Three Day Rule, Shaadi Select or offline bureaus, and no official Jeevansathi assisted page was found.
+
+## Cycle 5: branches, opening hours and moving between branches
+
+Researched 2026-12-24. "n/f" means not found in the pages read.
+
+| Who | Branches | Opening hours | Moving to another branch | Source |
+|-----|----------|---------------|--------------------------|--------|
+| BharatMatrimony | A third-party list names 143 regional offices with phone numbers. In 2006 it had 33 franchise centres | n/f | In 2006 members could use an ID card at every centre | [S65][S66] |
+| Shaadi.com | About 100 Shaadi Point centres in 2006. The help page read gives one centre address | n/f | n/f | [S66][S67] |
+| PerfectGym (gym software) | Clubs of one operator | not studied | Staff do it. Debts are settled first, and a date can be set. No approval by the new club is described | [S68] |
+| Anytime Fitness (clubwise training notes) | Franchise clubs | not studied | The area manager accepts incoming moves every week, debts block a move, and the new club calls the member | [S69] |
+
+What this shows:
+
+- Matrimony sites publish addresses and phones, but the pages read say nothing about opening hours or closed days.
+- No matrimony page read explains what happens when a family moves city, or asks the member first.
+- Franchise gyms solve the same problem with an accepting club and a call to the member. We take both, and add the member's right to stay.
+
+### Cycle 5 sources
+
+All accessed on 2026-12-24.
+
+| ID | Source | URL |
+|----|--------|-----|
+| S65 | India Customer Care: BharatMatrimony office list (third party) | https://www.indiacustomercare.com/bharat-metrimony-customer-care-no-1800-3000-6622 |
+| S66 | Business Standard, 2006: matrimony centres | https://www.business-standard.com/article/management/matchmaker-matchmaker-106100301023_1.html |
+| S67 | Shaadi.com customer relations FAQ | https://origin-www.shaadi.com/customer-relations/faq/tollfree |
+| S68 | PerfectGym help: transfer a member to another club | https://help.perfectgym.com/hc/en-001/articles/39318062985873-How-to-transfer-member-to-another-club |
+| S69 | Anytime Fitness training notes: transfers between clubs | https://sites.google.com/ross247.com/anytimefitnesstraining/systems/clubwise/transfers-between-clubs |
+
+### Limits of the cycle 5 research
+
+- S65 is a third-party list and S66 is twenty years old; neither proves what exists today.
+- No offline bureau was interviewed, and "n/f" is not proof that a company has no such rule.
