@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-24T04:55:29.871Z",
+  "updatedOn": "2026-12-24T05:00:10.904Z",
   "cycle": {
     "number": 2,
     "title": "Faster communication",
@@ -40,13 +40,14 @@
       "number": 5,
       "name": "Build",
       "agent": "notification-brick, chat-brick, platform-engineer, code-quality-reviewer",
-      "status": "running"
+      "status": "done",
+      "summary": "Waves 1-3 merged and reviewed; 7 review fixes, open items in docs/gaps/notification-brick.md"
     },
     {
       "number": 6,
       "name": "Test",
       "agent": "e2e-tester",
-      "status": "pending"
+      "status": "running"
     },
     {
       "number": 7,
