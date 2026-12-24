@@ -7,4 +7,8 @@ public static class NotificationErrorCodes
     public const string InvalidChannel = "notification.invalid_channel";
 
     public const string InvalidCategory = "notification.invalid_category";
+
+    public const string InvalidTimeZone = "notification.invalid_time_zone";
+
+    public const string InvalidQuietHours = "notification.invalid_quiet_hours";
 }

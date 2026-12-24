@@ -13,6 +13,7 @@ public sealed class PreferenceChanger(INotificationPreferenceRepository reposito
         var current = await reader.ReadAsync(userId, cancellationToken);
         PreferenceRules.EnsureVersion(current.Setting.Version, request.ExpectedVersion);
         choices.Write(userId, current, request.Preferences ?? []);
+        if (request.QuietHours is not null) current.Setting.ChooseQuietHours(request.QuietHours.MapToQuietHours());
         Advance(current.Setting);
     }
 

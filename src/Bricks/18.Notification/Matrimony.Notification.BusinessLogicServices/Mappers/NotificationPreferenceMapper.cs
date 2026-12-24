@@ -10,11 +10,13 @@ public static class NotificationPreferenceMapper
 {
     private static readonly NotificationCategory[] DisplayOrder = [NotificationCategory.Security, NotificationCategory.Transactional, NotificationCategory.Service, NotificationCategory.Marketing];
 
-    public static NotificationPreferencesResponse MapToResponse(this RecipientPreferences preferences, IReadOnlyList<DeliveryChannel> offeredChannels) =>
+    public static NotificationPreferencesResponse MapToResponse(this RecipientPreferences preferences, IReadOnlyList<DeliveryChannel> offeredChannels, QuietHoursWindow defaultQuietHours) =>
         new(
             preferences.Setting.Version,
             offeredChannels.Select(channel => channel.ToString()).ToList(),
-            DisplayOrder.SelectMany(category => offeredChannels.Select(channel => preferences.MapToResponse(category, channel))).ToList());
+            DisplayOrder.SelectMany(category => offeredChannels.Select(channel => preferences.MapToResponse(category, channel))).ToList(),
+            preferences.Setting.ReadQuietHours().MapToResponse(),
+            defaultQuietHours.MapToResponse());
 
     public static IReadOnlyList<PreferenceChoice> MapToChoices(this IEnumerable<NotificationPreferenceChange> changes, IReadOnlyList<DeliveryChannel> offeredChannels) =>
         changes

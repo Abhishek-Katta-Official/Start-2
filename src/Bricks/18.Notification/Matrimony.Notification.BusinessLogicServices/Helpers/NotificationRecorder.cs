@@ -7,7 +7,7 @@ using Matrimony.SharedKernel.Notifications;
 
 namespace Matrimony.Notification.BusinessLogicServices.Helpers;
 
-public sealed class NotificationRecorder(NotificationBuilder builder, IUserNotificationRepository notifications, INotificationOutboxRepository outbox, TimeProvider timeProvider)
+public sealed class NotificationRecorder(IntakeContextReader contexts, NotificationBuilder builder, IUserNotificationRepository notifications, INotificationOutboxRepository outbox, TimeProvider timeProvider)
 {
     public async Task<NotificationInboxEntry> RecordAsync(Guid eventId, NotificationRequest request, CancellationToken cancellationToken)
     {
@@ -25,7 +25,7 @@ public sealed class NotificationRecorder(NotificationBuilder builder, IUserNotif
 
     private async Task<UserNotification> AddNotificationAsync(NotificationRequest request, DateTimeOffset now, CancellationToken cancellationToken)
     {
-        var notification = await builder.BuildAsync(request, now, cancellationToken);
+        var notification = await builder.BuildAsync(await contexts.ReadAsync(request, now, cancellationToken), cancellationToken);
         notifications.Add(notification);
         outbox.Add(NotificationOutboxMessage.Create(NotificationEventTypes.NotificationCreated, notification, notification.MapToCreatedPayload(), now));
         return notification;

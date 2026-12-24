@@ -14,7 +14,7 @@ public sealed class PreferenceServiceFixture
         var channels = new EnabledChannelReader(Microsoft.Extensions.Options.Options.Create(Intake.Options));
         var reader = Intake.CreatePreferenceReader();
         var changer = new PreferenceChanger(Intake.Preferences, reader, new PreferenceChoiceWriter(Intake.Preferences, channels), Intake.Outbox, new FixedTimeProvider(NotificationTestData.Now));
-        return new NotificationPreferenceService(reader, changer, new PreferenceCommitter(Intake.UnitOfWork, new NotificationWorkScheduler(Intake.Scheduler)), channels);
+        return new NotificationPreferenceService(reader, changer, new PreferenceCommitter(Intake.UnitOfWork, new NotificationWorkScheduler(Intake.Scheduler)), channels, Microsoft.Extensions.Options.Options.Create(Intake.Options));
     }
 
     public static UpdateNotificationPreferencesRequest Change(int expectedVersion, string category, string channel, bool isEnabled) =>

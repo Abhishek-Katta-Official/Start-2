@@ -88,9 +88,9 @@ public sealed class UserNotification : AuditableEntity
             ScheduledOn = now,
         };
 
-    public void AddDeliveries(IEnumerable<ComposedDelivery> deliveries, DateTimeOffset now)
+    public void AddDeliveries(IEnumerable<ComposedDelivery> deliveries, QuietHoursWindow quietHours, DateTimeOffset now)
     {
-        _deliveries.AddRange(deliveries.Select(delivery => NotificationDelivery.Create(Id, delivery, now)));
+        _deliveries.AddRange(deliveries.Select(delivery => NotificationDelivery.Create(Id, delivery, now, QuietHoursRules.FindSendTime(quietHours, Category, Priority, delivery.Channel, now))));
         IsInApp = _deliveries.Any(delivery => delivery.Channel == DeliveryChannel.InApp);
         RefreshStatus(now);
     }

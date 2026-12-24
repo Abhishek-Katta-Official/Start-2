@@ -46,12 +46,12 @@ public sealed class NotificationDelivery : AuditableEntity
 
     public DateTimeOffset? LeaseExpiresOn { get; private set; }
 
-    public static NotificationDelivery Create(Guid notificationId, ComposedDelivery composed, DateTimeOffset now) =>
+    public static NotificationDelivery Create(Guid notificationId, ComposedDelivery composed, DateTimeOffset now, DateTimeOffset? sendOn = null) =>
         composed.Channel == DeliveryChannel.InApp
             ? new() { NotificationId = notificationId, Channel = composed.Channel, Provider = InAppProvider, Status = NotificationDeliveryStatus.Delivered, DeliveredOn = now, TemplateVersion = composed.Content?.TemplateVersion }
             : composed.Content is null
                 ? new() { NotificationId = notificationId, Channel = composed.Channel, Status = NotificationDeliveryStatus.Failed, FailureCode = composed.FailureCode }
-                : new() { NotificationId = notificationId, Channel = composed.Channel, Status = NotificationDeliveryStatus.Queued, NextAttemptOn = now, TemplateVersion = composed.Content.TemplateVersion, RenderedSubject = composed.Content.Subject?.LimitTo(MaximumSubjectLength), RenderedBody = composed.Content.Body.LimitTo(MaximumBodyLength) };
+                : new() { NotificationId = notificationId, Channel = composed.Channel, Status = NotificationDeliveryStatus.Queued, NextAttemptOn = sendOn ?? now, TemplateVersion = composed.Content.TemplateVersion, RenderedSubject = composed.Content.Subject?.LimitTo(MaximumSubjectLength), RenderedBody = composed.Content.Body.LimitTo(MaximumBodyLength) };
 
     public bool TryLease(DateTimeOffset now, TimeSpan leaseDuration)
     {

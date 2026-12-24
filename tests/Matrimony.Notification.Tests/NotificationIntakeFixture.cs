@@ -22,6 +22,8 @@ public sealed class NotificationIntakeFixture
 
     public NotificationOptions Options { get; } = new();
 
+    public FixedTimeProvider Time { get; } = new(NotificationTestData.Now);
+
     public static NotificationIntakeFixture WithChannels(params string[] channels)
     {
         var fixture = new NotificationIntakeFixture();
@@ -33,10 +35,10 @@ public sealed class NotificationIntakeFixture
 
     public NotificationIntake CreateIntake()
     {
-        var time = new FixedTimeProvider(NotificationTestData.Now);
         var options = Microsoft.Extensions.Options.Options.Create(Options);
-        var composer = new NotificationContentComposer(Templates, new EnabledChannelReader(options), CreatePreferenceReader(), options);
-        var recorder = new NotificationRecorder(new NotificationBuilder(new FakeNumberSequence(), composer), Notifications, Outbox, time);
-        return new NotificationIntake(Inbox, recorder, new NotificationCommitter(Inbox, UnitOfWork, new NotificationWorkScheduler(Scheduler)), time);
+        var composer = new NotificationContentComposer(Templates, options);
+        var contexts = new IntakeContextReader(CreatePreferenceReader(), new EnabledChannelReader(options));
+        var recorder = new NotificationRecorder(contexts, new NotificationBuilder(new FakeNumberSequence(), composer), Notifications, Outbox, Time);
+        return new NotificationIntake(Inbox, recorder, new NotificationCommitter(Inbox, UnitOfWork, new NotificationWorkScheduler(Scheduler)), Time);
     }
 }

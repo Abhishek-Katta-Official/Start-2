@@ -18,10 +18,12 @@ const mapChannelChoice = (preference: NotificationPreference, form: Notification
 
 export const mapPreferencesForm = (source: NotificationPreferences): NotificationPreferencesForm => ({
   choices: mapChoices(source.preferences, (preference) => preference.isEnabled),
+  quietHours: source.quietHours,
 });
 
 export const mapDefaultPreferencesForm = (source: NotificationPreferences): NotificationPreferencesForm => ({
   choices: mapChoices(source.preferences, (preference) => preference.isOnByDefault),
+  quietHours: source.defaultQuietHours,
 });
 
 export const mapPreferenceCategories = (source: NotificationPreferences, form: NotificationPreferencesForm): NotificationCategoryChoices[] =>
@@ -38,4 +40,5 @@ export const mapPreferencesRequest = (source: NotificationPreferences, form: Not
     channel: preference.channel,
     isEnabled: form.choices[toPreferenceKey(preference)],
   })),
+  quietHours: form.quietHours,
 });

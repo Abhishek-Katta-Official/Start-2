@@ -28,5 +28,8 @@ public sealed class NotificationRecipientSetting : AuditableEntity
 
     public QuietHoursWindow ReadQuietHours() => new(QuietHoursEnabled, QuietHoursStart, QuietHoursEnd, TimeZoneId);
 
+    public void ChooseQuietHours(QuietHoursWindow quietHours) =>
+        (QuietHoursEnabled, QuietHoursStart, QuietHoursEnd, TimeZoneId) = quietHours.EnsureValid();
+
     public void AdvanceVersion() => Version++;
 }

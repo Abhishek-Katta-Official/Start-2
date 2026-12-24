@@ -231,7 +231,7 @@ Planned 2026-12-14 in [cycle-2.md](../process/cycles/cycle-2.md); stories in `ji
 | P1 templates | NTF-02 | Minimal: seeded en-IN published templates, allowlisted variables, safe rendering; admin API and editor later | Built (migration `AddNotificationTemplates`; not yet verified) |
 | P0 delivery worker; contradiction 5 (no retryable intent) for every producer except the secret senders | NTF-08 | Lease-based worker, full-jitter backoff, transient vs permanent, dead-letter state, 90-day retention | Built (migration `AddNotificationDeliveryRetry`; not yet verified) |
 | P1 preferences and consent | NTF-03 | Category x channel preferences, Security and Transactional locks, marketing consent through `IConsentReader` (no suppression lists) | Built (migration `AddNotificationPreferences`; not yet verified) |
-| P1 quiet hours | NTF-10 | Quiet hours in the member's IANA time zone, defer not drop | Planned |
+| P1 quiet hours | NTF-10 | Quiet hours in the member's IANA time zone, defer not drop | Built (columns in `AddNotificationPreferences`; not yet verified) |
 | P0 member endpoints, api-client, centre; contradiction 2 (in-app lost) | NTF-07 | Recipient-only routes, bell with live unread count, `/notifications` screen | Planned |
 | Alert spam (market CY2-7) | NTF-18 | Grouping by key and hourly external caps | Planned |
 | P1 migrate every producer | NTF-17 | Identity (password changed), Member, Profile (two subscribers), Search, Shortlist, Onboarding; Interest in INT-44 and Chat in CHAT-11 | Planned |
@@ -255,5 +255,7 @@ Decisions added in cycle 2:
 - NTF-03: the channel preference is checked again right before each send, together with the consent, so a deferred or retried delivery respects a later change (`preference_off`, `consent_missing`).
 - NTF-03: preferences are read from the database per intake and per send, without the 5-minute `ICacheStore` cache the story suggests: the per-pod memory cache could keep sending on a channel the member just turned off. `NotificationOutboxMessages.NotificationId` became nullable for user-level events such as `NotificationPreferencesChanged`.
 - NTF-03: an unknown category is refused with the extra code `notification.invalid_category` (400).
+- NTF-10: quiet hours are applied when a delivery is created and again right before each send, so a retry or a late worker run inside the window is deferred too. An omitted `quietHours` in the PUT leaves them unchanged. Saving the same start and end is refused even when quiet hours are switched off.
+- NTF-10: Windows time zone names are refused (only IANA ids). The portal lists common zones plus the saved and device zones, and shows `Asia/Calcutta` (the old name browsers report) as `Asia/Kolkata`.
 
 Still open after cycle 2 (later): suppression lists (opt-out, bounce, complaint), digests, provider webhooks and receipts (NTF-09), real provider adapters (NTF-04 to NTF-06), provider registry and admin monitoring (NTF-12), dead-letter replay (NTF-13), tenant templates (NTF-11), staff notifications in the Data Entry Portal, family copy, recipient contact resolution (`IRecipientContactReader`), device-token registration for push, `NOTIFICATION.*` permissions, `MemberDeletionRequested` clean-up, and security and load tests (NTF-14).

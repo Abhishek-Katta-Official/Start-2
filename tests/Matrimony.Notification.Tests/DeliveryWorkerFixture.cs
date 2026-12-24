@@ -15,7 +15,7 @@ public sealed class DeliveryWorkerFixture
 
     public FakeConsentReader Consents { get; } = new();
 
-    public FixedTimeProvider Time { get; } = new(NotificationTestData.Now);
+    public FixedTimeProvider Time => Intake.Time;
 
     public NotificationDelivery PushDelivery => Intake.Notifications.Notifications.Single().Deliveries.Single(delivery => delivery.Channel == DeliveryChannel.Push);
 
@@ -26,7 +26,7 @@ public sealed class DeliveryWorkerFixture
         return this;
     }
 
-    public DeliveryGate CreateGate() => new(Intake.CreatePreferenceReader(), new ConsentGate(Consents, NullLogger<ConsentGate>.Instance));
+    public DeliveryGate CreateGate() => new(Intake.CreatePreferenceReader(), new ConsentGate(Consents, NullLogger<ConsentGate>.Instance), Time);
 
     public NotificationDeliveryWorker CreateWorker()
     {

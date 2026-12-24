@@ -106,6 +106,7 @@ export type { NotificationChannel } from './types/NotificationChannel';
 export type { NotificationPreference } from './types/NotificationPreference';
 export type { NotificationPreferences } from './types/NotificationPreferences';
 export type { NotificationPreferencesRequest } from './types/NotificationPreferencesRequest';
+export type { QuietHours } from './types/QuietHours';
 export type { RealtimeEnvelope } from './realtime/types/RealtimeEnvelope';
 export type { RealtimeHandler } from './realtime/types/RealtimeHandler';
 export type { RealtimeStatus } from './realtime/types/RealtimeStatus';
