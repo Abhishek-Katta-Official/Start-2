@@ -30,8 +30,8 @@ async function openDropdown(page: Page) {
 
 async function openFeaturedProfile(page: Page) {
   const session = await signInByPhone(featuredPhone);
-  const profile = await callApi<{ profileId: string }>('profiles/me', { token: session.accessToken });
-  await page.goto(new URL(`/profile-view/${profile.profileId}`, demoSettings.portalUrls.public).toString());
+  const profile = await callApi<{ id: string }>('profiles/me', { token: session.accessToken });
+  await page.goto(new URL(`/profile-view/${profile.id}`, demoSettings.portalUrls.public).toString());
   await page.waitForLoadState('domcontentloaded');
   await page.evaluate(renderCaption, { portal: 'Latest changes', title: 'New member detail page', narration: 'Portrait hero with highlights, interest and shortlist buttons, the gallery, and section cards.', position: '7 of 10' });
   await page.waitForTimeout(2500);

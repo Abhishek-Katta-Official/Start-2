@@ -19,7 +19,7 @@ const describeStatus = (type: VerificationType, latest: VerificationCase | null)
   !latest ? ['Not checked', 'pending'] : latest.isCurrent ? [type.badgeLabel, 'verified'] : statuses[latest.status];
 
 const describeCase = (item: VerificationCase) =>
-  [`On your profile: ${item.claimValue}`, `Request ${item.caseNumber}`, item.decidedOn ? `Decided ${shortDate(item.decidedOn)}` : null, item.isCurrent && item.validUntil ? `Valid until ${shortDate(item.validUntil)}` : null].filter((line): line is string => line !== null);
+  [`${item.decidedOn ? 'Detail compared' : 'On your profile'}: ${item.claimValue}`, `Request ${item.caseNumber}`, item.decidedOn ? `Decided ${shortDate(item.decidedOn)}` : null, item.isCurrent && item.validUntil ? `Valid until ${shortDate(item.validUntil)}` : null].filter((line): line is string => line !== null);
 
 const describeCurrent = (cases: VerificationCase[], latest: VerificationCase | null) => {
   const current = cases.find((item) => item.isCurrent && item.id !== latest?.id);
