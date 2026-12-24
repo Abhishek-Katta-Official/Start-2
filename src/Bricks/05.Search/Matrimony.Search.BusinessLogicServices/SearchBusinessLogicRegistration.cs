@@ -4,6 +4,7 @@ using Matrimony.Search.BusinessLogicServices.Services;
 using Matrimony.SharedKernel.Members;
 using Matrimony.SharedKernel.Profiles;
 using Matrimony.SharedKernel.Safety;
+using Matrimony.SharedKernel.Verification;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -28,6 +29,7 @@ public static class SearchBusinessLogicRegistration
             .AddScoped<SavedSearchAlertRunner>()
             .AddScoped<IProfileEventSubscriber, SearchProfileEventSubscriber>()
             .AddScoped<IMemberEventSubscriber, SearchMemberEventSubscriber>()
+            .AddScoped<IVerificationEventSubscriber, SearchVerificationEventSubscriber>()
             .AddScoped<IPrivacySafetyEventSubscriber, SearchPrivacySafetySubscriber>();
     }
 

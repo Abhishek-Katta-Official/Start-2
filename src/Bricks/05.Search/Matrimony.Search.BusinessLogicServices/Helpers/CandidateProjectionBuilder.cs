@@ -7,10 +7,11 @@ using Matrimony.SharedKernel.Activity;
 using Matrimony.SharedKernel.Members;
 using Matrimony.SharedKernel.Safety;
 using Matrimony.SharedKernel.Search;
+using Matrimony.SharedKernel.Verification;
 
 namespace Matrimony.Search.BusinessLogicServices.Helpers;
 
-public sealed class CandidateProjectionBuilder(ISearchCandidateSource candidates, IMemberStatusReader statuses, IMemberPlacementReader placements, IMemberActivityReader activity, IActivityVisibilityReader visibility, ICandidateSearchDocumentRepository documents, ISearchUnitOfWork unitOfWork, SearchClock clock)
+public sealed class CandidateProjectionBuilder(ISearchCandidateSource candidates, IMemberStatusReader statuses, IMemberPlacementReader placements, IMemberActivityReader activity, IActivityVisibilityReader visibility, IVerificationStatusReader verification, ICandidateSearchDocumentRepository documents, ISearchUnitOfWork unitOfWork, SearchClock clock)
 {
     public Task RefreshAsync(Guid candidateUserId, CancellationToken cancellationToken) => RefreshManyAsync([candidateUserId], cancellationToken);
 
@@ -21,6 +22,7 @@ public sealed class CandidateProjectionBuilder(ISearchCandidateSource candidates
     {
         var live = await ApplyAllAsync(candidateUserIds, cancellationToken);
         await ApplyActivityAsync(live, cancellationToken);
+        await ApplyVerificationAsync(live, cancellationToken);
         if (candidateUserIds.Count > 0) await unitOfWork.SaveChangesAsync(cancellationToken);
         return live.Count;
     }
@@ -57,6 +59,12 @@ public sealed class CandidateProjectionBuilder(ISearchCandidateSource candidates
     {
         var userIds = live.Select(document => document.CandidateUserId).ToList();
         if (userIds.Count > 0) CandidateActivityApplier.ApplyAll(live, await activity.ListLastActiveAsync(userIds, cancellationToken), await visibility.ListAudiencesAsync(userIds, cancellationToken));
+    }
+
+    private async Task ApplyVerificationAsync(IReadOnlyList<CandidateSearchDocument> live, CancellationToken cancellationToken)
+    {
+        var current = await verification.ListCurrentAsync(live.Select(document => document.CandidateUserId).ToList(), cancellationToken);
+        foreach (var document in live) document.ApplyVerification(current.GetValueOrDefault(document.CandidateUserId)?.Select(attribute => attribute.TypeCode) ?? []);
     }
 
     private async Task<CandidateIndexEntry> BuildEntryAsync(SearchCandidateSnapshot snapshot, CancellationToken cancellationToken) =>

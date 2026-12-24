@@ -51,6 +51,8 @@ public sealed class CandidateSearchDocument : AuditableEntity
 
     public ActivityAudience? ActivityAudience { get; private set; }
 
+    public string? VerifiedTypeCodes { get; private set; }
+
     public static CandidateSearchDocument Create(Guid candidateUserId) => new() { CandidateUserId = candidateUserId };
 
     public void Apply(CandidateIndexEntry entry, DateTimeOffset now)
@@ -68,6 +70,8 @@ public sealed class CandidateSearchDocument : AuditableEntity
         (LastActiveOn, ActivityAudience) = (lastActiveOn, audience);
         return isChanged;
     }
+
+    public void ApplyVerification(IEnumerable<string> typeCodes) => VerifiedTypeCodes = VerifiedTypeList.Write(typeCodes);
 
     public void Withdraw(DateTimeOffset now) =>
         (ProfileStatus, IsDiscoverable, IndexedOn, ProjectionVersion) = (RemovedStatus, false, now, CurrentProjectionVersion);

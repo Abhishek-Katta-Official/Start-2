@@ -7,6 +7,7 @@ using Matrimony.SharedKernel;
 using Matrimony.SharedKernel.Authorization;
 using Matrimony.SharedKernel.Extensions;
 using Matrimony.SharedKernel.Matching;
+using Matrimony.SharedKernel.Verification;
 
 namespace Matrimony.Matching.BusinessLogicServices.Services;
 
@@ -17,6 +18,7 @@ public sealed class MatchRecommendationService(
     MatchPrivacyGuard privacy,
     MatchMemberStatusFilter memberStatus,
     StaffMemberGuard staffGuard,
+    IVerificationStatusReader verification,
     TimeProvider timeProvider) : IMatchRecommendationService
 {
     public async Task<IReadOnlyList<MatchRecommendationResponse>> ListTodayAsync(Guid memberUserId, CancellationToken cancellationToken)
@@ -44,6 +46,7 @@ public sealed class MatchRecommendationService(
     private async Task<IReadOnlyList<MatchRecommendationResponse>> ListCardsAsync(Guid memberUserId, CancellationToken cancellationToken)
     {
         var today = await memberStatus.KeepActiveAsync(await recommendations.ListActiveForMemberOnAsync(memberUserId, timeProvider.GetUtcNow().ToDateOnly(), cancellationToken), cancellationToken);
-        return (await privacy.KeepVisibleAsync(memberUserId, today, cancellationToken)).MapToResponses(await profiles.MapPublishedByUserAsync(cancellationToken));
+        var visible = await privacy.KeepVisibleAsync(memberUserId, today, cancellationToken);
+        return visible.MapToResponses(await profiles.MapPublishedByUserAsync(cancellationToken), await verification.ListCurrentAsync(visible.Select(recommendation => recommendation.CandidateUserId).ToList(), cancellationToken));
     }
 }

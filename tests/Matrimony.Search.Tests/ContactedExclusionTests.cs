@@ -56,7 +56,7 @@ public sealed class ContactedExclusionTests
     [Fact]
     public void MarksContactedProfilesOnlyWhenTheyAreShown()
     {
-        var shown = new CandidateExclusions([], [Contacted], false);
-        Assert.Equal((true, false, false), (ContactedExclusionRules.IsMarkedContacted(Contacted, shown), ContactedExclusionRules.IsMarkedContacted(Guid.NewGuid(), shown), ContactedExclusionRules.IsMarkedContacted(Contacted, shown with { IsContactedExcluded = true })));
+        var shown = new CandidateExclusions([], new Dictionary<Guid, string> { [Contacted] = "Sent" }, false);
+        Assert.Equal(("Sent", null, null), (ContactedExclusionRules.FindStanding(Contacted, shown), ContactedExclusionRules.FindStanding(Guid.NewGuid(), shown), ContactedExclusionRules.FindStanding(Contacted, shown with { IsContactedExcluded = true })));
     }
 }

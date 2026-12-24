@@ -10,6 +10,7 @@ public static class CandidatePredicates
     public static Expression<Func<CandidateSearchDocument, bool>> Build(SearchFieldDefinition field, SearchFilter filter, DateOnly today, bool isAudienceRestricted = false) =>
         field.Code == SearchFieldCodes.ActivityLastActive
             ? CandidateActivityPredicates.Build(filter, today, isAudienceRestricted)
+            : field.Code == SearchFieldCodes.VerifiedDetails ? CandidateVerificationPredicates.Build(field, filter)
             : Expression.Lambda<Func<CandidateSearchDocument, bool>>(BuildBody(field.Selector, filter, today), field.Selector.Parameters);
 
     private static Expression BuildBody(LambdaExpression selector, SearchFilter filter, DateOnly today) =>

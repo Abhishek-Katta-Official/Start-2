@@ -14,7 +14,7 @@ public sealed class CandidateProjectionActivityTests
     private static CandidateProjectionBuilder Builder(InMemoryCandidateDocuments documents, SearchCandidateSnapshot[] snapshots, FakeMemberActivityReader activity, FakeActivityVisibilityReader visibility, CountingSearchUnitOfWork unitOfWork)
     {
         var directory = new FakeMemberDirectory();
-        return new CandidateProjectionBuilder(new FakeSearchCandidateSource(snapshots), directory, directory, activity, visibility, documents, unitOfWork, new SearchClock(new FixedTimeProvider(SearchTestData.Now)));
+        return new CandidateProjectionBuilder(new FakeSearchCandidateSource(snapshots), directory, directory, activity, visibility, new FakeVerificationStatusReader(), documents, unitOfWork, new SearchClock(new FixedTimeProvider(SearchTestData.Now)));
     }
 
     [Fact]

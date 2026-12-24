@@ -10,7 +10,7 @@ public sealed class CandidateRefreshConflictTests
     private static CandidateProjectionBuilder Builder(CountingSearchUnitOfWork unitOfWork)
     {
         var directory = new FakeMemberDirectory();
-        return new CandidateProjectionBuilder(new FakeSearchCandidateSource(), directory, directory, new FakeMemberActivityReader(new Dictionary<Guid, DateTimeOffset>()), new FakeActivityVisibilityReader(new Dictionary<Guid, SharedKernel.Safety.ActivityAudience>()), new InMemoryCandidateDocuments(), unitOfWork, new SearchClock(new FixedTimeProvider(SearchTestData.Now)));
+        return new CandidateProjectionBuilder(new FakeSearchCandidateSource(), directory, directory, new FakeMemberActivityReader(new Dictionary<Guid, DateTimeOffset>()), new FakeActivityVisibilityReader(new Dictionary<Guid, SharedKernel.Safety.ActivityAudience>()), new FakeVerificationStatusReader(), new InMemoryCandidateDocuments(), unitOfWork, new SearchClock(new FixedTimeProvider(SearchTestData.Now)));
     }
 
     [Fact]
