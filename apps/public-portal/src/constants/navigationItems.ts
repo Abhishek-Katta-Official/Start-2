@@ -7,6 +7,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Interests', path: '/interests', audience: 'signedIn', group: 'Connect' },
   { label: 'Chat', path: '/chat', audience: 'signedIn', group: 'Connect' },
   { label: 'Shortlists', path: '/shortlists', audience: 'signedIn', group: 'Connect' },
+  { label: 'Matchmaker', path: '/matchmaker', audience: 'signedIn', group: 'Connect' },
   { label: 'Photo requests', path: '/photo-requests', audience: 'signedIn', group: 'Connect' },
   { label: 'Onboarding', path: '/onboarding', audience: 'signedIn', group: 'My profile', matches: ['/profile-wizard', '/path'] },
   { label: 'Profile', path: '/profile', audience: 'signedIn', group: 'My profile' },

@@ -16,7 +16,7 @@ public sealed class PhotoAccessRequestService(IPhotoAccessRequestRepository requ
 
     public async Task<PhotoAccessRequestResponse> RequestAsync(PhotoRequestActor actor, Guid profileId, CancellationToken cancellationToken)
     {
-        await authority.EnsureCanActAsync(actor, cancellationToken);
+        await authority.EnsureCanDecideAsync(actor, cancellationToken);
         var profile = await gate.RequireRequestableAsync(profileId, actor.MemberUserId, cancellationToken);
         return await responses.BuildAsync(await creator.FindOrCreateAsync(profile, actor, cancellationToken), PhotoRequestDirection.Outgoing, actor.MemberUserId, cancellationToken);
     }
@@ -46,7 +46,7 @@ public sealed class PhotoAccessRequestService(IPhotoAccessRequestRepository requ
 
     private async Task<PhotoAccessRequestResponse> DecideAsync(PhotoRequestActor actor, Guid requestId, PhotoRequestDirection direction, Action<PhotoAccessRequest> change, string eventType, CancellationToken cancellationToken)
     {
-        await authority.EnsureCanActAsync(actor, cancellationToken);
+        await authority.EnsureCanDecideAsync(actor, cancellationToken);
         var request = await finder.RequireAsync(actor.MemberUserId, requestId, direction, cancellationToken);
         change(request);
         await recorder.RecordAsync(request, await loader.RequireByIdAsync(request.ProfileId, cancellationToken), eventType, cancellationToken);

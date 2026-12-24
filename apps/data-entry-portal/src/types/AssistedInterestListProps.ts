@@ -5,4 +5,5 @@ export interface AssistedInterestListProps {
   subtitle: string;
   interests: Interest[];
   onAct: (interestId: string, action: InterestAction) => void;
+  blockedActions: readonly InterestAction[];
 }

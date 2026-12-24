@@ -7,6 +7,7 @@ using Matrimony.Interest.Domain.Values;
 using Matrimony.Interest.DTOs.Requests;
 using Matrimony.Interest.DTOs.Responses;
 using Matrimony.SharedKernel.Interests;
+using Matrimony.SharedKernel.Matchmaking;
 
 namespace Matrimony.Interest.BusinessLogicServices.Services;
 
@@ -37,7 +38,7 @@ public sealed class InterestConnectionService(
 
     public async Task<InterestConnectionResponse> CloseAsync(InterestActor actor, Guid connectionId, InterestReasonRequest request, CancellationToken cancellationToken)
     {
-        await access.EnsureAsync(actor, InterestPermissions.ConnectionClose, cancellationToken);
+        await access.EnsureDelegatedAsync(actor, InterestPermissions.ConnectionClose, DelegatedActions.AnswerInterests, cancellationToken);
         var connection = await loader.RequireConnectionForMemberAsync(connectionId, actor.MemberUserId, cancellationToken);
         var change = clock.Change(actor, request.Reason);
         connection.Close(change);

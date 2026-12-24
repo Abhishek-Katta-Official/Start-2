@@ -22,6 +22,7 @@ public static class ShortlistBusinessLogicRegistration
     private static IServiceCollection AddShortlistServices(this IServiceCollection services) =>
         services
             .AddScoped<IShortlistService, ShortlistService>()
+            .AddScoped<IAssistedShortlistService, AssistedShortlistService>()
             .AddScoped<IMemberShortlistService, MemberShortlistService>()
             .AddScoped<IShortlistItemService, ShortlistItemService>()
             .AddScoped<IShortlistSettingsService, ShortlistSettingsService>()

@@ -4,9 +4,11 @@ namespace Matrimony.Matchmaker.BusinessLogicServices.Interfaces;
 
 public interface IMatchmakerStaffService
 {
-    Task<MatchmakerStaffResponse?> FindAsync(Guid id, CancellationToken cancellationToken);
+    Task<MatchmakerListingResponse?> FindAsync(Guid id, CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<MatchmakerStaffResponse>> ListActiveAsync(Guid? branchId, CancellationToken cancellationToken);
+    Task<IReadOnlyList<MatchmakerListingResponse>> ListActiveAsync(Guid? branchId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<MatchmakerStaffResponse>> ListRecordsAsync(CancellationToken cancellationToken);
 
     Task<MatchmakerStaffResponse?> FindByUserAsync(Guid userId, CancellationToken cancellationToken);
 

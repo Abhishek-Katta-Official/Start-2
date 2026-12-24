@@ -1129,6 +1129,117 @@
             "06, 07"
           ]
         }
+      },
+      {
+        "id": "MEM-35",
+        "cycle": "CY4-6",
+        "agent": "member-brick",
+        "title": "Staff cannot give access in the member's name",
+        "area": "backend",
+        "priority": "P0",
+        "points": 2,
+        "status": "Done",
+        "story": "As a member, I want only myself to let someone speak for me.",
+        "acceptance": [
+          [
+            "bureau staff",
+            "they grant Communication or FullManagement access",
+            "it is refused with member.only_member_can_give"
+          ],
+          [
+            "staff replace an existing matchmaker",
+            "without MATCHMAKER.ASSIGNMENT.MANAGE",
+            "it is refused"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "member.staff_recipient",
+            "text": "Staff never receive access to a member from staff, and a staff account never writes in a member's name."
+          },
+          {
+            "code": "member.branch_scope",
+            "text": "Staff assign only to branches inside their scope."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "member.only_member_can_give",
+          "member.staff_recipient"
+        ],
+        "contracts": [
+          "IUserDirectory.IsStaffAsync"
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Staff cannot give access in the member's name",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "StaffAccessRulesTests",
+            "MemberMatchmakerTests"
+          ],
+          "e2e": [
+            "13-matchmaker.spec.ts"
+          ]
+        }
       }
     ]
   }

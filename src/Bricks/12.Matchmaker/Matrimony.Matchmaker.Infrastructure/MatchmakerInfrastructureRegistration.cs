@@ -11,6 +11,13 @@ public static class MatchmakerInfrastructureRegistration
 {
     public static IServiceCollection AddMatchmakerInfrastructure(this IServiceCollection services, IConfiguration configuration) =>
         services
-            .AddBrickDbContext<MatchmakerDbContext>(configuration, MatchmakerDbContext.SchemaName)
-            .AddScoped<IMatchmakerStaffRepository, MatchmakerStaffRepository>();
+            .AddBrickDbContext<MatchmakerDbContext>(configuration, MatchmakerDbContext.MigrationHistorySchemaName)
+            .AddScoped<IMatchmakerStaffRepository, MatchmakerStaffRepository>()
+            .AddScoped<IMatchmakerAssignmentRepository, MatchmakerAssignmentRepository>()
+            .AddScoped<IMatchmakerDelegationRepository, MatchmakerDelegationRepository>()
+            .AddScoped<IMatchmakerProposalRepository, MatchmakerProposalRepository>()
+            .AddScoped<IMatchmakerActivityRepository, MatchmakerActivityRepository>()
+            .AddScoped<IMatchmakerOutboxRepository, MatchmakerOutboxRepository>()
+            .AddScoped<IMatchmakerMemberEraser, MatchmakerMemberEraser>()
+            .AddScoped<IMatchmakerUnitOfWork, MatchmakerUnitOfWork>();
 }

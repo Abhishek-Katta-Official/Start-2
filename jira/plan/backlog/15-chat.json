@@ -554,6 +554,109 @@
             "With the hub route blocked, messages still arrive within 4 s."
           ]
         }
+      },
+      {
+        "id": "CHAT-18",
+        "cycle": "CY4-7",
+        "agent": "chat-brick",
+        "title": "Reading a chat clears its notification",
+        "area": "backend",
+        "priority": "P2",
+        "points": 1,
+        "status": "Done",
+        "story": "As a member, I want the bell to stop counting messages I have read.",
+        "acceptance": [
+          [
+            "an unread message notification",
+            "I open the conversation",
+            "the notification is read"
+          ],
+          [
+            "the notification store is down",
+            "I open the conversation",
+            "reading still works"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "chat.clear_on_read",
+            "text": "The notification clears when nothing is unread in that conversation."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [],
+        "contracts": [
+          "INotificationReadMarker"
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Reading a chat clears its notification",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "ChatNotificationClearerTests"
+          ],
+          "e2e": [
+            "09-notifications.spec.ts"
+          ]
+        }
       }
     ]
   }

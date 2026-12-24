@@ -1,9 +1,9 @@
-import { useSession } from '@matrimony/api-client';
-import { mapStaffNames } from '../mappers/memberDirectoryMapper';
+import { useQuery } from '@tanstack/react-query';
+import { bureauApi, useSession } from '@matrimony/api-client';
 import type { ActorContext } from '../types/ActorContext';
-import type { BureauDirectory } from '../types/BureauDirectory';
 
-export function useActorContext(bureau: BureauDirectory): ActorContext {
+export function useActorContext(): ActorContext {
   const session = useSession();
-  return { myUserId: session?.user.userId, staffNames: mapStaffNames(bureau) };
+  const records = useQuery({ queryKey: ['matchmakers', 'records'], queryFn: bureauApi.listMatchmakerRecords });
+  return { myUserId: session?.user.userId, staffNames: new Map((records.data ?? []).map((record) => [record.userId, record.displayName])) };
 }

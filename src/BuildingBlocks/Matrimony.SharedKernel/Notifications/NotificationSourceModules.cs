@@ -19,4 +19,5 @@ public static class NotificationSourceModules
     public const string Verification = "verification";
 
     public const string Onboarding = "onboarding";
+    public const string Matchmaker = "matchmaker";
 }

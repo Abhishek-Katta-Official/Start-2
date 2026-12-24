@@ -31,6 +31,6 @@ Visible clickable options in the content area, navigation excluded (laptop / tab
 
 ## Pages
 
-- [Public Portal](public.md): 32 pages, for guests, members and family managers
-- [Data Entry Portal](dataEntry.md): 18 pages, for brokers, matchmakers and bureau staff
+- [Public Portal](public.md): 33 pages, for guests, members and family managers
+- [Data Entry Portal](dataEntry.md): 21 pages, for brokers, matchmakers and bureau staff
 - [Metadata Portal (Control Center)](metadata.md): 21 pages, for platform admins

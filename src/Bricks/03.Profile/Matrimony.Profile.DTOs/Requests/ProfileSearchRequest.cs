@@ -16,4 +16,7 @@ public sealed record ProfileSearchRequest(
     IReadOnlyList<string>? RankEducations,
     IReadOnlyList<string>? RankMotherTongues,
     int Page = 1,
-    int PageSize = 20);
+    int PageSize = 20,
+    string? Text = null,
+    IReadOnlyList<Guid>? OwnerUserIds = null,
+    bool IsPublishedOnly = false);

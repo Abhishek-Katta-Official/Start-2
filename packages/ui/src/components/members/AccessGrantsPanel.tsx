@@ -21,7 +21,7 @@ export function AccessGrantsPanel({ details }: MemberPanelProps) {
       <DataTable title="Delegated access" columns={grantColumns} rows={mapGrantRows(access.grants.data ?? [], access.setSelected)} emptyMessage="No delegated access has been granted." />
       {access.selected?.isEffective && can(details, 'RevokeAccess') && <ActionRow actions={[{ label: 'Revoke this access now', onPress: () => access.selected && access.revoke(access.selected), variant: 'secondary' }]} />}
       {can(details, 'GrantAccess') && (
-        <FormCard title="Grant access" subtitle="Access ends on the expiry date or when revoked. You can only grant access you have yourself.">
+        <FormCard title="Grant access" subtitle="Access ends on the expiry date or when revoked. You can only grant access you have yourself, and only the member can let someone write in their name.">
           <FormSection title="Who and what">
             <TextField label="User ID" value={form.values.identityUserId} onChangeText={form.bind('identityUserId')} isRequired />
             <SelectField label="Scope" options={scopes} selected={[form.values.accessScope]} onChange={(selected) => form.bind('accessScope')(selected[0] ?? 'Profile')} isRequired />

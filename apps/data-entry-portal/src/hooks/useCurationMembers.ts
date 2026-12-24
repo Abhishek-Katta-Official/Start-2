@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { bureauApi, membersApi, nullWhenNotFound, profilesApi } from '@matrimony/api-client';
-import { listPublishedProfiles, mapCurationMembers } from '../mappers/curationMapper';
+import { bureauApi, matchmakerDeskApi, matchmakerKeys, nullWhenNotFound } from '@matrimony/api-client';
+import { mapCurationMember } from '../mappers/curationMapper';
+import { usePublishedProfiles } from './usePublishedProfiles';
 
 export function useCurationMembers() {
   const matchmaker = useQuery({ queryKey: ['matchmaker', 'me'], queryFn: () => bureauApi.readMyMatchmakerRecord().catch(nullWhenNotFound) });
-  const assigned = useQuery({ queryKey: ['assigned', matchmaker.data?.id], queryFn: () => membersApi.listAssigned(matchmaker.data!.id), enabled: !!matchmaker.data });
-  const profiles = useQuery({ queryKey: ['staff-search', 'all'], queryFn: () => profilesApi.searchAsStaff({ pageSize: 50 }) });
-  const published = listPublishedProfiles(profiles.data?.items);
-  return { matchmaker, error: assigned.error ?? profiles.error, members: mapCurationMembers(assigned.data, published), published };
+  const assigned = useQuery({ queryKey: matchmakerKeys.deskMembers('mine'), queryFn: () => matchmakerDeskApi.listMembers('mine'), enabled: !!matchmaker.data });
+  const { published, error } = usePublishedProfiles((assigned.data ?? []).map((member) => member.memberUserId));
+  return { matchmaker, error: assigned.error ?? error, members: published.map(mapCurationMember) };
 }

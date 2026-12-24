@@ -604,6 +604,34 @@
           ]
         },
         {
+          "route": "/matchmaker",
+          "file": "matchmaker.tsx",
+          "title": "My matchmaker",
+          "template": "WorkspaceForm",
+          "audience": "signedIn",
+          "purpose": "See who looks after you, give permission and answer proposed matches.",
+          "mustShow": [
+            "Who your matchmaker is and since when",
+            "What they may do for you and until when",
+            "Proposed matches with the reason",
+            "What was done for you"
+          ],
+          "primary": "Save",
+          "visible": [
+            "Permission switches (pattern)",
+            "For how long (dropdown)",
+            "Save",
+            "Interested (pattern)",
+            "Not for me (pattern)"
+          ],
+          "overflow": [
+            "Ask for another matchmaker",
+            "Withdraw permission",
+            "View profile",
+            "Why not (dropdown)"
+          ]
+        },
+        {
           "route": "/privacy",
           "file": "privacy.tsx",
           "title": "Privacy centre",
@@ -1186,6 +1214,69 @@
             "Withdraw",
             "Decline"
           ]
+        },
+        {
+          "route": "/desk",
+          "file": "desk/index.tsx",
+          "title": "My members",
+          "audience": "staff",
+          "purpose": "See what each assigned member allows and what is waiting.",
+          "mustShow": [
+            "Members with allowed actions and end date",
+            "Open proposals and change requests"
+          ],
+          "primary": "Open member",
+          "visible": [
+            "Tabs (supervisors)",
+            "Member row (pattern)",
+            "Workload"
+          ],
+          "overflow": []
+        },
+        {
+          "route": "/desk/[userId]",
+          "file": "desk/[userId].tsx",
+          "title": "Member service",
+          "audience": "staff",
+          "purpose": "Record permission, propose matches and read what was done.",
+          "mustShow": [
+            "Current permission",
+            "Proposed matches with answers",
+            "Activity and past matchmakers"
+          ],
+          "primary": "Record permission",
+          "visible": [
+            "Back to my members",
+            "Permission switches (pattern)",
+            "For how long (dropdown)",
+            "How they told you (dropdown)",
+            "Record permission",
+            "Candidate (dropdown)",
+            "Propose this match",
+            "Take back (pattern)"
+          ],
+          "overflow": [
+            "Withdraw permission",
+            "New matchmaker (dropdown)",
+            "Change matchmaker"
+          ]
+        },
+        {
+          "route": "/desk/workload",
+          "file": "desk/workload.tsx",
+          "title": "Workload",
+          "audience": "staff",
+          "purpose": "See each caseload and change the limit.",
+          "mustShow": [
+            "Members and limit per matchmaker",
+            "Change requests"
+          ],
+          "primary": "Save limit",
+          "visible": [
+            "Back to my members",
+            "Save limit (pattern)"
+          ],
+          "overflow": []
         },
         {
           "route": "/leads",

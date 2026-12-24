@@ -4,10 +4,11 @@ using Matrimony.Interest.Domain.Repositories;
 using Matrimony.Interest.Domain.Rules;
 using Matrimony.Interest.Domain.Values;
 using Matrimony.SharedKernel.Interests;
+using Matrimony.SharedKernel.Matchmaking;
 
 namespace Matrimony.Interest.BusinessLogicServices.Helpers;
 
-public sealed class InterestReciprocator(IInterestRequestRepository interests, InterestConnector connector, InterestEventWriter events)
+public sealed class InterestReciprocator(IInterestRequestRepository interests, InterestConnector connector, InterestEventWriter events, IMatchmakerDelegationReader delegations)
 {
     public const string Reason = "Both members sent interest to each other.";
 
@@ -15,6 +16,7 @@ public sealed class InterestReciprocator(IInterestRequestRepository interests, I
     {
         var reverse = await interests.FindOpenAsync(interest.ReceiverUserId, interest.SenderUserId, cancellationToken);
         if (reverse is null || !InterestLifecycle.Allows(reverse.Status, InterestTransition.Accept) || reverse.ExpiresOn <= change.Now) return;
+        if (change.Actor is { IsStaff: true } staff) await delegations.RequireAsync(staff.UserId, staff.MemberUserId, DelegatedActions.AnswerInterests, cancellationToken);
         await AcceptBothAsync(reverse, interest, change.Because(Reason), cancellationToken);
     }
 

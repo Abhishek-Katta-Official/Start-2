@@ -91,6 +91,22 @@ public sealed class MemberAccount : AuditableEntity, IChangeTracked
         MatchmakerId = matchmakerId;
     }
 
+    public bool FollowMatchmaker(Guid matchmakerId)
+    {
+        if (MatchmakerId == matchmakerId || IsTerminal) return false;
+        (MatchmakingPath, MatchmakerId) = (MatchmakingPath.Assisted, matchmakerId);
+        return true;
+    }
+
+    public void RestoreMatchmaker(Guid? matchmakerId) => MatchmakerId = matchmakerId;
+
+    public bool LeaveMatchmaker(Guid matchmakerId)
+    {
+        if (MatchmakerId != matchmakerId) return false;
+        MatchmakerId = null;
+        return true;
+    }
+
     public void ServeFromBranch(Guid? branchId) => BranchId = branchId;
 
     public MemberStatusHistory Apply(LifecycleAction action, StatusReason reason, ChangeContext context)

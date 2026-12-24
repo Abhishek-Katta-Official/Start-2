@@ -241,5 +241,11 @@ public static class PermissionCatalogue
         new("VERIFICATION.POLICY.MANAGE", "Manage check policy", "Change retention and validity of checks.", true),
         new("VERIFICATION.TYPE.PUBLISH", "Publish check types", "Make a check type available to members.", true),
         new("VERIFICATION.AUDIT.VIEW", "View check audit", "See who opened documents and decided checks."),
+        new("MATCHMAKER.WORKSPACE.VIEW", "Open the matchmaker desk", "See the members you look after, their permission and your proposals."),
+        new("MATCHMAKER.DELEGATION.RECORD", "Record a member's permission", "Record what a member allowed in person or by phone. The member is told."),
+        new("MATCHMAKER.PROPOSAL.CREATE", "Propose matches", "Show a match to a member you look after."),
+        new("MATCHMAKER.ASSIGNMENT.VIEW", "View assignments", "See who looks after which member in your scope, and the workload."),
+        new("MATCHMAKER.ASSIGNMENT.MANAGE", "Change assignments", "Give a member another matchmaker, with a reason.", true),
+        new("MATCHMAKER.CAPACITY.MANAGE", "Set caseload limits", "Change how many members a matchmaker can look after."),
     ];
 }

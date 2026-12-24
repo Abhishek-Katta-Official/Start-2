@@ -67,4 +67,12 @@ public static class NotificationTemplateCodes
     public const string VerificationExpiring = "verification.expiring";
 
     public const string VerificationEnded = "verification.ended";
+
+    public const string MatchmakerAssigned = "matchmaker.assigned";
+
+    public const string MatchmakerEnded = "matchmaker.ended";
+
+    public const string MatchmakerPermissionRecorded = "matchmaker.permission_recorded";
+
+    public const string MatchmakerProposal = "matchmaker.proposal";
 }

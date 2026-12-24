@@ -23,6 +23,3 @@ export const mapDirectoryEntry = (account: MemberAccount, profile: ProfileCard |
 
 export const mapDirectory = (accounts: MemberAccount[] | undefined, profiles: ProfileCard[] | undefined, bureau: BureauDirectory) =>
   (accounts ?? []).map((account) => mapDirectoryEntry(account, profiles?.find((profile) => profile.ownerUserId === account.userId), bureau));
-
-export const mapStaffNames = (bureau: BureauDirectory): ReadonlyMap<string, string> =>
-  new Map(bureau.matchmakers.map((matchmaker) => [matchmaker.userId, matchmaker.displayName]));

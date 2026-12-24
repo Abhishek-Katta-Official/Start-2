@@ -1,0 +1,1256 @@
+[
+  {
+    "epic": "EPIC-16",
+    "stories": [
+      {
+        "id": "MM-01",
+        "cycle": "CY4-6",
+        "agent": "matchmaker-brick",
+        "title": "Matchmaker records without leaks",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "In Progress",
+        "story": "As a member, I want to see who the matchmakers are without their account details, so that I can choose one safely.",
+        "acceptance": [
+          [
+            "a signed-in member",
+            "they list matchmakers",
+            "name, languages, experience and free places are shown, and no user or tenant id"
+          ],
+          [
+            "a supervisor",
+            "they create, edit or suspend a matchmaker",
+            "the record changes and it is audited (open)"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "matchmaker.listing",
+            "text": "The public list holds no user id and no tenant id."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [],
+        "contracts": [],
+        "migrations": [
+          "AddMatchmakerService"
+        ],
+        "tasks": [
+          {
+            "title": "Listing without ids, staff record list",
+            "status": "Done"
+          },
+          {
+            "title": "Create, edit and suspend matchmakers",
+            "status": "In Progress"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "AssignmentTests"
+          ],
+          "e2e": [
+            "13-matchmaker.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "MM-02",
+        "cycle": "CY4-2",
+        "agent": "matchmaker-brick",
+        "title": "One matchmaker at a time, with history and reason",
+        "area": "backend",
+        "priority": "P0",
+        "points": 8,
+        "status": "Done",
+        "story": "As a member, I want to know who looks after me and why that changed, so that there are no surprises.",
+        "acceptance": [
+          [
+            "a member has a matchmaker",
+            "another one is assigned",
+            "the old assignment ends with a reason and its permission ends"
+          ],
+          [
+            "a member moves to another branch",
+            "the move is saved",
+            "the assignment and the permission end"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "matchmaker.single_active",
+            "text": "At most one active assignment per member."
+          },
+          {
+            "code": "matchmaker.source_of_truth",
+            "text": "MemberAccount.MatchmakerId follows the assignment."
+          }
+        ],
+        "permissions": [
+          "MATCHMAKER.ASSIGNMENT.VIEW",
+          "MATCHMAKER.ASSIGNMENT.MANAGE"
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "MatchmakerAssigned",
+          "MatchmakerAssignmentEnded"
+        ],
+        "errors": [
+          "matchmaker.conflict",
+          "matchmaker.wrong_branch",
+          "matchmaker.not_active"
+        ],
+        "contracts": [
+          "IMatchmakerAssigner",
+          "IMatchmakerDirectory",
+          "IAssistedMemberSource"
+        ],
+        "migrations": [
+          "AddMatchmakerService"
+        ],
+        "tasks": [
+          {
+            "title": "One matchmaker at a time, with history and reason",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "MatchmakerAssignments with a filtered unique index on the active row."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "AssignmentTests",
+            "MembershipChangeTests"
+          ],
+          "e2e": [
+            "13-matchmaker.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "MM-03",
+        "cycle": "CY4-1",
+        "agent": "matchmaker-brick",
+        "title": "Permission action by action",
+        "area": "backend",
+        "priority": "P0",
+        "points": 7,
+        "status": "Done",
+        "story": "As a member, I want to decide what my matchmaker may do in my name and for how long, so that I stay in control.",
+        "acceptance": [
+          [
+            "no permission",
+            "the matchmaker sends an interest",
+            "it is refused with matchmaker.permission_missing"
+          ],
+          [
+            "the member withdraws",
+            "the matchmaker acts again",
+            "it is refused at once, and only the member can give it again"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "matchmaker.default_none",
+            "text": "Nothing is allowed by default."
+          },
+          {
+            "code": "matchmaker.duration",
+            "text": "30, 90 or 180 days."
+          },
+          {
+            "code": "matchmaker.staff_record",
+            "text": "The assigned matchmaker records a permission given in person or by phone with a note; the member is notified."
+          }
+        ],
+        "permissions": [
+          "MATCHMAKER.DELEGATION.RECORD"
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "MatchmakerDelegationGranted",
+          "MatchmakerDelegationRevoked"
+        ],
+        "errors": [
+          "matchmaker.permission_missing",
+          "matchmaker.permission_withdrawn"
+        ],
+        "contracts": [
+          "IMatchmakerDelegationReader"
+        ],
+        "migrations": [
+          "AddMatchmakerService",
+          "AddMatchmakerPermissions"
+        ],
+        "tasks": [
+          {
+            "title": "Permission action by action",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "MatchmakerDelegations."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "DelegationTests"
+          ],
+          "e2e": [
+            "13-matchmaker.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "MM-04",
+        "cycle": "CY4-6",
+        "agent": "matchmaker-brick",
+        "title": "A desk for the matchmaker",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 5,
+        "status": "Done",
+        "story": "As a matchmaker, I want one list of my members with what each allows and what is waiting, so that nothing is missed.",
+        "acceptance": [
+          [
+            "a matchmaker opens My members",
+            "the list loads",
+            "each row shows permission, open proposals and change requests"
+          ],
+          [
+            "a member is opened",
+            "candidates are searched",
+            "the search runs on the server by name, city or profile number"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "matchmaker.own_desk",
+            "text": "A matchmaker sees only their own members; supervisors see their branches."
+          }
+        ],
+        "permissions": [
+          "MATCHMAKER.WORKSPACE.VIEW"
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [],
+        "contracts": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "A desk for the matchmaker",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "Desk list, permission, proposals and activity."
+          ],
+          "ui": [
+            "Desk list, permission, proposals and activity."
+          ],
+          "frontend": [
+            "/desk and /desk/[userId] in the Data Entry Portal."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "DeskAccessTests"
+          ],
+          "e2e": [
+            "13-matchmaker.spec.ts",
+            "11-every-screen.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "MM-07",
+        "cycle": "CY4-3",
+        "agent": "matchmaker-brick",
+        "title": "Propose a match with a reason",
+        "area": "backend",
+        "priority": "P1",
+        "points": 5,
+        "status": "Done",
+        "story": "As a matchmaker, I want to suggest someone and say why, so that the member can decide with that in mind.",
+        "acceptance": [
+          [
+            "a published profile of the other gender",
+            "the matchmaker proposes it",
+            "the member sees it and the candidate is not told"
+          ],
+          [
+            "the same person is already proposed",
+            "it is proposed again",
+            "it is refused with matchmaker.proposal_open"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "matchmaker.proposal_days",
+            "text": "A proposal ends after 14 days."
+          },
+          {
+            "code": "matchmaker.proposal_silent",
+            "text": "The candidate is never notified."
+          }
+        ],
+        "permissions": [
+          "MATCHMAKER.PROPOSAL.CREATE"
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "MatchmakerProposalPresented"
+        ],
+        "errors": [
+          "matchmaker.proposal_open",
+          "matchmaker.candidate_unavailable"
+        ],
+        "contracts": [],
+        "migrations": [
+          "AddMatchmakerService",
+          "AddMatchmakerNotifications"
+        ],
+        "tasks": [
+          {
+            "title": "Propose a match with a reason",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "MatchmakerProposals."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "ProposalTests"
+          ],
+          "e2e": [
+            "13-matchmaker.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "MM-08",
+        "cycle": "CY4-3",
+        "agent": "matchmaker-brick",
+        "title": "Answer a proposed match",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want to answer a suggestion with a reason, so that the next one fits better.",
+        "acceptance": [
+          [
+            "a waiting proposal",
+            "the member says Interested",
+            "the matchmaker sees it and no interest is sent"
+          ],
+          [
+            "an answered proposal",
+            "it is answered again",
+            "it is refused with matchmaker.proposal_closed"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "matchmaker.answer_owner",
+            "text": "Only the member or a relative with communication access answers."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "MatchmakerProposalAnswered"
+        ],
+        "errors": [
+          "matchmaker.proposal_closed"
+        ],
+        "contracts": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Answer a proposed match",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "ProposalTests"
+          ],
+          "e2e": [
+            "13-matchmaker.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "MM-11",
+        "cycle": "CY4-5",
+        "agent": "matchmaker-brick",
+        "title": "A limit on members per matchmaker",
+        "area": "backend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a branch manager, I want a limit per matchmaker, so that every member gets attention.",
+        "acceptance": [
+          [
+            "one place left",
+            "two members choose at the same moment",
+            "one succeeds and the other keeps no matchmaker"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "matchmaker.capacity",
+            "text": "Default 100; a supervisor changes it from 1 to 500."
+          }
+        ],
+        "permissions": [
+          "MATCHMAKER.CAPACITY.MANAGE"
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "matchmaker.capacity_reached"
+        ],
+        "contracts": [],
+        "migrations": [
+          "AddMatchmakerService"
+        ],
+        "tasks": [
+          {
+            "title": "A limit on members per matchmaker",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "CapacityTests"
+          ],
+          "e2e": [
+            "13-matchmaker.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "MM-12",
+        "cycle": "CY4-1",
+        "agent": "matchmaker-brick",
+        "title": "My matchmaker page",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want one page for my matchmaker, permission, suggestions and what was done.",
+        "acceptance": [
+          [
+            "a member without a matchmaker",
+            "they open the page",
+            "it says so and links to the bureau"
+          ],
+          [
+            "a phone 375 px wide",
+            "the page opens",
+            "nothing overflows and every control has a name"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "matchmaker.member_page",
+            "text": "Permission is off until the member turns it on."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [],
+        "contracts": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "My matchmaker page",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "Matchmaker, permission, proposed matches, activity."
+          ],
+          "ui": [
+            "Matchmaker, permission, proposed matches, activity."
+          ],
+          "frontend": [
+            "/matchmaker in the Public Portal and a tab for relatives."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "e2e": [
+            "13-matchmaker.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "MM-13",
+        "cycle": "CY4-6",
+        "agent": "matchmaker-brick",
+        "title": "Workload for supervisors",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a branch manager, I want to see how many members each matchmaker has and who asked for a change.",
+        "acceptance": [
+          [
+            "a supervisor opens Workload",
+            "it loads",
+            "members, limit and change requests are shown per matchmaker"
+          ],
+          [
+            "a matchmaker opens Workload",
+            "it loads",
+            "a note says only supervisors see it"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "matchmaker.workload_scope",
+            "text": "Only matchmakers in the caller's scope."
+          }
+        ],
+        "permissions": [
+          "MATCHMAKER.ASSIGNMENT.VIEW",
+          "MATCHMAKER.CAPACITY.MANAGE"
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [],
+        "contracts": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Workload for supervisors",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "/desk/workload."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "e2e": [
+            "13-matchmaker.spec.ts",
+            "11-every-screen.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "MM-14",
+        "cycle": "CY4-6",
+        "agent": "matchmaker-brick",
+        "title": "Prove that nobody gets around the permission",
+        "area": "testing",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want the permission to hold for every staff account, so that I can rely on it.",
+        "acceptance": [
+          [
+            "a platform administrator",
+            "they send an interest for a member",
+            "it is refused"
+          ],
+          [
+            "a matchmaker gives themselves access",
+            "they save",
+            "it is refused with member.staff_recipient"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "matchmaker.no_exception",
+            "text": "Every staff account is held to the same permission."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "matchmaker.permission_missing"
+        ],
+        "contracts": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Prove that nobody gets around the permission",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "DeskAccessTests",
+            "MemberDoorTests"
+          ],
+          "e2e": [
+            "13-matchmaker.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "MM-15",
+        "cycle": "CY4-4",
+        "agent": "matchmaker-brick",
+        "title": "What was done for you",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want to read every action taken in my name, so that nothing happens behind my back.",
+        "acceptance": [
+          [
+            "the matchmaker sends an interest",
+            "the member opens the page",
+            "the action, person, name and date are listed"
+          ],
+          [
+            "one matchmaker serves both people",
+            "they close the connection for one of them",
+            "only that member's list shows it"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "matchmaker.append_only",
+            "text": "Activity is only added."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "Consumes Interest and Shortlist events."
+        ],
+        "errors": [],
+        "contracts": [],
+        "migrations": [
+          "AddMatchmakerService"
+        ],
+        "tasks": [
+          {
+            "title": "What was done for you",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "MatchmakerActivities."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "ActivityTests"
+          ],
+          "e2e": [
+            "13-matchmaker.spec.ts"
+          ]
+        }
+      },
+      {
+        "id": "SH-41",
+        "cycle": "CY4-6",
+        "agent": "shortlist-brick",
+        "title": "Shortlist only with the member's permission",
+        "area": "backend",
+        "priority": "P0",
+        "points": 2,
+        "status": "Done",
+        "story": "As a member, I want my shortlist closed to staff unless I allow it.",
+        "acceptance": [
+          [
+            "no permission",
+            "staff open the shortlist",
+            "it is refused"
+          ],
+          [
+            "permission shortlist.manage",
+            "the assigned matchmaker adds someone",
+            "it is saved and listed in the activity"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "shortlist.delegated",
+            "text": "Every staff route asks IMatchmakerDelegationReader."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "matchmaker.permission_missing"
+        ],
+        "contracts": [
+          "IMatchmakerDelegationReader"
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Shortlist only with the member's permission",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "e2e": [
+            "13-matchmaker.spec.ts"
+          ]
+        }
+      }
+    ]
+  }
+]

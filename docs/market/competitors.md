@@ -291,3 +291,52 @@ All accessed on 2026-12-24.
 
 - "n/f" means not found in the public pages read, not proof that it is missing inside the apps.
 - S52 and S54 are written by the vendors.
+
+## Cycle 4: assisted matchmaking and permission
+
+Researched 2026-12-24 for the theme "A matchmaker who works with your permission". Question: how is a relationship manager assigned and changed, what may the manager do for the member, can the member see it, how are proposed matches answered, and is there a caseload limit?
+
+| Service | Assigned and changed | Permission to act for the member | Member sees what was done | Proposed matches and answers | Caseload limit | Source |
+|---------|----------------------|----------------------------------|----------------------------|------------------------------|----------------|--------|
+| VIP Shaadi | A dedicated advisor or consultant; a change by request n/f (one reviewer reports a change 10 days before expiry) | n/f; advisor connects with prospects and arranges meetings | n/f | Hand-picked small set; how to answer n/f | n/f | [S57][S58] |
+| Elite Matrimony (BharatMatrimony group) | Dedicated manager from the client's region; change n/f | n/f; manager shortlists, meets families, arranges meetings | n/f (weekly contact) | Shortlisted by the manager; answer step n/f; feedback after meetings | n/f ("over 100" managers, clients per manager not stated) | [S59] |
+| BharatMatrimony Assisted | A named manager (2014 complaint) | A 2014 complaint says the manager mailed prospects that the daughter was interested without the family's agreement | n/f | Four profiles a week promised (same complaint) | n/f | [S60] |
+| Jeevansathi JS Exclusive | n/f | Sold as sending interests for the member (2015 review) | n/f | Weekly shortlists promised; reviewer reports mismatched and inactive profiles | n/f | [S61] |
+| Tawkify (US) | A matchmaker; the company says standard membership has no dedicated one. Change n/f | Planning a date starts only after the client consents | n/f | Presented one at a time, details by text or email; declining forfeits the match; private feedback after a date | n/f | [S62][S63] |
+| SmartMatchApp (bureau software) | n/f | n/f | A timeline of updates, messages, notes, matches and calls per client; whether the client sees it n/f | Branded introduction pages; client portal lists introductions and takes feedback; accept or decline n/f | n/f | [S64] |
+| Offline bureaus | n/f | n/f | n/f | n/f | n/f | no page read |
+
+What users complain about:
+
+- Action taken in the family's name without agreement, then silence from the manager (one complaint, 2014) [S60].
+- Poor, stale or uninterested profiles, slow escalation and no result for the fee (one review, 2015) [S61].
+- Sales pressure, very few profiles and a consultant changed just before expiry [S58].
+- A matchmaker who stops replying, stated criteria ignored, and upgrade selling [S63].
+
+What this shows:
+
+- A dedicated person is the product everywhere. None of the pages read offers the member a list of actions the person may take, or a way to withdraw one.
+- No page read shows the member a record of what the manager did in their name.
+- No page read states a clients-per-manager limit or a member's right to ask for another manager.
+- Proposed matches are presented, but a recorded reason and answer from the member is rarely described.
+
+### Cycle 4 sources
+
+All accessed on 2026-12-24.
+
+| ID | Source | URL |
+|----|--------|-----|
+| S57 | Shaadi help: what is VIP Shaadi service | https://support.shaadi.com/support/solutions/articles/48000962510-what-is-vip-shaadi-service- |
+| S58 | VIPShaadi.com App Store listing and reviews | https://apps.apple.com/us/app/vipshaadi-com/id1073880470 |
+| S59 | Elite Matrimony service description (llms.txt) | https://www.elitematrimony.com/llms.txt |
+| S60 | ConsumerComplaints.in: BharatMatrimony assisted service (complaint of 2014) | https://www.consumercomplaints.in/bharat-matrimony-never-pay-to-bharat-matrimony-especially-to-assisted-services-c967884 |
+| S61 | ConsumerComplaints.in: JS Exclusive service (review of 2015) | https://www.consumercomplaints.in/jeevansathi-com-js-exclusive-service-is-pathetic-c1047361 |
+| S62 | Tawkify VIP experience guide | https://tawkify.com/vip-experience-guide |
+| S63 | Trustpilot: Tawkify reviews, page 8 | https://www.trustpilot.com/review/www.tawkify.com?page=8 |
+| S64 | SmartMatchApp features | https://smartmatchapp.com/features |
+
+### Limits of the cycle 4 research
+
+- "n/f" means not found in the public pages read, not proof that it is missing inside the apps or the contract.
+- S60 and S61 are single, old, unverified complaints. S58 and S63 are individual reviews; S58 and S63 were read from stored copies.
+- No page was read for Three Day Rule, Shaadi Select or offline bureaus, and no official Jeevansathi assisted page was found.

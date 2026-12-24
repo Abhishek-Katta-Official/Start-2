@@ -21,6 +21,7 @@ public sealed class MemberAccountService(
     MemberCoverageFilter coverage,
     MyMembershipReader memberships,
     MemberStartFlow startFlow,
+    MemberMatchmakerLink matchmakers,
     MemberChangeCommitter committer) : IMemberAccountService
 {
     public async Task<MemberAccountResponse?> FindMineAsync(Guid userId, CancellationToken cancellationToken) =>
@@ -41,13 +42,18 @@ public sealed class MemberAccountService(
     {
         var member = await lookup.RequireByUserAsync(userId, cancellationToken);
         member.ChoosePath(EnumReader.Read<MatchmakingPath>(request.Path, "Path"));
-        return await committer.CommitAsync(member.MapToResponse(), cancellationToken);
+        var response = await committer.CommitAsync(member.MapToResponse(), cancellationToken);
+        await matchmakers.ReleaseWhenLeftAsync(member, cancellationToken);
+        return response;
     }
 
     public async Task<MemberAccountResponse> AssignBureauAsync(Guid actorUserId, Guid userId, AssignBureauRequest request, CancellationToken cancellationToken)
     {
+        var previous = BureauPlacement.Of(await lookup.RequireByUserAsync(userId, cancellationToken));
         var member = await startFlow.AssignBureauAsync(actorUserId, userId, request, cancellationToken);
-        return await committer.CommitAsync(member.MapToResponse(), cancellationToken);
+        var response = await committer.CommitAsync(member.MapToResponse(), cancellationToken);
+        await matchmakers.AssignOrRestoreAsync(actorUserId, member, previous, request);
+        return response;
     }
 
     public async Task<MemberAccountResponse> ChangeStatusAsync(Guid actorUserId, Guid userId, ChangeMemberStatusRequest request, CancellationToken cancellationToken)
@@ -57,8 +63,11 @@ public sealed class MemberAccountService(
         return member.Status == target ? member.MapToResponse() : await committer.CommitAsync((await startFlow.ChangeStatusAsync(actorUserId, member, target, cancellationToken)).MapToResponse(), cancellationToken);
     }
 
-    public async Task<IReadOnlyList<MemberAccountResponse>> ListAssignedAsync(Guid actorUserId, Guid matchmakerId, CancellationToken cancellationToken) =>
-        (await coverage.KeepCoveredAsync(actorUserId, await repository.ListByMatchmakerAsync(matchmakerId, cancellationToken), cancellationToken)).MapToResponses();
+    public async Task<IReadOnlyList<MemberAccountResponse>> ListAssignedAsync(Guid actorUserId, Guid matchmakerId, CancellationToken cancellationToken)
+    {
+        await matchmakers.EnsureCanListAsync(actorUserId, matchmakerId, cancellationToken);
+        return (await coverage.KeepCoveredAsync(actorUserId, await repository.ListByMatchmakerAsync(matchmakerId, cancellationToken), cancellationToken)).MapToResponses();
+    }
 
     public async Task<IReadOnlyList<MemberAccountResponse>> ListAsync(Guid actorUserId, CancellationToken cancellationToken) =>
         (await repository.SearchAsync(MemberSearchMapper.MapToListAllCriteria(await scopes.ReadAsync(actorUserId, cancellationToken)), cancellationToken)).Rows.Select(row => row.Member).MapToResponses();

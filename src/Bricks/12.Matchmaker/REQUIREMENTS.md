@@ -2,8 +2,8 @@
 
 **Brick:** 12.Matchmaker (Bureau Network)
 **Status:** Draft v2. Built from the Confluence planning pages; needs business review and sign-off.
-**Database schema:** `crm`
-**MVP:** Matchmaker profiles, assignment, workspace, recommendations, notes.
+**Database schema:** `matchmaker`
+**MVP:** Assignment with history, permission given by the member action by action, proposed matches, activity the member can read, caseload limit, matchmaker desk and workload.
 **Last updated:** 2026-12-24
 
 ## 1. Purpose
@@ -21,8 +21,8 @@ The matchmaker is a first-class business role that turns the product into a marr
 
 | Portal | Usage |
 |----|----|
-| Public Portal | Member sees assigned matchmaker |
-| Data Entry Portal | Matchmaker workspace |
+| Public Portal | My matchmaker: permission, proposed matches, activity, ask for a change |
+| Data Entry Portal | My members (desk), member service, workload |
 | Metadata Portal | Workload limits |
 
 ## 4. User stories
@@ -31,30 +31,41 @@ The matchmaker is a first-class business role that turns the product into a marr
 |----|----|----|
 | US-12-01 | As a branch manager, I want to assign members to matchmakers so that every client has an owner. | P0 |
 | US-12-02 | As a matchmaker, I want a workspace of my members and next actions so that nothing is missed. | P0 |
-| US-12-03 | As a matchmaker, I want to recommend a match to a family with a note. | P1 |
+| US-12-03 | As a member, I want to decide what my matchmaker may do in my name, for how long, and take it back at any time (MM-03). | P0 |
+| US-12-04 | As a member, I want to read everything done in my name (MM-15). | P0 |
+| US-12-05 | As a matchmaker, I want to recommend a match to a family with a note. | P1 |
 
 ## 5. Acceptance criteria
 
 **Assignment**
 
-- **Given** a matchmaker is at the workload limit **when** a manager assigns another member **then** a warning is shown and the override is audited.
+- **Given** a matchmaker is at the limit **when** another member is assigned **then** it is refused until a supervisor raises the limit.
+
+**MM-03 Permission**
+
+- **Given** the member has not allowed it **when** any staff account sends an interest for them **then** it is refused.
+- **Given** the member took the permission back **when** staff record it again **then** it is refused; only the member can give it.
 
 ## 6. Functional requirements
 
 | ID | Requirement |
 |----|----|
 | FR-12-01 | Matchmaker records linked to user, tenant and branch. |
-| FR-12-02 | Assignment: profile review, candidate selection, recommendation, family coordination, follow-up, meeting coordination. |
-| FR-12-03 | Notes, tasks and follow-ups per member. |
-| FR-12-04 | Matchmaker recommendations (feeding Matching overrides). |
-| FR-12-05 | Performance metrics for Reporting. |
+| FR-12-02 | One active assignment per member with reason and history. |
+| FR-12-03 | Permission for sending interests, answering interests and managing the shortlist, for 30, 90 or 180 days. |
+| FR-12-04 | Proposed matches with a reason; the candidate is never told. |
+| FR-12-05 | Append-only activity the member reads. |
+| FR-12-06 | Later: notes, tasks with SLA, introductions. |
+| FR-12-07 | Performance metrics for Reporting. |
 
 ## 7. Business rules
 
 | ID | Rule |
 |----|----|
 | BR-12-01 | A matchmaker only sees members of their tenant. |
-| BR-12-02 | All matchmaker profile edits are audited. |
+| BR-12-02 | No staff account acts in a member's name without that member's active permission; platform administrators are held to it too. |
+| BR-12-03 | The matchmaker does not read why a member asked for someone else. |
+| BR-12-04 | All matchmaker profile edits are audited. |
 
 ## 8. Domain model
 
@@ -62,19 +73,19 @@ The matchmaker is a first-class business role that turns the product into a marr
 
 | Entity | Table |
 |----|----|
-| Matchmaker | crm.matchmakers |
-| MatchmakerAssignment | crm.matchmaker_assignments |
-| MatchmakerNote | crm.matchmaker_notes |
-| MatchmakerTask | crm.matchmaker_tasks |
-| MatchmakerFollowUp | crm.matchmaker_followups |
-| MatchmakerRecommendation | crm.matchmaker_recommendations |
+| MatchmakerStaff | matchmaker.MatchmakerStaff |
+| MatchmakerAssignment | matchmaker.MatchmakerAssignments |
+| MatchmakerDelegation | matchmaker.MatchmakerDelegations |
+| MatchmakerProposal | matchmaker.MatchmakerProposals |
+| MatchmakerActivity | matchmaker.MatchmakerActivities |
+| MatchmakerOutboxMessage | matchmaker.MatchmakerOutboxMessages |
 
 ## 9. Domain events
 
 | Direction | Events |
 |----|----|
-| Publishes | MatchmakerAssigned |
-| Consumes | MemberRegistered, LeadConverted |
+| Publishes | MatchmakerAssigned, MatchmakerAssignmentEnded, MatchmakerDelegationGranted, MatchmakerDelegationRevoked, MatchmakerProposalPresented, MatchmakerProposalAnswered, MatchmakerChangeRequested |
+| Consumes | Member, Interest and Shortlist events |
 
 ## 10. Non-functional requirements
 
@@ -100,7 +111,6 @@ The matchmaker is a first-class business role that turns the product into a marr
 
 ## 12. Open questions
 
-- [ ] One active matchmaker, or primary + backup + branch supervisor?
 - [ ] Are matchmakers paid commission on subscriptions or marriages?
 - [ ] Do concierge customers get a dedicated relationship manager?
 

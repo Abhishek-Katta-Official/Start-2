@@ -194,3 +194,10 @@ export { VerifiedDetailsSection } from './components/verification/VerifiedDetail
 export { mapVerifiedBadges } from './mappers/verifiedDetailMapper';
 export type { VerificationCentrePanelProps } from './types/VerificationCentrePanelProps';
 export type { VerifiedDetailsSectionProps } from './types/VerifiedDetailsSectionProps';
+export { MatchmakerServicePanel } from './components/matchmaker/MatchmakerServicePanel';
+export { MatchmakerActionChoices } from './components/matchmaker/MatchmakerActionChoices';
+export { MatchmakerActivityList } from './components/matchmaker/MatchmakerActivityList';
+export { MatchmakerDaysField } from './components/matchmaker/MatchmakerDaysField';
+export { MatchmakerPastList } from './components/matchmaker/MatchmakerPastList';
+export { MatchmakerProposalSummary } from './components/matchmaker/MatchmakerProposalSummary';
+export { describePermissionRecord } from './mappers/matchmakerMapper';

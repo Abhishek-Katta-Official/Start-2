@@ -14,6 +14,10 @@ public static class LinkErrors
 
     public static BusinessRuleException GrantBeyondOwnAccess() => new("member.grant_beyond_access", "You can't grant access you don't have.");
 
+    public static BusinessRuleException OnlyMemberCanGive() => new("member.only_member_can_give", "Only the member can give someone full access or let them write in the member's name.");
+
+    public static BusinessRuleException StaffRecipient() => new("member.staff_recipient", "Bureau staff can't be given access to a member by staff.");
+
     public static BusinessRuleException OwnLinkProtected() => new("member.own_link_protected", "Only the member or the bureau can change the member's own access.");
 
     public static BusinessRuleException GrantInactive() => new("member.grant_inactive", "This access grant has already ended.");

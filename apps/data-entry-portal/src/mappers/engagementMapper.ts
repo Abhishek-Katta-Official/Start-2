@@ -1,12 +1,11 @@
 import type { InterestInbox, ProfileCard, SendInterestRequest, ShortlistEntry } from '@matrimony/api-client';
-import type { CurationMember } from '../types/CurationMember';
 import type { InterestDraft } from '../types/InterestDraft';
 
 const hasOpenInterest = (inbox: InterestInbox | undefined, candidateUserId: string) =>
   [...(inbox?.received ?? []), ...(inbox?.sent ?? [])].some((item) => item.otherUserId === candidateUserId && (item.status === 'Pending' || item.status === 'Accepted'));
 
-export const listEngageableCandidates = (published: ProfileCard[], member: CurationMember, inbox: InterestInbox | undefined): ProfileCard[] =>
-  published.filter((card) => card.ownerUserId !== member.userId && card.gender !== member.gender && !hasOpenInterest(inbox, card.ownerUserId));
+export const listEngageableCandidates = (found: ProfileCard[], inbox: InterestInbox | undefined): ProfileCard[] =>
+  found.filter((card) => !hasOpenInterest(inbox, card.ownerUserId));
 
 export const mapAssistedSendRequest = (draft: InterestDraft, message: string): SendInterestRequest => ({
   receiverUserId: draft.candidateUserId,

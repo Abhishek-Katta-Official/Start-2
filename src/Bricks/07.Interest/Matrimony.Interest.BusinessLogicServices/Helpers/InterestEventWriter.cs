@@ -29,6 +29,7 @@ public sealed class InterestEventWriter(IInterestOutboxRepository outbox)
             Status = connection.Status.ToString(),
             connection.TenantId,
             ActorUserId = change.Actor?.UserId,
+            change.Actor?.MemberUserId,
             change.CorrelationId,
         }), change.Now));
 

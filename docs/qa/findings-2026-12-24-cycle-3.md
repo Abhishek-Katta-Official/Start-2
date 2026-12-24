@@ -26,7 +26,7 @@ Specs 01 to 05 and 08 to 11 ran before the sign-in fix and the two label fixes, 
 | QA-20261224-18 | UI | Low | An ended check said "On your profile" next to the old value. | One label for two meanings. | Fixed: "Detail compared" |
 | QA-20261224-19 | UI | Low | "PhD" was shown as "Ph D". | The label helper split every capital letter. | Fixed in `humanize` |
 | QA-20261224-20 | Demo | Low | The latest changes tour opened "This profile is not available", so the gallery chapter was skipped. | It read a field that does not exist. | Fixed; no chapter is skipped |
-| QA-20261224-21 | Functional | Low | Reading a chat does not mark its notification as read. | The two bricks do not tell each other. | Open |
+| QA-20261224-21 | Functional | Low | Reading a chat does not mark its notification as read. | The two bricks do not tell each other. | Fixed in cycle 4 (CHAT-18) |
 | QA-20261224-11 | Functional | Low | A request cancelled during the token check logged an error. | Raised inside the JWT handler. | Changed: the cancellation is caught there. Not forced in a test |
 | QA-20261213-6 | Business rule | Low | Search cards showed "Contacted" without the interest status. | The response had no status field. | Fixed (SRCH-37) |
 

@@ -1,10 +1,7 @@
-import type { MatchOverrideRequest, MatchRecommendation, MemberAccount, ProfileCard } from '@matrimony/api-client';
+import type { MatchOverrideRequest, MatchRecommendation, ProfileCard } from '@matrimony/api-client';
 import { describeProfileMeta } from '../helpers/describeProfileMeta';
 import type { CurationMember } from '../types/CurationMember';
 import type { OverrideDraft } from '../types/OverrideDraft';
-
-export const listPublishedProfiles = (profiles: ProfileCard[] | undefined): ProfileCard[] =>
-  (profiles ?? []).filter((card) => card.status === 'Published');
 
 export const mapCurationMember = (card: ProfileCard): CurationMember => ({
   userId: card.ownerUserId,
@@ -13,16 +10,8 @@ export const mapCurationMember = (card: ProfileCard): CurationMember => ({
   meta: describeProfileMeta(card),
 });
 
-export const mapCurationMembers = (members: MemberAccount[] | undefined, published: ProfileCard[]): CurationMember[] =>
-  published.filter((card) => (members ?? []).some((member) => member.userId === card.ownerUserId)).map(mapCurationMember);
-
-export const listAddableCandidates = (published: ProfileCard[], member: CurationMember, recommendations: MatchRecommendation[] | undefined): ProfileCard[] =>
-  published.filter(
-    (card) =>
-      card.ownerUserId !== member.userId &&
-      card.gender !== member.gender &&
-      !(recommendations ?? []).some((recommendation) => recommendation.candidateUserId === card.ownerUserId),
-  );
+export const listAddableCandidates = (found: ProfileCard[], recommendations: MatchRecommendation[] | undefined): ProfileCard[] =>
+  found.filter((card) => !(recommendations ?? []).some((recommendation) => recommendation.candidateUserId === card.ownerUserId));
 
 export const mapOverrideRequest = (memberUserId: string, draft: OverrideDraft, note: string): MatchOverrideRequest => ({
   memberUserId,

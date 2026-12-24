@@ -1,8 +1,8 @@
-import type { Branch, Matchmaker } from '@matrimony/api-client';
+import type { Branch, Matchmaker, MatchmakerRecord } from '@matrimony/api-client';
 
 export interface BureauDirectory {
   branches: Branch[];
   matchmakers: Matchmaker[];
-  myMatchmaker: Matchmaker | null;
+  myMatchmaker: MatchmakerRecord | null;
   defaultBranchId: string;
 }

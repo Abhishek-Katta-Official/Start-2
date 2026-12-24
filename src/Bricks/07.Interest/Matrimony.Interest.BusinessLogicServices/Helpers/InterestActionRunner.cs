@@ -1,3 +1,4 @@
+using Matrimony.Interest.Domain.Rules;
 using Matrimony.Interest.Domain.Values;
 using Matrimony.Interest.DTOs.Responses;
 
@@ -16,7 +17,7 @@ public sealed class InterestActionRunner(
 {
     public async Task<InterestDetailResponse> RunAsync(InterestActor actor, Guid interestId, InterestActionPlan plan, CancellationToken cancellationToken)
     {
-        await access.EnsureAsync(actor, plan.StaffPermission, cancellationToken);
+        await access.EnsureDelegatedAsync(actor, plan.StaffPermission, InterestDelegationRules.RequiredFor(plan.Action), cancellationToken);
         var context = new InterestActionContext(await loader.RequireForMemberAsync(interestId, actor.MemberUserId, cancellationToken), await policies.ReadForMemberAsync(actor.MemberUserId, cancellationToken), clock.Change(actor));
         await safety.EnsurePairAllowedAsync(context.Interest, context.Change, cancellationToken);
         await plan.Apply(context, cancellationToken);

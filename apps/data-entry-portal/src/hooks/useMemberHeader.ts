@@ -7,7 +7,7 @@ const fullName = (profile: MyProfile | null | undefined) =>
 
 export function useMemberHeader(userId: string, profile: MyProfile | null | undefined) {
   const directory = useMemberDirectory();
-  const actorContext = useActorContext(directory.bureau);
+  const actorContext = useActorContext();
   const entry = directory.entries.find((item) => item.userId === userId);
   return {
     overline: entry ? `${entry.code} · ${entry.matchmakerId ? `Assigned to ${entry.matchmakerName}` : "Not assigned to a matchmaker"}` : 'Member record',

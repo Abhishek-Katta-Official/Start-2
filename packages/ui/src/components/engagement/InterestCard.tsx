@@ -1,5 +1,5 @@
-import { ActivityIndicator } from 'react-native';
-import { colors } from '@matrimony/config';
+import { ActivityIndicator, StyleSheet, Text } from 'react-native';
+import { colors, typography } from '@matrimony/config';
 import { describeInterestBadges, describeInterestMeta, describeInterestNote } from '../../formatting/describeInterest';
 import { listInterestActions } from '../../formatting/listInterestActions';
 import { describeInterestActionLabel } from '../../helpers/describeInterestActionLabel';
@@ -12,7 +12,7 @@ import { PremiumButton } from '../actions/PremiumButton';
 import { ProfileSummaryCard } from '../profiles/ProfileSummaryCard';
 import { ProfileTileCard } from '../profiles/ProfileTileCard';
 
-export function InterestCard({ interest, onAct, isBusy = false, layout = 'rows' }: InterestCardProps) {
+export function InterestCard({ interest, onAct, isBusy = false, layout = 'rows', blockedActions = [], blockedReason }: InterestCardProps) {
   const actions = useInterestCardActions(interest, onAct);
   const Card = layout === 'tiles' ? ProfileTileCard : ProfileSummaryCard;
   return (
@@ -29,10 +29,11 @@ export function InterestCard({ interest, onAct, isBusy = false, layout = 'rows' 
           label={option.label}
           variant={option.variant}
           accessibilityLabel={describeInterestActionLabel(option, interest.otherDisplayName)}
-          isDisabled={isBusy}
+          isDisabled={isBusy || blockedActions.includes(option.action)}
           onPress={() => actions.press(option.action)}
         />
       ))}
+      {blockedReason && listInterestActions(interest).some((option) => blockedActions.includes(option.action)) ? <Text style={styles.reason}>{blockedReason}</Text> : null}
       {isBusy ? <ActivityIndicator color={colors.primary} accessibilityLabel="Updating this interest" /> : null}
       <DeclineReasonSheet isVisible={actions.openAction === 'decline'} personName={interest.otherDisplayName} onConfirm={actions.confirm} onClose={actions.close} />
       <InterestMessageSheet
@@ -44,3 +45,5 @@ export function InterestCard({ interest, onAct, isBusy = false, layout = 'rows' 
     </Card>
   );
 }
+
+const styles = StyleSheet.create({ reason: { ...typography.caption, color: colors.mutedText } });

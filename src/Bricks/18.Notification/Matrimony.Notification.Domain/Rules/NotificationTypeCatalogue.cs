@@ -18,6 +18,10 @@ public static class NotificationTypeCatalogue
 
     private static readonly string[] VerificationVariables = ["caseId", "checkName"];
 
+    private static readonly string[] MatchmakerLinks = ["/matchmaker"];
+
+    private static readonly string[] MatchmakerVariables = ["displayName"];
+
     private static readonly string[] MembershipLinks = ["/memberships", "/memberships/{id}"];
 
     public static IReadOnlyList<NotificationTypeDefinition> All { get; } =
@@ -53,6 +57,10 @@ public static class NotificationTypeCatalogue
         new("verification.more_information", NotificationCategory.Service, NotificationPriority.High, InAppAndPush, VerificationVariables, VerificationLinks),
         new("verification.expiring", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, VerificationVariables, VerificationLinks),
         new("verification.ended", NotificationCategory.Service, NotificationPriority.Normal, InAppOnly, VerificationVariables, VerificationLinks),
+        new("matchmaker.assigned", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, MatchmakerVariables, MatchmakerLinks),
+        new("matchmaker.ended", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, MatchmakerVariables, MatchmakerLinks),
+        new("matchmaker.permission_recorded", NotificationCategory.Security, NotificationPriority.High, InAppAndEmail, MatchmakerVariables, MatchmakerLinks),
+        new("matchmaker.proposal", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, MatchmakerVariables, MatchmakerLinks),
     ];
 
     private static readonly Dictionary<string, NotificationTypeDefinition> ByCode = All.ToDictionary(definition => definition.Code, StringComparer.Ordinal);

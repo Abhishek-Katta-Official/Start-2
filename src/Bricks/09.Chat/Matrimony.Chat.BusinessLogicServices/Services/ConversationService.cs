@@ -19,6 +19,7 @@ public sealed class ConversationService(
     ChatReporter reporter,
     ChatCommitter committer,
     ChatReceiptRecorder receipts,
+    ChatNotificationClearer notifications,
     ConversationResponder responder,
     TimeProvider timeProvider) : IConversationService
 {
@@ -45,6 +46,7 @@ public sealed class ConversationService(
         var preference = await access.RequirePreferenceAsync(conversation, member, cancellationToken);
         receipts.MarkRead(conversation, preference, request.UpToSequence);
         await committer.CommitAsync(cancellationToken);
+        await notifications.ClearWhenAllReadAsync(preference, cancellationToken);
         return await responder.RespondAsync(conversation, member, cancellationToken);
     }
 

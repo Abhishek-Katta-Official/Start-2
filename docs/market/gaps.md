@@ -247,3 +247,23 @@ Written 2026-12-24 from the cycle 3 section of [competitors.md](competitors.md).
 **Later:** government ID and address checks (need the owner's legal decision, R-47), liveness and face match (specialist review), an outside ID provider (R-07), checks per tenant policy in the Metadata Portal.
 
 **Privacy law.** India's Digital Personal Data Protection Rules were notified in November 2025, and most duties start 18 months later, around May 2027 [S56]. Consent wording, purpose limits and deletion are therefore built in from the start. This is not legal advice; R-48 asks for a review.
+
+## 10. Cycle 4 candidates: a matchmaker who works with your permission
+
+Written 2026-12-24 from the cycle 4 section of [competitors.md](competitors.md) and [the matchmaker gaps file](../gaps/matchmaker-brick.md). Size and value are estimates.
+
+| Rank | ID | Gap | Owner | Size | Value |
+|------|----|-----|-------|------|-------|
+| 1 | CY4-6 | Access gaps in our own code: public staff directory exposes ids, any staff can act for any member, assignment is not validated, any staff can list another matchmaker's members | 12 Matchmaker, 02 Member, 01 Identity | M | 5 |
+| 2 | CY4-1 | The member gives, sees and withdraws permission action by action (send interests, shortlist, see contact), enforced by every brick that acts | 12 Matchmaker (reader in SharedKernel), 07, 08, 03, Public Portal | L | 5 |
+| 3 | CY4-4 | An activity log the member can read: who did what in their name, and when | 12 Matchmaker, Public Portal | M | 5 |
+| 4 | CY4-2 | Assignment with history and reason, and an assigned person the member can see and ask to change | 12 Matchmaker, 02 Member, Public and Data Entry Portals | M | 5 |
+| 5 | CY4-3 | Proposed matches with a reason the member answers; proposing or answering never contacts the candidate | 12 Matchmaker, 06 Matching, Public Portal | M | 4 |
+| 6 | CY4-5 | Caseload limit per matchmaker, with an audited supervisor override | 12 Matchmaker, Data Entry Portal | S | 4 |
+| 7 | CY4-7 | Reading a chat does not mark its notification as read (QA-20261224-21) | 09 Chat, 18 Notification | S | 3 |
+
+**Order.** CY4-6 first because permission means nothing while any staff account can act for anyone. CY4-2 is built with or before CY4-1, since a permission belongs to an assignment.
+
+**Coverage today.** The platform does not cover CY4-1 to CY4-5 as described ([matchmaker gaps](../gaps/matchmaker-brick.md), P0 to P1); CY4-6 and CY4-7 are open defects.
+
+**Later:** task lists with SLA, introductions between two consenting members, performance reports.

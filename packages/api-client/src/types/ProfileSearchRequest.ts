@@ -15,4 +15,7 @@ export interface ProfileSearchRequest {
   rankMotherTongues?: string[];
   page?: number;
   pageSize?: number;
+  text?: string;
+  ownerUserIds?: string[];
+  isPublishedOnly?: boolean;
 }

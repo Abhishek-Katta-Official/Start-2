@@ -1,12 +1,12 @@
 {
-  "updatedOn": "2026-12-24T12:30:00.000Z",
+  "updatedOn": "2026-12-24T14:08:21.000Z",
   "cycle": {
-    "number": 3,
-    "title": "Trust you can see",
-    "goal": "Members have their age, education or job compared with a document, others see exactly what was checked, and staff, managers and matches stay inside their own rights.",
-    "baseBranch": "main",
-    "baseCommit": "e21c3c7",
-    "plan": "docs/process/cycles/cycle-3.md"
+    "number": 4,
+    "title": "A matchmaker who works with your permission",
+    "goal": "A member knows who looks after them, decides what that person may do in their name, answers proposed matches and reads what was done.",
+    "baseBranch": "claude/project-thread-sgqw0h",
+    "baseCommit": "4622d0b",
+    "plan": "docs/process/cycles/cycle-4.md"
   },
   "steps": [
     {
@@ -14,247 +14,228 @@
       "name": "Competitors",
       "agent": "main session",
       "status": "done",
-      "summary": "Verification compared across competitors, sources S51-S56"
+      "summary": "Assisted matchmaking compared across competitors, sources S57-S64"
     },
     {
       "number": 2,
       "name": "Market gaps",
       "agent": "main session",
       "status": "done",
-      "summary": "CY3-1..CY3-9 in scope (CY3-9 found by testing), gaps.md section 9"
+      "summary": "CY4-1..CY4-7 in scope, gaps.md section 10"
     },
     {
       "number": 3,
       "name": "Requirements",
       "agent": "main session",
       "status": "done",
-      "summary": "17 stories, 53 points"
+      "summary": "15 stories, 53 points"
     },
     {
       "number": 4,
       "name": "Integrations",
       "agent": "main session",
       "status": "done",
-      "summary": "IMalwareScanner socket with a test-signature adapter; real scanner is R-49"
+      "summary": "No new vendor; new cross-brick contracts in SharedKernel/Matchmaking"
     },
     {
       "number": 5,
       "name": "Build",
       "agent": "main session",
       "status": "done",
-      "summary": "Verification brick, access gaps, search by checked details, portal screens"
+      "summary": "Matchmaker brick, permission checks in Interest and Shortlist, portal screens"
     },
     {
       "number": 6,
       "name": "Test",
       "agent": "main session",
       "status": "done",
-      "summary": "97 browser tests over 12 specs; docs/qa/findings-2026-12-24-cycle-3.md"
+      "summary": "114 browser tests over 13 specs; docs/qa/findings-2026-12-24-cycle-4.md"
     },
     {
       "number": 7,
       "name": "Fix and repeat",
       "agent": "main session",
       "status": "done",
-      "summary": "All findings fixed but one low (QA-20261224-21)"
+      "summary": "All high and medium findings fixed; one crash case and two low ones in the gap file"
     },
     {
       "number": 8,
       "name": "Demo",
       "agent": "main session",
       "status": "done",
-      "summary": "17 chapters, three windows, none skipped"
+      "summary": "13 chapters, two windows, none skipped"
     }
   ],
   "agents": [
     {
       "name": "main session",
-      "role": "All steps, one session",
+      "role": "All steps",
       "step": 8,
       "status": "done",
-      "branch": "claude/project-thread-sgqw0h",
+      "branch": "claude/project-thread-oo8b8f",
       "stories": [
-        "ID-26",
-        "ID-27",
-        "MAT-26",
-        "MEM-34",
-        "SRCH-37",
-        "VER-01",
-        "VER-02",
-        "VER-03",
-        "VER-04",
-        "VER-05",
-        "VER-06",
-        "VER-08",
-        "VER-09",
-        "VER-10",
-        "VER-11",
-        "VER-12",
-        "VER-14"
+        "CHAT-18",
+        "INT-46",
+        "MEM-35",
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-07",
+        "MM-08",
+        "MM-11",
+        "MM-12",
+        "MM-13",
+        "MM-14",
+        "MM-15",
+        "SH-41"
       ],
-      "startedOn": "2026-12-24T10:57:25.000Z",
-      "finishedOn": "2026-12-24T12:30:00.000Z"
+      "startedOn": "2026-12-24T12:56:00.000Z",
+      "finishedOn": "2026-12-24T14:08:21.000Z"
     }
   ],
   "stories": [
     {
-      "id": "VER-01",
-      "item": "CY3-1",
-      "brick": "Verification",
-      "title": "Offer only checks we can stand behind",
+      "id": "MM-01",
+      "item": "CY4-6",
+      "brick": "Matchmaker",
+      "title": "Matchmaker records without leaks",
+      "points": 3,
+      "status": "built",
+      "isDefect": false
+    },
+    {
+      "id": "MM-02",
+      "item": "CY4-2",
+      "brick": "Matchmaker",
+      "title": "One matchmaker at a time, with history and reason",
+      "points": 8,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "MM-03",
+      "item": "CY4-1",
+      "brick": "Matchmaker",
+      "title": "Permission action by action",
+      "points": 7,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "MM-04",
+      "item": "CY4-6",
+      "brick": "Matchmaker",
+      "title": "A desk for the matchmaker",
+      "points": 5,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "MM-07",
+      "item": "CY4-3",
+      "brick": "Matchmaker",
+      "title": "Propose a match with a reason",
+      "points": 5,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "MM-08",
+      "item": "CY4-3",
+      "brick": "Matchmaker",
+      "title": "Answer a proposed match",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "MM-11",
+      "item": "CY4-5",
+      "brick": "Matchmaker",
+      "title": "A limit on members per matchmaker",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "MM-12",
+      "item": "CY4-1",
+      "brick": "Matchmaker",
+      "title": "My matchmaker page",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "MM-13",
+      "item": "CY4-6",
+      "brick": "Matchmaker",
+      "title": "Workload for supervisors",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "MM-14",
+      "item": "CY4-6",
+      "brick": "Matchmaker",
+      "title": "Prove that nobody gets around the permission",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "MM-15",
+      "item": "CY4-4",
+      "brick": "Matchmaker",
+      "title": "What was done for you",
+      "points": 3,
+      "status": "verified",
+      "isDefect": false
+    },
+    {
+      "id": "SH-41",
+      "item": "CY4-6",
+      "brick": "Shortlist",
+      "title": "Shortlist only with the member's permission",
       "points": 2,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "VER-02",
-      "item": "CY3-1",
-      "brick": "Verification",
-      "title": "Follow a check from request to decision",
-      "points": 5,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "VER-08",
-      "item": "CY3-1",
-      "brick": "Verification",
-      "title": "Show what was checked, not just a tick",
-      "points": 3,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "VER-11",
-      "item": "CY3-1",
-      "brick": "Verification",
-      "title": "Verification centre for members",
-      "points": 5,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "VER-03",
-      "item": "CY3-2",
-      "brick": "Verification",
-      "title": "Ask for consent before any document",
-      "points": 2,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "VER-04",
-      "item": "CY3-3",
-      "brick": "Verification",
-      "title": "Keep check documents private",
-      "points": 3,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "VER-05",
-      "item": "CY3-3",
-      "brick": "Verification",
-      "title": "Scan documents and delete them on time",
-      "points": 3,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "VER-14",
-      "item": "CY3-3",
-      "brick": "Verification",
-      "title": "Record who opened and decided what",
-      "points": 3,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "VER-06",
-      "item": "CY3-4",
-      "brick": "Verification",
-      "title": "Review checks fairly",
-      "points": 5,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "VER-12",
-      "item": "CY3-4",
-      "brick": "Verification",
-      "title": "Review desk for bureau staff",
-      "points": 5,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "VER-09",
-      "item": "CY3-5",
-      "brick": "Verification",
-      "title": "End and renew checks",
-      "points": 2,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "VER-10",
-      "item": "CY3-5",
-      "brick": "Verification",
-      "title": "Ask for a second review",
-      "points": 3,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "MAT-26",
-      "item": "CY3-6",
-      "brick": "Matching",
-      "title": "Implement Matching Security",
-      "points": 3,
       "status": "verified",
       "isDefect": true
     },
     {
-      "id": "MEM-34",
-      "item": "CY3-6",
+      "id": "INT-46",
+      "item": "CY4-6",
+      "brick": "Interest",
+      "title": "Interests in a member's name only with permission",
+      "points": 2,
+      "status": "verified",
+      "isDefect": true
+    },
+    {
+      "id": "MEM-35",
+      "item": "CY4-6",
       "brick": "Member",
-      "title": "Keep managers and staff inside their own rights",
-      "points": 3,
-      "status": "verified",
-      "isDefect": true
-    },
-    {
-      "id": "SRCH-37",
-      "item": "CY3-7",
-      "brick": "Search",
-      "title": "Search by checked details",
-      "points": 3,
-      "status": "verified",
-      "isDefect": false
-    },
-    {
-      "id": "ID-26",
-      "item": "CY3-8",
-      "brick": "Identity",
-      "title": "Forget cached data when the person changes",
-      "points": 1,
-      "status": "verified",
-      "isDefect": true
-    },
-    {
-      "id": "ID-27",
-      "item": "CY3-9",
-      "brick": "Identity",
-      "title": "Sign in on several devices at the same moment",
+      "title": "Staff cannot give access in the member's name",
       "points": 2,
+      "status": "verified",
+      "isDefect": true
+    },
+    {
+      "id": "CHAT-18",
+      "item": "CY4-7",
+      "brick": "Chat",
+      "title": "Reading a chat clears its notification",
+      "points": 1,
       "status": "verified",
       "isDefect": true
     }
   ],
   "remaining": [
-    "Owner: merge the pull request",
+    "Owner: merge the pull requests of cycles 2 to 4",
+    "MM-01: create, edit and suspend matchmakers",
     "Jira and Confluence sync (needs appsettings.Secrets.json)",
-    "Owner decisions R-47, R-48 and R-49"
+    "Owner decisions R-47 to R-52"
   ],
   "ownerRequestsFile": "docs/requests/OWNER-REQUESTS.md"
 }

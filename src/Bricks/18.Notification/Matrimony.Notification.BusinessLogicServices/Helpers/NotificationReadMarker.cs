@@ -3,10 +3,11 @@ using Matrimony.Notification.Domain.Entities;
 using Matrimony.Notification.Domain.Enums;
 using Matrimony.Notification.Domain.Repositories;
 using Matrimony.Notification.Domain.Rules;
+using Matrimony.SharedKernel.Notifications;
 
 namespace Matrimony.Notification.BusinessLogicServices.Helpers;
 
-public sealed class NotificationReadMarker(IUserNotificationRepository notifications, INotificationOutboxRepository outbox, INotificationUnitOfWork unitOfWork, NotificationWorkScheduler workScheduler, TimeProvider timeProvider)
+public sealed class NotificationReadMarker(IUserNotificationRepository notifications, INotificationOutboxRepository outbox, INotificationUnitOfWork unitOfWork, NotificationWorkScheduler workScheduler, TimeProvider timeProvider) : INotificationReadMarker
 {
     public const int BatchSize = 200;
 
@@ -21,6 +22,11 @@ public sealed class NotificationReadMarker(IUserNotificationRepository notificat
         var limit = LimitToNow(upTo);
         while (await MarkBatchReadAsync(userId, category, limit, cancellationToken) == BatchSize) cancellationToken.ThrowIfCancellationRequested();
     }
+
+    public Task MarkGroupReadAsync(Guid recipientUserId, string typeCode, string groupKey, CancellationToken cancellationToken) =>
+        ConcurrencyRetry.RunAsync(async () => await notifications.FindOpenGroupAsync(recipientUserId, typeCode, groupKey, cancellationToken) is { } open
+            ? await SaveAsync(recipientUserId, [open], (item, now) => item.MarkRead(now), cancellationToken)
+            : 0);
 
     private Task<int> MarkBatchReadAsync(Guid userId, NotificationCategory? category, DateTimeOffset limit, CancellationToken cancellationToken) =>
         ConcurrencyRetry.RunAsync(async () => await SaveAsync(userId, await notifications.ListUnreadAsync(userId, category, limit, BatchSize, cancellationToken), (item, now) => item.MarkRead(now), cancellationToken));

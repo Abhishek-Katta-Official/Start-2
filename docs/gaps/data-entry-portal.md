@@ -22,4 +22,5 @@ Purpose: brokers and bureau staff enter member information manually and can chan
 
 - A matchmaker can open and edit any member; the permission matrix's "Own" and "Branch" scopes are not applied (BL-11-06, BL-11-07, ID-13, ID-15).
 - Preferences for an assisted member can be saved by any matchmaker, not only the assigned one (BL-11-06).
+- Done in cycle 4 (MM-04, MM-13): sending or answering interests and changing a shortlist for a member need that member's permission. `/desk` lists the matchmaker's members and `/desk/workload` the caseloads.
 - Drafts, keyboard-first entry and duplicate checks on name plus date of birth are not built (BL-11-09).

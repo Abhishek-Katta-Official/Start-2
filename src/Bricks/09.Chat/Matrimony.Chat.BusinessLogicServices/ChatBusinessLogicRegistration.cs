@@ -35,5 +35,5 @@ public static class ChatBusinessLogicRegistration
         services
             .AddScoped<ChatActorResolver>().AddScoped<ChatMemberStatusGuard>().AddScoped<ChatEligibility>().AddScoped<ChatRecorder>().AddScoped<ChatCommitter>().AddScoped<ConversationAccess>()
             .AddScoped<ConversationOpener>().AddScoped<MessageSender>().AddScoped<ChatReporter>().AddScoped<ConversationPairUpdater>()
-            .AddScoped<ChatReceiptRecorder>().AddScoped<ConversationResponder>().AddScoped<ChatNotificationGate>();
+            .AddScoped<ChatReceiptRecorder>().AddScoped<ConversationResponder>().AddScoped<ChatNotificationGate>().AddScoped<ChatNotificationClearer>();
 }

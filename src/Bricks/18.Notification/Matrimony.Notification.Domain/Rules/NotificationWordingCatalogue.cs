@@ -35,6 +35,10 @@ public static class NotificationWordingCatalogue
         new("verification.more_information", "Your check needs another document", "Open your checks to see what is missing."),
         new("verification.expiring", "A check ends soon", "One of your checks ends within 30 days. Ask for it again to keep it on your profile."),
         new("verification.ended", "A check has ended", "One of your checks no longer applies. Open your checks to see why."),
+        new("matchmaker.assigned", "You have a matchmaker", "A matchmaker now looks after you. You decide what they may do for you.", "{{displayName}} now looks after you. You decide what they may do for you."),
+        new("matchmaker.ended", "Your matchmaker has changed", "Your matchmaker no longer looks after you. What you allowed them has ended."),
+        new("matchmaker.permission_recorded", "Your permission was recorded", "Your matchmaker recorded what you allowed them to do. If this is not right, withdraw it now.", "{{displayName}} recorded what you allowed them to do. If this is not right, withdraw it now."),
+        new("matchmaker.proposal", "A match to look at", "Your matchmaker chose a profile for you. Tell them what you think.", "{{displayName}} chose a profile for you. Tell them what you think."),
     ];
 
     public static IReadOnlyList<NotificationWording> Grouped { get; } =

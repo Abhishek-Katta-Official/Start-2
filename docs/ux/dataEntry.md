@@ -156,6 +156,39 @@ Users: Brokers, matchmakers and bureau staff. Generated from `design/ux/uxStanda
 - **Premium on mobile (max 5):** Member (dropdown), Tabs, Interest card (pattern), Send interest for member · More: Withdraw, Decline
 - **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
 
+### My members `/desk`
+
+- **Audience:** staff
+- **Purpose:** See what each assigned member allows and what is waiting.
+- **Must show:** Members with allowed actions and end date; Open proposals and change requests
+- **Primary action:** Open member
+- **Visible options (3):** Tabs (supervisors), Member row (pattern), Workload
+- **In popup / dropdown / sheet:** None
+- **Premium on mobile (max 5):** Tabs (supervisors), Member row (pattern), Workload
+- **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
+
+### Member service `/desk/[userId]`
+
+- **Audience:** staff
+- **Purpose:** Record permission, propose matches and read what was done.
+- **Must show:** Current permission; Proposed matches with answers; Activity and past matchmakers
+- **Primary action:** Record permission
+- **Visible options (8):** Back to my members, Permission switches (pattern), For how long (dropdown), How they told you (dropdown), Record permission, Candidate (dropdown), Propose this match, Take back (pattern)
+- **In popup / dropdown / sheet:** Withdraw permission, New matchmaker (dropdown), Change matchmaker
+- **Premium on mobile (max 5):** Back to my members, Permission switches (pattern), For how long (dropdown), How they told you (dropdown), Record permission · More: Candidate (dropdown), Propose this match, Take back (pattern), Withdraw permission, New matchmaker (dropdown), Change matchmaker
+- **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
+
+### Workload `/desk/workload`
+
+- **Audience:** staff
+- **Purpose:** See each caseload and change the limit.
+- **Must show:** Members and limit per matchmaker; Change requests
+- **Primary action:** Save limit
+- **Visible options (2):** Back to my members, Save limit (pattern)
+- **In popup / dropdown / sheet:** None
+- **Premium on mobile (max 5):** Back to my members, Save limit (pattern)
+- **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
+
 ### Leads `/leads`
 
 - **Audience:** staff

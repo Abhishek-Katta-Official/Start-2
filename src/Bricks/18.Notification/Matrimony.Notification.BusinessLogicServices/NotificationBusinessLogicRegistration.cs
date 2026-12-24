@@ -27,6 +27,7 @@ public static class NotificationBusinessLogicRegistration
             .AddScoped<INotificationPreferenceService, NotificationPreferenceService>()
             .AddScoped<INotificationCentreService, NotificationCentreService>()
             .AddScoped<NotificationReadMarker>()
+            .AddScoped<INotificationReadMarker>(provider => provider.GetRequiredService<NotificationReadMarker>())
             .AddScoped<NotificationRealtimeRelay>()
             .AddScoped<INotificationRequestPublisher, BusNotificationRequestPublisher>()
             .AddScoped<IIntegrationEventHandler, NotificationRequestedHandler>()

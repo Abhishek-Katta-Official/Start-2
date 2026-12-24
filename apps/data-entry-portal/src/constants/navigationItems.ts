@@ -9,6 +9,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Verification', path: '/verification', audience: 'staff', group: 'Review', matches: ['/profiles'] },
   { label: 'History', path: '/history', audience: 'staff', group: 'Review' },
   { label: 'Curate', path: '/curation', audience: 'staff', group: 'Review' },
+  { label: 'My members', path: '/desk', audience: 'staff', group: 'Engagement' },
   { label: 'Interests', path: '/engagement', audience: 'staff', group: 'Engagement' },
   { label: 'Payments', path: '/payments', audience: 'staff', group: 'Engagement' },
   { label: 'Account', path: '/account', audience: 'signedIn', group: 'Account' },

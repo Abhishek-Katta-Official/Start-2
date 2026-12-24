@@ -12,7 +12,7 @@ public static class ProfileSearchCriteriaFactory
 
     public static ProfileSearchCriteria Create(ProfileSearchRequest request, IReadOnlyList<MemberProfileStatus> statuses, Guid? excludedOwnerUserId, DateOnly today) =>
         new(
-            statuses,
+            request.IsPublishedOnly ? [MemberProfileStatus.Published] : statuses,
             excludedOwnerUserId,
             EnumReader.ReadOptional<Gender>(request.Gender, "Gender"),
             request.MaxAge is { } maxAge ? today.AddYears(-(maxAge + 1)).AddDays(1) : null,
@@ -24,12 +24,14 @@ public static class ProfileSearchCriteriaFactory
             request.Cities.CleanDistinct(),
             request.Educations.CleanDistinct(),
             request.MaritalStatuses.CleanDistinct().Select(value => EnumReader.Read<MaritalStatus>(value, "Marital status")).ToList(),
-            SearchLimit);
+            SearchLimit,
+            request.Text.TrimToNull(),
+            request.OwnerUserIds ?? []);
 
     public static bool UsesAdvancedFilters(this ProfileSearchRequest request) =>
         request.MinHeightCm.HasValue || request.MaxHeightCm.HasValue || request.Educations is { Count: > 0 } || request.MotherTongues is { Count: > 0 };
 
     public static int ReadPage(this ProfileSearchRequest request) => Math.Max(1, request.Page);
 
-    public static int ReadPageSize(this ProfileSearchRequest request) => Math.Clamp(request.PageSize, 1, 50);
+    public static int ReadPageSize(this ProfileSearchRequest request) => Math.Clamp(request.PageSize, 1, 100);
 }

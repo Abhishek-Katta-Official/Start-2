@@ -4,6 +4,7 @@ import { actOnInterest, findReceived, readInterestDetail, sendInterest } from '.
 import { adminToken, createQaPeople, createQaPerson, type QaPerson } from '../data/qa/qaPeople';
 import { okApi, rawApi } from '../data/qa/rawApi';
 import { backdateReceivedInterests, expireInterest } from '../data/qa/runSql';
+import { chooseLakshmi, givePermission, lakshmi, sendFor } from '../data/qa/qaMatchmaker';
 import { exactText, openPortalPath, pick, portals, saveShot, signInOnPortal } from '../support/qaPortal';
 
 const kindMessage = 'They have decided not to take this forward. We wish you the very best.';
@@ -121,8 +122,10 @@ test.describe('INT-42 reply-pending pause', () => {
     await saveShot(page, 'int42-send-refused-in-search');
   });
 
-  test('a platform admin sending for the member bypasses the pause', async () => {
-    const response = await rawApi(`interests/members/${busy.userId}`, { method: 'POST', token: await adminToken(), body: { receiverUserId: bypassTarget.userId, message: 'Sent by the bureau' } });
+  test('the matchmaker sending with the member\'s permission bypasses the pause', async () => {
+    await chooseLakshmi(busy);
+    await givePermission(busy, ['interest.send']);
+    const response = await sendFor(busy, bypassTarget, await lakshmi.token());
     expect(response.status, JSON.stringify(response.body).slice(0, 200)).toBe(200);
   });
 

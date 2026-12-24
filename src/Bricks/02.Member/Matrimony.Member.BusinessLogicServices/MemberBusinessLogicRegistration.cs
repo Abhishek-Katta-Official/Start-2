@@ -1,6 +1,7 @@
 using Matrimony.Member.BusinessLogicServices.Helpers;
 using Matrimony.Member.BusinessLogicServices.Interfaces;
 using Matrimony.Member.BusinessLogicServices.Services;
+using Matrimony.SharedKernel.Matchmaking;
 using Matrimony.SharedKernel.Members;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -33,6 +34,8 @@ public static class MemberBusinessLogicRegistration
             .AddScoped<IMemberPlacementReader, MemberPlacementReader>()
             .AddScoped<IMemberConsentReader, MemberConsentReader>()
             .AddScoped<IMemberStatusReader, MemberStatusReader>()
+            .AddScoped<IAssistedMemberSource, AssistedMemberSource>()
+            .AddScoped<IMatchmakerEventSubscriber, MemberMatchmakerSubscriber>()
             .AddScoped<IMemberEventSubscriber, MemberNotificationSubscriber>()
             .AddScoped<MemberOutboxDispatcher>();
 
@@ -48,7 +51,7 @@ public static class MemberBusinessLogicRegistration
         services
             .AddScoped<RegistrationSubjectResolver>().AddScoped<RegistrationBureauResolver>().AddScoped<RegistrationPlanner>().AddScoped<LegacyRegistrationPlanner>()
             .AddScoped<MemberRegistrar>().AddScoped<MemberBureauWriter>().AddScoped<MemberBureauSync>().AddScoped<MemberTransferWriter>()
-            .AddScoped<MemberStartFlow>().AddScoped<MemberDuplicateChecker>().AddScoped<MemberLinkManager>().AddScoped<MemberGrantWriter>()
+            .AddScoped<MemberStartFlow>().AddScoped<MemberMatchmakerLink>().AddScoped<MemberDuplicateChecker>().AddScoped<MemberLinkManager>().AddScoped<MemberGrantWriter>()
             .AddScoped<MemberLifecycleChanger>().AddScoped<MemberClosureWorkflow>().AddScoped<MemberMergeLinkMover>().AddScoped<MemberMergeRecordMover>()
             .AddScoped<MemberMergeExecutor>().AddScoped<MemberMergePreviewer>();
 }
