@@ -32,7 +32,7 @@ public sealed class BranchTransferService(BranchAccess access, IBranchTransferRe
 
     public async Task<BranchTransferResponse> AcceptAsync(Guid staffUserId, Guid transferId, AnswerTransferRequest request, CancellationToken cancellationToken)
     {
-        await committer.RunAsync(async () => (await writer.RequireForAnswerAsync(staffUserId, transferId, cancellationToken)).Accept(recorder.For(staffUserId, BranchText.ReadNote(request.Note))), cancellationToken);
+        await committer.RunAsync(async () => (await writer.RequireForAcceptAsync(staffUserId, transferId, cancellationToken)).Accept(recorder.For(staffUserId, BranchText.ReadNote(request.Note))), cancellationToken);
         await completer.TryCompleteAsync(transferId, cancellationToken);
         return await ReadAsync(staffUserId, transferId, cancellationToken);
     }

@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Matrimony.Branch.BusinessLogicServices.Services;
 
-public sealed class BranchUpkeepRunner(IBranchTransferRepository transfers, TransferCompleter completer, BranchRecorder recorder, BranchCommitter committer)
+public sealed class BranchUpkeepRunner(IBranchTransferRepository transfers, TransferCompleter completer, TransferSettler settler, BranchRecorder recorder, BranchCommitter committer)
 {
     public const string JobName = "branch.upkeep";
     public const int BatchSize = 200;
@@ -16,6 +16,7 @@ public sealed class BranchUpkeepRunner(IBranchTransferRepository transfers, Tran
     {
         await committer.TryRunAsync(() => ExpireAsync(cancellationToken), cancellationToken);
         foreach (var transferId in await transfers.ListAcceptedIdsAsync(BatchSize, cancellationToken)) await completer.TryCompleteAsync(transferId, cancellationToken);
+        foreach (var memberUserId in await transfers.ListMembersWithOpenMoveAsync(BatchSize, cancellationToken)) await settler.SettleAsync(memberUserId, cancellationToken);
     }
 
     private async Task ExpireAsync(CancellationToken cancellationToken)

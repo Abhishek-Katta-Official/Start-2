@@ -30,7 +30,7 @@ public sealed class SubscriptionOutboxDispatcher(ISubscriptionOutboxRepository o
     {
         try
         {
-            await Task.WhenAll(subscribers.Select(subscriber => subscriber.HandleAsync(ToEnvelope(message), cancellationToken)));
+            await subscribers.HandleInTurnAsync(subscriber => subscriber.HandleAsync(ToEnvelope(message), cancellationToken));
             message.MarkPublished(timeProvider.GetUtcNow());
         }
         catch (Exception exception)

@@ -7,10 +7,11 @@ using Matrimony.Matchmaker.Domain.Values;
 using Matrimony.SharedKernel.Matchmaking;
 using Matrimony.SharedKernel;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace Matrimony.Matchmaker.BusinessLogicServices.Services;
 
-public sealed class AssignmentRepairer(IAssistedMemberSource source, IAssistedMemberCorrector corrector, IMatchmakerAssignmentRepository assignments, IMatchmakerOutboxRepository outbox, AssignmentWriter writer, TimeProvider timeProvider)
+public sealed class AssignmentRepairer(IAssistedMemberSource source, IAssistedMemberCorrector corrector, IMatchmakerAssignmentRepository assignments, IMatchmakerOutboxRepository outbox, AssignmentWriter writer, TimeProvider timeProvider, ILogger<AssignmentRepairer> logger)
 {
     public const string JobName = "matchmaker.repair-assignments";
 
@@ -30,13 +31,25 @@ public sealed class AssignmentRepairer(IAssistedMemberSource source, IAssistedMe
     private async Task FinishAllAsync(IReadOnlyList<AssistedMember> members, IReadOnlyDictionary<Guid, MatchmakerAssignment> active, CancellationToken cancellationToken)
     {
         var undelivered = await outbox.ListUndeliveredMembersAsync(cancellationToken);
-        foreach (var member in FindUnfinished(members, active)) await FinishAsync(member, active.GetValueOrDefault(member.MemberUserId), undelivered, cancellationToken);
+        foreach (var member in FindUnfinished(members, active)) await TryAsync(() => FinishAsync(member, active.GetValueOrDefault(member.MemberUserId), undelivered, cancellationToken));
     }
 
     private async Task EndAllAsync(IReadOnlyList<AssistedMember> members, IReadOnlyDictionary<Guid, MatchmakerAssignment> active, CancellationToken cancellationToken)
     {
         var undelivered = await outbox.ListUndeliveredMembersAsync(cancellationToken);
-        foreach (var assignment in FindAbandoned(members, active)) await EndAsync(assignment, undelivered, cancellationToken);
+        foreach (var assignment in FindAbandoned(members, active)) await TryAsync(() => EndAsync(assignment, undelivered, cancellationToken));
+    }
+
+    private async Task TryAsync(Func<Task> repair)
+    {
+        try
+        {
+            await repair();
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            logger.LogWarning(exception, "One assignment could not be repaired now and will be tried again.");
+        }
     }
 
     private List<AssistedMember> FindUnfinished(IReadOnlyList<AssistedMember> members, IReadOnlyDictionary<Guid, MatchmakerAssignment> active)
@@ -66,7 +79,7 @@ public sealed class AssignmentRepairer(IAssistedMemberSource source, IAssistedMe
             await writer.AssignAsync(member.MapToRepairOrder(), cancellationToken);
             return true;
         }
-        catch (BusinessRuleException)
+        catch (BusinessRuleException refusal) when (refusal.Code != MatchmakerErrors.ConflictCode)
         {
             return false;
         }

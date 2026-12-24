@@ -8,5 +8,6 @@ export interface MatchmakerDeskRecord {
   status: string;
   activeCount: number;
   capacityLimit: number;
+  revision: number;
   availableActions: string[];
 }

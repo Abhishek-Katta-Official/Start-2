@@ -17,6 +17,10 @@ public interface IBranchTransferRepository
 
     Task<IReadOnlyList<BranchTransfer>> ListUnfinishedByBranchesAsync(IReadOnlyCollection<Guid> branchIds, CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<BranchTransfer>> ListEditableByMemberAsync(Guid memberUserId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<Guid>> ListMembersWithOpenMoveAsync(int take, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<Guid>> ListAcceptedIdsAsync(int take, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<BranchTransfer>> ListDueAsync(DateTimeOffset now, int take, CancellationToken cancellationToken);

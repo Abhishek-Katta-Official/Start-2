@@ -15,7 +15,7 @@ export function BranchMatchmakers({ detail }: BranchSectionProps) {
       {records.list.isPending && <ActivityIndicator color={colors.primary} />}
       {records.list.data?.length === 0 && <Notice tone="info" title="No matchmakers at this branch yet" />}
       <ResponsiveGrid>
-        {(records.list.data ?? []).map((record) => <MatchmakerRecordCard key={`${record.id}-${record.status}`} record={record} records={records} />)}
+        {(records.list.data ?? []).map((record) => <MatchmakerRecordCard key={`${record.id}-${record.status}-${record.revision}`} record={record} records={records} />)}
       </ResponsiveGrid>
       {detail.branch.status === 'Active' && <NewMatchmakerForm key={records.list.data?.length ?? 0} detail={detail} records={records} />}
     </>

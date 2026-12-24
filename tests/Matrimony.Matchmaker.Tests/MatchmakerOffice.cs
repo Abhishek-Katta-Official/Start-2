@@ -27,7 +27,7 @@ public sealed class MatchmakerOffice : IAsyncDisposable
 
     public MatchmakerOffice()
     {
-        services = Register(new ServiceCollection()).BuildServiceProvider(validateScopes: true);
+        services = Register(new ServiceCollection().AddLogging()).BuildServiceProvider(validateScopes: true);
         scope = services.CreateAsyncScope();
         (Lakshmi, Kiran) = (Hire("Lakshmi P."), Hire("Kiran V."));
         EmploySupervisor();

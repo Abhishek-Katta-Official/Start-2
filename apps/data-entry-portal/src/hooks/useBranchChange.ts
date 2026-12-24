@@ -1,11 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { branchKeys, type BranchDeskDetail } from '@matrimony/api-client';
+import type { BranchSectionProps } from '../types/BranchSectionProps';
 
-export function useBranchChange(branchId: string) {
+export function useBranchChange({ detail, onSaved }: BranchSectionProps) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (change: () => Promise<BranchDeskDetail>) => change(),
-    onSuccess: (detail) => client.setQueryData(branchKeys.deskBranch(branchId), detail),
+    onSuccess: (saved) => [client.setQueryData(branchKeys.deskBranch(detail.branch.id), saved), onSaved?.(saved)],
     onSettled: () => client.invalidateQueries({ queryKey: branchKeys.all }),
   });
 }

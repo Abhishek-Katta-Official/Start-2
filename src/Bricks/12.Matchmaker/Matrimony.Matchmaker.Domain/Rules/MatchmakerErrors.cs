@@ -4,6 +4,8 @@ namespace Matrimony.Matchmaker.Domain.Rules;
 
 public static class MatchmakerErrors
 {
+    public const string ConflictCode = "matchmaker.conflict";
+
     public const string PermissionWithdrawnCode = "matchmaker.permission_withdrawn";
 
     public static BusinessRuleException Invalid(string reason, string message) => new($"matchmaker.{reason}", message);

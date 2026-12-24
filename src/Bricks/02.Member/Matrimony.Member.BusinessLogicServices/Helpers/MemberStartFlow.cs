@@ -13,6 +13,7 @@ public sealed class MemberStartFlow(
     MemberRegistrar registrar,
     MemberAccessGuard guard,
     MemberBureauSync bureauSync,
+    MemberBureauWriter bureau,
     MemberLifecycleChanger lifecycle,
     MemberLookup lookup,
     MemberMatchmakerLink matchmakers,
@@ -25,6 +26,14 @@ public sealed class MemberStartFlow(
         await EnsureCanChangeAsync(actorUserId, existing, MemberOperation.Update, cancellationToken);
         existing.ChangeProfileFor(profileFor);
         return existing;
+    }
+
+    public async Task<MemberAccount> ChoosePathAsync(Guid userId, MatchmakingPath path, CancellationToken cancellationToken)
+    {
+        var member = await lookup.RequireByUserAsync(userId, cancellationToken);
+        member.ChoosePath(path);
+        if (member.BranchId is null) await bureau.LeaveBranchAsync(member, clock.For(userId), cancellationToken);
+        return member;
     }
 
     public async Task<MemberAccount> AssignBureauAsync(Guid actorUserId, Guid userId, AssignBureauRequest request, CancellationToken cancellationToken)

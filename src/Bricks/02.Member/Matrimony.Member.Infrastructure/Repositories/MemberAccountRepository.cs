@@ -41,6 +41,12 @@ public sealed class MemberAccountRepository(MemberDbContext context) : IMemberAc
             .OrderByDescending(member => member.UpdatedOn)
             .ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<MemberAccount>> ListWithMatchmakerAsync(CancellationToken cancellationToken) =>
+        await context.MemberAccounts
+            .AsNoTracking()
+            .Where(member => member.MatchmakerId != null && member.Status != MemberAccountStatus.Closed && member.Status != MemberAccountStatus.Merged)
+            .ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyDictionary<Guid, int>> CountOpenByBranchAsync(IReadOnlyCollection<Guid> branchIds, CancellationToken cancellationToken) =>
         await context.MemberAccounts
             .Where(member => member.BranchId != null && branchIds.Contains(member.BranchId.Value) && member.Status != MemberAccountStatus.Closed && member.Status != MemberAccountStatus.Merged)

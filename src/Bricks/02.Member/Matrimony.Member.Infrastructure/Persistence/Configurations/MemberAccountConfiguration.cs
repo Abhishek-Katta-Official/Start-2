@@ -11,9 +11,6 @@ public sealed class MemberAccountConfiguration : IEntityTypeConfiguration<Member
     {
         builder.ToTable("MemberAccounts");
         builder.MapColumns();
-        builder.HasIndex(member => member.UserId).IsUnique();
-        builder.HasIndex(member => member.PublicId).IsUnique();
-        builder.HasIndex(member => member.MemberNumber).IsUnique();
-        builder.HasIndex(member => new { member.Status, member.MemberType, member.RegisteredOn });
+        builder.MapIndexes();
     }
 }

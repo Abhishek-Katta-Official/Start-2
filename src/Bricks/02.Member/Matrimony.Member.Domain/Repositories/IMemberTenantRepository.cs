@@ -10,6 +10,8 @@ public interface IMemberTenantRepository
 
     Task<IReadOnlyList<MemberTenant>> ListByMemberAsync(Guid memberId, CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<MemberTenant>> ListByMemberInAnyTenantAsync(Guid memberId, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<MemberTenant>> ListActiveByMembersAsync(IReadOnlyCollection<Guid> memberIds, CancellationToken cancellationToken);
 
     Task<bool> IsExternalReferenceTakenAsync(Guid tenantId, string externalReference, Guid? exceptMemberId, CancellationToken cancellationToken);

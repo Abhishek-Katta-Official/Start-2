@@ -29,6 +29,8 @@ public sealed class MatchmakerStaff : AuditableEntity, ITenantScoped
 
     public int AssignmentRevision { get; private set; }
 
+    public int Revision { get; private set; }
+
     public bool IsActive => Status == MatchmakerStaffStatus.Active;
 
     public bool IsServing => Status is MatchmakerStaffStatus.Active or MatchmakerStaffStatus.Paused;
@@ -43,9 +45,14 @@ public sealed class MatchmakerStaff : AuditableEntity, ITenantScoped
     };
 
     public void Describe(MatchmakerDetails details) =>
-        (DisplayName, Languages, YearsOfExperience) = (details.DisplayName, details.Languages, details.YearsOfExperience);
+        (DisplayName, Languages, YearsOfExperience, Revision) = (details.DisplayName, details.Languages, details.YearsOfExperience, Revision + 1);
 
-    public void Apply(MatchmakerAction action) => Status = MatchmakerRecordRules.Resolve(Status, action);
+    public void Apply(MatchmakerAction action) => (Status, Revision) = (MatchmakerRecordRules.Resolve(Status, action), Revision + 1);
+
+    public void EnsureRevision(int expectedRevision)
+    {
+        if (Revision != expectedRevision) throw MatchmakerErrors.Conflict("Someone else changed this matchmaker. Check the latest details and try again.");
+    }
 
     public void ChangeCapacity(int limit) => CapacityLimit = CapacityRules.Require(limit);
 

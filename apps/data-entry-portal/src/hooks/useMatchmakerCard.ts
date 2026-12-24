@@ -10,6 +10,6 @@ export function useMatchmakerCard({ record, records }: MatchmakerRecordCardProps
   const [reason, setReason] = useState('');
   const form = useFormState(mapMatchmakerForm(record));
   const close = () => setMode(null);
-  const save = () => records.change.mutate(() => matchmakerRecordsApi.update(record.id, mapMatchmakerDetails(form.values)), { onSuccess: close });
-  return { mode, open: setMode, close, reason, setReason, form, save, apply: (action: string) => records.change.mutate(() => matchmakerRecordsApi.changeStatus(record.id, action, toNoteOrNull(reason)), { onSuccess: close }) };
+  const save = () => records.change.mutate(() => matchmakerRecordsApi.update(record.id, { ...mapMatchmakerDetails(form.values), expectedRevision: record.revision }), { onSuccess: close });
+  return { mode, open: setMode, close, reason, setReason, form, save, apply: (action: string) => records.change.mutate(() => matchmakerRecordsApi.changeStatus(record.id, action, toNoteOrNull(reason), record.revision), { onSuccess: close }) };
 }

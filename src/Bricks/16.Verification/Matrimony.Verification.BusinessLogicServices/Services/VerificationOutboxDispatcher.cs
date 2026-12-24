@@ -27,7 +27,7 @@ public sealed class VerificationOutboxDispatcher(IVerificationOutboxRepository o
     {
         try
         {
-            foreach (var subscriber in subscribers) await subscriber.HandleAsync(ToEnvelope(message), cancellationToken);
+            await subscribers.HandleInTurnAsync(subscriber => subscriber.HandleAsync(ToEnvelope(message), cancellationToken));
             message.MarkPublished(timeProvider.GetUtcNow());
         }
         catch (Exception exception)

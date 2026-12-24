@@ -30,11 +30,24 @@ public sealed class TransferWriter(BranchAccess access, IBureauBranchRepository 
         return transfer;
     }
 
+    public async Task<BranchTransfer> RequireForAcceptAsync(Guid staffUserId, Guid transferId, CancellationToken cancellationToken)
+    {
+        var transfer = await RequireForAnswerAsync(staffUserId, transferId, cancellationToken);
+        if (transfer.IsOpen) await EnsureStillOpenAsync(transfer, cancellationToken);
+        return transfer;
+    }
+
     public async Task<BranchTransfer> RequireForCancelAsync(Guid staffUserId, Guid transferId, CancellationToken cancellationToken)
     {
         var transfer = await RequireAsync(transferId, cancellationToken);
         await access.RequireAsync(staffUserId, transfer.FromBranchId, BranchPermissions.RequestTransfer, cancellationToken);
         return transfer;
+    }
+
+    private async Task EnsureStillOpenAsync(BranchTransfer transfer, CancellationToken cancellationToken)
+    {
+        if (await branches.FindInAnyTenantAsync(transfer.ToBranchId, cancellationToken) is not { IsActive: true }) throw BranchErrors.Unavailable();
+        TransferRules.EnsureServed(await statuses.FindStatusAsync(transfer.MemberUserId, cancellationToken));
     }
 
     private async Task<BureauBranch> FindOriginAsync(Guid memberUserId, CancellationToken cancellationToken) =>

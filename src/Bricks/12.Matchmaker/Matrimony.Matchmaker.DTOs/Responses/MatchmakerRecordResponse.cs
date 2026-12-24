@@ -10,4 +10,5 @@ public sealed record MatchmakerRecordResponse(
     string Status,
     int ActiveCount,
     int CapacityLimit,
+    int Revision,
     IReadOnlyList<string> AvailableActions);

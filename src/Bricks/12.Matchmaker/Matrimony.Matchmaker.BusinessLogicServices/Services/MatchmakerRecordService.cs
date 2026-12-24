@@ -47,7 +47,7 @@ public sealed class MatchmakerRecordService(DeskAccess access, IMatchmakerStaffR
 
     public async Task<IReadOnlyList<MatchmakerRecordResponse>> ChangeStatusAsync(Guid staffUserId, Guid matchmakerId, MatchmakerAction action, ChangeMatchmakerStatusRequest request, CancellationToken cancellationToken)
     {
-        await committer.RunAsync(() => writer.PrepareStatusAsync(staffUserId, matchmakerId, action, request.Reason, cancellationToken), cancellationToken);
+        await committer.RunAsync(() => writer.PrepareStatusAsync(staffUserId, matchmakerId, action, request, cancellationToken), cancellationToken);
         return await ListBesideAsync(staffUserId, matchmakerId, cancellationToken);
     }
 

@@ -7,9 +7,9 @@ import { BranchFacts } from './BranchFacts';
 import { BranchFields } from './BranchFields';
 import { BranchStatusCard } from './BranchStatusCard';
 
-export function BranchDetailsForm({ detail }: BranchSectionProps) {
+export function BranchDetailsForm({ detail, onSaved }: BranchSectionProps) {
   const form = useFormState(mapBranchForm(detail.branch));
-  const change = useBranchChange(detail.branch.id);
+  const change = useBranchChange({ detail, onSaved });
   return (
     <>
       {detail.canEdit ? (
@@ -21,7 +21,7 @@ export function BranchDetailsForm({ detail }: BranchSectionProps) {
       ) : (
         <BranchFacts detail={detail} />
       )}
-      {detail.allowedActions.length > 0 && <BranchStatusCard detail={detail} />}
+      {detail.allowedActions.length > 0 && <BranchStatusCard detail={detail} onSaved={onSaved} />}
     </>
   );
 }

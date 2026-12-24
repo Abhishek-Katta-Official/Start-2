@@ -40,8 +40,7 @@ public sealed class MemberAccountService(
 
     public async Task<MemberAccountResponse> ChoosePathAsync(Guid userId, ChoosePathRequest request, CancellationToken cancellationToken)
     {
-        var member = await lookup.RequireByUserAsync(userId, cancellationToken);
-        member.ChoosePath(EnumReader.Read<MatchmakingPath>(request.Path, "Path"));
+        var member = await startFlow.ChoosePathAsync(userId, EnumReader.Read<MatchmakingPath>(request.Path, "Path"), cancellationToken);
         var response = await committer.CommitAsync(member.MapToResponse(), cancellationToken);
         await matchmakers.ReleaseWhenLeftAsync(member, cancellationToken);
         return response;

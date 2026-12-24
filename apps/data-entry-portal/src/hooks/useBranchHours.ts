@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { branchDeskApi, type BranchClosedDate, type BranchDeskDetail, type BranchOpeningPeriod } from '@matrimony/api-client';
+import { branchDeskApi, type BranchClosedDate, type BranchOpeningPeriod } from '@matrimony/api-client';
 import { mergePeriods } from '../mappers/branchHoursMapper';
 import type { BranchHoursDraft } from '../types/BranchHoursDraft';
+import type { BranchSectionProps } from '../types/BranchSectionProps';
 import { useBranchChange } from './useBranchChange';
 
-export function useBranchHours(detail: BranchDeskDetail) {
+export function useBranchHours({ detail, onSaved }: BranchSectionProps) {
   const [draft, setDraft] = useState<BranchHoursDraft>({ periods: detail.opening.periods, closedDates: detail.opening.closedDates });
-  const change = useBranchChange(detail.branch.id);
+  const change = useBranchChange({ detail, onSaved });
   return {
     draft,
     change,

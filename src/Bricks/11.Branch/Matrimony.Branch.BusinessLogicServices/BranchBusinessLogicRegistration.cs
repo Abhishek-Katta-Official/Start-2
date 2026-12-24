@@ -4,6 +4,7 @@ using Matrimony.Branch.BusinessLogicServices.Services;
 using Matrimony.SharedKernel.Authorization;
 using Matrimony.SharedKernel.Branches;
 using Matrimony.SharedKernel.Directory;
+using Matrimony.SharedKernel.Members;
 using Matrimony.SharedKernel.Tenancy;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.DependencyInjection;
@@ -36,6 +37,7 @@ public static class BranchBusinessLogicRegistration
             .AddScoped<IBranchDirectory, BranchDirectory>()
             .AddScoped<IBranchProvisioner, BranchProvisioner>()
             .AddScoped<IBranchWorkCounter, BranchMoveCounter>()
+            .AddScoped<IMemberEventSubscriber, BranchMemberEventSubscriber>()
             .AddScoped<IBranchEventSubscriber, BranchNotificationSubscriber>();
 
     private static IServiceCollection AddBranchHelpers(this IServiceCollection services) =>
@@ -43,5 +45,5 @@ public static class BranchBusinessLogicRegistration
             .AddScoped<BranchAccess>().AddScoped<BranchCommitter>().AddScoped<BranchRecorder>()
             .AddScoped<BranchCalendarReader>().AddScoped<BranchWorkReader>().AddScoped<BranchFileReader>()
             .AddScoped<BranchStatusChanger>().AddScoped<BranchWriter>()
-            .AddScoped<TransferWriter>().AddScoped<TransferCompleter>().AddScoped<TransferDescriber>();
+            .AddScoped<TransferWriter>().AddScoped<TransferCompleter>().AddScoped<TransferDescriber>().AddScoped<TransferSettler>();
 }

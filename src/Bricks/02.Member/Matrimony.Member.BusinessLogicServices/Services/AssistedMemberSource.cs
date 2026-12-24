@@ -7,8 +7,5 @@ namespace Matrimony.Member.BusinessLogicServices.Services;
 public sealed class AssistedMemberSource(IMemberAccountRepository accounts) : IAssistedMemberSource
 {
     public async Task<IReadOnlyList<AssistedMember>> ListAsync(CancellationToken cancellationToken) =>
-        (await accounts.ListAsync(cancellationToken))
-            .Where(member => member.MatchmakerId is not null && !member.IsTerminal)
-            .Select(member => member.MapToAssistedMember())
-            .ToList();
+        (await accounts.ListWithMatchmakerAsync(cancellationToken)).Select(member => member.MapToAssistedMember()).ToList();
 }

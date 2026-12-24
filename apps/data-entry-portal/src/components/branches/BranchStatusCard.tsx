@@ -2,8 +2,8 @@ import { FormCard, Notice, PremiumButton, SelectField, TextField, describeError 
 import { useBranchStatus } from '../../hooks/useBranchStatus';
 import type { BranchSectionProps } from '../../types/BranchSectionProps';
 
-export function BranchStatusCard({ detail }: BranchSectionProps) {
-  const status = useBranchStatus(detail);
+export function BranchStatusCard({ detail, onSaved }: BranchSectionProps) {
+  const status = useBranchStatus({ detail, onSaved });
   const chosen = status.chosen;
   return (
     <FormCard title="Open, pause or close" subtitle={chosen.note}>

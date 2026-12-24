@@ -91,6 +91,10 @@ public sealed class InMemoryBranchStore : IBureauBranchRepository, IBranchCalend
     public Task<IReadOnlyList<BranchTransfer>> ListUnfinishedByBranchesAsync(IReadOnlyCollection<Guid> branchIds, CancellationToken cancellationToken) =>
         ToTask(Transfers.Where(transfer => IsUnfinished(transfer) && (branchIds.Contains(transfer.FromBranchId) || branchIds.Contains(transfer.ToBranchId))));
 
+    public Task<IReadOnlyList<BranchTransfer>> ListEditableByMemberAsync(Guid memberUserId, CancellationToken cancellationToken) => ToTask(Transfers.Where(transfer => transfer.MemberUserId == memberUserId));
+
+    public Task<IReadOnlyList<Guid>> ListMembersWithOpenMoveAsync(int take, CancellationToken cancellationToken) => ToTask(Transfers.Where(transfer => transfer.IsOpen).Select(transfer => transfer.MemberUserId));
+
     public Task<IReadOnlyList<Guid>> ListAcceptedIdsAsync(int take, CancellationToken cancellationToken) => ToTask(Transfers.Where(transfer => transfer.Status == BranchTransferStatus.Accepted).Select(transfer => transfer.Id));
 
     public Task<IReadOnlyList<BranchTransfer>> ListDueAsync(DateTimeOffset now, int take, CancellationToken cancellationToken) => ToTask(Transfers.Where(transfer => transfer.IsOpen && transfer.ExpiresOn <= now));

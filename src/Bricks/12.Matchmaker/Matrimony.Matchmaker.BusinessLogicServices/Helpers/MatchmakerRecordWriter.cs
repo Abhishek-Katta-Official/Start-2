@@ -23,17 +23,18 @@ public sealed class MatchmakerRecordWriter(DeskAccess access, IMatchmakerStaffRe
     {
         await access.EnsurePermissionAsync(staffUserId, MatchmakerPermissions.RecordManage, cancellationToken);
         var matchmaker = await RequireCoveredAsync(staffUserId, matchmakerId, cancellationToken);
+        matchmaker.EnsureRevision(request.ExpectedRevision);
         matchmaker.Describe(MatchmakerRecordRules.Require(request.DisplayName, request.Languages, request.YearsOfExperience));
         recorder.RecordAbout(matchmaker, MatchmakerActivityActions.RecordChanged, null, staffUserId);
     }
 
-    public async Task PrepareStatusAsync(Guid staffUserId, Guid matchmakerId, MatchmakerAction action, string? reason, CancellationToken cancellationToken)
+    public async Task PrepareStatusAsync(Guid staffUserId, Guid matchmakerId, MatchmakerAction action, ChangeMatchmakerStatusRequest request, CancellationToken cancellationToken)
     {
         await access.EnsurePermissionAsync(staffUserId, MatchmakerPermissions.RecordManage, cancellationToken);
         var matchmaker = await RequireCoveredAsync(staffUserId, matchmakerId, cancellationToken);
-        if (action == MatchmakerAction.Archive) await EnsureNoMembersAsync(matchmakerId, cancellationToken);
-        matchmaker.Apply(action);
-        recorder.RecordAbout(matchmaker, MatchmakerRecordRules.DescribeActivity(action), ReadReason(action, reason), staffUserId);
+        matchmaker.EnsureRevision(request.ExpectedRevision);
+        await ApplyAsync(matchmaker, action, cancellationToken);
+        recorder.RecordAbout(matchmaker, MatchmakerRecordRules.DescribeActivity(action), ReadReason(action, request.Reason), staffUserId);
     }
 
     public async Task<MatchmakerStaff> RequireCoveredAsync(Guid staffUserId, Guid matchmakerId, CancellationToken cancellationToken)
@@ -53,6 +54,12 @@ public sealed class MatchmakerRecordWriter(DeskAccess access, IMatchmakerStaffRe
 
     private static string? ReadReason(MatchmakerAction action, string? reason) =>
         action == MatchmakerAction.Resume ? MatchmakerText.ReadNote(reason) : MatchmakerText.RequireReason(reason, MatchmakerText.ShortMinimum);
+
+    private async Task ApplyAsync(MatchmakerStaff matchmaker, MatchmakerAction action, CancellationToken cancellationToken)
+    {
+        if (action == MatchmakerAction.Archive) await EnsureNoMembersAsync(matchmaker.Id, cancellationToken);
+        matchmaker.Apply(action);
+    }
 
     private async Task EnsureNoMembersAsync(Guid matchmakerId, CancellationToken cancellationToken)
     {

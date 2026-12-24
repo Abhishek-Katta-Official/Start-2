@@ -69,6 +69,15 @@ public sealed class BranchTransfer : AuditableEntity
         if (IsOpen && ExpiresOn <= now) Status = BranchTransferStatus.Expired;
     }
 
+    public bool Withdraw(DateTimeOffset now, string note)
+    {
+        if (!IsOpen) return false;
+        (Status, DecidedOn, DecisionNote) = (BranchTransferStatus.Cancelled, now, note);
+        return true;
+    }
+
+    public void Forget() => (Reason, DecisionNote) = (string.Empty, null);
+
     public bool Complete(DateTimeOffset now)
     {
         if (Status != BranchTransferStatus.Accepted) return false;

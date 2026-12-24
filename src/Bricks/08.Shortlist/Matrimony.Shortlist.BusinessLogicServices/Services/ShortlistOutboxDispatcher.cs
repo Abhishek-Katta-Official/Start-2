@@ -31,7 +31,7 @@ public sealed class ShortlistOutboxDispatcher(IShortlistOutboxRepository outbox,
     {
         try
         {
-            await Task.WhenAll(subscribers.Select(subscriber => subscriber.HandleAsync(ShortlistEventEnvelopeReader.Read(message), cancellationToken)));
+            await subscribers.HandleInTurnAsync(subscriber => subscriber.HandleAsync(ShortlistEventEnvelopeReader.Read(message), cancellationToken));
             message.MarkPublished(timeProvider.GetUtcNow());
         }
         catch (Exception exception)

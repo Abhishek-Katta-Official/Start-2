@@ -57,6 +57,25 @@ public sealed class AssignmentRepairTests
         Assert.False(office.Store.Assignments.Single().IsActive);
     }
 
+    [Fact]
+    public async Task One_busy_member_does_not_stop_the_others()
+    {
+        await using var office = new MatchmakerOffice();
+        var other = WantTwoWithTheFirstBusy(office);
+        office.Kiran.Apply(MatchmakerAction.Pause);
+        await RepairAsync(office);
+        Assert.Equal([other], office.Platform.Corrections.Keys);
+    }
+
+    private static Guid WantTwoWithTheFirstBusy(MatchmakerOffice office)
+    {
+        var other = Guid.NewGuid();
+        Want(office, office.Kiran.Id);
+        office.Platform.AssistedMembers.Add(office.Platform.AssistedMembers[0] with { MemberUserId = other });
+        office.Platform.BusyMember = office.Member;
+        return other;
+    }
+
     private static void Want(MatchmakerOffice office, Guid matchmakerId, TimeSpan? age = null) =>
         office.Platform.AssistedMembers.Add(new AssistedMember(office.Member, matchmakerId, MatchmakerOffice.Branch, office.Time.Now - (age ?? TimeSpan.FromHours(1))));
 

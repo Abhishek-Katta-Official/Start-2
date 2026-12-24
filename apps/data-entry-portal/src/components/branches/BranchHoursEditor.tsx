@@ -6,8 +6,8 @@ import { ClosedDateForm } from './ClosedDateForm';
 import { OpeningPeriodForm } from './OpeningPeriodForm';
 import { RemovableRow } from './RemovableRow';
 
-export function BranchHoursEditor({ detail }: BranchSectionProps) {
-  const hours = useBranchHours(detail);
+export function BranchHoursEditor({ detail, onSaved }: BranchSectionProps) {
+  const hours = useBranchHours({ detail, onSaved });
   const { periods, closedDates } = hours.draft;
   return (
     <FormCard title="Opening hours" subtitle={`Times are in ${detail.branch.timeZoneId}. A closing time before the opening time means the next day.`}>

@@ -3,6 +3,8 @@ using Matrimony.Branch.Domain.Enums;
 using Matrimony.Branch.Domain.Rules;
 using Matrimony.Integrations.Abstractions.Notifications;
 using Matrimony.SharedKernel;
+using Matrimony.SharedKernel.Branches;
+using Matrimony.SharedKernel.Members;
 
 namespace Matrimony.Branch.Tests;
 
@@ -131,6 +133,71 @@ public sealed class TransferTests
         await office.KeepUpAsync();
         Assert.Equal(BranchTransferStatus.Expired, Assert.Single(office.Store.Transfers).Status);
     }
+
+    [Fact]
+    public async Task A_member_who_changed_at_the_same_moment_is_moved_later()
+    {
+        await using var office = new BranchOffice();
+        var asked = await office.AskAsync();
+        office.Platform.MoveFailure = new MemberBranchMoveBusyException(new BusinessRuleException("member.concurrent_change", "Reload."));
+        Assert.Equal("Accepted", (await office.AcceptAsync(asked.Id)).Status);
+        office.Platform.MoveFailure = null;
+        Assert.Equal(BranchTransferStatus.Completed, await FinishAsync(office));
+    }
+
+    [Fact]
+    public async Task A_second_runner_changes_nothing_after_the_move()
+    {
+        await using var office = new BranchOffice();
+        var asked = await office.AskAsync();
+        await office.AcceptAsync(asked.Id);
+        await office.Get<TransferCompleter>().CompleteAsync(asked.Id, CancellationToken.None);
+        Assert.Single(office.Platform.Moves);
+    }
+
+    [Fact]
+    public async Task A_branch_that_paused_after_the_request_cannot_accept_and_the_request_stays()
+    {
+        await using var office = new BranchOffice();
+        var asked = await office.AskAsync();
+        await office.ChangeAsync(office.Karimnagar, BranchAction.Suspend);
+        Assert.Equal("branch.unavailable", await BranchOffice.RefusalAsync(() => office.AcceptAsync(asked.Id)));
+        Assert.True(Assert.Single(office.Store.Transfers).IsOpen);
+    }
+
+    [Fact]
+    public async Task A_member_who_changes_branch_ends_the_open_move()
+    {
+        await using var office = new BranchOffice();
+        await office.AskAsync();
+        office.Platform.Placements[office.Member] = new MemberPlacement(BranchOffice.Tenant, office.Karimnagar.Id);
+        await HearAsync(office, MemberEventTypes.MemberBranchTransferred);
+        Assert.Equal((BranchTransferStatus.Cancelled, TransferSettler.MemberMoved), (office.Store.Transfers.Single().Status, office.Store.Transfers.Single().DecisionNote));
+    }
+
+    [Theory]
+    [InlineData("Closed", BranchTransferStatus.Cancelled)]
+    [InlineData("Active", BranchTransferStatus.Requested)]
+    public async Task Upkeep_ends_only_the_moves_of_ended_memberships(string status, BranchTransferStatus expected)
+    {
+        await using var office = new BranchOffice();
+        await office.AskAsync();
+        office.Platform.Statuses[office.Member] = status;
+        Assert.Equal(expected, await FinishAsync(office));
+    }
+
+    [Fact]
+    public async Task A_deletion_request_ends_the_move_and_erases_the_words()
+    {
+        await using var office = new BranchOffice();
+        await office.AskAsync();
+        await HearAsync(office, MemberEventTypes.MemberDeletionRequested);
+        var transfer = Assert.Single(office.Store.Transfers);
+        Assert.Equal((BranchTransferStatus.Cancelled, string.Empty, (string?)null), (transfer.Status, transfer.Reason, transfer.DecisionNote));
+    }
+
+    private static Task HearAsync(BranchOffice office, string eventType) =>
+        office.Get<IMemberEventSubscriber>().HandleAsync(new MemberEventEnvelope(Guid.NewGuid(), eventType, Guid.NewGuid(), office.Member, null, "{}", office.Time.Now), CancellationToken.None);
 
     private static async Task<BranchTransferStatus> FinishAsync(BranchOffice office)
     {

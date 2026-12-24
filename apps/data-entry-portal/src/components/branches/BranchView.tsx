@@ -19,7 +19,7 @@ export function BranchView({ branchId }: BranchViewProps) {
     <>
       <BranchSummary detail={detail.data} />
       <SegmentedTabs tabs={branchTabs} active={tab} onChange={setTab} />
-      <BranchTabContent key={`${tab}-${detail.data.branch.revision}`} tab={tab} detail={detail.data} />
+      <BranchTabContent key={tab} tab={tab} detail={detail.data} />
     </>
   );
 }

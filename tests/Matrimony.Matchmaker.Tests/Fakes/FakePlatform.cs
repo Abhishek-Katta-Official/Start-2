@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel;
 using Matrimony.Integrations.Abstractions.Jobs;
 using Matrimony.SharedKernel.Authorization;
 using Matrimony.SharedKernel.Directory;
@@ -36,8 +37,11 @@ public sealed class FakePlatform : IProfileReferenceReader, IPermissionReader, I
 
     public Dictionary<Guid, Guid> OpenBranches { get; } = [];
 
+    public Guid? BusyMember { get; set; }
+
     public Task CorrectAsync(Guid memberUserId, Guid? matchmakerId, CancellationToken cancellationToken)
     {
+        if (memberUserId == BusyMember) return Task.FromException(new BusinessRuleException("member.concurrent_change", "Reload."));
         Corrections[memberUserId] = matchmakerId;
         return Task.CompletedTask;
     }

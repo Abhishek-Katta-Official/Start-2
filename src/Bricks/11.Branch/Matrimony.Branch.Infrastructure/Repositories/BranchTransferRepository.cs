@@ -33,6 +33,12 @@ public sealed class BranchTransferRepository(BranchDbContext context) : IBranchT
     public async Task<IReadOnlyList<BranchTransfer>> ListUnfinishedByBranchesAsync(IReadOnlyCollection<Guid> branchIds, CancellationToken cancellationToken) =>
         await Unfinished.AsNoTracking().Where(transfer => branchIds.Contains(transfer.FromBranchId) || branchIds.Contains(transfer.ToBranchId)).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<BranchTransfer>> ListEditableByMemberAsync(Guid memberUserId, CancellationToken cancellationToken) =>
+        await context.BranchTransfers.Where(transfer => transfer.MemberUserId == memberUserId).ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<Guid>> ListMembersWithOpenMoveAsync(int take, CancellationToken cancellationToken) =>
+        await context.BranchTransfers.Where(transfer => transfer.Status == BranchTransferStatus.Requested).OrderBy(transfer => transfer.RequestedOn).Take(take).Select(transfer => transfer.MemberUserId).ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyList<Guid>> ListAcceptedIdsAsync(int take, CancellationToken cancellationToken) =>
         await context.BranchTransfers.Where(transfer => transfer.Status == BranchTransferStatus.Accepted).OrderBy(transfer => transfer.DecidedOn).Take(take).Select(transfer => transfer.Id).ToListAsync(cancellationToken);
 

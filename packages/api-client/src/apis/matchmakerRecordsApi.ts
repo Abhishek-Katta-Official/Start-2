@@ -13,6 +13,6 @@ export const matchmakerRecordsApi = {
   list: (branchId: string) => requestJson<MatchmakerDeskRecord[]>(url(`?branchId=${branchId}`)),
   listHistory: (matchmakerId: string) => requestJson<MatchmakerRecordChange[]>(url(`/${matchmakerId}/history`)),
   create: (request: CreateMatchmakerRequest) => send('', 'POST', request),
-  update: (matchmakerId: string, request: MatchmakerDetailsRequest) => send(`/${matchmakerId}`, 'PUT', request),
-  changeStatus: (matchmakerId: string, action: string, reason: string | null) => send(`/${matchmakerId}/${action.toLowerCase()}`, 'POST', { reason }),
+  update: (matchmakerId: string, request: MatchmakerDetailsRequest & { expectedRevision: number }) => send(`/${matchmakerId}`, 'PUT', request),
+  changeStatus: (matchmakerId: string, action: string, reason: string | null, expectedRevision: number) => send(`/${matchmakerId}/${action.toLowerCase()}`, 'POST', { reason, expectedRevision }),
 };

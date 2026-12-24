@@ -8,6 +8,8 @@ namespace Matrimony.Member.Infrastructure.Repositories;
 
 public sealed class MemberUnitOfWork(MemberDbContext context) : IMemberUnitOfWork
 {
+    public void Reset() => context.ChangeTracker.Clear();
+
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
         var outboxCount = context.CollectOutboxMessages();

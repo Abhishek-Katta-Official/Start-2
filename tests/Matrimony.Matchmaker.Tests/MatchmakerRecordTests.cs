@@ -45,7 +45,7 @@ public sealed class MatchmakerRecordTests
     public async Task A_matchmaker_cannot_manage_records()
     {
         await using var office = new MatchmakerOffice();
-        Assert.Equal("matchmaker.forbidden", await MatchmakerOffice.RefusalAsync(() => office.Records.ChangeStatusAsync(office.Lakshmi.UserId, office.Kiran.Id, MatchmakerAction.Pause, new ChangeMatchmakerStatusRequest("On leave"), CancellationToken.None)));
+        Assert.Equal("matchmaker.forbidden", await MatchmakerOffice.RefusalAsync(() => office.Records.ChangeStatusAsync(office.Lakshmi.UserId, office.Kiran.Id, MatchmakerAction.Pause, new ChangeMatchmakerStatusRequest("On leave", 0), CancellationToken.None)));
     }
 
     [Fact]
@@ -97,9 +97,18 @@ public sealed class MatchmakerRecordTests
     {
         await using var office = new MatchmakerOffice();
         await ChangeAsync(office, office.Kiran, MatchmakerAction.Pause);
-        await office.Records.UpdateAsync(office.Supervisor, office.Kiran.Id, new UpdateMatchmakerRequest("Kiran Varma", "Telugu", 9), CancellationToken.None);
+        await office.Records.UpdateAsync(office.Supervisor, office.Kiran.Id, new UpdateMatchmakerRequest("Kiran Varma", "Telugu", 9, office.Kiran.Revision), CancellationToken.None);
         var history = await office.Records.ListHistoryAsync(office.Supervisor, office.Kiran.Id, CancellationToken.None);
         Assert.Equal([null, "On leave until May"], history.Select(entry => entry.Detail));
+    }
+
+    [Fact]
+    public async Task An_old_copy_never_overwrites_a_new_one()
+    {
+        await using var office = new MatchmakerOffice();
+        var seen = office.Kiran.Revision;
+        await ChangeAsync(office, office.Kiran, MatchmakerAction.Pause);
+        Assert.Equal("matchmaker.conflict", await MatchmakerOffice.RefusalAsync(() => office.Records.UpdateAsync(office.Supervisor, office.Kiran.Id, new UpdateMatchmakerRequest("Kiran Varma", "Telugu", 9, seen), CancellationToken.None)));
     }
 
     private static Guid Employ(MatchmakerOffice office)
@@ -113,5 +122,5 @@ public sealed class MatchmakerRecordTests
         office.Records.CreateAsync(office.Supervisor, new CreateMatchmakerRequest(MatchmakerOffice.Branch, userId, "Anitha R.", "Telugu, Hindi", 6, 40), CancellationToken.None);
 
     private static Task<IReadOnlyList<MatchmakerRecordResponse>> ChangeAsync(MatchmakerOffice office, MatchmakerStaff matchmaker, MatchmakerAction action) =>
-        office.Records.ChangeStatusAsync(office.Supervisor, matchmaker.Id, action, new ChangeMatchmakerStatusRequest("On leave until May"), CancellationToken.None);
+        office.Records.ChangeStatusAsync(office.Supervisor, matchmaker.Id, action, new ChangeMatchmakerStatusRequest("On leave until May", matchmaker.Revision), CancellationToken.None);
 }
