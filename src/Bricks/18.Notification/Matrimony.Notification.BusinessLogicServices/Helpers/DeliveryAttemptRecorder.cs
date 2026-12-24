@@ -10,9 +10,26 @@ using Microsoft.Extensions.Options;
 
 namespace Matrimony.Notification.BusinessLogicServices.Helpers;
 
-public sealed class DeliveryAttemptRecorder(INotificationOutboxRepository outbox, IJitterSource jitter, IOptions<NotificationOptions> options, TimeProvider timeProvider, ILogger<DeliveryAttemptRecorder> logger)
+public sealed class DeliveryAttemptRecorder(INotificationDeliveryRepository deliveries, NotificationAttemptCommitter committer, INotificationOutboxRepository outbox, IJitterSource jitter, IOptions<NotificationOptions> options, TimeProvider timeProvider, ILogger<DeliveryAttemptRecorder> logger)
 {
-    public void Record(UserNotification notification, NotificationDelivery delivery, DeliveryOutcome outcome)
+    public async Task RecordAsync(Guid notificationId, IReadOnlyList<DeliveryOutcome> outcomes, CancellationToken cancellationToken)
+    {
+        foreach (var _ in Enumerable.Range(0, ConcurrencyRetry.MaximumAttempts))
+        {
+            if (await TryRecordAsync(notificationId, outcomes, cancellationToken)) return;
+        }
+
+        logger.LogWarning("Notification {NotificationId} kept changing, so its {Count} send results were not saved", notificationId, outcomes.Count);
+    }
+
+    private async Task<bool> TryRecordAsync(Guid notificationId, IReadOnlyList<DeliveryOutcome> outcomes, CancellationToken cancellationToken)
+    {
+        if (await deliveries.FindWithDeliveriesAsync(notificationId, cancellationToken) is not { } notification) return true;
+        foreach (var outcome in outcomes) Record(notification, notification.Deliveries.Single(delivery => delivery.Id == outcome.DeliveryId), outcome);
+        return await committer.TrySaveAsync(cancellationToken);
+    }
+
+    private void Record(UserNotification notification, NotificationDelivery delivery, DeliveryOutcome outcome)
     {
         var now = timeProvider.GetUtcNow();
         Apply(delivery, outcome, now);

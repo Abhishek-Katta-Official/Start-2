@@ -79,6 +79,9 @@ namespace Matrimony.Notification.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("NotificationId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("Occurrence")
+                        .HasColumnType("int");
+
                     b.Property<string>("Provider")
                         .HasMaxLength(60)
                         .HasColumnType("nvarchar(60)");
@@ -117,10 +120,10 @@ namespace Matrimony.Notification.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("NotificationId", "Channel")
-                        .IsUnique();
-
                     b.HasIndex("Status", "NextAttemptOn");
+
+                    b.HasIndex("NotificationId", "Channel", "Occurrence")
+                        .IsUnique();
 
                     b.ToTable("NotificationDeliveries", "notification");
                 });
@@ -155,6 +158,9 @@ namespace Matrimony.Notification.Infrastructure.Persistence.Migrations
 
                     b.Property<DateTimeOffset?>("LastDuplicateOn")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("MergedIntoNotificationId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid?>("NotificationId")
                         .HasColumnType("uniqueidentifier");
@@ -2122,6 +2128,195 @@ namespace Matrimony.Notification.Infrastructure.Persistence.Migrations
                             SubjectTemplate = "New message",
                             TemplateCode = "chat.message_received",
                             Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("4ebef852-bd8a-5bd2-a359-987b561ab23f"),
+                            AllowedVariablesJson = "[\"groupCount\"]",
+                            BodyTemplate = "Open your interests to see who would like to connect.",
+                            Channel = "InApp",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "You have {{groupCount}} new interests",
+                            TemplateCode = "interest.received.grouped",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("bdcad8c4-def6-542f-96ed-40f1d5a7fd43"),
+                            AllowedVariablesJson = "[\"groupCount\"]",
+                            BodyTemplate = "<p>Open your interests to see who would like to connect.</p>",
+                            Channel = "Email",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "You have {{groupCount}} new interests",
+                            TemplateCode = "interest.received.grouped",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("2e1c30e8-2db4-5a10-8f46-7457f77df9ab"),
+                            AllowedVariablesJson = "[\"groupCount\"]",
+                            BodyTemplate = "Open your interests to see who would like to connect.",
+                            Channel = "Sms",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            TemplateCode = "interest.received.grouped",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("b21f90e7-362c-5f68-bd3c-f54c4527eb50"),
+                            AllowedVariablesJson = "[\"groupCount\"]",
+                            BodyTemplate = "Open your interests to see who would like to connect.",
+                            Channel = "Push",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "You have {{groupCount}} new interests",
+                            TemplateCode = "interest.received.grouped",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("d5fdb42b-7c30-5ec3-8be1-91b90bd6d91b"),
+                            AllowedVariablesJson = "[\"groupCount\"]",
+                            BodyTemplate = "Open your photo requests to answer them.",
+                            Channel = "InApp",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "You have {{groupCount}} photo requests",
+                            TemplateCode = "profile.photo_request.grouped",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("b4018e77-cd69-50f1-81fb-a5c726cd48ad"),
+                            AllowedVariablesJson = "[\"groupCount\"]",
+                            BodyTemplate = "<p>Open your photo requests to answer them.</p>",
+                            Channel = "Email",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "You have {{groupCount}} photo requests",
+                            TemplateCode = "profile.photo_request.grouped",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("30d39826-c9c4-5f31-b31c-4a9525089b36"),
+                            AllowedVariablesJson = "[\"groupCount\"]",
+                            BodyTemplate = "Open your photo requests to answer them.",
+                            Channel = "Sms",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            TemplateCode = "profile.photo_request.grouped",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("06f6a9af-0fc5-5492-a9e3-beae5fbf0428"),
+                            AllowedVariablesJson = "[\"groupCount\"]",
+                            BodyTemplate = "Open your photo requests to answer them.",
+                            Channel = "Push",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "You have {{groupCount}} photo requests",
+                            TemplateCode = "profile.photo_request.grouped",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("d79794ed-efec-5f3d-95b1-9247c8ea13c8"),
+                            AllowedVariablesJson = "[\"groupCount\"]",
+                            BodyTemplate = "New messages from a connection.",
+                            Channel = "InApp",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "You have {{groupCount}} new messages",
+                            TemplateCode = "chat.message_received.grouped",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("f90684cd-f99d-56be-ba6a-ebeea27429da"),
+                            AllowedVariablesJson = "[\"groupCount\"]",
+                            BodyTemplate = "<p>New messages from a connection.</p>",
+                            Channel = "Email",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "You have {{groupCount}} new messages",
+                            TemplateCode = "chat.message_received.grouped",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("31c78c8c-a934-5fc0-9986-25086e73fc74"),
+                            AllowedVariablesJson = "[\"groupCount\"]",
+                            BodyTemplate = "New messages from a connection.",
+                            Channel = "Sms",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            TemplateCode = "chat.message_received.grouped",
+                            Version = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("fb2c453c-52d6-582d-bcc8-7ab5574469bd"),
+                            AllowedVariablesJson = "[\"groupCount\"]",
+                            BodyTemplate = "New messages from a connection.",
+                            Channel = "Push",
+                            CreatedBy = "seed",
+                            CreatedOn = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            EffectiveFrom = new DateTimeOffset(new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            Locale = "en-IN",
+                            Status = "Published",
+                            SubjectTemplate = "You have {{groupCount}} new messages",
+                            TemplateCode = "chat.message_received.grouped",
+                            Version = 1
                         });
                 });
 
@@ -2167,11 +2362,21 @@ namespace Matrimony.Notification.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset?>("DismissedOn")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<int>("GroupCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("GroupKey")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
                     b.Property<bool>("IsInApp")
                         .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("LastOccurredOn")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<string>("NotificationNumber")
                         .IsRequired()
@@ -2251,11 +2456,16 @@ namespace Matrimony.Notification.Infrastructure.Persistence.Migrations
                     b.HasIndex("NotificationNumber")
                         .IsUnique();
 
-                    b.HasIndex("RecipientUserId", "CreatedOn")
-                        .HasFilter("[DismissedOn] IS NULL");
+                    b.HasIndex("RecipientUserId", "LastOccurredOn")
+                        .IsDescending(false, true)
+                        .HasFilter("[IsInApp] = 1 AND [DismissedOn] IS NULL");
 
                     b.HasIndex("RecipientUserId", "ReadOn", "CreatedOn")
                         .IsDescending(false, false, true);
+
+                    b.HasIndex(new[] { "RecipientUserId", "TypeCode", "GroupKey" }, "IX_UserNotifications_OpenGroup")
+                        .IsUnique()
+                        .HasFilter("[GroupKey] IS NOT NULL AND [IsInApp] = 1 AND [ReadOn] IS NULL AND [DismissedOn] IS NULL");
 
                     b.ToTable("UserNotifications", "notification");
                 });

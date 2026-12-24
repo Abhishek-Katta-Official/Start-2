@@ -14,8 +14,10 @@ public sealed class NotificationRecorder(IntakeContextReader contexts, Notificat
         var now = timeProvider.GetUtcNow();
         try
         {
-            var notification = await AddNotificationAsync(request, now, cancellationToken);
-            return NotificationInboxEntry.Processed(eventId, request, notification.Id, now);
+            var context = await contexts.ReadAsync(request, now, cancellationToken);
+            return await FindOpenGroupAsync(context, cancellationToken) is { } group
+                ? NotificationInboxEntry.Merged(eventId, request, await MergeAsync(group, context, cancellationToken), now)
+                : NotificationInboxEntry.Processed(eventId, request, await AddAsync(context, cancellationToken), now);
         }
         catch (BusinessRuleException exception) when (NotificationOutcomeCodes.IsRejection(exception.Code))
         {
@@ -23,11 +25,25 @@ public sealed class NotificationRecorder(IntakeContextReader contexts, Notificat
         }
     }
 
-    private async Task<UserNotification> AddNotificationAsync(NotificationRequest request, DateTimeOffset now, CancellationToken cancellationToken)
+    private async Task<UserNotification?> FindOpenGroupAsync(IntakeContext context, CancellationToken cancellationToken) =>
+        context.OpenGroupKey is { } groupKey ? await notifications.FindOpenGroupAsync(context.Request.RecipientUserId, context.Definition.Code, groupKey, cancellationToken) : null;
+
+    private async Task<Guid> AddAsync(IntakeContext context, CancellationToken cancellationToken)
     {
-        var notification = await builder.BuildAsync(await contexts.ReadAsync(request, now, cancellationToken), cancellationToken);
+        var notification = await builder.BuildAsync(context, cancellationToken);
         notifications.Add(notification);
+        return Announce(notification, context.Now);
+    }
+
+    private async Task<Guid> MergeAsync(UserNotification group, IntakeContext context, CancellationToken cancellationToken)
+    {
+        await builder.MergeAsync(group, context, cancellationToken);
+        return Announce(group, context.Now);
+    }
+
+    private Guid Announce(UserNotification notification, DateTimeOffset now)
+    {
         outbox.Add(NotificationOutboxMessage.Create(NotificationEventTypes.NotificationCreated, notification, notification.MapToCreatedPayload(), now));
-        return notification;
+        return notification.Id;
     }
 }

@@ -38,7 +38,7 @@ public sealed class NotificationIntakeFixture
         var options = Microsoft.Extensions.Options.Options.Create(Options);
         var composer = new NotificationContentComposer(Templates, options);
         var contexts = new IntakeContextReader(CreatePreferenceReader(), new EnabledChannelReader(options));
-        var recorder = new NotificationRecorder(contexts, new NotificationBuilder(new FakeNumberSequence(), composer), Notifications, Outbox, Time);
+        var recorder = new NotificationRecorder(contexts, new NotificationBuilder(new FakeNumberSequence(), composer, new DeliveryPlanner(Notifications)), Notifications, Outbox, Time);
         return new NotificationIntake(Inbox, recorder, new NotificationCommitter(Inbox, UnitOfWork, new NotificationWorkScheduler(Scheduler)), Time);
     }
 }

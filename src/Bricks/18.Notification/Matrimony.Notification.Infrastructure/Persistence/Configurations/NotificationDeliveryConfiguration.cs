@@ -12,7 +12,7 @@ public sealed class NotificationDeliveryConfiguration : IEntityTypeConfiguration
         builder.ToTable("NotificationDeliveries");
         MapColumns(builder);
         MapContent(builder);
-        builder.HasIndex(delivery => new { delivery.NotificationId, delivery.Channel }).IsUnique();
+        builder.HasIndex(delivery => new { delivery.NotificationId, delivery.Channel, delivery.Occurrence }).IsUnique();
         builder.HasIndex(delivery => new { delivery.Status, delivery.NextAttemptOn });
     }
 

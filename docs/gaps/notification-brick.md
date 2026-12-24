@@ -233,7 +233,7 @@ Planned 2026-12-14 in [cycle-2.md](../process/cycles/cycle-2.md); stories in `ji
 | P1 preferences and consent | NTF-03 | Category x channel preferences, Security and Transactional locks, marketing consent through `IConsentReader` (no suppression lists) | Built (migration `AddNotificationPreferences`; not yet verified) |
 | P1 quiet hours | NTF-10 | Quiet hours in the member's IANA time zone, defer not drop | Built (columns in `AddNotificationPreferences`; not yet verified) |
 | P0 member endpoints, api-client, centre; contradiction 2 (in-app lost) | NTF-07 | Recipient-only routes, bell with live unread count, `/notifications` screen | Planned |
-| Alert spam (market CY2-7) | NTF-18 | Grouping by key and hourly external caps | Planned |
+| Alert spam (market CY2-7) | NTF-18 | Grouping by key and hourly external caps | Built (migration `AddNotificationGrouping`; not yet verified) |
 | P1 migrate every producer | NTF-17 | Identity (password changed), Member, Profile (two subscribers), Search, Shortlist, Onboarding; Interest in INT-44 and Chat in CHAT-11 | Planned |
 
 Decisions added in cycle 2:
@@ -257,5 +257,10 @@ Decisions added in cycle 2:
 - NTF-03: an unknown category is refused with the extra code `notification.invalid_category` (400).
 - NTF-10: quiet hours are applied when a delivery is created and again right before each send, so a retry or a late worker run inside the window is deferred too. An omitted `quietHours` in the PUT leaves them unchanged. Saving the same start and end is refused even when quiet hours are switched off.
 - NTF-10: Windows time zone names are refused (only IANA ids). The portal lists common zones plus the saved and device zones, and shows `Asia/Calcutta` (the old name browsers report) as `Asia/Kolkata`.
+- NTF-18: only types with the `MergeUnread` policy keep a group key, and only while the member receives that type in the app. A filtered unique index (`IX_UserNotifications_OpenGroup`) allows one open group per recipient, type and key; two requests racing to open it end as one item, because intake retries `notification.concurrent_change` up to five times.
+- NTF-18: a merge adds a delivery per external channel with the next `Occurrence`, so `NotificationDeliveries` is unique on (NotificationId, Channel, Occurrence). A push still waiting (for example during quiet hours) gets the grouped text instead of a second push.
+- NTF-18: the cap counts alerts, not channels: one occurrence sent as push and email counts once. Waiting and accepted sends count; failed and suppressed ones do not. The cap resets exactly one window after the send.
+- NTF-18: grouped wording is seeded as its own template codes (`<type>.grouped`), whose only variable is `groupCount`, so no name can appear in it.
+- NTF-18: because a merge or a read can now change a notification while its push is being sent, the worker saves its result again on a conflict instead of leaving the lease to expire, which would have sent the push twice.
 
 Still open after cycle 2 (later): suppression lists (opt-out, bounce, complaint), digests, provider webhooks and receipts (NTF-09), real provider adapters (NTF-04 to NTF-06), provider registry and admin monitoring (NTF-12), dead-letter replay (NTF-13), tenant templates (NTF-11), staff notifications in the Data Entry Portal, family copy, recipient contact resolution (`IRecipientContactReader`), device-token registration for push, `NOTIFICATION.*` permissions, `MemberDeletionRequested` clean-up, and security and load tests (NTF-14).

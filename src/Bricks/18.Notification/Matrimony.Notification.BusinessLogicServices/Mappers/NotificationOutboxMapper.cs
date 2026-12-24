@@ -10,7 +10,7 @@ public static class NotificationOutboxMapper
 {
     public static string MapToCreatedPayload(this UserNotification notification) =>
         JsonSerializer.Serialize(
-            new NotificationCreatedPayload(notification.Id, notification.RecipientUserId, notification.TypeCode, notification.Category.ToString()),
+            new NotificationCreatedPayload(notification.Id, notification.RecipientUserId, notification.TypeCode, notification.Category.ToString(), notification.GroupCount, notification.IsInApp),
             NotificationJson.Options);
 
     public static string MapToDeliveryFailedPayload(this UserNotification notification, NotificationDelivery delivery) =>

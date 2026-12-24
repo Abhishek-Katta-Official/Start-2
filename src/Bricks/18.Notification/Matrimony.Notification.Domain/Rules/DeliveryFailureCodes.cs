@@ -15,4 +15,6 @@ public static class DeliveryFailureCodes
     public const string ConsentMissing = "consent_missing";
 
     public const string PreferenceOff = "preference_off";
+
+    public const string RateCapped = "rate_capped";
 }

@@ -21,5 +21,11 @@ public static class NotificationTestData
             null,
             Now);
 
+    public static NotificationRequest NewInterest(string? groupKey = "interest.received") =>
+        InterestReceived(Guid.NewGuid()) with { GroupKey = groupKey };
+
+    public static NotificationRequest NewChatMessage(string conversationId) =>
+        new(NotificationSourceModules.Chat, Guid.NewGuid(), RecipientUserId, "chat.message_received", new Dictionary<string, string>(), $"/chat/{conversationId}", $"chat:{conversationId}", null, null, Now);
+
     public static NotificationRequest WithType(this NotificationRequest request, string typeCode) => request with { TypeCode = typeCode };
 }

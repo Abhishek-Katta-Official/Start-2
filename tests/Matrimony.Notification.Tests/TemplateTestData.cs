@@ -13,6 +13,14 @@ public static class TemplateTestData
         return template;
     }
 
+    public static NotificationTemplate PublishedGroup(string code, DeliveryChannel channel)
+    {
+        var groupedCode = NotificationTypeCatalogue.Find(code)!.GroupedTemplateCode;
+        var template = NotificationTemplate.CreateDraft(groupedCode, channel, NotificationTemplate.DefaultLocale, 1, NotificationWordingCatalogue.Require(groupedCode).ToPushText(ContentRequest.GroupedVariables));
+        template.Publish(NotificationTestData.Now);
+        return template;
+    }
+
     public static NotificationTemplate Draft(string code, DeliveryChannel channel, int version = 1, string locale = NotificationTemplate.DefaultLocale) =>
         NotificationTemplate.CreateDraft(code, channel, locale, version, TextFor(code, channel));
 

@@ -10,6 +10,8 @@ public sealed class FakeDispatcher : INotificationDispatcher
 
     public bool Throws { get; set; }
 
+    public Action? OnSend { get; set; }
+
     public static NotificationReceipt Transient { get; } = new("test", string.Empty, false, NotificationFailureKind.Transient, "provider_unavailable");
 
     public static NotificationReceipt Permanent { get; } = new("test", string.Empty, false, NotificationFailureKind.Permanent, "invalid_recipient");
@@ -17,6 +19,7 @@ public sealed class FakeDispatcher : INotificationDispatcher
     public Task<NotificationReceipt> DispatchAsync(NotificationMessage message, CancellationToken cancellationToken)
     {
         Sent.Add(message);
+        OnSend?.Invoke();
         if (Throws) throw new InvalidOperationException("provider down");
         return Task.FromResult(Receipts.Count > 0 ? Receipts.Dequeue() : new NotificationReceipt("test", $"msg-{Sent.Count}", true));
     }
