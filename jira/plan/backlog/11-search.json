@@ -1465,15 +1465,15 @@
         "tasks": [
           {
             "title": "ExcludeContacted on SearchRequest, SearchRun and SavedSearchDefinition; SavedSearch column",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "ContactedExclusionRules; CandidateFinder uses IInterestHistoryReader",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "CandidateSearchPanel toggle \"Show profiles I've contacted\" and status chip",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [
@@ -1525,6 +1525,126 @@
           ],
           "e2e": [
             "Demo member sends an interest from search; the profile disappears from the next search; the toggle brings it back with a Sent chip."
+          ]
+        },
+        "progress": [
+          "Cycle 3: the interest status chip (QA-20261213-6)."
+        ]
+      },
+      {
+        "id": "SRCH-37",
+        "cycle": "CY3-7",
+        "agent": "search-brick",
+        "title": "Search by checked details",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want to search only profiles with a checked detail, so that I can start with people whose details were compared with a document.",
+        "acceptance": [
+          [
+            "a member picks Education checked",
+            "they search",
+            "only profiles with a current education check are listed, with a badge"
+          ],
+          [
+            "a check ends",
+            "the search runs again",
+            "the profile is no longer listed"
+          ],
+          [
+            "contacted profiles are shown",
+            "the results load",
+            "each card says Interest sent, received, declined or Connected; an interest held for review is not revealed"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "search.verified_details",
+            "text": "VERIFIED_DETAILS is a Basic filter over the search projection; several choices mean any of them."
+          }
+        ],
+        "permissions": [
+          "Unchanged."
+        ],
+        "privacy": [
+          "Only the type code is stored in the projection."
+        ],
+        "events": [
+          "Consumes verification events"
+        ],
+        "errors": [
+          "None."
+        ],
+        "contracts": [
+          {
+            "name": "IVerificationStatusReader",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Verification",
+            "implementedBy": "16 Verification",
+            "usedBy": "05 Search",
+            "change": "new"
+          }
+        ],
+        "migrations": [
+          "Search AddVerifiedDetails"
+        ],
+        "tasks": [
+          {
+            "title": "Projection column and subscriber",
+            "status": "Done"
+          },
+          {
+            "title": "Filter field and labels",
+            "status": "Done"
+          },
+          {
+            "title": "Interest status on cards (QA-20261213-6)",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "Search filter Checked details; badges on result cards."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "VerifiedDetailsFilterTests",
+            "ContactedExclusionTests"
+          ],
+          "e2e": [
+            "02, 12"
           ]
         }
       }

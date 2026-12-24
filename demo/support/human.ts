@@ -54,6 +54,7 @@ function chipGroup(page: Page, groupLabel: string) {
   return page.locator(`xpath=${label}/ancestor::div[.//*[${isChip}]][1]`).first();
 }
 
+const optionText = (option: string) => new RegExp(`^\\s*•?\\s*${escapeText(option)}\\s*$`, 'i');
 const choiceRoles = '[role="radio"],[role="checkbox"]';
 
 async function closeDropdown(page: Page, dialog: Locator) {
@@ -65,16 +66,17 @@ async function closeDropdown(page: Page, dialog: Locator) {
 
 async function chooseFromDropdown(page: Page, trigger: Locator, options: string[]) {
   await clickOn(page, trigger);
-  const dialog = page.getByRole('dialog').last();
+  const dialog = page.getByRole('dialog').filter({ has: page.locator(choiceRoles) }).last();
   for (const option of options) {
-    const choice = dialog.locator(choiceRoles).filter({ hasText: exactly(option) }).first();
+    const choice = dialog.locator(choiceRoles).filter({ hasText: optionText(option) }).first();
     if ((await choice.getAttribute('aria-checked')) !== 'true') await clickOn(page, choice);
   }
   await closeDropdown(page, dialog);
 }
 
 export async function choose(page: Page, groupLabel: string, ...options: string[]) {
-  const trigger = page.getByRole('button', { name: groupLabel.replace(/\s*\*$/, ''), exact: true }).filter({ visible: true });
+  const trigger = page.getByRole('combobox', { name: new RegExp(`^${escapeText(groupLabel.replace(/\s*\*$/, ''))}( \\*)?$`) }).filter({ visible: true });
+  await trigger.first().waitFor({ timeout: 3_000 }).catch(() => undefined);
   if (await trigger.count()) return chooseFromDropdown(page, trigger.first(), options);
   const group = chipGroup(page, groupLabel);
   for (const option of options) {
@@ -92,6 +94,6 @@ export async function pressInCard(page: Page, name: string, actionLabel: string)
 }
 
 export async function chooseInCardMenu(page: Page, name: string, itemLabel: string) {
-  await pressInCard(page, name, 'More');
+  await clickOn(page, page.locator('div').filter({ hasText: name }).getByRole('button', { name: new RegExp(`^More: .*${escapeText(name)}`) }).last());
   await clickOn(page, page.getByRole('menuitem', { name: exactly(itemLabel) }).first());
 }

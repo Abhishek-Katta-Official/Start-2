@@ -4,7 +4,7 @@ import type { ToggleSwitchProps } from '../../types/ToggleSwitchProps';
 
 export function ToggleSwitch({ label, value, onChange }: ToggleSwitchProps) {
   return (
-    <Pressable accessibilityRole="switch" accessibilityLabel={label} accessibilityState={{ checked: value }} onPress={() => onChange(!value)} style={[styles.track, value ? styles.trackOn : styles.trackOff]}>
+    <Pressable accessibilityRole="switch" accessibilityLabel={label} aria-checked={value} onPress={() => onChange(!value)} style={[styles.track, value ? styles.trackOn : styles.trackOff]}>
       <View style={styles.knob} />
     </Pressable>
   );

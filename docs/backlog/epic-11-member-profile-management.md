@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-9](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) | Build | 02.Member, 03.Profile | 247 | 82 | 33% |
+| [SCRUM-9](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) | Build | 02.Member, 03.Profile | 248 | 83 | 33% |
 
 ## Purpose
 
@@ -1125,7 +1125,7 @@ As a member, I want the wizard to show my bureau's labels, hidden fields and req
 
 - Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.4, 6
 
-## Done in this backlog (41)
+## Done in this backlog (42)
 
 ### [x] BL-11-03 Edit a member's profile as their matchmaker
 
@@ -1746,6 +1746,107 @@ As another brick, I want Member events published reliably after commit, so that 
 **Progress**
 
 - Done: transactional outbox, dispatcher, notification subscriber; consumers in other bricks are a follow-up (gap #3).
+
+### [x] MEM-34 Keep managers and staff inside their own rights
+
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY3-6
+
+As a member, I want people who help me to keep only the rights I gave them, so that nobody can widen their own access.
+
+**Acceptance criteria**
+
+- **Given** a manager edits their own link or sets a right they do not hold **when** the change is sent **then** it is refused with 403.
+- **Given** staff list members, assigned members or change history **when** the list loads **then** only members in their bureau or branch are listed.
+- **Given** staff without MEMBER.VIEW list members **when** the request is sent **then** it is refused.
+
+**Tasks**
+
+- [x] ManagerAccessRules
+- [x] Scope on member lists and change history
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- docs/gaps/member-brick.md P0-1 and P0-2.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `member.grant_only_own_rights`: A manager can only give rights they hold, never on their own link, and cannot remove the member's own link.
+- `member.staff_scope`: Staff reads go through StaffMemberGuard.
+
+**Permissions and scope**
+
+- MEMBER.VIEW
+
+**Privacy and safety**
+
+- Closes cross-bureau reads.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- member.forbidden
+- history.forbidden
+
+**SharedKernel contracts**
+
+- StaffMemberGuard (src/BuildingBlocks/Matrimony.SharedKernel/Authorization): implemented by SharedKernel; used by 02 Member, 06 Matching, 19 Admin; change: new
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- ManagerAccessRulesTests
+- StaffScopeCoverageTests
+
+**Playwright end-to-end tests**
+
+- 06, 07
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
 
 ### [x] PRF-01 Create Profile aggregate and lifecycle
 

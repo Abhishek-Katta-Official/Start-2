@@ -2,6 +2,7 @@ using Matrimony.Interest.BusinessLogicServices.Helpers;
 using Matrimony.Interest.Domain.Entities;
 using Matrimony.Interest.Domain.Repositories;
 using Matrimony.SharedKernel.Interests;
+using Matrimony.SharedKernel.Outbox;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Matrimony.Interest.BusinessLogicServices.Services;
@@ -13,7 +14,7 @@ public sealed class InterestOutboxDispatcher(IInterestOutboxRepository outbox, I
     public const int BatchSize = 100;
 
     public static Task DispatchPendingAsync(IServiceProvider services, CancellationToken cancellationToken) =>
-        services.GetRequiredService<InterestOutboxDispatcher>().DispatchAsync(cancellationToken);
+        services.GetRequiredService<IOutboxDrainer>().DrainAsync(JobName, BatchSize, services.GetRequiredService<InterestOutboxDispatcher>().DispatchAsync, cancellationToken);
 
     public async Task<int> DispatchAsync(CancellationToken cancellationToken)
     {

@@ -71,6 +71,8 @@ public sealed class MemberUser : AuditableEntity
         CanReceiveNotifications = flags.CanReceiveNotifications;
     }
 
+    public ManagerFlags ReadFlags() => new(IsPrimary, CanManageMembership, CanEditProfile, CanReceiveNotifications);
+
     public void ChangeRelationship(ManagerRelationship relationship) => RelationshipType = relationship;
 
     public void ReleasePrimary() => IsPrimary = false;

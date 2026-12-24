@@ -18,7 +18,7 @@ public sealed class ChatOutboxDispatcherTests
         var (outbox, realtime) = (new FakeChatOutbox(), new FakeRealtimePublisher());
         outbox.Add(ChatOutboxMessage.Create(ChatEventTypes.MessageSent, Guid.NewGuid(), Bob, Alice, Now, 1));
 
-        await ChatOutboxDispatcher.DispatchPendingAsync(BuildServices(outbox, realtime), CancellationToken.None);
+        await BuildServices(outbox, realtime).GetRequiredService<ChatOutboxDispatcher>().DispatchAsync(CancellationToken.None);
 
         Assert.Equal(RealtimeTopics.ChatMessageSent, Assert.Single(realtime.Messages).Topic);
         Assert.Null(Assert.Single(outbox.Messages).PublishedOn);

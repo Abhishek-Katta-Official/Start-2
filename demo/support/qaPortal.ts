@@ -1,9 +1,10 @@
 import path from 'node:path';
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { demoSettings } from './demoSettings';
 import { signInWithOtp } from './signInWithOtp';
 
-const screenshotFolder = path.resolve(__dirname, '..', '..', 'docs', 'qa', 'screenshots', '2026-12-13');
+const qaShotDate = process.env.QA_SHOT_DATE ?? '2026-12-24';
+const screenshotFolder = path.resolve(__dirname, '..', '..', 'docs', 'qa', 'screenshots', qaShotDate);
 
 export const portals = demoSettings.portalUrls;
 
@@ -20,7 +21,7 @@ export async function openPortalPath(page: Page, portalUrl: string, route: strin
 export async function saveShot(page: Page, name: string) {
   const file = path.join(screenshotFolder, `${name}.png`);
   await page.screenshot({ path: file, fullPage: true });
-  return `docs/qa/screenshots/2026-12-13/${name}.png`;
+  return `docs/qa/screenshots/${qaShotDate}/${name}.png`;
 }
 
 export function captureBearerToken(page: Page) {
@@ -69,12 +70,32 @@ export async function listDuplicateButtonNames(page: Page) {
   });
 }
 
-export async function readSelectedChips(group: Locator) {
-  return group.getByRole('radio').evaluateAll((chips) => {
-    const colors = chips.map((chip) => getComputedStyle(chip).backgroundColor);
-    const counts = new Map<string, number>();
-    for (const color of colors) counts.set(color, (counts.get(color) ?? 0) + 1);
-    const common = Array.from(counts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0];
-    return chips.filter((_, index) => colors[index] !== common).map((chip) => (chip.textContent ?? '').trim());
-  });
+export function dropdown(page: Page, label: string) {
+  return page.getByRole('combobox', { name: label, exact: true }).filter({ visible: true }).first();
+}
+
+export async function openDropdown(page: Page, label: string) {
+  await dropdown(page, label).click();
+  return page.getByRole('dialog').last();
+}
+
+export async function closeDropdown(page: Page) {
+  const dialog = page.getByRole('dialog').last();
+  if (await dialog.isVisible()) await dialog.getByRole('button', { name: 'Done', exact: true }).click();
+  await expect(dialog).toBeHidden();
+}
+
+export async function pick(page: Page, label: string, option: string) {
+  const dialog = await openDropdown(page, label);
+  const choice = dialog.getByRole('radio', { name: exactText(option) });
+  await choice.click();
+  await expect(choice).toHaveCount(0);
+}
+
+export async function listOptions(page: Page, label: string) {
+  const dialog = await openDropdown(page, label);
+  await expect(dialog.getByRole('radio').first()).toBeVisible();
+  const options = (await dialog.getByRole('radio').allTextContents()).map((text) => text.replace(/^•/, '').trim());
+  await closeDropdown(page);
+  return options;
 }

@@ -39,7 +39,7 @@ public static class MemberBusinessLogicRegistration
     private static IServiceCollection AddMemberHelpers(this IServiceCollection services) =>
         services
             .AddScoped<MemberClock>().AddScoped<MemberScopeResolver>().AddScoped<StaffPermissionReader>().AddScoped<MemberLookup>()
-            .AddScoped<MemberStaffScopeChecker>().AddScoped<MemberAccessResolver>().AddScoped<MemberAccessGuard>().AddScoped<MemberChangeCommitter>()
+            .AddScoped<MemberStaffScopeChecker>().AddScoped<MemberCoverageFilter>().AddScoped<MemberAccessResolver>().AddScoped<MemberAccessGuard>().AddScoped<MemberChangeCommitter>()
             .AddScoped<MemberNumberIssuer>().AddScoped<MemberDetailsReader>().AddScoped<MyMembershipReader>().AddScoped<TenantScopeGuard>()
             .AddScoped<MemberFieldConfigurationResolver>().AddScoped<MemberFieldSettingWriter>().AddScoped<FieldScopeAuthority>()
             .AddScoped<MemberCatalogueWriter>().AddScoped<MemberSequenceWriter>().AddScoped<MemberRelationshipReader>().AddScoped<MemberRecordWriter>();

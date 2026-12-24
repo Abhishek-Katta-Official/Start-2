@@ -235,6 +235,9 @@
           "Azure Blob adapter for IFileStorage (BL-20-03)",
           "Private container per tenant",
           "SAS links valid 5 minutes"
+        ],
+        "progress": [
+          "Cycle 3: check documents are stored privately through IFileStorage (VER-04); the Azure Blob adapter still waits for BL-20-03."
         ]
       },
       {

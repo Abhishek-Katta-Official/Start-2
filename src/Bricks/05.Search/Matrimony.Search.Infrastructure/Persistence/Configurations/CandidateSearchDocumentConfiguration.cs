@@ -31,5 +31,6 @@ public sealed class CandidateSearchDocumentConfiguration : IEntityTypeConfigurat
     {
         builder.Property(document => document.ActivityAudience).StoreAsString(20);
         builder.HasIndex(document => document.LastActiveOn);
+        builder.Property(document => document.VerifiedTypeCodes).HasMaxLength(200);
     }
 }

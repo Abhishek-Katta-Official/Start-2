@@ -3,7 +3,7 @@ import { actOnInterest, connect, sendInterest } from '../data/qa/qaInterests';
 import { createQaPerson, type QaPerson } from '../data/qa/qaPeople';
 import { okApi } from '../data/qa/rawApi';
 import { searchAll, type SearchCandidate } from '../data/qa/searchOracle';
-import { exactText, openPortalPath, portals, saveShot, signInOnPortal } from '../support/qaPortal';
+import { exactText, openPortalPath, pick, portals, saveShot, signInOnPortal } from '../support/qaPortal';
 
 async function search(searcher: QaPerson, body: Record<string, unknown>) {
   return searchAll('search/me/execute', await searcher.token(), { mode: 'Basic', sort: 'RecentlyJoined', ...body });
@@ -54,19 +54,18 @@ test.describe('SRCH-36 hide profiles already contacted', () => {
   });
 
   test('QA-20261213-6 contacted cards show the interest status, not only "Contacted"', async () => {
-    test.fail(true, 'QA-20261213-6: SearchCandidateResponse carries only IsContacted; SRCH-36 asks for the interest status chip (Sent, Received, Declined)');
     const shown = await search(groom, { excludeContacted: false });
-    expect(find(shown.items, sentTo)).toHaveProperty('interestStatus');
+    expect([sentTo, receivedFrom, declined].map((person) => find(shown.items, person)?.interestStatus)).toEqual(['Sent', 'Received', 'Declined']);
   });
 
   test('UI: the hidden notice appears and Show brings the contacted profile back', async ({ page }) => {
     await signInOnPortal(page, portals.public, groom.phone);
     await openPortalPath(page, portals.public, '/search');
-    await page.getByRole('radio', { name: exactText('Recently joined') }).click();
+    await pick(page, 'Sort by', 'Recently joined');
     await page.getByRole('button', { name: exactText('Search') }).click();
     await expect(page.getByText("Profiles you've already contacted are hidden")).toBeVisible();
     await expect(page.getByText(sentTo.firstName)).toHaveCount(0);
-    await page.getByRole('radio', { name: exactText('Show') }).click();
+    await pick(page, "Profiles you've already contacted", 'Show');
     await page.getByRole('button', { name: exactText('Search') }).click();
     await expect(page.getByText(sentTo.firstName).first()).toBeVisible();
     await expect(page.getByText("Profiles you've already contacted are hidden")).toHaveCount(0);
@@ -132,8 +131,8 @@ test.describe('SRCH-35 recently active filter and band', () => {
     await expect.poll(async () => Boolean(find((await search(searcher, { filters: [activityFilter] })).items, sharesWithMembers)), { timeout: 60_000, intervals: [3_000] }).toBe(true);
     await signInOnPortal(page, portals.public, searcher.phone);
     await openPortalPath(page, portals.public, '/search');
-    await page.getByRole('radio', { name: exactText('Recently joined') }).click();
-    await page.getByRole('radio', { name: exactText('This week') }).click();
+    await pick(page, 'Sort by', 'Recently joined');
+    await pick(page, 'Recently active', 'This week');
     await page.getByRole('button', { name: exactText('Search') }).click();
     await expect(page.getByText(sharesWithMembers.firstName).first()).toBeVisible();
     await expect(page.getByText('Active this week').first()).toBeVisible();

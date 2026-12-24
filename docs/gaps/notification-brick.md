@@ -226,15 +226,15 @@ Planned 2026-12-14 in [cycle-2.md](../process/cycles/cycle-2.md); stories in `ji
 
 | Gap (this file) | Story | Cycle 2 scope | Status |
 |-----------------|-------|---------------|--------|
-| P0 stop logging values; contradiction 1 | NTF-15 | Masked logging channel; `NotificationReceipt.FailureKind` and `FailureCode` | Planned |
-| P0 entities, inbox, producer contract; contradictions 3 and 4 (scaffold routes, producers decide delivery) | NTF-01 | `UserNotification`, `NotificationDelivery`, `NotificationInboxEntry`, `NotificationOutboxMessage`; `INotificationRequestPublisher` over the event bus socket; scaffold routes removed | Built (migration `AddNotificationCore`; not yet verified) |
-| P1 templates | NTF-02 | Minimal: seeded en-IN published templates, allowlisted variables, safe rendering; admin API and editor later | Built (migration `AddNotificationTemplates`; not yet verified) |
-| P0 delivery worker; contradiction 5 (no retryable intent) for every producer except the secret senders | NTF-08 | Lease-based worker, full-jitter backoff, transient vs permanent, dead-letter state, 90-day retention | Built (migration `AddNotificationDeliveryRetry`; not yet verified) |
-| P1 preferences and consent | NTF-03 | Category x channel preferences, Security and Transactional locks, marketing consent through `IConsentReader` (no suppression lists) | Built (migration `AddNotificationPreferences`; not yet verified) |
-| P1 quiet hours | NTF-10 | Quiet hours in the member's IANA time zone, defer not drop | Built (columns in `AddNotificationPreferences`; not yet verified) |
-| P0 member endpoints, api-client, centre; contradiction 2 (in-app lost) | NTF-07 | Recipient-only routes, bell with live unread count, `/notifications` screen | Built (no migration; not yet verified). Interest items follow with INT-44 |
-| Alert spam (market CY2-7) | NTF-18 | Grouping by key and hourly external caps | Built (migration `AddNotificationGrouping`; not yet verified) |
-| P1 migrate every producer | NTF-17 | Identity (password changed), Member, Profile (two subscribers), Search, Shortlist, Onboarding; Interest in INT-44 and Chat in CHAT-11 | Built (no migration; not yet verified) |
+| P0 stop logging values; contradiction 1 | NTF-15 | Masked logging channel; `NotificationReceipt.FailureKind` and `FailureCode` | Done, verified 2026-12-24 |
+| P0 entities, inbox, producer contract; contradictions 3 and 4 (scaffold routes, producers decide delivery) | NTF-01 | `UserNotification`, `NotificationDelivery`, `NotificationInboxEntry`, `NotificationOutboxMessage`; `INotificationRequestPublisher` over the event bus socket; scaffold routes removed | Done, verified 2026-12-24 (migration `AddNotificationCore`) |
+| P1 templates | NTF-02 | Minimal: seeded en-IN published templates, allowlisted variables, safe rendering; admin API and editor later | Done, verified 2026-12-24 (migration `AddNotificationTemplates`) |
+| P0 delivery worker; contradiction 5 (no retryable intent) for every producer except the secret senders | NTF-08 | Lease-based worker, full-jitter backoff, transient vs permanent, dead-letter state, 90-day retention | Done, verified 2026-12-24 (migration `AddNotificationDeliveryRetry`) |
+| P1 preferences and consent | NTF-03 | Category x channel preferences, Security and Transactional locks, marketing consent through `IConsentReader` (no suppression lists) | Done, verified 2026-12-24 (migration `AddNotificationPreferences`) |
+| P1 quiet hours | NTF-10 | Quiet hours in the member's IANA time zone, defer not drop | Done, verified 2026-12-24 (columns in `AddNotificationPreferences`) |
+| P0 member endpoints, api-client, centre; contradiction 2 (in-app lost) | NTF-07 | Recipient-only routes, bell with live unread count, `/notifications` screen | Done, verified 2026-12-24 (no migration) |
+| Alert spam (market CY2-7) | NTF-18 | Grouping by key and hourly external caps | Done, verified 2026-12-24 (migration `AddNotificationGrouping`) |
+| P1 migrate every producer | NTF-17 | Identity (password changed), Member, Profile (two subscribers), Search, Shortlist, Onboarding; Interest in INT-44 and Chat in CHAT-11 | Done, verified 2026-12-24 (no migration) |
 
 Decisions added in cycle 2:
 
@@ -297,6 +297,6 @@ Open from that review:
 | Low | Two alerts of one type for different groups that arrive at the same moment can both pass the external cap (count, then insert), so a member can get one alert more than the cap. | `DeliveryPlanner.cs` | NTF-18 |
 | Low | Marketing push and in-app items need only the member's own opt-in, because no consent purpose exists for them (`needsConsent` is false). No marketing type exists yet; decide before the first one. | `ConsentRequirement.cs` | NTF-03 |
 | Low | Reverting `AddNotificationGrouping` fails once a grouped notification has two deliveries on one channel (the old unique index cannot be created). Roll forward instead. | `20261224041413_AddNotificationGrouping.cs` | NTF-18 |
-| Low | Two outbox runs at the same time publish the same events twice and one of them logs a failed job. Consumers are idempotent, so only the noise and duplicate live hints remain. The same pattern is in the other bricks. | `NotificationOutboxDispatcher.cs` | NTF-01 |
+| Low | Two outbox runs at the same time publish the same events twice and one of them logs a failed job. Consumers are idempotent, so only the noise and duplicate live hints remain. The same pattern is in the other bricks. | `NotificationOutboxDispatcher.cs` | NTF-01, fixed 2026-12-24 for every brick with `OutboxDrainer` |
 
 Still open after cycle 2 (later): suppression lists (opt-out, bounce, complaint), digests, provider webhooks and receipts (NTF-09), real provider adapters (NTF-04 to NTF-06), provider registry and admin monitoring (NTF-12), dead-letter replay (NTF-13), tenant templates (NTF-11), staff notifications in the Data Entry Portal, family copy, recipient contact resolution (`IRecipientContactReader`), device-token registration for push, `NOTIFICATION.*` permissions, `MemberDeletionRequested` clean-up, and security and load tests (NTF-14).

@@ -736,7 +736,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 3,
-        "status": "To Do",
+        "status": "Done",
         "story": "As the platform, I want MATCHING.* permissions, scope checks and rate limits, so that scores cannot be used to probe members.",
         "acceptance": [
           [
@@ -748,15 +748,19 @@
         "tasks": [
           {
             "title": "Seed MATCHING.* permissions",
-            "status": "To Do"
+            "status": "Done"
           },
           {
-            "title": "Block, discoverability and tenant checks; rate limits",
-            "status": "To Do"
+            "title": "Block, discoverability and tenant checks",
+            "status": "Done"
           }
         ],
         "design": [
           "Confluence: 06. Matching — Detailed Functional & Technical Requirements, sections 12, 13"
+        ],
+        "cycle": "CY3-6",
+        "progress": [
+          "Cycle 3: MATCHING permissions and staff scope on recommendations and overrides; suspended, closed and inactive members left out. Rate limits stay with BL-20-06."
         ]
       },
       {

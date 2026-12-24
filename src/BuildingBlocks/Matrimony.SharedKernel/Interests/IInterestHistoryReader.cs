@@ -2,5 +2,5 @@ namespace Matrimony.SharedKernel.Interests;
 
 public interface IInterestHistoryReader
 {
-    Task<IReadOnlyList<Guid>> ListContactedCounterpartsAsync(Guid memberUserId, CancellationToken cancellationToken);
+    Task<IReadOnlyList<InterestContact>> ListContactsAsync(Guid memberUserId, CancellationToken cancellationToken);
 }

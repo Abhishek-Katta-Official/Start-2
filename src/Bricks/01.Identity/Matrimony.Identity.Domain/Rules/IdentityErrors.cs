@@ -21,4 +21,6 @@ public static class IdentityErrors
 
     public static BusinessRuleException NotFound(string what) =>
         new("identity.not_found", $"That {what} was not found.");
+
+    public static BusinessRuleException OtpExpired() => new("identity.otp_expired", "This code has expired or was already used. Request a new code.");
 }

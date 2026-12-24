@@ -57,4 +57,14 @@ public static class NotificationTemplateCodes
     public const string TenantInvitation = "tenant.invitation";
 
     public const string ChatMessageReceived = "chat.message_received";
+
+    public const string VerificationApproved = "verification.approved";
+
+    public const string VerificationNotApproved = "verification.not_approved";
+
+    public const string VerificationMoreInformation = "verification.more_information";
+
+    public const string VerificationExpiring = "verification.expiring";
+
+    public const string VerificationEnded = "verification.ended";
 }

@@ -8,13 +8,13 @@ import { PopupSurface } from '../feedback/PopupSurface';
 import { SkinAccent } from '../skin/SkinAccent';
 import { SkinButtonBackdrop } from '../skin/SkinButtonBackdrop';
 
-export function OverflowMenu({ actions, label = 'More', title = 'More options' }: OverflowMenuProps) {
+export function OverflowMenu({ actions, label = 'More', title }: OverflowMenuProps) {
   const menu = useOverflowMenu();
   const highlight = useButtonHighlight();
   const labelColor = useHighlightLabelColor(highlight.isHighlighted, colors.primary);
   return actions.length === 0 ? null : (
     <View>
-      <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={menu.open} {...highlight.handlers} style={styles.trigger}>
+      <Pressable accessibilityRole="button" accessibilityLabel={title ? `${label}: ${title}` : label} onPress={menu.open} {...highlight.handlers} style={styles.trigger}>
         <SkinButtonBackdrop variant="secondary" isHighlighted={highlight.isHighlighted} />
         <Text style={[styles.triggerLabel, { color: labelColor }]}>{label === 'More' ? '⋯  More' : label}</Text>
       </Pressable>
@@ -22,13 +22,13 @@ export function OverflowMenu({ actions, label = 'More', title = 'More options' }
         <Pressable accessibilityLabel="Close menu" style={styles.backdrop} onPress={menu.close}>
           <PopupSurface style={styles.sheet}>
             <View accessibilityRole="menu" style={styles.list}>
-              <Text style={styles.title}>{title}</Text>
+              <Text style={styles.title}>{title ?? 'More options'}</Text>
               <SkinAccent kind="rule" />
               {actions.map((action) => (
                 <Pressable
                   key={action.label}
                   accessibilityRole="menuitem"
-                  accessibilityState={{ disabled: action.isDisabled }}
+                  aria-disabled={action.isDisabled}
                   disabled={action.isDisabled}
                   onPress={() => menu.run(action)}
                   style={({ pressed }) => [styles.item, pressed && styles.itemPressed, action.isDisabled && styles.itemDisabled]}

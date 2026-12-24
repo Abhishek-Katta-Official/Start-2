@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-102](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-102) | Build | 16.Verification, 17.PrivacySafety | 18 | 5 | 28% |
+| [SCRUM-102](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-102) | Build | 16.Verification, 17.PrivacySafety | 30 | 17 | 57% |
 
 ## Purpose
 
@@ -50,6 +50,10 @@ As a member, I want my ID documents stored privately, so that only verifiers can
 - Azure Blob adapter for IFileStorage (BL-20-03)
 - Private container per tenant
 - SAS links valid 5 minutes
+
+**Progress**
+
+- Cycle 3: check documents are stored privately through IFileStorage (VER-04); the Azure Blob adapter still waits for BL-20-03.
 
 ### [ ] BL-14-02 Verify identity with a KYC provider
 
@@ -131,7 +135,7 @@ As a platform admin, I want to set default privacy for new profiles, the list of
 - Versioned consent records
 - Settings screen
 
-## Done in this backlog (2)
+## Done in this backlog (14)
 
 ### [x] PS-15 Member privacy centre, part 1: visibility, blocks and consents
 
@@ -369,4 +373,1159 @@ As a member, I want my last-seen setting to decide who can see that I was recent
 **Design**
 
 - docs/process/cycles/cycle-1.md
+
+### [x] VER-01 Offer only checks we can stand behind
+
+**Status:** Done | **Priority:** P0 | **Points:** 2 | **Area:** backend | **Cycle:** CY3-1
+
+As a member, I want to see which details can be checked and what each check proves, so that I know what I am asking for.
+
+**Acceptance criteria**
+
+- **Given** a member opens the verification centre **when** the types load **then** Age, Education and Job are offered with purpose, scope statement, consent text, accepted documents and validity.
+- **Given** a member asks for the government ID or address check **when** the request is sent **then** it is refused with verification.type_disabled.
+
+**Tasks**
+
+- [x] VerificationTypeCatalogue with the five types
+- [x] Type cards in the verification centre
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- VerificationTypeCatalogue in Domain/Rules; policy version 1.0.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `verification.type_disabled`: Only enabled types can be requested. Government ID and address stay disabled until the owner decides on the legal basis (R-47).
+- `verification.scope_stated`: Every type states in plain words what an approval proves and what it does not.
+
+**Permissions and scope**
+
+- VERIFICATION.TYPE.VIEW
+
+**Privacy and safety**
+
+- No biometric or government ID data is collected.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- verification.type_unknown
+- verification.type_disabled
+
+**Migrations**
+
+- None (the catalogue is code).
+
+**Unit tests**
+
+- type rules in VerificationRequestTests
+
+**Playwright end-to-end tests**
+
+- 12-verification: refusals
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
+
+### [x] VER-02 Follow a check from request to decision
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY3-1
+
+As a member, I want to ask for a check, add a document, send it and follow its status, so that I always know what happens next.
+
+**Acceptance criteria**
+
+- **Given** a member has agreed and added a document **when** they send it for review **then** the case is Submitted and appears in the review queue.
+- **Given** a case for the same type is open **when** the member asks again **then** it is refused with 409.
+- **Given** a member withdraws **when** the request is confirmed **then** the documents are deleted at once and a current badge ends.
+
+**Tasks**
+
+- [x] VerificationCase aggregate, number sequence VER-
+- [x] Case endpoints for the member and for delegates
+- [x] Outbox and dispatcher
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- MyVerificationController and MemberVerificationController over VerificationCentreService.
+
+**5. Database**
+
+- Schema verification: VerificationCases, VerificationEvidence, VerificationReviews, VerificationResults, VerificationAppeals, VerificationAuditEntries, VerificationOutboxMessages. The empty scaffold table is dropped.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `verification.lifecycle`: EvidencePending, Submitted, InReview, Verified, Rejected, Inconclusive, Expired, Withdrawn, Appealed; only VerificationLifecycle allows a move.
+- `verification.one_open_case`: One open case per type; at most 5 requests per type in 30 days.
+
+**Permissions and scope**
+
+- VERIFICATION.CASE.CREATE
+- VERIFICATION.CASE.WITHDRAW
+
+**Privacy and safety**
+
+- Events carry ids and the type code only.
+
+**Events**
+
+- VerificationSubmitted, VerificationApproved, VerificationNotApproved, VerificationWithdrawn
+
+**API error codes**
+
+- verification.conflict
+- verification.too_many_requests
+- verification.not_found
+
+**SharedKernel contracts**
+
+- IVerificationEventSubscriber (src/BuildingBlocks/Matrimony.SharedKernel/Verification): implemented by Search, Verification notifications; used by 16 Verification; change: new
+
+**Migrations**
+
+- Verification AddVerificationCases
+
+**Unit tests**
+
+- VerificationRequestTests
+
+**Playwright end-to-end tests**
+
+- 12-verification: member flow
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
+
+### [x] VER-03 Ask for consent before any document
+
+**Status:** Done | **Priority:** P0 | **Points:** 2 | **Area:** fullstack | **Cycle:** CY3-2
+
+As a member, I want to agree to how my document is used before I upload it, so that nothing is collected without my say.
+
+**Acceptance criteria**
+
+- **Given** a member has not agreed **when** they ask for a check **then** it is refused with verification.consent_required.
+- **Given** the wording changed since the page was opened **when** the member agrees **then** it is refused with 409 and they read the new wording.
+
+**Tasks**
+
+- [x] Consent stored on the case
+- [x] Consent step with a switch before the first upload
+
+**1. UX**
+
+- The consent switch comes before the upload button; the button stays disabled until it is on.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `verification.consent_required`: A case records who agreed, when and to which wording version.
+
+**Permissions and scope**
+
+- VERIFICATION.CASE.CREATE
+
+**Privacy and safety**
+
+- The consent text names who can open the file, that every opening is recorded and the 30-day deletion.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- verification.consent_required
+- verification.conflict
+
+**Migrations**
+
+- Verification AddVerificationCases
+
+**Unit tests**
+
+- VerificationRequestTests
+
+**Playwright end-to-end tests**
+
+- 12-verification: member flow
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
+
+### [x] VER-04 Keep check documents private
+
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY3-3
+
+As a member, I want my documents seen only by the reviewer, so that I can share them safely.
+
+**Acceptance criteria**
+
+- **Given** a reviewer opens a document **when** it is streamed **then** no storage address is returned and the response is not cached.
+- **Given** another member, or staff outside the scope, asks for the document **when** the request is sent **then** it is refused.
+- **Given** a file is not a real PDF, JPG or PNG, or is over 10 MB **when** it is uploaded **then** it is refused.
+
+**Tasks**
+
+- [x] EvidenceVault over IFileStorage
+- [x] EvidenceWriter with content checks
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- Documents use the existing file storage volume; they are removed after 30 days.
+
+**Business rules**
+
+- `verification.evidence_private`: Documents are streamed by the API only to the assigned reviewer.
+- `verification.evidence_limits`: At most 5 files of 10 MB per case, type read from the content.
+
+**Permissions and scope**
+
+- VERIFICATION.EVIDENCE.UPLOAD
+- VERIFICATION.EVIDENCE.VIEW
+
+**Privacy and safety**
+
+- File names are cleaned; contents never reach logs or events.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- verification.file_type, verification.file_size
+- verification.evidence_required
+
+**SharedKernel contracts**
+
+- FileSignatures (src/BuildingBlocks/Matrimony.SharedKernel/Files): implemented by SharedKernel; used by 03 Profile, 16 Verification; change: moved from Profile
+
+**Migrations**
+
+- Verification AddVerificationCases
+
+**Unit tests**
+
+- VerificationRequestTests
+
+**Playwright end-to-end tests**
+
+- 12-verification: refusals and scope
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
+
+### [x] VER-05 Scan documents and delete them on time
+
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** fullstack | **Cycle:** CY3-3
+
+As a member, I want infected files refused and my documents deleted after the decision, so that nothing dangerous or old is kept.
+
+**Acceptance criteria**
+
+- **Given** a file carries the test malware signature **when** it is uploaded **then** it is refused and not stored.
+- **Given** 30 days have passed since the decision **when** the hourly job runs **then** the files are deleted and the result stays.
+- **Given** a membership is being deleted **when** the event arrives **then** every document of the member is deleted.
+
+**Tasks**
+
+- [x] IMalwareScanner socket and development adapter
+- [x] VerificationUpkeepRunner
+- [x] VerificationMemberForgetter
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Integrations__MalwareScanning must name a real scanner before production (R-49).
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `verification.scan_first`: A file is scanned before it is stored.
+- `verification.retention`: Files are deleted 30 days after the decision, at once on withdrawal.
+
+**Permissions and scope**
+
+- None.
+
+**Privacy and safety**
+
+- Only the result, reviewer and times are kept.
+
+**Events**
+
+- Consumes MemberDeletionRequested
+
+**API error codes**
+
+- verification.file_unsafe, verification.scan_unavailable
+
+**SharedKernel contracts**
+
+- IMalwareScanner (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Scanning): implemented by Development adapter TestSignatureMalwareScanner; used by 16 Verification; change: new
+
+**Migrations**
+
+- Verification AddVerificationCases
+
+**Unit tests**
+
+- VerificationRequestTests
+- VerificationUpkeepTests
+
+**Playwright end-to-end tests**
+
+- 12-verification: refusals
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
+
+### [x] VER-06 Review checks fairly
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** backend | **Cycle:** CY3-4
+
+As a reviewer, I want a queue of the checks in my bureau with one owner each, so that members get a fair and consistent decision.
+
+**Acceptance criteria**
+
+- **Given** a reviewer opens the queue **when** cases load **then** only members in their bureau or branch are listed; members without a bureau are reviewed by platform staff.
+- **Given** a reviewer has not opened every document **when** they approve **then** it is refused.
+- **Given** a reviewer is the member or uploaded the document **when** they start the review **then** it is refused.
+- **Given** another reviewer started within 24 hours **when** someone else starts **then** it is refused.
+
+**Tasks**
+
+- [x] VerificationReviewController
+- [x] ReviewerRules
+- [x] Role grants for matchmakers, managers and platform staff
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- VerificationReviewService, scope through IStaffScopeReader.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `verification.reviewer_conflict`: A reviewer never decides about themselves, or a check they asked for or uploaded to.
+- `verification.open_first`: An approval needs every document opened by the person approving.
+
+**Permissions and scope**
+
+- VERIFICATION.REVIEW.QUEUE
+- VERIFICATION.REVIEW.ASSIGN
+- VERIFICATION.DECISION.MAKE
+
+**Privacy and safety**
+
+- Reviewer notes are never shown to the member.
+
+**Events**
+
+- VerificationApproved, VerificationNotApproved, VerificationMoreInformationRequested
+
+**API error codes**
+
+- verification.reviewer_conflict
+- verification.reason_required
+
+**Migrations**
+
+- Verification AddVerificationCases
+- Identity AddVerificationPermissions
+
+**Unit tests**
+
+- VerificationReviewTests
+
+**Playwright end-to-end tests**
+
+- 12-verification: staff flow and scope
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
+
+### [x] VER-08 Show what was checked, not just a tick
+
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** fullstack | **Cycle:** CY3-1
+
+As a member looking at a profile, I want to read which detail was checked, how, when and until when, so that I can judge it myself.
+
+**Acceptance criteria**
+
+- **Given** a check is approved **when** another member opens the profile **then** What was checked lists the detail, the scope statement, the method and the date.
+- **Given** nothing was checked **when** the profile opens **then** it says so and shows no badge.
+- **Given** the checked detail changes **when** the profile is saved **then** the badge ends and the member is told.
+
+**Tasks**
+
+- [x] verifiedDetails on the profile view and verifiedTypes on matches
+- [x] VerifiedDetailsSection and badges
+- [x] Remove hard-coded Verified badges and wording
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- VerifiedDetailsSection in @matrimony/ui under the profile header.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `verification.badge_names_detail`: Badges read Age checked, Education checked or Job checked; never only Verified.
+- `verification.claim_changed`: A badge ends when the profile detail it covers changes.
+
+**Permissions and scope**
+
+- None beyond viewing the profile.
+
+**Privacy and safety**
+
+- The profile shows no document, reviewer name or refusal.
+
+**Events**
+
+- VerificationClaimChanged
+
+**API error codes**
+
+- None.
+
+**SharedKernel contracts**
+
+- IVerificationStatusReader (src/BuildingBlocks/Matrimony.SharedKernel/Verification): implemented by 16 Verification; used by 03 Profile, 05 Search, 06 Matching; change: new
+- IProfileClaimReader (src/BuildingBlocks/Matrimony.SharedKernel/Profiles): implemented by 03 Profile; used by 16 Verification; change: new
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- VerificationUpkeepTests
+
+**Playwright end-to-end tests**
+
+- 12-verification: profile and badge end
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
+
+### [x] VER-09 End and renew checks
+
+**Status:** Done | **Priority:** P1 | **Points:** 2 | **Area:** backend | **Cycle:** CY3-5
+
+As a member, I want old job checks to end and to renew them in time, so that badges stay true.
+
+**Acceptance criteria**
+
+- **Given** a job check is 12 months old **when** the hourly job runs **then** it is Expired and no longer shown.
+- **Given** a check ends within 30 days **when** the job runs **then** the member gets one reminder and may ask again.
+- **Given** a renewal is approved **when** the badge is read **then** only the new check shows and both stay in the history.
+
+**Tasks**
+
+- [x] Hourly upkeep on IBackgroundJobScheduler
+- [x] Renewal window
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- VerificationUpkeepRunner.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `verification.validity`: Job checks last 12 months; age and education checks last until the detail changes.
+
+**Permissions and scope**
+
+- None.
+
+**Privacy and safety**
+
+- None.
+
+**Events**
+
+- VerificationExpiringSoon, VerificationExpired
+
+**API error codes**
+
+- None.
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- VerificationUpkeepTests
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
+
+### [x] VER-10 Ask for a second review
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** fullstack | **Cycle:** CY3-5
+
+As a member whose check was refused, I want a different person to look again, so that a mistake can be corrected.
+
+**Acceptance criteria**
+
+- **Given** a check was refused in the last 30 days **when** the member explains why **then** the case is in Second review.
+- **Given** the first reviewer starts the appeal **when** the request is sent **then** it is refused.
+- **Given** the appeal was decided **when** the member asks again **then** it is refused.
+
+**Tasks**
+
+- [x] VerificationAppeal
+- [x] Appeal form and notice for reviewers
+
+**1. UX**
+
+- The refusal reason stands above the appeal button.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `verification.appeal_once`: One appeal per decision, within 30 days, decided by someone else.
+
+**Permissions and scope**
+
+- VERIFICATION.APPEAL.CREATE
+
+**Privacy and safety**
+
+- The explanation is shown only to reviewers.
+
+**Events**
+
+- VerificationAppealUpheld
+
+**API error codes**
+
+- verification.appeal_text_required
+- verification.reviewer_conflict
+
+**Migrations**
+
+- Verification AddVerificationCases
+
+**Unit tests**
+
+- VerificationReviewTests
+
+**Playwright end-to-end tests**
+
+- 12-verification: appeal
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
+
+### [x] VER-11 Verification centre for members
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** frontend | **Cycle:** CY3-1
+
+As a member, I want one page for all my checks, so that I can ask, upload, follow and withdraw without calling the bureau.
+
+**Acceptance criteria**
+
+- **Given** a member opens Verification **when** the page loads **then** each check shows status, reason, documents and the next step.
+- **Given** a matchmaker or family manager helps a member **when** they open the Checks tab **then** the same page works for that member.
+
+**Tasks**
+
+- [x] verificationApi, verificationKeys and types
+- [x] VerificationCentrePanel and its parts
+- [x] /verification screen, navigation and notification links
+
+**1. UX**
+
+- New page /verification in design/ux/uxStandards.json.
+
+**2. UI**
+
+- Cards with one main action each.
+
+**3. Frontend**
+
+- packages/ui components/verification, hooks useVerificationCentre and useVerificationChanges.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `verification.centre_shared`: VerificationCentrePanel is shared by the member page and the member workspace.
+
+**Permissions and scope**
+
+- SignedIn; delegates need profile access; staff need VERIFICATION.CASE.CREATE in scope
+
+**Privacy and safety**
+
+- None.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- None.
+
+**Migrations**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- 12-verification: member flow
+- 11-every-screen
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
+
+### [x] VER-12 Review desk for bureau staff
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** frontend | **Cycle:** CY3-4
+
+As a reviewer, I want the detail, the documents and the decision on one page, so that a review takes a minute.
+
+**Acceptance criteria**
+
+- **Given** staff open Verification, Checks **when** the queue loads **then** each row shows member, check, profile value, date and reviewer.
+- **Given** a reviewer decides **when** the decision is saved **then** the outcome and who did what are shown.
+
+**Tasks**
+
+- [x] Checks tab with CheckReviewDesk, CheckReviewPanel, CheckEvidence and CheckDecisionForm
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- Bureau Workbench theme, shared components only.
+
+**3. Frontend**
+
+- apps/data-entry-portal components/checks.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `verification.member_reason`: A refusal uses one of the listed reasons and the member reads exactly that text.
+
+**Permissions and scope**
+
+- VERIFICATION.REVIEW.QUEUE
+
+**Privacy and safety**
+
+- Notes for reviewers are labelled as not shown to the member.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- None.
+
+**Migrations**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- 12-verification: staff flow
+- 11-every-screen
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
+
+### [x] VER-14 Record who opened and decided what
+
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY3-3
+
+As the bureau owner, I want every document opening and decision recorded, so that misuse can be found.
+
+**Acceptance criteria**
+
+- **Given** a reviewer opens a document **when** the content is sent **then** an audit entry with person, document and time exists.
+- **Given** an auditor opens a case **when** the history loads **then** every step is listed in order.
+
+**Tasks**
+
+- [x] VerificationAuditEntry and audit endpoint
+- [x] Who did what table
+- [x] Scope and refusal tests
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- The entry is saved before the document is streamed.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `verification.audit_all`: Requests, uploads, openings, decisions, withdrawals and deletions are recorded with ids and codes only.
+
+**Permissions and scope**
+
+- VERIFICATION.AUDIT.VIEW
+
+**Privacy and safety**
+
+- Audit entries hold no names of files, details or notes.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- None.
+
+**Migrations**
+
+- Verification AddVerificationCases
+
+**Unit tests**
+
+- VerificationReviewTests
+
+**Playwright end-to-end tests**
+
+- 12-verification: staff flow
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
 

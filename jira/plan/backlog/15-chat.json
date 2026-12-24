@@ -10,7 +10,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 2,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member, I want chat to stop when the other person's membership is suspended, closed or merged, so that I am never talking to an account the bureau has stopped.",
         "acceptance": [
           [
@@ -71,11 +71,11 @@
         "tasks": [
           {
             "title": "ChatEligibility reads both members' status",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Unit tests for suspended sender, suspended recipient and reader failure",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [
@@ -133,7 +133,7 @@
         "area": "fullstack",
         "priority": "P1",
         "points": 2,
-        "status": "In Progress",
+        "status": "Done",
         "portal": "public",
         "story": "As a member, I want to see whether my message has reached the other person's app (Sent, then Delivered), so that I know it went through without seeing whether they read it.",
         "acceptance": [
@@ -199,15 +199,15 @@
         "tasks": [
           {
             "title": "ConversationPreference.MarkDelivered, migration with backfill",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "POST /conversations/{id}/delivered; counterpart delivered sequence in the conversation response",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "chatApi.markDelivered; thread marks delivered after each fetch; ChatMessageBubble shows Sent or Delivered on own messages",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [
@@ -269,7 +269,7 @@
         "area": "backend",
         "priority": "P1",
         "points": 2,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member, I want a notification when a connection messages me, grouped per conversation and silent for conversations I muted, so that I notice new messages without a flood.",
         "acceptance": [
           [
@@ -341,11 +341,11 @@
         "tasks": [
           {
             "title": "ChatNotificationSubscriber (IChatEventSubscriber) with mute check",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Unit tests with a fake publisher",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [
@@ -403,7 +403,7 @@
         "area": "fullstack",
         "priority": "P0",
         "points": 5,
-        "status": "In Progress",
+        "status": "Done",
         "portal": "public",
         "story": "As a connected member, I want new messages and conversation changes to appear instantly, and to catch up without duplicates after my connection drops, so that chatting feels live.",
         "acceptance": [
@@ -487,19 +487,19 @@
         "tasks": [
           {
             "title": "ChatRealtimeSubscriber and topic payload mapper",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "useChatThread and useChatConversations subscribe to chat topics (useRealtimeTopic), fetch after the last sequence, merge by sequence",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Replace fixed refetchInterval with useRealtimeAwareInterval(4_000 / 10_000)",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Unit tests for the subscriber and the merge helper",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [

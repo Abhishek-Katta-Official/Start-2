@@ -9,6 +9,7 @@ export interface TextFieldProps {
   multiline?: boolean;
   isRequired?: boolean;
   isEdited?: boolean;
+  isLabelHidden?: boolean;
   isReadOnly?: boolean;
   isSecure?: boolean;
 }

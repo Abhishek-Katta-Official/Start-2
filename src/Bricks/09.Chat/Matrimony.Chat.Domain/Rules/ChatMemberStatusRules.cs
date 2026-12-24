@@ -1,10 +1,10 @@
+using Matrimony.SharedKernel.Members;
+
 namespace Matrimony.Chat.Domain.Rules;
 
 public static class ChatMemberStatusRules
 {
-    private static readonly HashSet<string> StoppedStatuses = ["Inactive", "Suspended", "ClosureRequested", "DeletionRequested", "Closed", "Merged"];
-
-    public static bool IsStopped(string? status) => status is not null && StoppedStatuses.Contains(status);
+    public static bool IsStopped(string? status) => MemberStatusRules.IsStopped(status);
 
     public static bool AreBothActive(IReadOnlyDictionary<Guid, string> statuses, Guid memberUserId, Guid otherMemberUserId) =>
         !IsStopped(statuses.GetValueOrDefault(memberUserId)) && !IsStopped(statuses.GetValueOrDefault(otherMemberUserId));

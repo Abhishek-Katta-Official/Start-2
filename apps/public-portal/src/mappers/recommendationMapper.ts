@@ -1,5 +1,5 @@
 import type { MatchRecommendation } from '@matrimony/api-client';
-import { humanize } from '@matrimony/ui';
+import { humanize, mapVerifiedBadges } from '@matrimony/ui';
 import { criterionDescriptions } from '../constants/criterionDescriptions';
 
 export const matchmakerBadge = 'Recommended by your matchmaker';
@@ -20,7 +20,7 @@ export const mapRecommendationScoreLabel = (recommendation: MatchRecommendation)
   `Compatibility ${recommendation.score} of ${recommendation.maxScore}`;
 
 export const mapRecommendationBadges = (recommendation: MatchRecommendation): string[] =>
-  recommendation.source === 'Matchmaker' ? ['Verified', matchmakerBadge] : ['Verified'];
+  [...mapVerifiedBadges(recommendation.verifiedTypes), ...(recommendation.source === 'Matchmaker' ? [matchmakerBadge] : [])];
 
 export const mapCriterionDescriptions = (criteria: readonly string[]): string[] =>
   criteria.map((criterion) => criterionDescriptions[criterion] ?? humanize(criterion));

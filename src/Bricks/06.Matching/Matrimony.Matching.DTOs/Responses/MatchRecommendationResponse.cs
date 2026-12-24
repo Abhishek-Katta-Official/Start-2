@@ -18,4 +18,5 @@ public sealed record MatchRecommendationResponse(
     string? MatchmakerNote,
     IReadOnlyList<string> MatchedCriteria,
     IReadOnlyList<string> MissedCriteria,
-    DateOnly RecommendedOn);
+    DateOnly RecommendedOn,
+    IReadOnlyList<string> VerifiedTypes);

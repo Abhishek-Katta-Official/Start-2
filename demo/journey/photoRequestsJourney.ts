@@ -1,8 +1,7 @@
 import { expect, type Browser, type Page } from '@playwright/test';
 import { createPhotoRequestCast } from '../data/cycle1/photoRequestCast';
 import { waitUntilFound } from '../data/cycle1/cycleSearch';
-import { candidateButton } from '../support/candidateButton';
-import { button, cardFor, choose, clickOn, goToSection, openTab, pointAt, press, pressInCard, typeInto } from '../support/human';
+import { button, cardFor, choose, chooseInCardMenu, clickOn, goToSection, openTab, pointAt, press, pressInCard, typeInto } from '../support/human';
 import { JourneyNarrator } from './JourneyNarrator';
 import { openPartnerWindow } from './openPartnerWindow';
 import { publicUrl } from './portalUrl';
@@ -29,7 +28,7 @@ async function arjunAsksForPhotos(page: Page, narrator: JourneyNarrator, cast: C
     await pointAt(page, page.getByText(cast.meera.profileNumber).first());
   });
   await narrator.chapter(page, 'Photos shared on request', 'Meera keeps her photos "On request". Arjun sees how many are hidden, never the photos themselves.', async () => {
-    await clickOn(page, candidateButton(page, cast.meera.profileNumber, 'View profile'));
+    await chooseInCardMenu(page, cast.meera.firstName, 'View profile');
     await pointAt(page, page.getByText('Photos shared on request').first());
   });
   await narrator.chapter(page, 'Arjun requests her photos', 'One tap sends a request. Asking again while it is pending does not send a second one.', async () => {

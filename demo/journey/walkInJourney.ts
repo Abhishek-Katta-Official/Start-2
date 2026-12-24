@@ -2,7 +2,7 @@ import { expect, type Browser, type Page } from '@playwright/test';
 import { cycle1Run } from '../data/cycle1/cycle1Run';
 import { demoBrokers } from '../data/demoPeople';
 import { seedDemoData } from '../data/seedDemoData';
-import { choose, goToSection, pointAt, press, typeInto } from '../support/human';
+import { choose, clickOn, goToSection, pointAt, press, typeInto } from '../support/human';
 import { JourneyNarrator } from './JourneyNarrator';
 import { openPartnerWindow } from './openPartnerWindow';
 import { dataEntryUrl } from './portalUrl';
@@ -23,6 +23,15 @@ function watchIdentityRegistrations(page: Page) {
   return bodies;
 }
 
+async function showBranchChoices(page: Page, offered: string, withheld: string) {
+  await clickOn(page, page.getByRole('combobox', { name: 'Branch', exact: true }).first());
+  const dialog = page.getByRole('dialog').last();
+  await pointAt(page, dialog.getByRole('radio', { name: offered }).first());
+  await expect(dialog.getByRole('radio', { name: withheld })).toHaveCount(0);
+  await clickOn(page, dialog.getByRole('radio', { name: offered }).first());
+  if (await dialog.isVisible()) await clickOn(page, dialog.getByRole('button', { name: 'Done', exact: true }).last());
+}
+
 async function openRegister(page: Page) {
   await goToSection(page, 'Register');
   await expect(page.getByText('Register walk-in member').first()).toBeVisible();
@@ -33,8 +42,7 @@ async function sureshPreparesTheForm(page: Page, narrator: JourneyNarrator) {
   await narrator.chapter(page, 'Suresh signs in', `Suresh (matchmaker broker at the Hyderabad branch, ${suresh.phoneNumber}) opens the Bureau Workbench.`, () => signInLikeAPerson(page, suresh.phoneNumber));
   await narrator.chapter(page, 'Branches in his scope only', `The Branch choices come from Suresh's permissions: ${ownBranch} is chosen for him, and branches outside his scope, such as ${otherBranch}, are not offered.`, async () => {
     await openRegister(page);
-    await pointAt(page, page.getByRole('radio', { name: ownBranch }).first());
-    await expect(page.getByRole('radio', { name: otherBranch })).toHaveCount(0);
+    await showBranchChoices(page, ownBranch, otherBranch);
   });
   await narrator.chapter(page, 'Required details are checked', 'Pressing Register on an empty form names what is missing before anything is sent.', async () => {
     await press(page, 'Register and continue');
@@ -83,8 +91,7 @@ async function padmaSeesHerBranch(browser: Browser, narrator: JourneyNarrator) {
   await narrator.chapter(partner.page, 'Padma at another branch', `A second window: Padma (branch staff in Bengaluru, ${padma.phoneNumber}) signs in.`, () => signInLikeAPerson(partner.page, padma.phoneNumber));
   await narrator.chapter(partner.page, 'Her own branch only', `Padma's Register screen offers ${otherBranch} and not Hyderabad: each person registers walk-ins only where they work.`, async () => {
     await openRegister(partner.page);
-    await pointAt(partner.page, partner.page.getByRole('radio', { name: otherBranch }).first());
-    await expect(partner.page.getByRole('radio', { name: ownBranch })).toHaveCount(0);
+    await showBranchChoices(partner.page, otherBranch, ownBranch);
   });
   await narrator.chapter(partner.page, 'Padma signs out', 'Account → Security → Sign out ends her session.', () => signOutLikeAPerson(partner.page));
   await partner.context.close();

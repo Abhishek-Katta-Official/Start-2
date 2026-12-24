@@ -227,3 +227,23 @@ Ranked (1 = do first). "Core slice" means the cycle 2 scope (stored notification
 
 - **In (core slice, bus and push):** CY2-1, 2, 3, 4, 5, 6 (push and delivered state only), 7, 8, 9, 10 (minimal).
 - **Later:** CY2-11, 12, 13, 14, typing and presence, provider health and admin screens, WhatsApp and email real providers (need owner accounts).
+
+## 9. Cycle 3 candidates: trust you can see
+
+Written 2026-12-24 from the cycle 3 section of [competitors.md](competitors.md).
+
+| Rank | ID | Gap | Owner | Size | Value |
+|------|----|-----|-------|------|-------|
+| 1 | CY3-1 | Nobody tells the reader what was checked, how, when and until when | 16 Verification, 03 Profile | M | 5 |
+| 2 | CY3-2 | Plain consent before a document, with the wording version kept | 16 Verification | S | 5 |
+| 3 | CY3-3 | Documents seen by one reviewer, every opening recorded, deleted after 30 days | 16 Verification | M | 5 |
+| 4 | CY3-4 | A review desk a local bureau can run itself | 16 Verification, Data Entry Portal | M | 5 |
+| 5 | CY3-5 | Checks that end, and a second reviewer for a refusal | 16 Verification | S | 4 |
+| 6 | CY3-6 | Access gaps found in our own code (managers, staff lists, matches, change history) | 02, 06, 19 | S | 5 |
+| 7 | CY3-7 | Search only profiles with a checked detail; interest status on cards | 05 Search | S | 4 |
+| 8 | CY3-8 | Forget cached data when the person at the computer changes | Portals | S | 4 |
+| 9 | CY3-9 | Signing in on several devices at once must not fail (found while testing this cycle) | 01 Identity | S | 3 |
+
+**Later:** government ID and address checks (need the owner's legal decision, R-47), liveness and face match (specialist review), an outside ID provider (R-07), checks per tenant policy in the Metadata Portal.
+
+**Privacy law.** India's Digital Personal Data Protection Rules were notified in November 2025, and most duties start 18 months later, around May 2027 [S56]. Consent wording, purpose limits and deletion are therefore built in from the start. This is not legal advice; R-48 asks for a review.

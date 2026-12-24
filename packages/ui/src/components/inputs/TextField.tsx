@@ -3,10 +3,10 @@ import { colors, radius, spacing, typography } from '@matrimony/config';
 import { FieldLabel } from './FieldLabel';
 import type { TextFieldProps } from '../../types/TextFieldProps';
 
-export function TextField({ label, value, onChangeText, placeholder, hint, keyboardType = 'default', maxLength, multiline, isRequired, isEdited, isReadOnly, isSecure }: TextFieldProps) {
+export function TextField({ label, value, onChangeText, placeholder, hint, keyboardType = 'default', maxLength, multiline, isRequired, isEdited, isLabelHidden, isReadOnly, isSecure }: TextFieldProps) {
   return (
     <View style={styles.field}>
-      <FieldLabel label={label} isRequired={isRequired} isEdited={isEdited} />
+      {!isLabelHidden && <FieldLabel label={label} isRequired={isRequired} isEdited={isEdited} />}
       <TextInput
         accessibilityLabel={label}
         value={value}

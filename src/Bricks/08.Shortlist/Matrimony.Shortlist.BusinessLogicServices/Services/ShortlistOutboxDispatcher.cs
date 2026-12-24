@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel.Outbox;
 using Matrimony.SharedKernel.Shortlists;
 using Matrimony.Shortlist.BusinessLogicServices.Helpers;
 using Matrimony.Shortlist.Domain.Entities;
@@ -13,7 +14,7 @@ public sealed class ShortlistOutboxDispatcher(IShortlistOutboxRepository outbox,
     public const int BatchSize = 100;
 
     public static Task DispatchPendingAsync(IServiceProvider services, CancellationToken cancellationToken) =>
-        services.GetRequiredService<ShortlistOutboxDispatcher>().DispatchAsync(cancellationToken);
+        services.GetRequiredService<IOutboxDrainer>().DrainAsync(JobName, BatchSize, services.GetRequiredService<ShortlistOutboxDispatcher>().DispatchAsync, cancellationToken);
 
     public async Task<int> DispatchAsync(CancellationToken cancellationToken)
     {

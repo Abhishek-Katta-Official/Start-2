@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-101](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-101) | Build | 06.Matching | 46 | 14 | 30% |
+| [SCRUM-101](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-101) | Build | 06.Matching | 46 | 15 | 33% |
 
 ## Purpose
 
@@ -29,7 +29,7 @@ Implement rule-based matching, configurable weighted compatibility scoring, horo
 | [x] Done | [SCRUM-151](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-151) | Story | JP3-05 - Receive daily recommendations |
 | [x] Done | [SCRUM-152](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-152) | Story | JP3-06 - See why a profile was recommended |
 
-## To do: missing work (32)
+## To do: missing work (31)
 
 ### [ ] BL-13-01 Limit and prioritise recommendations by plan
 
@@ -452,25 +452,6 @@ As a client, I want evaluate, result, explanation and history endpoints, so that
 
 - Confluence: 06. Matching — Detailed Functional & Technical Requirements, section 8
 
-### [ ] MAT-26 Implement Matching Security
-
-**Status:** To Do | **Priority:** P0 | **Points:** 3 | **Area:** backend
-
-As the platform, I want MATCHING.* permissions, scope checks and rate limits, so that scores cannot be used to probe members.
-
-**Acceptance criteria**
-
-- **Given** a member evaluates someone who blocked them **when** the request runs **then** it is refused.
-
-**Tasks**
-
-- [ ] Seed MATCHING.* permissions
-- [ ] Block, discoverability and tenant checks; rate limits
-
-**Design**
-
-- Confluence: 06. Matching — Detailed Functional & Technical Requirements, sections 12, 13
-
 ### [ ] MAT-27 Implement Matchmaker Matching
 
 **Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** fullstack
@@ -618,7 +599,7 @@ As the architect, I want evaluation and retrieval within the section 14 targets.
 
 - Confluence: 06. Matching — Detailed Functional & Technical Requirements, section 14
 
-## Done in this backlog (8)
+## Done in this backlog (9)
 
 ### [x] MAT-05 Implement Preferences Integration
 
@@ -774,4 +755,27 @@ As a member, I want a mutual score that a one-sided fit cannot hide, so that rec
 **Design**
 
 - Confluence: 06. Matching — Detailed Functional & Technical Requirements, sections 5.3, 5.4
+
+### [x] MAT-26 Implement Matching Security
+
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY3-6
+
+As the platform, I want MATCHING.* permissions, scope checks and rate limits, so that scores cannot be used to probe members.
+
+**Acceptance criteria**
+
+- **Given** a member evaluates someone who blocked them **when** the request runs **then** it is refused.
+
+**Tasks**
+
+- [x] Seed MATCHING.* permissions
+- [x] Block, discoverability and tenant checks
+
+**Design**
+
+- Confluence: 06. Matching — Detailed Functional & Technical Requirements, sections 12, 13
+
+**Progress**
+
+- Cycle 3: MATCHING permissions and staff scope on recommendations and overrides; suspended, closed and inactive members left out. Rate limits stay with BL-20-06.
 

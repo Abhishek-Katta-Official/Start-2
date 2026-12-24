@@ -13,6 +13,8 @@ public static class SearchOperatorSets
 
     public static readonly IReadOnlyList<SearchOperator> Boolean = [SearchOperator.Equals];
 
+    public static readonly IReadOnlyList<SearchOperator> AnyOf = [In, SearchOperator.Equals];
+
     public static readonly IReadOnlyList<SearchOperator> Exact = [SearchOperator.Equals];
 
     public static IReadOnlyList<SearchOperator> AllowedFor(SearchDataType dataType) => dataType switch

@@ -135,3 +135,18 @@ VER-07 provider adapter; VER-08 result/Profile projection; VER-09 expiry
 worker; VER-10 appeal; VER-11 member centre; VER-12 reviewer UI; VER-13
 policy/retention; VER-14 audit/security tests.
 ```
+
+## Project additions: cycle 3
+
+Built in cycle 3 with these project rules. CLAUDE.md wins over the spec for routes, stack and codes.
+
+| Rule | Text | Story |
+|------|------|-------|
+| `verification.type_disabled` | Age, education and job can be checked. Government ID and address stay off until R-47 is decided. | VER-01 |
+| `verification.consent_required` | The case records who agreed, when and to which wording version, before any upload. | VER-03 |
+| `verification.scan_first` | Every file is scanned and its real type read before it is stored. | VER-05 |
+| `verification.retention` | Files are deleted 30 days after the decision, at once on withdrawal or account deletion. The result stays. | VER-05 |
+| `verification.open_first` | Approval needs every document opened by the approver; each opening is recorded. | VER-06, VER-14 |
+| `verification.claim_changed` | A badge ends when the profile detail it covers changes. | VER-08 |
+| `verification.badge_names_detail` | Badges read Age checked, Education checked or Job checked, never only "Verified". | VER-08 |
+| `verification.appeal_once` | One appeal per decision within 30 days, decided by someone else. | VER-10 |

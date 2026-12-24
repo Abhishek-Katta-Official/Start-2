@@ -1,3 +1,5 @@
+import type { InterestStanding } from './InterestStanding';
+
 export interface SearchCandidate {
   candidateUserId: string;
   profileId: string | null;
@@ -23,5 +25,7 @@ export interface SearchCandidate {
   profileStatus: string | null;
   memberStatus: string | null;
   isContacted: boolean;
+  interestStatus: InterestStanding | null;
+  verifiedTypes: string[] | null;
   activityBand: 'ActiveThisWeek' | 'ActiveThisMonth' | null;
 }

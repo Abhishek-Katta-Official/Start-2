@@ -6,9 +6,9 @@ public sealed class FakeInterestHistoryReader(params Guid[] contacted) : IIntere
 {
     public int CallCount { get; private set; }
 
-    public Task<IReadOnlyList<Guid>> ListContactedCounterpartsAsync(Guid memberUserId, CancellationToken cancellationToken)
+    public Task<IReadOnlyList<InterestContact>> ListContactsAsync(Guid memberUserId, CancellationToken cancellationToken)
     {
         CallCount += 1;
-        return Task.FromResult<IReadOnlyList<Guid>>(contacted);
+        return Task.FromResult<IReadOnlyList<InterestContact>>(contacted.Select(userId => new InterestContact(userId, InterestStandings.Sent)).ToList());
     }
 }

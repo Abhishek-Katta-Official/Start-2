@@ -1,6 +1,7 @@
 using Matrimony.Member.Domain.Entities;
 using Matrimony.Member.Domain.Repositories;
 using Matrimony.SharedKernel.Members;
+using Matrimony.SharedKernel.Outbox;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Matrimony.Member.BusinessLogicServices.Services;
@@ -12,7 +13,7 @@ public sealed class MemberOutboxDispatcher(IMemberOutboxRepository outbox, IMemb
     public const int BatchSize = 100;
 
     public static Task DispatchPendingAsync(IServiceProvider services, CancellationToken cancellationToken) =>
-        services.GetRequiredService<MemberOutboxDispatcher>().DispatchAsync(cancellationToken);
+        services.GetRequiredService<IOutboxDrainer>().DrainAsync(JobName, BatchSize, services.GetRequiredService<MemberOutboxDispatcher>().DispatchAsync, cancellationToken);
 
     public async Task<int> DispatchAsync(CancellationToken cancellationToken)
     {

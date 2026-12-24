@@ -1,5 +1,6 @@
 using Matrimony.PrivacySafety.Domain.Entities;
 using Matrimony.PrivacySafety.Domain.Repositories;
+using Matrimony.SharedKernel.Outbox;
 using Matrimony.SharedKernel.Safety;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,7 +13,7 @@ public sealed class PrivacySafetyOutboxDispatcher(IPrivacySafetyOutboxRepository
     public const int BatchSize = 100;
 
     public static Task DispatchPendingAsync(IServiceProvider services, CancellationToken cancellationToken) =>
-        services.GetRequiredService<PrivacySafetyOutboxDispatcher>().DispatchAsync(cancellationToken);
+        services.GetRequiredService<IOutboxDrainer>().DrainAsync(JobName, BatchSize, services.GetRequiredService<PrivacySafetyOutboxDispatcher>().DispatchAsync, cancellationToken);
 
     public async Task<int> DispatchAsync(CancellationToken cancellationToken)
     {

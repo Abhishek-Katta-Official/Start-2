@@ -6,7 +6,7 @@ import { SelectField } from '../inputs/SelectField';
 import { FormCard } from '../layout/FormCard';
 import { ResponsiveGrid } from '../layout/ResponsiveGrid';
 import { TextField } from '../inputs/TextField';
-import { ToggleSwitch } from '../inputs/ToggleSwitch';
+import { LabeledSwitch } from '../inputs/LabeledSwitch';
 
 export function EducationForm(props: EducationFormProps) {
   const { form, save, remove } = useEducationForm(props);
@@ -22,8 +22,8 @@ export function EducationForm(props: EducationFormProps) {
         <TextField label="Completion year" value={form.values.completionYear} onChangeText={form.bind('completionYear')} keyboardType="number-pad" maxLength={4} />
         <TextField label="Display order" value={form.values.displayOrder} onChangeText={form.bind('displayOrder')} keyboardType="number-pad" maxLength={2} />
       </ResponsiveGrid>
-      <ToggleSwitch label="Currently studying" value={form.values.isCurrentlyStudying} onChange={form.bind('isCurrentlyStudying')} />
-      <ToggleSwitch label="Primary qualification" value={form.values.isPrimary} onChange={form.bind('isPrimary')} />
+      <LabeledSwitch label="Currently studying" value={form.values.isCurrentlyStudying} onChange={form.bind('isCurrentlyStudying')} />
+      <LabeledSwitch label="Primary qualification" value={form.values.isPrimary} onChange={form.bind('isPrimary')} />
       <ActionRow actions={[{ label: props.record ? 'Save qualification' : 'Add qualification', onPress: save }, ...(props.record ? [{ label: 'Remove', onPress: () => void remove(), variant: 'ghost' as const }, { label: 'Cancel', onPress: props.onDone, variant: 'secondary' as const }] : [])]} />
     </FormCard>
   );

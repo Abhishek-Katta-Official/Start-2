@@ -1,5 +1,6 @@
 using Matrimony.Identity.Domain.Entities;
 using Matrimony.Identity.Domain.Repositories;
+using Matrimony.Identity.Infrastructure.Helpers;
 using Matrimony.Identity.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,4 +25,25 @@ public sealed class UserSessionRepository(IdentityDbContext context) : IUserSess
         await context.RefreshTokens.Where(token => token.SessionId == sessionId && token.RevokedOn == null).ToListAsync(cancellationToken);
 
     public Task SaveChangesAsync(CancellationToken cancellationToken) => context.SaveChangesAsync(cancellationToken);
+
+    public async Task SaveSignInAsync(CancellationToken cancellationToken)
+    {
+        for (var attempt = 1; !await TrySaveSignInAsync(attempt, cancellationToken); attempt++)
+        {
+        }
+    }
+
+    private async Task<bool> TrySaveSignInAsync(int attempt, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await context.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateConcurrencyException conflict)
+        {
+            await SignInConflictResolver.ResolveAsync(conflict, attempt, cancellationToken);
+            return false;
+        }
+    }
 }

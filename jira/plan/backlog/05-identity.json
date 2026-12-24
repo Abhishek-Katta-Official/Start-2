@@ -982,6 +982,187 @@
             "Covered by PS-15."
           ]
         }
+      },
+      {
+        "id": "ID-26",
+        "cycle": "CY3-8",
+        "agent": "identity-brick",
+        "title": "Forget cached data when the person changes",
+        "area": "frontend",
+        "priority": "P1",
+        "points": 1,
+        "status": "Done",
+        "story": "As someone sharing a computer, I want the portal to forget my data when my session ends, so that the next person never sees it.",
+        "acceptance": [
+          [
+            "a session ends or another person signs in",
+            "the portal continues",
+            "every cached list and profile is dropped first"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "identity.cache_cleared",
+            "text": "clearQueriesWhenUserChanges clears the query cache whenever the signed-in user id changes."
+          }
+        ],
+        "permissions": [
+          "None."
+        ],
+        "privacy": [
+          "Closes a leak of the previous member's cached data."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "None."
+        ],
+        "contracts": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "clearQueriesWhenUserChanges in the three portals",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "packages/api-client session; queryClient of each portal."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "e2e": [
+            "11-every-screen"
+          ]
+        }
+      },
+      {
+        "id": "ID-27",
+        "cycle": "CY3-9",
+        "agent": "identity-brick",
+        "title": "Sign in on several devices at the same moment",
+        "area": "backend",
+        "priority": "P1",
+        "points": 2,
+        "status": "Done",
+        "story": "As someone with a phone and a laptop, I want both sign-ins to work even when they happen together, so that I never see a server error.",
+        "acceptance": [
+          [
+            "two devices of one person send correct codes at the same moment",
+            "both are verified",
+            "each gets its own session"
+          ],
+          [
+            "the same code is sent twice at the same moment",
+            "both are verified",
+            "one gets a session and the other is told identity.otp_expired"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "identity.otp_expired",
+            "text": "A code opens one session only, also when it is sent twice at once."
+          }
+        ],
+        "permissions": [
+          "None."
+        ],
+        "privacy": [
+          "No change."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "identity.otp_expired (400) instead of a 500."
+        ],
+        "contracts": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "SaveSignInAsync retries only sign-in rows on a version conflict",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/process/cycles/cycle-3.md",
+          "docs/qa/findings-2026-12-24-cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "Identity.Infrastructure UserSessionRepository.SaveSignInAsync with SignInConflictResolver; refresh-token rotation still fails on a conflict."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "No change."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "e2e": [
+            "07-access-control"
+          ]
+        }
       }
     ]
   }

@@ -19,7 +19,7 @@ public static class PlatformServiceRegistration
     private static IServiceCollection AddPlatformServices(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddHttpContextAccessor().AddScoped<IUserContext, HttpUserContext>().AddScoped<ITenantContext, HttpTenantContext>();
-        services.AddProblemDetails().AddExceptionHandler<BusinessRuleExceptionHandler>();
+        services.AddProblemDetails().AddExceptionHandler<ClientAbortExceptionHandler>().AddExceptionHandler<BusinessRuleExceptionHandler>();
         services.AddIdentityAuthentication(configuration).AddIntegrationSockets(configuration).AddRealtimeHub(configuration);
         services.AddControllers(ControllerConventions.Apply);
         services.AddEndpointsApiExplorer().AddMatrimonySwagger().AddPlatformHealthChecks(configuration);

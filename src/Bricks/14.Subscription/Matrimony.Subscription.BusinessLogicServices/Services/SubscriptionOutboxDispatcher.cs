@@ -1,3 +1,4 @@
+using Matrimony.SharedKernel.Outbox;
 using Matrimony.SharedKernel.Subscriptions;
 using Matrimony.Subscription.Domain.Entities;
 using Matrimony.Subscription.Domain.Repositories;
@@ -12,7 +13,7 @@ public sealed class SubscriptionOutboxDispatcher(ISubscriptionOutboxRepository o
     public const int BatchSize = 100;
 
     public static Task DispatchPendingAsync(IServiceProvider services, CancellationToken cancellationToken) =>
-        services.GetRequiredService<SubscriptionOutboxDispatcher>().DispatchAsync(cancellationToken);
+        services.GetRequiredService<IOutboxDrainer>().DrainAsync(JobName, BatchSize, services.GetRequiredService<SubscriptionOutboxDispatcher>().DispatchAsync, cancellationToken);
 
     public async Task<int> DispatchAsync(CancellationToken cancellationToken)
     {

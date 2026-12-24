@@ -1,3 +1,5 @@
+using Matrimony.SharedKernel.Files;
+
 namespace Matrimony.Profile.Domain.Rules;
 
 public static class ProfileMediaRules

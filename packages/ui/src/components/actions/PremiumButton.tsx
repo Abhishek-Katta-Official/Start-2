@@ -24,7 +24,7 @@ export function PremiumButton({ label, variant = 'primary', onPress, accessibili
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel ?? label}
-        accessibilityState={{ disabled: isDisabled }}
+        aria-disabled={isDisabled}
         disabled={isDisabled}
         onPress={onPress}
         {...highlight.handlers}

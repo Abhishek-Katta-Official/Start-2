@@ -1,0 +1,1327 @@
+[
+  {
+    "epic": "EPIC-14",
+    "stories": [
+      {
+        "id": "VER-01",
+        "cycle": "CY3-1",
+        "agent": "verification-brick",
+        "title": "Offer only checks we can stand behind",
+        "area": "backend",
+        "priority": "P0",
+        "points": 2,
+        "status": "Done",
+        "story": "As a member, I want to see which details can be checked and what each check proves, so that I know what I am asking for.",
+        "acceptance": [
+          [
+            "a member opens the verification centre",
+            "the types load",
+            "Age, Education and Job are offered with purpose, scope statement, consent text, accepted documents and validity"
+          ],
+          [
+            "a member asks for the government ID or address check",
+            "the request is sent",
+            "it is refused with verification.type_disabled"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "verification.type_disabled",
+            "text": "Only enabled types can be requested. Government ID and address stay disabled until the owner decides on the legal basis (R-47)."
+          },
+          {
+            "code": "verification.scope_stated",
+            "text": "Every type states in plain words what an approval proves and what it does not."
+          }
+        ],
+        "permissions": [
+          "VERIFICATION.TYPE.VIEW"
+        ],
+        "privacy": [
+          "No biometric or government ID data is collected."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "verification.type_unknown",
+          "verification.type_disabled"
+        ],
+        "contracts": [],
+        "migrations": [
+          "None (the catalogue is code)."
+        ],
+        "tasks": [
+          {
+            "title": "VerificationTypeCatalogue with the five types",
+            "status": "Done"
+          },
+          {
+            "title": "Type cards in the verification centre",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "VerificationTypeCatalogue in Domain/Rules; policy version 1.0."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "type rules in VerificationRequestTests"
+          ],
+          "e2e": [
+            "12-verification: refusals"
+          ]
+        }
+      },
+      {
+        "id": "VER-02",
+        "cycle": "CY3-1",
+        "agent": "verification-brick",
+        "title": "Follow a check from request to decision",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want to ask for a check, add a document, send it and follow its status, so that I always know what happens next.",
+        "acceptance": [
+          [
+            "a member has agreed and added a document",
+            "they send it for review",
+            "the case is Submitted and appears in the review queue"
+          ],
+          [
+            "a case for the same type is open",
+            "the member asks again",
+            "it is refused with 409"
+          ],
+          [
+            "a member withdraws",
+            "the request is confirmed",
+            "the documents are deleted at once and a current badge ends"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "verification.lifecycle",
+            "text": "EvidencePending, Submitted, InReview, Verified, Rejected, Inconclusive, Expired, Withdrawn, Appealed; only VerificationLifecycle allows a move."
+          },
+          {
+            "code": "verification.one_open_case",
+            "text": "One open case per type; at most 5 requests per type in 30 days."
+          }
+        ],
+        "permissions": [
+          "VERIFICATION.CASE.CREATE",
+          "VERIFICATION.CASE.WITHDRAW"
+        ],
+        "privacy": [
+          "Events carry ids and the type code only."
+        ],
+        "events": [
+          "VerificationSubmitted, VerificationApproved, VerificationNotApproved, VerificationWithdrawn"
+        ],
+        "errors": [
+          "verification.conflict",
+          "verification.too_many_requests",
+          "verification.not_found"
+        ],
+        "contracts": [
+          {
+            "name": "IVerificationEventSubscriber",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Verification",
+            "implementedBy": "Search, Verification notifications",
+            "usedBy": "16 Verification",
+            "change": "new"
+          }
+        ],
+        "migrations": [
+          "Verification AddVerificationCases"
+        ],
+        "tasks": [
+          {
+            "title": "VerificationCase aggregate, number sequence VER-",
+            "status": "Done"
+          },
+          {
+            "title": "Case endpoints for the member and for delegates",
+            "status": "Done"
+          },
+          {
+            "title": "Outbox and dispatcher",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "MyVerificationController and MemberVerificationController over VerificationCentreService."
+          ],
+          "database": [
+            "Schema verification: VerificationCases, VerificationEvidence, VerificationReviews, VerificationResults, VerificationAppeals, VerificationAuditEntries, VerificationOutboxMessages. The empty scaffold table is dropped."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "VerificationRequestTests"
+          ],
+          "e2e": [
+            "12-verification: member flow"
+          ]
+        }
+      },
+      {
+        "id": "VER-03",
+        "cycle": "CY3-2",
+        "agent": "verification-brick",
+        "title": "Ask for consent before any document",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 2,
+        "status": "Done",
+        "story": "As a member, I want to agree to how my document is used before I upload it, so that nothing is collected without my say.",
+        "acceptance": [
+          [
+            "a member has not agreed",
+            "they ask for a check",
+            "it is refused with verification.consent_required"
+          ],
+          [
+            "the wording changed since the page was opened",
+            "the member agrees",
+            "it is refused with 409 and they read the new wording"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "verification.consent_required",
+            "text": "A case records who agreed, when and to which wording version."
+          }
+        ],
+        "permissions": [
+          "VERIFICATION.CASE.CREATE"
+        ],
+        "privacy": [
+          "The consent text names who can open the file, that every opening is recorded and the 30-day deletion."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "verification.consent_required",
+          "verification.conflict"
+        ],
+        "contracts": [],
+        "migrations": [
+          "Verification AddVerificationCases"
+        ],
+        "tasks": [
+          {
+            "title": "Consent stored on the case",
+            "status": "Done"
+          },
+          {
+            "title": "Consent step with a switch before the first upload",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "The consent switch comes before the upload button; the button stays disabled until it is on."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "VerificationRequestTests"
+          ],
+          "e2e": [
+            "12-verification: member flow"
+          ]
+        }
+      },
+      {
+        "id": "VER-04",
+        "cycle": "CY3-3",
+        "agent": "verification-brick",
+        "title": "Keep check documents private",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want my documents seen only by the reviewer, so that I can share them safely.",
+        "acceptance": [
+          [
+            "a reviewer opens a document",
+            "it is streamed",
+            "no storage address is returned and the response is not cached"
+          ],
+          [
+            "another member, or staff outside the scope, asks for the document",
+            "the request is sent",
+            "it is refused"
+          ],
+          [
+            "a file is not a real PDF, JPG or PNG, or is over 10 MB",
+            "it is uploaded",
+            "it is refused"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "verification.evidence_private",
+            "text": "Documents are streamed by the API only to the assigned reviewer."
+          },
+          {
+            "code": "verification.evidence_limits",
+            "text": "At most 5 files of 10 MB per case, type read from the content."
+          }
+        ],
+        "permissions": [
+          "VERIFICATION.EVIDENCE.UPLOAD",
+          "VERIFICATION.EVIDENCE.VIEW"
+        ],
+        "privacy": [
+          "File names are cleaned; contents never reach logs or events."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "verification.file_type, verification.file_size",
+          "verification.evidence_required"
+        ],
+        "contracts": [
+          {
+            "name": "FileSignatures",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Files",
+            "implementedBy": "SharedKernel",
+            "usedBy": "03 Profile, 16 Verification",
+            "change": "moved from Profile"
+          }
+        ],
+        "migrations": [
+          "Verification AddVerificationCases"
+        ],
+        "tasks": [
+          {
+            "title": "EvidenceVault over IFileStorage",
+            "status": "Done"
+          },
+          {
+            "title": "EvidenceWriter with content checks",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "Documents use the existing file storage volume; they are removed after 30 days."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "VerificationRequestTests"
+          ],
+          "e2e": [
+            "12-verification: refusals and scope"
+          ]
+        }
+      },
+      {
+        "id": "VER-05",
+        "cycle": "CY3-3",
+        "agent": "verification-brick",
+        "title": "Scan documents and delete them on time",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want infected files refused and my documents deleted after the decision, so that nothing dangerous or old is kept.",
+        "acceptance": [
+          [
+            "a file carries the test malware signature",
+            "it is uploaded",
+            "it is refused and not stored"
+          ],
+          [
+            "30 days have passed since the decision",
+            "the hourly job runs",
+            "the files are deleted and the result stays"
+          ],
+          [
+            "a membership is being deleted",
+            "the event arrives",
+            "every document of the member is deleted"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "verification.scan_first",
+            "text": "A file is scanned before it is stored."
+          },
+          {
+            "code": "verification.retention",
+            "text": "Files are deleted 30 days after the decision, at once on withdrawal."
+          }
+        ],
+        "permissions": [
+          "None."
+        ],
+        "privacy": [
+          "Only the result, reviewer and times are kept."
+        ],
+        "events": [
+          "Consumes MemberDeletionRequested"
+        ],
+        "errors": [
+          "verification.file_unsafe, verification.scan_unavailable"
+        ],
+        "contracts": [
+          {
+            "name": "IMalwareScanner",
+            "file": "src/BuildingBlocks/Matrimony.Integrations.Abstractions/Scanning",
+            "implementedBy": "Development adapter TestSignatureMalwareScanner",
+            "usedBy": "16 Verification",
+            "change": "new"
+          }
+        ],
+        "migrations": [
+          "Verification AddVerificationCases"
+        ],
+        "tasks": [
+          {
+            "title": "IMalwareScanner socket and development adapter",
+            "status": "Done"
+          },
+          {
+            "title": "VerificationUpkeepRunner",
+            "status": "Done"
+          },
+          {
+            "title": "VerificationMemberForgetter",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Integrations__MalwareScanning must name a real scanner before production (R-49)."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "VerificationRequestTests",
+            "VerificationUpkeepTests"
+          ],
+          "e2e": [
+            "12-verification: refusals"
+          ]
+        }
+      },
+      {
+        "id": "VER-06",
+        "cycle": "CY3-4",
+        "agent": "verification-brick",
+        "title": "Review checks fairly",
+        "area": "backend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a reviewer, I want a queue of the checks in my bureau with one owner each, so that members get a fair and consistent decision.",
+        "acceptance": [
+          [
+            "a reviewer opens the queue",
+            "cases load",
+            "only members in their bureau or branch are listed; members without a bureau are reviewed by platform staff"
+          ],
+          [
+            "a reviewer has not opened every document",
+            "they approve",
+            "it is refused"
+          ],
+          [
+            "a reviewer is the member or uploaded the document",
+            "they start the review",
+            "it is refused"
+          ],
+          [
+            "another reviewer started within 24 hours",
+            "someone else starts",
+            "it is refused"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "verification.reviewer_conflict",
+            "text": "A reviewer never decides about themselves, or a check they asked for or uploaded to."
+          },
+          {
+            "code": "verification.open_first",
+            "text": "An approval needs every document opened by the person approving."
+          }
+        ],
+        "permissions": [
+          "VERIFICATION.REVIEW.QUEUE",
+          "VERIFICATION.REVIEW.ASSIGN",
+          "VERIFICATION.DECISION.MAKE"
+        ],
+        "privacy": [
+          "Reviewer notes are never shown to the member."
+        ],
+        "events": [
+          "VerificationApproved, VerificationNotApproved, VerificationMoreInformationRequested"
+        ],
+        "errors": [
+          "verification.reviewer_conflict",
+          "verification.reason_required"
+        ],
+        "contracts": [],
+        "migrations": [
+          "Verification AddVerificationCases",
+          "Identity AddVerificationPermissions"
+        ],
+        "tasks": [
+          {
+            "title": "VerificationReviewController",
+            "status": "Done"
+          },
+          {
+            "title": "ReviewerRules",
+            "status": "Done"
+          },
+          {
+            "title": "Role grants for matchmakers, managers and platform staff",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "VerificationReviewService, scope through IStaffScopeReader."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "VerificationReviewTests"
+          ],
+          "e2e": [
+            "12-verification: staff flow and scope"
+          ]
+        }
+      },
+      {
+        "id": "VER-08",
+        "cycle": "CY3-1",
+        "agent": "verification-brick",
+        "title": "Show what was checked, not just a tick",
+        "area": "fullstack",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member looking at a profile, I want to read which detail was checked, how, when and until when, so that I can judge it myself.",
+        "acceptance": [
+          [
+            "a check is approved",
+            "another member opens the profile",
+            "What was checked lists the detail, the scope statement, the method and the date"
+          ],
+          [
+            "nothing was checked",
+            "the profile opens",
+            "it says so and shows no badge"
+          ],
+          [
+            "the checked detail changes",
+            "the profile is saved",
+            "the badge ends and the member is told"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "verification.badge_names_detail",
+            "text": "Badges read Age checked, Education checked or Job checked; never only Verified."
+          },
+          {
+            "code": "verification.claim_changed",
+            "text": "A badge ends when the profile detail it covers changes."
+          }
+        ],
+        "permissions": [
+          "None beyond viewing the profile."
+        ],
+        "privacy": [
+          "The profile shows no document, reviewer name or refusal."
+        ],
+        "events": [
+          "VerificationClaimChanged"
+        ],
+        "errors": [
+          "None."
+        ],
+        "contracts": [
+          {
+            "name": "IVerificationStatusReader",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Verification",
+            "implementedBy": "16 Verification",
+            "usedBy": "03 Profile, 05 Search, 06 Matching",
+            "change": "new"
+          },
+          {
+            "name": "IProfileClaimReader",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Profiles",
+            "implementedBy": "03 Profile",
+            "usedBy": "16 Verification",
+            "change": "new"
+          }
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "verifiedDetails on the profile view and verifiedTypes on matches",
+            "status": "Done"
+          },
+          {
+            "title": "VerifiedDetailsSection and badges",
+            "status": "Done"
+          },
+          {
+            "title": "Remove hard-coded Verified badges and wording",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "VerifiedDetailsSection in @matrimony/ui under the profile header."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "VerificationUpkeepTests"
+          ],
+          "e2e": [
+            "12-verification: profile and badge end"
+          ]
+        }
+      },
+      {
+        "id": "VER-09",
+        "cycle": "CY3-5",
+        "agent": "verification-brick",
+        "title": "End and renew checks",
+        "area": "backend",
+        "priority": "P1",
+        "points": 2,
+        "status": "Done",
+        "story": "As a member, I want old job checks to end and to renew them in time, so that badges stay true.",
+        "acceptance": [
+          [
+            "a job check is 12 months old",
+            "the hourly job runs",
+            "it is Expired and no longer shown"
+          ],
+          [
+            "a check ends within 30 days",
+            "the job runs",
+            "the member gets one reminder and may ask again"
+          ],
+          [
+            "a renewal is approved",
+            "the badge is read",
+            "only the new check shows and both stay in the history"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "verification.validity",
+            "text": "Job checks last 12 months; age and education checks last until the detail changes."
+          }
+        ],
+        "permissions": [
+          "None."
+        ],
+        "privacy": [
+          "None."
+        ],
+        "events": [
+          "VerificationExpiringSoon, VerificationExpired"
+        ],
+        "errors": [
+          "None."
+        ],
+        "contracts": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Hourly upkeep on IBackgroundJobScheduler",
+            "status": "Done"
+          },
+          {
+            "title": "Renewal window",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "VerificationUpkeepRunner."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "VerificationUpkeepTests"
+          ],
+          "e2e": []
+        }
+      },
+      {
+        "id": "VER-10",
+        "cycle": "CY3-5",
+        "agent": "verification-brick",
+        "title": "Ask for a second review",
+        "area": "fullstack",
+        "priority": "P1",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member whose check was refused, I want a different person to look again, so that a mistake can be corrected.",
+        "acceptance": [
+          [
+            "a check was refused in the last 30 days",
+            "the member explains why",
+            "the case is in Second review"
+          ],
+          [
+            "the first reviewer starts the appeal",
+            "the request is sent",
+            "it is refused"
+          ],
+          [
+            "the appeal was decided",
+            "the member asks again",
+            "it is refused"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "verification.appeal_once",
+            "text": "One appeal per decision, within 30 days, decided by someone else."
+          }
+        ],
+        "permissions": [
+          "VERIFICATION.APPEAL.CREATE"
+        ],
+        "privacy": [
+          "The explanation is shown only to reviewers."
+        ],
+        "events": [
+          "VerificationAppealUpheld"
+        ],
+        "errors": [
+          "verification.appeal_text_required",
+          "verification.reviewer_conflict"
+        ],
+        "contracts": [],
+        "migrations": [
+          "Verification AddVerificationCases"
+        ],
+        "tasks": [
+          {
+            "title": "VerificationAppeal",
+            "status": "Done"
+          },
+          {
+            "title": "Appeal form and notice for reviewers",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "The refusal reason stands above the appeal button."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "VerificationReviewTests"
+          ],
+          "e2e": [
+            "12-verification: appeal"
+          ]
+        }
+      },
+      {
+        "id": "VER-11",
+        "cycle": "CY3-1",
+        "agent": "verification-brick",
+        "title": "Verification centre for members",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a member, I want one page for all my checks, so that I can ask, upload, follow and withdraw without calling the bureau.",
+        "acceptance": [
+          [
+            "a member opens Verification",
+            "the page loads",
+            "each check shows status, reason, documents and the next step"
+          ],
+          [
+            "a matchmaker or family manager helps a member",
+            "they open the Checks tab",
+            "the same page works for that member"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "verification.centre_shared",
+            "text": "VerificationCentrePanel is shared by the member page and the member workspace."
+          }
+        ],
+        "permissions": [
+          "SignedIn; delegates need profile access; staff need VERIFICATION.CASE.CREATE in scope"
+        ],
+        "privacy": [
+          "None."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "None."
+        ],
+        "contracts": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "verificationApi, verificationKeys and types",
+            "status": "Done"
+          },
+          {
+            "title": "VerificationCentrePanel and its parts",
+            "status": "Done"
+          },
+          {
+            "title": "/verification screen, navigation and notification links",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "New page /verification in design/ux/uxStandards.json."
+          ],
+          "ui": [
+            "Cards with one main action each."
+          ],
+          "frontend": [
+            "packages/ui components/verification, hooks useVerificationCentre and useVerificationChanges."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "e2e": [
+            "12-verification: member flow",
+            "11-every-screen"
+          ]
+        }
+      },
+      {
+        "id": "VER-12",
+        "cycle": "CY3-4",
+        "agent": "verification-brick",
+        "title": "Review desk for bureau staff",
+        "area": "frontend",
+        "priority": "P0",
+        "points": 5,
+        "status": "Done",
+        "story": "As a reviewer, I want the detail, the documents and the decision on one page, so that a review takes a minute.",
+        "acceptance": [
+          [
+            "staff open Verification, Checks",
+            "the queue loads",
+            "each row shows member, check, profile value, date and reviewer"
+          ],
+          [
+            "a reviewer decides",
+            "the decision is saved",
+            "the outcome and who did what are shown"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "verification.member_reason",
+            "text": "A refusal uses one of the listed reasons and the member reads exactly that text."
+          }
+        ],
+        "permissions": [
+          "VERIFICATION.REVIEW.QUEUE"
+        ],
+        "privacy": [
+          "Notes for reviewers are labelled as not shown to the member."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "None."
+        ],
+        "contracts": [],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Checks tab with CheckReviewDesk, CheckReviewPanel, CheckEvidence and CheckDecisionForm",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "Bureau Workbench theme, shared components only."
+          ],
+          "frontend": [
+            "apps/data-entry-portal components/checks."
+          ],
+          "backend": [
+            "No change."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [],
+          "e2e": [
+            "12-verification: staff flow",
+            "11-every-screen"
+          ]
+        }
+      },
+      {
+        "id": "VER-14",
+        "cycle": "CY3-3",
+        "agent": "verification-brick",
+        "title": "Record who opened and decided what",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As the bureau owner, I want every document opening and decision recorded, so that misuse can be found.",
+        "acceptance": [
+          [
+            "a reviewer opens a document",
+            "the content is sent",
+            "an audit entry with person, document and time exists"
+          ],
+          [
+            "an auditor opens a case",
+            "the history loads",
+            "every step is listed in order"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "verification.audit_all",
+            "text": "Requests, uploads, openings, decisions, withdrawals and deletions are recorded with ids and codes only."
+          }
+        ],
+        "permissions": [
+          "VERIFICATION.AUDIT.VIEW"
+        ],
+        "privacy": [
+          "Audit entries hold no names of files, details or notes."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "None."
+        ],
+        "contracts": [],
+        "migrations": [
+          "Verification AddVerificationCases"
+        ],
+        "tasks": [
+          {
+            "title": "VerificationAuditEntry and audit endpoint",
+            "status": "Done"
+          },
+          {
+            "title": "Who did what table",
+            "status": "Done"
+          },
+          {
+            "title": "Scope and refusal tests",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "The entry is saved before the document is streamed."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "VerificationReviewTests"
+          ],
+          "e2e": [
+            "12-verification: staff flow"
+          ]
+        }
+      }
+    ]
+  }
+]

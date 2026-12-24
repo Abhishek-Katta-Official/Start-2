@@ -30,6 +30,11 @@ public static class NotificationWordingCatalogue
         new("search.new_matches", "New matches for your search", "New profiles match one of your saved searches.", "{{newMatchCount}} new profiles match {{savedSearchName}}."),
         new("shortlist.reminder", "Shortlist reminder", "You asked to be reminded about a shortlisted profile."),
         new("chat.message_received", "New message", "New message from a connection."),
+        new("verification.approved", "Your check is complete", "A detail on your profile was checked. Other members can now see it.", "{{checkName}} was checked. Other members can now see it on your profile."),
+        new("verification.not_approved", "We could not confirm a detail", "Open your checks to see why, and to appeal or try again."),
+        new("verification.more_information", "Your check needs another document", "Open your checks to see what is missing."),
+        new("verification.expiring", "A check ends soon", "One of your checks ends within 30 days. Ask for it again to keep it on your profile."),
+        new("verification.ended", "A check has ended", "One of your checks no longer applies. Open your checks to see why."),
     ];
 
     public static IReadOnlyList<NotificationWording> Grouped { get; } =

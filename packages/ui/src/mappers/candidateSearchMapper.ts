@@ -1,7 +1,9 @@
 import type { SavedSearch, SavedSearchInput, SearchCandidate, SearchExecutionRequest, SearchField, SearchFilterSummary } from '@matrimony/api-client';
+import { interestStandingLabels } from '../constants/interestStandingLabels';
 import { toExcludeContacted } from '../helpers/toExcludeContacted';
 import { toSearchFilters } from '../helpers/toSearchFilters';
 import type { SearchFormValues } from '../types/SearchFormValues';
+import { mapVerifiedBadges } from './verifiedDetailMapper';
 
 export const mapSearchForm = (): SearchFormValues => ({ mode: ['Basic'], sort: ['Recently updated'], includeUnknown: false, contacted: [], fields: {} });
 
@@ -26,7 +28,7 @@ export const mapCandidateMeta = (candidate: SearchCandidate) =>
     .join(' · ');
 
 export const mapCandidateBadges = (candidate: SearchCandidate) =>
-  [candidate.profileNumber, candidate.hasPhoto ? 'Photo' : null, candidate.isContacted ? 'Contacted' : null, candidate.profileStatus, candidate.memberStatus].filter((badge): badge is string => Boolean(badge));
+  [candidate.profileNumber, candidate.hasPhoto ? 'Photo' : null, ...mapVerifiedBadges(candidate.verifiedTypes), candidate.interestStatus && interestStandingLabels[candidate.interestStatus], candidate.profileStatus, candidate.memberStatus].filter((badge): badge is string => Boolean(badge));
 
 export const mapFilterSummaries = (filters: SearchFilterSummary[]) => (filters.length === 0 ? 'No filters' : filters.map((filter) => (filter.isSystem ? `${filter.summary} (from your profile)` : filter.summary)).join(' · '));
 

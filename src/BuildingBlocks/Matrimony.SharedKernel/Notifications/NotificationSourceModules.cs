@@ -16,5 +16,7 @@ public static class NotificationSourceModules
 
     public const string Chat = "chat";
 
+    public const string Verification = "verification";
+
     public const string Onboarding = "onboarding";
 }

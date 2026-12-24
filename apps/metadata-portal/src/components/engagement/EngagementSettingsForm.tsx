@@ -1,4 +1,4 @@
-import { FormCard, Notice, PremiumButton, ResponsiveGrid, TextField, ToggleSwitch, describeError, useFormState } from '@matrimony/ui';
+import { FormCard, LabeledSwitch, Notice, PremiumButton, ResponsiveGrid, TextField, describeError, useFormState } from '@matrimony/ui';
 import { interestFields, shortlistFields } from '../../constants/engagementFields';
 import { shortlistToggles } from '../../constants/engagementToggles';
 import { useSaveEngagementSettings } from '../../hooks/useSaveEngagementSettings';
@@ -24,7 +24,7 @@ export function EngagementSettingsForm({ interest, shortlist }: EngagementSettin
           ))}
         </ResponsiveGrid>
         {shortlistToggles.map((toggle) => (
-          <ToggleSwitch key={toggle.key} label={toggle.label} value={form.values[toggle.key]} onChange={form.bind(toggle.key)} />
+          <LabeledSwitch key={toggle.key} label={toggle.label} value={form.values[toggle.key]} onChange={form.bind(toggle.key)} />
         ))}
         {saver.isSuccess && <Notice tone="success" title="Saved. New limits apply to the next interest or shortlist action." />}
         {saver.error && <Notice tone="danger" title={describeError(saver.error) ?? ''} />}

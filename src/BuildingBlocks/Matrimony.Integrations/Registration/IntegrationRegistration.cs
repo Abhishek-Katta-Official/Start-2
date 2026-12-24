@@ -4,6 +4,7 @@ using Matrimony.Integrations.Abstractions.Messaging;
 using Matrimony.Integrations.Abstractions.Notifications;
 using Matrimony.Integrations.Abstractions.Payments;
 using Matrimony.Integrations.Abstractions.Realtime;
+using Matrimony.Integrations.Abstractions.Scanning;
 using Matrimony.Integrations.Abstractions.Storage;
 using Matrimony.Integrations.Abstractions.Verification;
 using Matrimony.Integrations.Caching;
@@ -14,6 +15,7 @@ using Matrimony.Integrations.Options;
 using Matrimony.Integrations.PaymentPlugin.Registration;
 using Matrimony.Integrations.Payments;
 using Matrimony.Integrations.Realtime;
+using Matrimony.Integrations.Scanning;
 using Matrimony.Integrations.Storage;
 using Matrimony.Integrations.Verification;
 using Microsoft.Extensions.Configuration;
@@ -33,6 +35,7 @@ public static class IntegrationRegistration
             .AddPaymentSocket(options, configuration)
             .AddNotificationSockets(options)
             .AddInfrastructureSockets(options)
+            .AddScanningSocket(options)
             .AddMessagingSocket(options)
             .AddRealtimeSocket(options);
     }
@@ -42,6 +45,13 @@ public static class IntegrationRegistration
         ProviderSelection.Require("Realtime", options.Realtime, IntegrationProviders.SignalR, IntegrationProviders.None);
         ProviderSelection.Require("RealtimeBackplane", options.RealtimeBackplane, IntegrationProviders.None, IntegrationProviders.Redis);
         services.TryAddSingleton<IRealtimePublisher, NullRealtimePublisher>();
+        return services;
+    }
+
+    private static IServiceCollection AddScanningSocket(this IServiceCollection services, IntegrationOptions options)
+    {
+        ProviderSelection.Require("MalwareScanning", options.MalwareScanning, IntegrationProviders.TestSignature);
+        services.TryAddSingleton<IMalwareScanner, TestSignatureMalwareScanner>();
         return services;
     }
 

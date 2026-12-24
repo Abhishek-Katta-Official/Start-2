@@ -119,6 +119,10 @@ namespace Matrimony.Search.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset?>("UpdatedOn")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<string>("VerifiedTypeCodes")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.ComplexProperty(typeof(Dictionary<string, object>), "Facts", "Matrimony.Search.Domain.Entities.CandidateSearchDocument.Facts#CandidateFacts", b1 =>
                         {
                             b1.IsRequired();

@@ -1,6 +1,7 @@
 import { expect, type Browser, type Page } from '@playwright/test';
 import { demoSettings } from '../support/demoSettings';
 import { button, choose, clickOn, goToSection, openTab, pointAt, press, chooseInCardMenu, pressInCard, typeInto } from '../support/human';
+import { candidateButton } from '../support/candidateButton';
 import { brokerApprovesProfile } from './brokerApprovesProfile';
 import { JourneyNarrator } from './JourneyNarrator';
 import { journeyPerson as person } from './journeyPerson';
@@ -80,14 +81,14 @@ async function searchAndConnect(page: Page, narrator: JourneyNarrator) {
     await press(page, 'Search');
     await pointAt(page, page.getByText(partner).first());
   });
-  await narrator.chapter(page, 'Shortlist a profile', `Ravi saves ${person.shortlisted.name} (${shortlisted}) to his private shortlist to compare later.`, () => chooseInCardMenu(page, shortlisted, 'Shortlist'));
+  await narrator.chapter(page, 'Shortlist a profile', `Ravi saves ${person.shortlisted.name} (${shortlisted}) to his private shortlist to compare later.`, () => chooseInCardMenu(page, person.shortlisted.name, 'Shortlist'));
   await narrator.chapter(page, 'Send an interest', `Ravi sends ${person.partner.name} (${partner}) an interest with a short message.`, async () => {
-    await pressInCard(page, partner, 'Send interest');
+    await clickOn(page, candidateButton(page, partner, 'Send interest'));
     await typeInto(page, 'Message', `Hello ${person.partner.name}, I liked your profile. Our families share similar values. Would you like to connect?`);
     await pressInCard(page, 'Send an interest', 'Send interest');
   });
   await narrator.chapter(page, 'View her profile', `A framed portrait, her highlights and section cards. Only the details ${person.partner.name} chose to share are shown; contact details stay hidden.`, async () => {
-    await chooseInCardMenu(page, partner, 'View profile');
+    await chooseInCardMenu(page, person.partner.name, 'View profile');
     await page.mouse.wheel(0, 500);
   });
   await narrator.chapter(page, 'Her photo gallery', 'Every approved photo she shares opens full screen, with next and previous.', async () => {
@@ -98,7 +99,7 @@ async function searchAndConnect(page: Page, narrator: JourneyNarrator) {
   });
   await narrator.chapter(page, 'Daily matches', 'Recommendations with a compatibility score and a "Why?" explanation.', async () => {
     await goToSection(page, 'Matches');
-    await clickOn(page, button(page, 'More'));
+    await clickOn(page, button(page, /^More/));
     await clickOn(page, page.getByRole('menuitem', { name: 'Why?' }).first());
   });
 }
@@ -115,7 +116,7 @@ async function connectAndChat(page: Page, narrator: JourneyNarrator) {
     await typeInto(page, 'Message', `Hi ${person.partner.name}! Thank you for accepting. When would be a good time to talk?`);
     await press(page, 'Send');
   });
-  await narrator.chapter(page, `${person.partner.name} replies`, 'Her reply arrives in the thread (the screen polls for new messages).', async () => {
+  await narrator.chapter(page, `${person.partner.name} replies`, 'Her reply appears in the thread by itself.', async () => {
     await replyInChatWith(person.partner.phone, person.phone, 'Hi Ravi! Lovely to hear from you. This weekend works for me.');
     await expect(page.getByText(/This weekend works for me/).first()).toBeVisible({ timeout: 45_000 });
   });

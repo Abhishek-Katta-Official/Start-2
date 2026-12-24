@@ -5,6 +5,8 @@ public static class BusinessRuleStatusCodes
     private static readonly IReadOnlyDictionary<string, int> StatusByCode = new Dictionary<string, int>
     {
         ["member.forbidden"] = StatusCodes.Status403Forbidden,
+        ["member.own_link_protected"] = StatusCodes.Status403Forbidden,
+        ["staff.member_out_of_scope"] = StatusCodes.Status403Forbidden,
         ["member.not_found"] = StatusCodes.Status404NotFound,
         ["member.concurrent_change"] = StatusCodes.Status409Conflict,
         ["member.conflict"] = StatusCodes.Status409Conflict,
@@ -37,6 +39,7 @@ public static class BusinessRuleStatusCodes
         ["interest.already_accepted"] = StatusCodes.Status409Conflict,
         ["interest.reply_pending"] = StatusCodes.Status409Conflict,
         ["search.forbidden"] = StatusCodes.Status403Forbidden,
+        ["search.concurrent_change"] = StatusCodes.Status409Conflict,
         ["search.saved_not_found"] = StatusCodes.Status404NotFound,
         ["search.history_not_found"] = StatusCodes.Status404NotFound,
         ["tenant.not_found"] = StatusCodes.Status404NotFound,
@@ -66,6 +69,11 @@ public static class BusinessRuleStatusCodes
         ["subscription.not_found"] = StatusCodes.Status404NotFound,
         ["subscription.conflict"] = StatusCodes.Status409Conflict,
         ["subscription.invalid_transition"] = StatusCodes.Status409Conflict,
+        ["verification.not_found"] = StatusCodes.Status404NotFound,
+        ["verification.conflict"] = StatusCodes.Status409Conflict,
+        ["verification.invalid_transition"] = StatusCodes.Status409Conflict,
+        ["verification.reviewer_conflict"] = StatusCodes.Status403Forbidden,
+        ["verification.too_many_requests"] = StatusCodes.Status429TooManyRequests,
         ["payment.not_found"] = StatusCodes.Status404NotFound,
         ["payment.conflict"] = StatusCodes.Status409Conflict,
         ["payment.invalid_transition"] = StatusCodes.Status409Conflict,

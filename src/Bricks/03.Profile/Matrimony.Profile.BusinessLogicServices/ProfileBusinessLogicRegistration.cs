@@ -33,6 +33,7 @@ public static class ProfileBusinessLogicRegistration
             .AddScoped<IProfileViewService, ProfileViewService>()
             .AddScoped<IMatchProfileSource, ProfileMatchSource>()
             .AddScoped<ISearchCandidateSource, ProfileSearchCandidateSource>()
+            .AddScoped<IProfileClaimReader, ProfileClaimReader>()
             .AddScoped<IProfileReferenceReader, ProfileReferenceReader>()
             .AddScoped<IProfileEventSubscriber, ProfileNotificationSubscriber>()
             .AddScoped<IProfileEventSubscriber, PhotoAccessNotificationSubscriber>()

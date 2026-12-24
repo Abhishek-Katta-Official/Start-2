@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, borderTopWidth: 1, borderTopColor: colors.border },
   rowStacked: { flexDirection: 'column', alignItems: 'stretch', flexWrap: 'nowrap' },
   copy: { flex: 1, minWidth: 180, gap: spacing.xxs },
-  copyStacked: { flex: 0, minWidth: 0 },
+  copyStacked: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', minWidth: 0 },
   label: { ...typography.bodyStrong, color: colors.text },
   caption: { ...typography.caption, color: colors.mutedText },
   footer: { paddingHorizontal: spacing.lg, paddingVertical: spacing.md, borderTopWidth: 1, borderTopColor: colors.border },

@@ -11,6 +11,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { label: 'Onboarding', path: '/onboarding', audience: 'signedIn', group: 'My profile', matches: ['/profile-wizard', '/path'] },
   { label: 'Profile', path: '/profile', audience: 'signedIn', group: 'My profile' },
   { label: 'Preferences', path: '/preferences', audience: 'signedIn', group: 'My profile' },
+  { label: 'Verification', path: '/verification', audience: 'signedIn', group: 'My profile' },
   { label: 'Privacy', path: '/privacy', audience: 'signedIn', group: 'My profile' },
   { label: 'Plans', path: '/plans', audience: 'everyone', group: 'Membership', matches: ['/checkout'] },
   { label: 'Payments', path: '/payments', audience: 'signedIn', group: 'Membership' },

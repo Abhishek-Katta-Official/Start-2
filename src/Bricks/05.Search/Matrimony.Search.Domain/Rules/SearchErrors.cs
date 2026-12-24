@@ -13,6 +13,7 @@ public static class SearchErrors
     public const string ContradictoryFilters = "search.contradictory_filters";
     public const string GenderLocked = "search.gender_locked";
     public const string GenderRequired = "search.gender_required";
+    public const string ConcurrentChange = "search.concurrent_change";
 
     public static BusinessRuleException Rejected(IReadOnlyList<SearchIssue> issues) =>
         new(issues[0].Code, "Some search filters can't be used. Correct them and search again.", issues.Select(issue => issue.Describe()).ToList());
@@ -36,6 +37,8 @@ public static class SearchErrors
 
     public static BusinessRuleException GenderMissing() =>
         new(GenderRequired, "Add your gender to your profile to search.");
+
+    public static BusinessRuleException ChangedConcurrently() => new(ConcurrentChange, "This was changed at the same time. Reload it and try again.");
 
     public static BusinessRuleException Timeout() => new("search.timeout", "The search took too long. Add filters to narrow it and try again.");
 

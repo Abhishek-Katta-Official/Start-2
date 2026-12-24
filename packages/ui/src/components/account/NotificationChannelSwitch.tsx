@@ -9,7 +9,7 @@ export function NotificationChannelSwitch({ choice, onToggle }: NotificationChan
     <View style={styles.row}>
       <Text style={styles.label}>{choice.label}</Text>
       {choice.isLocked ? (
-        <View accessible accessibilityRole="switch" accessibilityLabel={`${choice.accessibilityLabel}, always on for your safety`} accessibilityState={{ checked: true, disabled: true }}>
+        <View accessible accessibilityRole="switch" accessibilityLabel={`${choice.accessibilityLabel}, always on for your safety`} aria-checked aria-disabled>
           <StatusBadge label="Always on" tone="verified" />
         </View>
       ) : (

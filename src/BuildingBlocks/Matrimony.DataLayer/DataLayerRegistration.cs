@@ -1,6 +1,8 @@
 using Matrimony.DataLayer.History;
+using Matrimony.DataLayer.Outbox;
 using Matrimony.SharedKernel;
 using Matrimony.SharedKernel.History;
+using Matrimony.SharedKernel.Outbox;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,7 +16,7 @@ public static class DataLayerRegistration
         where TContext : MatrimonyDbContext
     {
         var connectionString = ResolveConnectionString(configuration);
-        services.AddDataLayerDefaults().ReadContextRegistry().Register(typeof(TContext));
+        services.AddOutboxDrainer(connectionString).AddDataLayerDefaults().ReadContextRegistry().Register(typeof(TContext));
         return services.AddDbContext<TContext>((provider, options) => options
             .UseBrickSqlServer<TContext>(connectionString, schema)
             .AddInterceptors(provider.GetRequiredService<AuditingInterceptor>(), provider.GetRequiredService<FieldChangeInterceptor>()));
@@ -24,6 +26,13 @@ public static class DataLayerRegistration
         configuration?.GetConnectionString(DatabaseConnection.ConnectionStringName)
         ?? Environment.GetEnvironmentVariable(DatabaseConnection.EnvironmentVariableName)
         ?? DatabaseConnection.LocalDefault;
+
+    private static IServiceCollection AddOutboxDrainer(this IServiceCollection services, string connectionString)
+    {
+        services.TryAddSingleton<IApplicationLock>(new SqlApplicationLock(connectionString));
+        services.TryAddSingleton<IOutboxDrainer, OutboxDrainer>();
+        return services;
+    }
 
     private static IServiceCollection AddDataLayerDefaults(this IServiceCollection services)
     {

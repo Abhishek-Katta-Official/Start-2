@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-100](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-100) | Build | 04.Preferences, 05.Search | 70 | 45 | 64% |
+| [SCRUM-100](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-100) | Build | 04.Preferences, 05.Search | 71 | 46 | 65% |
 
 ## Purpose
 
@@ -558,7 +558,7 @@ As the platform, I want cross-brick search flows tested end to end, so that inde
 
 - Not started.
 
-## Done in this backlog (43)
+## Done in this backlog (44)
 
 ### [x] PREF-01 Design Preference domain model and aggregate
 
@@ -1748,9 +1748,9 @@ As a member, I want search to hide profiles I already sent an interest to, recei
 
 **Tasks**
 
-- [ ] ExcludeContacted on SearchRequest, SearchRun and SavedSearchDefinition; SavedSearch column
-- [ ] ContactedExclusionRules; CandidateFinder uses IInterestHistoryReader
-- [ ] CandidateSearchPanel toggle "Show profiles I've contacted" and status chip
+- [x] ExcludeContacted on SearchRequest, SearchRun and SavedSearchDefinition; SavedSearch column
+- [x] ContactedExclusionRules; CandidateFinder uses IInterestHistoryReader
+- [x] CandidateSearchPanel toggle "Show profiles I've contacted" and status chip
 
 **1. UX**
 
@@ -1844,4 +1844,108 @@ As a member, I want search to hide profiles I already sent an interest to, recei
 **Design**
 
 - docs/market/gaps.md section 6, CY1-5
+
+**Progress**
+
+- Cycle 3: the interest status chip (QA-20261213-6).
+
+### [x] SRCH-37 Search by checked details
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** fullstack | **Cycle:** CY3-7
+
+As a member, I want to search only profiles with a checked detail, so that I can start with people whose details were compared with a document.
+
+**Acceptance criteria**
+
+- **Given** a member picks Education checked **when** they search **then** only profiles with a current education check are listed, with a badge.
+- **Given** a check ends **when** the search runs again **then** the profile is no longer listed.
+- **Given** contacted profiles are shown **when** the results load **then** each card says Interest sent, received, declined or Connected; an interest held for review is not revealed.
+
+**Tasks**
+
+- [x] Projection column and subscriber
+- [x] Filter field and labels
+- [x] Interest status on cards (QA-20261213-6)
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- Search filter Checked details; badges on result cards.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `search.verified_details`: VERIFIED_DETAILS is a Basic filter over the search projection; several choices mean any of them.
+
+**Permissions and scope**
+
+- Unchanged.
+
+**Privacy and safety**
+
+- Only the type code is stored in the projection.
+
+**Events**
+
+- Consumes verification events
+
+**API error codes**
+
+- None.
+
+**SharedKernel contracts**
+
+- IVerificationStatusReader (src/BuildingBlocks/Matrimony.SharedKernel/Verification): implemented by 16 Verification; used by 05 Search; change: new
+
+**Migrations**
+
+- Search AddVerifiedDetails
+
+**Unit tests**
+
+- VerifiedDetailsFilterTests
+- ContactedExclusionTests
+
+**Playwright end-to-end tests**
+
+- 02, 12
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
 

@@ -1,5 +1,6 @@
 using Matrimony.Search.Domain.Enums;
 using Matrimony.Search.Domain.Values;
+using Matrimony.SharedKernel.Verification;
 
 namespace Matrimony.Search.Domain.Rules;
 
@@ -7,7 +8,15 @@ public static class SearchFilterFormatter
 {
     public static string Describe(SearchFilter filter, SearchFieldDefinition? field) =>
         field?.Code == SearchFieldCodes.ActivityLastActive ? $"Active in the last {filter.Values.FirstOrDefault()} days"
+        : field?.Code == SearchFieldCodes.VerifiedDetails ? $"Checked: {string.Join(" or ", filter.Values.Select(DescribeCheck))}"
         : DescribeCondition(filter, field?.Label ?? filter.FieldCode, field?.DataType == SearchDataType.Boolean) + (filter.IncludeUnknown ? " (or not stated)" : string.Empty);
+
+    private static string DescribeCheck(string typeCode) => typeCode switch
+    {
+        VerificationTypeCodes.Age => "age",
+        VerificationTypeCodes.Education => "education",
+        _ => "job",
+    };
 
     private static string DescribeCondition(SearchFilter filter, string label, bool isFlag) => filter.Operator switch
     {

@@ -2,6 +2,7 @@ using Matrimony.Chat.BusinessLogicServices.Mappers;
 using Matrimony.Chat.Domain.Entities;
 using Matrimony.Chat.Domain.Repositories;
 using Matrimony.SharedKernel.Chat;
+using Matrimony.SharedKernel.Outbox;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Matrimony.Chat.BusinessLogicServices.Services;
@@ -13,7 +14,7 @@ public sealed class ChatOutboxDispatcher(IChatOutboxRepository outbox, IChatUnit
     public const int BatchSize = 200;
 
     public static Task DispatchPendingAsync(IServiceProvider services, CancellationToken cancellationToken) =>
-        services.GetRequiredService<ChatOutboxDispatcher>().DispatchAsync(cancellationToken);
+        services.GetRequiredService<IOutboxDrainer>().DrainAsync(JobName, BatchSize, services.GetRequiredService<ChatOutboxDispatcher>().DispatchAsync, cancellationToken);
 
     public async Task<int> DispatchAsync(CancellationToken cancellationToken)
     {

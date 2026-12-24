@@ -9,7 +9,7 @@ export function SidebarLink({ item, isActive, isCollapsed, monogram, onPress }: 
     <Pressable
       accessibilityRole="link"
       accessibilityLabel={item.unreadCount ? `${item.label}, ${item.unreadCount} unread` : item.label}
-      accessibilityState={{ selected: isActive }}
+      aria-selected={isActive}
       onPress={onPress}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [styles.link, isCollapsed && styles.linkCollapsed, (pressed || hovered) && styles.linkHover, isActive && styles.linkActive]}
     >

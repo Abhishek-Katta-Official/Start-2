@@ -1,7 +1,7 @@
 using Matrimony.Identity.BusinessLogicServices.Services;
 using Matrimony.Identity.Domain.Entities;
 using Matrimony.Identity.Domain.Repositories;
-using Matrimony.SharedKernel;
+using Matrimony.Identity.Domain.Rules;
 
 namespace Matrimony.Identity.BusinessLogicServices.Helpers;
 
@@ -12,7 +12,7 @@ public sealed class OtpChallengeGuard(IOtpChallengeRepository challenges)
         var challenge = await challenges.FindAsync(challengeId, cancellationToken);
         return challenge is not null && challenge.IsUsable(now)
             ? challenge
-            : throw new BusinessRuleException("identity.otp_expired", "This code has expired or was already used. Request a new code.");
+            : throw IdentityErrors.OtpExpired();
     }
 
     public async Task EnsureCodeMatchesAsync(OtpChallenge challenge, string? code, CancellationToken cancellationToken)

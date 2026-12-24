@@ -3,9 +3,10 @@ import { existsSync } from 'node:fs';
 
 const installedSqlcmd = 'C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\SQLCMD.EXE';
 const sqlcmd = existsSync(installedSqlcmd) ? installedSqlcmd : 'sqlcmd';
+const sqlServer = process.env.DEMO_SQL_SERVER ?? '(localdb)\\MSSQLLocalDB';
 
 export function runSql(query: string) {
-  return execFileSync(sqlcmd, ['-I', '-S', '(localdb)\\MSSQLLocalDB', '-d', 'Matrimony', '-b', '-W', '-h', '-1', '-Q', `SET NOCOUNT ON; ${query}`], { encoding: 'utf8' }).trim();
+  return execFileSync(sqlcmd, ['-I', '-S', sqlServer, '-d', 'Matrimony', '-b', '-W', '-h', '-1', '-Q', `SET NOCOUNT ON; ${query}`], { encoding: 'utf8' }).trim();
 }
 
 export function backdateReceivedInterests(receiverUserId: string, days: number) {

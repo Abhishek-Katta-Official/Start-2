@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-98](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-98) | Build | 01.Identity | 58 | 36 | 62% |
+| [SCRUM-98](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-98) | Build | 01.Identity | 60 | 38 | 63% |
 
 ## Purpose
 
@@ -380,7 +380,7 @@ As a developer, I want automated tests for Identity, so that security regression
 - Done: 13 unit tests; 40 end-to-end scenario checks run against the API
 - Open: integration tests committed to the repo, concurrency tests
 
-## Done in this backlog (18)
+## Done in this backlog (20)
 
 ### [x] BL-09-01 Refresh tokens and sign out everywhere
 
@@ -1048,4 +1048,179 @@ As the PrivacySafety brick, I need the display names of members a person has blo
 **Design**
 
 - docs/process/cycles/cycle-1.md
+
+### [x] ID-26 Forget cached data when the person changes
+
+**Status:** Done | **Priority:** P1 | **Points:** 1 | **Area:** frontend | **Cycle:** CY3-8
+
+As someone sharing a computer, I want the portal to forget my data when my session ends, so that the next person never sees it.
+
+**Acceptance criteria**
+
+- **Given** a session ends or another person signs in **when** the portal continues **then** every cached list and profile is dropped first.
+
+**Tasks**
+
+- [x] clearQueriesWhenUserChanges in the three portals
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- packages/api-client session; queryClient of each portal.
+
+**4. Backend**
+
+- No change.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change; uploads stay under the existing request size limit.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `identity.cache_cleared`: clearQueriesWhenUserChanges clears the query cache whenever the signed-in user id changes.
+
+**Permissions and scope**
+
+- None.
+
+**Privacy and safety**
+
+- Closes a leak of the previous member's cached data.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- None.
+
+**Migrations**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- 11-every-screen
+
+**Design**
+
+- docs/specs/16-verification.md
+- docs/process/cycles/cycle-3.md
+
+### [x] ID-27 Sign in on several devices at the same moment
+
+**Status:** Done | **Priority:** P1 | **Points:** 2 | **Area:** backend | **Cycle:** CY3-9
+
+As someone with a phone and a laptop, I want both sign-ins to work even when they happen together, so that I never see a server error.
+
+**Acceptance criteria**
+
+- **Given** two devices of one person send correct codes at the same moment **when** both are verified **then** each gets its own session.
+- **Given** the same code is sent twice at the same moment **when** both are verified **then** one gets a session and the other is told identity.otp_expired.
+
+**Tasks**
+
+- [x] SaveSignInAsync retries only sign-in rows on a version conflict
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- Identity.Infrastructure UserSessionRepository.SaveSignInAsync with SignInConflictResolver; refresh-token rotation still fails on a conflict.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No change.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `identity.otp_expired`: A code opens one session only, also when it is sent twice at once.
+
+**Permissions and scope**
+
+- None.
+
+**Privacy and safety**
+
+- No change.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- identity.otp_expired (400) instead of a 500.
+
+**Migrations**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- 07-access-control
+
+**Design**
+
+- docs/process/cycles/cycle-3.md
+- docs/qa/findings-2026-12-24-cycle-3.md
 

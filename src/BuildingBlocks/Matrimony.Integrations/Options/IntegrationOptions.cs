@@ -14,6 +14,8 @@ public sealed class IntegrationOptions
 
     public string IdentityVerification { get; set; } = IntegrationProviders.ManualReview;
 
+    public string MalwareScanning { get; set; } = IntegrationProviders.TestSignature;
+
     public string Cache { get; set; } = IntegrationProviders.Memory;
 
     public string BackgroundJobs { get; set; } = IntegrationProviders.InProcess;

@@ -51,7 +51,7 @@ public sealed class MemberTools(IMemberAccountService service, IMemberLifecycleS
     public Task<IReadOnlyList<MemberAccountResponse>> ListAssignedAsync(
         [Description("The matchmaker id.")] Guid matchmakerId,
         CancellationToken cancellationToken) =>
-        service.ListAssignedAsync(matchmakerId, cancellationToken);
+        service.ListAssignedAsync(MemberActors.System, matchmakerId, cancellationToken);
 
     [McpServerTool(Name = "member_calculate_statistics", ReadOnly = true)]
     [Description("Calculates total, active and closed member counts.")]

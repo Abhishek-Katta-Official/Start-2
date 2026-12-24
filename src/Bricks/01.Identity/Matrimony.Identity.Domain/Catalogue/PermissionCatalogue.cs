@@ -228,5 +228,18 @@ public static class PermissionCatalogue
         new("PRIVACY.RETENTION.MANAGE", "Manage retention", "Change retention periods and legal holds.", true),
         new("PRIVACY.INCIDENT.MANAGE", "Manage privacy incidents", "Record and resolve privacy incidents.", true),
         new("PRIVACY.AUDIT.VIEW", "View privacy audit", "See the privacy and safety audit trail and policy decisions.", true),
+        new("VERIFICATION.TYPE.VIEW", "View available checks", "See which profile details can be checked."),
+        new("VERIFICATION.CASE.CREATE", "Request checks", "Ask for a check of a profile detail and send it for review."),
+        new("VERIFICATION.CASE.VIEW.OWN", "View own checks", "See the status and result of your checks."),
+        new("VERIFICATION.EVIDENCE.UPLOAD", "Upload check documents", "Add private documents to a check."),
+        new("VERIFICATION.CASE.WITHDRAW", "Withdraw checks", "Withdraw a check and delete its documents."),
+        new("VERIFICATION.APPEAL.CREATE", "Appeal checks", "Ask a second reviewer to look at a decision."),
+        new("VERIFICATION.REVIEW.QUEUE", "View the check queue", "See checks waiting for review in your scope."),
+        new("VERIFICATION.REVIEW.ASSIGN", "Review checks", "Start the review of a check."),
+        new("VERIFICATION.EVIDENCE.VIEW", "Open check documents", "Open the private documents of a check you review. Every view is recorded.", true),
+        new("VERIFICATION.DECISION.MAKE", "Decide checks", "Approve, reject or ask for more on a check.", true),
+        new("VERIFICATION.POLICY.MANAGE", "Manage check policy", "Change retention and validity of checks.", true),
+        new("VERIFICATION.TYPE.PUBLISH", "Publish check types", "Make a check type available to members.", true),
+        new("VERIFICATION.AUDIT.VIEW", "View check audit", "See who opened documents and decided checks."),
     ];
 }

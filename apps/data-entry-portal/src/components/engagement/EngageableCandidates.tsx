@@ -6,7 +6,7 @@ export function EngageableCandidates({ candidates, onShortlist, onSend }: Engage
   return (
     <FormCard title="Candidates" subtitle="Published profiles without an open interest with this member.">
       {candidates.map((candidate) => (
-        <ProfileSummaryCard key={candidate.id} name={candidate.displayName} initials={candidate.initials} meta={describeProfileMeta(candidate)} badges={['Verified']}>
+        <ProfileSummaryCard key={candidate.id} name={candidate.displayName} initials={candidate.initials} meta={describeProfileMeta(candidate)}>
           <PremiumButton label="Shortlist" variant="secondary" onPress={() => onShortlist(candidate)} />
           <PremiumButton label="Send interest" variant="gold" onPress={() => onSend(candidate)} />
         </ProfileSummaryCard>
