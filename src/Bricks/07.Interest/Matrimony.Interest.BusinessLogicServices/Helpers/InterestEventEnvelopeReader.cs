@@ -18,6 +18,9 @@ public static class InterestEventEnvelopeReader
         return payload.RootElement.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
     }
 
+    public static Guid? ReadActorUserId(InterestEventEnvelope envelope) =>
+        Guid.TryParse(ReadText(envelope, "ActorUserId"), out var actorUserId) ? actorUserId : null;
+
     private static Guid? ReadGuid(JsonDocument payload, params string[] names) =>
         names.Select(name => payload.RootElement.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String && Guid.TryParse(value.GetString(), out var id) ? id : (Guid?)null)
             .FirstOrDefault(id => id is not null);
