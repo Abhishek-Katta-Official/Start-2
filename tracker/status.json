@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-18T21:06:40.581Z",
+  "updatedOn": "2026-12-24T04:07:20.462Z",
   "cycle": {
     "number": 2,
     "title": "Faster communication",
@@ -285,7 +285,7 @@
       "brick": "Platform",
       "title": "WebSocket routing, Redis backplane and scaling in deploy",
       "points": 3,
-      "status": "in_progress",
+      "status": "merged",
       "isDefect": false
     }
   ],

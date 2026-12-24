@@ -7,7 +7,7 @@ Containers, the local container stack, Kubernetes manifests and the delivery pip
 | `docker/` | Dockerfiles for `matrimony-api`, `matrimony-mcp`, `matrimony-migrator` and one `portal.Dockerfile` for all three portals, plus the nginx site and the migration scripts |
 | `compose/` | A local stack: SQL Server, Redis, migrator, API, MCP and the portals |
 | `k8s/base/` | Deployments, Services, HPAs, PDBs, the migration Job, ExternalSecrets, NetworkPolicies and the Gateway API traffic layer |
-| `k8s/components/` | `hostnames` (fills every hostname from one local ConfigMap per overlay) and `http-health-probes` (switches probes to HTTP once the API has health endpoints) |
+| `k8s/components/` | `hostnames` (fills every hostname from one local ConfigMap per overlay) and `http-health-probes` (switches the probes to HTTP) |
 | `k8s/overlays/{dev,staging,prod}` | Namespace, hostnames, image names, secret store, certificate issuer, replica ranges and per-environment settings |
 | `scripts/` | `validate.sh` (render, schema-check and compose-check) and `deploy.sh` (staged rollout used by CI) |
 | `../.github/workflows/` | `pipeline.yml` (build, test, scan, push, deploy) and `deploy-environment.yml` (one environment) |
@@ -114,7 +114,7 @@ Verify after the first cluster deploy: a `wss://api.<domain>/hubs/realtime` conn
 
 ### Probes
 
-The API and MCP hosts have no health endpoint yet, so their probes are TCP checks. When the hosts map `/health/live` (process up) and `/health/ready` (database reachable), add `../../components/http-health-probes` to each overlay's `components`. Portals already probe `/healthz`.
+The API and MCP hosts serve `/health/live` (process up) and `/health/ready` (database reachable), and every overlay includes `../../components/http-health-probes`. Portals probe `/healthz`.
 
 ### Secrets
 
