@@ -10,13 +10,12 @@ export function SelectOptionList({ label, options, selected, allowsMultiple, onC
         <Pressable
           key={option}
           accessibilityRole={allowsMultiple ? 'checkbox' : 'radio'}
-          accessibilityState={{ checked: selected.includes(option) }}
           aria-checked={selected.includes(option)}
           onPress={() => onChoose(option)}
           style={({ pressed }) => [styles.option, (pressed || selected.includes(option)) && styles.optionActive]}
         >
           <View style={[allowsMultiple ? styles.box : styles.circle, selected.includes(option) && styles.markSelected]}>
-            {selected.includes(option) && <Text style={styles.tick}>{allowsMultiple ? '✓' : '•'}</Text>}
+            {selected.includes(option) && <Text aria-hidden style={styles.tick}>{allowsMultiple ? '✓' : '•'}</Text>}
           </View>
           <Text style={[styles.optionLabel, selected.includes(option) && styles.optionLabelSelected]}>{toChipLabel(option)}</Text>
         </Pressable>

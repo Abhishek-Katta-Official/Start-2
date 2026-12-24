@@ -13,17 +13,18 @@ import { SelectOptionList } from './select/SelectOptionList';
 const searchableFrom = 8;
 
 export function SelectField(props: SelectFieldProps) {
-  const { label, options, selected, allowsMultiple = false, isRequired, isEdited, placeholder } = props;
+  const { label, options, selected, allowsMultiple = false, isRequired, isEdited, isLabelHidden, placeholder } = props;
   const select = useSelectField(props);
   const done = useButtonHighlight();
   const doneColor = useHighlightLabelColor(done.isHighlighted, colors.onPrimary);
   return (
     <View style={styles.group}>
-      <FieldLabel label={label} isRequired={isRequired} isEdited={isEdited} />
+      {!isLabelHidden && <FieldLabel label={label} isRequired={isRequired} isEdited={isEdited} />}
       <Pressable
-        accessibilityRole="button"
+        accessibilityRole="combobox"
         accessibilityLabel={label}
         accessibilityHint={select.summary ?? 'Nothing selected'}
+        aria-expanded={select.isOpen}
         onPress={select.open}
         style={[styles.trigger, isEdited && styles.edited]}
       >

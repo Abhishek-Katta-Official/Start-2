@@ -1,8 +1,9 @@
 import { colors } from '@matrimony/config';
 import { BrickStatisticsCard, ResponsiveGrid, ScreenContainer } from '@matrimony/ui';
+import { RequireStaff } from '../components/RequireStaff';
 import { apiBaseUrl } from '../constants/apiBaseUrl';
 
-export default function LeadsScreen() {
+function LeadsOverview() {
   return (
     <ScreenContainer overline="Data Entry Portal" title="CRM Leads" subtitle="Leads, follow-ups, meetings and family discussions.">
       <ResponsiveGrid>
@@ -22,5 +23,13 @@ export default function LeadsScreen() {
         />
       </ResponsiveGrid>
     </ScreenContainer>
+  );
+}
+
+export default function LeadsScreen() {
+  return (
+    <RequireStaff>
+      <LeadsOverview />
+    </RequireStaff>
   );
 }

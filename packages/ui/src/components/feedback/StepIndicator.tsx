@@ -12,7 +12,7 @@ export function StepIndicator({ steps, currentIndex, completedSteps = [], onSele
           <Pressable
             key={step}
             accessibilityRole="tab"
-            accessibilityState={{ selected: isCurrent }}
+            aria-selected={isCurrent}
             onPress={() => onSelect?.(index)}
             style={[styles.step, isCurrent && styles.stepCurrent]}
           >

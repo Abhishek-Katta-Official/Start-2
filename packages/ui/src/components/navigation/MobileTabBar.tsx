@@ -20,7 +20,7 @@ export function MobileTabBar({ items, activePath, bottomInset, onNavigate }: Mob
       <SkinAccent kind="band" />
       <View style={[styles.bar, { paddingBottom: bottomInset }]}>
         {view.tabs.map((item) => (
-          <Pressable key={item.path} accessibilityRole="tab" accessibilityState={{ selected: item.isActive }} onPress={() => view.press(item.path)} style={styles.item}>
+          <Pressable key={item.path} accessibilityRole="tab" aria-selected={item.isActive} onPress={() => view.press(item.path)} style={styles.item}>
             <View style={[styles.dot, item.isActive && styles.dotActive]} />
             <Text numberOfLines={1} style={[styles.label, item.isActive && styles.labelActive]}>{item.label}</Text>
           </Pressable>

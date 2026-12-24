@@ -24,7 +24,7 @@ export function OverviewTab({ user, view }: UserTabProps) {
         { label: 'Mobile', description: user.summary.phoneNumber ?? 'None', control: <StatusPill label={user.summary.isPhoneVerified ? 'Verified' : 'Pending'} /> },
         { label: 'Password', control: <StatusPill label={user.hasPassword ? 'On' : 'Off'} /> },
         { label: 'Failed sign-ins', description: user.lockedUntil ? `Locked until ${formatMoment(user.lockedUntil)}` : undefined, control: <StatusPill label={String(user.failedLoginCount)} /> },
-        { label: 'Reason for the change', description: 'Required to suspend or deactivate. Recorded in the change history.', isStacked: true, control: <TextField label="Reason" value={reason} onChangeText={setReason} maxLength={300} /> },
+        { label: 'Reason for the change', description: 'Required to suspend or deactivate. Recorded in the change history.', isStacked: true, control: <TextField label="Reason" isLabelHidden value={reason} onChangeText={setReason} maxLength={300} /> },
       ]}
       footer={<ActionRow actions={actions} />}
     />

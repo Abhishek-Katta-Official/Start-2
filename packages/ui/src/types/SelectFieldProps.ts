@@ -6,5 +6,6 @@ export interface SelectFieldProps {
   allowsMultiple?: boolean;
   isRequired?: boolean;
   isEdited?: boolean;
+  isLabelHidden?: boolean;
   placeholder?: string;
 }

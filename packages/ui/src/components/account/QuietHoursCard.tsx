@@ -1,19 +1,14 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { colors, spacing, typography } from '@matrimony/config';
 import type { QuietHoursCardProps } from '../../types/QuietHoursCardProps';
 import { PremiumButton } from '../actions/PremiumButton';
 import { SelectField } from '../inputs/SelectField';
-import { ToggleSwitch } from '../inputs/ToggleSwitch';
+import { LabeledSwitch } from '../inputs/LabeledSwitch';
 import { FormCard } from '../layout/FormCard';
 import { ResponsiveGrid } from '../layout/ResponsiveGrid';
 
 export function QuietHoursCard({ quietHours, timeOptions, timeZoneOptions, suggestedTimeZone, onChange }: QuietHoursCardProps) {
   return (
     <FormCard title="Quiet hours" subtitle="We hold push and text alerts during these hours and send them when they end. Security alerts always come through.">
-      <View style={styles.row}>
-        <Text style={styles.label}>Hold alerts at night</Text>
-        <ToggleSwitch label="Quiet hours" value={quietHours.isEnabled} onChange={(isEnabled) => onChange({ isEnabled })} />
-      </View>
+      <LabeledSwitch caption="Hold alerts at night" label="Quiet hours" value={quietHours.isEnabled} onChange={(isEnabled) => onChange({ isEnabled })} />
       {quietHours.isEnabled && (
         <ResponsiveGrid>
           <SelectField label="Quiet hours start" options={timeOptions} selected={[quietHours.start]} isRequired onChange={([start = quietHours.start]) => onChange({ start })} />
@@ -27,8 +22,3 @@ export function QuietHoursCard({ quietHours, timeOptions, timeZoneOptions, sugge
     </FormCard>
   );
 }
-
-const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, minHeight: 44 },
-  label: { ...typography.body, color: colors.text, flexShrink: 1 },
-});

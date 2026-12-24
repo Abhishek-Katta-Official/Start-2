@@ -9,7 +9,7 @@ export function SegmentedTabs({ tabs, active, onChange }: SegmentedTabsProps) {
         <Pressable
           key={tab}
           accessibilityRole="tab"
-          accessibilityState={{ selected: tab === active }}
+          aria-selected={tab === active}
           onPress={() => onChange(tab)}
           style={[styles.tab, tab === active && styles.tabActive]}
         >

@@ -21,7 +21,7 @@ export function MyAccountTab() {
         title="My account"
         subtitle={`${user.email ?? user.phoneNumber ?? ''} · ${user.role}`}
         rows={[
-          { label: 'Display name', isStacked: true, control: <TextField label="Display name" value={view.displayName} onChangeText={view.setDisplayName} maxLength={150} /> },
+          { label: 'Display name', isStacked: true, control: <TextField label="Display name" isLabelHidden value={view.displayName} onChangeText={view.setDisplayName} maxLength={150} /> },
           { label: 'Account status', control: <StatusPill label={user.accountStatus} /> },
           { label: 'Email verified', control: <StatusPill label={user.isEmailVerified ? 'Verified' : 'Pending'} /> },
           { label: 'Mobile verified', control: <StatusPill label={user.isPhoneVerified ? 'Verified' : 'Pending'} /> },
