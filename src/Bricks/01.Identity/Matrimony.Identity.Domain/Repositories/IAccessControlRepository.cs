@@ -1,4 +1,5 @@
 using Matrimony.Identity.Domain.Entities;
+using Matrimony.Identity.Domain.Values;
 
 namespace Matrimony.Identity.Domain.Repositories;
 
@@ -29,6 +30,8 @@ public interface IAccessControlRepository
     Task<IReadOnlyList<UserTenantAccess>> ListTenantAccessAsync(Guid userId, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<Guid>> ListUserIdsWithRolesAsync(IReadOnlyCollection<Guid> roleIds, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<BranchAccess>> ListBranchAccessAsync(IReadOnlyCollection<Guid> branchIds, DateTimeOffset now, CancellationToken cancellationToken);
 
     Task SaveChangesAsync(CancellationToken cancellationToken);
 }

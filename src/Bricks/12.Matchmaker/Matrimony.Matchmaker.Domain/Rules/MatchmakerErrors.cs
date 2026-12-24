@@ -16,6 +16,12 @@ public static class MatchmakerErrors
 
     public static BusinessRuleException CapacityReached() => Invalid("capacity_reached", "This matchmaker can't take more members right now. Choose another one, or ask the bureau.");
 
+    public static BusinessRuleException RecordExists() => Invalid("record_exists", "This person is already a matchmaker. Archive the earlier record first.");
+
+    public static BusinessRuleException MembersOpen(int count) => new("matchmaker.members_open", "This matchmaker still looks after members. Give those members another matchmaker first.", [count.ToString()]);
+
+    public static BusinessRuleException RecordNotFound() => Invalid("record_not_found", "We couldn't find this matchmaker.");
+
     public static BusinessRuleException PermissionWithdrawn() => new(PermissionWithdrawnCode, "The member withdrew their permission. Only the member can give it again.");
 
     public static BusinessRuleException ProposalClosed() => Invalid("proposal_closed", "This proposed match is closed.");

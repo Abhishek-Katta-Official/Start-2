@@ -23,5 +23,7 @@ public interface IMemberAccountRepository
 
     Task<IReadOnlyList<MemberAccount>> ListByMatchmakerAsync(Guid matchmakerId, CancellationToken cancellationToken);
 
+    Task<IReadOnlyDictionary<Guid, int>> CountOpenByBranchAsync(IReadOnlyCollection<Guid> branchIds, CancellationToken cancellationToken);
+
     Task<MemberSearchResult> SearchAsync(MemberSearchCriteria criteria, CancellationToken cancellationToken);
 }

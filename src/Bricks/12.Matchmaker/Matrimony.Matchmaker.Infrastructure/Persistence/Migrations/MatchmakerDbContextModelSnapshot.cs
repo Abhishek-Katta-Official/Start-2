@@ -57,8 +57,8 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.Property<string>("Detail")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
@@ -94,6 +94,8 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("MatchmakerId");
 
                     b.HasIndex("TargetUserId");
 
@@ -558,7 +560,9 @@ namespace Matrimony.Matchmaker.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("TenantId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasFilter("[Status] <> N'Archived' AND [IsDeleted] = 0");
 
                     b.ToTable("MatchmakerStaff", "matchmaker");
 

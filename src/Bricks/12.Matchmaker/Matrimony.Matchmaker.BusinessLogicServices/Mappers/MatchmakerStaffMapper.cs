@@ -19,4 +19,10 @@ public static class MatchmakerStaffMapper
 
     public static MatchmakerWorkloadResponse MapToWorkload(this MatchmakerStaff entity, MatchmakerCaseload caseload) =>
         new(entity.Id, entity.BranchId, entity.DisplayName, caseload.ActiveCount, entity.CapacityLimit, caseload.ChangeRequestCount);
+
+    public static MatchmakerRecordResponse MapToRecord(this MatchmakerStaff entity, MatchmakerCaseload caseload) =>
+        new(entity.Id, entity.BranchId, entity.UserId, entity.DisplayName, entity.Languages, entity.YearsOfExperience, entity.Status.ToString(), caseload.ActiveCount, entity.CapacityLimit, MatchmakerRecordRules.ListActions(entity.Status).Select(action => action.ToString()).ToList());
+
+    public static MatchmakerRecordHistoryResponse MapToHistory(this MatchmakerActivity entry, IReadOnlyDictionary<Guid, string> names) =>
+        new(entry.Id, MatchmakerActivityActions.DescribeTitle(entry.Action), entry.Detail, entry.ActorUserId is { } actor ? names.GetValueOrDefault(actor) : null, entry.OccurredOn);
 }

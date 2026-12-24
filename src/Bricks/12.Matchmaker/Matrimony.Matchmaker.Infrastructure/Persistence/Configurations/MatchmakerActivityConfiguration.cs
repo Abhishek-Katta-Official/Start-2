@@ -10,9 +10,15 @@ public sealed class MatchmakerActivityConfiguration : IEntityTypeConfiguration<M
     {
         builder.ToTable("MatchmakerActivities");
         builder.Property(activity => activity.Action).HasMaxLength(60).IsRequired();
-        builder.Property(activity => activity.Detail).HasMaxLength(200);
+        builder.Property(activity => activity.Detail).HasMaxLength(500);
+        MapIndexes(builder);
+    }
+
+    private static void MapIndexes(EntityTypeBuilder<MatchmakerActivity> builder)
+    {
         builder.HasIndex(activity => new { activity.MemberUserId, activity.OccurredOn });
         builder.HasIndex(activity => activity.TargetUserId);
+        builder.HasIndex(activity => activity.MatchmakerId);
         builder.HasIndex(activity => new { activity.SourceEventId, activity.MemberUserId }).IsUnique().HasFilter("[SourceEventId] IS NOT NULL");
     }
 }

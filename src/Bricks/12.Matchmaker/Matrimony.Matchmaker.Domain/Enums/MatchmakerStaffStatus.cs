@@ -4,5 +4,6 @@ public enum MatchmakerStaffStatus
 {
     Pending,
     Active,
+    Paused,
     Archived
 }

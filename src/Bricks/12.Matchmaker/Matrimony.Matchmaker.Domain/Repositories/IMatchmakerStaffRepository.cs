@@ -5,6 +5,12 @@ namespace Matrimony.Matchmaker.Domain.Repositories;
 
 public interface IMatchmakerStaffRepository
 {
+    MatchmakerStaff Add(MatchmakerStaff matchmaker);
+
+    Task<bool> HasOpenRecordAsync(Guid userId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyDictionary<Guid, int>> CountOpenByBranchAsync(IReadOnlyCollection<Guid> branchIds, CancellationToken cancellationToken);
+
     Task<MatchmakerStaff?> FindAsync(Guid id, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<MatchmakerStaff>> ListAsync(CancellationToken cancellationToken);

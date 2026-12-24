@@ -13,7 +13,7 @@ public sealed class MatchmakerStaffConfiguration : IEntityTypeConfiguration<Matc
         builder.ToTable("MatchmakerStaff");
         builder.Property(entity => entity.Status).StoreAsRequiredString();
         builder.HasIndex(entity => entity.Status);
-        builder.Ignore(entity => entity.IsActive);
+        builder.Ignore(entity => entity.IsActive).Ignore(entity => entity.IsServing);
         builder.MapMatchmakerStaffColumns();
         builder.HasData(MatchmakerStaffSeed.Create());
     }

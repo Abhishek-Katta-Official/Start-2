@@ -1,5 +1,6 @@
 using Matrimony.Matchmaker.Domain.Enums;
 using Matrimony.Matchmaker.Domain.Rules;
+using Matrimony.Matchmaker.Domain.Values;
 using Matrimony.SharedKernel;
 
 namespace Matrimony.Matchmaker.Domain.Entities;
@@ -30,6 +31,8 @@ public sealed class MatchmakerStaff : AuditableEntity, ITenantScoped
 
     public bool IsActive => Status == MatchmakerStaffStatus.Active;
 
+    public bool IsServing => Status is MatchmakerStaffStatus.Active or MatchmakerStaffStatus.Paused;
+
     public static MatchmakerStaff Hire(Guid tenantId, Guid branchId, Guid userId, string displayName) => new()
     {
         TenantId = tenantId,
@@ -39,9 +42,10 @@ public sealed class MatchmakerStaff : AuditableEntity, ITenantScoped
         Status = MatchmakerStaffStatus.Active
     };
 
-    public void Activate() => Status = MatchmakerStaffStatus.Active;
+    public void Describe(MatchmakerDetails details) =>
+        (DisplayName, Languages, YearsOfExperience) = (details.DisplayName, details.Languages, details.YearsOfExperience);
 
-    public void Archive() => Status = MatchmakerStaffStatus.Archived;
+    public void Apply(MatchmakerAction action) => Status = MatchmakerRecordRules.Resolve(Status, action);
 
     public void ChangeCapacity(int limit) => CapacityLimit = CapacityRules.Require(limit);
 

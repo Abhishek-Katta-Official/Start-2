@@ -1,4 +1,5 @@
 using Matrimony.Matchmaker.Domain.Entities;
+using Matrimony.Matchmaker.Domain.Enums;
 using Matrimony.Matchmaker.Domain.Repositories;
 using Matrimony.Matchmaker.Domain.Values;
 using Matrimony.Matchmaker.Infrastructure.Persistence;
@@ -9,6 +10,17 @@ namespace Matrimony.Matchmaker.Infrastructure.Repositories;
 public sealed class MatchmakerStaffRepository(MatchmakerDbContext context) : IMatchmakerStaffRepository
 {
     private IQueryable<MatchmakerStaff> AcrossTenants => context.MatchmakerStaff.IgnoreQueryFilters().Where(entity => !entity.IsDeleted);
+
+    public MatchmakerStaff Add(MatchmakerStaff matchmaker) => context.MatchmakerStaff.Add(matchmaker).Entity;
+
+    public Task<bool> HasOpenRecordAsync(Guid userId, CancellationToken cancellationToken) =>
+        AcrossTenants.AnyAsync(entity => entity.UserId == userId && entity.Status != MatchmakerStaffStatus.Archived, cancellationToken);
+
+    public async Task<IReadOnlyDictionary<Guid, int>> CountOpenByBranchAsync(IReadOnlyCollection<Guid> branchIds, CancellationToken cancellationToken) =>
+        await AcrossTenants
+            .Where(entity => branchIds.Contains(entity.BranchId) && entity.Status != MatchmakerStaffStatus.Archived)
+            .GroupBy(entity => entity.BranchId)
+            .ToDictionaryAsync(group => group.Key, group => group.Count(), cancellationToken);
 
     public Task<MatchmakerStaff?> FindAsync(Guid id, CancellationToken cancellationToken) =>
         context.MatchmakerStaff.AsNoTracking().FirstOrDefaultAsync(entity => entity.Id == id, cancellationToken);

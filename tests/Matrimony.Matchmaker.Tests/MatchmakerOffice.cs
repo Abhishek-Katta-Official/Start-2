@@ -59,6 +59,8 @@ public sealed class MatchmakerOffice : IAsyncDisposable
 
     public IMatchmakerDeskService Desk => Get<IMatchmakerDeskService>();
 
+    public IMatchmakerRecordService Records => Get<IMatchmakerRecordService>();
+
     public IMatchmakerWorkloadService Workload => Get<IMatchmakerWorkloadService>();
 
     public MatchmakerServiceActor Self => new(Member, Member);
@@ -102,18 +104,19 @@ public sealed class MatchmakerOffice : IAsyncDisposable
 
     public ValueTask DisposeAsync() => services.DisposeAsync();
 
-    private static StaffScope StaffScopeOf(Guid branchId) => new(false, [], [branchId], Tenant, branchId);
+    public static StaffScope StaffScopeOf(Guid branchId) => new(false, [], [branchId], Tenant, branchId);
 
     private void EmploySupervisor() =>
-        Allow(Supervisor, StaffScopeOf(Branch), MatchmakerPermissions.AssignmentView, MatchmakerPermissions.AssignmentManage, MatchmakerPermissions.CapacityManage);
+        Allow(Supervisor, StaffScopeOf(Branch), MatchmakerPermissions.AssignmentView, MatchmakerPermissions.AssignmentManage, MatchmakerPermissions.CapacityManage, MatchmakerPermissions.RecordManage);
 
     private void PublishPeople()
     {
+        Platform.OpenBranches[Branch] = Tenant;
         Platform.Publish(Member, "Female", "Asha R.");
         Platform.Publish(Candidate, "Male", "Ravi K.");
     }
 
-    private void Allow(Guid userId, StaffScope staffScope, params string[] codes)
+    public void Allow(Guid userId, StaffScope staffScope, params string[] codes)
     {
         Platform.Scopes[userId] = staffScope;
         foreach (var code in codes) Platform.Permissions.Add((userId, code));

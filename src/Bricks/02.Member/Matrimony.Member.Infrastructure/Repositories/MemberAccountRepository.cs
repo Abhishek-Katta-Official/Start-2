@@ -1,4 +1,5 @@
 using Matrimony.Member.Domain.Entities;
+using Matrimony.Member.Domain.Enums;
 using Matrimony.Member.Domain.Queries;
 using Matrimony.Member.Domain.Repositories;
 using Matrimony.Member.Domain.Rules;
@@ -39,6 +40,12 @@ public sealed class MemberAccountRepository(MemberDbContext context) : IMemberAc
             .Where(member => member.MatchmakerId == matchmakerId)
             .OrderByDescending(member => member.UpdatedOn)
             .ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyDictionary<Guid, int>> CountOpenByBranchAsync(IReadOnlyCollection<Guid> branchIds, CancellationToken cancellationToken) =>
+        await context.MemberAccounts
+            .Where(member => member.BranchId != null && branchIds.Contains(member.BranchId.Value) && member.Status != MemberAccountStatus.Closed && member.Status != MemberAccountStatus.Merged)
+            .GroupBy(member => member.BranchId!.Value)
+            .ToDictionaryAsync(group => group.Key, group => group.Count(), cancellationToken);
 
     public async Task<MemberSearchResult> SearchAsync(MemberSearchCriteria criteria, CancellationToken cancellationToken)
     {

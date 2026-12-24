@@ -8,4 +8,8 @@ public sealed record BureauBranchResponse(
     string Address,
     string PhoneNumber,
     string Status,
-    DateTimeOffset CreatedOn);
+    DateTimeOffset CreatedOn,
+    string? Email,
+    string Kind,
+    string TimeZoneId,
+    BranchOpeningResponse Opening);

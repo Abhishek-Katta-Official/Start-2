@@ -39,6 +39,8 @@ public static class NotificationWordingCatalogue
         new("matchmaker.ended", "Your matchmaker has changed", "Your matchmaker no longer looks after you. What you allowed them has ended."),
         new("matchmaker.permission_recorded", "Your permission was recorded", "Your matchmaker recorded what you allowed them to do. If this is not right, withdraw it now.", "{{displayName}} recorded what you allowed them to do. If this is not right, withdraw it now."),
         new("matchmaker.proposal", "A match to look at", "Your matchmaker chose a profile for you. Tell them what you think.", "{{displayName}} chose a profile for you. Tell them what you think."),
+        new("branch.move_asked", "Your bureau wants to move you", "Your bureau asked to move you to another branch. You can stay where you are.", "Your bureau asked to move you to {{branchName}}. You can stay where you are."),
+        new("branch.moved", "You have a new branch", "Your membership is now at another branch. Your earlier matchmaker and what you allowed them has ended.", "Your membership is now at {{branchName}}. Your earlier matchmaker and what you allowed them has ended."),
     ];
 
     public static IReadOnlyList<NotificationWording> Grouped { get; } =

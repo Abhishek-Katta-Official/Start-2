@@ -13,6 +13,6 @@ public static class MatchmakerStaffMappingExtensions
         builder.Property(entity => entity.Languages).HasMaxLength(200).IsRequired();
         builder.Property(entity => entity.CapacityLimit).HasDefaultValue(CapacityRules.Default);
         builder.HasIndex(entity => entity.BranchId);
-        builder.HasIndex(entity => entity.UserId);
+        builder.HasIndex(entity => entity.UserId).IsUnique().HasFilter("[Status] <> N'Archived' AND [IsDeleted] = 0");
     }
 }

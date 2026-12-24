@@ -1,6 +1,7 @@
 using Matrimony.Member.BusinessLogicServices.Helpers;
 using Matrimony.Member.BusinessLogicServices.Interfaces;
 using Matrimony.Member.BusinessLogicServices.Services;
+using Matrimony.SharedKernel.Branches;
 using Matrimony.SharedKernel.Matchmaking;
 using Matrimony.SharedKernel.Members;
 using Microsoft.Extensions.DependencyInjection;
@@ -35,6 +36,9 @@ public static class MemberBusinessLogicRegistration
             .AddScoped<IMemberConsentReader, MemberConsentReader>()
             .AddScoped<IMemberStatusReader, MemberStatusReader>()
             .AddScoped<IAssistedMemberSource, AssistedMemberSource>()
+            .AddScoped<IAssistedMemberCorrector, AssistedMemberCorrector>()
+            .AddScoped<IMemberBranchMover, MemberBranchMover>()
+            .AddScoped<IBranchWorkCounter, BranchMemberCounter>()
             .AddScoped<IMatchmakerEventSubscriber, MemberMatchmakerSubscriber>()
             .AddScoped<IMemberEventSubscriber, MemberNotificationSubscriber>()
             .AddScoped<MemberOutboxDispatcher>();

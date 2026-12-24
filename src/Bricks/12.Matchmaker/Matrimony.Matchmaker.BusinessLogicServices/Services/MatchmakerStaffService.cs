@@ -20,7 +20,7 @@ public sealed class MatchmakerStaffService(IMatchmakerStaffRepository repository
         (await repository.ListAsync(cancellationToken)).Select(matchmaker => matchmaker.MapToResponse()).ToList();
 
     public async Task<MatchmakerStaffResponse?> FindByUserAsync(Guid userId, CancellationToken cancellationToken) =>
-        (await repository.ListAsync(cancellationToken)).FirstOrDefault(entity => entity.UserId == userId)?.MapToResponse();
+        (await repository.ListAsync(cancellationToken)).FirstOrDefault(entity => entity.UserId == userId && entity.Status != MatchmakerStaffStatus.Archived)?.MapToResponse();
 
     public async Task<MatchmakerStaffStatisticsResponse> CalculateStatisticsAsync(CancellationToken cancellationToken)
     {

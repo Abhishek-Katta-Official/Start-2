@@ -48,7 +48,7 @@ public sealed class AssignmentTests
     [Fact]
     public async Task An_archived_matchmaker_is_refused()
     {
-        office.Lakshmi.Archive();
+        office.Lakshmi.Apply(MatchmakerAction.Archive);
         Assert.Equal("matchmaker.not_active", await MatchmakerOffice.RefusalAsync(() => office.ChooseAsync(office.Lakshmi)));
     }
 

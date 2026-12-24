@@ -22,6 +22,10 @@ public static class NotificationTypeCatalogue
 
     private static readonly string[] MatchmakerVariables = ["displayName"];
 
+    private static readonly string[] BranchLinks = ["/branches"];
+
+    private static readonly string[] BranchVariables = ["branchName"];
+
     private static readonly string[] MembershipLinks = ["/memberships", "/memberships/{id}"];
 
     public static IReadOnlyList<NotificationTypeDefinition> All { get; } =
@@ -61,6 +65,8 @@ public static class NotificationTypeCatalogue
         new("matchmaker.ended", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, MatchmakerVariables, MatchmakerLinks),
         new("matchmaker.permission_recorded", NotificationCategory.Security, NotificationPriority.High, InAppAndEmail, MatchmakerVariables, MatchmakerLinks),
         new("matchmaker.proposal", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, MatchmakerVariables, MatchmakerLinks),
+        new("branch.move_asked", NotificationCategory.Service, NotificationPriority.High, InAppAndPush, BranchVariables, BranchLinks),
+        new("branch.moved", NotificationCategory.Service, NotificationPriority.High, InAppAndPush, BranchVariables, BranchLinks),
     ];
 
     private static readonly Dictionary<string, NotificationTypeDefinition> ByCode = All.ToDictionary(definition => definition.Code, StringComparer.Ordinal);

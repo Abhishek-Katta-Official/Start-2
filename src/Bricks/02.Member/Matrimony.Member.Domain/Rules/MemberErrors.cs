@@ -27,6 +27,10 @@ public static class MemberErrors
 
     public static BusinessRuleException BranchOutsideTenant() => new("member.branch_outside_tenant", "The branch doesn't belong to the member's bureau. Use a tenant transfer instead.");
 
+    public static BusinessRuleException MoveNeedsRequest() => new("member.move_needs_request", "This member already belongs to another branch. Ask that the member is moved, so the new branch can accept.");
+
+    public static BusinessRuleException BranchChanged() => new("member.branch_changed", "The member has changed branch in the meantime.");
+
     public static BusinessRuleException TenantUnavailable() => new("member.tenant_unavailable", "Choose an active bureau you are allowed to work for.");
 
     public static BusinessRuleException ConcurrentChange() => new("member.concurrent_change", "Someone else changed this member. Reload and try again.");

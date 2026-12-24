@@ -13,4 +13,14 @@ public sealed class BranchDbContext(DbContextOptions<BranchDbContext> options, I
     protected override string Schema => SchemaName;
 
     public DbSet<BureauBranch> BureauBranches => Set<BureauBranch>();
+
+    public DbSet<BranchOpeningPeriod> BranchOpeningPeriods => Set<BranchOpeningPeriod>();
+
+    public DbSet<BranchClosedDate> BranchClosedDates => Set<BranchClosedDate>();
+
+    public DbSet<BranchHistoryEntry> BranchHistoryEntries => Set<BranchHistoryEntry>();
+
+    public DbSet<BranchTransfer> BranchTransfers => Set<BranchTransfer>();
+
+    public DbSet<BranchOutboxMessage> BranchOutboxMessages => Set<BranchOutboxMessage>();
 }

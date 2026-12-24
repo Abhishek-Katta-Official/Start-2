@@ -1,4 +1,3 @@
-using Matrimony.Matchmaker.Domain.Rules;
 using Matrimony.Matchmaker.Domain.Values;
 using Matrimony.SharedKernel;
 
@@ -46,14 +45,14 @@ public sealed class MatchmakerActivity : AuditableEntity
         OccurredOn = draft.OccurredOn
     };
 
-    public static MatchmakerActivity RecordCapacity(MatchmakerStaff matchmaker, int earlierLimit, Guid actorUserId, DateTimeOffset now) => new()
+    public static MatchmakerActivity RecordAbout(MatchmakerStaff matchmaker, string action, string? detail, Guid actorUserId, DateTimeOffset now) => new()
     {
         TenantId = matchmaker.TenantId,
         BranchId = matchmaker.BranchId,
         MatchmakerId = matchmaker.Id,
-        Action = MatchmakerActivityActions.CapacityChanged,
+        Action = action,
         ActorUserId = actorUserId,
-        Detail = $"{earlierLimit} to {matchmaker.CapacityLimit}",
+        Detail = detail,
         OccurredOn = now
     };
 }
