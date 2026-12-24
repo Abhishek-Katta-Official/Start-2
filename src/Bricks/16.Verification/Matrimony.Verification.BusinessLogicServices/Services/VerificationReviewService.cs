@@ -14,7 +14,7 @@ using Matrimony.Verification.DTOs.Responses;
 
 namespace Matrimony.Verification.BusinessLogicServices.Services;
 
-public sealed class VerificationReviewService(IVerificationCaseRepository cases, IVerificationAuditRepository audit, IStaffScopeReader scopes, IUserDisplayNameReader names, VerificationCaseLoader loader, EvidenceWriter evidence, EvidenceVault vault, VerificationDecisionMaker decisions, VerificationRecorder recorder, VerificationCommitter committer) : IVerificationReviewService
+public sealed class VerificationReviewService(IVerificationCaseRepository cases, IVerificationAuditRepository audit, IStaffScopeReader scopes, VerificationPeople names, VerificationCaseLoader loader, EvidenceWriter evidence, EvidenceVault vault, VerificationDecisionMaker decisions, VerificationRecorder recorder, VerificationCommitter committer) : IVerificationReviewService
 {
     public const int QueueSize = 200;
 
@@ -22,7 +22,7 @@ public sealed class VerificationReviewService(IVerificationCaseRepository cases,
     {
         var scope = VerificationScopeFilter.From(await scopes.ReadAsync(staffUserId, cancellationToken));
         var queue = await cases.ListInScopeAsync(scope, VerificationLifecycle.QueueStatuses, QueueSize, cancellationToken);
-        var people = await names.ListDisplayNamesAsync(queue.SelectMany(item => new[] { item.MemberUserId, item.AssignedReviewerUserId ?? item.MemberUserId }).Distinct().ToList(), cancellationToken);
+        var people = await names.ListNamesAsync(queue.SelectMany(item => new[] { item.MemberUserId, item.AssignedReviewerUserId ?? item.MemberUserId }).Distinct().ToList(), cancellationToken);
         return queue.Select(item => item.MapToQueueItem(people)).ToList();
     }
 
@@ -60,7 +60,7 @@ public sealed class VerificationReviewService(IVerificationCaseRepository cases,
     public async Task<IReadOnlyList<VerificationAuditEntryResponse>> ListAuditAsync(Guid staffUserId, Guid caseId, CancellationToken cancellationToken)
     {
         var entries = await audit.ListByCaseAsync((await loader.RequireForStaffAsync(staffUserId, caseId, cancellationToken)).Id, cancellationToken);
-        var people = await names.ListDisplayNamesAsync(entries.Select(entry => entry.ActorUserId).OfType<Guid>().Distinct().ToList(), cancellationToken);
+        var people = await names.ListNamesAsync(entries.Select(entry => entry.ActorUserId).OfType<Guid>().Distinct().ToList(), cancellationToken);
         return entries.Select(entry => entry.MapToResponse(people)).ToList();
     }
 
@@ -74,6 +74,6 @@ public sealed class VerificationReviewService(IVerificationCaseRepository cases,
     {
         var file = await loader.ReadFileAsync(item, staffUserId, cancellationToken);
         var people = file.Reviews.Select(review => review.ReviewerUserId).Append(item.MemberUserId).Append(item.AssignedReviewerUserId ?? staffUserId).Distinct().ToList();
-        return file.MapToReviewCase(staffUserId, await names.ListDisplayNamesAsync(people, cancellationToken));
+        return file.MapToReviewCase(staffUserId, await names.ListNamesAsync(people, cancellationToken));
     }
 }

@@ -580,6 +580,30 @@
           ]
         },
         {
+          "route": "/verification",
+          "file": "verification.tsx",
+          "title": "Verification",
+          "template": "WorkspaceForm",
+          "audience": "signedIn",
+          "purpose": "Have a profile detail compared with a document.",
+          "mustShow": [
+            "Each check with its status",
+            "What others will read when it is approved",
+            "How the document is used and when it is deleted"
+          ],
+          "primary": "Get this checked",
+          "visible": [
+            "Check card (pattern)",
+            "Get this checked",
+            "Choose a document",
+            "Send for review"
+          ],
+          "overflow": [
+            "Ask for a second review",
+            "Withdraw"
+          ]
+        },
+        {
           "route": "/privacy",
           "file": "privacy.tsx",
           "title": "Privacy centre",
@@ -1086,9 +1110,9 @@
           "file": "verification.tsx",
           "title": "Verification",
           "audience": "staff",
-          "purpose": "Review profiles, photos and documents.",
+          "purpose": "Review profiles, photos, documents and the checks members ask for.",
           "mustShow": [
-            "Tabs: profiles, photos, documents with counts",
+            "Tabs: profiles, photos, documents and checks with counts",
             "Item preview"
           ],
           "primary": "Approve",

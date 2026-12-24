@@ -18,7 +18,7 @@ public sealed class VerificationCentreService(IVerificationCaseRepository cases,
     {
         var items = await cases.ListByMemberAsync(memberUserId, cancellationToken);
         var files = (await evidence.ListAsync(items.Select(item => item.Id).ToList(), cancellationToken)).ToLookup(file => file.VerificationCaseId);
-        return new VerificationCentreResponse(VerificationTypeCatalogue.Enabled.Select(type => type.MapToResponse()).ToList(), items.Select(item => item.MapToResponse(files[item.Id].ToList(), recorder.Now)).ToList());
+        return new VerificationCentreResponse(VerificationTypeCatalogue.Enabled.Select(type => type.MapToResponse(VerificationRequestRules.CanRequest(items.Where(item => item.TypeCode == type.Code), recorder.Now))).ToList(), items.Select(item => item.MapToResponse(files[item.Id].ToList(), recorder.Now)).ToList());
     }
 
     public async Task<VerificationCaseResponse> RequestAsync(VerificationActor actor, RequestVerificationRequest request, CancellationToken cancellationToken)

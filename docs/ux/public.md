@@ -200,6 +200,17 @@ Users: Guests, members and family managers. Generated from `design/ux/uxStandard
 - **Premium on mobile (max 5):** Tabs, Request card (pattern), Approve, Decline · More: Revoke, View profile
 - **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
 
+### Verification `/verification`
+
+- **Audience:** signedIn
+- **Purpose:** Have a profile detail compared with a document.
+- **Must show:** Each check with its status; What others will read when it is approved; How the document is used and when it is deleted
+- **Primary action:** Get this checked
+- **Visible options (4):** Check card (pattern), Get this checked, Choose a document, Send for review
+- **In popup / dropdown / sheet:** Ask for a second review, Withdraw
+- **Premium on mobile (max 5):** Check card (pattern), Get this checked, Choose a document, Send for review · More: Ask for a second review, Withdraw
+- **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
+
 ### Privacy centre `/privacy`
 
 - **Audience:** signedIn

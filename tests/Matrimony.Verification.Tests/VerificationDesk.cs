@@ -84,7 +84,7 @@ public sealed class VerificationDesk
         var writer = new EvidenceWriter(loader, Store, vault, recorder, committer);
         return (
             new VerificationCentreService(Store, Store, Store, loader, requester, writer, closer, recorder, committer),
-            new VerificationReviewService(Store, Store, Platform, Platform, loader, writer, vault, new VerificationDecisionMaker(Store, Store, requester, closer, recorder), recorder, committer),
+            new VerificationReviewService(Store, Store, Platform, new VerificationPeople(Platform, Platform), loader, writer, vault, new VerificationDecisionMaker(Store, Store, requester, closer, recorder), recorder, committer),
             new VerificationUpkeepRunner(Store, closer, recorder, committer),
             new VerificationClaimWatcher(Store, Platform, closer, committer),
             new VerificationMemberForgetter(Store, closer, committer));

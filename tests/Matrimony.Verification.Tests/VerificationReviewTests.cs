@@ -81,6 +81,13 @@ public sealed class VerificationReviewTests
     }
 
     [Fact]
+    public async Task TheQueueNamesTheMemberFromTheProfile()
+    {
+        await desk.SubmitAsync();
+        Assert.Equal("Asha R.", Assert.Single(await desk.Review.ListQueueAsync(Reviewer, CancellationToken.None)).MemberName);
+    }
+
+    [Fact]
     public async Task RefusalsNeedAListedReason()
     {
         var item = await desk.SubmitAsync();

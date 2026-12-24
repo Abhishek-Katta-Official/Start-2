@@ -1,6 +1,7 @@
 import { DataTable, InfoCard, ResponsiveGrid, ScreenContainer, SegmentedTabs } from '@matrimony/ui';
 import { RequireStaff } from '../components/RequireStaff';
 import { ReviewQueueList } from '../components/ReviewQueueList';
+import { CheckReviewDesk } from '../components/checks/CheckReviewDesk';
 import { DocumentModerationList } from '../components/moderation/DocumentModerationList';
 import { PhotoModerationList } from '../components/moderation/PhotoModerationList';
 import { useMediaModeration } from '../hooks/useMediaModeration';
@@ -23,6 +24,8 @@ function Verification() {
         <PhotoModerationList moderation={moderation} />
       ) : view.tab === 'Documents' ? (
         <DocumentModerationList moderation={moderation} />
+      ) : view.tab === 'Checks' ? (
+        <CheckReviewDesk />
       ) : (
         <DataTable title={view.tab} columns={['Member', 'Check', 'When', 'Status']} rows={mapReviewRows(view.tab === 'Approved today' ? view.activity.approved : view.activity.rejected, view.members)} emptyMessage="Nothing reviewed in this view today." />
       )}

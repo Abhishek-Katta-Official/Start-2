@@ -38,6 +38,6 @@ public static class VerificationBusinessLogicRegistration
 
     private static IServiceCollection AddVerificationHelpers(this IServiceCollection services) =>
         services
-            .AddScoped<VerificationRecorder>().AddScoped<VerificationCommitter>().AddScoped<VerificationCaseLoader>().AddScoped<EvidenceVault>()
+            .AddScoped<VerificationRecorder>().AddScoped<VerificationPeople>().AddScoped<VerificationCommitter>().AddScoped<VerificationCaseLoader>().AddScoped<EvidenceVault>()
             .AddScoped<VerificationCaseCloser>().AddScoped<VerificationRequester>().AddScoped<EvidenceWriter>().AddScoped<VerificationDecisionMaker>();
 }

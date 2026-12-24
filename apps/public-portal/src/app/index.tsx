@@ -16,7 +16,7 @@ export default function WelcomeScreen() {
       <HeroBanner
         overline="Trusted by families"
         title={welcome.banner}
-        body="Verified profiles with photos, privacy you control, and expert matchmakers whenever you want them."
+        body="Reviewed profiles with photos, privacy you control, and expert matchmakers whenever you want them."
         primaryLabel={welcome.primaryLabel}
         secondaryLabel="Visit a bureau"
         onPrimaryPress={welcome.startJourney}
@@ -44,7 +44,7 @@ export default function WelcomeScreen() {
           {welcomeContent.pillars.map((pillar) => (
             <InfoCard key={pillar.title} title={pillar.title} description={pillar.body} />
           ))}
-          <BrickStatisticsCard title="Published profiles" description="Verified by bureau staff and visible in search." baseUrl={apiBaseUrl} route="profiles" accentColor={colors.gold} />
+          <BrickStatisticsCard title="Published profiles" description="Reviewed by bureau staff and visible in search." baseUrl={apiBaseUrl} route="profiles" accentColor={colors.gold} />
         </ResponsiveGrid>
       </View>
       <WelcomeClosing actionLabel={welcome.primaryLabel} onPress={welcome.startJourney} />

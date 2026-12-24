@@ -16,5 +16,6 @@ export interface MatchRecommendation {
   matchmakerNote: string | null;
   matchedCriteria: string[];
   missedCriteria: string[];
+  verifiedTypes: string[];
   recommendedOn: string;
 }

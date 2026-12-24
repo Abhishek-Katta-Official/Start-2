@@ -54,9 +54,8 @@ test.describe('SRCH-36 hide profiles already contacted', () => {
   });
 
   test('QA-20261213-6 contacted cards show the interest status, not only "Contacted"', async () => {
-    test.fail(true, 'QA-20261213-6: SearchCandidateResponse carries only IsContacted; SRCH-36 asks for the interest status chip (Sent, Received, Declined)');
     const shown = await search(groom, { excludeContacted: false });
-    expect(find(shown.items, sentTo)).toHaveProperty('interestStatus');
+    expect([sentTo, receivedFrom, declined].map((person) => find(shown.items, person)?.interestStatus)).toEqual(['Sent', 'Received', 'Declined']);
   });
 
   test('UI: the hidden notice appears and Show brings the contacted profile back', async ({ page }) => {

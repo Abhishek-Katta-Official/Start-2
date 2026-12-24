@@ -115,8 +115,8 @@ Users: Brokers, matchmakers and bureau staff. Generated from `design/ux/uxStanda
 ### Verification `/verification`
 
 - **Audience:** staff
-- **Purpose:** Review profiles, photos and documents.
-- **Must show:** Tabs: profiles, photos, documents with counts; Item preview
+- **Purpose:** Review profiles, photos, documents and the checks members ask for.
+- **Must show:** Tabs: profiles, photos, documents and checks with counts; Item preview
 - **Primary action:** Approve
 - **Visible options (4):** Tabs, Item card (pattern), Approve, Reject
 - **In popup / dropdown / sheet:** Reject reason (sheet), Open member

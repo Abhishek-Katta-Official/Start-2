@@ -189,3 +189,8 @@ export { AppearanceSetting } from './components/account/AppearanceSetting';
 export { useColorModePreference } from './hooks/useColorModePreference';
 export { useSystemColorModeReload } from './hooks/useSystemColorModeReload';
 export type { ColorModePreference } from './types/ColorModePreference';
+export { VerificationCentrePanel } from './components/verification/VerificationCentrePanel';
+export { VerifiedDetailsSection } from './components/verification/VerifiedDetailsSection';
+export { mapVerifiedBadges } from './mappers/verifiedDetailMapper';
+export type { VerificationCentrePanelProps } from './types/VerificationCentrePanelProps';
+export type { VerifiedDetailsSectionProps } from './types/VerifiedDetailsSectionProps';

@@ -16,6 +16,9 @@ public sealed class FakePlatform : IProfileClaimReader, IMemberPlacementReader, 
 
     public Task<ProfileClaims?> FindAsync(Guid ownerUserId, CancellationToken cancellationToken) => Task.FromResult<ProfileClaims?>(Claims);
 
+    public Task<IReadOnlyList<ProfileClaims>> ListAsync(IReadOnlyCollection<Guid> ownerUserIds, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyList<ProfileClaims>>(ownerUserIds.Contains(VerificationDesk.Member) ? [Claims with { OwnerUserId = VerificationDesk.Member }] : []);
+
     public Task<MemberPlacement> ReadAsync(Guid memberUserId, CancellationToken cancellationToken) => Task.FromResult(Placement);
 
     Task<StaffScope> IStaffScopeReader.ReadAsync(Guid userId, CancellationToken cancellationToken) => Task.FromResult(Scopes.GetValueOrDefault(userId, StaffScope.PlatformWide));

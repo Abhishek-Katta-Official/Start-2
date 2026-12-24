@@ -1,4 +1,4 @@
-import { Notice, PremiumButton, ProfileSummaryCard, countLabel } from '@matrimony/ui';
+import { Notice, PremiumButton, ProfileSummaryCard, countLabel, mapVerifiedBadges } from '@matrimony/ui';
 import { describeRecommendationMeta, describeRecommendationScore } from '../../mappers/curationMapper';
 import type { CuratedRecommendationsProps } from '../../types/CuratedRecommendationsProps';
 
@@ -13,7 +13,7 @@ export function CuratedRecommendations({ recommendations, onRemove }: CuratedRec
           initials={recommendation.initials}
           meta={describeRecommendationMeta(recommendation)}
           matchLabel={describeRecommendationScore(recommendation)}
-          badges={recommendation.source === 'Matchmaker' ? ['Recommended by your matchmaker'] : ['Verified']}
+          badges={[...mapVerifiedBadges(recommendation.verifiedTypes), ...(recommendation.source === 'Matchmaker' ? ['Recommended by your matchmaker'] : [])]}
         >
           <PremiumButton label="Remove" variant="ghost" onPress={() => onRemove(recommendation)} />
         </ProfileSummaryCard>

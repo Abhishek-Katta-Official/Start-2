@@ -14,7 +14,6 @@ export function ShortlistCard({ entry, onRemove }: ShortlistCardProps) {
         initials={entry.initials}
         meta={[entry.age, entry.city, entry.religion, entry.highestEducation, entry.occupation].filter(Boolean).join(' · ')}
         matchLabel={describeShortlistNote(entry.note, entry.isAddedOnBehalf)}
-        badges={['Verified']}
       >
         <EngagementButtons engagement={engagement} canShortlist={false} />
         <PremiumButton label="Remove" variant="ghost" onPress={() => onRemove(entry.candidateUserId)} />

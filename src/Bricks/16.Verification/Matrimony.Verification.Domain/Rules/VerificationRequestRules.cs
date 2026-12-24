@@ -5,6 +5,9 @@ namespace Matrimony.Verification.Domain.Rules;
 
 public static class VerificationRequestRules
 {
+    public static bool CanRequest(IEnumerable<VerificationCase> sameTypeCases, DateTimeOffset now) =>
+        !sameTypeCases.Any(item => VerificationLifecycle.IsOpen(item.Status) || (item.IsCurrent(now) && !IsRenewable(item, now)));
+
     public static void EnsureCanRequest(IReadOnlyList<VerificationCase> sameTypeCases, DateTimeOffset now)
     {
         if (sameTypeCases.Any(item => VerificationLifecycle.IsOpen(item.Status))) throw VerificationErrors.Conflict("You already have an open request for this check.");

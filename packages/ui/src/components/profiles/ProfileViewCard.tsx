@@ -3,6 +3,7 @@ import { spacing } from '@matrimony/config';
 import { humanize } from '../../formatting/humanize';
 import { mapEducationRows, mapSectionRows } from '../../mappers/profileDetailMapper';
 import type { ProfileViewCardProps } from '../../types/ProfileViewCardProps';
+import { VerifiedDetailsSection } from '../verification/VerifiedDetailsSection';
 import { Notice } from '../feedback/Notice';
 import { ProfilePhotoAccessNotice } from './ProfilePhotoAccessNotice';
 import { PhotoGallery } from './view/PhotoGallery';
@@ -14,6 +15,7 @@ export function ProfileViewCard({ view, actions }: ProfileViewCardProps) {
   return (
     <View style={styles.page}>
       <ProfileHero view={view} actions={actions} />
+      <VerifiedDetailsSection details={view.verifiedDetails} />
       <ProfilePhotoAccessNotice view={view} />
       <PhotoGallery title="Gallery" photos={galleryPhotos} emptyMessage="Photos are shared once this member allows it." />
       <View style={styles.sections}>

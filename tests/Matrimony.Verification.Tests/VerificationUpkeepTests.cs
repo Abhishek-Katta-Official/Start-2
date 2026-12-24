@@ -50,6 +50,15 @@ public sealed class VerificationUpkeepTests
     }
 
     [Fact]
+    public async Task ACheckCanBeAskedForAgainOnlyOnceItEnds()
+    {
+        await desk.DecideAsync((await desk.SubmitAsync()).Id, "Approve");
+        var types = (await desk.Centre.OpenAsync(Member, CancellationToken.None)).Types.ToDictionary(type => type.Code, type => type.CanRequest);
+        Assert.False(types[VerificationTypeCodes.Education]);
+        Assert.True(types[VerificationTypeCodes.Age]);
+    }
+
+    [Fact]
     public async Task ChangingTheDetailEndsTheBadge()
     {
         await desk.DecideAsync((await desk.SubmitAsync()).Id, "Approve");

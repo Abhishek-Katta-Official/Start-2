@@ -11,4 +11,5 @@ export const notificationRoutes = [
   '/search',
   '/shortlists',
   '/shortlists/{id}',
+  '/verification',
 ] as const;
