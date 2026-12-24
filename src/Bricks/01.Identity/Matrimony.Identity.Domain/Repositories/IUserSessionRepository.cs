@@ -16,5 +16,7 @@ public interface IUserSessionRepository
 
     Task<IReadOnlyList<RefreshToken>> ListActiveTokensAsync(Guid sessionId, CancellationToken cancellationToken);
 
+    Task SaveSignInAsync(CancellationToken cancellationToken);
+
     Task SaveChangesAsync(CancellationToken cancellationToken);
 }

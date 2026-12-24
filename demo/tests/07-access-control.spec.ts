@@ -92,4 +92,21 @@ test.describe('Whole application: sign-out applies at once', () => {
     await saveShot(second, 'signout-second-tab');
     await expect(second.getByRole('button', { name: exactText('Save privacy settings') })).toHaveCount(0);
   });
+
+  test('ID-27 the same person can sign in on several devices at the same moment', async () => {
+    const person = await createQaPerson('Lavanya', 'Female');
+    const sessions = await Promise.all(Array.from({ length: 6 }, () => signInByPhone(person.phone)));
+    const statuses = await Promise.all(sessions.map(async (session) => (await rawApi('members/me', { token: session.accessToken })).status));
+    expect(new Set(sessions.map((session) => session.accessToken)).size).toBe(6);
+    expect(statuses).toEqual([200, 200, 200, 200, 200, 200]);
+  });
+
+  test('ID-27 one code opens one session, even when it is sent twice at the same moment', async () => {
+    const person = await createQaPerson('Harini', 'Female');
+    const challenge = (await rawApi('identity/otp/request', { method: 'POST', body: { phoneNumber: person.phone } })).body;
+    const verify = () => rawApi('identity/otp/verify', { method: 'POST', body: { challengeId: challenge.challengeId, code: challenge.developmentCode } });
+    const answers = await Promise.all([verify(), verify(), verify()]);
+    expect(answers.map((answer) => answer.status).sort()).toEqual([200, 400, 400]);
+    expect(answers.filter((answer) => answer.status === 400).map((answer) => answer.body.code)).toEqual(['identity.otp_expired', 'identity.otp_expired']);
+  });
 });

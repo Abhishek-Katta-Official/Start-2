@@ -15,7 +15,7 @@ public sealed class SessionIssuer(IUserSessionRepository sessions, SessionLimite
         var now = timeProvider.GetUtcNow();
         await limiter.EnforceAsync(user.Id, now, cancellationToken);
         var (session, refresh) = starter.Start(user, device, now);
-        await sessions.SaveChangesAsync(cancellationToken);
+        await sessions.SaveSignInAsync(cancellationToken);
         return user.MapToSession(tokenIssuer.Issue(user, session.Id), session.Id, refresh, isNewUser, await credentials.HasPasswordAsync(user.Id, cancellationToken));
     }
 }

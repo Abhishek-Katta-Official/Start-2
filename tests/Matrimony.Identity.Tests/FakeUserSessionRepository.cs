@@ -18,4 +18,6 @@ public sealed class FakeUserSessionRepository : IUserSessionRepository
     public Task<IReadOnlyList<RefreshToken>> ListActiveTokensAsync(Guid sessionId, CancellationToken cancellationToken) => throw new NotSupportedException();
 
     public Task SaveChangesAsync(CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task SaveSignInAsync(CancellationToken cancellationToken) => throw new NotSupportedException();
 }
