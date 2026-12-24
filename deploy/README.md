@@ -19,7 +19,7 @@ Containers, the local container stack, Kubernetes manifests and the delivery pip
 | `matrimony-api` | `dotnet/sdk:10.0.405-noble` | `dotnet/aspnet:10.0.16-noble-chiseled-extra` (no shell, ICU and tzdata included) | 1654 `app` | 8080 |
 | `matrimony-mcp` | same | same | 1654 | 8080 |
 | `matrimony-migrator` | SDK plus `dotnet-ef` 10.0.15 | `dotnet/aspnet:10.0.16-noble` (needs a shell for the runner script) | 1654 | none |
-| `matrimony-<portal>` | `node:24.24.0-alpine3.24`, `expo export --platform web` | `nginxinc/nginx-unprivileged:1.30.6-alpine3.24` | 101 | 8080, `/healthz` |
+| `matrimony-<portal>` | `node:24.24.0-alpine3.24`, `expo export --platform web` | `nginxinc/nginx-unprivileged:1.31.7-alpine3.24-slim` | 101 | 8080, `/healthz` |
 
 - Every base image is pinned to an exact tag. CI pins the deployed images by digest.
 - `appsettings.Development.json` is deleted from the published output, so the development JWT key never ships in an image. Configuration comes from environment variables (ConfigMap and Secret).
