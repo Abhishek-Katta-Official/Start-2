@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing } from 'react-native';
-import { motion } from '../constants/motion';
+import { isNativeDriverAvailable } from '../constants/isNativeDriverAvailable';
 
-export function useRotation(isReducedMotion: boolean, durationMs: number = motion.spinMs) {
-  const turn = useRef(new Animated.Value(isReducedMotion ? 0.08 : 0)).current;
+export function useRotation(durationMs: number) {
+  const turn = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    const loop = Animated.loop(Animated.timing(turn, { toValue: 1, duration: durationMs, easing: Easing.linear, useNativeDriver: false }));
-    if (!isReducedMotion) loop.start();
+    const loop = Animated.loop(Animated.timing(turn, { toValue: 1, duration: durationMs, easing: Easing.linear, useNativeDriver: isNativeDriverAvailable }));
+    loop.start();
     return () => loop.stop();
-  }, [durationMs, isReducedMotion, turn]);
+  }, [durationMs, turn]);
   return turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] });
 }

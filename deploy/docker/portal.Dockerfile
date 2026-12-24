@@ -1,5 +1,5 @@
 ARG NODE_IMAGE=node:24.24.0-alpine3.24
-ARG NGINX_IMAGE=nginxinc/nginx-unprivileged:1.30.6-alpine3.24
+ARG NGINX_IMAGE=nginxinc/nginx-unprivileged:1.31.7-alpine3.24-slim
 
 FROM ${NODE_IMAGE} AS dependencies
 WORKDIR /src
@@ -34,6 +34,8 @@ LABEL org.opencontainers.image.title="matrimony-${PORTAL}" \
       org.opencontainers.image.description="Matrimony ${PORTAL} web build served by unprivileged nginx" \
       org.opencontainers.image.source="https://github.com/Abhishek-Katta-Official/Start-2"
 ENV NGINX_ENTRYPOINT_QUIET_LOGS=1
+USER 0
+RUN apk upgrade --no-cache
 COPY --chown=root:root --chmod=0644 deploy/docker/nginx/portal.conf /etc/nginx/conf.d/default.conf
 COPY --from=build --chown=root:root /out /usr/share/nginx/html
 USER 101
