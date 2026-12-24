@@ -18,7 +18,8 @@ public sealed class ChatNotificationSubscriberTests
 
         var request = Assert.Single(publisher.Requests);
         Assert.Equal(($"chat:{envelope.ConversationId}", $"/chat/{envelope.ConversationId}", Alice, envelope.EventId), (request.GroupKey, request.DeepLink, request.RecipientUserId, request.SourceEventId));
-        Assert.Equal(new KeyValuePair<string, string>("conversationId", envelope.ConversationId.ToString()), Assert.Single(request.Variables));
+        Assert.Equal(envelope.ConversationId.ToString(), request.Variables["conversationId"]);
+        Assert.Equal(envelope.Sequence?.ToString(), request.Variables.GetValueOrDefault("sequence"));
     }
 
     [Fact]

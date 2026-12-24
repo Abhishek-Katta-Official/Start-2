@@ -43,7 +43,7 @@ public static class NotificationTypeCatalogue
         new("onboarding.status_changed", NotificationCategory.Service, NotificationPriority.Normal, InAppOnly, ["status", "progress"], ["/onboarding"]),
         new("search.new_matches", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["savedSearchId", "savedSearchName", "newMatchCount"], ["/search"], NotificationGroupPolicy.None, new ExternalSendCap(1, TimeSpan.FromDays(1))),
         new("shortlist.reminder", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["shortlistId", "shortlistItemId"], ["/shortlists/{id}", "/shortlists"]),
-        new("chat.message_received", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["conversationId"], ["/chat/{id}"], NotificationGroupPolicy.MergeUnread, new ExternalSendCap(1, TimeSpan.FromMinutes(10), true)),
+        new("chat.message_received", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["conversationId", "sequence"], ["/chat/{id}"], NotificationGroupPolicy.MergeUnread, new ExternalSendCap(1, TimeSpan.FromMinutes(10), true)),
     ];
 
     private static readonly Dictionary<string, NotificationTypeDefinition> ByCode = All.ToDictionary(definition => definition.Code, StringComparer.Ordinal);
