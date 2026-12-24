@@ -41,7 +41,8 @@
     "ux:standards": "node scripts/uxStandards.mjs build",
     "check:ux": "node scripts/uxStandards.mjs check",
     "demo:latest": "playwright test --config demo/playwright.config.ts 10-latest-changes",
-    "demo:welcome": "playwright test --config demo/playwright.config.ts 11-welcome-page"
+    "demo:welcome": "playwright test --config demo/playwright.config.ts 11-welcome-page",
+    "demo:live": "playwright test --config demo/playwright.config.ts 12-live-communication"
   },
   "overrides": {
     "minimatch@>=7.0.0 <11.0.8": "^11.0.12"

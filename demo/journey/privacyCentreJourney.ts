@@ -21,7 +21,7 @@ async function openPrivacyCentre(page: Page, narrator: JourneyNarrator, cast: Ca
 
 async function changeVisibility(page: Page, narrator: JourneyNarrator) {
   await narrator.chapter(page, 'Who can find my profile', 'Priya limits discovery to signed-in members. "Hidden" would remove her from search, matches and recommendations.', async () => {
-    await pointAt(page, page.getByRole('radiogroup', { name: 'Who can find my profile' }).getByRole('radio', { name: /Hidden from search/ }));
+    await pointAt(page, page.getByRole('combobox', { name: 'Who can find my profile' }).first());
     await chooseInGroup(page, 'Who can find my profile', 'Signed-in members');
   });
   await narrator.chapter(page, 'Who can see my photos', 'Photos only for connections. Blocked members never see them, whatever she picks.', () => chooseInGroup(page, 'Who can see my photos', 'Connections'));

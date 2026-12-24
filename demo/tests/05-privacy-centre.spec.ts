@@ -1,13 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { createQaPerson, type QaPerson } from '../data/qa/qaPeople';
 import { okApi, rawApi } from '../data/qa/rawApi';
-import { exactText, openPortalPath, portals, readSelectedChips, saveShot, signInOnPortal } from '../support/qaPortal';
-
-const visibilityGroup = (page: Page, label: string) => page.getByRole('radiogroup', { name: label });
-
-async function chooseVisibility(page: Page, groupLabel: string, option: string) {
-  await visibilityGroup(page, groupLabel).getByRole('radio', { name: exactText(option) }).click();
-}
+import { dropdown, exactText, openDropdown, openPortalPath, pick, portals, saveShot, signInOnPortal } from '../support/qaPortal';
 
 async function findInSearch(searcher: QaPerson, candidate: QaPerson) {
   const result = await okApi('search/me/execute', { method: 'POST', token: await searcher.token(), body: { mode: 'Basic', sort: 'RecentlyJoined', pageSize: 50, excludeContacted: false } });
@@ -31,24 +25,25 @@ test.describe('PS-15 privacy centre: visibility', () => {
     await expect(page).toHaveURL(/\/privacy$/);
     await expect(page.getByText('Privacy centre').first()).toBeVisible();
     expect(stored.profileDiscoverability).toBe('PublicToEligible');
-    await expect(visibilityGroup(page, 'Who can find my profile').getByRole('radio').first()).toBeVisible();
-    expect(await readSelectedChips(visibilityGroup(page, 'Who can find my profile'))).toEqual(['Everyone eligible']);
-    expect(await readSelectedChips(visibilityGroup(page, 'Who can see when I was last seen'))).toEqual([stored.lastSeenVisibility]);
+    await expect(dropdown(page, 'Who can find my profile')).toBeVisible();
+    await expect(dropdown(page, 'Who can find my profile')).toContainText('Everyone eligible');
+    await expect(dropdown(page, 'Who can see when I was last seen')).toContainText(stored.lastSeenVisibility);
   });
 
   test('QA-20261213-5 the selected privacy option is announced to screen readers', async ({ page }) => {
     await signInOnPortal(page, portals.public, owner.phone);
     await openPortalPath(page, portals.public, '/privacy');
-    await expect(visibilityGroup(page, 'Who can find my profile').getByRole('radio').first()).toBeVisible();
+    await expect(dropdown(page, 'Who can find my profile')).toBeVisible();
     await saveShot(page, 'ps15-privacy-centre-laptop');
-    await expect(visibilityGroup(page, 'Who can find my profile').getByRole('radio', { name: exactText('Everyone eligible') })).toHaveAttribute('aria-checked', 'true', { timeout: 3_000 });
+    const options = await openDropdown(page, 'Who can find my profile');
+    await expect(options.getByRole('radio', { name: exactText('Everyone eligible') })).toHaveAttribute('aria-checked', 'true', { timeout: 3_000 });
   });
 
   test('Hidden removes the member from another member search', async ({ page }) => {
     expect(await findInSearch(searcher, owner), 'the owner is found before hiding').toBe(true);
     await signInOnPortal(page, portals.public, owner.phone);
     await openPortalPath(page, portals.public, '/privacy');
-    await chooseVisibility(page, 'Who can find my profile', 'Hidden from search and matches');
+    await pick(page, 'Who can find my profile', 'Hidden from search and matches');
     await expect(page.getByText('You have unsaved changes')).toBeVisible();
     await page.getByRole('button', { name: exactText('Save privacy settings') }).click();
     await expect(page.getByText('Privacy settings saved')).toBeVisible();
@@ -61,12 +56,12 @@ test.describe('PS-15 privacy centre: visibility', () => {
     await openPortalPath(page, portals.public, '/privacy');
     const second = await context.newPage();
     await openPortalPath(second, portals.public, '/privacy');
-    await expect(visibilityGroup(second, 'Who can see my photos')).toBeVisible();
+    await expect(dropdown(second, 'Who can see my photos')).toBeVisible();
     const before = await okApi('privacy-safety/preferences', { token: await owner.token() });
-    await chooseVisibility(page, 'Who can see my photos', 'Connections');
+    await pick(page, 'Who can see my photos', 'Connections');
     await page.getByRole('button', { name: exactText('Save privacy settings') }).click();
     await expect(page.getByText('Privacy settings saved')).toBeVisible();
-    await chooseVisibility(second, 'Who can see my photos', 'Nobody');
+    await pick(second, 'Who can see my photos', 'Nobody');
     await second.getByRole('button', { name: exactText('Save privacy settings') }).click();
     await expect(second.getByText('These settings changed on another device. We loaded the latest.')).toBeVisible();
     await saveShot(second, 'ps15-conflict-second-tab');

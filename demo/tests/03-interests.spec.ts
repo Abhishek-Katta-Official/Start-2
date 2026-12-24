@@ -4,7 +4,7 @@ import { actOnInterest, findReceived, readInterestDetail, sendInterest } from '.
 import { adminToken, createQaPeople, createQaPerson, type QaPerson } from '../data/qa/qaPeople';
 import { okApi, rawApi } from '../data/qa/rawApi';
 import { backdateReceivedInterests, expireInterest } from '../data/qa/runSql';
-import { exactText, openPortalPath, portals, saveShot, signInOnPortal } from '../support/qaPortal';
+import { exactText, openPortalPath, pick, portals, saveShot, signInOnPortal } from '../support/qaPortal';
 
 const kindMessage = 'They have decided not to take this forward. We wish you the very best.';
 const actionLabels: Record<string, string> = { accept: 'Accept', decline: 'Decline', withdraw: 'Withdraw', remind: 'Send a reminder', 'request-information': 'Ask for more information', 'respond-information': 'Answer their question' };
@@ -35,7 +35,7 @@ test.describe('INT-40 and INT-41 decline with a reason, cards from availableActi
     expect(await listCardButtons(page, shownName)).toEqual(received!.availableActions.map((action) => actionLabels[action]).sort());
     await page.getByRole('button', { name: `Decline: ${shownName}` }).click();
     await expect(page.getByText(`Decline ${shownName}'s interest`)).toBeVisible();
-    await page.getByRole('radio', { name: exactText('Family decision') }).click();
+    await pick(page, 'Reason', 'Family decision');
     await page.getByRole('button', { name: exactText('Confirm decline') }).click();
     await expect.poll(async () => (await readInterestDetail(receiver, interestId)).interest.status).toBe('Declined');
     await expect(page.getByRole('button', { name: `Decline: ${shownName}` })).toHaveCount(0);
@@ -51,7 +51,7 @@ test.describe('INT-40 and INT-41 decline with a reason, cards from availableActi
     expect(forSender.messages.every((message) => message.reasonCode === null)).toBe(true);
     await signInOnPortal(page, portals.public, sender.phone);
     await openPortalPath(page, portals.public, '/interests');
-    await page.getByRole('radio', { name: exactText('Sent') }).click();
+    await pick(page, 'Show', 'Sent');
     await expect(page.getByText(kindMessage).first()).toBeVisible();
     await expect(page.getByText('Family decision')).toHaveCount(0);
     await saveShot(page, 'int40-sender-kind-message');
@@ -112,7 +112,7 @@ test.describe('INT-42 reply-pending pause', () => {
     await expect(page.getByText(/Sending new interests is paused/)).toBeVisible();
     await saveShot(page, 'int42-reply-pending-banner');
     await openPortalPath(page, portals.public, '/search');
-    await page.getByRole('radio', { name: exactText('Recently joined') }).click();
+    await pick(page, 'Sort by', 'Recently joined');
     await page.getByRole('button', { name: exactText('Search') }).click();
     await expect(page.getByText(bypassTarget.firstName).first()).toBeVisible();
     await page.getByRole('button', { name: /^\s*Send interest to /i }).first().click();

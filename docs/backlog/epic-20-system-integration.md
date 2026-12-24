@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-108](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-108) | Integration | - | 9 | 0 | 0% |
+| [SCRUM-108](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-108) | Integration | - | 9 | 3 | 33% |
 
 ## Purpose
 
@@ -21,7 +21,7 @@ Integrate authentication, profile, search, matching, chat, notifications, CRM, p
 
 No stories in Jira before this backlog.
 
-## To do: missing work (9)
+## To do: missing work (6)
 
 ### [ ] BL-20-01 Plug Redis into the cache socket
 
@@ -86,9 +86,43 @@ As a member, I want to pay with UPI, cards or net banking through Razorpay, so t
 - Checkout in the Plans screen
 - Webhook endpoint (BL-17-02)
 
-### [ ] BL-20-05 Event bus socket with an in-process adapter
+### [ ] BL-20-06 Add the API gateway with tenant resolution and rate limits
 
-**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** backend | **Cycle:** CY2-1
+**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** backend
+
+As the platform, I want the gateway from BL-04-03 in front of the bricks, so that every portal call is authenticated, tenant-scoped and rate limited.
+
+**Acceptance criteria**
+
+- **Given** a client exceeds 100 requests per minute **when** it sends another **then** it receives 429.
+
+**Tasks**
+
+- Rate limiter policies
+- Tenant middleware (BL-10-01)
+- CORS per tenant domain
+
+### [ ] BL-20-07 Test the full journey end to end
+
+**Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** qa
+
+As QA, I want automated tests from Discover to Marriage, so that the whole journey keeps working across bricks.
+
+**Acceptance criteria**
+
+- **Given** the e2e suite runs on the test environment **when** it completes **then** both Path A and Path B reach Chat and the outcome screens.
+
+**Tasks**
+
+- Playwright for web portals
+- Seeded test tenant
+- Run in CI nightly
+
+## Done in this backlog (3)
+
+### [x] BL-20-05 Event bus socket with an in-process adapter
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** backend | **Cycle:** CY2-1
 
 As a developer, I want an event bus socket that bricks publish integration events to after commit and subscribe handlers on, with an in-process adapter now and a broker adapter later, so that bricks react to each other without referencing each other and the platform can move to a message broker by configuration (implements BL-04-05).
 
@@ -102,10 +136,10 @@ As a developer, I want an event bus socket that bricks publish integration event
 
 **Tasks**
 
-- [ ] InProcessEventBus, IntegrationEventDeliveryException and AddEventBusSocket in IntegrationRegistration (Integrations:EventBus = InProcess)
-- [ ] IntegrationEventSerializer helper (System.Text.Json, size check) shared by publishers
-- [ ] README section in src/BuildingBlocks/Matrimony.Integrations/README.md: how to publish from an outbox and how to add a broker adapter
-- [ ] Unit tests in tests/Matrimony.Integrations.Tests
+- [x] InProcessEventBus, IntegrationEventDeliveryException and AddEventBusSocket in IntegrationRegistration (Integrations:EventBus = InProcess)
+- [x] IntegrationEventSerializer helper (System.Text.Json, size check) shared by publishers
+- [x] README section in src/BuildingBlocks/Matrimony.Integrations/README.md: how to publish from an outbox and how to add a broker adapter
+- [x] Unit tests in tests/Matrimony.Integrations.Tests
 
 **1. UX**
 
@@ -204,41 +238,9 @@ As a developer, I want an event bus socket that bricks publish integration event
 
 - docs/market/gaps.md CY2-1; docs/reports/missing-parts-2026-12-12.md (Member: reliable per-subscriber outbox delivery); docs/process/cycles/cycle-2.md decisions D1 and D2
 
-### [ ] BL-20-06 Add the API gateway with tenant resolution and rate limits
+### [x] BL-20-08 Real-time push socket with a SignalR hub
 
-**Status:** To Do | **Priority:** P0 | **Points:** 5 | **Area:** backend
-
-As the platform, I want the gateway from BL-04-03 in front of the bricks, so that every portal call is authenticated, tenant-scoped and rate limited.
-
-**Acceptance criteria**
-
-- **Given** a client exceeds 100 requests per minute **when** it sends another **then** it receives 429.
-
-**Tasks**
-
-- Rate limiter policies
-- Tenant middleware (BL-10-01)
-- CORS per tenant domain
-
-### [ ] BL-20-07 Test the full journey end to end
-
-**Status:** To Do | **Priority:** P0 | **Points:** 8 | **Area:** qa
-
-As QA, I want automated tests from Discover to Marriage, so that the whole journey keeps working across bricks.
-
-**Acceptance criteria**
-
-- **Given** the e2e suite runs on the test environment **when** it completes **then** both Path A and Path B reach Chat and the outcome screens.
-
-**Tasks**
-
-- Playwright for web portals
-- Seeded test tenant
-- Run in CI nightly
-
-### [ ] BL-20-08 Real-time push socket with a SignalR hub
-
-**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** backend | **Cycle:** CY2-3
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** backend | **Cycle:** CY2-3
 
 As a member with a portal open, I want the server to push a small signal the moment something of mine changes, so that my notifications and chats update instantly instead of waiting for the next poll.
 
@@ -253,10 +255,10 @@ As a member with a portal open, I want the server to push a small signal the mom
 
 **Tasks**
 
-- [ ] New project src/BuildingBlocks/Matrimony.Integrations.SignalR (FrameworkReference Microsoft.AspNetCore.App; Microsoft.AspNetCore.SignalR.StackExchangeRedis) with RealtimeHub, SignalRRealtimePublisher, RealtimeHubTokenReader, AddRealtimeHub and MapRealtimeHub; add to Matrimony.sln
-- [ ] NullRealtimePublisher and Integrations:Realtime / RealtimeBackplane options in Matrimony.Integrations
-- [ ] API host: PlatformServiceRegistration adds AddRealtimeHub(configuration); ApplicationPipeline maps /hubs/realtime after authentication
-- [ ] Unit tests for group naming, token reader path filter and the null adapter
+- [x] New project src/BuildingBlocks/Matrimony.Integrations.SignalR (FrameworkReference Microsoft.AspNetCore.App; Microsoft.AspNetCore.SignalR.StackExchangeRedis) with RealtimeHub, SignalRRealtimePublisher, RealtimeHubTokenReader, AddRealtimeHub and MapRealtimeHub; add to Matrimony.sln
+- [x] NullRealtimePublisher and Integrations:Realtime / RealtimeBackplane options in Matrimony.Integrations
+- [x] API host: PlatformServiceRegistration adds AddRealtimeHub(configuration); ApplicationPipeline maps /hubs/realtime after authentication
+- [x] Unit tests for group naming, token reader path filter and the null adapter
 
 **1. UX**
 
@@ -355,9 +357,9 @@ As a member with a portal open, I want the server to push a small signal the mom
 
 - docs/gaps/chat-brick.md Real-time row; docs/reports/missing-parts-2026-12-12.md (No SignalR, production sockets); BL-15-01; docs/market/gaps.md CY2-3
 
-### [ ] BL-20-09 Realtime client in @matrimony/api-client with polling fallback
+### [x] BL-20-09 Realtime client in @matrimony/api-client with polling fallback
 
-**Status:** In Progress | **Priority:** P0 | **Points:** 3 | **Area:** frontend | **Cycle:** CY2-3
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** frontend | **Cycle:** CY2-3
 
 As a portal developer, I want one realtime client and three hooks in @matrimony/api-client, so that any screen can react to server pushes and fall back to polling without calling the hub or fetch directly.
 
@@ -372,9 +374,9 @@ As a portal developer, I want one realtime client and three hooks in @matrimony/
 
 **Tasks**
 
-- [ ] Add @microsoft/signalr to packages/api-client (version compatible with React Native WebSocket; no Node polyfills)
-- [ ] packages/api-client/src/realtime: realtimeClient, realtimeTopics, useRealtimeConnection, useRealtimeStatus, useRealtimeTopic, useRealtimeAwareInterval
-- [ ] Export from index.ts; mount useRealtimeConnection in apps/public-portal/src/app/_layout.tsx
+- [x] Add @microsoft/signalr to packages/api-client (version compatible with React Native WebSocket; no Node polyfills)
+- [x] packages/api-client/src/realtime: realtimeClient, realtimeTopics, useRealtimeConnection, useRealtimeStatus, useRealtimeTopic, useRealtimeAwareInterval
+- [x] Export from index.ts; mount useRealtimeConnection in apps/public-portal/src/app/_layout.tsx
 
 **1. UX**
 
@@ -460,8 +462,4 @@ As a portal developer, I want one realtime client and three hooks in @matrimony/
 **Design**
 
 - docs/gaps/chat-brick.md decision 7 (polling); docs/market/gaps.md CY2-3
-
-## Done in this backlog (0)
-
-None yet.
 

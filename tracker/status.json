@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-24T05:00:10.904Z",
+  "updatedOn": "2026-12-24T10:57:25.000Z",
   "cycle": {
     "number": 2,
     "title": "Faster communication",
@@ -47,19 +47,21 @@
       "number": 6,
       "name": "Test",
       "agent": "e2e-tester",
-      "status": "running"
+      "status": "done",
+      "summary": "87 browser tests; findings in docs/qa/findings-2026-12-24.md"
     },
     {
       "number": 7,
       "name": "Fix and repeat",
       "agent": "main session",
-      "status": "pending"
+      "status": "done",
+      "summary": "10 of 12 findings fixed; two low ones open"
     },
     {
       "number": 8,
       "name": "Demo",
       "agent": "demo-producer",
-      "status": "pending"
+      "status": "running"
     }
   ],
   "agents": [
@@ -97,7 +99,7 @@
       "name": "notification-brick",
       "role": "Notification",
       "step": 5,
-      "status": "running",
+      "status": "done",
       "branch": "worktree",
       "stories": [
         "NTF-01",
@@ -107,7 +109,7 @@
       "startedOn": "2026-12-24T04:41:22.885Z",
       "model": "opus",
       "effort": "high",
-      "finishedOn": "2026-12-24T04:38:35.056Z",
+      "finishedOn": "2026-12-24T04:55:00.000Z",
       "notes": "wave 3 NTF-17"
     },
     {
@@ -135,7 +137,7 @@
       "brick": "Platform",
       "title": "Failure kinds on notification receipts",
       "points": 2,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -144,7 +146,7 @@
       "brick": "Platform",
       "title": "Event bus socket with in-process adapter",
       "points": 5,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -153,7 +155,7 @@
       "brick": "Platform",
       "title": "Real-time publisher with SignalR hub",
       "points": 5,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -162,7 +164,7 @@
       "brick": "Platform",
       "title": "Real-time client with polling fallback",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -171,7 +173,7 @@
       "brick": "Notification",
       "title": "Notification and delivery records with inbox de-duplication",
       "points": 5,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -180,7 +182,7 @@
       "brick": "Notification",
       "title": "Published templates with safe rendering",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -189,7 +191,7 @@
       "brick": "Notification",
       "title": "Retry with backoff and jitter",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -198,7 +200,7 @@
       "brick": "Notification",
       "title": "Category and channel preferences",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -207,7 +209,7 @@
       "brick": "Notification",
       "title": "Quiet hours and time zone",
       "points": 2,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -216,7 +218,7 @@
       "brick": "Notification",
       "title": "Grouped and rate-capped alerts",
       "points": 2,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -225,7 +227,7 @@
       "brick": "Notification",
       "title": "In-app notification centre and bell",
       "points": 5,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -234,7 +236,7 @@
       "brick": "Notification",
       "title": "Producers moved onto the brick",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -243,7 +245,7 @@
       "brick": "Chat",
       "title": "Member status check before chat",
       "points": 2,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -252,7 +254,7 @@
       "brick": "Chat",
       "title": "Delivered state",
       "points": 2,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -261,7 +263,7 @@
       "brick": "Chat",
       "title": "Chat notifications through the brick",
       "points": 2,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -270,7 +272,7 @@
       "brick": "Chat",
       "title": "Instant message push replaces polling",
       "points": 5,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -279,7 +281,7 @@
       "brick": "Interest",
       "title": "Interest alerts through the brick",
       "points": 2,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     },
     {
@@ -288,16 +290,12 @@
       "brick": "Platform",
       "title": "WebSocket routing, Redis backplane and scaling in deploy",
       "points": 3,
-      "status": "merged",
+      "status": "verified",
       "isDefect": false
     }
   ],
   "remaining": [
-    "Step 3: requirements for the Notification core slice, event bus and real-time push",
-    "Step 4: event bus and real-time sockets with development adapters",
-    "Step 5: build, then code review",
-    "Step 6: Playwright findings",
-    "Step 8: demos"
+    "Step 8: demos for notifications and live chat"
   ],
   "ownerRequestsFile": "docs/requests/OWNER-REQUESTS.md"
 }

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { adminToken, createQaPerson, type QaPerson } from '../data/qa/qaPeople';
 import { okApi, rawApi } from '../data/qa/rawApi';
 import { listUserIdsByGender, searchAll } from '../data/qa/searchOracle';
-import { exactText, openPortalPath, portals, signInOnPortal } from '../support/qaPortal';
+import { exactText, openPortalPath, pick, portals, signInOnPortal } from '../support/qaPortal';
 
 const modes = ['Basic', 'Advanced', 'Preference', 'Combined'] as const;
 
@@ -72,7 +72,7 @@ test.describe('SRCH-34 opposite-gender default', () => {
     await openPortalPath(page, portals.public, '/search');
     await expect(page.getByText('Gender: Female (read-only)')).toBeVisible();
     for (const mode of ['Basic', 'Advanced'] as const) {
-      await page.getByRole('radio', { name: exactText(mode) }).first().click();
+      await pick(page, 'Search with', mode);
       const response = page.waitForResponse((candidate) => candidate.url().includes('/api/search/me/execute') && candidate.request().method() === 'POST');
       await page.getByRole('button', { name: exactText('Search') }).click();
       const body = await (await response).json();

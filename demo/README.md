@@ -14,6 +14,7 @@ npm run demo:public       # Public Portal only
 npm run demo:data-entry   # Data Entry Portal only
 npm run demo:metadata     # Metadata Portal only
 npm run demo:cycle1       # the five cycle 1 flow demos (photo requests, privacy, interest replies, search options, walk-in)
+npm run demo:live         # the cycle 2 flow: bell, grouped alerts, quiet hours and instant chat
 npm run demo:report       # open the HTML report with a video of every run
 ```
 
@@ -61,6 +62,10 @@ With the default settings in a visible window the five take about 12 minutes tog
 Search result buttons are found inside the card that shows the profile number, so the demos work whether or not the accessible name includes it. After pulling new portal code, restart the portal dev servers with `--clear` if a screen still looks old: Metro on Windows can miss file changes.
 
 Set-up done through the API before the cameras roll (and said so in the captions): approved photos with "On request" visibility, Karthik's and Arjun's earlier photo requests, Priya's two blocks (the portal has no Block button yet) and her optional consent, the ten interests to Sneha (moved four days back in LocalDB with `sqlcmd`), Vivek's interest to Charitha and each bride's last-seen audience. Every spec fails if a chapter is skipped.
+
+## Live communication (cycle 2)
+
+[journey/liveCommunicationJourney.ts](journey/liveCommunicationJourney.ts), spec [12-live-communication](tours/12-live-communication.spec.ts), 16 chapters with two windows open at once: Nitya (bride) and Rohit (groom, own window in `demo/results/live-communication-rohit/`). It shows NTF-01, 03, 07, 10, 17, 18, INT-44 and CHAT-07, 11, 16: "Your profile is live", an interest that raises the bell with no reload, two interests grouped into one alert, opening an alert lands on the right screen, chat that appears at once in the other window, Delivered, an alert that shows neither the text nor the name, security alerts always on, and quiet hours.
 
 ## Demo data
 
@@ -111,6 +116,9 @@ Set these as environment variables before `npm run demo`:
 | `DEMO_BROKER_PHONE` | `9000000011` | broker who approves Ravi |
 | `DEMO_HEADLESS` | unset | `1` runs without a visible window, as a quick check |
 | `DEMO_BROWSER` | `msedge` | Playwright channel: `msedge`, `chrome`, or `chromium` after `npx playwright install chromium` |
+| `DEMO_BROWSER_PATH` | unset | path to an installed Chromium; replaces `DEMO_BROWSER` (used on Linux machines and in containers) |
+| `DEMO_SQL_SERVER` | LocalDB | server name for the few set-up steps that use `sqlcmd` |
+| `QA_KEEP_MEMBERS` | unset | `1` keeps the QA members visible after `demo/playwright.qa.config.ts`, for suites that run side by side |
 | `DEMO_MEMBER_PHONE` | `9876500001` | member used by the Public Portal tour |
 | `DEMO_STAFF_PHONE` | `9000000001` | staff member used by the Data Entry tour |
 | `DEMO_ADMIN_PHONE` | `9000000000` | platform admin used by the Metadata tour |

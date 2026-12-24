@@ -13,9 +13,10 @@ export default defineConfig({
   use: {
     headless: demoSettings.isHeadless,
     channel: demoSettings.browserChannel,
+    launchOptions: { executablePath: demoSettings.browserPath },
     viewport: { width: 1440, height: 900 },
     navigationTimeout: 180_000,
-    actionTimeout: 30_000,
+    actionTimeout: 15_000,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'retain-on-failure',

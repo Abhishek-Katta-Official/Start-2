@@ -10,7 +10,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 2,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As the platform owner, I want the notification socket to never write codes or payload values to the log and to say whether a failed send may be retried, so that sign-in codes stay secret and the Notification brick can stop retrying hopeless sends.",
         "acceptance": [
           [
@@ -82,15 +82,15 @@
         "tasks": [
           {
             "title": "RecipientMask helper and masked LoggingNotificationChannel",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Failure classification in the logging and payment-free adapters (ProviderFailureClassifier)",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Unit tests for masking and classification",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [
@@ -151,7 +151,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 5,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member, I want every platform event that concerns me to become exactly one stored notification, so that nothing is lost and nothing arrives twice when a source retries.",
         "acceptance": [
           [
@@ -254,23 +254,23 @@
         "tasks": [
           {
             "title": "Entities UserNotification, NotificationDelivery, NotificationInboxEntry, NotificationOutboxMessage with configurations and AddNotificationCore",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "NotificationTypeCatalogue (Domain/Rules) for every non-secret code in NotificationTemplateCodes plus chat.message_received and the photo-request codes",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "BusNotificationRequestPublisher (INotificationRequestPublisher) and NotificationRequestedHandler (IIntegrationEventHandler) with NotificationIntake helper",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Remove the scaffold list/create routes and MCP create tool; keep staff statistics",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "tests/Matrimony.Notification.Tests project with intake and catalogue tests",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [
@@ -338,7 +338,7 @@
         "area": "backend",
         "priority": "P1",
         "points": 3,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member, I want every notification to read as a clear sentence in plain English, and as the platform owner I want only approved, versioned wording with known variables, so that no event can inject content or leak data.",
         "acceptance": [
           [
@@ -412,15 +412,15 @@
         "tasks": [
           {
             "title": "NotificationTemplate entity, lifecycle rule and AddNotificationTemplates with seed",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "TemplateRenderer (Domain/Rules) with placeholder parser, allowlist check and channel encoders",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Intake uses the renderer; fallback text from the catalogue for in-app",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [
@@ -483,7 +483,7 @@
         "area": "backend",
         "priority": "P0",
         "points": 3,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member, I want an alert that failed because a provider was briefly down to arrive a little later, and as the platform owner I want hopeless sends to stop at once, so that alerts are reliable without hammering providers.",
         "acceptance": [
           [
@@ -570,15 +570,15 @@
         "tasks": [
           {
             "title": "RetrySchedule rule (Domain/Rules) with injectable random source",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "NotificationDeliveryWorker job (enqueued after intake, 1-minute recurring sweep) and lease claim in the repository",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "NotificationRetentionJob (daily 03:00 UTC)",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [
@@ -641,7 +641,7 @@
         "area": "fullstack",
         "priority": "P1",
         "points": 3,
-        "status": "In Progress",
+        "status": "Done",
         "portal": "public",
         "story": "As a member, I want to choose which kinds of alerts reach me on which channel, while security alerts always reach me and marketing never does without my consent, so that I'm informed without being pestered.",
         "acceptance": [
@@ -727,19 +727,19 @@
         "tasks": [
           {
             "title": "NotificationPreference and NotificationRecipientSetting entities, PreferenceRules (defaults and locks), migration",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "PreferenceResolver used by intake and ConsentGate used right before send",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "NotificationPreferencesController GET/PUT",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "api-client notificationsApi.readPreferences/updatePreferences; Public Portal /notifications/preferences with NotificationPreferencesPanel",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [
@@ -809,7 +809,7 @@
         "area": "fullstack",
         "priority": "P1",
         "points": 2,
-        "status": "In Progress",
+        "status": "Done",
         "portal": "public",
         "story": "As a member, I want push and text alerts held during my quiet hours and sent when they end, in my own time zone, so that the app never wakes me at night.",
         "acceptance": [
@@ -871,15 +871,15 @@
         "tasks": [
           {
             "title": "QuietHoursWindow rule (Domain/Rules) with TimeProvider",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Intake sets NextAttemptOn for deferred deliveries",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Quiet hours and time zone fields on the preferences screen; device time zone suggested on first open",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [
@@ -941,7 +941,7 @@
         "area": "fullstack",
         "priority": "P0",
         "points": 5,
-        "status": "In Progress",
+        "status": "Done",
         "portal": "public",
         "story": "As a member, I want a bell with my unread count that updates instantly and a notification centre where I can open, mark read and dismiss alerts, so that I never miss an interest, message or update.",
         "acceptance": [
@@ -1031,23 +1031,23 @@
         "tasks": [
           {
             "title": "NotificationCentreController (mine, unread-count, find, read, read-all, dismiss) and INotificationCentreService",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "NotificationRealtimeRelay in the outbox dispatcher (IRealtimePublisher)",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "api-client notificationsApi, notificationKeys, types; useRealtimeTopic invalidation of notificationKeys",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "NotificationBell (navigation) in NavigationShell header for signed-in members; NotificationItemCard (engagement)",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Public Portal /notifications screen, hooks and navigation item",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [
@@ -1121,7 +1121,7 @@
         "area": "backend",
         "priority": "P1",
         "points": 2,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member receiving many interests or messages, I want them grouped into one alert and at most a few pushes an hour, so that alerts stay useful instead of spammy.",
         "acceptance": [
           [
@@ -1173,11 +1173,11 @@
         "tasks": [
           {
             "title": "GroupPolicy and ExternalSendCap in the catalogue; grouped template variants in the seed",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Intake merge path and cap check",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [
@@ -1236,7 +1236,7 @@
         "area": "backend",
         "priority": "P1",
         "points": 3,
-        "status": "In Progress",
+        "status": "Done",
         "story": "As a member, I want every alert the platform promises (profile approved, photo request, saved-search matches, shortlist reminder, account access, onboarding progress, password changed) to appear in my notification centre and follow my preferences, so that \"You get an in-app notification\" is true.",
         "acceptance": [
           [
@@ -1307,19 +1307,19 @@
         "tasks": [
           {
             "title": "Identity: CredentialWriter and PasswordChangedNotice use the publisher (ChallengeDelivery stays on the secret path)",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Member: MemberNotificationSubscriber; Profile: ProfileNotificationSubscriber and PhotoAccessNotificationSubscriber",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Search: SavedSearchAlertRunner; Shortlist: ShortlistNotificationSubscriber; Onboarding: OnboardingNotifier",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Update the producers' unit tests to a fake publisher; NotificationDispatcherUsageTests architecture test",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [

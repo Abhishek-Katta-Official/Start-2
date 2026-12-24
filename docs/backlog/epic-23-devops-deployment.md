@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-111](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-111) | Deployment | - | 6 | 0 | 0% |
+| [SCRUM-111](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-111) | Deployment | - | 6 | 1 | 17% |
 
 ## Purpose
 
@@ -23,7 +23,7 @@ Infrastructure, CI/CD, environment configuration, secrets, database, application
 
 No stories in Jira before this backlog.
 
-## To do: missing work (6)
+## To do: missing work (5)
 
 ### [ ] BL-23-01 Build a CI pipeline
 
@@ -103,9 +103,11 @@ As an operator, I want dashboards and alerts for errors, latency and failed jobs
 - Alert rules
 - Hangfire failed job alerts
 
-### [ ] BL-23-06 WebSocket routing, Redis backplane and connection-aware scaling
+## Done in this backlog (1)
 
-**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** devops | **Cycle:** CY2-3
+### [x] BL-23-06 WebSocket routing, Redis backplane and connection-aware scaling
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** devops | **Cycle:** CY2-3
 
 As the platform operator, I want the gateway to carry long-lived WebSocket connections to the API, the pods to share realtime messages through Redis, and scaling and shutdown to respect open connections, so that live updates work in staging and production as they do locally.
 
@@ -120,10 +122,10 @@ As the platform operator, I want the gateway to carry long-lived WebSocket conne
 
 **Tasks**
 
-- [ ] deploy/k8s/base/traffic: matrimony-api-realtime HTTPRoute, BackendTrafficPolicy (connection rate limit, idle timeout), ClientTrafficPolicy or EnvoyProxy access-log redaction
-- [ ] deploy/k8s/base/api: env Integrations__Realtime, Integrations__RealtimeBackplane; preStop and grace period; memory requests; network-policies egress to Redis
-- [ ] deploy/compose: realtime env on the api service; deploy/scripts/validate.sh checks the new route
-- [ ] deploy/README.md: realtime section (route, backplane, scaling, kill switch)
+- [x] deploy/k8s/base/traffic: matrimony-api-realtime HTTPRoute, BackendTrafficPolicy (connection rate limit, idle timeout), ClientTrafficPolicy or EnvoyProxy access-log redaction
+- [x] deploy/k8s/base/api: env Integrations__Realtime, Integrations__RealtimeBackplane; preStop and grace period; memory requests; network-policies egress to Redis
+- [x] deploy/compose: realtime env on the api service; deploy/scripts/validate.sh checks the new route
+- [x] deploy/README.md: realtime section (route, backplane, scaling, kill switch)
 
 **1. UX**
 
@@ -208,8 +210,4 @@ As the platform operator, I want the gateway to carry long-lived WebSocket conne
 **Design**
 
 - docs/process/cycles/cycle-2.md section 6; owner requests R-38, R-39
-
-## Done in this backlog (0)
-
-None yet.
 

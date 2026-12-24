@@ -515,7 +515,7 @@
         "area": "fullstack",
         "priority": "P1",
         "points": 2,
-        "status": "In Progress",
+        "status": "Done",
         "portal": "public",
         "story": "As a member, I want interest received, accepted and other interest alerts in my notification centre, grouped when several arrive, and my Interests screen to update by itself, so that I respond quickly without alert spam.",
         "acceptance": [
@@ -581,15 +581,15 @@
         "tasks": [
           {
             "title": "InterestNotificationSubscriber on the publisher with group keys and deep links",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Interests hooks subscribe to notification.created and invalidate interest keys for interest.* types",
-            "status": "To Do"
+            "status": "Done"
           },
           {
             "title": "Unit tests with a fake publisher",
-            "status": "To Do"
+            "status": "Done"
           }
         ],
         "design": [

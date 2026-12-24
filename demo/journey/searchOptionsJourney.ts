@@ -58,7 +58,7 @@ async function vivekFiltersByActivity(page: Page, narrator: JourneyNarrator, cas
   });
   await narrator.chapter(page, 'Private activity stays private', 'Bhavya Reddy is active too, but she shares her last seen with nobody, so the activity filter never reveals her. Only a band is shown, never a time.', async () => {
     await expect(page.getByText(cast.bhavya.profileNumber)).toHaveCount(0);
-    await pointAt(page, candidateButton(page, cast.ananya.profileNumber, 'View profile'));
+    await pointAt(page, candidateButton(page, cast.ananya.profileNumber, 'Send interest'));
   });
   await narrator.chapter(page, 'Active this month', '"This month" widens the window to 30 days; the same privacy rule applies.', async () => {
     await choose(page, 'Recently active', 'This month');

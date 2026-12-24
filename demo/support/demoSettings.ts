@@ -1,6 +1,7 @@
 export const demoSettings = {
   isHeadless: process.env.DEMO_HEADLESS === '1',
-  browserChannel: process.env.DEMO_BROWSER ?? 'msedge',
+  browserChannel: process.env.DEMO_BROWSER_PATH ? undefined : process.env.DEMO_BROWSER ?? 'msedge',
+  browserPath: process.env.DEMO_BROWSER_PATH,
   slowMoMs: Number(process.env.DEMO_SLOWMO ?? 250),
   dwellMs: Number(process.env.DEMO_DWELL ?? 3500),
   mouseSteps: Number(process.env.DEMO_MOUSE_STEPS ?? 22),

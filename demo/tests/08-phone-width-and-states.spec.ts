@@ -113,7 +113,7 @@ test.describe('Empty and error states', () => {
     await signInOnPortal(page, portals.public, searcher.phone);
     await openPortalPath(page, portals.public, '/search');
     await page.getByRole('button', { name: exactText('Search') }).click();
-    await expect(page.getByRole('button', { name: /^\s*View profile of /i }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: /^\s*Send interest to /i }).first()).toBeVisible();
     expect(await listDuplicateButtonNames(page)).toEqual([]);
   });
 });

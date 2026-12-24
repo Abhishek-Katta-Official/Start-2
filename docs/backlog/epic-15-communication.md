@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-103](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-103) | Build | 07.Interest, 08.Shortlist, 09.Chat, 18.Notification | 36 | 10 | 28% |
+| [SCRUM-103](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-103) | Build | 07.Interest, 08.Shortlist, 09.Chat, 18.Notification | 36 | 24 | 67% |
 
 ## Purpose
 
@@ -28,7 +28,7 @@ Implement interests, shortlist, real-time chat (SignalR) with read, typing and o
 | [ ] To Do | [SCRUM-160](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-160) | Story | JP5-01 - Chat in real time with a connection |
 | [ ] To Do | [SCRUM-173](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-173) | Story | JP7-04 - Get notified about important events |
 
-## To do: missing work (24)
+## To do: missing work (10)
 
 ### [ ] BL-15-01 Build the SignalR chat hub
 
@@ -199,1575 +199,7 @@ As a platform admin, I want to edit the text of every notification per channel a
 - Preview with sample data
 - Templates screen
 
-### [ ] INT-44 Interest alerts through the Notification brick, grouped and live
-
-**Status:** In Progress | **Priority:** P1 | **Points:** 2 | **Area:** fullstack | **Cycle:** CY2-7
-
-As a member, I want interest received, accepted and other interest alerts in my notification centre, grouped when several arrive, and my Interests screen to update by itself, so that I respond quickly without alert spam.
-
-**Acceptance criteria**
-
-- **Given** B sends A an interest **when** the Interest outbox dispatches InterestCreated (Pending) **then** an interest.received request is published for A with group key interest.received and deep link /interests.
-- **Given** A accepts B's interest **when** InterestAccepted is dispatched **then** B gets interest.accepted (not grouped) with deep link /interests.
-- **Given** A has /interests open with a live connection **when** a new interest arrives **then** the received list refreshes within 2 seconds (notification.created with an interest.* type code invalidates interest queries).
-- **Given** staff send an interest for an assisted member **when** the notification is requested **then** ActorUserId is the staff user and the receiver's alert does not name staff.
-
-**Tasks**
-
-- [ ] InterestNotificationSubscriber on the publisher with group keys and deep links
-- [ ] Interests hooks subscribe to notification.created and invalidate interest keys for interest.* types
-- [ ] Unit tests with a fake publisher
-
-**1. UX**
-
-- No new page. /interests refreshes live; a small "New interest" toast (polite live region) when the received tab is not visible. UX-07, UX-10, UX-12.
-
-**2. UI**
-
-- No change.
-
-**3. Frontend**
-
-- Public Portal interests hooks: useRealtimeTopic('notification.created') with typeCode starting interest. -> invalidate the interest inbox and sent query keys; useRealtimeAwareInterval for any existing polling.
-
-**4. Backend**
-
-- InterestNotificationSubscriber rewritten on INotificationRequestPublisher; route table keeps recipients; tests updated.
-
-**5. Database**
-
-- No change.
-
-**6. Docker image**
-
-- No change.
-
-**7. Deployment**
-
-- Needs NTF-01 and NTF-18 deployed. Rollback: redeploy; Interest returns to the direct dispatcher (logs only).
-
-**8. Publish**
-
-- Release note: "Interest alerts in your notification centre, grouped and live." Web and EAS Update.
-
-**9. Traffic controller**
-
-- No change.
-
-**10. Resource controller**
-
-- No change.
-
-**Business rules**
-
-- `interest.notifications_via_brick`: InterestNotificationSubscriber publishes through INotificationRequestPublisher (SourceModule interest, SourceEventId = outbox message id); it no longer calls INotificationDispatcher.
-- `interest.alert_grouping`: interest.received and interest.reminder use group keys (interest.received, interest.reminder); accepted, declined, withdrawn, expired and information alerts are not grouped.
-- `interest.alert_variables`: Variables: interestId only; no names, messages or decline reasons.
-
-**Permissions and scope**
-
-- Unchanged.
-
-**Privacy and safety**
-
-- Decline reasons stay private (INT-40); the declined alert uses the generic kind message.
-
-**Events**
-
-- Interest events unchanged; each routed event produces notification.requested.v1.
-
-**API error codes**
-
-- None new.
-
-**SharedKernel contracts**
-
-- INotificationRequestPublisher (src/BuildingBlocks/Matrimony.SharedKernel/Notifications/INotificationRequestPublisher.cs): implemented by 18 Notification (NTF-01); used by 07 Interest; change: new consumer
-
-**Migrations**
-
-- None.
-
-**Unit tests**
-
-- Each routed event publishes the right type, recipient, deep link and group key; pending check for InterestCreated kept.
-
-**API tests**
-
-- Send an interest; receiver's /api/notifications/mine contains interest.received with deepLink /interests.
-
-**Playwright end-to-end tests**
-
-- A on /interests; B sends an interest; A's received list shows it without reload.
-
-**Design**
-
-- docs/market/gaps.md CY2-7; docs/gaps/notification-brick.md US-18-01
-
-### [ ] NTF-15 Safe notification socket: masked logging and failure classification
-
-**Status:** In Progress | **Priority:** P0 | **Points:** 2 | **Area:** backend | **Cycle:** CY2-9
-
-As the platform owner, I want the notification socket to never write codes or payload values to the log and to say whether a failed send may be retried, so that sign-in codes stay secret and the Notification brick can stop retrying hopeless sends.
-
-**Acceptance criteria**
-
-- **Given** the Log adapter sends an OTP or a reset code **when** the application log is read **then** it contains the template code, the channel and a masked recipient (for example ******3210 or a***@d***.com) and no value from Values.
-- **Given** a channel adapter cannot reach its provider (timeout, 429 or 5xx) **when** it returns a receipt **then** IsAccepted is false and FailureKind is Transient.
-- **Given** a channel adapter is given an invalid recipient or the provider rejects the message **when** it returns a receipt **then** IsAccepted is false and FailureKind is Permanent with a FailureCode such as invalid_recipient.
-- **Given** an existing caller builds NotificationReceipt with three arguments **when** the solution builds **then** it compiles unchanged (the new members have defaults).
-
-**Tasks**
-
-- [ ] RecipientMask helper and masked LoggingNotificationChannel
-- [ ] Failure classification in the logging and payment-free adapters (ProviderFailureClassifier)
-- [ ] Unit tests for masking and classification
-
-**1. UX**
-
-- No change (no screen).
-
-**2. UI**
-
-- No change.
-
-**3. Frontend**
-
-- No change.
-
-**4. Backend**
-
-- Matrimony.Integrations/Notifications: RecipientMask (Helpers), LoggingNotificationChannel logs only safe fields; ProviderFailureClassifier maps exceptions and status codes to NotificationFailureKind.
-- Matrimony.Integrations.Abstractions/Notifications: NotificationFailureKind and the two additive NotificationReceipt members (added in wave 0).
-
-**5. Database**
-
-- No change.
-
-**6. Docker image**
-
-- No change to the API, MCP or portal images; no new environment variable or port.
-
-**7. Deployment**
-
-- No flag, no migration. Rollback: redeploy the previous build (the receipt change is additive).
-
-**8. Publish**
-
-- Release note: "Security: notification codes are no longer written to application logs." Server only; no web or store release.
-
-**9. Traffic controller**
-
-- No change.
-
-**10. Resource controller**
-
-- No change.
-
-**Business rules**
-
-- `integrations.notification_log_masked`: LoggingNotificationChannel logs channel, template code, masked recipient and a value count only; never the Values dictionary (closes NTF-014 and gaps contradiction 1).
-- `integrations.notification_failure_kind`: Every adapter classifies a failed send as Transient (may retry) or Permanent (never retry). Unknown exceptions are Transient; validation and provider rejections are Permanent.
-- `integrations.socket_additive`: Socket changes are additive: NotificationReceipt gains FailureKind (default None) and FailureCode (default null).
-
-**Permissions and scope**
-
-- None (socket layer).
-
-**Privacy and safety**
-
-- Recipient masking keeps the last 4 digits of a phone and the first letter of each email part; user ids are logged as they are (not personal data on their own).
-
-**Events**
-
-- None.
-
-**API error codes**
-
-- None (receipts, not exceptions).
-
-**SharedKernel contracts**
-
-- NotificationFailureKind (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Notifications/NotificationFailureKind.cs): implemented by socket enum: None, Transient, Permanent; used by every INotificationChannel adapter, 18 Notification delivery worker; change: new (wave 0)
-- NotificationReceipt (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Notifications/NotificationReceipt.cs): implemented by socket record; used by 18 Notification; change: add NotificationFailureKind FailureKind = None, string? FailureCode = null (wave 0)
-
-**Migrations**
-
-- None.
-
-**Unit tests**
-
-- RecipientMask masks phones, emails and leaves Guids unchanged.
-- LoggingNotificationChannel never writes a value from Values (captured logger).
-- ProviderFailureClassifier: TimeoutException, HttpRequestException 503 and 429 are Transient; 400 and invalid recipient are Permanent.
-
-**API tests**
-
-- POST /api/identity/otp/request in Development, then search the captured log: no 6-digit code.
-
-**Playwright end-to-end tests**
-
-- None (no screen).
-
-**Design**
-
-- docs/gaps/notification-brick.md, contradiction 1 and P0 row 1; docs/market/gaps.md CY2-9
-
-### [ ] NTF-01 Notification records, event inbox and idempotent intake
-
-**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** backend | **Cycle:** CY2-1
-
-As a member, I want every platform event that concerns me to become exactly one stored notification, so that nothing is lost and nothing arrives twice when a source retries.
-
-**Acceptance criteria**
-
-- **Given** a producer publishes a NotificationRequest for interest.received through INotificationRequestPublisher **when** the event bus delivers it to the Notification brick **then** one UserNotification (NTF- number, Pending) and one NotificationDelivery per resolved channel are stored, and the inbox entry is Processed.
-- **Given** the same request (same SourceModule, SourceEventId, RecipientUserId and TypeCode) arrives again **when** intake runs **then** no second notification is created and the inbox entry records the duplicate (NTF-001, NTF-013).
-- **Given** a request names an unknown type code or a deep link outside the allowlist **when** intake runs **then** the inbox entry is Rejected with notification.unknown_type or notification.invalid_deep_link and nothing is sent.
-- **Given** intake fails for a transient reason (database unavailable) **when** the producer's outbox retries **then** the request is processed once when the database is back (NTF-012).
-- **Given** anyone calls the scaffold routes GET /api/notifications or POST /api/notifications **when** the request is routed **then** the routes no longer exist (404); GET /api/notifications/statistics stays staff-only.
-
-**Tasks**
-
-- [ ] Entities UserNotification, NotificationDelivery, NotificationInboxEntry, NotificationOutboxMessage with configurations and AddNotificationCore
-- [ ] NotificationTypeCatalogue (Domain/Rules) for every non-secret code in NotificationTemplateCodes plus chat.message_received and the photo-request codes
-- [ ] BusNotificationRequestPublisher (INotificationRequestPublisher) and NotificationRequestedHandler (IIntegrationEventHandler) with NotificationIntake helper
-- [ ] Remove the scaffold list/create routes and MCP create tool; keep staff statistics
-- [ ] tests/Matrimony.Notification.Tests project with intake and catalogue tests
-
-**1. UX**
-
-- No change (no screen in this story; NTF-07 shows the records).
-
-**2. UI**
-
-- No change.
-
-**3. Frontend**
-
-- No change.
-
-**4. Backend**
-
-- Domain: UserNotification (named so the entity is not the brick name), NotificationDelivery, NotificationInboxEntry, NotificationOutboxMessage; enums NotificationCategory, NotificationPriority, UserNotificationStatus, NotificationDeliveryStatus, InboxProcessingStatus; rules NotificationTypeCatalogue, NotificationDeepLinkRules, NotificationLifecycle.
-- BusinessLogicServices: NotificationIntake (dedupe, validate, resolve channels, create records), BusNotificationRequestPublisher, NotificationRequestedHandler, NotificationOutboxDispatcher (publishes NotificationCreated to the bus after commit; NTF-07 adds the realtime push).
-- Registration: NotificationBusinessLogicRegistration registers INotificationRequestPublisher and the handler; nothing in the host changes.
-- Controller: NotificationController keeps GET /api/notifications/statistics (Staff); the scaffold list, find and create routes and the notification_create MCP tool are removed.
-
-**5. Database**
-
-- Migration AddNotificationCore (see migrations). PayloadJson capped at 4000 characters; enums as strings; unique index on the inbox identity; filtered index on UserNotifications (RecipientUserId, CreatedOn) where DismissedOn is null.
-- Backfill: none (the placeholder table is empty in every environment; the migration checks and fails if it has rows).
-
-**6. Docker image**
-
-- No change to the images; no new environment variable or port.
-
-**7. Deployment**
-
-- Config: Notification:Channels:Enabled (default [InApp, Email, Sms]); Notification:PayloadMaxLength 4000.
-- Migration order: Notification AddNotificationCore before any producer moves (NTF-17, CHAT-11, INT-44).
-- Rollback: the producers that moved roll back first; the table drop of NotificationMessages is irreversible but the table was empty.
-
-**8. Publish**
-
-- No member-visible change on its own; released together with NTF-07. Server only.
-
-**9. Traffic controller**
-
-- No new public route; two scaffold routes removed.
-
-**10. Resource controller**
-
-- Intake runs inside the producer's outbox job (in-process bus); one insert batch per request. No new CronJob; NotificationOutboxDispatcher is an IBackgroundJobScheduler job (enqueued on commit, 1-minute sweep).
-
-**Business rules**
-
-- `notification.inbox_unique`: NotificationInboxEntry is unique on (SourceModule, SourceEventId, RecipientUserId, TypeCode); a duplicate is acknowledged, never processed again.
-- `notification.type_catalogue`: NotificationTypeCatalogue (Domain/Rules) is the only place that maps a type code to category (Transactional, Security, Service, Marketing), priority, default channels, allowed variables, allowed deep-link pattern and group policy. Producers never choose channels or category.
-- `notification.no_secrets`: The brick never stores or queues one-time secrets. Types carrying a code or token (identity.otp, identity.contact_verification, identity.password_reset, tenant.invitation) are not in the catalogue and stay on the direct secret-delivery path (IOtpDelivery / INotificationDispatcher).
-- `notification.minimal_payload`: A request carries ids, codes and short display values allowed by the type; the stored PayloadJson is limited to 4 KB and never holds private notes, sensitive profile fields, documents or payment data.
-- `notification.deep_link_allowlist`: DeepLink must match the type's route pattern (for example /interests, /chat/{id}, /photo-requests, /search, /shortlists/{id}, /profile); the target screen re-authorizes through its own API (NTF-017).
-- `notification.status_flow`: UserNotification: Pending -> Processing -> Sent | PartiallySent | Failed | Suppressed | Cancelled; NotificationDelivery: Queued -> Submitted -> Delivered | Failed | Suppressed. In-app deliveries are Delivered when stored.
-- `notification.persist_before_send`: Notification, deliveries, inbox entry and outbox message are written in one save; channels are called only by the delivery worker after commit.
-
-**Permissions and scope**
-
-- No HTTP route in this story; intake runs as a bus handler under SystemUserContext.
-- GET /api/notifications/statistics: AuthorizationPolicies.Staff (unchanged).
-
-**Privacy and safety**
-
-- Notifications are platform-scoped records keyed by RecipientUserId; TenantId is copied from the request for staff reporting only.
-- MemberDeletionRequested (Member event) is not consumed this cycle; recorded as a later gap.
-
-**Events**
-
-- Consumes integration event notification.requested.v1 (bus).
-- Publishes through NotificationOutboxMessages: NotificationCreated (notification id, recipient id, type code, category).
-
-**API error codes**
-
-- Inbox outcomes (not HTTP): notification.unknown_type, notification.invalid_deep_link, notification.payload_too_large, notification.duplicate.
-
-**SharedKernel contracts**
-
-- NotificationRequest (src/BuildingBlocks/Matrimony.SharedKernel/Notifications/NotificationRequest.cs): implemented by SharedKernel record: string SourceModule, Guid SourceEventId, Guid RecipientUserId, string TypeCode, IReadOnlyDictionary<string, string> Variables, string? DeepLink, string? GroupKey, Guid? TenantId, Guid? ActorUserId, DateTimeOffset OccurredOn; used by every producer, 18 Notification; change: new (wave 0)
-- INotificationRequestPublisher (src/BuildingBlocks/Matrimony.SharedKernel/Notifications/INotificationRequestPublisher.cs): implemented by 18 Notification (BusNotificationRequestPublisher: serializes to IntegrationEvent notification.requested.v1 and calls IEventBus.PublishAsync); used by 01 Identity, 02 Member, 03 Profile, 05 Search, 07 Interest, 08 Shortlist, 09 Chat, System 01 Onboarding; change: new (wave 0): Task PublishAsync(NotificationRequest request, CancellationToken cancellationToken)
-- IEventBus, IIntegrationEventHandler, IntegrationEvent (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Messaging/): implemented by Matrimony.Integrations InProcessEventBus (BL-20-05); used by 18 Notification (publisher and NotificationRequestedHandler); change: new (wave 0)
-
-**Migrations**
-
-- Notification AddNotificationCore: drop the empty placeholder notification.NotificationMessages; create UserNotifications (Id, NotificationNumber unique, RecipientUserId, TenantId, TypeCode, Category, Priority, SourceModule, SourceEventId, TemplateCode, TemplateVersion, PayloadJson nvarchar(4000), DeepLink, Status, ScheduledOn, CompletedOn, ReadOn, DismissedOn, audit), NotificationDeliveries (NotificationId FK, Channel, Provider, ProviderMessageReference, Status, AttemptCount, LastAttemptOn, DeliveredOn, FailureCode), NotificationInboxEntries (unique SourceModule+SourceEventId+RecipientUserId+TypeCode, ProcessingStatus, Outcome, ReceivedOn), NotificationOutboxMessages; sequence notification.NotificationNumbers; index (RecipientUserId, ReadOn, CreatedOn desc).
-
-**Unit tests**
-
-- NotificationIntake creates one notification and one delivery per default channel.
-- Duplicate identity is acknowledged without a second notification.
-- Unknown type, bad deep link and oversized payload are rejected with their codes.
-- NotificationTypeCatalogue has no secret-bearing code and every code has a category and a pattern.
-
-**API tests**
-
-- Send an interest twice through the outbox retry path (force a subscriber failure), then GET /api/notifications/mine as the receiver: one item.
-- GET /api/notifications as a member: 404.
-
-**Playwright end-to-end tests**
-
-- Covered by NTF-07 (the bell shows exactly one new interest).
-
-**Design**
-
-- docs/specs/18-notification.md 18.2 and 18.3 steps 1-8; docs/gaps/notification-brick.md P0 rows 2-4; docs/market/gaps.md CY2-1
-
-### [ ] NTF-02 Minimal published templates with allowlisted variables and safe rendering
-
-**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY2-10
-
-As a member, I want every notification to read as a clear sentence in plain English, and as the platform owner I want only approved, versioned wording with known variables, so that no event can inject content or leak data.
-
-**Acceptance criteria**
-
-- **Given** a published template exists for interest.received, InApp, en-IN **when** intake renders it **then** the notification stores the rendered title and body, TemplateCode and TemplateVersion.
-- **Given** only a Draft template exists for a type and channel **when** intake runs **then** the delivery is Failed with notification.template_not_published and the in-app item uses the catalogue fallback text (NTF-002).
-- **Given** a request carries a variable the template schema does not allow **when** rendering runs **then** rendering is refused with notification.unknown_variable and the inbox entry is Rejected (NTF-003).
-- **Given** a variable value contains <script> or HTML **when** an Email template renders it **then** the value is HTML-encoded and the body passes the sanitizer (NTF-004).
-- **Given** a published template is changed **when** an edit is attempted **then** it is refused; a new version must be created (published versions are immutable).
-
-**Tasks**
-
-- [ ] NotificationTemplate entity, lifecycle rule and AddNotificationTemplates with seed
-- [ ] TemplateRenderer (Domain/Rules) with placeholder parser, allowlist check and channel encoders
-- [ ] Intake uses the renderer; fallback text from the catalogue for in-app
-
-**1. UX**
-
-- Copy (UX-12): titles of at most 6 words, bodies of at most 2 short sentences, one action word in the deep-link label ("View", "Reply", "Open chat").
-- Privacy (UX-11): no names or details on Push and Sms (lock screen).
-
-**2. UI**
-
-- No change (rendered text is shown by NTF-07 components).
-
-**3. Frontend**
-
-- No change.
-
-**4. Backend**
-
-- Domain: NotificationTemplate, NotificationTemplateStatus, rules TemplateLifecycle and TemplateRenderer (Helpers: PlaceholderParser, ChannelEncoder, HtmlBodySanitizer).
-- Repositories: INotificationTemplateRepository.FindPublishedAsync(code, channel, locale).
-
-**5. Database**
-
-- Migration AddNotificationTemplates with seeded rows (see migrations).
-
-**6. Docker image**
-
-- No change.
-
-**7. Deployment**
-
-- Config: Notification:DefaultLocale en-IN. Seeded wording can be replaced later through new versions without a deploy (admin API later).
-
-**8. Publish**
-
-- Release note together with NTF-07: "Notifications now read as clear sentences."
-
-**9. Traffic controller**
-
-- No change.
-
-**10. Resource controller**
-
-- Templates are cached per process for 5 minutes (ICacheStore); negligible load.
-
-**Business rules**
-
-- `notification.template_published_only`: Only the Published version of (TemplateCode, Channel, Locale) is used; one Published version at a time; Retired and Draft are never used.
-- `notification.template_immutable`: A Published template never changes; changes create a new Draft version.
-- `notification.variables_allowlisted`: AllowedVariables lists every {{name}} a template may use; the renderer accepts only {{name}} placeholders (no expressions, loops or code) and refuses unknown variables in the request or the template.
-- `notification.safe_render`: Values are encoded for the channel: HTML-encoded for Email, plain text for InApp, Push and Sms; Sms and Push bodies are cut at 160 and 120 characters.
-- `notification.locale_fallback`: Locale falls back from the recipient locale to en-IN; only en-IN templates are seeded this cycle.
-- `notification.lock_screen_safe`: Push and Sms templates never contain names, message text or profile details; they say what happened in general terms ("You have a new interest").
-
-**Permissions and scope**
-
-- No HTTP route this cycle (admin template API and Metadata Portal editor are later, NTF-11/NTF-12).
-
-**Privacy and safety**
-
-- Templates may use first names on InApp only, and only when the type allows the variable displayName.
-
-**Events**
-
-- None.
-
-**API error codes**
-
-- Internal outcomes: notification.template_not_published, notification.unknown_variable.
-
-**Migrations**
-
-- Notification AddNotificationTemplates: NotificationTemplates (TemplateCode, Channel, Locale, Version, Status, SubjectTemplate, BodyTemplate, AllowedVariablesJson, EffectiveFrom, TenantId null); unique (TemplateCode, Channel, Locale, Version); filtered unique (TemplateCode, Channel, Locale) where Status = Published; seed en-IN InApp, Email, Sms and Push templates for every catalogue type (wording per owner request R-44).
-
-**Unit tests**
-
-- Renderer fills known variables and refuses unknown ones in request or template.
-- Renderer HTML-encodes values for Email and truncates Sms and Push.
-- Only the Published version is selected; Draft and Retired are ignored.
-- Seed: every catalogue type has an en-IN InApp template and Push/Sms templates contain no {{displayName}}.
-
-**API tests**
-
-- Trigger profile.published for a member, then GET /api/notifications/mine: title "Your profile is live" with TemplateVersion 1.
-
-**Playwright end-to-end tests**
-
-- Covered by NTF-07.
-
-**Design**
-
-- docs/specs/18-notification.md 18.4; docs/gaps/notification-brick.md P1 templates; docs/market/gaps.md CY2-10 (minimal)
-
-### [ ] NTF-08 Delivery worker with bounded retry, backoff and jitter
-
-**Status:** In Progress | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY2-9
-
-As a member, I want an alert that failed because a provider was briefly down to arrive a little later, and as the platform owner I want hopeless sends to stop at once, so that alerts are reliable without hammering providers.
-
-**Acceptance criteria**
-
-- **Given** a Queued delivery is due **when** the worker runs **then** it leases the delivery, calls the channel through INotificationDispatcher and marks it Submitted when the receipt is accepted.
-- **Given** the receipt is Transient on attempt 2 **when** the worker records it **then** NextAttemptOn = now + random(0, min(30 s x 2^attempt, 1 h)) and the delivery stays Queued (NTF-009).
-- **Given** the receipt is Permanent **when** the worker records it **then** the delivery is Failed with the FailureCode and is never retried (NTF-008).
-- **Given** a delivery reaches 6 attempts without success **when** the worker records the last failure **then** the delivery is Failed (dead-letter) and NotificationDeliveryFailed is written to the outbox (NTF-020).
-- **Given** two API pods run the worker at the same time **when** both pick due deliveries **then** each delivery is attempted once per lease (row version and LeaseExpiresOn).
-- **Given** a notification is older than the retention period (90 days) **when** the daily clean-up runs **then** it and its deliveries are deleted.
-
-**Tasks**
-
-- [ ] RetrySchedule rule (Domain/Rules) with injectable random source
-- [ ] NotificationDeliveryWorker job (enqueued after intake, 1-minute recurring sweep) and lease claim in the repository
-- [ ] NotificationRetentionJob (daily 03:00 UTC)
-
-**1. UX**
-
-- No change (no screen; members see items in NTF-07 regardless of external channel failures).
-
-**2. UI**
-
-- No change.
-
-**3. Frontend**
-
-- No change.
-
-**4. Backend**
-
-- BusinessLogicServices: NotificationDeliveryWorker, DeliveryAttemptRecorder (Helpers), NotificationRetentionJob, NotificationSchedule (IHostedService registering the jobs on IBackgroundJobScheduler).
-- Domain: RetrySchedule, NotificationDelivery.RecordAttempt(receipt, now, schedule).
-
-**5. Database**
-
-- Migration AddNotificationDeliveryRetry (see migrations).
-
-**6. Docker image**
-
-- No change.
-
-**7. Deployment**
-
-- Config: Notification:Retry:BaseDelaySeconds 30, MaxDelaySeconds 3600, MaxAttempts 6; Notification:Retention:Days 90.
-- Rollback: redeploy; queued deliveries are kept and resumed.
-
-**8. Publish**
-
-- Server only. Release note: "Alerts are retried automatically when a provider is briefly unavailable."
-
-**9. Traffic controller**
-
-- No change. Outbound provider traffic is bounded by the backoff.
-
-**10. Resource controller**
-
-- Two recurring jobs on IBackgroundJobScheduler (sweep every minute, retention daily); idempotent and lease-protected, so no Kubernetes CronJob and safe on 2-6 API pods. When jobs move to Hangfire workers (BL-20-02), give that deployment its own requests and limits.
-
-**Business rules**
-
-- `notification.retry_backoff`: Delay = random(0, min(BaseDelay x 2^(attempt-1), MaxDelay)) (full jitter); defaults BaseDelay 30 s, MaxDelay 1 h, MaxAttempts 6.
-- `notification.permanent_stops`: A Permanent failure ends the delivery immediately; only Transient failures are retried.
-- `notification.delivery_lease`: The worker claims a batch with LeaseExpiresOn = now + 2 min under optimistic concurrency; an expired lease may be claimed again (at-least-once).
-- `notification.aggregate_status`: The notification becomes Sent when every non-suppressed delivery is Submitted or Delivered, PartiallySent when some failed, Failed when all failed.
-- `notification.retention`: Notifications and deliveries are deleted 90 days after creation (owner request R-45); inbox entries are kept 30 days for de-duplication.
-- `notification.accepted_is_not_read`: Submitted means the provider accepted; Delivered is set only for InApp (stored) until provider receipts arrive (later).
-
-**Permissions and scope**
-
-- No HTTP route (the failed queue and retry admin API are later, NTF-12/NTF-13).
-
-**Privacy and safety**
-
-- The worker logs notification number, channel, attempt and failure code only.
-
-**Events**
-
-- NotificationDeliveryFailed (notification id, channel, failure code) to the outbox.
-
-**API error codes**
-
-- Delivery failure codes stored on the record: provider_unavailable, rate_limited, invalid_recipient, rejected, max_attempts.
-
-**SharedKernel contracts**
-
-- NotificationReceipt / NotificationFailureKind (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Notifications/): implemented by NTF-15; used by NotificationDeliveryWorker; change: reads FailureKind and FailureCode
-
-**Migrations**
-
-- Notification AddNotificationDeliveryRetry: NotificationDeliveries gains NextAttemptOn, LeaseExpiresOn, FailureKind, RowVersion; index (Status, NextAttemptOn).
-
-**Unit tests**
-
-- RetrySchedule stays within bounds for attempts 1-6 and stops at MaxAttempts.
-- Permanent receipt fails the delivery at once; Transient re-queues it.
-- Aggregate status: Sent, PartiallySent and Failed combinations.
-- Lease: a leased delivery is not claimed again before expiry.
-
-**API tests**
-
-- With a test channel that fails twice transiently, the delivery ends Submitted after 3 attempts (fake time).
-
-**Playwright end-to-end tests**
-
-- None (no screen).
-
-**Design**
-
-- docs/specs/18-notification.md 18.3 steps 9-14; docs/gaps/notification-brick.md P0 delivery worker; docs/market/gaps.md CY2-9
-
-### [ ] NTF-03 Member notification preferences per category and channel, with consent
-
-**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** fullstack | **Cycle:** CY2-4, CY2-8
-
-As a member, I want to choose which kinds of alerts reach me on which channel, while security alerts always reach me and marketing never does without my consent, so that I'm informed without being pestered.
-
-**Acceptance criteria**
-
-- **Given** a member with no saved preferences **when** GET /api/notifications/preferences **then** the defaults are returned: Security on for InApp and Email or Sms (locked), Transactional InApp on (locked), Service InApp and Push on, Marketing off everywhere.
-- **Given** the member turns Email off for Service **when** a profile.published notification is created **then** no Email delivery is created and the in-app item still appears (NTF-005).
-- **Given** the member tries to turn off Security on Email **when** PUT /api/notifications/preferences **then** 400 notification.preference_locked is returned and nothing changes.
-- **Given** Marketing Email is on in preferences but MARKETING_EMAIL consent is not active **when** a marketing notification is about to be sent **then** the Email delivery is Suppressed with consent_missing, checked right before send (NTF-006, NTF-018).
-- **Given** two tabs save preferences with the same expectedVersion **when** the second save arrives **then** 409 notification.concurrent_change is returned.
-
-**Tasks**
-
-- [ ] NotificationPreference and NotificationRecipientSetting entities, PreferenceRules (defaults and locks), migration
-- [ ] PreferenceResolver used by intake and ConsentGate used right before send
-- [ ] NotificationPreferencesController GET/PUT
-- [ ] api-client notificationsApi.readPreferences/updatePreferences; Public Portal /notifications/preferences with NotificationPreferencesPanel
-
-**1. UX**
-
-- Page /notifications/preferences (design/ux/uxStandards.json): must show categories with one switch per enabled channel, Security shown as always on (switch disabled with "Always on for your safety"), quiet hours and time zone (NTF-10), and a line under Marketing: "Also needs your consent in Privacy" with a link. Primary action Save settings; overflow Reset to defaults, Manage consents. Rules UX-01, UX-02, UX-05, UX-07, UX-10, UX-11, UX-12.
-- Flow: open from the bell menu or Account; change switches; Save; toast "Notification settings saved". Unsaved changes prompt before leaving.
-- States: loading skeleton of the grid; error "Couldn't load your settings. Try again."; conflict "These settings changed in another window. Reload to see them."
-- Accessibility: each switch is labelled "<Category> on <Channel>"; disabled switches announce why; grid becomes a list per category on mobile.
-- Lean (sidebar): grid of categories x channels inside a FormCard on laptop; Premium (top bar): same card full width; Classic (editorial): one section per category with switches in a row. Mobile: one card per category with stacked switches; tablet: two columns.
-
-**2. UI**
-
-- NotificationPreferencesPanel in @matrimony/ui account category (uses FormCard, SelectField, Notice, PremiumButton and the existing switch input); props type in types/NotificationPreferencesPanelProps.ts. Tokens only.
-- Figma: add "Notification settings" to the Public Portal section of design/tokens/screens.json after merge (main session), then npm run design:build.
-
-**3. Frontend**
-
-- api-client: notificationsApi.readPreferences(), updatePreferences({ expectedVersion, preferences, quietHours }) ; notificationKeys.preferences(); types NotificationPreferences, NotificationCategory, NotificationChannel.
-- Public Portal: app/notifications/preferences.tsx inside RequireSession; hooks useNotificationPreferences (query + mutation); mapper notificationPreferencesMapper (mapPreferencesForm, mapPreferencesRequest); form type types/forms/NotificationPreferencesForm.ts.
-
-**4. Backend**
-
-- Domain: NotificationPreference, NotificationRecipientSetting, PreferenceRules, ConsentRequirement.
-- BusinessLogicServices: INotificationPreferenceService (ReadMineAsync, UpdateMineAsync), PreferenceResolver (intake), ConsentGate (worker, right before send).
-- Api: NotificationPreferencesController [Route("api/notifications/preferences")], SignedIn, actions return NotificationPreferencesResponse.
-- Errors: notification.preference_locked 400, notification.invalid_channel 400, notification.concurrent_change 409 (BusinessRuleStatusCodes, wave 0).
-
-**5. Database**
-
-- Migration AddNotificationPreferences (see migrations). No backfill: missing rows mean defaults.
-
-**6. Docker image**
-
-- No change.
-
-**7. Deployment**
-
-- Config: Notification:Channels:Enabled per environment (dev [InApp, Email, Sms]). Hide the screen with the portal-ui tab setting if needed.
-- Migration order: after AddNotificationDeliveryRetry.
-
-**8. Publish**
-
-- Release note: "Choose which alerts reach you and where. Security alerts are always on." Web: next Public Portal deploy. Android/iOS: EAS Update (JS only).
-
-**9. Traffic controller**
-
-- New routes under /api/notifications (existing prefix, no gateway change). Authenticated responses stay Cache-Control: no-store.
-
-**10. Resource controller**
-
-- One preferences read per intake (cached 5 minutes per user through ICacheStore, invalidated on save); one consent read per marketing send. No new job.
-
-**Business rules**
-
-- `notification.security_always_on`: Security is always on for InApp and for the external channel the type names; Transactional is always on for InApp. Members cannot turn these off (BR-18-02).
-- `notification.preference_defaults`: Defaults: Service InApp and Push on, Email off, Sms off; Marketing off on every channel; WhatsApp off for every category until owner request R-42 decides.
-- `notification.enabled_channels_only`: Only channels in Notification:Channels:Enabled are offered and resolved; Push is offered only when the platform enables it (no device registration this cycle).
-- `notification.marketing_consent`: Marketing on Email, Sms or WhatsApp needs the preference and an active consent (MARKETING_EMAIL, MARKETING_SMS, MARKETING_WHATSAPP through IConsentReader), checked immediately before send; a failed consent read suppresses (fail closed).
-- `notification.preference_version`: Preferences carry a Version; PUT needs expectedVersion; a stale version returns 409 notification.concurrent_change.
-
-**Permissions and scope**
-
-- GET/PUT /api/notifications/preferences: AuthorizationPolicies.SignedIn; the caller edits only their own preferences (no member or staff mount this cycle).
-
-**Privacy and safety**
-
-- Preferences are visible only to the member; staff tools are later.
-
-**Events**
-
-- NotificationPreferencesChanged (user id, version) to the outbox; no consumer yet.
-
-**API error codes**
-
-- notification.preference_locked (400), notification.invalid_channel (400), notification.concurrent_change (409).
-
-**SharedKernel contracts**
-
-- IConsentReader (src/BuildingBlocks/Matrimony.SharedKernel/Safety/IConsentReader.cs): implemented by 17 PrivacySafety (existing); used by 18 Notification (new consumer); change: none
-- MarketingConsentPurposes (src/BuildingBlocks/Matrimony.SharedKernel/Safety/MarketingConsentPurposes.cs): implemented by SharedKernel constants MARKETING_EMAIL, MARKETING_SMS, MARKETING_WHATSAPP (same values as the PrivacySafety seed); used by 18 Notification; change: new (wave 0)
-
-**Migrations**
-
-- Notification AddNotificationPreferences: NotificationPreferences (UserId, Category, Channel, IsEnabled; unique UserId+Category+Channel) and NotificationRecipientSettings (UserId unique, Version, QuietHoursEnabled, QuietHoursStart, QuietHoursEnd, TimeZoneId) shared with NTF-10.
-
-**Unit tests**
-
-- PreferenceRules defaults and locks for every category and channel.
-- PreferenceResolver drops disabled channels and keeps locked ones.
-- ConsentGate suppresses marketing without consent and when the reader throws.
-
-**API tests**
-
-- GET defaults; PUT Service Email off; PUT Security off -> 400 notification.preference_locked; stale expectedVersion -> 409.
-
-**Playwright end-to-end tests**
-
-- Member opens Notification settings, turns off Email for updates, saves, reloads: the switch stays off and Security shows Always on.
-
-**Design**
-
-- docs/specs/18-notification.md 18.2 NotificationPreference, 18.4; docs/gaps/notification-brick.md P1 preferences and consent; docs/market/gaps.md CY2-4, CY2-8 (without suppression lists)
-
-### [ ] NTF-10 Quiet hours in the member's time zone
-
-**Status:** In Progress | **Priority:** P1 | **Points:** 2 | **Area:** fullstack | **Cycle:** CY2-5
-
-As a member, I want push and text alerts held during my quiet hours and sent when they end, in my own time zone, so that the app never wakes me at night.
-
-**Acceptance criteria**
-
-- **Given** quiet hours are 22:00-07:00 in Asia/Kolkata and a Service Push delivery is created at 23:30 IST **when** intake schedules it **then** NextAttemptOn is 07:00 IST the next morning and the in-app item appears at once (NTF-007).
-- **Given** a Security or Urgent notification is created during quiet hours **when** intake schedules it **then** it is sent at once.
-- **Given** a member saves an unknown time zone id **when** PUT /api/notifications/preferences **then** 400 notification.invalid_time_zone is returned.
-- **Given** quiet hours start and end at the same time **when** the member saves **then** 400 notification.invalid_quiet_hours is returned.
-
-**Tasks**
-
-- [ ] QuietHoursWindow rule (Domain/Rules) with TimeProvider
-- [ ] Intake sets NextAttemptOn for deferred deliveries
-- [ ] Quiet hours and time zone fields on the preferences screen; device time zone suggested on first open
-
-**1. UX**
-
-- On /notifications/preferences: a Quiet hours switch, From and To dropdowns in 30-minute steps (UX-05) and a Time zone dropdown with the device zone suggested ("Use my device time zone: Asia/Kolkata").
-- Copy: "We hold push and text alerts during these hours and send them when they end. Security alerts always come through."
-- States and accessibility as NTF-03; dropdowns labelled "Quiet hours start", "Quiet hours end", "Time zone". Mobile: the three fields stack; tablet and laptop: one row.
-
-**2. UI**
-
-- Part of NotificationPreferencesPanel (SelectField x3, switch). No new component.
-
-**3. Frontend**
-
-- helpers/listHalfHourTimes.ts and helpers/readDeviceTimeZone.ts (Intl.DateTimeFormat().resolvedOptions().timeZone) in the Public Portal; same request as NTF-03.
-
-**4. Backend**
-
-- Domain: QuietHoursWindow.NextAllowedOn(now, settings), validated in NotificationRecipientSetting.Update.
-- Intake applies it per delivery by channel and category.
-
-**5. Database**
-
-- No extra change (columns in AddNotificationPreferences).
-
-**6. Docker image**
-
-- Base images must include ICU time zone data (the .NET runtime images do; the chiseled images need the -extra variant or InvariantGlobalization off). Check the API image in BL-23-06.
-
-**7. Deployment**
-
-- Config: Notification:DefaultTimeZone Asia/Kolkata; Notification:QuietHours:DefaultStart 22:00, DefaultEnd 07:00.
-
-**8. Publish**
-
-- Release note: "Quiet hours: no push or text alerts at night." Web and EAS Update.
-
-**9. Traffic controller**
-
-- No change.
-
-**10. Resource controller**
-
-- Deferred deliveries wait in the table; the 07:00 burst is spread by the worker batch size (200 per run) and jitter.
-
-**Business rules**
-
-- `notification.quiet_hours_defer`: During quiet hours, Push, Sms and WhatsApp deliveries of Service and Marketing are deferred to the end of the window (defer, never drop); Email and InApp are not deferred.
-- `notification.quiet_hours_exempt`: Security and Transactional categories and Urgent priority ignore quiet hours.
-- `notification.time_zone_iana`: TimeZoneId is an IANA id resolved with TimeZoneInfo; default Notification:DefaultTimeZone (Asia/Kolkata); windows may cross midnight; daylight-saving gaps move the send to the first valid minute.
-- `notification.quiet_hours_default`: Quiet hours are on by default from 22:00 to 07:00 (owner request R-41).
-
-**Permissions and scope**
-
-- Same as NTF-03 (SignedIn, own settings only).
-
-**Privacy and safety**
-
-- The time zone is stored only for delivery timing and never shown to other members.
-
-**Events**
-
-- NotificationPreferencesChanged (from NTF-03) covers quiet-hours changes.
-
-**API error codes**
-
-- notification.invalid_time_zone (400), notification.invalid_quiet_hours (400).
-
-**Migrations**
-
-- Covered by AddNotificationPreferences (NTF-03).
-
-**Unit tests**
-
-- QuietHoursWindow: inside, outside, crossing midnight, equal bounds refused, unknown zone refused, DST gap in a DST zone.
-- Security and Urgent bypass; Email and InApp never deferred.
-
-**API tests**
-
-- PUT quiet hours with timeZoneId "Mars/Base" -> 400 notification.invalid_time_zone.
-
-**Playwright end-to-end tests**
-
-- Member sets quiet hours 21:00-06:00 and the device zone; after reload the values persist.
-
-**Design**
-
-- docs/specs/18-notification.md 18.4 "Quiet hours timezone-aware"; docs/market/gaps.md CY2-5
-
-### [ ] NTF-07 In-app notification centre and bell with live unread count
-
-**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY2-2, CY2-3
-
-As a member, I want a bell with my unread count that updates instantly and a notification centre where I can open, mark read and dismiss alerts, so that I never miss an interest, message or update.
-
-**Acceptance criteria**
-
-- **Given** a member has 3 unread notifications **when** they open the Public Portal **then** the bell shows 3 and /notifications lists them newest first with time, unread marker and a View action.
-- **Given** the member is on any page with a live connection **when** a new interest arrives **then** the bell count rises within 2 seconds without a reload (realtime topic notification.created).
-- **Given** the live connection is unavailable **when** a new notification arrives **then** the count updates within 60 seconds through polling fallback.
-- **Given** the member opens a notification **when** it is marked read and the deep link opens **then** the target screen loads through its own authorized API; if access is gone it shows the neutral not-found state (NTF-017).
-- **Given** member B asks for member A's notification id **when** GET /api/notifications/{id} or POST /{id}/read **then** 404 notification.not_found is returned (NTF-016).
-- **Given** the member presses Mark all read while a new notification arrives **when** POST /api/notifications/read-all with upTo **then** only notifications created up to that time are marked read.
-
-**Tasks**
-
-- [ ] NotificationCentreController (mine, unread-count, find, read, read-all, dismiss) and INotificationCentreService
-- [ ] NotificationRealtimeRelay in the outbox dispatcher (IRealtimePublisher)
-- [ ] api-client notificationsApi, notificationKeys, types; useRealtimeTopic invalidation of notificationKeys
-- [ ] NotificationBell (navigation) in NavigationShell header for signed-in members; NotificationItemCard (engagement)
-- [ ] Public Portal /notifications screen, hooks and navigation item
-
-**1. UX**
-
-- Page /notifications (design/ux/uxStandards.json): must show notifications newest first with time and unread marker, the unread count, and grouped items with their count (NTF-18). Primary action Open notification. Visible: notification row (pattern), Category filter (dropdown), Mark all read, Settings. Overflow per row: Mark read, Dismiss. Rules UX-01, UX-02, UX-03, UX-04, UX-05, UX-06, UX-07, UX-08, UX-10, UX-11, UX-12.
-- Bell: in the header of every signed-in page; badge shows 1-99 then "99+"; pressing opens /notifications (all devices; no dropdown preview this cycle). Hidden for guests (UX-08).
-- States: empty "You're all caught up. New interests, messages and updates appear here."; loading skeleton of 5 rows; error "Couldn't load notifications. Try again."; success toast "All marked as read". A small "Live updates paused, refreshing every minute" note when realtime is offline.
-- Accessibility: bell label "Notifications, 3 unread"; count changes announced politely (aria-live polite) at most once per 10 s; rows are buttons named by their title; unread marked by text "Unread" as well as colour.
-- Lean: bell in the top-right of the content header beside the account menu; sidebar shows a Notifications item with the count. Premium: bell in the glass top bar right side. Classic: bell beside the masthead links. Mobile: bell in the CompactHeader; list full-width with OverflowMenu as a bottom sheet. Tablet: drawer header. Laptop: list in a centred column (max width from layout tokens).
-
-**2. UI**
-
-- NotificationBell (navigation) and NotificationItemCard (engagement) in @matrimony/ui with props types in types/; NavigationShell gains an optional headerAccessory slot used by the Public Portal layout. Uses OverflowMenu, StatusBadge, ScreenContainer, Notice; tokens only; SkinTransition for list updates.
-- Figma: add "Notifications" to the Public Portal section of design/tokens/screens.json after merge (main session).
-
-**3. Frontend**
-
-- api-client: notificationsApi.listMine({ category, before, limit }), countUnread(), find(id), markRead(id), markAllRead({ upTo, category }), dismiss(id); notificationKeys.all/mine(filter)/unreadCount()/item(id); types NotificationItem, NotificationPage.
-- Public Portal: app/notifications/index.tsx (RequireSession), components/notifications/*, hooks useNotificationCentre and useUnreadCount (useRealtimeTopic('notification.created' | 'notification.unread_changed') invalidates notificationKeys; refetchInterval from useRealtimeAwareInterval(60_000)); mapper notificationItemMapper (deep link -> router path); navigationItems adds Notifications (audience signedIn, group Account).
-
-**4. Backend**
-
-- Api: NotificationCentreController [Route("api/notifications")] with SignedIn actions; each action one expression (User.ReadUserId()).
-- BusinessLogicServices: INotificationCentreService, NotificationItemMapper, NotificationRealtimeRelay (publishes after commit from NotificationOutboxDispatcher).
-- MCP: notification_list_mine (ReadOnly) for a given user id replaces the removed scaffold list tool.
-
-**5. Database**
-
-- No change. Queries use the recipient index; unread count is a COUNT over (RecipientUserId, ReadOn null, DismissedOn null).
-
-**6. Docker image**
-
-- No change to the images.
-
-**7. Deployment**
-
-- Feature switch: the portal-ui setting can hide the Notifications tab and bell (hideTabs: notifications). Realtime off (Integrations:Realtime None) leaves polling.
-
-**8. Publish**
-
-- Release note: "New: a notification centre with a live bell." Web: next Public Portal deploy. Android/iOS: EAS Update (JS only).
-
-**9. Traffic controller**
-
-- Routes under /api/notifications (existing prefix). Unread-count polling at most 1 request per minute per offline client. Per-user limit 120 requests/minute on /api/notifications/* fits the existing API limit (600/min/IP).
-- Responses Cache-Control: no-store (gateway default).
-
-**10. Resource controller**
-
-- Realtime push replaces most polling; expected load one indexed COUNT per new notification per recipient. No new job.
-
-**Business rules**
-
-- `notification.recipient_only`: Every member route filters by the caller's user id; another member's id returns 404 notification.not_found (existence not leaked).
-- `notification.read_idempotent`: Read and dismiss are idempotent; dismissed items leave the list but count as read.
-- `notification.read_all_bounded`: read-all marks only items created at or before upTo (default now) and optionally one category.
-- `notification.list_paged`: GET /mine is cursor-paged (before = CreatedOn,Id), limit 1-50 (default 20), newest first; category filter optional; response includes unreadCount.
-- `notification.realtime_hint`: After commit, the outbox dispatcher publishes notification.created {notificationId, typeCode, category, unreadCount} and notification.unread_changed {unreadCount} to the recipient's user group through IRealtimePublisher; payloads never contain rendered text.
-- `notification.polling_fallback`: Clients poll GET /mine/unread-count every 60 s only while the realtime connection is not connected.
-
-**Permissions and scope**
-
-- GET /api/notifications/mine, GET /mine/unread-count, GET /{id}, POST /{id}/read, POST /read-all, POST /{id}/dismiss: AuthorizationPolicies.SignedIn, recipient only. Staff and delegates see their own notifications only this cycle (family copy is later).
-
-**Privacy and safety**
-
-- Bell count and list are never cached by shared proxies (no-store).
-- Realtime hints carry ids and counts only; text is fetched through the API.
-
-**Events**
-
-- NotificationsRead (user id, count) to the outbox for the unread_changed push.
-- Realtime topics notification.created and notification.unread_changed.
-
-**API error codes**
-
-- notification.not_found (404), notification.invalid_cursor (400).
-
-**SharedKernel contracts**
-
-- IRealtimePublisher, RealtimeMessage, RealtimeTopics (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Realtime/): implemented by Matrimony.Integrations.SignalR (BL-20-08); used by 18 Notification, 09 Chat; change: new (wave 0)
-
-**Migrations**
-
-- None beyond AddNotificationCore (ReadOn, DismissedOn and the recipient index exist).
-
-**Unit tests**
-
-- Centre service filters by recipient; foreign id -> notification.not_found.
-- read-all honours upTo and category.
-- Realtime relay publishes ids and counts only.
-- notificationItemMapper maps every catalogue deep link to a portal route.
-
-**API tests**
-
-- Member A cannot read or mark member B's notification (404).
-- GET /mine?limit=2 twice with the cursor returns 4 distinct items in order.
-- unread-count drops after read-all.
-
-**Playwright end-to-end tests**
-
-- Member B sends an interest to member A; A's bell shows 1 within 2 s without reload; A opens it and lands on Interests; the bell clears.
-- With the hub blocked, the bell updates within 60 s.
-- Empty state for a new member.
-
-**Design**
-
-- docs/specs/18-notification.md 18.5, 18.6; docs/gaps/notification-brick.md P0 member endpoints and centre; BL-15-08; JP7-04; docs/market/gaps.md CY2-2, CY2-3
-
-### [ ] NTF-18 Group repeated alerts and cap external sends per hour
-
-**Status:** In Progress | **Priority:** P1 | **Points:** 2 | **Area:** backend | **Cycle:** CY2-7
-
-As a member receiving many interests or messages, I want them grouped into one alert and at most a few pushes an hour, so that alerts stay useful instead of spammy.
-
-**Acceptance criteria**
-
-- **Given** an unread interest.received notification with group key interest.received exists **when** another interest.received request arrives **then** the existing in-app item becomes "You have 2 new interests" (GroupCount 2, moved to the top) instead of a new row.
-- **Given** the member already got 3 external interest.received sends in the last hour **when** a fourth arrives **then** its Push/Email/Sms deliveries are Suppressed with rate_capped and the in-app group is still updated.
-- **Given** the grouped item was read **when** a new request with the same group key arrives **then** a new item starts a new group.
-
-**Tasks**
-
-- [ ] GroupPolicy and ExternalSendCap in the catalogue; grouped template variants in the seed
-- [ ] Intake merge path and cap check
-
-**1. UX**
-
-- Grouped rows read "You have 3 new interests" with the latest time; opening goes to the list behind it (Interests, the conversation). UX-12 plain copy.
-
-**2. UI**
-
-- NotificationItemCard shows a count chip when GroupCount > 1 (NTF-07 component).
-
-**3. Frontend**
-
-- NotificationItem type gains groupCount; mapper chooses the grouped label.
-
-**4. Backend**
-
-- Domain: GroupPolicy, ExternalSendCap (Domain/Rules); UserNotification.MergeOccurrence(now, rendered).
-- Repository: FindOpenGroupAsync(recipient, groupKey), CountExternalSendsSinceAsync(recipient, type, since).
-
-**5. Database**
-
-- Migration AddNotificationGrouping (see migrations).
-
-**6. Docker image**
-
-- No change.
-
-**7. Deployment**
-
-- Caps are catalogue constants this cycle (owner request R-43 defaults); configuration later with the admin screens.
-
-**8. Publish**
-
-- Release note: "Fewer, smarter alerts: repeated alerts are grouped."
-
-**9. Traffic controller**
-
-- Reduces outbound provider traffic.
-
-**10. Resource controller**
-
-- One indexed lookup and one count per request; negligible.
-
-**Business rules**
-
-- `notification.group_unread`: A request whose type has a group policy merges into the recipient's newest unread, undismissed item with the same GroupKey: GroupCount + 1, LastOccurredOn = now, re-rendered with the grouped template variant; the inbox entry records MergedIntoNotificationId.
-- `notification.external_cap`: Per recipient and type, external sends are capped per rolling hour by the catalogue (interest.received 3, chat.message_received 1 per conversation per 10 minutes, search.new_matches 1 per day); extras are Suppressed rate_capped (owner request R-43).
-- `notification.group_keys`: Group keys come from producers: interest.received, chat:{conversationId}, photo_request.received; the catalogue decides whether a type may group.
-
-**Permissions and scope**
-
-- None (intake rule).
-
-**Privacy and safety**
-
-- Grouped text never lists the senders' names.
-
-**Events**
-
-- NotificationCreated is published for a merge too (same id, new count) so the bell updates.
-
-**API error codes**
-
-- Suppression reason rate_capped (stored, not returned).
-
-**Migrations**
-
-- Notification AddNotificationGrouping: UserNotifications gains GroupKey, GroupCount (default 1), LastOccurredOn; index (RecipientUserId, GroupKey, ReadOn); NotificationInboxEntries gains MergedIntoNotificationId.
-
-**Unit tests**
-
-- Merge into an unread group; new group after read; cap suppresses the fourth external send in an hour; caps reset after an hour (fake time).
-
-**API tests**
-
-- Three interests to one member -> one in-app item with groupCount 3.
-
-**Playwright end-to-end tests**
-
-- Two members send interests to A; A's centre shows "You have 2 new interests".
-
-**Design**
-
-- docs/market/gaps.md CY2-7 (complaint N5 alert spam)
-
-### [ ] NTF-17 Move every notification producer onto the Notification brick
-
-**Status:** In Progress | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY2-1
-
-As a member, I want every alert the platform promises (profile approved, photo request, saved-search matches, shortlist reminder, account access, onboarding progress, password changed) to appear in my notification centre and follow my preferences, so that "You get an in-app notification" is true.
-
-**Acceptance criteria**
-
-- **Given** a profile is published **when** the Profile outbox dispatches ProfilePublished **then** the member has a profile.published item in /notifications and no INotificationDispatcher call is made by Profile.
-- **Given** a shortlist reminder is due **when** ShortlistNotificationSubscriber runs **then** a shortlist.reminder item appears with a deep link to the list.
-- **Given** a member changes their password **when** CredentialWriter saves **then** an identity.password_changed Security notification is requested (InApp and Email), after the credential save.
-- **Given** the solution is scanned **when** the architecture test runs **then** INotificationDispatcher is referenced only by the Notification brick, Integrations, Identity ChallengeDelivery and Tenant InvitationIssuer (secret-bearing sends).
-- **Given** Member or Profile publish a notification **when** the request is built **then** it carries ids and allowed variables only, never the whole event payload (NTF-014).
-
-**Tasks**
-
-- [ ] Identity: CredentialWriter and PasswordChangedNotice use the publisher (ChallengeDelivery stays on the secret path)
-- [ ] Member: MemberNotificationSubscriber; Profile: ProfileNotificationSubscriber and PhotoAccessNotificationSubscriber
-- [ ] Search: SavedSearchAlertRunner; Shortlist: ShortlistNotificationSubscriber; Onboarding: OnboardingNotifier
-- [ ] Update the producers' unit tests to a fake publisher; NotificationDispatcherUsageTests architecture test
-
-**1. UX**
-
-- No new page. Copy on Shortlist UpcomingReminders ("You get an in-app notification") becomes true; no wording change.
-
-**2. UI**
-
-- No change.
-
-**3. Frontend**
-
-- No change (items show through NTF-07).
-
-**4. Backend**
-
-- Edits only these files and their tests: Identity CredentialWriter.cs, PasswordChangedNotice.cs; Member MemberNotificationSubscriber.cs; Profile ProfileNotificationSubscriber.cs, PhotoAccessNotificationSubscriber.cs; Search SavedSearchAlertRunner.cs; Shortlist ShortlistNotificationSubscriber.cs; Onboarding OnboardingNotifier.cs; plus the deterministic id helper GuidExtensions.ToDeterministicGuid in SharedKernel Extensions (wave 0).
-- Architecture test in tests/Matrimony.Notification.Tests scans the src tree for INotificationDispatcher references against the allowlist.
-
-**5. Database**
-
-- No change.
-
-**6. Docker image**
-
-- No change.
-
-**7. Deployment**
-
-- Deploy together with or after NTF-01. Rollback: redeploy the previous build; producers fall back to the old direct calls.
-
-**8. Publish**
-
-- Release note: "Profile, photo request, saved search, shortlist and account alerts now appear in your notification centre." Server only.
-
-**9. Traffic controller**
-
-- No change.
-
-**10. Resource controller**
-
-- No change; producers' outbox jobs now also run intake in-process (a few inserts per event).
-
-**Business rules**
-
-- `notification.producers_use_contract`: Producers call INotificationRequestPublisher with SourceModule, SourceEventId (their outbox message id), recipient user id, type code, allowed variables, deep link and group key.
-- `notification.secret_path_allowlist`: Only secret-bearing sends (OTP, contact verification, password reset, tenant invitation) may call INotificationDispatcher directly; an architecture test enforces the allowlist.
-- `notification.source_event_id`: Producers without an outbox message (Identity password change, Search alert runner, Onboarding notifier) use a deterministic SourceEventId (UUIDv5 of brick, record id and occurrence) so retries de-duplicate.
-
-**Permissions and scope**
-
-- Unchanged in every producer.
-
-**Privacy and safety**
-
-- MemberNotificationSubscriber and ProfileNotificationSubscriber stop passing the event payload; they pass ids and status only.
-- Shortlist reminders keep notes private: only the list name id and the reminder id are sent.
-
-**Events**
-
-- Producers' events unchanged; each produces notification.requested.v1 on the bus.
-
-**API error codes**
-
-- None new.
-
-**SharedKernel contracts**
-
-- INotificationRequestPublisher (src/BuildingBlocks/Matrimony.SharedKernel/Notifications/INotificationRequestPublisher.cs): implemented by 18 Notification (NTF-01); used by 01 Identity, 02 Member, 03 Profile, 05 Search, 08 Shortlist, System 01 Onboarding (this story); 07 Interest (INT-44); 09 Chat (CHAT-11); change: new consumers
-
-**Migrations**
-
-- None.
-
-**Unit tests**
-
-- Each moved subscriber publishes the expected type code, recipient, variables and group key (fake publisher).
-- Member and Profile requests contain no payload key outside the allowlist.
-- NotificationDispatcherUsageTests fails on a new direct reference.
-
-**API tests**
-
-- Publish a profile, request a photo, run a saved-search alert: three items in /api/notifications/mine for the right recipients.
-
-**Playwright end-to-end tests**
-
-- Staff approve a profile in the Data Entry Portal; the member sees "Your profile is live" in the bell.
-
-**Design**
-
-- docs/gaps/notification-brick.md "Producers" row, contradictions 2 and 4, P1 "Migrate every producer"
-
-### [ ] CHAT-17 Suspended, closed or merged members cannot chat
-
-**Status:** In Progress | **Priority:** P0 | **Points:** 2 | **Area:** backend | **Cycle:** CY2-6
-
-As a member, I want chat to stop when the other person's membership is suspended, closed or merged, so that I am never talking to an account the bureau has stopped.
-
-**Acceptance criteria**
-
-- **Given** member B's membership is Suspended **when** member A opens or sends in their conversation **then** the request is refused with the neutral chat.not_available and nothing is stored.
-- **Given** member A's own membership is Suspended **when** A sends a message **then** chat.restricted is returned.
-- **Given** the status reader is unavailable **when** a send is attempted **then** the send is refused (fails closed) and the client may retry.
-- **Given** B is reactivated **when** A sends again **then** the message is accepted.
-
-**Tasks**
-
-- [ ] ChatEligibility reads both members' status
-- [ ] Unit tests for suspended sender, suspended recipient and reader failure
-
-**1. UX**
-
-- Thread shows the existing notice for chat.not_available: "You can't message this member right now." No new page.
-
-**2. UI**
-
-- No change.
-
-**3. Frontend**
-
-- No change (describeError already maps the codes).
-
-**4. Backend**
-
-- ChatEligibility gains IMemberStatusReader; the check runs before the privacy decision to save a call.
-
-**5. Database**
-
-- No change.
-
-**6. Docker image**
-
-- No change.
-
-**7. Deployment**
-
-- No flag (defect fix). Rollback: redeploy.
-
-**8. Publish**
-
-- Release note: "Chat respects membership status." Server only.
-
-**9. Traffic controller**
-
-- No change.
-
-**10. Resource controller**
-
-- One batched status read per send; indexed.
-
-**Business rules**
-
-- `chat.member_status_required`: ChatEligibility also requires both members to be Active through IMemberStatusReader (batched for the pair) on open and on every send; this closes missing-parts P0-5 for Chat.
-- `chat.neutral_refusal`: The other member's status is never named; the refusal is chat.not_available. The caller's own restriction returns chat.restricted.
-
-**Permissions and scope**
-
-- Unchanged (SignedIn; delegates with Communication access).
-
-**Privacy and safety**
-
-- A suspension is not disclosed to the other member.
-
-**Events**
-
-- None new.
-
-**API error codes**
-
-- chat.not_available (400), chat.restricted (400) (existing codes).
-
-**SharedKernel contracts**
-
-- IMemberStatusReader (src/BuildingBlocks/Matrimony.SharedKernel/Members/IMemberStatusReader.cs): implemented by 02 Member (existing); used by 09 Chat (new consumer); change: none
-
-**Migrations**
-
-- None.
-
-**Unit tests**
-
-- Eligibility refuses suspended recipient (not_available), suspended sender (restricted), reader exception (refused).
-
-**API tests**
-
-- Staff suspend B, then A POSTs a message -> 400 chat.not_available; reactivate -> 201.
-
-**Playwright end-to-end tests**
-
-- Covered by the API test; no new screen.
-
-**Design**
-
-- docs/reports/missing-parts-2026-12-12.md 3.1 item 4 (P0-5)
-
-### [ ] CHAT-16 Delivered state on my messages
-
-**Status:** In Progress | **Priority:** P1 | **Points:** 2 | **Area:** fullstack | **Cycle:** CY2-6
-
-As a member, I want to see whether my message has reached the other person's app (Sent, then Delivered), so that I know it went through without seeing whether they read it.
-
-**Acceptance criteria**
-
-- **Given** member B's app fetches or receives messages up to sequence 12 **when** B's client calls POST /api/chat/conversations/{id}/delivered with upToSequence 12 **then** B's LastDeliveredSequence becomes 12 and MessagesDelivered is written to the outbox.
-- **Given** member A views the thread **when** A's messages up to 12 are rendered **then** they show Delivered; later ones show Sent.
-- **Given** a client sends upToSequence beyond the conversation's LastSequence **when** the request is handled **then** it is capped at LastSequence.
-- **Given** a lower upToSequence than stored arrives **when** the request is handled **then** nothing changes (monotonic).
-
-**Tasks**
-
-- [ ] ConversationPreference.MarkDelivered, migration with backfill
-- [ ] POST /conversations/{id}/delivered; counterpart delivered sequence in the conversation response
-- [ ] chatApi.markDelivered; thread marks delivered after each fetch; ChatMessageBubble shows Sent or Delivered on own messages
-
-**1. UX**
-
-- Page /chat/[conversationId]: must show gains "Sent or Delivered on my messages". Status text under the last own message only ("Delivered"), not on every bubble, to keep the thread calm. Rules UX-06, UX-11, UX-12.
-- Accessibility: the status is text, not only an icon; bubble label "You, 10:42, Delivered".
-- Mobile, tablet, laptop and every experience: same placement under the last own bubble.
-
-**2. UI**
-
-- ChatMessageBubble (Public Portal components/chat) gains a deliveryState prop; tokens only.
-
-**3. Frontend**
-
-- api-client: chatApi.markDelivered(conversationId, upToSequence, memberUserId?); ConversationResponse gains counterpartDeliveredSequence.
-- useChatThread calls markDelivered after messages load (debounced 1 s); helpers/readDeliveryState.ts.
-
-**4. Backend**
-
-- ConversationService.MarkDeliveredAsync; action on ConversationActionController; mapper adds counterpartDeliveredSequence.
-- MarkRead also advances delivered.
-
-**5. Database**
-
-- Migration AddDeliveredSequence with backfill (see migrations).
-
-**6. Docker image**
-
-- No change.
-
-**7. Deployment**
-
-- Migration before the API. Rollback: redeploy; the column is additive.
-
-**8. Publish**
-
-- Release note: "See when your message is delivered." Web and EAS Update.
-
-**9. Traffic controller**
-
-- One small POST per thread fetch, debounced; within the existing API limit.
-
-**10. Resource controller**
-
-- Negligible.
-
-**Business rules**
-
-- `chat.delivered_monotonic`: LastDeliveredSequence only moves forward and never past LastSequence; reading implies delivered (MarkRead also raises it).
-- `chat.delivered_not_read`: The sender sees Sent or Delivered only; read state stays private to the reader (read receipts are later, CY2-13).
-- `chat.delivered_participant_only`: Only the participant (or their delegate with Communication access) may mark their own delivery; non-participants get chat.not_found.
-
-**Permissions and scope**
-
-- SignedIn; optional memberUserId for delegates with MemberAccessArea.Communication (as other chat routes).
-
-**Privacy and safety**
-
-- Delivered reveals that the recipient's app was open at some point; owner request R-46 confirms showing it by default.
-
-**Events**
-
-- MessagesDelivered (conversation id, member user id, up-to sequence) in ChatOutboxMessages; CHAT-07 pushes it to the sender.
-
-**API error codes**
-
-- chat.not_found (404).
-
-**SharedKernel contracts**
-
-- ChatEventTypes (src/BuildingBlocks/Matrimony.SharedKernel/Chat/ChatEventTypes.cs): implemented by 09 Chat; used by 09 Chat realtime relay; change: add MessagesDelivered (wave 0)
-
-**Migrations**
-
-- Chat AddDeliveredSequence: ConversationPreferences gains LastDeliveredSequence (bigint, default 0) and LastDeliveredOn; backfill LastDeliveredSequence = LastReadSequence.
-
-**Unit tests**
-
-- MarkDelivered is monotonic and capped; MarkRead raises delivered.
-
-**API tests**
-
-- B marks delivered 3; A's GET conversation shows counterpartDeliveredSequence 3; non-participant gets 404.
-
-**Playwright end-to-end tests**
-
-- A sends; B opens the thread; A's last message shows Delivered.
-
-**Design**
-
-- docs/market/gaps.md CY2-6 (delivered state); docs/gaps/chat-brick.md decision 7
-
-### [ ] CHAT-11 New-message notifications through the Notification brick
-
-**Status:** In Progress | **Priority:** P1 | **Points:** 2 | **Area:** backend | **Cycle:** CY2-6
-
-As a member, I want a notification when a connection messages me, grouped per conversation and silent for conversations I muted, so that I notice new messages without a flood.
-
-**Acceptance criteria**
-
-- **Given** B sends A a message in an unmuted conversation **when** the Chat outbox dispatches MessageSent **then** a chat.message_received request is published for A with group key chat:{conversationId} and deep link /chat/{conversationId}.
-- **Given** A muted the conversation **when** B sends a message **then** no notification is requested.
-- **Given** the Notification brick is unavailable **when** the message is sent **then** the message is stored and readable; the outbox retries the notification later (CHAT-015).
-- **Given** B sends 5 messages in a minute **when** A opens the centre **then** one grouped item "New messages in a conversation" is shown (NTF-18).
-
-**Tasks**
-
-- [ ] ChatNotificationSubscriber (IChatEventSubscriber) with mute check
-- [ ] Unit tests with a fake publisher
-
-**1. UX**
-
-- No new page; items appear in /notifications (NTF-07) and open the conversation.
-
-**2. UI**
-
-- No change.
-
-**3. Frontend**
-
-- No change.
-
-**4. Backend**
-
-- ChatNotificationSubscriber registered in ChatBusinessLogicRegistration; uses SourceEventId = outbox message id.
-
-**5. Database**
-
-- No change.
-
-**6. Docker image**
-
-- No change.
-
-**7. Deployment**
-
-- Needs NTF-01 deployed (DI resolves INotificationRequestPublisher). Merge after the Notification brick.
-
-**8. Publish**
-
-- Release note with NTF-07.
-
-**9. Traffic controller**
-
-- No change.
-
-**10. Resource controller**
-
-- One intake per message (grouped); negligible.
-
-**Business rules**
-
-- `chat.notify_unmuted_only`: ChatNotificationSubscriber requests chat.message_received only when the recipient's ConversationPreference is not muted and the conversation is Active.
-- `chat.notify_no_content`: The request carries conversation id and sequence only; never message text or the sender's name.
-- `chat.persist_before_notify`: Notification requests run from the outbox after the message commit; a notification failure never fails a send.
-
-**Permissions and scope**
-
-- Unchanged.
-
-**Privacy and safety**
-
-- Lock-screen and in-app text is generic ("New message from a connection").
-
-**Events**
-
-- Consumes its own MessageSent; produces notification.requested.v1 via INotificationRequestPublisher.
-
-**API error codes**
-
-- None new.
-
-**SharedKernel contracts**
-
-- INotificationRequestPublisher (src/BuildingBlocks/Matrimony.SharedKernel/Notifications/INotificationRequestPublisher.cs): implemented by 18 Notification (NTF-01); used by 09 Chat; change: new consumer
-- NotificationTemplateCodes (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Notifications/NotificationTemplateCodes.cs): implemented by socket constants; used by 09 Chat, 18 Notification; change: add ChatMessageReceived = "chat.message_received" (wave 0)
-
-**Migrations**
-
-- None.
-
-**Unit tests**
-
-- Muted conversation -> no request; unmuted -> one request with group key and no text.
-
-**API tests**
-
-- B sends A two messages; A's /api/notifications/mine has one grouped chat item.
-
-**Playwright end-to-end tests**
-
-- A receives a message while on Matches; the bell rises; opening the item lands in the conversation.
-
-**Design**
-
-- docs/gaps/chat-brick.md Notifications row (CHAT-11, CHAT-015)
-
-### [ ] CHAT-07 Real-time chat delivery with reconnect sync and polling fallback
-
-**Status:** In Progress | **Priority:** P0 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY2-6
-
-As a connected member, I want new messages and conversation changes to appear instantly, and to catch up without duplicates after my connection drops, so that chatting feels live.
-
-**Acceptance criteria**
-
-- **Given** A and B both have the conversation open with live connections **when** B sends a message **then** A sees it within 1 second (P95) without a reload, fetched through GET messages?after={lastSequence}.
-- **Given** A's connection drops for 2 minutes while B sends 3 messages **when** A reconnects **then** A's thread fetches after its last sequence once and shows exactly the 3 messages in order (CHAT-014).
-- **Given** A's realtime connection cannot be established **when** A has the thread open **then** the thread polls every 4 seconds and the list every 10 seconds as today.
-- **Given** B is blocked by A or the conversation is closed **when** the change commits **then** both open threads switch to the suspended or closed notice within 1 second (topic chat.conversation_changed).
-- **Given** B's app marks messages delivered **when** MessagesDelivered commits **then** A's last message switches to Delivered live.
-- **Given** a third member's connection **when** a message is sent in A and B's conversation **then** it receives nothing (only the participants' user groups are addressed).
-
-**Tasks**
-
-- [ ] ChatRealtimeSubscriber and topic payload mapper
-- [ ] useChatThread and useChatConversations subscribe to chat topics (useRealtimeTopic), fetch after the last sequence, merge by sequence
-- [ ] Replace fixed refetchInterval with useRealtimeAwareInterval(4_000 / 10_000)
-- [ ] Unit tests for the subscriber and the merge helper
-
-**1. UX**
-
-- Pages /chat and /chat/[conversationId]: new messages slide in with SkinTransition (respecting reduced motion); the list reorders live. A quiet line "Live updates paused, refreshing every few seconds" shows only when realtime is offline. Rules UX-06, UX-07, UX-09, UX-10.
-- Accessibility: new incoming messages announced politely (aria-live polite) with "New message"; focus never jumps.
-- Mobile, tablet, laptop in every experience: unchanged layouts; the thread keeps the scroll position unless the member is at the bottom.
-
-**2. UI**
-
-- No new shared component; ChatThread and ConversationCard in the Public Portal use the realtime status for the paused line (Notice, tokens only).
-
-**3. Frontend**
-
-- Public Portal hooks: useChatThread (useRealtimeTopic('chat.message_sent'|'chat.messages_delivered'|'chat.conversation_changed') filtered by conversationId -> fetch after sequence via chatApi.listMessages({ after }) and setQueryData merge), useChatConversations (invalidate chatKeys.conversations()).
-- helpers/mergeMessagesBySequence.ts; refetch on realtime reconnect (useRealtimeStatus transitions to connected).
-
-**4. Backend**
-
-- ChatRealtimeSubscriber in Chat.BusinessLogicServices/Services, registered with the other IChatEventSubscribers; ChatRealtimePayloadMapper in Mappers.
-
-**5. Database**
-
-- No change.
-
-**6. Docker image**
-
-- No change in this story (hub and backplane in BL-20-08 and BL-23-06).
-
-**7. Deployment**
-
-- Kill switch: Integrations:Realtime None -> polling everywhere. Needs BL-20-08 merged first.
-
-**8. Publish**
-
-- Release note: "Chat is now live: messages appear instantly." Web and EAS Update.
-
-**9. Traffic controller**
-
-- Uses /hubs/realtime (BL-23-06). Polling drops from 15 requests/minute per open thread to 1 fetch per message.
-
-**10. Resource controller**
-
-- Each message triggers two group sends (both participants); with the Redis backplane one publish per send. API memory per connection is covered in BL-23-06.
-
-**Business rules**
-
-- `chat.realtime_after_commit`: ChatRealtimeSubscriber (IChatEventSubscriber) publishes through IRealtimePublisher only from the outbox after commit (persist before delivery).
-- `chat.realtime_hint_only`: Topics carry ids and sequences only: chat.message_sent {conversationId, sequence}, chat.conversation_changed {conversationId, status}, chat.messages_delivered {conversationId, upToSequence}; clients fetch content through the authorized REST API, which rechecks participation.
-- `chat.realtime_participants`: Messages go to the two participants' member user groups; delegates acting for a member keep the polling fallback this cycle.
-- `chat.sync_by_sequence`: Clients merge by sequence and drop duplicates; on reconnect they fetch after the highest sequence they hold (no server-side replay).
-- `chat.polling_fallback`: Polling runs only while the realtime status is not connected (useRealtimeAwareInterval).
-
-**Permissions and scope**
-
-- Hub connection: any signed-in user, joined only to their own user group (BL-20-08). REST unchanged.
-
-**Privacy and safety**
-
-- No message text or names travel on the realtime channel.
-
-**Events**
-
-- Realtime topics chat.message_sent, chat.conversation_changed, chat.messages_delivered from MessageSent, ConversationSuspended/Reactivated/Closed and MessagesDelivered.
-
-**API error codes**
-
-- None new (REST codes unchanged).
-
-**SharedKernel contracts**
-
-- IRealtimePublisher, RealtimeTopics (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Realtime/): implemented by Matrimony.Integrations.SignalR (BL-20-08); used by 09 Chat; change: new consumer
-
-**Migrations**
-
-- None.
-
-**Unit tests**
-
-- ChatRealtimeSubscriber maps each event to its topic and addresses both participants only.
-- mergeMessagesBySequence drops duplicates and keeps order.
-
-**API tests**
-
-- Hub client as A receives chat.message_sent after B posts; a hub client as C receives nothing.
-
-**Playwright end-to-end tests**
-
-- Two browser contexts A and B: B sends, A sees it within 1 s with no polling request in between.
-- A goes offline (network emulation) while B sends 3 messages; A reconnects and shows exactly 3 new messages.
-- With the hub route blocked, messages still arrive within 4 s.
-
-**Design**
-
-- docs/specs/09-chat.md CHAT-07, CHAT-014; docs/gaps/chat-brick.md Real-time row; BL-15-01; JP5-01; docs/market/gaps.md CY2-3, CY2-6
-
-## Done in this backlog (5)
+## Done in this backlog (19)
 
 ### [x] BL-15-09 Shortlist profiles for an assisted member
 
@@ -2208,4 +640,1572 @@ As the Search brick, I need the ids of members someone has already contacted, ac
 **Design**
 
 - docs/process/cycles/cycle-1.md
+
+### [x] INT-44 Interest alerts through the Notification brick, grouped and live
+
+**Status:** Done | **Priority:** P1 | **Points:** 2 | **Area:** fullstack | **Cycle:** CY2-7
+
+As a member, I want interest received, accepted and other interest alerts in my notification centre, grouped when several arrive, and my Interests screen to update by itself, so that I respond quickly without alert spam.
+
+**Acceptance criteria**
+
+- **Given** B sends A an interest **when** the Interest outbox dispatches InterestCreated (Pending) **then** an interest.received request is published for A with group key interest.received and deep link /interests.
+- **Given** A accepts B's interest **when** InterestAccepted is dispatched **then** B gets interest.accepted (not grouped) with deep link /interests.
+- **Given** A has /interests open with a live connection **when** a new interest arrives **then** the received list refreshes within 2 seconds (notification.created with an interest.* type code invalidates interest queries).
+- **Given** staff send an interest for an assisted member **when** the notification is requested **then** ActorUserId is the staff user and the receiver's alert does not name staff.
+
+**Tasks**
+
+- [x] InterestNotificationSubscriber on the publisher with group keys and deep links
+- [x] Interests hooks subscribe to notification.created and invalidate interest keys for interest.* types
+- [x] Unit tests with a fake publisher
+
+**1. UX**
+
+- No new page. /interests refreshes live; a small "New interest" toast (polite live region) when the received tab is not visible. UX-07, UX-10, UX-12.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- Public Portal interests hooks: useRealtimeTopic('notification.created') with typeCode starting interest. -> invalidate the interest inbox and sent query keys; useRealtimeAwareInterval for any existing polling.
+
+**4. Backend**
+
+- InterestNotificationSubscriber rewritten on INotificationRequestPublisher; route table keeps recipients; tests updated.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Needs NTF-01 and NTF-18 deployed. Rollback: redeploy; Interest returns to the direct dispatcher (logs only).
+
+**8. Publish**
+
+- Release note: "Interest alerts in your notification centre, grouped and live." Web and EAS Update.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `interest.notifications_via_brick`: InterestNotificationSubscriber publishes through INotificationRequestPublisher (SourceModule interest, SourceEventId = outbox message id); it no longer calls INotificationDispatcher.
+- `interest.alert_grouping`: interest.received and interest.reminder use group keys (interest.received, interest.reminder); accepted, declined, withdrawn, expired and information alerts are not grouped.
+- `interest.alert_variables`: Variables: interestId only; no names, messages or decline reasons.
+
+**Permissions and scope**
+
+- Unchanged.
+
+**Privacy and safety**
+
+- Decline reasons stay private (INT-40); the declined alert uses the generic kind message.
+
+**Events**
+
+- Interest events unchanged; each routed event produces notification.requested.v1.
+
+**API error codes**
+
+- None new.
+
+**SharedKernel contracts**
+
+- INotificationRequestPublisher (src/BuildingBlocks/Matrimony.SharedKernel/Notifications/INotificationRequestPublisher.cs): implemented by 18 Notification (NTF-01); used by 07 Interest; change: new consumer
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- Each routed event publishes the right type, recipient, deep link and group key; pending check for InterestCreated kept.
+
+**API tests**
+
+- Send an interest; receiver's /api/notifications/mine contains interest.received with deepLink /interests.
+
+**Playwright end-to-end tests**
+
+- A on /interests; B sends an interest; A's received list shows it without reload.
+
+**Design**
+
+- docs/market/gaps.md CY2-7; docs/gaps/notification-brick.md US-18-01
+
+### [x] NTF-15 Safe notification socket: masked logging and failure classification
+
+**Status:** Done | **Priority:** P0 | **Points:** 2 | **Area:** backend | **Cycle:** CY2-9
+
+As the platform owner, I want the notification socket to never write codes or payload values to the log and to say whether a failed send may be retried, so that sign-in codes stay secret and the Notification brick can stop retrying hopeless sends.
+
+**Acceptance criteria**
+
+- **Given** the Log adapter sends an OTP or a reset code **when** the application log is read **then** it contains the template code, the channel and a masked recipient (for example ******3210 or a***@d***.com) and no value from Values.
+- **Given** a channel adapter cannot reach its provider (timeout, 429 or 5xx) **when** it returns a receipt **then** IsAccepted is false and FailureKind is Transient.
+- **Given** a channel adapter is given an invalid recipient or the provider rejects the message **when** it returns a receipt **then** IsAccepted is false and FailureKind is Permanent with a FailureCode such as invalid_recipient.
+- **Given** an existing caller builds NotificationReceipt with three arguments **when** the solution builds **then** it compiles unchanged (the new members have defaults).
+
+**Tasks**
+
+- [x] RecipientMask helper and masked LoggingNotificationChannel
+- [x] Failure classification in the logging and payment-free adapters (ProviderFailureClassifier)
+- [x] Unit tests for masking and classification
+
+**1. UX**
+
+- No change (no screen).
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- Matrimony.Integrations/Notifications: RecipientMask (Helpers), LoggingNotificationChannel logs only safe fields; ProviderFailureClassifier maps exceptions and status codes to NotificationFailureKind.
+- Matrimony.Integrations.Abstractions/Notifications: NotificationFailureKind and the two additive NotificationReceipt members (added in wave 0).
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change to the API, MCP or portal images; no new environment variable or port.
+
+**7. Deployment**
+
+- No flag, no migration. Rollback: redeploy the previous build (the receipt change is additive).
+
+**8. Publish**
+
+- Release note: "Security: notification codes are no longer written to application logs." Server only; no web or store release.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `integrations.notification_log_masked`: LoggingNotificationChannel logs channel, template code, masked recipient and a value count only; never the Values dictionary (closes NTF-014 and gaps contradiction 1).
+- `integrations.notification_failure_kind`: Every adapter classifies a failed send as Transient (may retry) or Permanent (never retry). Unknown exceptions are Transient; validation and provider rejections are Permanent.
+- `integrations.socket_additive`: Socket changes are additive: NotificationReceipt gains FailureKind (default None) and FailureCode (default null).
+
+**Permissions and scope**
+
+- None (socket layer).
+
+**Privacy and safety**
+
+- Recipient masking keeps the last 4 digits of a phone and the first letter of each email part; user ids are logged as they are (not personal data on their own).
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- None (receipts, not exceptions).
+
+**SharedKernel contracts**
+
+- NotificationFailureKind (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Notifications/NotificationFailureKind.cs): implemented by socket enum: None, Transient, Permanent; used by every INotificationChannel adapter, 18 Notification delivery worker; change: new (wave 0)
+- NotificationReceipt (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Notifications/NotificationReceipt.cs): implemented by socket record; used by 18 Notification; change: add NotificationFailureKind FailureKind = None, string? FailureCode = null (wave 0)
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- RecipientMask masks phones, emails and leaves Guids unchanged.
+- LoggingNotificationChannel never writes a value from Values (captured logger).
+- ProviderFailureClassifier: TimeoutException, HttpRequestException 503 and 429 are Transient; 400 and invalid recipient are Permanent.
+
+**API tests**
+
+- POST /api/identity/otp/request in Development, then search the captured log: no 6-digit code.
+
+**Playwright end-to-end tests**
+
+- None (no screen).
+
+**Design**
+
+- docs/gaps/notification-brick.md, contradiction 1 and P0 row 1; docs/market/gaps.md CY2-9
+
+### [x] NTF-01 Notification records, event inbox and idempotent intake
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** backend | **Cycle:** CY2-1
+
+As a member, I want every platform event that concerns me to become exactly one stored notification, so that nothing is lost and nothing arrives twice when a source retries.
+
+**Acceptance criteria**
+
+- **Given** a producer publishes a NotificationRequest for interest.received through INotificationRequestPublisher **when** the event bus delivers it to the Notification brick **then** one UserNotification (NTF- number, Pending) and one NotificationDelivery per resolved channel are stored, and the inbox entry is Processed.
+- **Given** the same request (same SourceModule, SourceEventId, RecipientUserId and TypeCode) arrives again **when** intake runs **then** no second notification is created and the inbox entry records the duplicate (NTF-001, NTF-013).
+- **Given** a request names an unknown type code or a deep link outside the allowlist **when** intake runs **then** the inbox entry is Rejected with notification.unknown_type or notification.invalid_deep_link and nothing is sent.
+- **Given** intake fails for a transient reason (database unavailable) **when** the producer's outbox retries **then** the request is processed once when the database is back (NTF-012).
+- **Given** anyone calls the scaffold routes GET /api/notifications or POST /api/notifications **when** the request is routed **then** the routes no longer exist (404); GET /api/notifications/statistics stays staff-only.
+
+**Tasks**
+
+- [x] Entities UserNotification, NotificationDelivery, NotificationInboxEntry, NotificationOutboxMessage with configurations and AddNotificationCore
+- [x] NotificationTypeCatalogue (Domain/Rules) for every non-secret code in NotificationTemplateCodes plus chat.message_received and the photo-request codes
+- [x] BusNotificationRequestPublisher (INotificationRequestPublisher) and NotificationRequestedHandler (IIntegrationEventHandler) with NotificationIntake helper
+- [x] Remove the scaffold list/create routes and MCP create tool; keep staff statistics
+- [x] tests/Matrimony.Notification.Tests project with intake and catalogue tests
+
+**1. UX**
+
+- No change (no screen in this story; NTF-07 shows the records).
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- Domain: UserNotification (named so the entity is not the brick name), NotificationDelivery, NotificationInboxEntry, NotificationOutboxMessage; enums NotificationCategory, NotificationPriority, UserNotificationStatus, NotificationDeliveryStatus, InboxProcessingStatus; rules NotificationTypeCatalogue, NotificationDeepLinkRules, NotificationLifecycle.
+- BusinessLogicServices: NotificationIntake (dedupe, validate, resolve channels, create records), BusNotificationRequestPublisher, NotificationRequestedHandler, NotificationOutboxDispatcher (publishes NotificationCreated to the bus after commit; NTF-07 adds the realtime push).
+- Registration: NotificationBusinessLogicRegistration registers INotificationRequestPublisher and the handler; nothing in the host changes.
+- Controller: NotificationController keeps GET /api/notifications/statistics (Staff); the scaffold list, find and create routes and the notification_create MCP tool are removed.
+
+**5. Database**
+
+- Migration AddNotificationCore (see migrations). PayloadJson capped at 4000 characters; enums as strings; unique index on the inbox identity; filtered index on UserNotifications (RecipientUserId, CreatedOn) where DismissedOn is null.
+- Backfill: none (the placeholder table is empty in every environment; the migration checks and fails if it has rows).
+
+**6. Docker image**
+
+- No change to the images; no new environment variable or port.
+
+**7. Deployment**
+
+- Config: Notification:Channels:Enabled (default [InApp, Email, Sms]); Notification:PayloadMaxLength 4000.
+- Migration order: Notification AddNotificationCore before any producer moves (NTF-17, CHAT-11, INT-44).
+- Rollback: the producers that moved roll back first; the table drop of NotificationMessages is irreversible but the table was empty.
+
+**8. Publish**
+
+- No member-visible change on its own; released together with NTF-07. Server only.
+
+**9. Traffic controller**
+
+- No new public route; two scaffold routes removed.
+
+**10. Resource controller**
+
+- Intake runs inside the producer's outbox job (in-process bus); one insert batch per request. No new CronJob; NotificationOutboxDispatcher is an IBackgroundJobScheduler job (enqueued on commit, 1-minute sweep).
+
+**Business rules**
+
+- `notification.inbox_unique`: NotificationInboxEntry is unique on (SourceModule, SourceEventId, RecipientUserId, TypeCode); a duplicate is acknowledged, never processed again.
+- `notification.type_catalogue`: NotificationTypeCatalogue (Domain/Rules) is the only place that maps a type code to category (Transactional, Security, Service, Marketing), priority, default channels, allowed variables, allowed deep-link pattern and group policy. Producers never choose channels or category.
+- `notification.no_secrets`: The brick never stores or queues one-time secrets. Types carrying a code or token (identity.otp, identity.contact_verification, identity.password_reset, tenant.invitation) are not in the catalogue and stay on the direct secret-delivery path (IOtpDelivery / INotificationDispatcher).
+- `notification.minimal_payload`: A request carries ids, codes and short display values allowed by the type; the stored PayloadJson is limited to 4 KB and never holds private notes, sensitive profile fields, documents or payment data.
+- `notification.deep_link_allowlist`: DeepLink must match the type's route pattern (for example /interests, /chat/{id}, /photo-requests, /search, /shortlists/{id}, /profile); the target screen re-authorizes through its own API (NTF-017).
+- `notification.status_flow`: UserNotification: Pending -> Processing -> Sent | PartiallySent | Failed | Suppressed | Cancelled; NotificationDelivery: Queued -> Submitted -> Delivered | Failed | Suppressed. In-app deliveries are Delivered when stored.
+- `notification.persist_before_send`: Notification, deliveries, inbox entry and outbox message are written in one save; channels are called only by the delivery worker after commit.
+
+**Permissions and scope**
+
+- No HTTP route in this story; intake runs as a bus handler under SystemUserContext.
+- GET /api/notifications/statistics: AuthorizationPolicies.Staff (unchanged).
+
+**Privacy and safety**
+
+- Notifications are platform-scoped records keyed by RecipientUserId; TenantId is copied from the request for staff reporting only.
+- MemberDeletionRequested (Member event) is not consumed this cycle; recorded as a later gap.
+
+**Events**
+
+- Consumes integration event notification.requested.v1 (bus).
+- Publishes through NotificationOutboxMessages: NotificationCreated (notification id, recipient id, type code, category).
+
+**API error codes**
+
+- Inbox outcomes (not HTTP): notification.unknown_type, notification.invalid_deep_link, notification.payload_too_large, notification.duplicate.
+
+**SharedKernel contracts**
+
+- NotificationRequest (src/BuildingBlocks/Matrimony.SharedKernel/Notifications/NotificationRequest.cs): implemented by SharedKernel record: string SourceModule, Guid SourceEventId, Guid RecipientUserId, string TypeCode, IReadOnlyDictionary<string, string> Variables, string? DeepLink, string? GroupKey, Guid? TenantId, Guid? ActorUserId, DateTimeOffset OccurredOn; used by every producer, 18 Notification; change: new (wave 0)
+- INotificationRequestPublisher (src/BuildingBlocks/Matrimony.SharedKernel/Notifications/INotificationRequestPublisher.cs): implemented by 18 Notification (BusNotificationRequestPublisher: serializes to IntegrationEvent notification.requested.v1 and calls IEventBus.PublishAsync); used by 01 Identity, 02 Member, 03 Profile, 05 Search, 07 Interest, 08 Shortlist, 09 Chat, System 01 Onboarding; change: new (wave 0): Task PublishAsync(NotificationRequest request, CancellationToken cancellationToken)
+- IEventBus, IIntegrationEventHandler, IntegrationEvent (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Messaging/): implemented by Matrimony.Integrations InProcessEventBus (BL-20-05); used by 18 Notification (publisher and NotificationRequestedHandler); change: new (wave 0)
+
+**Migrations**
+
+- Notification AddNotificationCore: drop the empty placeholder notification.NotificationMessages; create UserNotifications (Id, NotificationNumber unique, RecipientUserId, TenantId, TypeCode, Category, Priority, SourceModule, SourceEventId, TemplateCode, TemplateVersion, PayloadJson nvarchar(4000), DeepLink, Status, ScheduledOn, CompletedOn, ReadOn, DismissedOn, audit), NotificationDeliveries (NotificationId FK, Channel, Provider, ProviderMessageReference, Status, AttemptCount, LastAttemptOn, DeliveredOn, FailureCode), NotificationInboxEntries (unique SourceModule+SourceEventId+RecipientUserId+TypeCode, ProcessingStatus, Outcome, ReceivedOn), NotificationOutboxMessages; sequence notification.NotificationNumbers; index (RecipientUserId, ReadOn, CreatedOn desc).
+
+**Unit tests**
+
+- NotificationIntake creates one notification and one delivery per default channel.
+- Duplicate identity is acknowledged without a second notification.
+- Unknown type, bad deep link and oversized payload are rejected with their codes.
+- NotificationTypeCatalogue has no secret-bearing code and every code has a category and a pattern.
+
+**API tests**
+
+- Send an interest twice through the outbox retry path (force a subscriber failure), then GET /api/notifications/mine as the receiver: one item.
+- GET /api/notifications as a member: 404.
+
+**Playwright end-to-end tests**
+
+- Covered by NTF-07 (the bell shows exactly one new interest).
+
+**Design**
+
+- docs/specs/18-notification.md 18.2 and 18.3 steps 1-8; docs/gaps/notification-brick.md P0 rows 2-4; docs/market/gaps.md CY2-1
+
+### [x] NTF-02 Minimal published templates with allowlisted variables and safe rendering
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY2-10
+
+As a member, I want every notification to read as a clear sentence in plain English, and as the platform owner I want only approved, versioned wording with known variables, so that no event can inject content or leak data.
+
+**Acceptance criteria**
+
+- **Given** a published template exists for interest.received, InApp, en-IN **when** intake renders it **then** the notification stores the rendered title and body, TemplateCode and TemplateVersion.
+- **Given** only a Draft template exists for a type and channel **when** intake runs **then** the delivery is Failed with notification.template_not_published and the in-app item uses the catalogue fallback text (NTF-002).
+- **Given** a request carries a variable the template schema does not allow **when** rendering runs **then** rendering is refused with notification.unknown_variable and the inbox entry is Rejected (NTF-003).
+- **Given** a variable value contains <script> or HTML **when** an Email template renders it **then** the value is HTML-encoded and the body passes the sanitizer (NTF-004).
+- **Given** a published template is changed **when** an edit is attempted **then** it is refused; a new version must be created (published versions are immutable).
+
+**Tasks**
+
+- [x] NotificationTemplate entity, lifecycle rule and AddNotificationTemplates with seed
+- [x] TemplateRenderer (Domain/Rules) with placeholder parser, allowlist check and channel encoders
+- [x] Intake uses the renderer; fallback text from the catalogue for in-app
+
+**1. UX**
+
+- Copy (UX-12): titles of at most 6 words, bodies of at most 2 short sentences, one action word in the deep-link label ("View", "Reply", "Open chat").
+- Privacy (UX-11): no names or details on Push and Sms (lock screen).
+
+**2. UI**
+
+- No change (rendered text is shown by NTF-07 components).
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- Domain: NotificationTemplate, NotificationTemplateStatus, rules TemplateLifecycle and TemplateRenderer (Helpers: PlaceholderParser, ChannelEncoder, HtmlBodySanitizer).
+- Repositories: INotificationTemplateRepository.FindPublishedAsync(code, channel, locale).
+
+**5. Database**
+
+- Migration AddNotificationTemplates with seeded rows (see migrations).
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Config: Notification:DefaultLocale en-IN. Seeded wording can be replaced later through new versions without a deploy (admin API later).
+
+**8. Publish**
+
+- Release note together with NTF-07: "Notifications now read as clear sentences."
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- Templates are cached per process for 5 minutes (ICacheStore); negligible load.
+
+**Business rules**
+
+- `notification.template_published_only`: Only the Published version of (TemplateCode, Channel, Locale) is used; one Published version at a time; Retired and Draft are never used.
+- `notification.template_immutable`: A Published template never changes; changes create a new Draft version.
+- `notification.variables_allowlisted`: AllowedVariables lists every {{name}} a template may use; the renderer accepts only {{name}} placeholders (no expressions, loops or code) and refuses unknown variables in the request or the template.
+- `notification.safe_render`: Values are encoded for the channel: HTML-encoded for Email, plain text for InApp, Push and Sms; Sms and Push bodies are cut at 160 and 120 characters.
+- `notification.locale_fallback`: Locale falls back from the recipient locale to en-IN; only en-IN templates are seeded this cycle.
+- `notification.lock_screen_safe`: Push and Sms templates never contain names, message text or profile details; they say what happened in general terms ("You have a new interest").
+
+**Permissions and scope**
+
+- No HTTP route this cycle (admin template API and Metadata Portal editor are later, NTF-11/NTF-12).
+
+**Privacy and safety**
+
+- Templates may use first names on InApp only, and only when the type allows the variable displayName.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- Internal outcomes: notification.template_not_published, notification.unknown_variable.
+
+**Migrations**
+
+- Notification AddNotificationTemplates: NotificationTemplates (TemplateCode, Channel, Locale, Version, Status, SubjectTemplate, BodyTemplate, AllowedVariablesJson, EffectiveFrom, TenantId null); unique (TemplateCode, Channel, Locale, Version); filtered unique (TemplateCode, Channel, Locale) where Status = Published; seed en-IN InApp, Email, Sms and Push templates for every catalogue type (wording per owner request R-44).
+
+**Unit tests**
+
+- Renderer fills known variables and refuses unknown ones in request or template.
+- Renderer HTML-encodes values for Email and truncates Sms and Push.
+- Only the Published version is selected; Draft and Retired are ignored.
+- Seed: every catalogue type has an en-IN InApp template and Push/Sms templates contain no {{displayName}}.
+
+**API tests**
+
+- Trigger profile.published for a member, then GET /api/notifications/mine: title "Your profile is live" with TemplateVersion 1.
+
+**Playwright end-to-end tests**
+
+- Covered by NTF-07.
+
+**Design**
+
+- docs/specs/18-notification.md 18.4; docs/gaps/notification-brick.md P1 templates; docs/market/gaps.md CY2-10 (minimal)
+
+### [x] NTF-08 Delivery worker with bounded retry, backoff and jitter
+
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY2-9
+
+As a member, I want an alert that failed because a provider was briefly down to arrive a little later, and as the platform owner I want hopeless sends to stop at once, so that alerts are reliable without hammering providers.
+
+**Acceptance criteria**
+
+- **Given** a Queued delivery is due **when** the worker runs **then** it leases the delivery, calls the channel through INotificationDispatcher and marks it Submitted when the receipt is accepted.
+- **Given** the receipt is Transient on attempt 2 **when** the worker records it **then** NextAttemptOn = now + random(0, min(30 s x 2^attempt, 1 h)) and the delivery stays Queued (NTF-009).
+- **Given** the receipt is Permanent **when** the worker records it **then** the delivery is Failed with the FailureCode and is never retried (NTF-008).
+- **Given** a delivery reaches 6 attempts without success **when** the worker records the last failure **then** the delivery is Failed (dead-letter) and NotificationDeliveryFailed is written to the outbox (NTF-020).
+- **Given** two API pods run the worker at the same time **when** both pick due deliveries **then** each delivery is attempted once per lease (row version and LeaseExpiresOn).
+- **Given** a notification is older than the retention period (90 days) **when** the daily clean-up runs **then** it and its deliveries are deleted.
+
+**Tasks**
+
+- [x] RetrySchedule rule (Domain/Rules) with injectable random source
+- [x] NotificationDeliveryWorker job (enqueued after intake, 1-minute recurring sweep) and lease claim in the repository
+- [x] NotificationRetentionJob (daily 03:00 UTC)
+
+**1. UX**
+
+- No change (no screen; members see items in NTF-07 regardless of external channel failures).
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- BusinessLogicServices: NotificationDeliveryWorker, DeliveryAttemptRecorder (Helpers), NotificationRetentionJob, NotificationSchedule (IHostedService registering the jobs on IBackgroundJobScheduler).
+- Domain: RetrySchedule, NotificationDelivery.RecordAttempt(receipt, now, schedule).
+
+**5. Database**
+
+- Migration AddNotificationDeliveryRetry (see migrations).
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Config: Notification:Retry:BaseDelaySeconds 30, MaxDelaySeconds 3600, MaxAttempts 6; Notification:Retention:Days 90.
+- Rollback: redeploy; queued deliveries are kept and resumed.
+
+**8. Publish**
+
+- Server only. Release note: "Alerts are retried automatically when a provider is briefly unavailable."
+
+**9. Traffic controller**
+
+- No change. Outbound provider traffic is bounded by the backoff.
+
+**10. Resource controller**
+
+- Two recurring jobs on IBackgroundJobScheduler (sweep every minute, retention daily); idempotent and lease-protected, so no Kubernetes CronJob and safe on 2-6 API pods. When jobs move to Hangfire workers (BL-20-02), give that deployment its own requests and limits.
+
+**Business rules**
+
+- `notification.retry_backoff`: Delay = random(0, min(BaseDelay x 2^(attempt-1), MaxDelay)) (full jitter); defaults BaseDelay 30 s, MaxDelay 1 h, MaxAttempts 6.
+- `notification.permanent_stops`: A Permanent failure ends the delivery immediately; only Transient failures are retried.
+- `notification.delivery_lease`: The worker claims a batch with LeaseExpiresOn = now + 2 min under optimistic concurrency; an expired lease may be claimed again (at-least-once).
+- `notification.aggregate_status`: The notification becomes Sent when every non-suppressed delivery is Submitted or Delivered, PartiallySent when some failed, Failed when all failed.
+- `notification.retention`: Notifications and deliveries are deleted 90 days after creation (owner request R-45); inbox entries are kept 30 days for de-duplication.
+- `notification.accepted_is_not_read`: Submitted means the provider accepted; Delivered is set only for InApp (stored) until provider receipts arrive (later).
+
+**Permissions and scope**
+
+- No HTTP route (the failed queue and retry admin API are later, NTF-12/NTF-13).
+
+**Privacy and safety**
+
+- The worker logs notification number, channel, attempt and failure code only.
+
+**Events**
+
+- NotificationDeliveryFailed (notification id, channel, failure code) to the outbox.
+
+**API error codes**
+
+- Delivery failure codes stored on the record: provider_unavailable, rate_limited, invalid_recipient, rejected, max_attempts.
+
+**SharedKernel contracts**
+
+- NotificationReceipt / NotificationFailureKind (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Notifications/): implemented by NTF-15; used by NotificationDeliveryWorker; change: reads FailureKind and FailureCode
+
+**Migrations**
+
+- Notification AddNotificationDeliveryRetry: NotificationDeliveries gains NextAttemptOn, LeaseExpiresOn, FailureKind, RowVersion; index (Status, NextAttemptOn).
+
+**Unit tests**
+
+- RetrySchedule stays within bounds for attempts 1-6 and stops at MaxAttempts.
+- Permanent receipt fails the delivery at once; Transient re-queues it.
+- Aggregate status: Sent, PartiallySent and Failed combinations.
+- Lease: a leased delivery is not claimed again before expiry.
+
+**API tests**
+
+- With a test channel that fails twice transiently, the delivery ends Submitted after 3 attempts (fake time).
+
+**Playwright end-to-end tests**
+
+- None (no screen).
+
+**Design**
+
+- docs/specs/18-notification.md 18.3 steps 9-14; docs/gaps/notification-brick.md P0 delivery worker; docs/market/gaps.md CY2-9
+
+### [x] NTF-03 Member notification preferences per category and channel, with consent
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** fullstack | **Cycle:** CY2-4, CY2-8
+
+As a member, I want to choose which kinds of alerts reach me on which channel, while security alerts always reach me and marketing never does without my consent, so that I'm informed without being pestered.
+
+**Acceptance criteria**
+
+- **Given** a member with no saved preferences **when** GET /api/notifications/preferences **then** the defaults are returned: Security on for InApp and Email or Sms (locked), Transactional InApp on (locked), Service InApp and Push on, Marketing off everywhere.
+- **Given** the member turns Email off for Service **when** a profile.published notification is created **then** no Email delivery is created and the in-app item still appears (NTF-005).
+- **Given** the member tries to turn off Security on Email **when** PUT /api/notifications/preferences **then** 400 notification.preference_locked is returned and nothing changes.
+- **Given** Marketing Email is on in preferences but MARKETING_EMAIL consent is not active **when** a marketing notification is about to be sent **then** the Email delivery is Suppressed with consent_missing, checked right before send (NTF-006, NTF-018).
+- **Given** two tabs save preferences with the same expectedVersion **when** the second save arrives **then** 409 notification.concurrent_change is returned.
+
+**Tasks**
+
+- [x] NotificationPreference and NotificationRecipientSetting entities, PreferenceRules (defaults and locks), migration
+- [x] PreferenceResolver used by intake and ConsentGate used right before send
+- [x] NotificationPreferencesController GET/PUT
+- [x] api-client notificationsApi.readPreferences/updatePreferences; Public Portal /notifications/preferences with NotificationPreferencesPanel
+
+**1. UX**
+
+- Page /notifications/preferences (design/ux/uxStandards.json): must show categories with one switch per enabled channel, Security shown as always on (switch disabled with "Always on for your safety"), quiet hours and time zone (NTF-10), and a line under Marketing: "Also needs your consent in Privacy" with a link. Primary action Save settings; overflow Reset to defaults, Manage consents. Rules UX-01, UX-02, UX-05, UX-07, UX-10, UX-11, UX-12.
+- Flow: open from the bell menu or Account; change switches; Save; toast "Notification settings saved". Unsaved changes prompt before leaving.
+- States: loading skeleton of the grid; error "Couldn't load your settings. Try again."; conflict "These settings changed in another window. Reload to see them."
+- Accessibility: each switch is labelled "<Category> on <Channel>"; disabled switches announce why; grid becomes a list per category on mobile.
+- Lean (sidebar): grid of categories x channels inside a FormCard on laptop; Premium (top bar): same card full width; Classic (editorial): one section per category with switches in a row. Mobile: one card per category with stacked switches; tablet: two columns.
+
+**2. UI**
+
+- NotificationPreferencesPanel in @matrimony/ui account category (uses FormCard, SelectField, Notice, PremiumButton and the existing switch input); props type in types/NotificationPreferencesPanelProps.ts. Tokens only.
+- Figma: add "Notification settings" to the Public Portal section of design/tokens/screens.json after merge (main session), then npm run design:build.
+
+**3. Frontend**
+
+- api-client: notificationsApi.readPreferences(), updatePreferences({ expectedVersion, preferences, quietHours }) ; notificationKeys.preferences(); types NotificationPreferences, NotificationCategory, NotificationChannel.
+- Public Portal: app/notifications/preferences.tsx inside RequireSession; hooks useNotificationPreferences (query + mutation); mapper notificationPreferencesMapper (mapPreferencesForm, mapPreferencesRequest); form type types/forms/NotificationPreferencesForm.ts.
+
+**4. Backend**
+
+- Domain: NotificationPreference, NotificationRecipientSetting, PreferenceRules, ConsentRequirement.
+- BusinessLogicServices: INotificationPreferenceService (ReadMineAsync, UpdateMineAsync), PreferenceResolver (intake), ConsentGate (worker, right before send).
+- Api: NotificationPreferencesController [Route("api/notifications/preferences")], SignedIn, actions return NotificationPreferencesResponse.
+- Errors: notification.preference_locked 400, notification.invalid_channel 400, notification.concurrent_change 409 (BusinessRuleStatusCodes, wave 0).
+
+**5. Database**
+
+- Migration AddNotificationPreferences (see migrations). No backfill: missing rows mean defaults.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Config: Notification:Channels:Enabled per environment (dev [InApp, Email, Sms]). Hide the screen with the portal-ui tab setting if needed.
+- Migration order: after AddNotificationDeliveryRetry.
+
+**8. Publish**
+
+- Release note: "Choose which alerts reach you and where. Security alerts are always on." Web: next Public Portal deploy. Android/iOS: EAS Update (JS only).
+
+**9. Traffic controller**
+
+- New routes under /api/notifications (existing prefix, no gateway change). Authenticated responses stay Cache-Control: no-store.
+
+**10. Resource controller**
+
+- One preferences read per intake (cached 5 minutes per user through ICacheStore, invalidated on save); one consent read per marketing send. No new job.
+
+**Business rules**
+
+- `notification.security_always_on`: Security is always on for InApp and for the external channel the type names; Transactional is always on for InApp. Members cannot turn these off (BR-18-02).
+- `notification.preference_defaults`: Defaults: Service InApp and Push on, Email off, Sms off; Marketing off on every channel; WhatsApp off for every category until owner request R-42 decides.
+- `notification.enabled_channels_only`: Only channels in Notification:Channels:Enabled are offered and resolved; Push is offered only when the platform enables it (no device registration this cycle).
+- `notification.marketing_consent`: Marketing on Email, Sms or WhatsApp needs the preference and an active consent (MARKETING_EMAIL, MARKETING_SMS, MARKETING_WHATSAPP through IConsentReader), checked immediately before send; a failed consent read suppresses (fail closed).
+- `notification.preference_version`: Preferences carry a Version; PUT needs expectedVersion; a stale version returns 409 notification.concurrent_change.
+
+**Permissions and scope**
+
+- GET/PUT /api/notifications/preferences: AuthorizationPolicies.SignedIn; the caller edits only their own preferences (no member or staff mount this cycle).
+
+**Privacy and safety**
+
+- Preferences are visible only to the member; staff tools are later.
+
+**Events**
+
+- NotificationPreferencesChanged (user id, version) to the outbox; no consumer yet.
+
+**API error codes**
+
+- notification.preference_locked (400), notification.invalid_channel (400), notification.concurrent_change (409).
+
+**SharedKernel contracts**
+
+- IConsentReader (src/BuildingBlocks/Matrimony.SharedKernel/Safety/IConsentReader.cs): implemented by 17 PrivacySafety (existing); used by 18 Notification (new consumer); change: none
+- MarketingConsentPurposes (src/BuildingBlocks/Matrimony.SharedKernel/Safety/MarketingConsentPurposes.cs): implemented by SharedKernel constants MARKETING_EMAIL, MARKETING_SMS, MARKETING_WHATSAPP (same values as the PrivacySafety seed); used by 18 Notification; change: new (wave 0)
+
+**Migrations**
+
+- Notification AddNotificationPreferences: NotificationPreferences (UserId, Category, Channel, IsEnabled; unique UserId+Category+Channel) and NotificationRecipientSettings (UserId unique, Version, QuietHoursEnabled, QuietHoursStart, QuietHoursEnd, TimeZoneId) shared with NTF-10.
+
+**Unit tests**
+
+- PreferenceRules defaults and locks for every category and channel.
+- PreferenceResolver drops disabled channels and keeps locked ones.
+- ConsentGate suppresses marketing without consent and when the reader throws.
+
+**API tests**
+
+- GET defaults; PUT Service Email off; PUT Security off -> 400 notification.preference_locked; stale expectedVersion -> 409.
+
+**Playwright end-to-end tests**
+
+- Member opens Notification settings, turns off Email for updates, saves, reloads: the switch stays off and Security shows Always on.
+
+**Design**
+
+- docs/specs/18-notification.md 18.2 NotificationPreference, 18.4; docs/gaps/notification-brick.md P1 preferences and consent; docs/market/gaps.md CY2-4, CY2-8 (without suppression lists)
+
+### [x] NTF-10 Quiet hours in the member's time zone
+
+**Status:** Done | **Priority:** P1 | **Points:** 2 | **Area:** fullstack | **Cycle:** CY2-5
+
+As a member, I want push and text alerts held during my quiet hours and sent when they end, in my own time zone, so that the app never wakes me at night.
+
+**Acceptance criteria**
+
+- **Given** quiet hours are 22:00-07:00 in Asia/Kolkata and a Service Push delivery is created at 23:30 IST **when** intake schedules it **then** NextAttemptOn is 07:00 IST the next morning and the in-app item appears at once (NTF-007).
+- **Given** a Security or Urgent notification is created during quiet hours **when** intake schedules it **then** it is sent at once.
+- **Given** a member saves an unknown time zone id **when** PUT /api/notifications/preferences **then** 400 notification.invalid_time_zone is returned.
+- **Given** quiet hours start and end at the same time **when** the member saves **then** 400 notification.invalid_quiet_hours is returned.
+
+**Tasks**
+
+- [x] QuietHoursWindow rule (Domain/Rules) with TimeProvider
+- [x] Intake sets NextAttemptOn for deferred deliveries
+- [x] Quiet hours and time zone fields on the preferences screen; device time zone suggested on first open
+
+**1. UX**
+
+- On /notifications/preferences: a Quiet hours switch, From and To dropdowns in 30-minute steps (UX-05) and a Time zone dropdown with the device zone suggested ("Use my device time zone: Asia/Kolkata").
+- Copy: "We hold push and text alerts during these hours and send them when they end. Security alerts always come through."
+- States and accessibility as NTF-03; dropdowns labelled "Quiet hours start", "Quiet hours end", "Time zone". Mobile: the three fields stack; tablet and laptop: one row.
+
+**2. UI**
+
+- Part of NotificationPreferencesPanel (SelectField x3, switch). No new component.
+
+**3. Frontend**
+
+- helpers/listHalfHourTimes.ts and helpers/readDeviceTimeZone.ts (Intl.DateTimeFormat().resolvedOptions().timeZone) in the Public Portal; same request as NTF-03.
+
+**4. Backend**
+
+- Domain: QuietHoursWindow.NextAllowedOn(now, settings), validated in NotificationRecipientSetting.Update.
+- Intake applies it per delivery by channel and category.
+
+**5. Database**
+
+- No extra change (columns in AddNotificationPreferences).
+
+**6. Docker image**
+
+- Base images must include ICU time zone data (the .NET runtime images do; the chiseled images need the -extra variant or InvariantGlobalization off). Check the API image in BL-23-06.
+
+**7. Deployment**
+
+- Config: Notification:DefaultTimeZone Asia/Kolkata; Notification:QuietHours:DefaultStart 22:00, DefaultEnd 07:00.
+
+**8. Publish**
+
+- Release note: "Quiet hours: no push or text alerts at night." Web and EAS Update.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- Deferred deliveries wait in the table; the 07:00 burst is spread by the worker batch size (200 per run) and jitter.
+
+**Business rules**
+
+- `notification.quiet_hours_defer`: During quiet hours, Push, Sms and WhatsApp deliveries of Service and Marketing are deferred to the end of the window (defer, never drop); Email and InApp are not deferred.
+- `notification.quiet_hours_exempt`: Security and Transactional categories and Urgent priority ignore quiet hours.
+- `notification.time_zone_iana`: TimeZoneId is an IANA id resolved with TimeZoneInfo; default Notification:DefaultTimeZone (Asia/Kolkata); windows may cross midnight; daylight-saving gaps move the send to the first valid minute.
+- `notification.quiet_hours_default`: Quiet hours are on by default from 22:00 to 07:00 (owner request R-41).
+
+**Permissions and scope**
+
+- Same as NTF-03 (SignedIn, own settings only).
+
+**Privacy and safety**
+
+- The time zone is stored only for delivery timing and never shown to other members.
+
+**Events**
+
+- NotificationPreferencesChanged (from NTF-03) covers quiet-hours changes.
+
+**API error codes**
+
+- notification.invalid_time_zone (400), notification.invalid_quiet_hours (400).
+
+**Migrations**
+
+- Covered by AddNotificationPreferences (NTF-03).
+
+**Unit tests**
+
+- QuietHoursWindow: inside, outside, crossing midnight, equal bounds refused, unknown zone refused, DST gap in a DST zone.
+- Security and Urgent bypass; Email and InApp never deferred.
+
+**API tests**
+
+- PUT quiet hours with timeZoneId "Mars/Base" -> 400 notification.invalid_time_zone.
+
+**Playwright end-to-end tests**
+
+- Member sets quiet hours 21:00-06:00 and the device zone; after reload the values persist.
+
+**Design**
+
+- docs/specs/18-notification.md 18.4 "Quiet hours timezone-aware"; docs/market/gaps.md CY2-5
+
+### [x] NTF-07 In-app notification centre and bell with live unread count
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY2-2, CY2-3
+
+As a member, I want a bell with my unread count that updates instantly and a notification centre where I can open, mark read and dismiss alerts, so that I never miss an interest, message or update.
+
+**Acceptance criteria**
+
+- **Given** a member has 3 unread notifications **when** they open the Public Portal **then** the bell shows 3 and /notifications lists them newest first with time, unread marker and a View action.
+- **Given** the member is on any page with a live connection **when** a new interest arrives **then** the bell count rises within 2 seconds without a reload (realtime topic notification.created).
+- **Given** the live connection is unavailable **when** a new notification arrives **then** the count updates within 60 seconds through polling fallback.
+- **Given** the member opens a notification **when** it is marked read and the deep link opens **then** the target screen loads through its own authorized API; if access is gone it shows the neutral not-found state (NTF-017).
+- **Given** member B asks for member A's notification id **when** GET /api/notifications/{id} or POST /{id}/read **then** 404 notification.not_found is returned (NTF-016).
+- **Given** the member presses Mark all read while a new notification arrives **when** POST /api/notifications/read-all with upTo **then** only notifications created up to that time are marked read.
+
+**Tasks**
+
+- [x] NotificationCentreController (mine, unread-count, find, read, read-all, dismiss) and INotificationCentreService
+- [x] NotificationRealtimeRelay in the outbox dispatcher (IRealtimePublisher)
+- [x] api-client notificationsApi, notificationKeys, types; useRealtimeTopic invalidation of notificationKeys
+- [x] NotificationBell (navigation) in NavigationShell header for signed-in members; NotificationItemCard (engagement)
+- [x] Public Portal /notifications screen, hooks and navigation item
+
+**1. UX**
+
+- Page /notifications (design/ux/uxStandards.json): must show notifications newest first with time and unread marker, the unread count, and grouped items with their count (NTF-18). Primary action Open notification. Visible: notification row (pattern), Category filter (dropdown), Mark all read, Settings. Overflow per row: Mark read, Dismiss. Rules UX-01, UX-02, UX-03, UX-04, UX-05, UX-06, UX-07, UX-08, UX-10, UX-11, UX-12.
+- Bell: in the header of every signed-in page; badge shows 1-99 then "99+"; pressing opens /notifications (all devices; no dropdown preview this cycle). Hidden for guests (UX-08).
+- States: empty "You're all caught up. New interests, messages and updates appear here."; loading skeleton of 5 rows; error "Couldn't load notifications. Try again."; success toast "All marked as read". A small "Live updates paused, refreshing every minute" note when realtime is offline.
+- Accessibility: bell label "Notifications, 3 unread"; count changes announced politely (aria-live polite) at most once per 10 s; rows are buttons named by their title; unread marked by text "Unread" as well as colour.
+- Lean: bell in the top-right of the content header beside the account menu; sidebar shows a Notifications item with the count. Premium: bell in the glass top bar right side. Classic: bell beside the masthead links. Mobile: bell in the CompactHeader; list full-width with OverflowMenu as a bottom sheet. Tablet: drawer header. Laptop: list in a centred column (max width from layout tokens).
+
+**2. UI**
+
+- NotificationBell (navigation) and NotificationItemCard (engagement) in @matrimony/ui with props types in types/; NavigationShell gains an optional headerAccessory slot used by the Public Portal layout. Uses OverflowMenu, StatusBadge, ScreenContainer, Notice; tokens only; SkinTransition for list updates.
+- Figma: add "Notifications" to the Public Portal section of design/tokens/screens.json after merge (main session).
+
+**3. Frontend**
+
+- api-client: notificationsApi.listMine({ category, before, limit }), countUnread(), find(id), markRead(id), markAllRead({ upTo, category }), dismiss(id); notificationKeys.all/mine(filter)/unreadCount()/item(id); types NotificationItem, NotificationPage.
+- Public Portal: app/notifications/index.tsx (RequireSession), components/notifications/*, hooks useNotificationCentre and useUnreadCount (useRealtimeTopic('notification.created' | 'notification.unread_changed') invalidates notificationKeys; refetchInterval from useRealtimeAwareInterval(60_000)); mapper notificationItemMapper (deep link -> router path); navigationItems adds Notifications (audience signedIn, group Account).
+
+**4. Backend**
+
+- Api: NotificationCentreController [Route("api/notifications")] with SignedIn actions; each action one expression (User.ReadUserId()).
+- BusinessLogicServices: INotificationCentreService, NotificationItemMapper, NotificationRealtimeRelay (publishes after commit from NotificationOutboxDispatcher).
+- MCP: notification_list_mine (ReadOnly) for a given user id replaces the removed scaffold list tool.
+
+**5. Database**
+
+- No change. Queries use the recipient index; unread count is a COUNT over (RecipientUserId, ReadOn null, DismissedOn null).
+
+**6. Docker image**
+
+- No change to the images.
+
+**7. Deployment**
+
+- Feature switch: the portal-ui setting can hide the Notifications tab and bell (hideTabs: notifications). Realtime off (Integrations:Realtime None) leaves polling.
+
+**8. Publish**
+
+- Release note: "New: a notification centre with a live bell." Web: next Public Portal deploy. Android/iOS: EAS Update (JS only).
+
+**9. Traffic controller**
+
+- Routes under /api/notifications (existing prefix). Unread-count polling at most 1 request per minute per offline client. Per-user limit 120 requests/minute on /api/notifications/* fits the existing API limit (600/min/IP).
+- Responses Cache-Control: no-store (gateway default).
+
+**10. Resource controller**
+
+- Realtime push replaces most polling; expected load one indexed COUNT per new notification per recipient. No new job.
+
+**Business rules**
+
+- `notification.recipient_only`: Every member route filters by the caller's user id; another member's id returns 404 notification.not_found (existence not leaked).
+- `notification.read_idempotent`: Read and dismiss are idempotent; dismissed items leave the list but count as read.
+- `notification.read_all_bounded`: read-all marks only items created at or before upTo (default now) and optionally one category.
+- `notification.list_paged`: GET /mine is cursor-paged (before = CreatedOn,Id), limit 1-50 (default 20), newest first; category filter optional; response includes unreadCount.
+- `notification.realtime_hint`: After commit, the outbox dispatcher publishes notification.created {notificationId, typeCode, category, unreadCount} and notification.unread_changed {unreadCount} to the recipient's user group through IRealtimePublisher; payloads never contain rendered text.
+- `notification.polling_fallback`: Clients poll GET /mine/unread-count every 60 s only while the realtime connection is not connected.
+
+**Permissions and scope**
+
+- GET /api/notifications/mine, GET /mine/unread-count, GET /{id}, POST /{id}/read, POST /read-all, POST /{id}/dismiss: AuthorizationPolicies.SignedIn, recipient only. Staff and delegates see their own notifications only this cycle (family copy is later).
+
+**Privacy and safety**
+
+- Bell count and list are never cached by shared proxies (no-store).
+- Realtime hints carry ids and counts only; text is fetched through the API.
+
+**Events**
+
+- NotificationsRead (user id, count) to the outbox for the unread_changed push.
+- Realtime topics notification.created and notification.unread_changed.
+
+**API error codes**
+
+- notification.not_found (404), notification.invalid_cursor (400).
+
+**SharedKernel contracts**
+
+- IRealtimePublisher, RealtimeMessage, RealtimeTopics (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Realtime/): implemented by Matrimony.Integrations.SignalR (BL-20-08); used by 18 Notification, 09 Chat; change: new (wave 0)
+
+**Migrations**
+
+- None beyond AddNotificationCore (ReadOn, DismissedOn and the recipient index exist).
+
+**Unit tests**
+
+- Centre service filters by recipient; foreign id -> notification.not_found.
+- read-all honours upTo and category.
+- Realtime relay publishes ids and counts only.
+- notificationItemMapper maps every catalogue deep link to a portal route.
+
+**API tests**
+
+- Member A cannot read or mark member B's notification (404).
+- GET /mine?limit=2 twice with the cursor returns 4 distinct items in order.
+- unread-count drops after read-all.
+
+**Playwright end-to-end tests**
+
+- Member B sends an interest to member A; A's bell shows 1 within 2 s without reload; A opens it and lands on Interests; the bell clears.
+- With the hub blocked, the bell updates within 60 s.
+- Empty state for a new member.
+
+**Design**
+
+- docs/specs/18-notification.md 18.5, 18.6; docs/gaps/notification-brick.md P0 member endpoints and centre; BL-15-08; JP7-04; docs/market/gaps.md CY2-2, CY2-3
+
+### [x] NTF-18 Group repeated alerts and cap external sends per hour
+
+**Status:** Done | **Priority:** P1 | **Points:** 2 | **Area:** backend | **Cycle:** CY2-7
+
+As a member receiving many interests or messages, I want them grouped into one alert and at most a few pushes an hour, so that alerts stay useful instead of spammy.
+
+**Acceptance criteria**
+
+- **Given** an unread interest.received notification with group key interest.received exists **when** another interest.received request arrives **then** the existing in-app item becomes "You have 2 new interests" (GroupCount 2, moved to the top) instead of a new row.
+- **Given** the member already got 3 external interest.received sends in the last hour **when** a fourth arrives **then** its Push/Email/Sms deliveries are Suppressed with rate_capped and the in-app group is still updated.
+- **Given** the grouped item was read **when** a new request with the same group key arrives **then** a new item starts a new group.
+
+**Tasks**
+
+- [x] GroupPolicy and ExternalSendCap in the catalogue; grouped template variants in the seed
+- [x] Intake merge path and cap check
+
+**1. UX**
+
+- Grouped rows read "You have 3 new interests" with the latest time; opening goes to the list behind it (Interests, the conversation). UX-12 plain copy.
+
+**2. UI**
+
+- NotificationItemCard shows a count chip when GroupCount > 1 (NTF-07 component).
+
+**3. Frontend**
+
+- NotificationItem type gains groupCount; mapper chooses the grouped label.
+
+**4. Backend**
+
+- Domain: GroupPolicy, ExternalSendCap (Domain/Rules); UserNotification.MergeOccurrence(now, rendered).
+- Repository: FindOpenGroupAsync(recipient, groupKey), CountExternalSendsSinceAsync(recipient, type, since).
+
+**5. Database**
+
+- Migration AddNotificationGrouping (see migrations).
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Caps are catalogue constants this cycle (owner request R-43 defaults); configuration later with the admin screens.
+
+**8. Publish**
+
+- Release note: "Fewer, smarter alerts: repeated alerts are grouped."
+
+**9. Traffic controller**
+
+- Reduces outbound provider traffic.
+
+**10. Resource controller**
+
+- One indexed lookup and one count per request; negligible.
+
+**Business rules**
+
+- `notification.group_unread`: A request whose type has a group policy merges into the recipient's newest unread, undismissed item with the same GroupKey: GroupCount + 1, LastOccurredOn = now, re-rendered with the grouped template variant; the inbox entry records MergedIntoNotificationId.
+- `notification.external_cap`: Per recipient and type, external sends are capped per rolling hour by the catalogue (interest.received 3, chat.message_received 1 per conversation per 10 minutes, search.new_matches 1 per day); extras are Suppressed rate_capped (owner request R-43).
+- `notification.group_keys`: Group keys come from producers: interest.received, chat:{conversationId}, photo_request.received; the catalogue decides whether a type may group.
+
+**Permissions and scope**
+
+- None (intake rule).
+
+**Privacy and safety**
+
+- Grouped text never lists the senders' names.
+
+**Events**
+
+- NotificationCreated is published for a merge too (same id, new count) so the bell updates.
+
+**API error codes**
+
+- Suppression reason rate_capped (stored, not returned).
+
+**Migrations**
+
+- Notification AddNotificationGrouping: UserNotifications gains GroupKey, GroupCount (default 1), LastOccurredOn; index (RecipientUserId, GroupKey, ReadOn); NotificationInboxEntries gains MergedIntoNotificationId.
+
+**Unit tests**
+
+- Merge into an unread group; new group after read; cap suppresses the fourth external send in an hour; caps reset after an hour (fake time).
+
+**API tests**
+
+- Three interests to one member -> one in-app item with groupCount 3.
+
+**Playwright end-to-end tests**
+
+- Two members send interests to A; A's centre shows "You have 2 new interests".
+
+**Design**
+
+- docs/market/gaps.md CY2-7 (complaint N5 alert spam)
+
+### [x] NTF-17 Move every notification producer onto the Notification brick
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY2-1
+
+As a member, I want every alert the platform promises (profile approved, photo request, saved-search matches, shortlist reminder, account access, onboarding progress, password changed) to appear in my notification centre and follow my preferences, so that "You get an in-app notification" is true.
+
+**Acceptance criteria**
+
+- **Given** a profile is published **when** the Profile outbox dispatches ProfilePublished **then** the member has a profile.published item in /notifications and no INotificationDispatcher call is made by Profile.
+- **Given** a shortlist reminder is due **when** ShortlistNotificationSubscriber runs **then** a shortlist.reminder item appears with a deep link to the list.
+- **Given** a member changes their password **when** CredentialWriter saves **then** an identity.password_changed Security notification is requested (InApp and Email), after the credential save.
+- **Given** the solution is scanned **when** the architecture test runs **then** INotificationDispatcher is referenced only by the Notification brick, Integrations, Identity ChallengeDelivery and Tenant InvitationIssuer (secret-bearing sends).
+- **Given** Member or Profile publish a notification **when** the request is built **then** it carries ids and allowed variables only, never the whole event payload (NTF-014).
+
+**Tasks**
+
+- [x] Identity: CredentialWriter and PasswordChangedNotice use the publisher (ChallengeDelivery stays on the secret path)
+- [x] Member: MemberNotificationSubscriber; Profile: ProfileNotificationSubscriber and PhotoAccessNotificationSubscriber
+- [x] Search: SavedSearchAlertRunner; Shortlist: ShortlistNotificationSubscriber; Onboarding: OnboardingNotifier
+- [x] Update the producers' unit tests to a fake publisher; NotificationDispatcherUsageTests architecture test
+
+**1. UX**
+
+- No new page. Copy on Shortlist UpcomingReminders ("You get an in-app notification") becomes true; no wording change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change (items show through NTF-07).
+
+**4. Backend**
+
+- Edits only these files and their tests: Identity CredentialWriter.cs, PasswordChangedNotice.cs; Member MemberNotificationSubscriber.cs; Profile ProfileNotificationSubscriber.cs, PhotoAccessNotificationSubscriber.cs; Search SavedSearchAlertRunner.cs; Shortlist ShortlistNotificationSubscriber.cs; Onboarding OnboardingNotifier.cs; plus the deterministic id helper GuidExtensions.ToDeterministicGuid in SharedKernel Extensions (wave 0).
+- Architecture test in tests/Matrimony.Notification.Tests scans the src tree for INotificationDispatcher references against the allowlist.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Deploy together with or after NTF-01. Rollback: redeploy the previous build; producers fall back to the old direct calls.
+
+**8. Publish**
+
+- Release note: "Profile, photo request, saved search, shortlist and account alerts now appear in your notification centre." Server only.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change; producers' outbox jobs now also run intake in-process (a few inserts per event).
+
+**Business rules**
+
+- `notification.producers_use_contract`: Producers call INotificationRequestPublisher with SourceModule, SourceEventId (their outbox message id), recipient user id, type code, allowed variables, deep link and group key.
+- `notification.secret_path_allowlist`: Only secret-bearing sends (OTP, contact verification, password reset, tenant invitation) may call INotificationDispatcher directly; an architecture test enforces the allowlist.
+- `notification.source_event_id`: Producers without an outbox message (Identity password change, Search alert runner, Onboarding notifier) use a deterministic SourceEventId (UUIDv5 of brick, record id and occurrence) so retries de-duplicate.
+
+**Permissions and scope**
+
+- Unchanged in every producer.
+
+**Privacy and safety**
+
+- MemberNotificationSubscriber and ProfileNotificationSubscriber stop passing the event payload; they pass ids and status only.
+- Shortlist reminders keep notes private: only the list name id and the reminder id are sent.
+
+**Events**
+
+- Producers' events unchanged; each produces notification.requested.v1 on the bus.
+
+**API error codes**
+
+- None new.
+
+**SharedKernel contracts**
+
+- INotificationRequestPublisher (src/BuildingBlocks/Matrimony.SharedKernel/Notifications/INotificationRequestPublisher.cs): implemented by 18 Notification (NTF-01); used by 01 Identity, 02 Member, 03 Profile, 05 Search, 08 Shortlist, System 01 Onboarding (this story); 07 Interest (INT-44); 09 Chat (CHAT-11); change: new consumers
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- Each moved subscriber publishes the expected type code, recipient, variables and group key (fake publisher).
+- Member and Profile requests contain no payload key outside the allowlist.
+- NotificationDispatcherUsageTests fails on a new direct reference.
+
+**API tests**
+
+- Publish a profile, request a photo, run a saved-search alert: three items in /api/notifications/mine for the right recipients.
+
+**Playwright end-to-end tests**
+
+- Staff approve a profile in the Data Entry Portal; the member sees "Your profile is live" in the bell.
+
+**Design**
+
+- docs/gaps/notification-brick.md "Producers" row, contradictions 2 and 4, P1 "Migrate every producer"
+
+### [x] CHAT-17 Suspended, closed or merged members cannot chat
+
+**Status:** Done | **Priority:** P0 | **Points:** 2 | **Area:** backend | **Cycle:** CY2-6
+
+As a member, I want chat to stop when the other person's membership is suspended, closed or merged, so that I am never talking to an account the bureau has stopped.
+
+**Acceptance criteria**
+
+- **Given** member B's membership is Suspended **when** member A opens or sends in their conversation **then** the request is refused with the neutral chat.not_available and nothing is stored.
+- **Given** member A's own membership is Suspended **when** A sends a message **then** chat.restricted is returned.
+- **Given** the status reader is unavailable **when** a send is attempted **then** the send is refused (fails closed) and the client may retry.
+- **Given** B is reactivated **when** A sends again **then** the message is accepted.
+
+**Tasks**
+
+- [x] ChatEligibility reads both members' status
+- [x] Unit tests for suspended sender, suspended recipient and reader failure
+
+**1. UX**
+
+- Thread shows the existing notice for chat.not_available: "You can't message this member right now." No new page.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change (describeError already maps the codes).
+
+**4. Backend**
+
+- ChatEligibility gains IMemberStatusReader; the check runs before the privacy decision to save a call.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- No flag (defect fix). Rollback: redeploy.
+
+**8. Publish**
+
+- Release note: "Chat respects membership status." Server only.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- One batched status read per send; indexed.
+
+**Business rules**
+
+- `chat.member_status_required`: ChatEligibility also requires both members to be Active through IMemberStatusReader (batched for the pair) on open and on every send; this closes missing-parts P0-5 for Chat.
+- `chat.neutral_refusal`: The other member's status is never named; the refusal is chat.not_available. The caller's own restriction returns chat.restricted.
+
+**Permissions and scope**
+
+- Unchanged (SignedIn; delegates with Communication access).
+
+**Privacy and safety**
+
+- A suspension is not disclosed to the other member.
+
+**Events**
+
+- None new.
+
+**API error codes**
+
+- chat.not_available (400), chat.restricted (400) (existing codes).
+
+**SharedKernel contracts**
+
+- IMemberStatusReader (src/BuildingBlocks/Matrimony.SharedKernel/Members/IMemberStatusReader.cs): implemented by 02 Member (existing); used by 09 Chat (new consumer); change: none
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- Eligibility refuses suspended recipient (not_available), suspended sender (restricted), reader exception (refused).
+
+**API tests**
+
+- Staff suspend B, then A POSTs a message -> 400 chat.not_available; reactivate -> 201.
+
+**Playwright end-to-end tests**
+
+- Covered by the API test; no new screen.
+
+**Design**
+
+- docs/reports/missing-parts-2026-12-12.md 3.1 item 4 (P0-5)
+
+### [x] CHAT-16 Delivered state on my messages
+
+**Status:** Done | **Priority:** P1 | **Points:** 2 | **Area:** fullstack | **Cycle:** CY2-6
+
+As a member, I want to see whether my message has reached the other person's app (Sent, then Delivered), so that I know it went through without seeing whether they read it.
+
+**Acceptance criteria**
+
+- **Given** member B's app fetches or receives messages up to sequence 12 **when** B's client calls POST /api/chat/conversations/{id}/delivered with upToSequence 12 **then** B's LastDeliveredSequence becomes 12 and MessagesDelivered is written to the outbox.
+- **Given** member A views the thread **when** A's messages up to 12 are rendered **then** they show Delivered; later ones show Sent.
+- **Given** a client sends upToSequence beyond the conversation's LastSequence **when** the request is handled **then** it is capped at LastSequence.
+- **Given** a lower upToSequence than stored arrives **when** the request is handled **then** nothing changes (monotonic).
+
+**Tasks**
+
+- [x] ConversationPreference.MarkDelivered, migration with backfill
+- [x] POST /conversations/{id}/delivered; counterpart delivered sequence in the conversation response
+- [x] chatApi.markDelivered; thread marks delivered after each fetch; ChatMessageBubble shows Sent or Delivered on own messages
+
+**1. UX**
+
+- Page /chat/[conversationId]: must show gains "Sent or Delivered on my messages". Status text under the last own message only ("Delivered"), not on every bubble, to keep the thread calm. Rules UX-06, UX-11, UX-12.
+- Accessibility: the status is text, not only an icon; bubble label "You, 10:42, Delivered".
+- Mobile, tablet, laptop and every experience: same placement under the last own bubble.
+
+**2. UI**
+
+- ChatMessageBubble (Public Portal components/chat) gains a deliveryState prop; tokens only.
+
+**3. Frontend**
+
+- api-client: chatApi.markDelivered(conversationId, upToSequence, memberUserId?); ConversationResponse gains counterpartDeliveredSequence.
+- useChatThread calls markDelivered after messages load (debounced 1 s); helpers/readDeliveryState.ts.
+
+**4. Backend**
+
+- ConversationService.MarkDeliveredAsync; action on ConversationActionController; mapper adds counterpartDeliveredSequence.
+- MarkRead also advances delivered.
+
+**5. Database**
+
+- Migration AddDeliveredSequence with backfill (see migrations).
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migration before the API. Rollback: redeploy; the column is additive.
+
+**8. Publish**
+
+- Release note: "See when your message is delivered." Web and EAS Update.
+
+**9. Traffic controller**
+
+- One small POST per thread fetch, debounced; within the existing API limit.
+
+**10. Resource controller**
+
+- Negligible.
+
+**Business rules**
+
+- `chat.delivered_monotonic`: LastDeliveredSequence only moves forward and never past LastSequence; reading implies delivered (MarkRead also raises it).
+- `chat.delivered_not_read`: The sender sees Sent or Delivered only; read state stays private to the reader (read receipts are later, CY2-13).
+- `chat.delivered_participant_only`: Only the participant (or their delegate with Communication access) may mark their own delivery; non-participants get chat.not_found.
+
+**Permissions and scope**
+
+- SignedIn; optional memberUserId for delegates with MemberAccessArea.Communication (as other chat routes).
+
+**Privacy and safety**
+
+- Delivered reveals that the recipient's app was open at some point; owner request R-46 confirms showing it by default.
+
+**Events**
+
+- MessagesDelivered (conversation id, member user id, up-to sequence) in ChatOutboxMessages; CHAT-07 pushes it to the sender.
+
+**API error codes**
+
+- chat.not_found (404).
+
+**SharedKernel contracts**
+
+- ChatEventTypes (src/BuildingBlocks/Matrimony.SharedKernel/Chat/ChatEventTypes.cs): implemented by 09 Chat; used by 09 Chat realtime relay; change: add MessagesDelivered (wave 0)
+
+**Migrations**
+
+- Chat AddDeliveredSequence: ConversationPreferences gains LastDeliveredSequence (bigint, default 0) and LastDeliveredOn; backfill LastDeliveredSequence = LastReadSequence.
+
+**Unit tests**
+
+- MarkDelivered is monotonic and capped; MarkRead raises delivered.
+
+**API tests**
+
+- B marks delivered 3; A's GET conversation shows counterpartDeliveredSequence 3; non-participant gets 404.
+
+**Playwright end-to-end tests**
+
+- A sends; B opens the thread; A's last message shows Delivered.
+
+**Design**
+
+- docs/market/gaps.md CY2-6 (delivered state); docs/gaps/chat-brick.md decision 7
+
+### [x] CHAT-11 New-message notifications through the Notification brick
+
+**Status:** Done | **Priority:** P1 | **Points:** 2 | **Area:** backend | **Cycle:** CY2-6
+
+As a member, I want a notification when a connection messages me, grouped per conversation and silent for conversations I muted, so that I notice new messages without a flood.
+
+**Acceptance criteria**
+
+- **Given** B sends A a message in an unmuted conversation **when** the Chat outbox dispatches MessageSent **then** a chat.message_received request is published for A with group key chat:{conversationId} and deep link /chat/{conversationId}.
+- **Given** A muted the conversation **when** B sends a message **then** no notification is requested.
+- **Given** the Notification brick is unavailable **when** the message is sent **then** the message is stored and readable; the outbox retries the notification later (CHAT-015).
+- **Given** B sends 5 messages in a minute **when** A opens the centre **then** one grouped item "New messages in a conversation" is shown (NTF-18).
+
+**Tasks**
+
+- [x] ChatNotificationSubscriber (IChatEventSubscriber) with mute check
+- [x] Unit tests with a fake publisher
+
+**1. UX**
+
+- No new page; items appear in /notifications (NTF-07) and open the conversation.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- ChatNotificationSubscriber registered in ChatBusinessLogicRegistration; uses SourceEventId = outbox message id.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Needs NTF-01 deployed (DI resolves INotificationRequestPublisher). Merge after the Notification brick.
+
+**8. Publish**
+
+- Release note with NTF-07.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- One intake per message (grouped); negligible.
+
+**Business rules**
+
+- `chat.notify_unmuted_only`: ChatNotificationSubscriber requests chat.message_received only when the recipient's ConversationPreference is not muted and the conversation is Active.
+- `chat.notify_no_content`: The request carries conversation id and sequence only; never message text or the sender's name.
+- `chat.persist_before_notify`: Notification requests run from the outbox after the message commit; a notification failure never fails a send.
+
+**Permissions and scope**
+
+- Unchanged.
+
+**Privacy and safety**
+
+- Lock-screen and in-app text is generic ("New message from a connection").
+
+**Events**
+
+- Consumes its own MessageSent; produces notification.requested.v1 via INotificationRequestPublisher.
+
+**API error codes**
+
+- None new.
+
+**SharedKernel contracts**
+
+- INotificationRequestPublisher (src/BuildingBlocks/Matrimony.SharedKernel/Notifications/INotificationRequestPublisher.cs): implemented by 18 Notification (NTF-01); used by 09 Chat; change: new consumer
+- NotificationTemplateCodes (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Notifications/NotificationTemplateCodes.cs): implemented by socket constants; used by 09 Chat, 18 Notification; change: add ChatMessageReceived = "chat.message_received" (wave 0)
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- Muted conversation -> no request; unmuted -> one request with group key and no text.
+
+**API tests**
+
+- B sends A two messages; A's /api/notifications/mine has one grouped chat item.
+
+**Playwright end-to-end tests**
+
+- A receives a message while on Matches; the bell rises; opening the item lands in the conversation.
+
+**Design**
+
+- docs/gaps/chat-brick.md Notifications row (CHAT-11, CHAT-015)
+
+### [x] CHAT-07 Real-time chat delivery with reconnect sync and polling fallback
+
+**Status:** Done | **Priority:** P0 | **Points:** 5 | **Area:** fullstack | **Cycle:** CY2-6
+
+As a connected member, I want new messages and conversation changes to appear instantly, and to catch up without duplicates after my connection drops, so that chatting feels live.
+
+**Acceptance criteria**
+
+- **Given** A and B both have the conversation open with live connections **when** B sends a message **then** A sees it within 1 second (P95) without a reload, fetched through GET messages?after={lastSequence}.
+- **Given** A's connection drops for 2 minutes while B sends 3 messages **when** A reconnects **then** A's thread fetches after its last sequence once and shows exactly the 3 messages in order (CHAT-014).
+- **Given** A's realtime connection cannot be established **when** A has the thread open **then** the thread polls every 4 seconds and the list every 10 seconds as today.
+- **Given** B is blocked by A or the conversation is closed **when** the change commits **then** both open threads switch to the suspended or closed notice within 1 second (topic chat.conversation_changed).
+- **Given** B's app marks messages delivered **when** MessagesDelivered commits **then** A's last message switches to Delivered live.
+- **Given** a third member's connection **when** a message is sent in A and B's conversation **then** it receives nothing (only the participants' user groups are addressed).
+
+**Tasks**
+
+- [x] ChatRealtimeSubscriber and topic payload mapper
+- [x] useChatThread and useChatConversations subscribe to chat topics (useRealtimeTopic), fetch after the last sequence, merge by sequence
+- [x] Replace fixed refetchInterval with useRealtimeAwareInterval(4_000 / 10_000)
+- [x] Unit tests for the subscriber and the merge helper
+
+**1. UX**
+
+- Pages /chat and /chat/[conversationId]: new messages slide in with SkinTransition (respecting reduced motion); the list reorders live. A quiet line "Live updates paused, refreshing every few seconds" shows only when realtime is offline. Rules UX-06, UX-07, UX-09, UX-10.
+- Accessibility: new incoming messages announced politely (aria-live polite) with "New message"; focus never jumps.
+- Mobile, tablet, laptop in every experience: unchanged layouts; the thread keeps the scroll position unless the member is at the bottom.
+
+**2. UI**
+
+- No new shared component; ChatThread and ConversationCard in the Public Portal use the realtime status for the paused line (Notice, tokens only).
+
+**3. Frontend**
+
+- Public Portal hooks: useChatThread (useRealtimeTopic('chat.message_sent'|'chat.messages_delivered'|'chat.conversation_changed') filtered by conversationId -> fetch after sequence via chatApi.listMessages({ after }) and setQueryData merge), useChatConversations (invalidate chatKeys.conversations()).
+- helpers/mergeMessagesBySequence.ts; refetch on realtime reconnect (useRealtimeStatus transitions to connected).
+
+**4. Backend**
+
+- ChatRealtimeSubscriber in Chat.BusinessLogicServices/Services, registered with the other IChatEventSubscribers; ChatRealtimePayloadMapper in Mappers.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change in this story (hub and backplane in BL-20-08 and BL-23-06).
+
+**7. Deployment**
+
+- Kill switch: Integrations:Realtime None -> polling everywhere. Needs BL-20-08 merged first.
+
+**8. Publish**
+
+- Release note: "Chat is now live: messages appear instantly." Web and EAS Update.
+
+**9. Traffic controller**
+
+- Uses /hubs/realtime (BL-23-06). Polling drops from 15 requests/minute per open thread to 1 fetch per message.
+
+**10. Resource controller**
+
+- Each message triggers two group sends (both participants); with the Redis backplane one publish per send. API memory per connection is covered in BL-23-06.
+
+**Business rules**
+
+- `chat.realtime_after_commit`: ChatRealtimeSubscriber (IChatEventSubscriber) publishes through IRealtimePublisher only from the outbox after commit (persist before delivery).
+- `chat.realtime_hint_only`: Topics carry ids and sequences only: chat.message_sent {conversationId, sequence}, chat.conversation_changed {conversationId, status}, chat.messages_delivered {conversationId, upToSequence}; clients fetch content through the authorized REST API, which rechecks participation.
+- `chat.realtime_participants`: Messages go to the two participants' member user groups; delegates acting for a member keep the polling fallback this cycle.
+- `chat.sync_by_sequence`: Clients merge by sequence and drop duplicates; on reconnect they fetch after the highest sequence they hold (no server-side replay).
+- `chat.polling_fallback`: Polling runs only while the realtime status is not connected (useRealtimeAwareInterval).
+
+**Permissions and scope**
+
+- Hub connection: any signed-in user, joined only to their own user group (BL-20-08). REST unchanged.
+
+**Privacy and safety**
+
+- No message text or names travel on the realtime channel.
+
+**Events**
+
+- Realtime topics chat.message_sent, chat.conversation_changed, chat.messages_delivered from MessageSent, ConversationSuspended/Reactivated/Closed and MessagesDelivered.
+
+**API error codes**
+
+- None new (REST codes unchanged).
+
+**SharedKernel contracts**
+
+- IRealtimePublisher, RealtimeTopics (src/BuildingBlocks/Matrimony.Integrations.Abstractions/Realtime/): implemented by Matrimony.Integrations.SignalR (BL-20-08); used by 09 Chat; change: new consumer
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- ChatRealtimeSubscriber maps each event to its topic and addresses both participants only.
+- mergeMessagesBySequence drops duplicates and keeps order.
+
+**API tests**
+
+- Hub client as A receives chat.message_sent after B posts; a hub client as C receives nothing.
+
+**Playwright end-to-end tests**
+
+- Two browser contexts A and B: B sends, A sees it within 1 s with no polling request in between.
+- A goes offline (network emulation) while B sends 3 messages; A reconnects and shows exactly 3 new messages.
+- With the hub route blocked, messages still arrive within 4 s.
+
+**Design**
+
+- docs/specs/09-chat.md CHAT-07, CHAT-014; docs/gaps/chat-brick.md Real-time row; BL-15-01; JP5-01; docs/market/gaps.md CY2-3, CY2-6
 
