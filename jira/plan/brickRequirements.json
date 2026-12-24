@@ -154,7 +154,8 @@
       "Profile completion % from configurable weights: Basic 15, Personal 10, Family 15, Education 10, Career 15, Lifestyle 10, Religion/Horoscope 10, Preferences 10, Photos 5.",
       "Submit for verification; admin review screen with approve, reject (with reason), suspend, publish and deactivate.",
       "Duplicate detection on name, date of birth, phone and email, with an authorized override.",
-      "Audit history of every field and status change, including matchmaker changes.",
+      "Audit history of every field and status change, including matchmaker changes."
+,
       "Brick 03 specification (implemented): stable Profile aggregate with PRF- number, ProfileFor, ManagedBy, version, completion and quality; lifecycle Draft, Submitted, Published, Rejected, Suspended, Unpublished, Archived.",
       "Every accepted update creates a ProfileVersion snapshot; restoring a version creates a new version.",
       "Field catalogue with platform, tenant and branch overrides (label, help, placeholder, order, visible, editable, required, public, searchable, ranges, lengths, pattern) under platform guardrails.",
@@ -556,27 +557,21 @@
   },
   {
     "folder": "16.Verification", "title": "Verification", "group": "Trust & Platform", "schema": "verification", "sdlcEpic": "EPIC-14: Profile Verification & Privacy",
-    "mvp": "Phone, email, photo and profile verification with checklist, remarks, history and badge. ID and professional verification in V1.",
-    "purpose": "Multi-level verification so members can trust each other: profile, email, phone, identity, photo, document and professional verification.",
-    "actors": [["Member", "Submits verifications"], ["Verification Staff / Matchmaker", "Reviews and decides"]],
-    "portals": { "public": "Submit, see badges", "dataEntry": "Verification queue, checklist, remarks", "metadata": "Required verifications per tenant" },
-    "stories": [
-      { "text": "As a member, I want to verify my phone and email so that my profile can be submitted.", "priority": "P0" },
-      { "text": "As verification staff, I want a checklist and remarks per profile so that reviews are consistent.", "priority": "P0" },
-      { "text": "As a member, I want a verified badge so that others trust my profile.", "priority": "P1" }
-    ],
-    "acceptance": [
-      { "story": "Review", "scenarios": [["a reviewer marks a document as Needs Information", "the member opens their profile", "they see what is needed and can resubmit"], ["a review decision is made", "it is saved", "it is added to verification history with reviewer and time"]] }
-    ],
-    "functional": ["Verification types: profile, email, phone, identity, photo, document, professional.", "Verification checklist per profile.", "Remarks, decision and history.", "Badges on the profile.", "Resubmission after rejection or Needs Information."],
-    "rules": ["Phone verification is required before profile submission.", "ID documents are visible only to verifiers and deleted after the retention period."],
+    "mvp": "Age, education and job compared with a document by bureau staff, with a stated scope, one appeal, expiry and a badge that names the detail. Government ID and address wait for the legal decision.",
+    "purpose": "Let members trust specific details. A result says exactly what was checked, how, when and until when; it never vouches for the whole person.",
+    "actors": [["Member or family manager", "Asks for a check, agrees, uploads, withdraws, appeals"], ["Matchmaker, branch or platform staff", "Reviews inside their own scope"], ["Other members", "Read what was checked on profiles, matches and search"]],
+    "portals": {"public": "Verification centre, What was checked on profiles, search filter", "dataEntry": "Checks queue, private documents, decision, who did what", "metadata": "Later: policy and check types per tenant"},
+    "stories": [{"text": "As a member, I want a chosen detail compared with a document so that families trust it.", "priority": "P0"}, {"text": "As a reviewer, I want one page with the detail, the documents and the decision so that reviews are fast and fair.", "priority": "P0"}, {"text": "As a member, I want a second reviewer when I disagree so that mistakes are corrected.", "priority": "P1"}],
+    "acceptance": [{"story": "Review", "scenarios": [["a reviewer asks for another document", "the member opens Verification", "they read the reason and can add a document"], ["a decision is made", "it is saved", "reviewer, time and reason are in the history and the member is told"]]}, {"story": "Badge", "scenarios": [["a checked detail changes on the profile", "the change is saved", "the badge ends"]]}],
+    "functional": ["Checks for age, education and job; government ID and address are listed as disabled.", "Consent with a wording version before any document.", "Private documents: PDF, JPG or PNG, 5 files of 10 MB, scanned, streamed only to the assigned reviewer.", "Queue with bureau and branch scope, a 24-hour hold per reviewer, listed reasons.", "One appeal within 30 days, decided by someone else.", "Job checks end after 12 months with a reminder; renewals keep the history.", "Badges on profiles, matches and search, and a search filter."],
+    "rules": ["A badge names the exact detail; the word Verified never stands alone.", "An upload alone never approves anything.", "A reviewer never decides about themselves or a check they asked for or uploaded to, and opens every document before approving.", "Documents are deleted 30 days after the decision, at once on withdrawal or account deletion.", "Every opening of a document is recorded."],
     "aggregate": "VerificationCase",
-    "entities": [["Verification", "verification.verifications"], ["VerificationRequest", "verification.verification_requests"], ["VerificationDocument", "verification.verification_documents"], ["VerificationReview", "verification.verification_reviews"], ["VerificationHistory", "verification.verification_history"]],
-    "states": "NotStarted -> Pending -> UnderReview -> Approved | Rejected | NeedsInformation\nRejected / NeedsInformation -> Resubmission -> Pending",
-    "events": { "publishes": ["VerificationSubmitted", "VerificationApproved", "VerificationRejected"], "consumes": ["ProfileSubmitted"] },
-    "nonFunctional": ["Documents encrypted in Blob Storage."],
-    "jiraStoryGroups": [{ "title": "Profile verification stories", "prefix": "PF-11-" }],
-    "questions": ["Accepted ID types?", "Third-party ID verification provider?"],
+    "entities": [["VerificationCase", "verification.VerificationCases"], ["VerificationEvidence", "verification.VerificationEvidence"], ["VerificationReview", "verification.VerificationReviews"], ["VerificationResult", "verification.VerificationResults"], ["VerificationAppeal", "verification.VerificationAppeals"], ["VerificationAuditEntry", "verification.VerificationAuditEntries"]],
+    "states": "EvidencePending -> Submitted -> InReview -> Verified | Rejected | Inconclusive | EvidencePending\nRejected | Inconclusive -> Appealed -> Verified | Rejected | Inconclusive\nVerified -> Expired | Withdrawn; any open state -> Withdrawn",
+    "events": {"publishes": ["VerificationSubmitted", "VerificationMoreInformationRequested", "VerificationApproved", "VerificationNotApproved", "VerificationAppealUpheld", "VerificationExpiringSoon", "VerificationExpired", "VerificationClaimChanged", "VerificationWithdrawn"], "consumes": ["ProfileSectionUpdated", "MemberDeletionRequested"]},
+    "nonFunctional": ["No document content, file name or note in logs or events.", "A real malware scanner before production."],
+    "jiraStoryGroups": [{"title": "Profile verification stories", "prefix": "PF-11-"}],
+    "questions": ["Legal basis for government ID and address checks?", "Third-party ID verification provider?"],
     "sources": ["1278162", "2588673", "2719746"]
   },
   {

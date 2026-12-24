@@ -41,6 +41,7 @@ configMapGenerator:
       - Integrations__FileStorage=LocalDisk
       - Integrations__LocalFileRoot=/app/App_Data/files
       - Integrations__IdentityVerification=ManualReview
+      - Integrations__MalwareScanning=TestSignature
       - Integrations__Cache=Memory
       - Integrations__BackgroundJobs=InProcess
       - Integrations__EventBus=InProcess

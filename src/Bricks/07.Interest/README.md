@@ -46,7 +46,7 @@ Detailed requirements: [REQUIREMENTS.md](REQUIREMENTS.md)
 | Contract (SharedKernel) | Implementation | What it returns |
 |-------------------------|----------------|-----------------|
 | `IInterestConnectionReader` | `InterestConnectionReader` | Whether two members have an active connection. |
-| `IInterestHistoryReader` | `InterestHistoryReader` (INT-43) | The distinct user ids a member has contacted in either direction: every open request, plus Accepted and Declined (`InterestHistoryRules.ContactedStatuses`). Withdrawn, Expired, Cancelled and Blocked requests are left out. Ids only, never statuses, messages or dates. Used by Search to hide already-contacted profiles (SRCH-36). |
+| `IInterestHistoryReader` | `InterestHistoryReader` (INT-43, SRCH-37) | `ListContactsAsync`: each member contacted in either direction with the standing the caller may see (`Sent`, `Received`, `Accepted`, `Declined`). Withdrawn and expired requests do not count, and a request held for review is not revealed to its receiver (`InterestHistoryRules`). |
 
 ## Cycle 1 rules
 

@@ -255,3 +255,39 @@ All accessed on 2026-12-14. Search snippets are noted where the page itself coul
 - No notification-centre, quiet-hours or unsubscribe page was found for any Indian matrimony site; that is weak evidence of absence, not proof.
 - Aisle, family-member and bureau-staff alert facilities are poorly documented publicly.
 - Delivery speed, opt-out rates and notification volume per user were not found for any competitor.
+
+## Cycle 3: verification and trust badges
+
+Researched 2026-12-24 for the theme "Trust you can see". Question: what do competitors check, and does another member learn what was checked, how, when and until when?
+
+| Service | What is checked | What other members see | Validity or date shown | Source |
+|---------|-----------------|------------------------|------------------------|--------|
+| BharatMatrimony | Six points announced in 2019; ID, liveness and face match through a provider | Badges per area | n/f | [S51][S52] |
+| Shaadi.com | Selfie compared with profile photos | A blue tick | n/f | [S53] |
+| Jeevansathi | ID document and selfie through Onfido (now Entrust) | A verified mark | n/f | [S54] |
+| Bumble | Photo and government ID, two badges | Badges and a verified-only filter | n/f | [S28][S30] |
+| Hinge | Selfie video | A badge | n/f | [S55] |
+
+What this shows:
+
+- Checks are about the person's face or ID. Education and job, which matrimony families ask about first, are rarely compared with a document in public view.
+- A tick is a single moment. No service found states when the check was made or when it ends.
+- None explains to the reader what the tick does not prove.
+
+### Cycle 3 sources
+
+All accessed on 2026-12-24.
+
+| ID | Source | URL |
+|----|--------|-----|
+| S51 | Deccan Chronicle: BharatMatrimony launches 6 point verification (2019) | https://www.deccanchronicle.com/technology/in-other-news/310719/bharatmatrimony-launches-6-point-verification-for-safety-of-matrimony.html |
+| S52 | Bureau: how BharatMatrimony onboards trustworthy users (vendor page) | https://bureau.id/resources/blog/how-bharat-matrimony-is-onboarding-trustworthy-users |
+| S53 | Shaadi help: what is selfie verification | https://support.shaadi.com/support/solutions/articles/155000007907-what-is-selfie-verification-and-why-is-it-needed- |
+| S54 | Entrust newsroom: Jeevansathi and Onfido | https://www.entrust.com/company/newsroom/jeevansathi-and-onfido-team-up-to-enable-trusted-matchmaking |
+| S55 | Hinge help: what is Selfie Verification | https://help.hinge.co/hc/en-us/articles/10303221435539-What-is-Selfie-Verification- |
+| S56 | The Leaflet: India's DPDP Rules 2025, a detailed reading | https://theleaflet.in/amp/story/explainer/indias-new-digital-personal-data-protection-rules-2025-a-detailed-reading |
+
+### Limits of the cycle 3 research
+
+- "n/f" means not found in the public pages read, not proof that it is missing inside the apps.
+- S52 and S54 are written by the vendors.

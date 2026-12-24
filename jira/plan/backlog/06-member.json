@@ -1011,6 +1011,124 @@
           "Confluence: Member Management section 4.13",
           "docs/gaps/member-brick.md #12"
         ]
+      },
+      {
+        "id": "MEM-34",
+        "cycle": "CY3-6",
+        "agent": "member-brick",
+        "title": "Keep managers and staff inside their own rights",
+        "area": "backend",
+        "priority": "P0",
+        "points": 3,
+        "status": "Done",
+        "story": "As a member, I want people who help me to keep only the rights I gave them, so that nobody can widen their own access.",
+        "acceptance": [
+          [
+            "a manager edits their own link or sets a right they do not hold",
+            "the change is sent",
+            "it is refused with 403"
+          ],
+          [
+            "staff list members, assigned members or change history",
+            "the list loads",
+            "only members in their bureau or branch are listed"
+          ],
+          [
+            "staff without MEMBER.VIEW list members",
+            "the request is sent",
+            "it is refused"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "member.grant_only_own_rights",
+            "text": "A manager can only give rights they hold, never on their own link, and cannot remove the member's own link."
+          },
+          {
+            "code": "member.staff_scope",
+            "text": "Staff reads go through StaffMemberGuard."
+          }
+        ],
+        "permissions": [
+          "MEMBER.VIEW"
+        ],
+        "privacy": [
+          "Closes cross-bureau reads."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "member.forbidden",
+          "history.forbidden"
+        ],
+        "contracts": [
+          {
+            "name": "StaffMemberGuard",
+            "file": "src/BuildingBlocks/Matrimony.SharedKernel/Authorization",
+            "implementedBy": "SharedKernel",
+            "usedBy": "02 Member, 06 Matching, 19 Admin",
+            "change": "new"
+          }
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "ManagerAccessRules",
+            "status": "Done"
+          },
+          {
+            "title": "Scope on member lists and change history",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/16-verification.md",
+          "docs/process/cycles/cycle-3.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "docs/gaps/member-brick.md P0-1 and P0-2."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change; uploads stay under the existing request size limit."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "ManagerAccessRulesTests",
+            "StaffScopeCoverageTests"
+          ],
+          "e2e": [
+            "06, 07"
+          ]
+        }
       }
     ]
   }
