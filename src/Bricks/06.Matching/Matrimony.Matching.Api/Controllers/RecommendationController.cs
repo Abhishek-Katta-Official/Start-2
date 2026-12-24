@@ -1,4 +1,5 @@
 using Matrimony.Endpoints;
+using Matrimony.Endpoints.Authorization;
 using Matrimony.Matching.BusinessLogicServices.Interfaces;
 using Matrimony.SharedKernel;
 using Microsoft.AspNetCore.Authorization;
@@ -23,9 +24,9 @@ public sealed class RecommendationController(IMatchRecommendationService matchRe
         matchRecommendationService.DismissAsync(User.ReadUserId(), candidateUserId, cancellationToken).ToOkAsync();
 
     [HttpGet("members/{memberUserId:guid}/recommendations")]
-    [Authorize(Policy = AuthorizationPolicies.Staff)]
+    [RequirePermission("MATCHING.RECOMMENDATION.VIEW")]
     public Task<IResult> ListTodayMembersRecommendationsAsync(Guid memberUserId, CancellationToken cancellationToken) =>
-        matchRecommendationService.ListTodayAsync(memberUserId, cancellationToken).ToOkAsync();
+        matchRecommendationService.ListTodayForStaffAsync(User.ReadUserId(), memberUserId, cancellationToken).ToOkAsync();
 
     [HttpPost("recalculate")]
     [Authorize(Policy = AuthorizationPolicies.PlatformAdmin)]

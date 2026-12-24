@@ -14,6 +14,8 @@ public static class LinkErrors
 
     public static BusinessRuleException GrantBeyondOwnAccess() => new("member.grant_beyond_access", "You can't grant access you don't have.");
 
+    public static BusinessRuleException OwnLinkProtected() => new("member.own_link_protected", "Only the member or the bureau can change the member's own access.");
+
     public static BusinessRuleException GrantInactive() => new("member.grant_inactive", "This access grant has already ended.");
 
     public static BusinessRuleException ExpiryInPast() => new("member.expiry_in_past", "The expiry must be in the future.");

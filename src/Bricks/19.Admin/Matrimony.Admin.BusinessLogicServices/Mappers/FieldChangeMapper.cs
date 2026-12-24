@@ -9,7 +9,7 @@ public static class FieldChangeMapper
 {
     private const int DefaultTake = 100;
 
-    private const int MaximumTake = 500;
+    public const int MaximumTake = 500;
 
     public static FieldChangeResponse MapToResponse(this FieldChangeRecord record) =>
         new(record.Id, record.SubjectUserId, record.Area, record.Field, record.OldValue, record.NewValue, record.ChangedBy, record.ChangedOn, record.Status.ToString(), record.RevertedOn);

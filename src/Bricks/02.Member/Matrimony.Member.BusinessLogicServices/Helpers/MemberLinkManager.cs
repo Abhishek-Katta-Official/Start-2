@@ -18,7 +18,7 @@ public sealed class MemberLinkManager(IMemberUserRepository links, IUserDirector
         var flags = new ManagerFlags(request.IsPrimary, request.CanManageMembership, request.CanEditProfile, request.CanReceiveNotifications);
         return request.IdentityUserId is { } userId && guarded.Access.IsStaffInScope
             ? (await LinkDirectAsync(guarded.Member, userId, relationship, flags, request.Reason, context, cancellationToken), null)
-            : Invite(guarded.Member.Id, relationship, flags, context);
+            : await InviteAsync(guarded, relationship, flags, context, cancellationToken);
     }
 
     public async Task<MemberUser> AcceptAsync(Guid actorUserId, string code, ChangeContext context, CancellationToken cancellationToken)
@@ -31,22 +31,39 @@ public sealed class MemberLinkManager(IMemberUserRepository links, IUserDirector
         return link;
     }
 
-    public async Task<MemberUser> UpdateAsync(MemberUser link, UpdateLinkRequest request, CancellationToken cancellationToken)
+    public async Task<MemberUser> UpdateAsync(MemberAccess access, Guid actorUserId, MemberUser link, UpdateLinkRequest request, CancellationToken cancellationToken)
     {
         var existing = await links.ListByMemberAsync(link.MemberId, cancellationToken);
-        MemberLinkRules.EnsurePrimaryRemains(existing, link, request.IsPrimary);
-        link.ChangeRelationship(EnumReader.Read<ManagerRelationship>(request.RelationshipType, "Relationship"));
-        link.ChangeFlags(new ManagerFlags(request.IsPrimary, request.CanManageMembership, request.CanEditProfile, request.CanReceiveNotifications));
-        MemberLinkRules.KeepSinglePrimary(existing, link);
+        var (relationship, flags) = ReadChange(request);
+        ManagerAccessRules.EnsureCanChange(LinkActor.From(access, actorUserId, existing), link, relationship, flags);
+        ApplyChange(existing, link, relationship, flags);
         return link;
     }
 
-    public async Task<MemberUser> RevokeAsync(MemberAccount member, MemberUser link, string? reason, ChangeContext context, CancellationToken cancellationToken)
+    private static (ManagerRelationship Relationship, ManagerFlags Flags) ReadChange(UpdateLinkRequest request) =>
+        (EnumReader.Read<ManagerRelationship>(request.RelationshipType, "Relationship"), new ManagerFlags(request.IsPrimary, request.CanManageMembership, request.CanEditProfile, request.CanReceiveNotifications));
+
+    private static void ApplyChange(IReadOnlyList<MemberUser> existing, MemberUser link, ManagerRelationship relationship, ManagerFlags flags)
     {
-        MemberLinkRules.EnsurePrimaryRemains(await links.ListByMemberAsync(member.Id, cancellationToken), link, false);
+        MemberLinkRules.EnsurePrimaryRemains(existing, link, flags.IsPrimary);
+        link.ChangeRelationship(relationship);
+        link.ChangeFlags(flags);
+        MemberLinkRules.KeepSinglePrimary(existing, link);
+    }
+
+    public async Task<MemberUser> RevokeAsync(GuardedMember guarded, MemberUser link, string? reason, ChangeContext context, CancellationToken cancellationToken)
+    {
+        var existing = await links.ListByMemberAsync(guarded.Member.Id, cancellationToken);
+        ManagerAccessRules.EnsureCanRevoke(LinkActor.From(guarded.Access, context.ActorUserId ?? Guid.Empty, existing), link);
+        MemberLinkRules.EnsurePrimaryRemains(existing, link, false);
+        EndLink(guarded.Member, link, reason, context);
+        return link;
+    }
+
+    private static void EndLink(MemberAccount member, MemberUser link, string? reason, ChangeContext context)
+    {
         link.Revoke(reason, context);
         if (link.IdentityUserId is { } userId) member.RecordEvent(MemberEventTypes.MemberUserUnlinked, context, userId, ("reason", reason));
-        return link;
     }
 
     public (MemberUser Link, string InvitationCode) Reissue(MemberUser link, DateTimeOffset now)
@@ -74,9 +91,11 @@ public sealed class MemberLinkManager(IMemberUserRepository links, IUserDirector
         return existing;
     }
 
-    private (MemberUser Link, string? InvitationCode) Invite(Guid memberId, ManagerRelationship relationship, ManagerFlags flags, ChangeContext context)
+    private async Task<(MemberUser Link, string? InvitationCode)> InviteAsync(GuardedMember guarded, ManagerRelationship relationship, ManagerFlags flags, ChangeContext context, CancellationToken cancellationToken)
     {
+        var existing = await links.ListByMemberAsync(guarded.Member.Id, cancellationToken);
+        ManagerAccessRules.EnsureCanInvite(LinkActor.From(guarded.Access, context.ActorUserId ?? Guid.Empty, existing), existing, relationship, flags);
         var code = InvitationCodes.Generate();
-        return (links.Add(MemberUser.Invite(memberId, relationship, flags, InvitationCodes.Hash(code), context)), code);
+        return (links.Add(MemberUser.Invite(guarded.Member.Id, relationship, flags, InvitationCodes.Hash(code), context)), code);
     }
 }

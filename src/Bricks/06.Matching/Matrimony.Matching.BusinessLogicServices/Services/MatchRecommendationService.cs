@@ -4,6 +4,7 @@ using Matrimony.Matching.BusinessLogicServices.Mappers;
 using Matrimony.Matching.Domain.Repositories;
 using Matrimony.Matching.DTOs.Responses;
 using Matrimony.SharedKernel;
+using Matrimony.SharedKernel.Authorization;
 using Matrimony.SharedKernel.Extensions;
 using Matrimony.SharedKernel.Matching;
 
@@ -14,6 +15,8 @@ public sealed class MatchRecommendationService(
     DailyRecommendationRefresher refresher,
     IMatchRecommendationRepository recommendations,
     MatchPrivacyGuard privacy,
+    MatchMemberStatusFilter memberStatus,
+    StaffMemberGuard staffGuard,
     TimeProvider timeProvider) : IMatchRecommendationService
 {
     public async Task<IReadOnlyList<MatchRecommendationResponse>> ListTodayAsync(Guid memberUserId, CancellationToken cancellationToken)
@@ -21,6 +24,12 @@ public sealed class MatchRecommendationService(
         var member = await profiles.RequirePublishedAsync(memberUserId, cancellationToken);
         await refresher.EnsureFreshAsync(member, cancellationToken);
         return await ListCardsAsync(memberUserId, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<MatchRecommendationResponse>> ListTodayForStaffAsync(Guid staffUserId, Guid memberUserId, CancellationToken cancellationToken)
+    {
+        await staffGuard.RequireAsync(staffUserId, memberUserId, "MATCHING.RECOMMENDATION.VIEW", cancellationToken);
+        return await ListTodayAsync(memberUserId, cancellationToken);
     }
 
     public async Task<IReadOnlyList<MatchRecommendationResponse>> DismissAsync(Guid memberUserId, Guid candidateUserId, CancellationToken cancellationToken)
@@ -34,7 +43,7 @@ public sealed class MatchRecommendationService(
 
     private async Task<IReadOnlyList<MatchRecommendationResponse>> ListCardsAsync(Guid memberUserId, CancellationToken cancellationToken)
     {
-        var today = await recommendations.ListActiveForMemberOnAsync(memberUserId, timeProvider.GetUtcNow().ToDateOnly(), cancellationToken);
+        var today = await memberStatus.KeepActiveAsync(await recommendations.ListActiveForMemberOnAsync(memberUserId, timeProvider.GetUtcNow().ToDateOnly(), cancellationToken), cancellationToken);
         return (await privacy.KeepVisibleAsync(memberUserId, today, cancellationToken)).MapToResponses(await profiles.MapPublishedByUserAsync(cancellationToken));
     }
 }

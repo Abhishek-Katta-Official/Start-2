@@ -40,12 +40,12 @@ public sealed class MemberController(IMemberAccountService service) : Controller
         service.ListMyMembershipsAsync(User.ReadUserId(), cancellationToken).ToOkAsync();
 
     [HttpGet("assigned")]
-    [Authorize(Policy = AuthorizationPolicies.Staff)]
+    [RequirePermission("MEMBER.VIEW")]
     public Task<IResult> ListAssignedAsync(Guid matchmakerId, CancellationToken cancellationToken) =>
-        service.ListAssignedAsync(matchmakerId, cancellationToken).ToOkAsync();
+        service.ListAssignedAsync(User.ReadUserId(), matchmakerId, cancellationToken).ToOkAsync();
 
     [HttpGet]
-    [Authorize(Policy = AuthorizationPolicies.Staff)]
+    [RequirePermission("MEMBER.VIEW")]
     public Task<IResult> ListAsync(CancellationToken cancellationToken) =>
         service.ListAsync(User.ReadUserId(), cancellationToken).ToOkAsync();
 

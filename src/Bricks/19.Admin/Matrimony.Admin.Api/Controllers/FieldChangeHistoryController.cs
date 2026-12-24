@@ -17,7 +17,7 @@ public sealed class FieldChangeHistoryController(IFieldChangeHistoryService serv
     [HttpGet]
     [Authorize(Policy = AuthorizationPolicies.Staff)]
     public Task<IResult> ListAsync([FromQuery] FieldChangeHistoryRequest request, CancellationToken cancellationToken) =>
-        service.ListAsync(request, cancellationToken).ToOkAsync();
+        service.ListForStaffAsync(User.ReadUserId(), request, cancellationToken).ToOkAsync();
 
     [HttpPost("{id:guid}/revert")]
     [RequirePermission("MEMBER.HISTORY.REVERT")]

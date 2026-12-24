@@ -18,12 +18,18 @@ public sealed class MemberAccountService(
     MemberAccessGuard guard,
     MemberDetailsReader details,
     MemberScopeResolver scopes,
+    MemberCoverageFilter coverage,
     MyMembershipReader memberships,
     MemberStartFlow startFlow,
     MemberChangeCommitter committer) : IMemberAccountService
 {
     public async Task<MemberAccountResponse?> FindMineAsync(Guid userId, CancellationToken cancellationToken) =>
         (await repository.FindByUserAsync(userId, cancellationToken))?.MapToResponse();
+
+    public async Task<MemberAccountResponse?> FindForStaffAsync(Guid actorUserId, Guid userId, CancellationToken cancellationToken) =>
+        await repository.FindByUserAsync(userId, cancellationToken) is { } member
+            ? (await guard.EnsureAsync(actorUserId, member, MemberOperation.View, cancellationToken)).Member.MapToResponse()
+            : null;
 
     public async Task<MemberAccountResponse> StartAsync(Guid actorUserId, Guid userId, StartMemberRequest request, CancellationToken cancellationToken)
     {
@@ -51,8 +57,8 @@ public sealed class MemberAccountService(
         return member.Status == target ? member.MapToResponse() : await committer.CommitAsync((await startFlow.ChangeStatusAsync(actorUserId, member, target, cancellationToken)).MapToResponse(), cancellationToken);
     }
 
-    public async Task<IReadOnlyList<MemberAccountResponse>> ListAssignedAsync(Guid matchmakerId, CancellationToken cancellationToken) =>
-        (await repository.ListByMatchmakerAsync(matchmakerId, cancellationToken)).MapToResponses();
+    public async Task<IReadOnlyList<MemberAccountResponse>> ListAssignedAsync(Guid actorUserId, Guid matchmakerId, CancellationToken cancellationToken) =>
+        (await coverage.KeepCoveredAsync(actorUserId, await repository.ListByMatchmakerAsync(matchmakerId, cancellationToken), cancellationToken)).MapToResponses();
 
     public async Task<IReadOnlyList<MemberAccountResponse>> ListAsync(Guid actorUserId, CancellationToken cancellationToken) =>
         (await repository.SearchAsync(MemberSearchMapper.MapToListAllCriteria(await scopes.ReadAsync(actorUserId, cancellationToken)), cancellationToken)).Rows.Select(row => row.Member).MapToResponses();

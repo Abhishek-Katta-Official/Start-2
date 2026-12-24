@@ -7,6 +7,8 @@ public interface IMemberAccountService
 {
     Task<MemberAccountResponse?> FindMineAsync(Guid userId, CancellationToken cancellationToken);
 
+    Task<MemberAccountResponse?> FindForStaffAsync(Guid actorUserId, Guid userId, CancellationToken cancellationToken);
+
     Task<MemberAccountResponse> StartAsync(Guid actorUserId, Guid userId, StartMemberRequest request, CancellationToken cancellationToken);
 
     Task<MemberAccountResponse> ChoosePathAsync(Guid userId, ChoosePathRequest request, CancellationToken cancellationToken);
@@ -15,7 +17,7 @@ public interface IMemberAccountService
 
     Task<MemberAccountResponse> ChangeStatusAsync(Guid actorUserId, Guid userId, ChangeMemberStatusRequest request, CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<MemberAccountResponse>> ListAssignedAsync(Guid matchmakerId, CancellationToken cancellationToken);
+    Task<IReadOnlyList<MemberAccountResponse>> ListAssignedAsync(Guid actorUserId, Guid matchmakerId, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<MemberAccountResponse>> ListAsync(Guid actorUserId, CancellationToken cancellationToken);
 

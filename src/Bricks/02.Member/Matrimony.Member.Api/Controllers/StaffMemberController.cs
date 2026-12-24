@@ -15,8 +15,8 @@ namespace Matrimony.Member.Api.Controllers;
 public sealed class StaffMemberController(IMemberAccountService service) : ControllerBase
 {
     [HttpGet]
-    public Task<IResult> FindMineAsync(Guid userId, CancellationToken cancellationToken) =>
-        service.FindMineAsync(userId, cancellationToken).ToOkOrNotFoundAsync();
+    public Task<IResult> FindForStaffAsync(Guid userId, CancellationToken cancellationToken) =>
+        service.FindForStaffAsync(User.ReadUserId(), userId, cancellationToken).ToOkOrNotFoundAsync();
 
     [HttpPut]
     public Task<IResult> StartAsync(Guid userId, StartMemberRequest request, CancellationToken cancellationToken) =>

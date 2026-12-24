@@ -36,16 +36,16 @@ public sealed class MemberUserService(
 
     public async Task<MemberUserResponse> UpdateAsync(Guid actorUserId, Guid memberId, Guid linkId, UpdateLinkRequest request, CancellationToken cancellationToken)
     {
-        await guard.RequireAsync(actorUserId, memberId, MemberOperation.LinkUser, cancellationToken);
+        var guarded = await guard.RequireAsync(actorUserId, memberId, MemberOperation.LinkUser, cancellationToken);
         var link = await links.FindAsync(memberId, linkId, cancellationToken) ?? throw MemberErrors.NotFound();
-        return await committer.CommitAsync((await linkManager.UpdateAsync(link, request, cancellationToken)).MapToResponse(), cancellationToken);
+        return await committer.CommitAsync((await linkManager.UpdateAsync(guarded.Access, actorUserId, link, request, cancellationToken)).MapToResponse(), cancellationToken);
     }
 
     public async Task<MemberUserResponse> RevokeAsync(Guid actorUserId, Guid memberId, Guid linkId, string? reason, CancellationToken cancellationToken)
     {
         var guarded = await guard.RequireAsync(actorUserId, memberId, MemberOperation.RevokeUser, cancellationToken);
         var link = await links.FindAsync(memberId, linkId, cancellationToken) ?? throw MemberErrors.NotFound();
-        var revoked = await linkManager.RevokeAsync(guarded.Member, link, reason, clock.For(actorUserId), cancellationToken);
+        var revoked = await linkManager.RevokeAsync(guarded, link, reason, clock.For(actorUserId), cancellationToken);
         return await committer.CommitAsync(revoked.MapToResponse(), cancellationToken);
     }
 
