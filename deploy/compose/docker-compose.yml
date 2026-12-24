@@ -73,6 +73,8 @@ services:
       Cors__PortalOrigins__0: http://localhost:8081
       Cors__PortalOrigins__1: http://localhost:8082
       Cors__PortalOrigins__2: http://localhost:8083
+      Integrations__Realtime: SignalR
+      Integrations__RealtimeBackplane: Redis
     ports:
       - "127.0.0.1:${API_PORT:-5001}:8080"
     volumes:
@@ -91,6 +93,8 @@ services:
     image: matrimony-mcp:local
     environment:
       <<: *dotnet-environment
+      Integrations__Realtime: None
+      Integrations__RealtimeBackplane: None
     ports:
       - "127.0.0.1:${MCP_PORT:-5002}:8080"
     volumes:

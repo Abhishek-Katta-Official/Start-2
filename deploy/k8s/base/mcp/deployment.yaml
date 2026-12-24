@@ -53,6 +53,11 @@ spec:
             - name: http
               containerPort: 8080
               protocol: TCP
+          env:
+            - name: Integrations__Realtime
+              value: None
+            - name: Integrations__RealtimeBackplane
+              value: None
           envFrom:
             - configMapRef:
                 name: matrimony-app-config

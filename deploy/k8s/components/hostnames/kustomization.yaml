@@ -27,6 +27,11 @@ replacements:
           name: matrimony-api-photo-requests
         fieldPaths:
           - spec.hostnames.0
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api-realtime
+        fieldPaths:
+          - spec.hostnames.0
   - source:
       kind: ConfigMap
       name: matrimony-hostnames
@@ -50,6 +55,11 @@ replacements:
       - select:
           kind: HTTPRoute
           name: matrimony-api-photo-requests
+        fieldPaths:
+          - spec.hostnames.1
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api-realtime
         fieldPaths:
           - spec.hostnames.1
       - select:
@@ -92,6 +102,11 @@ replacements:
           - spec.hostnames.2
       - select:
           kind: HTTPRoute
+          name: matrimony-api-realtime
+        fieldPaths:
+          - spec.hostnames.2
+      - select:
+          kind: HTTPRoute
           name: matrimony-data-entry-portal
         fieldPaths:
           - spec.hostnames.0
@@ -126,6 +141,11 @@ replacements:
       - select:
           kind: HTTPRoute
           name: matrimony-api-photo-requests
+        fieldPaths:
+          - spec.hostnames.3
+      - select:
+          kind: HTTPRoute
+          name: matrimony-api-realtime
         fieldPaths:
           - spec.hostnames.3
       - select:
