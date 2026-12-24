@@ -37,7 +37,7 @@ async function proposeAndAnswer(staff: Page, member: Page, narrator: JourneyNarr
     await goToSection(staff, 'My members');
     await clickOn(staff, staff.getByText(new RegExp(cast.divya.firstName)).first());
     await typeInto(staff, 'Find a candidate', cast.karthik.profileNumber);
-    await choose(staff, 'Candidate', await readOption(staff, cast));
+    await chooseCandidate(staff, cast);
     await typeInto(staff, 'Why this match', 'Same city, and both of you want to stay close to your parents.');
     await press(staff, 'Propose this match');
     await pointAt(staff, staff.getByText(/^Why this match: Same city/).first());
@@ -51,12 +51,10 @@ async function proposeAndAnswer(staff: Page, member: Page, narrator: JourneyNarr
   });
 }
 
-async function readOption(staff: Page, cast: Cast) {
+async function chooseCandidate(staff: Page, cast: Cast) {
+  await expect(staff.getByText(/Showing \d+ of/)).toHaveCount(0);
   await clickOn(staff, staff.getByRole('combobox', { name: /^Candidate/ }).first());
-  const option = staff.getByRole('option', { name: new RegExp(cast.karthik.profileNumber) }).first();
-  const label = (await option.innerText()).trim();
-  await staff.keyboard.press('Escape');
-  return label;
+  await clickOn(staff, staff.getByRole('dialog').getByRole('radio').filter({ hasText: cast.karthik.profileNumber }).first());
 }
 
 async function permissionInUse(staff: Page, member: Page, narrator: JourneyNarrator, cast: Cast) {

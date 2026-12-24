@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-103](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-103) | Build | 07.Interest, 08.Shortlist, 09.Chat, 18.Notification | 36 | 24 | 67% |
+| [SCRUM-103](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-103) | Build | 07.Interest, 08.Shortlist, 09.Chat, 18.Notification | 38 | 26 | 68% |
 
 ## Purpose
 
@@ -199,7 +199,7 @@ As a platform admin, I want to edit the text of every notification per channel a
 - Preview with sample data
 - Templates screen
 
-## Done in this backlog (19)
+## Done in this backlog (21)
 
 ### [x] BL-15-09 Shortlist profiles for an assisted member
 
@@ -745,6 +745,105 @@ As a member, I want interest received, accepted and other interest alerts in my 
 **Design**
 
 - docs/market/gaps.md CY2-7; docs/gaps/notification-brick.md US-18-01
+
+### [x] INT-46 Interests in a member's name only with permission
+
+**Status:** Done | **Priority:** P0 | **Points:** 2 | **Area:** backend | **Cycle:** CY4-6
+
+As a member, I want staff to send or answer interests for me only when I allow it.
+
+**Acceptance criteria**
+
+- **Given** no permission **when** any staff account sends an interest for me **then** it is refused.
+- **Given** permission to send only **when** someone's interest is waiting and staff send one back **then** it is refused, because it would answer for me.
+
+**Tasks**
+
+- [x] Interests in a member's name only with permission
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `interest.delegated`: interest.send and interest.answer are asked separately, also when a new interest would accept a waiting one.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- matchmaker.permission_missing
+
+**SharedKernel contracts**
+
+- undefined (undefined): implemented by undefined; used by undefined; change: undefined
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- InterestDelegationRulesTests
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+- 03-interests.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
 
 ### [x] NTF-15 Safe notification socket: masked logging and failure classification
 
@@ -2208,4 +2307,98 @@ As a connected member, I want new messages and conversation changes to appear in
 **Design**
 
 - docs/specs/09-chat.md CHAT-07, CHAT-014; docs/gaps/chat-brick.md Real-time row; BL-15-01; JP5-01; docs/market/gaps.md CY2-3, CY2-6
+
+### [x] CHAT-18 Reading a chat clears its notification
+
+**Status:** Done | **Priority:** P2 | **Points:** 1 | **Area:** backend | **Cycle:** CY4-7
+
+As a member, I want the bell to stop counting messages I have read.
+
+**Acceptance criteria**
+
+- **Given** an unread message notification **when** I open the conversation **then** the notification is read.
+- **Given** the notification store is down **when** I open the conversation **then** reading still works.
+
+**Tasks**
+
+- [x] Reading a chat clears its notification
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `chat.clear_on_read`: The notification clears when nothing is unread in that conversation.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- None.
+
+**SharedKernel contracts**
+
+- undefined (undefined): implemented by undefined; used by undefined; change: undefined
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- ChatNotificationClearerTests
+
+**Playwright end-to-end tests**
+
+- 09-notifications.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
 

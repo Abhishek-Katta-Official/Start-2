@@ -75,6 +75,8 @@ Compares the full Brick 02 Member Management specification ([docs/specs/02-membe
 
 ### P1
 
+**Cycle 4 (MEM-35):** staff can no longer give Communication or FullManagement access, name someone as the member, or give access to themselves or a colleague. **Still open:** staff receive the code of an invitation they create, so they could accept it with a private account. The code should go to the invited person's phone. The member is notified when a link is added.
+
 | # | Gap | Spec / test | Story | Evidence |
 |---|-----|-------------|-------|----------|
 | P1-1 | **Outbox delivery is not reliably per-consumer.** (a) `MemberOutboxDispatcher` calls every subscriber with `Task.WhenAll`, so if one fails the whole message is retried and the others receive it again. There is no inbox or deduplication, and no per-subscriber status. (b) The sweep runs once a day (`30 0 * * *`), plus right after each commit, so a failed message can wait up to 24 hours. (c) The after-commit dispatch and the sweep can run at the same time with no claim or lock. (d) The envelope has no `SchemaVersion`, `CorrelationId`, `CausationId` or `TenantId` (baseline common event envelope). | 5.8, MEM-NFR-008, baseline 0 | MEM-25, BL-20-02 | `Services/MemberOutboxDispatcher.cs`, `MemberOutboxSchedule.cs`, `SharedKernel/Members/MemberEventEnvelope` |

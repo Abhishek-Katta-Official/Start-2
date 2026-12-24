@@ -105,7 +105,7 @@ Status values: **Done** (works as the spec asks, with a project decision where n
 | Comparison (`/compare`, `/compare/fields`) | Partial | No profile completeness or employment type; Interest status is only Connected / Not connected (no sent, pending, declined). `/compare/fields` has no auth requirement beyond the group. | SH-17, SH-18 |
 | Reminders | Done | | SH-21 |
 | Sharing (`/{id}/access-grants`, `/access-grants/{id}`, `/shared-with-me`) | Missing | | SH-24 |
-| Matchmaker access | Partial | Only the flat default-list endpoints for staff (list, add, remove) with no scope check; named lists, notes, tags, reminders and comparison are member-only. | SH-25, SH-032 |
+| Matchmaker access | Partial | Default list only, and only for the assigned matchmaker with the member's `shortlist.manage` permission (cycle 4, SH-41). Named lists, notes, tags, reminders and comparison stay member-only. | SH-25, SH-41 |
 | Settings and statistics | Partial | `PUT /settings` is PlatformAdmin only; `GET /statistics` is anonymous and counts every entry in memory. | SH-26, SH-27 |
 | MCP tools | Partial | Read tools only; `shortlist_list_lists` writes (creates the default list). No authentication (host-wide note). | SH-26 |
 
@@ -234,7 +234,7 @@ Status values: **Done** (works as the spec asks, with a project decision where n
 | SH-22 Reminder worker | Partial | No owner re-check, no `FAILED` state. |
 | SH-23 Notification | Partial | In-app only; no dedupe key. |
 | SH-24 Sharing and access grants | Missing | |
-| SH-25 Matchmaker access | Partial | Unscoped default-list endpoints only. |
+| SH-25 Matchmaker access | Partial | Default list, with the member's permission (SH-41). |
 | SH-26 Permissions and policies | Missing | No `SHORTLIST.*` permissions, no staff scope, no tenant isolation; anonymous statistics endpoint. |
 | SH-27 Configuration management | Partial | Platform-only settings; many spec properties missing. |
 | SH-28 Configuration publishing | Missing | |

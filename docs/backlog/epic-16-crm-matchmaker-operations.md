@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-104](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-104) | Build | 12.Matchmaker, 13.Crm | 14 | 5 | 36% |
+| [SCRUM-104](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-104) | Build | 12.Matchmaker, 13.Crm | 26 | 16 | 62% |
 
 ## Purpose
 
@@ -30,7 +30,7 @@ Implement leads, lead sources and qualification, matchmaker assignment and workl
 | [ ] To Do | [SCRUM-164](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-164) | Story | JP5-05 - Schedule a family meeting |
 | [ ] To Do | [SCRUM-165](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-165) | Story | JP6-01 - Record family discussions |
 
-## To do: missing work (7)
+## To do: missing work (8)
 
 ### [ ] BL-16-01 Capture and track leads
 
@@ -148,7 +148,1131 @@ As a platform admin, I want to define lead sources, pipeline stages and the maxi
 - Workload limit per tenant
 - Apply limit in matchmaker selection
 
-## Done in this backlog (0)
+### [ ] MM-01 Matchmaker records without leaks
 
-None yet.
+**Status:** In Progress | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY4-6
+
+As a member, I want to see who the matchmakers are without their account details, so that I can choose one safely.
+
+**Acceptance criteria**
+
+- **Given** a signed-in member **when** they list matchmakers **then** name, languages, experience and free places are shown, and no user or tenant id.
+- **Given** a supervisor **when** they create, edit or suspend a matchmaker **then** the record changes and it is audited (open).
+
+**Tasks**
+
+- [x] Listing without ids, staff record list
+- [~] Create, edit and suspend matchmakers
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `matchmaker.listing`: The public list holds no user id and no tenant id.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- None.
+
+**Migrations**
+
+- AddMatchmakerService
+
+**Unit tests**
+
+- AssignmentTests
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
+
+## Done in this backlog (11)
+
+### [x] MM-02 One matchmaker at a time, with history and reason
+
+**Status:** Done | **Priority:** P0 | **Points:** 8 | **Area:** backend | **Cycle:** CY4-2
+
+As a member, I want to know who looks after me and why that changed, so that there are no surprises.
+
+**Acceptance criteria**
+
+- **Given** a member has a matchmaker **when** another one is assigned **then** the old assignment ends with a reason and its permission ends.
+- **Given** a member moves to another branch **when** the move is saved **then** the assignment and the permission end.
+
+**Tasks**
+
+- [x] One matchmaker at a time, with history and reason
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- MatchmakerAssignments with a filtered unique index on the active row.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `matchmaker.single_active`: At most one active assignment per member.
+- `matchmaker.source_of_truth`: MemberAccount.MatchmakerId follows the assignment.
+
+**Permissions and scope**
+
+- MATCHMAKER.ASSIGNMENT.VIEW
+- MATCHMAKER.ASSIGNMENT.MANAGE
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- MatchmakerAssigned
+- MatchmakerAssignmentEnded
+
+**API error codes**
+
+- matchmaker.conflict
+- matchmaker.wrong_branch
+- matchmaker.not_active
+
+**SharedKernel contracts**
+
+- undefined (undefined): implemented by undefined; used by undefined; change: undefined
+- undefined (undefined): implemented by undefined; used by undefined; change: undefined
+- undefined (undefined): implemented by undefined; used by undefined; change: undefined
+
+**Migrations**
+
+- AddMatchmakerService
+
+**Unit tests**
+
+- AssignmentTests
+- MembershipChangeTests
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
+
+### [x] MM-03 Permission action by action
+
+**Status:** Done | **Priority:** P0 | **Points:** 7 | **Area:** backend | **Cycle:** CY4-1
+
+As a member, I want to decide what my matchmaker may do in my name and for how long, so that I stay in control.
+
+**Acceptance criteria**
+
+- **Given** no permission **when** the matchmaker sends an interest **then** it is refused with matchmaker.permission_missing.
+- **Given** the member withdraws **when** the matchmaker acts again **then** it is refused at once, and only the member can give it again.
+
+**Tasks**
+
+- [x] Permission action by action
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- MatchmakerDelegations.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `matchmaker.default_none`: Nothing is allowed by default.
+- `matchmaker.duration`: 30, 90 or 180 days.
+- `matchmaker.staff_record`: The assigned matchmaker records a permission given in person or by phone with a note; the member is notified.
+
+**Permissions and scope**
+
+- MATCHMAKER.DELEGATION.RECORD
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- MatchmakerDelegationGranted
+- MatchmakerDelegationRevoked
+
+**API error codes**
+
+- matchmaker.permission_missing
+- matchmaker.permission_withdrawn
+
+**SharedKernel contracts**
+
+- undefined (undefined): implemented by undefined; used by undefined; change: undefined
+
+**Migrations**
+
+- AddMatchmakerService
+- AddMatchmakerPermissions
+
+**Unit tests**
+
+- DelegationTests
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
+
+### [x] MM-04 A desk for the matchmaker
+
+**Status:** Done | **Priority:** P1 | **Points:** 5 | **Area:** frontend | **Cycle:** CY4-6
+
+As a matchmaker, I want one list of my members with what each allows and what is waiting, so that nothing is missed.
+
+**Acceptance criteria**
+
+- **Given** a matchmaker opens My members **when** the list loads **then** each row shows permission, open proposals and change requests.
+- **Given** a member is opened **when** candidates are searched **then** the search runs on the server by name, city or profile number.
+
+**Tasks**
+
+- [x] A desk for the matchmaker
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- Desk list, permission, proposals and activity.
+
+**2. UI**
+
+- Desk list, permission, proposals and activity.
+
+**3. Frontend**
+
+- /desk and /desk/[userId] in the Data Entry Portal.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `matchmaker.own_desk`: A matchmaker sees only their own members; supervisors see their branches.
+
+**Permissions and scope**
+
+- MATCHMAKER.WORKSPACE.VIEW
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- None.
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- DeskAccessTests
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+- 11-every-screen.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
+
+### [x] MM-07 Propose a match with a reason
+
+**Status:** Done | **Priority:** P1 | **Points:** 5 | **Area:** backend | **Cycle:** CY4-3
+
+As a matchmaker, I want to suggest someone and say why, so that the member can decide with that in mind.
+
+**Acceptance criteria**
+
+- **Given** a published profile of the other gender **when** the matchmaker proposes it **then** the member sees it and the candidate is not told.
+- **Given** the same person is already proposed **when** it is proposed again **then** it is refused with matchmaker.proposal_open.
+
+**Tasks**
+
+- [x] Propose a match with a reason
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- MatchmakerProposals.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `matchmaker.proposal_days`: A proposal ends after 14 days.
+- `matchmaker.proposal_silent`: The candidate is never notified.
+
+**Permissions and scope**
+
+- MATCHMAKER.PROPOSAL.CREATE
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- MatchmakerProposalPresented
+
+**API error codes**
+
+- matchmaker.proposal_open
+- matchmaker.candidate_unavailable
+
+**Migrations**
+
+- AddMatchmakerService
+- AddMatchmakerNotifications
+
+**Unit tests**
+
+- ProposalTests
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
+
+### [x] MM-08 Answer a proposed match
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY4-3
+
+As a member, I want to answer a suggestion with a reason, so that the next one fits better.
+
+**Acceptance criteria**
+
+- **Given** a waiting proposal **when** the member says Interested **then** the matchmaker sees it and no interest is sent.
+- **Given** an answered proposal **when** it is answered again **then** it is refused with matchmaker.proposal_closed.
+
+**Tasks**
+
+- [x] Answer a proposed match
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `matchmaker.answer_owner`: Only the member or a relative with communication access answers.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- MatchmakerProposalAnswered
+
+**API error codes**
+
+- matchmaker.proposal_closed
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- ProposalTests
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
+
+### [x] MM-11 A limit on members per matchmaker
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** backend | **Cycle:** CY4-5
+
+As a branch manager, I want a limit per matchmaker, so that every member gets attention.
+
+**Acceptance criteria**
+
+- **Given** one place left **when** two members choose at the same moment **then** one succeeds and the other keeps no matchmaker.
+
+**Tasks**
+
+- [x] A limit on members per matchmaker
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `matchmaker.capacity`: Default 100; a supervisor changes it from 1 to 500.
+
+**Permissions and scope**
+
+- MATCHMAKER.CAPACITY.MANAGE
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- matchmaker.capacity_reached
+
+**Migrations**
+
+- AddMatchmakerService
+
+**Unit tests**
+
+- CapacityTests
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
+
+### [x] MM-12 My matchmaker page
+
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** frontend | **Cycle:** CY4-1
+
+As a member, I want one page for my matchmaker, permission, suggestions and what was done.
+
+**Acceptance criteria**
+
+- **Given** a member without a matchmaker **when** they open the page **then** it says so and links to the bureau.
+- **Given** a phone 375 px wide **when** the page opens **then** nothing overflows and every control has a name.
+
+**Tasks**
+
+- [x] My matchmaker page
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- Matchmaker, permission, proposed matches, activity.
+
+**2. UI**
+
+- Matchmaker, permission, proposed matches, activity.
+
+**3. Frontend**
+
+- /matchmaker in the Public Portal and a tab for relatives.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `matchmaker.member_page`: Permission is off until the member turns it on.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- None.
+
+**Migrations**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
+
+### [x] MM-13 Workload for supervisors
+
+**Status:** Done | **Priority:** P1 | **Points:** 3 | **Area:** frontend | **Cycle:** CY4-6
+
+As a branch manager, I want to see how many members each matchmaker has and who asked for a change.
+
+**Acceptance criteria**
+
+- **Given** a supervisor opens Workload **when** it loads **then** members, limit and change requests are shown per matchmaker.
+- **Given** a matchmaker opens Workload **when** it loads **then** a note says only supervisors see it.
+
+**Tasks**
+
+- [x] Workload for supervisors
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- /desk/workload.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `matchmaker.workload_scope`: Only matchmakers in the caller's scope.
+
+**Permissions and scope**
+
+- MATCHMAKER.ASSIGNMENT.VIEW
+- MATCHMAKER.CAPACITY.MANAGE
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- None.
+
+**Migrations**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+- 11-every-screen.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
+
+### [x] MM-14 Prove that nobody gets around the permission
+
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** testing | **Cycle:** CY4-6
+
+As a member, I want the permission to hold for every staff account, so that I can rely on it.
+
+**Acceptance criteria**
+
+- **Given** a platform administrator **when** they send an interest for a member **then** it is refused.
+- **Given** a matchmaker gives themselves access **when** they save **then** it is refused with member.staff_recipient.
+
+**Tasks**
+
+- [x] Prove that nobody gets around the permission
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `matchmaker.no_exception`: Every staff account is held to the same permission.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- matchmaker.permission_missing
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- DeskAccessTests
+- MemberDoorTests
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
+
+### [x] MM-15 What was done for you
+
+**Status:** Done | **Priority:** P0 | **Points:** 3 | **Area:** backend | **Cycle:** CY4-4
+
+As a member, I want to read every action taken in my name, so that nothing happens behind my back.
+
+**Acceptance criteria**
+
+- **Given** the matchmaker sends an interest **when** the member opens the page **then** the action, person, name and date are listed.
+- **Given** one matchmaker serves both people **when** they close the connection for one of them **then** only that member's list shows it.
+
+**Tasks**
+
+- [x] What was done for you
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- MatchmakerActivities.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `matchmaker.append_only`: Activity is only added.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- Consumes Interest and Shortlist events.
+
+**Migrations**
+
+- AddMatchmakerService
+
+**Unit tests**
+
+- ActivityTests
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
+
+### [x] SH-41 Shortlist only with the member's permission
+
+**Status:** Done | **Priority:** P0 | **Points:** 2 | **Area:** backend | **Cycle:** CY4-6
+
+As a member, I want my shortlist closed to staff unless I allow it.
+
+**Acceptance criteria**
+
+- **Given** no permission **when** staff open the shortlist **then** it is refused.
+- **Given** permission shortlist.manage **when** the assigned matchmaker adds someone **then** it is saved and listed in the activity.
+
+**Tasks**
+
+- [x] Shortlist only with the member's permission
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `shortlist.delegated`: Every staff route asks IMatchmakerDelegationReader.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- matchmaker.permission_missing
+
+**SharedKernel contracts**
+
+- undefined (undefined): implemented by undefined; used by undefined; change: undefined
+
+**Migrations**
+
+- None.
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
 

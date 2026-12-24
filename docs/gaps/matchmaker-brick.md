@@ -2,7 +2,7 @@
 
 This file compares "12. Matchmaker" ([docs/specs/12-matchmaker.md](../specs/12-matchmaker.md), baseline [00-platform-baseline.md](../specs/00-platform-baseline.md)) with the code in `src/Bricks/12.Matchmaker`.
 
-After cycle 4 the server side of MM-02, MM-03, MM-07, MM-08, MM-11 and MM-15 is built. MM-01, MM-04 and MM-14 are partly built. The screens (MM-04, MM-12, MM-13) are separate work in the portals. MM-10 is not built.
+After cycle 4 the server side of MM-02, MM-03, MM-07, MM-08, MM-11 and MM-15 is built. MM-01 is partly built. The screens (MM-04, MM-12, MM-13) and the browser tests (MM-14, `demo/tests/13-matchmaker.spec.ts`) are done. MM-10 is not built.
 
 Last reviewed: 2026-12-24.
 
@@ -41,10 +41,10 @@ The binding list is D1 to D10 in [cycle-4.md](../process/cycles/cycle-4.md). Dif
 | MM-011 | Interest send requires explicit permission | Done |
 | MM-012 | Cannot forge member response | Done: `interest.answer` is needed, and the assigned matchmaker cannot answer proposals |
 | MM-013 | Reassignment preserves history | Done |
-| MM-014 | Capacity enforced | Partial: see the first open gap |
+| MM-014 | Capacity enforced | Done |
 | MM-015 | SLA uses branch timezone and business hours | Missing |
 | MM-016 | Internal notes restricted | Partial: there are no internal notes. A supervisor's reason for ending an assignment is shown to the member |
-| MM-017 | Cross-tenant access denied | Done in the services and unit-tested. No automated test through the API |
+| MM-017 | Cross-tenant access denied | Done in the services and unit-tested; branch scope is also tested in the browser suite |
 | MM-018 | Member can revoke delegation | Done (API) |
 | MM-019 | Activity audited | Done |
 
@@ -52,15 +52,12 @@ The binding list is D1 to D10 in [cycle-4.md](../process/cycles/cycle-4.md). Dif
 
 | Priority | Gap | Story |
 |----------|-----|-------|
-| P1 | Member saves the chosen matchmaker before this brick accepts it. When two choices race for the last place, the refused member keeps a `MatchmakerId` without an assignment, and the next start-up import then assigns them above the limit. Member should assign first, or undo on refusal | MM-02, MM-11, Member brick |
-| P1 | Staff with `MEMBER.BRANCH.ASSIGN` can still change a member's matchmaker through Member's `/bureau` endpoint without `MATCHMAKER.ASSIGNMENT.MANAGE` | MM-02, Member brick |
-| P1 | Staff with `MEMBER.ACCESS.GRANT` could give another staff account communication access to a member, which opens the member's side. Only the assigned matchmaker is blocked | MM-14, Member brick |
+| P1 | A crash between the Member save and the Matchmaker save can leave a member showing a matchmaker without an assignment. Refusals and errors are undone; a crash is not. Choosing again repairs it | MM-02, Member brick |
 | P1 | Creating, editing and suspending matchmakers; work contacts and specialisations. Records only come from the seed | MM-01 |
-| P1 | Desk, workload and member screens | MM-04, MM-12, MM-13 |
-| P1 | Automated API tests for authorization, tenant scope and parallel choices (checked by hand in cycle 4) | MM-14 |
+| P2 | An event that fails once and is retried late can put an older matchmaker on the member record | MM-02 |
+| P2 | Supervisors are not notified of a change request; they see it on the workload and desk | MM-13 |
 | P2 | Delegation for profile and preference edits, and for Curate | MM-03, MM-06 |
 | P2 | Tasks with SLA. Needs business hours from Branch | MM-10 |
 | P2 | Introductions between two members | MM-09 |
 | P2 | Performance figures for Reporting, and service tiers from Subscription | MM-11 |
 | P2 | Proposals and activity show the latest 50 without paging | MM-08, MM-15 |
-| P2 | `REQUIREMENTS.md` must be regenerated from `jira/plan/brickRequirements.json` | MM-01 |

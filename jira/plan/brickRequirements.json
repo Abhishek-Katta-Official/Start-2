@@ -461,27 +461,30 @@
     "sources": ["1278137", "1278162"]
   },
   {
-    "folder": "12.Matchmaker", "title": "Matchmaker", "group": "Bureau Network", "schema": "crm", "sdlcEpic": "EPIC-16: CRM & Matchmaker Operations",
-    "mvp": "Matchmaker profiles, assignment, workspace, recommendations, notes.",
+    "folder": "12.Matchmaker", "title": "Matchmaker", "group": "Bureau Network", "schema": "matchmaker", "sdlcEpic": "EPIC-16: CRM & Matchmaker Operations",
+    "mvp": "Assignment with history, permission given by the member action by action, proposed matches, activity the member can read, caseload limit, matchmaker desk and workload.",
     "purpose": "The matchmaker is a first-class business role that turns the product into a marriage bureau platform: reviewing profiles, selecting candidates, recommending matches and coordinating families and meetings.",
     "actors": [["Matchmaker", "Works assigned members"], ["Branch Manager", "Assigns members and monitors workload"]],
-    "portals": { "public": "Member sees assigned matchmaker", "dataEntry": "Matchmaker workspace", "metadata": "Workload limits" },
+    "portals": { "public": "My matchmaker: permission, proposed matches, activity, ask for a change", "dataEntry": "My members (desk), member service, workload", "metadata": "Workload limits" },
     "stories": [
       { "text": "As a branch manager, I want to assign members to matchmakers so that every client has an owner.", "priority": "P0" },
       { "text": "As a matchmaker, I want a workspace of my members and next actions so that nothing is missed.", "priority": "P0" },
+      { "text": "As a member, I want to decide what my matchmaker may do in my name, for how long, and take it back at any time (MM-03).", "priority": "P0" },
+      { "text": "As a member, I want to read everything done in my name (MM-15).", "priority": "P0" },
       { "text": "As a matchmaker, I want to recommend a match to a family with a note.", "priority": "P1" }
     ],
     "acceptance": [
-      { "story": "Assignment", "scenarios": [["a matchmaker is at the workload limit", "a manager assigns another member", "a warning is shown and the override is audited"]] }
+      { "story": "Assignment", "scenarios": [["a matchmaker is at the limit", "another member is assigned", "it is refused until a supervisor raises the limit"]] },
+      { "story": "MM-03 Permission", "scenarios": [["the member has not allowed it", "any staff account sends an interest for them", "it is refused"], ["the member took the permission back", "staff record it again", "it is refused; only the member can give it"]] }
     ],
-    "functional": ["Matchmaker records linked to user, tenant and branch.", "Assignment: profile review, candidate selection, recommendation, family coordination, follow-up, meeting coordination.", "Notes, tasks and follow-ups per member.", "Matchmaker recommendations (feeding Matching overrides).", "Performance metrics for Reporting."],
-    "rules": ["A matchmaker only sees members of their tenant.", "All matchmaker profile edits are audited."],
+    "functional": ["Matchmaker records linked to user, tenant and branch.", "One active assignment per member with reason and history.", "Permission for sending interests, answering interests and managing the shortlist, for 30, 90 or 180 days.", "Proposed matches with a reason; the candidate is never told.", "Append-only activity the member reads.", "Later: notes, tasks with SLA, introductions.", "Performance metrics for Reporting."],
+    "rules": ["A matchmaker only sees members of their tenant.", "No staff account acts in a member's name without that member's active permission; platform administrators are held to it too.", "The matchmaker does not read why a member asked for someone else.", "All matchmaker profile edits are audited."],
     "aggregate": "MatchmakerAssignment",
-    "entities": [["Matchmaker", "crm.matchmakers"], ["MatchmakerAssignment", "crm.matchmaker_assignments"], ["MatchmakerNote", "crm.matchmaker_notes"], ["MatchmakerTask", "crm.matchmaker_tasks"], ["MatchmakerFollowUp", "crm.matchmaker_followups"], ["MatchmakerRecommendation", "crm.matchmaker_recommendations"]],
-    "events": { "publishes": ["MatchmakerAssigned"], "consumes": ["MemberRegistered", "LeadConverted"] },
+    "entities": [["MatchmakerStaff", "matchmaker.MatchmakerStaff"], ["MatchmakerAssignment", "matchmaker.MatchmakerAssignments"], ["MatchmakerDelegation", "matchmaker.MatchmakerDelegations"], ["MatchmakerProposal", "matchmaker.MatchmakerProposals"], ["MatchmakerActivity", "matchmaker.MatchmakerActivities"], ["MatchmakerOutboxMessage", "matchmaker.MatchmakerOutboxMessages"]],
+    "events": { "publishes": ["MatchmakerAssigned", "MatchmakerAssignmentEnded", "MatchmakerDelegationGranted", "MatchmakerDelegationRevoked", "MatchmakerProposalPresented", "MatchmakerProposalAnswered", "MatchmakerChangeRequested"], "consumes": ["Member, Interest and Shortlist events"] },
     "nonFunctional": ["Workspace usable on a tablet at the branch."],
     "jiraStoryGroups": [{ "title": "Matchmaker profile audit", "prefix": "PF-14-04" }],
-    "questions": ["One active matchmaker, or primary + backup + branch supervisor?", "Are matchmakers paid commission on subscriptions or marriages?", "Do concierge customers get a dedicated relationship manager?"],
+    "questions": ["Are matchmakers paid commission on subscriptions or marriages?", "Do concierge customers get a dedicated relationship manager?"],
     "sources": ["1278137", "1278162"]
   },
   {

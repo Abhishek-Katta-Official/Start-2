@@ -638,6 +638,112 @@
             "A on /interests; B sends an interest; A's received list shows it without reload."
           ]
         }
+      },
+      {
+        "id": "INT-46",
+        "cycle": "CY4-6",
+        "agent": "interest-brick",
+        "title": "Interests in a member's name only with permission",
+        "area": "backend",
+        "priority": "P0",
+        "points": 2,
+        "status": "Done",
+        "story": "As a member, I want staff to send or answer interests for me only when I allow it.",
+        "acceptance": [
+          [
+            "no permission",
+            "any staff account sends an interest for me",
+            "it is refused"
+          ],
+          [
+            "permission to send only",
+            "someone's interest is waiting and staff send one back",
+            "it is refused, because it would answer for me"
+          ]
+        ],
+        "rules": [
+          {
+            "code": "interest.delegated",
+            "text": "interest.send and interest.answer are asked separately, also when a new interest would accept a waiting one."
+          }
+        ],
+        "permissions": [
+          "None new."
+        ],
+        "privacy": [
+          "No new personal data in events; ids only."
+        ],
+        "events": [
+          "None."
+        ],
+        "errors": [
+          "matchmaker.permission_missing"
+        ],
+        "contracts": [
+          "IMatchmakerDelegationReader"
+        ],
+        "migrations": [
+          "None."
+        ],
+        "tasks": [
+          {
+            "title": "Interests in a member's name only with permission",
+            "status": "Done"
+          },
+          {
+            "title": "Unit tests",
+            "status": "Done"
+          },
+          {
+            "title": "Browser test",
+            "status": "Done"
+          }
+        ],
+        "design": [
+          "docs/specs/12-matchmaker.md",
+          "docs/process/cycles/cycle-4.md"
+        ],
+        "layers": {
+          "ux": [
+            "No change."
+          ],
+          "ui": [
+            "No change."
+          ],
+          "frontend": [
+            "No change."
+          ],
+          "backend": [
+            "See the rules."
+          ],
+          "database": [
+            "No change."
+          ],
+          "docker": [
+            "No change."
+          ],
+          "deployment": [
+            "Migrations run in the existing migration job before the API rolls out."
+          ],
+          "publish": [
+            "No change."
+          ],
+          "traffic": [
+            "No change."
+          ],
+          "resources": [
+            "No change."
+          ]
+        },
+        "tests": {
+          "unit": [
+            "InterestDelegationRulesTests"
+          ],
+          "e2e": [
+            "13-matchmaker.spec.ts",
+            "03-interests.spec.ts"
+          ]
+        }
       }
     ]
   }

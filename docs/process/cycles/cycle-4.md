@@ -53,6 +53,7 @@ All under `/api/matchmakers`, JSON in camelCase. Dates are ISO-8601.
 | `GET /?branchId=` | signed in | `MatchmakerListing[]`: `id, branchId, displayName, languages, yearsOfExperience, hasRoom` (no user or tenant id) |
 | `GET /{id}` | signed in | `MatchmakerListing` |
 | `GET /me`, `GET /statistics` | staff | unchanged |
+| `GET /records` | staff | matchmaker records with user ids, for staff screens |
 | `GET /my-service` and `GET /members/{memberUserId}/service` | member; relative with communication access | `MatchmakerService` |
 | `PUT .../permission` | same | `{ actions: string[], days: 30\|90\|180 }` → `MatchmakerService` |
 | `DELETE .../permission` | same | → `MatchmakerService` |
@@ -75,7 +76,7 @@ MatchmakerService { assignment: Assignment | null; permission: Permission | null
 Assignment { id, matchmakerId, displayName, languages, yearsOfExperience, assignedOn, endedOn: string|null, endReason: string|null, changeRequestedOn: string|null }
 Permission { id, actions: string[], method: 'Online'|'InPerson'|'Phone', note: string|null, recordedByName: string|null, grantedOn, expiresOn }
 ActionOption { code, title, description }
-Proposal { id, candidateUserId, displayName, age: number|null, city: string|null, highestEducation: string|null, occupation: string|null, isAvailable: boolean, reason, status: 'Presented'|'Interested'|'NotInterested'|'Withdrawn'|'Expired', presentedOn, expiresOn, answeredOn: string|null, answerReason: string|null, answerNote: string|null }
+Proposal { id, candidateUserId, profileId: string|null, displayName, age: number|null, city: string|null, highestEducation: string|null, occupation: string|null, isAvailable: boolean, reason, status: 'Presented'|'Interested'|'NotInterested'|'Withdrawn'|'Expired', presentedOn, expiresOn, answeredOn: string|null, answerReason: string|null, answerNote: string|null }
 Activity { id, action, title, actorName: string|null, targetUserId: string|null, targetName: string|null, occurredOn }
 DeskMember { memberUserId, displayName, matchmakerId, matchmakerName, assignedOn, allowedActions: string[], permissionExpiresOn: string|null, openProposalCount, changeRequestedOn: string|null, changeRequestReason: string|null }
 DeskMemberDetail { member: DeskMember; isMine: boolean; canRecordPermission: boolean; permission: Permission|null; actions: ActionOption[]; dayOptions: number[]; proposals: Proposal[]; activity: Activity[]; pastAssignments: Assignment[] }
@@ -86,6 +87,8 @@ Errors: `matchmaker.not_found` 404; `matchmaker.forbidden`, `matchmaker.permissi
 
 A supervisor who is not the member's matchmaker sees `change request`, permission and activity, and can assign; they cannot propose or record permission.
 
+`changeRequestReason` is empty for the matchmaker it is about. `answerReason` is the readable title of the reason.
+
 ## 5. Migrations
 
 | Migration | Brick |
@@ -93,3 +96,7 @@ A supervisor who is not the member's matchmaker sees `change request`, permissio
 | `AddMatchmakerService` | Matchmaker: moves `MatchmakerStaff` to schema `matchmaker`, adds `CapacityLimit`, assignments, delegations, proposals, activity, outbox |
 | `AddMatchmakerPermissions` | Identity: seeds six `MATCHMAKER.*` permissions |
 | `AddMatchmakerNotifications` | Notification: seeds the message templates |
+
+## 6. Result
+
+Built and tested on 2026-12-24. An independent review found 3 high, 6 medium and 8 low problems; all high and medium ones are fixed except one remainder of the crash case, listed in [matchmaker-brick.md](../../gaps/matchmaker-brick.md). Tests: [findings-2026-12-24-cycle-4.md](../../qa/findings-2026-12-24-cycle-4.md). MM-01 stays in progress: there is no screen or API yet to create, edit or suspend a matchmaker. Demo: `npm run demo:matchmaker`, 13 chapters in two windows.

@@ -65,3 +65,5 @@ Planned 2026-12-14 in [cycle-2.md](../process/cycles/cycle-2.md); stories in `ji
 | Suspended or closed members still reach Chat (missing-parts P0-5) | CHAT-17 | Both members Active through `IMemberStatusReader` on open and send | Done, verified 2026-12-24 (`ChatMemberStatusGuard` reads the pair in one batched call before the privacy decision; `ChatMemberStatusRules` refuses Inactive, Suspended, ClosureRequested, DeletionRequested, Closed and Merged (the caller gets `chat.restricted`, the other member's status is never named: `chat.not_available`); a reader failure fails closed. A member without a member account (legacy) is not refused, as in Interest.) |
 
 Still open after cycle 2: attachments, retention, tenant and branch scope, moderation transcript view, abuse controls, Data Entry Portal view, typing and presence, realtime for delegates, read receipts as a member setting (CY2-13).
+
+Cycle 4 (CHAT-18): reading a conversation clears its notification. Staff accounts can no longer open a member's chats, even with a grant (MEM-35).

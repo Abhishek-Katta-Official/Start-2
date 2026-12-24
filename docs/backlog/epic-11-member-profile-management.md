@@ -4,7 +4,7 @@
 
 | Jira epic | SDLC phase | Bricks | Stories | Done | Progress |
 |-----------|------------|--------|---------|------|----------|
-| [SCRUM-9](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) | Build | 02.Member, 03.Profile | 248 | 83 | 33% |
+| [SCRUM-9](https://kattaabhishekofficial.atlassian.net/browse/SCRUM-9) | Build | 02.Member, 03.Profile | 249 | 84 | 34% |
 
 ## Purpose
 
@@ -1125,7 +1125,7 @@ As a member, I want the wizard to show my bureau's labels, hidden fields and req
 
 - Confluence: Brick 03 — Profile detailed functional & technical requirements, section 5.4, 6
 
-## Done in this backlog (42)
+## Done in this backlog (43)
 
 ### [x] BL-11-03 Edit a member's profile as their matchmaker
 
@@ -1847,6 +1847,107 @@ As a member, I want people who help me to keep only the rights I gave them, so t
 
 - docs/specs/16-verification.md
 - docs/process/cycles/cycle-3.md
+
+### [x] MEM-35 Staff cannot give access in the member's name
+
+**Status:** Done | **Priority:** P0 | **Points:** 2 | **Area:** backend | **Cycle:** CY4-6
+
+As a member, I want only myself to let someone speak for me.
+
+**Acceptance criteria**
+
+- **Given** bureau staff **when** they grant Communication or FullManagement access **then** it is refused with member.only_member_can_give.
+- **Given** staff replace an existing matchmaker **when** without MATCHMAKER.ASSIGNMENT.MANAGE **then** it is refused.
+
+**Tasks**
+
+- [x] Staff cannot give access in the member's name
+- [x] Unit tests
+- [x] Browser test
+
+**1. UX**
+
+- No change.
+
+**2. UI**
+
+- No change.
+
+**3. Frontend**
+
+- No change.
+
+**4. Backend**
+
+- See the rules.
+
+**5. Database**
+
+- No change.
+
+**6. Docker image**
+
+- No change.
+
+**7. Deployment**
+
+- Migrations run in the existing migration job before the API rolls out.
+
+**8. Publish**
+
+- No change.
+
+**9. Traffic controller**
+
+- No change.
+
+**10. Resource controller**
+
+- No change.
+
+**Business rules**
+
+- `member.staff_recipient`: Staff never receive access to a member from staff, and a staff account never writes in a member's name.
+- `member.branch_scope`: Staff assign only to branches inside their scope.
+
+**Permissions and scope**
+
+- None new.
+
+**Privacy and safety**
+
+- No new personal data in events; ids only.
+
+**Events**
+
+- None.
+
+**API error codes**
+
+- member.only_member_can_give
+- member.staff_recipient
+
+**SharedKernel contracts**
+
+- undefined (undefined): implemented by undefined; used by undefined; change: undefined
+
+**Migrations**
+
+- None.
+
+**Unit tests**
+
+- StaffAccessRulesTests
+- MemberMatchmakerTests
+
+**Playwright end-to-end tests**
+
+- 13-matchmaker.spec.ts
+
+**Design**
+
+- docs/specs/12-matchmaker.md
+- docs/process/cycles/cycle-4.md
 
 ### [x] PRF-01 Create Profile aggregate and lifecycle
 
