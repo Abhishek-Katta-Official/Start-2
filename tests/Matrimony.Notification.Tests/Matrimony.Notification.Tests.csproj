@@ -21,6 +21,10 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Bricks\18.Notification\Matrimony.Notification.Domain\Matrimony.Notification.Domain.csproj" />
     <ProjectReference Include="..\..\src\Bricks\18.Notification\Matrimony.Notification.BusinessLogicServices\Matrimony.Notification.BusinessLogicServices.csproj" />
+    <ProjectReference Include="..\..\src\Bricks\02.Member\Matrimony.Member.BusinessLogicServices\Matrimony.Member.BusinessLogicServices.csproj" />
+    <ProjectReference Include="..\..\src\Bricks\03.Profile\Matrimony.Profile.BusinessLogicServices\Matrimony.Profile.BusinessLogicServices.csproj" />
+    <ProjectReference Include="..\..\src\Bricks\08.Shortlist\Matrimony.Shortlist.BusinessLogicServices\Matrimony.Shortlist.BusinessLogicServices.csproj" />
+    <ProjectReference Include="..\..\src\Systems\01.MemberOnboarding\Matrimony.MemberOnboarding.BusinessLogicServices\Matrimony.MemberOnboarding.BusinessLogicServices.csproj" />
   </ItemGroup>
 
 </Project>

@@ -30,19 +30,19 @@ public sealed class PhotoAccessSubscriberTests
     [Fact]
     public async Task OwnerIsNotifiedOfANewRequest()
     {
-        var dispatcher = new RecordingNotificationDispatcher();
+        var publisher = new RecordingNotificationRequestPublisher();
         var owner = Guid.NewGuid();
-        await new PhotoAccessNotificationSubscriber(dispatcher).HandleAsync(ProfileEvent(ProfileEventTypes.PhotoAccessRequested, owner), CancellationToken.None);
-        Assert.Equal((owner.ToString(), PhotoAccessNotificationTemplates.Requested), (dispatcher.Sent.Single().Recipient, dispatcher.Sent.Single().TemplateCode));
+        await new PhotoAccessNotificationSubscriber(publisher).HandleAsync(ProfileEvent(ProfileEventTypes.PhotoAccessRequested, owner), CancellationToken.None);
+        Assert.Equal((owner, PhotoAccessNotificationTemplates.Requested), (publisher.Requests.Single().RecipientUserId, publisher.Requests.Single().TypeCode));
     }
 
     [Fact]
     public async Task RequesterIsNotifiedOfAnApprovalAndNobodyOfADecline()
     {
-        var dispatcher = new RecordingNotificationDispatcher();
-        await new PhotoAccessNotificationSubscriber(dispatcher).HandleAsync(ProfileEvent(ProfileEventTypes.PhotoAccessApproved, Guid.NewGuid()), CancellationToken.None);
-        await new PhotoAccessNotificationSubscriber(dispatcher).HandleAsync(ProfileEvent(ProfileEventTypes.PhotoAccessDeclined, Guid.NewGuid()), CancellationToken.None);
-        Assert.Equal((Blocked.ToString(), PhotoAccessNotificationTemplates.Approved), (dispatcher.Sent.Single().Recipient, dispatcher.Sent.Single().TemplateCode));
+        var publisher = new RecordingNotificationRequestPublisher();
+        await new PhotoAccessNotificationSubscriber(publisher).HandleAsync(ProfileEvent(ProfileEventTypes.PhotoAccessApproved, Guid.NewGuid()), CancellationToken.None);
+        await new PhotoAccessNotificationSubscriber(publisher).HandleAsync(ProfileEvent(ProfileEventTypes.PhotoAccessDeclined, Guid.NewGuid()), CancellationToken.None);
+        Assert.Equal((Blocked, PhotoAccessNotificationTemplates.Approved), (publisher.Requests.Single().RecipientUserId, publisher.Requests.Single().TypeCode));
     }
 
     private static PrivacySafetyEventEnvelope SafetyEvent(string eventType) =>
