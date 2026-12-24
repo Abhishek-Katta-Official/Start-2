@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors } from '@matrimony/config';
+import { colors, spacing } from '@matrimony/config';
 import { useDeviceClass } from '../../hooks/useDeviceClass';
 import { useNavigationState } from '../../hooks/useNavigationState';
 import { useSidebarState } from '../../hooks/useSidebarState';
@@ -11,7 +11,7 @@ import { CompactHeader } from './CompactHeader';
 import { NavigationDrawer } from './NavigationDrawer';
 import { SidebarNavigation } from './SidebarNavigation';
 
-export function NavigationShell({ title, items, pathname, onNavigate, children }: NavigationShellProps) {
+export function NavigationShell({ title, items, pathname, onNavigate, headerAccessory, children }: NavigationShellProps) {
   const deviceClass = useDeviceClass();
   const insets = useSafeAreaInsets();
   const navigation = useNavigationState(items, pathname);
@@ -28,11 +28,14 @@ export function NavigationShell({ title, items, pathname, onNavigate, children }
         onToggle={sidebar.toggleCollapsed}
         onNavigate={onNavigate}
       />
-      <SkinTransition transitionKey={pathname} style={styles.content}>{children}</SkinTransition>
+      <View style={styles.content}>
+        {headerAccessory && <View style={[styles.accessory, { paddingTop: insets.top + spacing.sm }]}>{headerAccessory}</View>}
+        <SkinTransition transitionKey={pathname} style={styles.content}>{children}</SkinTransition>
+      </View>
     </View>
   ) : (
     <View style={styles.column}>
-      <CompactHeader title={title} topInset={insets.top} onMenuPress={sidebar.openDrawer} />
+      <CompactHeader title={title} topInset={insets.top} onMenuPress={sidebar.openDrawer} accessory={headerAccessory} />
       <SkinTransition transitionKey={pathname} style={styles.content}>{children}</SkinTransition>
       {deviceClass === 'mobile' && <MobileTabBar items={navigation.items} activePath={navigation.activePath} bottomInset={insets.bottom} onNavigate={onNavigate} />}
       {sidebar.isDrawerOpen && (
@@ -46,4 +49,5 @@ const styles = StyleSheet.create({
   row: { flex: 1, flexDirection: 'row', backgroundColor: colors.background },
   column: { flex: 1, backgroundColor: colors.background },
   content: { flex: 1 },
+  accessory: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: spacing.xl, paddingBottom: spacing.xs },
 });

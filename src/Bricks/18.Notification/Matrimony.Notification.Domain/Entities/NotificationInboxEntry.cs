@@ -26,6 +26,8 @@ public sealed class NotificationInboxEntry : AuditableEntity
 
     public Guid? NotificationId { get; private set; }
 
+    public Guid? MergedIntoNotificationId { get; private set; }
+
     public DateTimeOffset ReceivedOn { get; private set; }
 
     public int DuplicateCount { get; private set; }
@@ -34,6 +36,13 @@ public sealed class NotificationInboxEntry : AuditableEntity
 
     public static NotificationInboxEntry Processed(Guid eventId, NotificationRequest request, Guid notificationId, DateTimeOffset now) =>
         Receive(eventId, request, InboxProcessingStatus.Processed, null, notificationId, now);
+
+    public static NotificationInboxEntry Merged(Guid eventId, NotificationRequest request, Guid mergedIntoNotificationId, DateTimeOffset now)
+    {
+        var entry = Receive(eventId, request, InboxProcessingStatus.Processed, null, null, now);
+        entry.MergedIntoNotificationId = mergedIntoNotificationId;
+        return entry;
+    }
 
     public static NotificationInboxEntry Rejected(Guid eventId, NotificationRequest request, string outcome, DateTimeOffset now) =>
         Receive(eventId, request, InboxProcessingStatus.Rejected, outcome, null, now);

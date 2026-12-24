@@ -12,14 +12,16 @@ public static class NotificationTemplateSeed
     public const int SeedVersion = 1;
 
     public static object[] Create() =>
-        NotificationTypeCatalogue.All.SelectMany(definition => CreateForType(definition, NotificationWordingCatalogue.Require(definition.Code))).ToArray();
+        NotificationTypeCatalogue.All.SelectMany(definition => CreateForWording(NotificationWordingCatalogue.Require(definition.Code), definition.AllowedVariables))
+            .Concat(NotificationWordingCatalogue.Grouped.SelectMany(wording => CreateForWording(wording, ContentRequest.GroupedVariables)))
+            .ToArray();
 
-    private static IEnumerable<object> CreateForType(NotificationTypeDefinition definition, NotificationWording wording) =>
+    private static IEnumerable<object> CreateForWording(NotificationWording wording, IReadOnlyList<string> allowedVariables) =>
     [
-        Row(definition.Code, DeliveryChannel.InApp, wording.ToInAppText(definition.AllowedVariables)),
-        Row(definition.Code, DeliveryChannel.Email, wording.ToEmailText(definition.AllowedVariables)),
-        Row(definition.Code, DeliveryChannel.Sms, wording.ToSmsText(definition.AllowedVariables)),
-        Row(definition.Code, DeliveryChannel.Push, wording.ToPushText(definition.AllowedVariables)),
+        Row(wording.Code, DeliveryChannel.InApp, wording.ToInAppText(allowedVariables)),
+        Row(wording.Code, DeliveryChannel.Email, wording.ToEmailText(allowedVariables)),
+        Row(wording.Code, DeliveryChannel.Sms, wording.ToSmsText(allowedVariables)),
+        Row(wording.Code, DeliveryChannel.Push, wording.ToPushText(allowedVariables)),
     ];
 
     private static object Row(string code, DeliveryChannel channel, TemplateText text) =>

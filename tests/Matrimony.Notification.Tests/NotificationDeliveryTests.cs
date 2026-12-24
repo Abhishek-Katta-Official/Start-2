@@ -52,5 +52,8 @@ public sealed class NotificationDeliveryTests
     }
 
     private static NotificationDelivery Queued() =>
-        NotificationDelivery.Create(Guid.NewGuid(), new ComposedDelivery(DeliveryChannel.Email, new ComposedContent("interest.received", 1, "Subject", "Body"), null), Now);
+        NotificationDelivery.Create(Notification(), new ComposedDelivery(DeliveryChannel.Email, new ComposedContent("interest.received", 1, "Subject", "Body"), null), PreferenceTestData.PlanAt(Now));
+
+    private static UserNotification Notification() =>
+        UserNotification.Create("NTF-000001", NotificationTestData.InterestReceived(), NotificationTypeCatalogue.Find("interest.received")!, "{}", new ComposedContent("interest.received", 1, "Subject", "Body"), Now);
 }

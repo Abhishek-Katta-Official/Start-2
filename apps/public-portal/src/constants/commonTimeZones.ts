@@ -1,0 +1,18 @@
+export const commonTimeZones = [
+  'Asia/Kolkata',
+  'America/Chicago',
+  'America/Los_Angeles',
+  'America/New_York',
+  'America/Toronto',
+  'Asia/Dubai',
+  'Asia/Kuala_Lumpur',
+  'Asia/Kuwait',
+  'Asia/Qatar',
+  'Asia/Riyadh',
+  'Asia/Singapore',
+  'Australia/Melbourne',
+  'Australia/Sydney',
+  'Europe/Berlin',
+  'Europe/London',
+  'Pacific/Auckland',
+] as const;

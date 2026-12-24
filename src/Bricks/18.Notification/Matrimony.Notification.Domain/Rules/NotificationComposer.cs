@@ -5,10 +5,10 @@ namespace Matrimony.Notification.Domain.Rules;
 
 public static class NotificationComposer
 {
-    public static ComposedNotification Compose(NotificationTypeDefinition definition, IReadOnlyList<DeliveryChannel> channels, IReadOnlyCollection<NotificationTemplate> templates, string locale, IReadOnlyDictionary<string, string> variables)
+    public static ComposedNotification Compose(ContentRequest content, IReadOnlyList<DeliveryChannel> channels, IReadOnlyCollection<NotificationTemplate> templates, string locale)
     {
-        var inApp = TemplateSelector.SelectPublished(templates, DeliveryChannel.InApp, locale) is { } template ? Render(template, variables) : RenderFallback(definition, variables);
-        var deliveries = channels.Select(channel => channel == DeliveryChannel.InApp ? new ComposedDelivery(channel, inApp, null) : ComposeExternal(channel, templates, locale, variables)).ToList();
+        var inApp = TemplateSelector.SelectPublished(templates, DeliveryChannel.InApp, locale) is { } template ? Render(template, content.Variables) : RenderFallback(content);
+        var deliveries = channels.Select(channel => channel == DeliveryChannel.InApp ? new ComposedDelivery(channel, inApp, null) : ComposeExternal(channel, templates, locale, content.Variables)).ToList();
         return new ComposedNotification(inApp, deliveries);
     }
 
@@ -23,9 +23,9 @@ public static class NotificationComposer
         return new ComposedContent(template.TemplateCode, template.Version, rendered.Subject, rendered.Body);
     }
 
-    private static ComposedContent RenderFallback(NotificationTypeDefinition definition, IReadOnlyDictionary<string, string> variables)
+    private static ComposedContent RenderFallback(ContentRequest content)
     {
-        var rendered = TemplateRenderer.Render(DeliveryChannel.InApp, NotificationWordingCatalogue.Require(definition.Code).ToInAppText(definition.AllowedVariables), variables);
-        return new ComposedContent(definition.Code, null, rendered.Subject, rendered.Body);
+        var rendered = TemplateRenderer.Render(DeliveryChannel.InApp, NotificationWordingCatalogue.Require(content.TemplateCode).ToInAppText(content.AllowedVariables), content.Variables);
+        return new ComposedContent(content.TemplateCode, null, rendered.Subject, rendered.Body);
     }
 }

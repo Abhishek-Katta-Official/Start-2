@@ -14,7 +14,7 @@ public sealed class NotificationOutboxMessage : AuditableEntity
 
     public string EventType { get; private set; } = string.Empty;
 
-    public Guid NotificationId { get; private set; }
+    public Guid? NotificationId { get; private set; }
 
     public Guid RecipientUserId { get; private set; }
 
@@ -34,6 +34,15 @@ public sealed class NotificationOutboxMessage : AuditableEntity
             EventType = eventType,
             NotificationId = notification.Id,
             RecipientUserId = notification.RecipientUserId,
+            PayloadJson = payloadJson,
+            OccurredOn = now,
+        };
+
+    public static NotificationOutboxMessage CreateForUser(string eventType, Guid userId, string payloadJson, DateTimeOffset now) =>
+        new()
+        {
+            EventType = eventType,
+            RecipientUserId = userId,
             PayloadJson = payloadJson,
             OccurredOn = now,
         };

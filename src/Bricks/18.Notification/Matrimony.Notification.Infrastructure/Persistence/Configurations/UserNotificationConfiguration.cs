@@ -7,6 +7,8 @@ namespace Matrimony.Notification.Infrastructure.Persistence.Configurations;
 
 public sealed class UserNotificationConfiguration : IEntityTypeConfiguration<UserNotification>
 {
+    public const string OpenGroupIndex = "IX_UserNotifications_OpenGroup";
+
     public void Configure(EntityTypeBuilder<UserNotification> builder)
     {
         builder.ToTable("UserNotifications");
@@ -23,6 +25,7 @@ public sealed class UserNotificationConfiguration : IEntityTypeConfiguration<Use
         builder.Property(notification => notification.TypeCode).HasMaxLength(80).IsRequired();
         builder.Property(notification => notification.TemplateCode).HasMaxLength(80).IsRequired();
         builder.Property(notification => notification.SourceModule).HasMaxLength(40).IsRequired();
+        builder.Property(notification => notification.GroupKey).HasMaxLength(UserNotification.MaximumGroupKeyLength);
     }
 
     private static void MapContent(EntityTypeBuilder<UserNotification> builder)
@@ -50,6 +53,9 @@ public sealed class UserNotificationConfiguration : IEntityTypeConfiguration<Use
     {
         builder.HasIndex(notification => notification.NotificationNumber).IsUnique();
         builder.HasIndex(notification => new { notification.RecipientUserId, notification.ReadOn, notification.CreatedOn }).IsDescending(false, false, true);
-        builder.HasIndex(notification => new { notification.RecipientUserId, notification.CreatedOn }).HasFilter("[DismissedOn] IS NULL");
+        builder.HasIndex(notification => new { notification.RecipientUserId, notification.LastOccurredOn }).IsDescending(false, true).HasFilter("[IsInApp] = 1 AND [DismissedOn] IS NULL");
+        builder.HasIndex(notification => new { notification.RecipientUserId, notification.TypeCode, notification.GroupKey }, OpenGroupIndex)
+            .IsUnique()
+            .HasFilter("[GroupKey] IS NOT NULL AND [IsInApp] = 1 AND [ReadOn] IS NULL AND [DismissedOn] IS NULL");
     }
 }

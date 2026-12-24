@@ -25,7 +25,7 @@ public static class NotificationTypeCatalogue
         new("profile.media_reviewed", NotificationCategory.Service, NotificationPriority.Normal, InAppOnly, ["profileId", "mediaId", "outcome"], ProfileLinks),
         new("profile.photo_request", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["profileId", "requestId", "displayName"], ["/photo-requests"], NotificationGroupPolicy.MergeUnread),
         new("profile.photo_request_approved", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["profileId", "requestId", "displayName"], ["/profile-view/{id}", "/photo-requests"]),
-        new("interest.received", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["interestId", "displayName"], InterestLinks, NotificationGroupPolicy.MergeUnread),
+        new("interest.received", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["interestId", "displayName"], InterestLinks, NotificationGroupPolicy.MergeUnread, new ExternalSendCap(3, TimeSpan.FromHours(1))),
         new("interest.accepted", NotificationCategory.Service, NotificationPriority.High, InAppAndPush, ["interestId", "displayName", "conversationId"], ["/interests", "/chat/{id}"]),
         new("interest.declined", NotificationCategory.Service, NotificationPriority.Normal, InAppOnly, ["interestId", "reasonCode"], InterestLinks),
         new("interest.withdrawn", NotificationCategory.Service, NotificationPriority.Low, InAppOnly, ["interestId"], InterestLinks),
@@ -41,9 +41,9 @@ public static class NotificationTypeCatalogue
         new("member.access_revoked", NotificationCategory.Security, NotificationPriority.High, InAppAndEmail, ["memberId", "area"], MembershipLinks),
         new("member.status_changed", NotificationCategory.Transactional, NotificationPriority.Normal, InAppAndEmail, ["memberId", "status"], MembershipLinks),
         new("onboarding.status_changed", NotificationCategory.Service, NotificationPriority.Normal, InAppOnly, ["status", "progress"], ["/onboarding"]),
-        new("search.new_matches", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["savedSearchId", "savedSearchName", "newMatchCount"], ["/search"]),
+        new("search.new_matches", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["savedSearchId", "savedSearchName", "newMatchCount"], ["/search"], NotificationGroupPolicy.None, new ExternalSendCap(1, TimeSpan.FromDays(1))),
         new("shortlist.reminder", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["shortlistId", "shortlistItemId"], ["/shortlists/{id}", "/shortlists"]),
-        new("chat.message_received", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["conversationId"], ["/chat/{id}"], NotificationGroupPolicy.MergeUnread),
+        new("chat.message_received", NotificationCategory.Service, NotificationPriority.Normal, InAppAndPush, ["conversationId"], ["/chat/{id}"], NotificationGroupPolicy.MergeUnread, new ExternalSendCap(1, TimeSpan.FromMinutes(10), true)),
     ];
 
     private static readonly Dictionary<string, NotificationTypeDefinition> ByCode = All.ToDictionary(definition => definition.Code, StringComparer.Ordinal);

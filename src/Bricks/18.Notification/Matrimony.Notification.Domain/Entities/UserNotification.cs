@@ -13,6 +13,8 @@ public sealed class UserNotification : AuditableEntity
 
     public const int MaximumBodyLength = 1000;
 
+    public const int MaximumGroupKeyLength = 120;
+
     private readonly List<NotificationDelivery> _deliveries = [];
 
     private UserNotification()
@@ -49,6 +51,14 @@ public sealed class UserNotification : AuditableEntity
 
     public string? DeepLink { get; private set; }
 
+    public bool IsInApp { get; private set; }
+
+    public string? GroupKey { get; private set; }
+
+    public int GroupCount { get; private set; } = 1;
+
+    public DateTimeOffset LastOccurredOn { get; private set; }
+
     public UserNotificationStatus Status { get; private set; }
 
     public DateTimeOffset OccurredOn { get; private set; }
@@ -81,15 +91,41 @@ public sealed class UserNotification : AuditableEntity
             Body = inApp.Body.LimitTo(MaximumBodyLength),
             PayloadJson = payloadJson,
             DeepLink = request.DeepLink,
+            GroupKey = GroupPolicy.FindGroupKey(definition, request.GroupKey),
+            LastOccurredOn = now,
             Status = UserNotificationStatus.Pending,
             OccurredOn = request.OccurredOn,
             ScheduledOn = now,
         };
 
-    public void AddDeliveries(IEnumerable<ComposedDelivery> deliveries, DateTimeOffset now)
+    public void AddDeliveries(IEnumerable<ComposedDelivery> deliveries, DeliveryPlan plan)
     {
-        _deliveries.AddRange(deliveries.Select(delivery => NotificationDelivery.Create(Id, delivery, now)));
-        RefreshStatus(now);
+        _deliveries.AddRange(deliveries.Select(delivery => NotificationDelivery.Create(this, delivery, plan)));
+        IsInApp = _deliveries.Any(delivery => delivery.Channel == DeliveryChannel.InApp);
+        RefreshStatus(plan.Now);
+    }
+
+    public void MergeOccurrence(ComposedNotification composed, string? deepLink, DeliveryPlan plan)
+    {
+        (GroupCount, LastOccurredOn, DeepLink) = (GroupCount + 1, plan.Now, deepLink ?? DeepLink);
+        (TemplateCode, TemplateVersion) = (composed.InApp.TemplateCode, composed.InApp.TemplateVersion);
+        (Title, Body) = ((composed.InApp.Subject ?? string.Empty).LimitTo(MaximumTitleLength), composed.InApp.Body.LimitTo(MaximumBodyLength));
+        foreach (var delivery in composed.Deliveries.Where(delivery => DeliveryChannelRules.IsExternal(delivery.Channel))) MergeDelivery(delivery, plan);
+        RefreshStatus(plan.Now);
+    }
+
+    public bool MarkRead(DateTimeOffset now)
+    {
+        if (ReadOn is not null) return false;
+        ReadOn = now;
+        return true;
+    }
+
+    public bool Dismiss(DateTimeOffset now)
+    {
+        if (DismissedOn is not null) return false;
+        (DismissedOn, ReadOn) = (now, ReadOn ?? now);
+        return true;
     }
 
     public IReadOnlyList<NotificationDelivery> LeaseDueDeliveries(DateTimeOffset now, TimeSpan leaseDuration)
@@ -103,5 +139,11 @@ public sealed class UserNotification : AuditableEntity
     {
         Status = NotificationLifecycle.Aggregate(Status, _deliveries.Select(delivery => delivery.Status).ToList());
         CompletedOn = NotificationLifecycle.IsFinal(Status) ? CompletedOn ?? now : null;
+    }
+
+    private void MergeDelivery(ComposedDelivery composed, DeliveryPlan plan)
+    {
+        var isRefreshed = composed.Content is { } content && _deliveries.Any(delivery => delivery.Channel == composed.Channel && delivery.TryRefresh(content, plan.Now));
+        if (!isRefreshed) _deliveries.Add(NotificationDelivery.Create(this, composed, plan));
     }
 }

@@ -6,4 +6,5 @@ export interface NavigationItem {
   audience?: NavigationAudience;
   group?: string;
   matches?: readonly string[];
+  unreadCount?: number;
 }

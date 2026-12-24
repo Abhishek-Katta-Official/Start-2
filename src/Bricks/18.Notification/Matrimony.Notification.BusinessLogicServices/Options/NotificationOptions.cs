@@ -8,6 +8,10 @@ public sealed class NotificationOptions
 
     public string DefaultLocale { get; set; } = "en-IN";
 
+    public string DefaultTimeZone { get; set; } = "Asia/Kolkata";
+
+    public NotificationQuietHoursOptions QuietHours { get; set; } = new();
+
     public NotificationRetryOptions Retry { get; set; } = new();
 
     public NotificationRetentionOptions Retention { get; set; } = new();

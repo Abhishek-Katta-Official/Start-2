@@ -6,5 +6,6 @@ export interface NavigationShellProps {
   items: readonly NavigationItem[];
   pathname: string;
   onNavigate: (path: string) => void;
+  headerAccessory?: ReactNode;
   children: ReactNode;
 }

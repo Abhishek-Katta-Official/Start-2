@@ -211,9 +211,8 @@ Users: Guests, members and family managers. Generated from `design/ux/uxStandard
 - **Premium on mobile (max 5):** Audience choices (dropdowns), Save privacy settings, Section tabs · More: Unblock, Withdraw consent, Download my data, Delete account
 - **States:** loading: Skeleton of the page layout; empty: Says what is missing and offers the next step; error: Plain message with Try again; success: Confirms what changed and where to go next
 
-### Notifications `/notifications` (planned)
+### Notifications `/notifications`
 
-- **Planned in:** NTF-07
 - **Audience:** signedIn
 - **Purpose:** See what happened and act on it.
 - **Must show:** Notifications newest first with time and an unread marker; Unread count; Grouped items with their count (for example 3 new interests); A quiet note when live updates are paused
@@ -223,9 +222,8 @@ Users: Guests, members and family managers. Generated from `design/ux/uxStandard
 - **Premium on mobile (max 5):** Notification row (pattern), Category filter (dropdown), Mark all read, Settings · More: Mark read, Dismiss
 - **States:** loading: Skeleton of five notification rows; empty: You're all caught up. New interests, messages and updates appear here.; error: Couldn't load notifications. Try again.; success: All marked as read
 
-### Notification settings `/notifications/preferences` (planned)
+### Notification settings `/notifications/preferences`
 
-- **Planned in:** NTF-03, NTF-10
 - **Audience:** signedIn
 - **Purpose:** Choose which alerts reach me, where and when.
 - **Must show:** Each category with a switch per enabled channel; Security alerts shown as always on; Quiet hours and time zone; Marketing needs consent, with a link to Privacy

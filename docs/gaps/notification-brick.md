@@ -2,9 +2,9 @@
 
 This file compares "18. Notification" ([docs/specs/18-notification.md](../specs/18-notification.md), stories NTF-01 to NTF-14, acceptance criteria NTF-001 to NTF-020) and the brick's `REQUIREMENTS.md` (US-18-01..03, FR-18-01..05, BR-18-01..02) with the code in `src/Bricks/18.Notification` and the notification sockets in `src/BuildingBlocks/Matrimony.Integrations*`.
 
-Overall coverage: about 5%. The brick is still the generated scaffold; the only working part of notification delivery is the socket layer (`INotificationDispatcher` → `LoggingNotificationChannel`), which every other brick already calls directly and which only writes a log line. No in-app notification is stored anywhere, so a member can't see a single notification today.
+Overall coverage: about 55% of the stories after cycle 2 wave 2. Built: intake with de-duplication, templates, preferences, quiet hours, grouping and caps, the retry worker, and the member notification centre. Missing: real providers, provider callbacks, suppression lists, admin screens, tenant templates and replay. Only Chat publishes through `INotificationRequestPublisher` so far, so chat messages are the only items in the centre until Identity, Member, Profile, Search, Shortlist and Onboarding (NTF-17) and Interest (INT-44) move.
 
-Last reviewed: 2026-12-05.
+Last reviewed: 2026-12-24 for the rows about NTF-01, 02, 03, 07, 08, 10 and 18. Other rows, "Risky contradictions" and "Gaps" are the 2026-12-05 review; the "Cycle 2" table shows what replaced them.
 
 ## Decisions taken
 
@@ -22,17 +22,17 @@ Last reviewed: 2026-12-05.
 | Area | Status | Evidence |
 |------|--------|----------|
 | Brick projects and registration | Done (scaffold) | 7 projects; `NotificationApiRegistration`, `NotificationMcpRegistration`; mapped in `src/Host/Matrimony.Api/Composition/BrickEndpointMapping.cs` and the MCP host composition. |
-| Persistence | Scaffold only | One table `notification.NotificationMessages` with only `Id`, audit fields and `Status` (`Pending`/`Active`/`Archived`), `Persistence/Migrations/20261130185630_InitialCreate.cs`. No recipient, type, template, channel, payload or idempotency key. |
-| REST endpoints | Scaffold only | `Matrimony.Notification.Api/Endpoints/NotificationEndpoints.cs`: `GET /api/notifications`, `GET /{id}`, `POST /`, `GET /statistics`. No authorization, no caller filter. |
-| MCP tools | Scaffold only | `Matrimony.Notification.Mcp/Tools/NotificationTools.cs`: `notification_list`, `notification_find`, `notification_create`, `notification_calculate_statistics` over the same empty records. |
+| Persistence | Partial | `UserNotifications`, `NotificationDeliveries`, `NotificationInboxEntries`, `NotificationTemplates`, `NotificationPreferences`, `NotificationRecipientSettings` and the outbox. No provider, suppression, digest or audit tables. |
+| REST endpoints | Partial | `NotificationCentreController` and `NotificationPreferencesController` (caller only), `NotificationController` (statistics, Staff). No admin or webhook routes. |
+| MCP tools | Partial | `notification_list_mine`, `notification_calculate_statistics`. |
 | Channel socket | Partial | `Integrations.Abstractions/Notifications/INotificationChannel.cs`, `INotificationDispatcher.cs`, `NotificationChannelKind` (Email, Sms, WhatsApp, Push, InApp), `NotificationMessage` (channel, recipient, template code, values), `NotificationReceipt` (provider, provider message id, accepted). |
 | OTP socket | Partial | `IOtpDelivery` → `Integrations/Notifications/SmsOtpDelivery.cs` → dispatcher → SMS channel. |
 | Development adapter | Partial | `Integrations/Notifications/LoggingNotificationChannel.cs`, one instance per channel kind (`IntegrationRegistration.AddNotificationSockets`), `Integrations:Notifications = Log`. No real provider. |
 | Template codes | Partial | `NotificationTemplateCodes` lists 27 codes (identity, profile, interest, member, onboarding, search, shortlist). They are constants only: no template text, versions, locales or variable schema. |
 | Producers | Partial (bypass the brick) | Identity (`ChallengeDelivery`, `PasswordChangedNotice`, `OtpSignInService`), Member (`MemberNotificationSubscriber`), Profile (`ProfileNotificationSubscriber`), Interest (`InterestNotificationSubscriber`), Shortlist (`ShortlistNotificationSubscriber`, `shortlist.reminder`), Search (`SavedSearchAlertRunner`, `search.new_matches`) and the Onboarding system (`OnboardingNotifier`) call `INotificationDispatcher` directly, mostly on `InApp`. |
 | Source-side retries | Partial (outside the brick) | Producer bricks run their own outboxes (e.g. `Shortlist.Domain/Entities/ShortlistOutboxMessage.cs` with `AttemptCount` and `MaximumAttempts`, `ShortlistOutboxDispatcher`), so a failed dispatch is retried by the source, not by Notification. No backoff, jitter or permanent/transient split. |
-| Unit tests | Partial | `tests/Matrimony.Notification.Tests` covers intake, catalogues, templates and rendering, retry, leases and the delivery worker (cycle 2). |
-| Portal screens | Missing | No notification centre, bell, preferences or admin screens in `apps/*`; `BrickRoute` has `'notifications'` (`packages/api-client/src/types/BrickRoute.ts`) but no `notificationsApi`. Only the Metadata Portal preference-profile editor has a "Notification channels" chip (`apps/metadata-portal/src/components/preferences/buildProfileRows.tsx`), which the brick does not read. |
+| Unit tests | Partial | `tests/Matrimony.Notification.Tests` covers intake, templates, preferences, quiet hours, grouping, the delivery worker, the centre and the realtime relay. |
+| Portal screens | Partial | Public Portal bell, `/notifications` and `/notifications/preferences`. No Data Entry or Metadata Portal screens. |
 | Permissions | Missing | No `NOTIFICATION.*` codes in the Identity catalogue. |
 
 ## Spec coverage
@@ -41,13 +41,13 @@ Last reviewed: 2026-12-05.
 
 | Entity | Status | Notes |
 |--------|--------|-------|
-| Notification | Missing | `NotificationMessage` is a placeholder without any spec field (number, recipient, tenant, type, category, priority, source module/event, template code/version, payload reference, spec statuses, scheduled/completed times, idempotency key). |
-| NotificationDelivery | Missing | No per-channel delivery record; `NotificationReceipt` is returned to the caller and dropped. |
-| NotificationTemplate | Missing | Only code constants in `NotificationTemplateCodes`. |
-| NotificationPreference | Missing | No channel/category preferences, quiet hours or time zone. `MemberUser.CanReceiveNotifications` (Member brick) exists but nothing reads it for delivery. |
+| Notification | Built | `UserNotification`. |
+| NotificationDelivery | Built |  |
+| NotificationTemplate | Built | Seeded en-IN templates; no admin API. |
+| NotificationPreference | Built | With `NotificationRecipientSetting` for quiet hours and time zone. `MemberUser.CanReceiveNotifications` is still not read. |
 | NotificationProvider | Missing | Provider is a single config value (`IntegrationOptions.Notifications`); no health, rate limit or config version. |
 | NotificationSuppression | Missing | No opt-out, bounce or complaint list. |
-| NotificationEventInbox | Missing | No inbox or deduplication on event id. |
+| NotificationEventInbox | Built | `NotificationInboxEntry`. |
 | NotificationDigest | Missing | |
 | NotificationAudit | Missing | |
 
@@ -57,17 +57,17 @@ Last reviewed: 2026-12-05.
 |------|--------|-------|
 | 1 Receive versioned event or command | Partial | Producers call the dispatcher synchronously with a template code; there is no versioned notification event or command contract in SharedKernel. |
 | 2 Validate schema/authenticity | Missing | |
-| 3 Deduplicate event | Missing | A source outbox retry (e.g. Shortlist re-running all subscribers after one fails) can dispatch the same notification twice. |
+| 3 Deduplicate event | Built | Inbox identity (source module, event id, recipient, type). |
 | 4 Resolve recipient and allowed type | Missing | Recipient is a raw string (user id, phone or email) chosen by the producer; no recipient resolution through a SharedKernel contract. |
-| 5 Consent, preference, suppression, quiet hours, safety | Missing | `IMemberConsentReader` (Member) and `IMemberBlockReader` (PrivacySafety) exist but are not used for notifications. |
-| 6 Select published template and locale | Missing | |
-| 7 Render allowlisted variables safely | Missing | No renderer. |
-| 8 Create notification and delivery records | Missing | |
-| 9 Enqueue | Missing | Dispatch is inline in the caller's transaction or job. |
+| 5 Consent, preference, suppression, quiet hours, safety | Partial | Preferences, marketing consent and quiet hours are checked at intake and before each send; no suppression list or block check. |
+| 6 Select published template and locale | Built |  |
+| 7 Render allowlisted variables safely | Built |  |
+| 8 Create notification and delivery records | Built |  |
+| 9 Enqueue | Built | `NotificationDeliveryWorker`. |
 | 10 Provider adapter sends | Partial | `LoggingNotificationChannel` only. |
 | 11 Authenticated provider receipt | Missing | |
-| 12 Bounded retry with backoff and jitter | Missing in brick | Only source outbox attempt counters. |
-| 13 Stop on permanent failure | Missing | `NotificationReceipt` has no failure code or permanent flag. |
+| 12 Bounded retry with backoff and jitter | Built |  |
+| 13 Stop on permanent failure | Built |  |
 | 14 Status and metrics | Missing | |
 
 ### Template and channel rules (18.4)
@@ -78,10 +78,10 @@ Last reviewed: 2026-12-05.
 | Tenant customizes only approved content; mandatory security wording locked | Missing |
 | Preview / test send behind permission | Missing |
 | No private notes, sensitive fields, documents or credentials in content | Missing; see contradiction 2 below |
-| Marketing needs consent and opt-out; suppression checked just before send | Missing |
-| Quiet hours in recipient time zone | Missing |
-| Transactional/security categories platform-defined (BR-18-02) | Missing |
-| Deep links re-check authorization | Missing |
+| Marketing needs consent and opt-out; suppression checked just before send | Partial: consent and opt-out are checked just before send; no suppression list |
+| Quiet hours in recipient time zone | Built |
+| Transactional/security categories platform-defined (BR-18-02) | Built |
+| Deep links re-check authorization | Built: the target screen authorizes itself |
 | Authenticated, deduplicated provider callbacks | Missing |
 | Dead-letter queue and safe replay | Missing |
 | Provider acceptance not treated as read | Partial: `NotificationReceipt.IsAccepted` only means accepted, but there is no read state at all. |
@@ -90,50 +90,50 @@ Last reviewed: 2026-12-05.
 
 | Spec route | Status | Notes |
 |------------|--------|-------|
-| `GET /mine`, `GET /{id}` | Missing / unsafe | `GET /api/notifications` lists every record for anyone; `GET /{id}` has no ownership check. |
-| `POST /{id}/read`, `POST /read-all`, `POST /{id}/dismiss` | Missing | |
-| `GET/PUT /preferences` | Missing | |
+| `GET /mine`, `GET /{id}` | Built | Recipient only. |
+| `POST /{id}/read`, `POST /read-all`, `POST /{id}/dismiss` | Built |  |
+| `GET/PUT /preferences` | Built |  |
 | Admin templates (list, create, draft, publish, preview) | Missing | |
 | `GET /admin/deliveries`, `GET/PUT /admin/providers/{id}` | Missing | |
 | `GET/POST /admin/suppressions` | Missing | |
 | `GET /admin/failed`, `POST /admin/failed/{id}/retry` | Missing | |
 | `GET /admin/audit` | Missing | |
 | `POST /webhooks/{provider}` with signature check | Missing | |
-| Scaffold `POST /api/notifications`, `GET /statistics` | Not in spec | Anonymous create of empty records; should be removed or locked down. |
+| Scaffold `POST /api/notifications`, `GET /statistics` | Removed / Staff only | The scaffold create route is gone; statistics is staff-only. |
 
 ### Frontend and permissions (18.6)
 
 | Item | Status |
 |------|--------|
-| Member centre: unread count, category filters, read/dismiss, deep links, empty/loading/error states (Public Portal) | Missing |
-| Member notification preferences screen | Missing |
+| Member centre: unread count, category filters, read/dismiss, deep links, empty/loading/error states (Public Portal) | Built |
+| Member notification preferences screen | Built |
 | Staff notifications in the Data Entry Portal | Missing |
 | Admin: template editor, variable validation, locale preview, delivery monitoring, provider health, failed queue, suppression, audit (Metadata Portal) | Missing |
-| api-client `notificationsApi`, query keys, types | Missing |
+| api-client `notificationsApi`, query keys, types | Built |
 | 13 `NOTIFICATION.*` permissions seeded in Identity and used on endpoints | Missing |
 
 ### Acceptance criteria (18.7)
 
 | ID | Criterion | Status |
 |----|-----------|--------|
-| NTF-001 | Duplicate source event creates no duplicate notification | Missing |
-| NTF-002 | Unpublished template not used | Missing |
-| NTF-003 | Unknown template variable rejected | Missing |
-| NTF-004 | HTML rendered safely | Missing |
-| NTF-005 | Channel/category preference applied | Missing |
-| NTF-006 | Marketing suppression checked just before send | Missing |
-| NTF-007 | Quiet hours use recipient time zone | Missing |
-| NTF-008 | Permanent failure not retried | Missing |
-| NTF-009 | Transient retries bounded | Partial (source outbox attempt cap only, no backoff) |
+| NTF-001 | Duplicate source event creates no duplicate notification | Built |
+| NTF-002 | Unpublished template not used | Built |
+| NTF-003 | Unknown template variable rejected | Built |
+| NTF-004 | HTML rendered safely | Built |
+| NTF-005 | Channel/category preference applied | Built |
+| NTF-006 | Marketing suppression checked just before send | Partial (consent and opt-out just before send; no suppression list) |
+| NTF-007 | Quiet hours use recipient time zone | Built |
+| NTF-008 | Permanent failure not retried | Built |
+| NTF-009 | Transient retries bounded | Built |
 | NTF-010 | Provider callback authenticated and deduplicated | Missing |
 | NTF-011 | Submitted and delivered distinguished | Missing |
 | NTF-012 | Provider outage does not lose intent | Partial (source outboxes keep the event until `MaximumAttempts`; Identity OTP and password notices have no outbox) |
 | NTF-013 | Replay creates no duplicate | Missing |
 | NTF-014 | Sensitive payload excluded from logs | Violated (see contradiction 1) |
 | NTF-015 | Tenant cannot alter mandatory security content | Missing |
-| NTF-016 | Only recipient reads notification | Violated (anonymous list/find) |
-| NTF-017 | Deep link reauthorizes | Missing |
-| NTF-018 | Opt-out suppresses marketing | Missing |
+| NTF-016 | Only recipient reads notification | Built |
+| NTF-017 | Deep link reauthorizes | Built |
+| NTF-018 | Opt-out suppresses marketing | Built |
 | NTF-019 | Secrets use vault reference | Partial (no secrets exist yet; project rule keeps them out of appsettings) |
 | NTF-020 | Dead-letter and monitoring exist | Missing |
 
@@ -141,16 +141,16 @@ Last reviewed: 2026-12-05.
 
 | Story | Title | Status |
 |-------|-------|--------|
-| NTF-01 | Schema / inbox | Missing (placeholder table only) |
-| NTF-02 | Templates / versioning | Missing (code constants only) |
-| NTF-03 | Preferences | Missing |
+| NTF-01 | Schema / inbox | Built |
+| NTF-02 | Templates / versioning | Built (minimal: seeded templates) |
+| NTF-03 | Preferences | Built |
 | NTF-04 | Email adapter | Partial (logging adapter behind the socket) |
 | NTF-05 | SMS adapter | Partial (logging adapter; `SmsOtpDelivery`) |
 | NTF-06 | Push adapter | Partial (logging adapter) |
-| NTF-07 | In-app centre | Missing (InApp channel only logs; nothing stored) |
-| NTF-08 | Retry worker | Missing in brick |
+| NTF-07 | In-app centre | Built |
+| NTF-08 | Retry worker | Built |
 | NTF-09 | Callbacks | Missing |
-| NTF-10 | Suppression / quiet hours | Missing |
+| NTF-10 | Suppression / quiet hours | Partial (quiet hours built; suppression lists later) |
 | NTF-11 | Tenant templates | Missing |
 | NTF-12 | Admin monitoring | Missing |
 | NTF-13 | Dead-letter / replay | Missing |
@@ -230,10 +230,10 @@ Planned 2026-12-14 in [cycle-2.md](../process/cycles/cycle-2.md); stories in `ji
 | P0 entities, inbox, producer contract; contradictions 3 and 4 (scaffold routes, producers decide delivery) | NTF-01 | `UserNotification`, `NotificationDelivery`, `NotificationInboxEntry`, `NotificationOutboxMessage`; `INotificationRequestPublisher` over the event bus socket; scaffold routes removed | Built (migration `AddNotificationCore`; not yet verified) |
 | P1 templates | NTF-02 | Minimal: seeded en-IN published templates, allowlisted variables, safe rendering; admin API and editor later | Built (migration `AddNotificationTemplates`; not yet verified) |
 | P0 delivery worker; contradiction 5 (no retryable intent) for every producer except the secret senders | NTF-08 | Lease-based worker, full-jitter backoff, transient vs permanent, dead-letter state, 90-day retention | Built (migration `AddNotificationDeliveryRetry`; not yet verified) |
-| P1 preferences and consent | NTF-03 | Category x channel preferences, Security and Transactional locks, marketing consent through `IConsentReader` (no suppression lists) | Planned |
-| P1 quiet hours | NTF-10 | Quiet hours in the member's IANA time zone, defer not drop | Planned |
-| P0 member endpoints, api-client, centre; contradiction 2 (in-app lost) | NTF-07 | Recipient-only routes, bell with live unread count, `/notifications` screen | Planned |
-| Alert spam (market CY2-7) | NTF-18 | Grouping by key and hourly external caps | Planned |
+| P1 preferences and consent | NTF-03 | Category x channel preferences, Security and Transactional locks, marketing consent through `IConsentReader` (no suppression lists) | Built (migration `AddNotificationPreferences`; not yet verified) |
+| P1 quiet hours | NTF-10 | Quiet hours in the member's IANA time zone, defer not drop | Built (columns in `AddNotificationPreferences`; not yet verified) |
+| P0 member endpoints, api-client, centre; contradiction 2 (in-app lost) | NTF-07 | Recipient-only routes, bell with live unread count, `/notifications` screen | Built (no migration; not yet verified). Shows chat messages only until the other producers move (NTF-17, INT-44) |
+| Alert spam (market CY2-7) | NTF-18 | Grouping by key and hourly external caps | Built (migration `AddNotificationGrouping`; not yet verified) |
 | P1 migrate every producer | NTF-17 | Identity (password changed), Member, Profile (two subscribers), Search, Shortlist, Onboarding; Interest in INT-44 and Chat in CHAT-11 | Planned |
 
 Decisions added in cycle 2:
@@ -249,5 +249,25 @@ Decisions added in cycle 2:
 - NTF-02: a template's allowed variables are the type's variables on every channel; lock-screen safety comes from the Push, Sms and Email wording having no placeholders (unit-tested), so a request carrying `displayName` is still valid for those channels.
 - NTF-08: every entity already has the shared `RowVersion` concurrency column (DataLayer convention), so `AddNotificationDeliveryRetry` adds only `NextAttemptOn`, `LeaseExpiresOn` and `FailureKind` (existing rows get `None`) plus the (Status, NextAttemptOn) index. A lost lease or a concurrent save surfaces as `notification.concurrent_change` inside the worker and the notification is skipped; an attempt whose result could not be saved is sent again after the lease expires (at least once). A receipt with `IsAccepted = false` and no `FailureKind` (older adapters) counts as Transient, as does an exception from the dispatcher (`provider_unavailable`).
 - NTF-08: external deliveries are sent with the recipient's user id as the address (D8) and the rendered subject and body as values; real providers need `IRecipientContactReader` first. The in-process scheduler runs the sweep at minute granularity, so a retry delay under a minute waits for the next sweep. Retention also deletes published outbox messages after 30 days.
+- NTF-03: defaults the story leaves open: Transactional Email and Push are on and Sms is off (the catalogue already emails those types); Security is locked on for every channel except WhatsApp; WhatsApp is off everywhere. `isOnByDefault` is returned so the portal can offer Reset to defaults.
+- NTF-03: the type catalogue stays in charge of reach. A member can turn a named channel off, and turning on a channel that is off by default (for example Service on Email) adds it only to types that already name an external channel, so in-app-only types never start sending.
+- NTF-03: a member may turn Service or Marketing off in the app. The notification is still stored (for de-duplication, caps and support) but `UserNotification.IsInApp` is false, so it never shows in the centre or the unread count. `AddNotificationPreferences` adds the column and backfills it from the in-app deliveries.
+- NTF-03: the channel preference is checked again right before each send, together with the consent, so a deferred or retried delivery respects a later change (`preference_off`, `consent_missing`).
+- NTF-03: preferences are read from the database per intake and per send, without the 5-minute `ICacheStore` cache the story suggests: the per-pod memory cache could keep sending on a channel the member just turned off. `NotificationOutboxMessages.NotificationId` became nullable for user-level events such as `NotificationPreferencesChanged`.
+- NTF-03: an unknown category is refused with the extra code `notification.invalid_category` (400).
+- NTF-10: quiet hours are applied when a delivery is created and again right before each send, so a retry or a late worker run inside the window is deferred too. An omitted `quietHours` in the PUT leaves them unchanged. Saving the same start and end is refused even when quiet hours are switched off.
+- NTF-10: Windows time zone names are refused (only IANA ids). The portal lists common zones plus the saved and device zones, and shows `Asia/Calcutta` (the old name browsers report) as `Asia/Kolkata`.
+- NTF-18: only types with the `MergeUnread` policy keep a group key, and only while the member receives that type in the app. A filtered unique index (`IX_UserNotifications_OpenGroup`) allows one open group per recipient, type and key; two requests racing to open it end as one item, because intake retries `notification.concurrent_change` up to five times.
+- NTF-18: a merge adds a delivery per external channel with the next `Occurrence`, so `NotificationDeliveries` is unique on (NotificationId, Channel, Occurrence). A push still waiting (for example during quiet hours) gets the grouped text instead of a second push.
+- NTF-18: the cap counts alerts, not channels: one occurrence sent as push and email counts once. Waiting and accepted sends count; failed and suppressed ones do not. The cap resets exactly one window after the send.
+- NTF-18: grouped wording is seeded as its own template codes (`<type>.grouped`), whose only variable is `groupCount`, so no name can appear in it.
+- NTF-18: because a merge or a read can now change a notification while its push is being sent, the worker saves its result again on a conflict instead of leaving the lease to expire, which would have sent the push twice.
+- NTF-07: lists and cursors are ordered by (`LastOccurredOn`, id), not by `CreatedOn` as the story says, because a merged alert moves back to the top. `read-all` compares `upTo` with the same column and never goes past the server's current time.
+- NTF-07: `read`, `read-all` and `dismiss` return the new unread count, are idempotent, and write one `NotificationsRead` outbox message (`notification.read.v1`) only when something changed. A foreign or dismissed id is `notification.not_found` (404).
+- NTF-07: realtime hints (`notification.created`, `notification.unread_changed`) carry ids, type, category and counts, never text. A hint that fails is logged and does not hold back the outbox; portals poll every minute while the live connection is not connected.
+- NTF-07: the portal opens only the deep links in `notificationRoutes.ts` (the same patterns as `NotificationTypeCatalogue`); anything else marks the item read and stays on the list. The target screen authorizes itself.
+- NTF-07: hiding the Notifications tab in Portal UI also hides the bell and stops the polling. The Metadata Portal does not offer that tab yet (`managedPortals.ts`).
+- NTF-07: unread changes are announced politely at most once per 10 seconds on web and Android; iOS has no live regions, so VoiceOver reads the count only when the bell is focused.
+- NTF-07: no committed frontend test covers the item mapper, because the portals have no unit-test runner.
 
 Still open after cycle 2 (later): suppression lists (opt-out, bounce, complaint), digests, provider webhooks and receipts (NTF-09), real provider adapters (NTF-04 to NTF-06), provider registry and admin monitoring (NTF-12), dead-letter replay (NTF-13), tenant templates (NTF-11), staff notifications in the Data Entry Portal, family copy, recipient contact resolution (`IRecipientContactReader`), device-token registration for push, `NOTIFICATION.*` permissions, `MemberDeletionRequested` clean-up, and security and load tests (NTF-14).

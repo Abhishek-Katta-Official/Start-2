@@ -13,7 +13,9 @@ public sealed class DeliveryWorkerFixture
 
     public FakeDispatcher Dispatcher { get; } = new();
 
-    public FixedTimeProvider Time { get; } = new(NotificationTestData.Now);
+    public FakeConsentReader Consents { get; } = new();
+
+    public FixedTimeProvider Time => Intake.Time;
 
     public NotificationDelivery PushDelivery => Intake.Notifications.Notifications.Single().Deliveries.Single(delivery => delivery.Channel == DeliveryChannel.Push);
 
@@ -24,12 +26,14 @@ public sealed class DeliveryWorkerFixture
         return this;
     }
 
+    public DeliveryGate CreateGate() => new(Intake.CreatePreferenceReader(), new ConsentGate(Consents, NullLogger<ConsentGate>.Instance), Time);
+
     public NotificationDeliveryWorker CreateWorker()
     {
         var options = Microsoft.Extensions.Options.Options.Create(Intake.Options);
         var committer = new NotificationAttemptCommitter(Intake.UnitOfWork, new NotificationWorkScheduler(Intake.Scheduler));
-        var recorder = new DeliveryAttemptRecorder(Intake.Outbox, new FixedJitterSource(1d), options, Time, NullLogger<DeliveryAttemptRecorder>.Instance);
-        var processor = new NotificationDeliveryProcessor(new DeliveryLeaseClaimer(new FakeDeliveryRepository(Intake.Notifications), committer, options, Time), new DeliverySender(Dispatcher), recorder, committer);
+        var recorder = new DeliveryAttemptRecorder(new FakeDeliveryRepository(Intake.Notifications), committer, Intake.Outbox, new FixedJitterSource(1d), options, Time, NullLogger<DeliveryAttemptRecorder>.Instance);
+        var processor = new NotificationDeliveryProcessor(new DeliveryLeaseClaimer(new FakeDeliveryRepository(Intake.Notifications), committer, options, Time), new DeliveryAttempter(CreateGate(), new DeliverySender(Dispatcher)), recorder);
         return new NotificationDeliveryWorker(new FakeDeliveryRepository(Intake.Notifications), processor, Time);
     }
 }

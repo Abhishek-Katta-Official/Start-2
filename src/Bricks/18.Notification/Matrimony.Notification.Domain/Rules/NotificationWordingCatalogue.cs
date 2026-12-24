@@ -32,7 +32,14 @@ public static class NotificationWordingCatalogue
         new("chat.message_received", "New message", "New message from a connection."),
     ];
 
-    private static readonly Dictionary<string, NotificationWording> ByCode = All.ToDictionary(wording => wording.Code, StringComparer.Ordinal);
+    public static IReadOnlyList<NotificationWording> Grouped { get; } =
+    [
+        new("interest.received.grouped", "You have {{groupCount}} new interests", "Open your interests to see who would like to connect."),
+        new("profile.photo_request.grouped", "You have {{groupCount}} photo requests", "Open your photo requests to answer them."),
+        new("chat.message_received.grouped", "You have {{groupCount}} new messages", "New messages from a connection."),
+    ];
+
+    private static readonly Dictionary<string, NotificationWording> ByCode = All.Concat(Grouped).ToDictionary(wording => wording.Code, StringComparer.Ordinal);
 
     public static NotificationWording Require(string typeCode) =>
         ByCode.TryGetValue(typeCode, out var wording) ? wording : throw new InvalidOperationException($"No wording for notification type {typeCode}.");
