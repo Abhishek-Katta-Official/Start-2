@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-24T04:07:20.462Z",
+  "updatedOn": "2026-12-24T04:07:53.765Z",
   "cycle": {
     "number": 2,
     "title": "Faster communication",
@@ -112,7 +112,7 @@
       "name": "chat-brick",
       "role": "Chat",
       "step": 5,
-      "status": "running",
+      "status": "done",
       "branch": "worktree",
       "stories": [
         "CHAT-17",
@@ -122,7 +122,8 @@
       "startedOn": "2026-12-18T21:06:40.581Z",
       "model": "opus",
       "effort": "high",
-      "finishedOn": "2026-12-18T20:34:56.176Z"
+      "finishedOn": "2026-12-24T04:07:53.765Z",
+      "notes": "CHAT-07 built at 512eece; merge after notification-brick; then allow sequence for chat.message_received (CHAT-11)"
     }
   ],
   "stories": [
@@ -267,7 +268,7 @@
       "brick": "Chat",
       "title": "Instant message push replaces polling",
       "points": 5,
-      "status": "in_progress",
+      "status": "built",
       "isDefect": false
     },
     {
