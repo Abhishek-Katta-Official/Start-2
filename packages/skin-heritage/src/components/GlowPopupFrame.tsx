@@ -5,6 +5,7 @@ import { splitFrameStyle } from '../helpers/splitFrameStyle';
 import { useEntrance } from '../hooks/useEntrance';
 import { GlowHalo } from './GlowHalo';
 import { LoaderStatus } from './LoaderStatus';
+import { PopupColors } from './PopupColors';
 
 export function GlowPopupFrame({ phase, messages, isReducedMotion, onRetry, style, children }: PopupFrameProps) {
   const entrance = useEntrance(isReducedMotion);
@@ -17,6 +18,9 @@ export function GlowPopupFrame({ phase, messages, isReducedMotion, onRetry, styl
         {children}
         {isBusy && (
           <View accessibilityRole="progressbar" accessibilityLiveRegion="polite" style={[layout.status, { borderRadius: styles.radius }]}>
+            <View aria-hidden pointerEvents="none" style={layout.wash}>
+              <PopupColors isReducedMotion={isReducedMotion} isBusy={phase !== 'failed'} />
+            </View>
             <LoaderStatus phase={phase} messages={messages} isReducedMotion={isReducedMotion} onRetry={onRetry} />
           </View>
         )}
@@ -27,5 +31,6 @@ export function GlowPopupFrame({ phase, messages, isReducedMotion, onRetry, styl
 
 const layout = StyleSheet.create({
   surface: { flexGrow: 1, alignSelf: 'stretch' },
-  status: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface },
+  status: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', backgroundColor: colors.surface },
+  wash: { ...StyleSheet.absoluteFill, opacity: 0.28 },
 });

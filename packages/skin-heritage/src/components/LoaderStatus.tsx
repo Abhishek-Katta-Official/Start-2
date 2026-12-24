@@ -22,5 +22,5 @@ export function LoaderStatus({ phase, messages, isReducedMotion, onRetry }: Load
 
 const styles = StyleSheet.create({
   failure: { alignItems: 'center', gap: spacing.sm },
-  message: { ...typography.body, color: colors.mutedText, textAlign: 'center' },
+  message: { ...typography.body, color: colors.text, textAlign: 'center' },
 });
